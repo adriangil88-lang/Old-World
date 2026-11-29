@@ -347,7 +347,7 @@ details.adv summary::-webkit-details-marker { display: none; } details.adv summa
 #noticePop .nrow, #reactPop .nrow { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
 #noticePop .nrow small { color: var(--muted); margin-right: auto; }
 /* Control de giro sobre la unidad durante el despliegue */
-#rotHud { position: absolute; z-index: 6; display: flex; gap: 8px; transform: translate(-50%, -100%); pointer-events: auto; }
+#rotHud { position: absolute; z-index: 6; display: flex; gap: 8px; pointer-events: auto; }
 #rotHud[hidden] { display: none; }
 #rotHud button { width: 46px; height: 46px; border-radius: 50%; border: 2px solid #d9b45a; background: rgba(20,16,10,.9); color: #f3dfa6; font-size: 24px; line-height: 1; cursor: pointer; touch-action: manipulation; box-shadow: 0 3px 10px rgba(0,0,0,.5); }
 #rotHud button:active { background: #d9b45a; color: #1a1408; }
@@ -445,7 +445,8 @@ table.stats td.hl { border-color: #e2b934; box-shadow: 0 0 0 1px #e2b934, 0 0 10
 #spellPop .nrow { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
 
 /* v843w: sin zoom de página (solo el tablero): doble toque y pellizco los gestiona el canvas */
-html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
+html, body { touch-action: pan-x pan-y; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* v843y: «manipulation» PERMITE el pellizco de la página; pan-x pan-y no */
+input[type=range] { touch-action: pan-y; } button, .btn, [data-act] { touch-action: manipulation; }
 #cv, #stage { touch-action: none; }
 .ackrow { gap: 8px; } .ackrow .btn { flex: 1 1 0; min-height: 44px; }
 
@@ -463,3 +464,17 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 #reactPop input[type=range] { -webkit-appearance: none; appearance: none; height: 16px; border-radius: 8px; background-color: #6a2a24; }
 #reactPop input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; border-radius: 50%; background: #e8c65a; border: 2px solid #111; }
 #reactPop input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border-radius: 50%; background: #e8c65a; border: 2px solid #111; }
+
+/* v843y: ventanas largas: el cuerpo se desplaza (con el dedo también: la capa tiene touch-action:none) y el OK queda siempre visible, sin tapar texto */
+#reactPop .tbcard, #spellPop .tbcard { max-height: 92vh; max-height: calc(100dvh - 24px); }
+#reactPop .tbscroll, #spellPop .tbscroll { touch-action: pan-y; overscroll-behavior: contain; padding-bottom: 6px;
+  background: linear-gradient(var(--panel) 30%, rgba(27,31,21,0)) center top / 100% 18px no-repeat local, linear-gradient(rgba(27,31,21,0), var(--panel) 70%) center bottom / 100% 18px no-repeat local, radial-gradient(farthest-side at 50% 0, rgba(0,0,0,.5), transparent) center top / 100% 8px no-repeat scroll, radial-gradient(farthest-side at 50% 100%, rgba(0,0,0,.5), transparent) center bottom / 100% 8px no-repeat scroll; }
+#reactPop .tbcard .nrow, #spellPop .tbcard .nrow { flex: 0 0 auto; border-top: 1px solid rgba(255,255,255,.12); margin-top: 4px; position: relative; z-index: 1; }
+#noticePop .ncard, #reactPop .ncard:not(.tbcard) { max-height: calc(100dvh - 24px); overflow-y: auto; touch-action: pan-y; overscroll-behavior: contain; }
+#noticePop .nrow { position: sticky; bottom: -4px; }
+@media (orientation: landscape) and (max-height: 520px) { #reactPop .tbcard, #spellPop .tbcard { max-height: calc(100dvh - 12px); padding: 10px; } #reactPop, #noticePop, #spellPop { padding: 6px; } }
+
+/* v843y: resumen del combate sin cortes: cuerpo desplazable y Continuar siempre visible */
+.pvov.cs .card { max-height: calc(100dvh - 24px); overflow-y: auto; touch-action: pan-y; overscroll-behavior: contain; display: flex; flex-direction: column; }
+.pvov.cs .card > .row:last-child { position: sticky; bottom: -18px; background: var(--panel, #1c1a16); padding-top: 8px; margin-top: 8px; z-index: 1; }
+.pvov.cs .pvr { overflow-wrap: anywhere; }

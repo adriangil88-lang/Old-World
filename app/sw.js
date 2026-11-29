@@ -1,7 +1,7 @@
 // Service worker: la app funciona sin conexión tras la primera carga.
 // Instalación: precarga TODO el código, datos y modelos (files.json › core) de forma tolerante (un fallo no invalida el resto).
 // Las texturas HD (AVIF, ~470 MB) se descargan con el botón «Descargar todo» del menú (mensaje {t:'hd'}).
-const V = 'tow-v866';
+const V = 'tow-v867';
 self.addEventListener('install', (e) => { e.waitUntil((async () => {
   const c = await caches.open(V); let L = { core: [] };
   try { L = await (await fetch('files.json', { cache: 'no-store' })).json(); } catch (_) {}

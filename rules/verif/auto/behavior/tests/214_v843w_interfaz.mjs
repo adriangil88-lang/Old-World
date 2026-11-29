@@ -4,7 +4,7 @@ import { T, R, game, put, U, ok, eq } from '../lib2.mjs';
 const rd = (p) => fs.readFileSync(new URL('../../../../../app/' + p, import.meta.url), 'utf8');
 const IDX = rd('index.html'), MAIN = rd('js/main.js'), REN = rd('js/render.js'), GL = rd('js/gl3d.js'), CSS = rd('css/app.css');
 T('v843w-sin-zoom-de-pagina', 'v843w punto 11', 'index.html bloquea el zoom de la página (viewport, gestos de iOS) y solo el canvas del tablero hace zoom; el artefacto y GitHub Pages usan la misma interfaz (la diferencia era el meta viewport sin user-scalable=no)', () => {
-  ok(/user-scalable=no/.test(IDX) && /maximum-scale=1/.test(IDX), 'viewport sin zoom'); ok(/gesturestart/.test(IDX), 'gestos de iOS bloqueados'); ok(/html, body \{ touch-action: manipulation/.test(CSS) && /#cv, #stage \{ touch-action: none/.test(CSS), 'touch-action: tablero libre, página manipulation');
+  ok(/user-scalable=no/.test(IDX) && /maximum-scale=1/.test(IDX), 'viewport sin zoom'); ok(/gesturestart/.test(IDX), 'gestos de iOS bloqueados'); ok(/html, body \{ touch-action: pan-x pan-y/.test(CSS) && /#cv, #stage \{ touch-action: none/.test(CSS), 'touch-action: tablero libre, página pan-x pan-y (sin pellizco)');
 });
 T('v843w-calidad-al-alejar', 'v843w punto 12', 'Al alejar el zoom no cae la resolución del lienzo (suelo 0,8 en vez de 0,55) y hay antialias en móvil/tableta; texturas con mipmaps y anisotropía', () => {
   ok(/RES_MIN = 0\.8/.test(REN), 'suelo de resolución 0,8'); ok(/antialias: true/.test(GL), 'MSAA siempre'); ok(/generateMipmap/.test(GL) && /LINEAR_MIPMAP_LINEAR/.test(GL) && /EXT_texture_filter_anisotropic/.test(GL), 'mipmaps y anisotropía');

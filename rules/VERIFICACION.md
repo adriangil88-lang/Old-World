@@ -2567,3 +2567,15 @@ Tests 215-217 (+ las aserciones vacías de 209 y 214 sustituidas por comprobacio
 
 ### Límites que siguen
 - Reparto modelo a modelo no aplica a unidades de edificio/guarnición (≥120 modelos), Lanza (FoF) ni Banda variopinta (equipo por posición): conservan el reparto por unidad. Los ataques extra de reglas de unidad se atribuyen a modelos en contacto (el libro no localiza el modelo).
+
+## v843y — fotos y vídeo del usuario (tablet, 28-nov, versión anterior a v865)
+Tests 218-220 (2059/2059). Estado por caso:
+1. Pellizco de página (vídeo): corregido. `touch-action: pan-x pan-y` en html/body (`manipulation` SÍ permite pinch), gesture*/dblclick/multitáctil bloqueados en captura, viewport sin zoom, `text-size-adjust`; el tablero (`#cv,#stage`, `touch-action:none`) mueve la cámara. Verificado solo en emulación, no en dispositivo físico.
+2. Popups largos cortados: corregido (cuerpo `.tbscroll` desplazable con `touch-action:pan-y`, altura `100dvh`, fila OK fija; apaisado bajo).
+3. Botones ⟲ ⟳ (rotHud): ya no tapan etiquetas ni unidades; elige el hueco libre de menor solape.
+4. Chamán Orco 1 / General 1 en la misma posición: no se reproduce solape ilegal en partidas IA-vs-IA; lo más probable es contacto de peana legal. No confirmable sin la partida guardada; test de no-solape añadido.
+5. «Maniobra demasiado larga»: los giros en el sitio existen (90° = ¼M, 180° = ½M, otro ángulo = Reformar; Core p.124); el mensaje solo sale de girar en ala una unidad desplazada. Añadidos botones ⟲90 ⟳90 180 y texto guía.
+6. Reparto de ataques: v865 ya es modelo a modelo (test 215).
+7. «~56% de llegar»: era aproximación; ahora `chargeOdds` es exacta (36 tiradas, trayectoria mínima real; test 218).
+8. «Ya has movido otras unidades»: la cita era p.116 (incorrecta); la secuencia de la fase de Movimiento es Core p.118 («completa una subfase antes de pasar a la siguiente»). Texto corregido y botón ⓘ con `chargeWhy` (causa exacta, mismas condiciones que `chargeTargets`).
+9. Resumen del combate: el cálculo de ruptura ya era exacto (Core p.154: natural > Ld rompe; natural ≤ Ld y modificado > Ld retrocede, rompe si FU > doble; modificado ≤ Ld o doble 1 cede). El mensaje ahora añade el motivo exacto; el resumen es desplazable con Continuar fijo.

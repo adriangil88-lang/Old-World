@@ -3,7 +3,7 @@ import { rankBonus, maxMoveToward, deployFace, canReslot, phaseInfo, nearWall, f
 import { XMODELS, HDMESH, SPELLCARDS } from './hdmap.js';
 import { TROOP, mixMinOf, champBudgetSpec, champEligible, champIssues, champItemsOf, SCN_REQ, scnIssues, scnFit, setItemCut, itemFacOk, bmFit, optList, normArmy, handN, FIG_PROC, FIG_GENERIC, FIG_BORROW, FIG_ALIAS, catsOf, compOf, MARKS, marksFor, cmdAllowed, WIZ_LORES, LORE_NAME, UNITS, SPELLS, LORES, yyOptions, FACTIONS, ARMIES, PRESETS, EXAMPLES, unitCost, armyIssues, LISTS, listAllows, mercsFor, RULES, ITEMS, ARROWS, hasBow, arrowCost, itemBudget, bannerBudget, itemsCost, spiteBudget } from './data.js';
 import { RULE_SRC } from './rulesrc.js';
-import { unitTag, assignVariantNames, has, moveLimits, phaseWhy, unitScore, chargePreview } from './rules.js';
+import { unitTag, assignVariantNames, has, moveLimits, phaseWhy, unitScore, chargePreview, chargeOdds, chargeWhy } from './rules.js';
 import { unitChip, unitChipURL, labelName } from './render.js';
 const unitChipURLimg = (x) => { const u = unitChipURL(G.s, x); return u ? `<img class="uic" alt="" src="${u}">` : ''; };
 const UC = (u, peers) => unitChip(G.s, u, { peers }); // v843t: unidad en un selector = misma etiqueta que el mapa (icono, color, nombre, variante, nº de modelos)
@@ -1009,7 +1009,7 @@ function showRuleText(name, text) {
   openModal(`<div class="card spcard"><h3>${esc(name)}</h3><p style="white-space:pre-wrap;line-height:1.45">${esc(text)}</p><button class="btn primary" id="rtClose">Cerrar</button></div>`);
   $('rtClose').onclick = closeModal;
 }
-document.addEventListener('click', (e) => { const w = e.target.closest && e.target.closest('[data-phwhy]'); if (!w || !G) return; e.preventDefault(); e.stopPropagation(); const uu = byId(G.s, w.dataset.phwhy), pw = uu && phaseWhy(G.s, uu); if (pw) showRuleText(`${uu.name}: ${pw.can ? 'participa' : 'no participa'} en esta fase`, pw.why); }, true);
+document.addEventListener('click', (e) => { const cw = e.target.closest && e.target.closest('[data-chwhy]'); if (cw && G) { e.preventDefault(); e.stopPropagation(); const uu = byId(G.s, cw.dataset.chwhy), r = uu && chargeWhy(G.s, uu); if (r) showRuleText(`${uu.name}: ${r.can ? 'puede cargar' : 'no puede cargar'}`, r.can ? 'Puede declarar cargas.' : r.why.join('\n\n')); return; } const w = e.target.closest && e.target.closest('[data-phwhy]'); if (!w || !G) return; e.preventDefault(); e.stopPropagation(); const uu = byId(G.s, w.dataset.phwhy), pw = uu && phaseWhy(G.s, uu); if (pw) showRuleText(`${uu.name}: ${pw.can ? 'participa' : 'no participa'} en esta fase`, pw.why); }, true);
 document.addEventListener('click', (e) => {
   const t = e.target.closest && e.target.closest('#panelBody .chip[title]'); if (!t || e.target.closest('[data-card]')) return;
   const tx = t.getAttribute('title'); if (!tx) return; e.preventDefault(); e.stopPropagation();
@@ -1830,7 +1830,8 @@ function unitActions(u) {
         h += `<button class="btn spell" data-act="cast" data-v="${c === u ? k : c.id + '|' + k}" ${dis ? 'disabled' : ''}>${c === u ? '' : esc(c.name) + ': '}<b>${sp.name}</b>${cardBtn(k)} <span class="muted">(${sp.cv}+ · ${sp.range ? sp.range + '"' : 'propio'} · Movimientos restantes)</span><div class="muted" style="font-size:12.5px">${sp.text}</div></button>`;
       } }
     if (why) h += `<p class="muted">${why}.</p>`;
-    else if (s.movesBegun === s.turn + ':' + s.active && !u.charged) h += '<p class="muted">Ya has movido otras unidades: las cargas se declaran antes que el resto de movimientos (p.116).</p>';
+    else if (s.movesBegun === s.turn + ':' + s.active && !u.charged) h += '<p class="muted">Ya has movido otras unidades: las cargas se declaran antes que el resto de movimientos (Core p.118: «completa una subfase antes de pasar a la siguiente»). <button class="btn small" data-chwhy="' + u.id + '" aria-label="Por qué no puedes cargar">ⓘ</button></p>';
+    if (!why && !ct.length && !(s.movesBegun === s.turn + ':' + s.active && !u.charged)) h += '<p class="muted">No puedes cargar. <button class="btn small" data-chwhy="' + u.id + '" aria-label="Por qué no puedes cargar">ⓘ</button></p>';
   } else if (s.phase === 'shoot') {
     const ts = legalShootTargets(s, u);
     h += `<div class="row"><button class="btn danger" data-act="shoot" ${ts.length ? '' : 'disabled'}>Disparar${ts.length ? ` (${ts.length} objetivos)` : ''}</button></div>`;
@@ -2328,7 +2329,7 @@ function checkGhost() {
     UI.ghostOk = !!rl && !far && !bad; UI.ghostMsg = far ? 'Máximo 12" desde su posición original' : bad ? (bad.startsWith('A menos') ? 'No a 6" o menos del enemigo' : bad) : 'Colócala a 12" o menos del origen';
   } else if (m.k === 'place') {
     const r = previewMove(s, m.id, UI.ghost, m.march, m.reserve);
-    UI.ghostOk = r.ok; UI.ghostMsg = r.ok ? `Coste ${r.cost.toFixed(1)}" de ${r.limit}"` : r.reason;
+    UI.ghostOk = r.ok; UI.ghostMsg = r.ok ? `Coste ${r.cost.toFixed(1)}" de ${r.limit}"` : r.reason + (r.tooLong ? ' → Para girar en el sitio usa «⟲ 90°», «⟳ 90°» o «180°» (Turn, Core p.124: ¼ del Movimiento por cada 90°); cualquier otro ángulo es Reformar (todo el Movimiento, hasta 180°).' : '');
     if (r.blocker) UI.atkHi = { atk: m.id, tgt: r.blocker, role: 'Se mueve', tgRole: 'Bloquea' }; else if (UI.atkHi && UI.atkHi.tgRole === 'Bloquea') UI.atkHi = null; // v843s: se señala QUÉ unidad bloquea el giro de ala
     const mx = UI.maxDist && UI.ghost.mx; // v843q: modo «Distancia máxima»: el mensaje dice si se llega al máximo o se recorta, y por qué
     if (mx && r.ok) UI.ghostMsg = mx.clipped ? `⚠ Máximo legal ${r.cost.toFixed(1)}" de ${mx.limit}" (recortado: ${mx.reason || 'obstáculo'})` : `Distancia máxima: ${r.cost.toFixed(1)}" de ${r.limit}"`;
@@ -2369,7 +2370,7 @@ function renderPlacebar() {
     const odds = (t) => {
       if (!src) return '';
       const dist = unitDist(src, t);
-      if (m.k === 'charge') { const need = Math.ceil(dist - D(src).M); const p = need <= 1 ? 1 : need > 6 ? 0 : 1 - ((need - 1) / 6) ** 2; return ` · ${dist.toFixed(1)}" · ~${Math.round(100 * p)}% de llegar`; }
+      if (m.k === 'charge') { let o = null; try { o = chargeOdds(G.s, byId(G.s, src.id) || src, t); } catch { o = null; } if (!o) return ` · ${dist.toFixed(1)}"`; const pc = o.p >= 1 ? '100' : o.p <= 0 ? '0' : (100 * o.p).toFixed(o.p * 100 < 10 || o.p * 100 > 90 ? 1 : 0); return ` · ${dist.toFixed(1)}" · ${pc}% de llegar (recorrido mínimo ${o.req.toFixed(1)}" de ${o.range}" + tirada)${o.exact ? '' : ' *'}`; } // v843y: probabilidad exacta (trayectoria mínima real + todos los modificadores y repeticiones del motor)
       if (m.k === 'shoot') { const rg = rangedOf(src); return ` · ${dist.toFixed(1)}"${rg ? ' / alcance ' + rg.range + '"' + (dist <= rg.range / 2 ? ' (corto)' : '') : ''}`; }
       return ` · ${dist.toFixed(1)}"`;
     };
@@ -2399,11 +2400,13 @@ function renderPlacebar() {
     $('pbCancel').onclick = cancelMode; return;
   }
   pb.innerHTML = `<div class="msg ${UI.ghostOk ? 'good' : 'bad'}" id="pbMsg">${esc(UI.ghostMsg || '')}</div>
-  <div class="pbrow"><button class="btn ic" id="pbL" title="Girar 15° a la izquierda">⟲</button><button class="btn ic" id="pbR" title="Girar 15° a la derecha">⟳</button><button class="btn ic" id="pbFace" title="Encarar al enemigo más cercano">⌖</button>${G.s.phase === 'move' || m.reserve ? `<button class="btn ic ${UI.maxDist ? 'primary' : ''}" id="pbMax" title="Distancia máxima: el movimiento usa siempre la mayor distancia legal (M, o 2M marchando) y tú solo eliges la dirección. ${UI.maxDist ? 'Activo' : 'Inactivo'}">⇥ Máx</button>` : ''}${G.s.phase === 'move' && !m.reloc && !m.trf ? '<button class="btn ic" id="pbWL" title="Girar de ala sobre la esquina delantera izquierda (15°): el coste es lo que recorre el modelo exterior">⤺</button><button class="btn ic" id="pbWR" title="Girar de ala sobre la esquina delantera derecha (15°): el coste es lo que recorre el modelo exterior">⤻</button>' : ''}
+  <div class="pbrow"><button class="btn ic" id="pbL" title="Girar 15° a la izquierda">⟲</button><button class="btn ic" id="pbR" title="Girar 15° a la derecha">⟳</button>${G.s.phase === 'move' && !m.reloc && !m.trf && !m.reserve ? '<button class="btn ic" id="pbT1" title="Turn (Core p.124): gira 90° a la izquierda EN EL SITIO; cuesta ¼ del Movimiento">⟲90</button><button class="btn ic" id="pbT2" title="Turn (Core p.124): gira 90° a la derecha EN EL SITIO; cuesta ¼ del Movimiento">⟳90</button><button class="btn ic" id="pbT3" title="Turn (Core p.124): gira 180° EN EL SITIO; cuesta ½ del Movimiento">180</button>' : ''}<button class="btn ic" id="pbFace" title="Encarar al enemigo más cercano">⌖</button>${G.s.phase === 'move' || m.reserve ? `<button class="btn ic ${UI.maxDist ? 'primary' : ''}" id="pbMax" title="Distancia máxima: el movimiento usa siempre la mayor distancia legal (M, o 2M marchando) y tú solo eliges la dirección. ${UI.maxDist ? 'Activo' : 'Inactivo'}">⇥ Máx</button>` : ''}${G.s.phase === 'move' && !m.reloc && !m.trf ? '<button class="btn ic" id="pbWL" title="Girar de ala sobre la esquina delantera izquierda (15°): el coste es lo que recorre el modelo exterior">⤺</button><button class="btn ic" id="pbWR" title="Girar de ala sobre la esquina delantera derecha (15°): el coste es lo que recorre el modelo exterior">⤻</button>' : ''}
   ${byId(G.s, UI.mode.id)?.lanceable && byId(G.s, UI.mode.id).models >= 3 ? `<button class="btn ic ${UI.ghost.lance ? 'primary' : ''}" id="pbLance" title="Formación en Lanza (cuña): ${UI.ghost.lance ? 'activa' : 'inactiva'}">⛛</button>` : ''}${/^bm_wmerc_/.test(byId(G.s, UI.mode.id)?.type || '') && G.s.reloc ? `<button class="btn ic" id="pbMerc" title="Equipo de los mercenarios: ${byId(G.s, UI.mode.id).type === 'bm_wmerc_sb' ? 'arcos cortos' : 'escudos'} (toca para cambiar)">${byId(G.s, UI.mode.id).type === 'bm_wmerc_sb' ? '🏹' : '🛡'}</button>` : ''}<button class="btn ic" id="pbF1" title="Una fila menos de frente">◂▸</button><button class="btn ic" id="pbF2" title="Una fila más de frente">▸◂</button><button class="btn ic" id="pbFI" title="Información: qué ganas y pierdes con más o menos filas" aria-label="Información sobre las filas">ⓘ</button>${spMaxOf(byId(G.s, UI.mode.id)) > 0 ? `<button class="btn ic" id="pbS1" title="Separación entre modelos (escaramuza): ${(UI.ghost.sp || 0)}\" — menos">⇥</button><button class="btn ic" id="pbS2" title="Separación entre modelos (escaramuza): ${(UI.ghost.sp || 0)}\" (máx ${spMaxOf(byId(G.s, UI.mode.id))}\") — más">⇤</button>` : ''}
   <button class="btn primary ic" id="pbOk" title="Confirmar">✓</button><button class="btn ic" id="pbCancel" title="Cancelar">✕</button></div>`;
   const rot = (d) => { UI.ghost.face += d; UI.ghost.manual = true; if (UI.maxDist && UI.ghost.bearing != null) fitMaxGhost(UI.ghost.bearing); else checkGhost(); renderPlacebar(); dirty = true; };
   $('pbL').onclick = () => rot(-0.2618); $('pbR').onclick = () => rot(0.2618);
+  const turnG = (d) => { const u = byId(G.s, m.id), g = UI.ghost; g.x = u.x; g.y = u.y; g.face = u.face + d; g.path = []; g.manual = true; g.mx = null; checkGhost(); renderPlacebar(); dirty = true; }; // v843y: Turn en el sitio (Core p.124), desde la posición real de la unidad
+  if ($('pbT1')) { $('pbT1').onclick = () => turnG(-Math.PI / 2); $('pbT2').onclick = () => turnG(Math.PI / 2); $('pbT3').onclick = () => turnG(Math.PI); }
   const wheelG = (side) => { // Core p.124: el borde delantero avanza pivotando sobre una de sus esquinas delanteras
     const u = byId(G.s, m.id), g = UI.ghost, dm = dims({ ...u, files: g.files ?? u.files, lance: g.lance ?? u.lance }), W = wheelPivot(g, dm, side), C = W.C, a = W.a, vx = g.x - C.x, vy = g.y - C.y;
     const p0 = g.path || (g.path = []), last = p0[p0.length - 1] || { x: u.x, y: u.y }; if (Math.hypot(g.x - last.x, g.y - last.y) > 0.02) p0.push({ x: g.x, y: g.y }); // la línea de recorrido sigue el arco del pivote
@@ -2608,8 +2611,17 @@ function updateRotHud() {
   if (G && G.s.phase === 'deploy' && !UI.mode && UI.sel && interactive()) {
     const u = byId(G.s, UI.sel);
     if (u && u.owner === viewer() && u.models > 0 && !G.s.ready?.[u.owner]) {
-      const pts = corners(u).map((c) => w2s(c)); const x = pts.reduce((a, q) => a + q.x, 0) / pts.length, y = Math.min(...pts.map((q) => q.y)) - 8;
-      const key = `${Math.round(x)},${Math.round(y)}`; if (key !== rotHudKey) { rotHudKey = key; h.style.left = Math.max(50, Math.min(view.w - 50, x)) + 'px'; h.style.top = Math.max(50, y) + 'px'; }
+      // v843y: se coloca donde menos tape: se prueban debajo, a los lados y encima de la etiqueta, y se elige el hueco que menos solape con las demás unidades y con las etiquetas (propia y ajenas)
+      const bb = (q) => { const P = corners(q).map((c) => w2s(c)), xs = P.map((a) => a.x), ys = P.map((a) => a.y); return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) }; };
+      const lab = (b) => ({ x0: (b.x0 + b.x1) / 2 - 62, x1: (b.x0 + b.x1) / 2 + 62, y0: b.y0 - 34, y1: b.y0 });
+      const own = bb(u), HW = 100, HH = 46, avoid = [];
+      for (const o of G.s.units) if (o.models > 0 && o.id !== u.id) { const b = bb(o); avoid.push(b, lab(b)); }
+      avoid.push(lab(own));
+      const cand = [[(own.x0 + own.x1) / 2 - HW / 2, own.y1 + 8], [own.x1 + 8, (own.y0 + own.y1) / 2 - HH / 2], [own.x0 - 8 - HW, (own.y0 + own.y1) / 2 - HH / 2], [(own.x0 + own.x1) / 2 - HW / 2, own.y0 - 34 - 8 - HH], [(own.x0 + own.x1) / 2 - HW / 2, own.y1 + 8 + 50]];
+      const ov = (a, b) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
+      let best = null;
+      for (const [cx, cy] of cand) { const px = Math.max(4, Math.min(view.w - HW - 4, cx)), py = Math.max(4, Math.min(view.h - HH - 4, cy)), r = { x0: px, x1: px + HW, y0: py, y1: py + HH }; const sc = avoid.reduce((t, a) => t + ov(r, a), 0) + Math.abs(px - cx) + Math.abs(py - cy); if (!best || sc < best.sc) best = { sc, px, py }; }
+      const key = `${Math.round(best.px)},${Math.round(best.py)}`; if (key !== rotHudKey) { rotHudKey = key; h.style.left = best.px + 'px'; h.style.top = best.py + 'px'; }
       show = true;
     }
   }
