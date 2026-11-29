@@ -2843,7 +2843,7 @@ async function init() {
   } catch { /* se usan los pesos por defecto */ }
   const loc = store.get('tow_ai', null);
   if (loc && Array.isArray(loc.weights) && loc.weights.length <= AI.base.length && loc.weights.length >= AI.base.length - 2) { AI.weights = loc.weights.concat(AI.base.slice(loc.weights.length)); AI.games = loc.games || 0; } // v830: pesos guardados con menos rasgos: se completan con los base
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
   titleProg(0.75, 'Levantando el campo de batalla…');
   // partida demo vacía detrás del menú
   const s = createGame({ seed: 5, armies: [PRESETS.empire[1000], PRESETS.orcs[1000]], factions: ['empire', 'orcs'], limit: 1000 }); syncTable(s);

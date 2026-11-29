@@ -68,6 +68,8 @@
 </div>
 <div id="title" hidden></div>
 <div id="modal" hidden></div>
+<script>window.OFFLINE_CFG={key:'tow',data:'tow-data',note:'Las texturas HD (≈490 MB) son opcionales: se descargan aparte con «Descargar todo» del menú.',list:async function(){var L=await (await fetch('files.json')).json();return L.core.filter(function(f){return f!=='files.json'})}};</script>
+<script src="offline.js"></script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

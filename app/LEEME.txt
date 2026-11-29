@@ -14,3 +14,5 @@ v197: Magia Oscura y Daemonología exactas del Core (Rayo Fatídico, Palabra de 
 v196: Matorea (pendiente peligrosa, empalizada: carga desordenada, Alterada y chequeo de Peligro, Bendición de la Dama del refuerzo) y camino dibujado en Winter's Teeth Pass; zonas de flanqueo en 3D.
 
 v491-v493: costes de mando AJ corregidos; Sangre de Hashut (Profeta/Herrero Demoniaco); equipos de armas Skaven adjuntos a su unidad matriz + Segadora del Destino.
+
+Modo sin conexión (v868): sw.js instala de forma atómica (si falla una descarga se conserva la versión anterior), los datos 3D (hd/) van a una caché persistente «tow-data» y app/offline.js descarga, verifica y muestra «Instalación completa». Al cambiar archivos, subir V en sw.js y actualizar files.json (offline.js debe seguir en core).
