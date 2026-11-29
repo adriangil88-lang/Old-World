@@ -283,7 +283,7 @@ details.adv summary::-webkit-details-marker { display: none; } details.adv summa
 #fab .go small { font-weight: 500; font-size: 12.5px; opacity: .85; }
 #fab .sec { min-height: 44px; border-radius: 22px; background: rgba(20,23,15,.9); color: var(--ink); border: 1px solid var(--line); padding: 0 16px; }
 /* dados */
-#dice { position: absolute; left: 50%; top: 14%; transform: translateX(-50%); z-index: 7; background: rgba(16,19,12,.92); border: 1px solid var(--brass); border-radius: 14px; padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; max-width: 92%; box-shadow: 0 6px 24px rgba(0,0,0,.6); animation: dicein .18s ease-out; }
+#dice { pointer-events: auto !important; position: absolute; left: 50%; top: 14%; transform: translateX(-50%); z-index: 7; background: rgba(16,19,12,.92); border: 1px solid var(--brass); border-radius: 14px; padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; max-width: 92%; box-shadow: 0 6px 24px rgba(0,0,0,.6); animation: dicein .18s ease-out; }
 #dice[hidden] { display: none; }
 #dice .dt { font-size: 13px; color: var(--muted); text-align: center; } #dice .dr { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
 .die { width: 30px; height: 30px; border-radius: 7px; background: #f3ead2; color: #1b1608; font-weight: 800; font-size: 17px; display: inline-flex; align-items: center; justify-content: center; box-shadow: inset 0 -3px 0 rgba(0,0,0,.18), 0 2px 4px rgba(0,0,0,.5); }
@@ -443,3 +443,23 @@ table.stats td.hl { border-color: #e2b934; box-shadow: 0 0 0 1px #e2b934, 0 0 10
 #spellPop .tbcard .nrow { padding-top: 10px; justify-content: center; }
 #spellPop .sgrow .btn { flex: 1 1 100%; min-height: 44px; }
 #spellPop .nrow { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+
+/* v843w: sin zoom de página (solo el tablero): doble toque y pellizco los gestiona el canvas */
+html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
+#cv, #stage { touch-action: none; }
+.ackrow { gap: 8px; } .ackrow .btn { flex: 1 1 0; min-height: 44px; }
+
+.tbl td.hi .tbfin { display: block; font-size: .8em; color: #ffd76a; font-weight: 700; white-space: nowrap; }
+
+/* v843x: ventana numérica / deslizante (reparto de ataques, punto de contacto de la carga). Con vista previa en el mapa va abajo y deja ver y mover el mapa. */
+#reactPop.sheet { background: transparent; align-items: flex-end; pointer-events: none; padding: 8px; }
+#reactPop.sheet .ncard { pointer-events: auto; max-height: 52vh; overflow-y: auto; }
+#reactPop .npval { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 4px 0; } #reactPop .npval b { font-size: 28px; min-width: 90px; text-align: center; }
+#reactPop .npval .btn { min-width: 52px; min-height: 48px; font-size: 22px; }
+#reactPop .npunit { text-align: center; font-size: 13px; opacity: .85; margin: 2px 0 6px; }
+#reactPop input[type=range] { width: 100%; min-height: 36px; margin: 4px 0 8px; border-radius: 8px; }
+#reactPop.sheet .nmsg { font-size: 13.5px; margin-bottom: 6px; }
+#reactPop.sheet .npval b { font-size: 24px; } #reactPop.sheet .npval .btn { min-height: 42px; }
+#reactPop input[type=range] { -webkit-appearance: none; appearance: none; height: 16px; border-radius: 8px; background-color: #6a2a24; }
+#reactPop input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; border-radius: 50%; background: #e8c65a; border: 2px solid #111; }
+#reactPop input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border-radius: 50%; background: #e8c65a; border: 2px solid #111; }

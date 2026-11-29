@@ -2507,3 +2507,63 @@ Causa exacta: el único bloqueo es el solape geométrico de peanas reales (>0,01
 
 ### Rendimiento v843v
 Bench de 16 partidas IA contra IA: 181 s (11,3 s/partida) frente a la referencia v843u de 103-110 s para 12 partidas (8,6-9,2 s/partida). La medida se tomó con `pw.js` y `ask_test` ejecutándose a la vez, así que el sobrecoste real (≈ +20-30 %) está sobrestimado. Origen: `losEdge` solo se ejecuta cuando las 7 muestras no ven; la elección de extremo de las bajas usa el decisor autoaprendido (≤ 4 simulaciones por baja con opción).
+
+## v843w
+Tests 209-214 nuevos (2042/2042). `pw.js` errors: []; `ask_test` 0; sin tocar sw.js, sin publicar, sin smoke_all. Capturas en `shots/v843w/`.
+
+| # | Punto | Resultado |
+|---|---|---|
+| 1 | Círculos de mover/marchar | Los alcances salen ahora de `moveLimits` (mismo `mvOf` y mismo factor 2×M / 3×M en Columna que `previewMove`): círculo = «Máx» del motor. Se dibujan completos, sólidos y por encima de las unidades (antes: trazo discontinuo [5,4] bajo el modelo 3D → «faltaban trozos»; marchar usaba `2·M` sin efectos de clima/hechizos). |
+| 2 | ← Anterior / Siguiente → | `pickAck` guarda un historial (`ACKH`) de las ventanas informativas; se relee sin tirar nada. |
+| 3 | Dados sin cierre automático | Se quitó el temporizador de `#dice` (2,6 s): botón OK. Todas las ventanas de aviso/resultado ya exigían OK (`pickAck`, `showNotices`). |
+| 4 | Número base y final | Las tablas de impactar/herir resaltan la celda del libro (SIN modificadores) y dentro de ella muestran `base ➜ final`; debajo, «Número de la tabla (sin modificadores): X · con TODOS los modificadores: Y», con el desglose regla por regla que ya existía. |
+| 5 | Por qué no participa | Botón ⓘ en la ficha y en «No participan»: `phaseWhy` da regla y causa (Core p.136, huida, trabada, ya movió…). |
+| 6 | Trayectoria de carga | Nuevo popup «Trayectoria de la carga» (Core p.128): contacto directo, centro, izquierda o derecha del frente enemigo, solo los que el alcance tirado permite y sin atravesar a nadie (`checkPlacement`). La IA elige con el decisor (askH → aiPick). Lo que queda automático: el giro y el recorrido recto hasta ese punto. |
+| 7 | Armas | La elección de arma muestra, para cada una, ventajas (Fuerza y valor para herir al enemigo concreto, Perforación y su efecto sobre su salvación, ataques extra, estocada) y desventajas (golpea el último, dos manos). |
+| 8 | Dados en cada tirada | Nuevas ventanas «Resultado de impactar» (melee y disparo) y «Resultado: heridas y salvaciones», con los dados reales y ✔/✘ y OK. |
+| 9 | Resumen de combate | El tablero se congela en el estado anterior (`UI.hold`) hasta «Continuar». |
+| 10 | Girar | Causa: en despliegue el botón ⟲/⟳ giraba 15° y cada paso se validaba: cerca del borde de la zona un paso intermedio era inválido y no se podía llegar a 180°. Se añadieron ⟳ 90° y ↻ 180° que validan solo la posición final. Regla: Core p.124 «Turn» (90° = ¼ del Movimiento, 180° = ½) y «Reform» (hasta 180° con todo el Movimiento). 360° no es una maniobra legal: nunca hace falta girar más de 180°. |
+| 11 | Zoom de página | Diferencia: GitHub Pages carga `index.html` con su `<meta viewport>` sin `user-scalable=no`; el artefacto incrusta solo el `<body>` y lo gobierna el anfitrión. Ahora viewport con `maximum-scale=1, user-scalable=no`, `gesturestart/gesturechange/gestureend` bloqueados (iOS ignora user-scalable), `touch-action: manipulation` en la página y `none` en el tablero. |
+| 12 | Calidad al alejar | La resolución dinámica bajaba hasta 0,55 al alejar (más modelos → fotogramas lentos): suelo 0,8. MSAA siempre activo (antes solo PC/Alta). Mipmaps y anisotropía ya existían. |
+| 13 | ¿Disparan los 5? | Correcto: Core p.136 «Normally, only models in the front rank can shoot» y p.137 «We Can't All Shoot!». Unidad de 10 en 5 columnas: 5 tiradores; 5 en una fila: 5; 15: 5 (2.ª y 3.ª fila no); 4: 4; sin línea de visión o alcance, no. Tests 210. |
+| 14 | Puntos | Pestaña «Ejércitos»: panel «Puntos y PV» por bando (PV, puntos iniciales/actuales) y tabla por unidad (inicial, actual, PV que concede al rival, estado). `unitScore`. |
+| 15 | ⓘ de filas | Causa exacta: `ReferenceError: has is not defined` en `showRowsInfo` (main.js usaba `has` sin importarlo). Corregido; reproducido y verificado con Playwright. |
+| 16 | Hechizos por Saber | Auditado: con el Saber elegido, todos los hechizos generados son de ese Saber (firma + tabla) para todos los magos×Saber (test 209), y `loreSet` relee las mismas caras en la tabla del nuevo Saber. No había mezcla. |
+| 17 | Cámara | `viewer()` ya fija la orientación al jugador humano (nunca gira en turno de IA); se añadió `keepInView`: la unidad elegida siempre queda a la vista (solo encuadre). |
+| 18 | Tabletas | `ULTRA` incluye tabletas (mallas completas y texturas `xu_*` a 2048 px; PC mantiene 4096 en las 20 primeras). Sin cambios en `app/hd` (los 433 `xu_*` y 455 `xt_*` ya existen; 751 MB en total, ningún fichero > 100 MB). |
+| 19 | Reparto de ataques | El FAQ Core («Models that are in base contact with different enemy units can choose which to attack… when the model's turn to fight comes») deja la elección a cada modelo. El motor ya preguntaba al elegir el combate (popup, IA con decisor) entre «según contacto» o «todos contra X». Sigue aproximado: la elección es por unidad, no por modelo. Alternativa exacta: asignar modelo a modelo (n modelos contra A y el resto contra B) con un popup numérico. |
+
+**Aproximado / pendiente**: (6) la trayectoria se elige entre 4 puntos de contacto, no punto libre; (19) reparto por unidad; (17) sin comprobación visual en dispositivo real; (12) la mejora de nitidez no se pudo medir en iPhone. Rendimiento: 11,4 s/partida (igual que v843v).
+
+## v843x — cero aproximaciones: reparto de ataques modelo a modelo y trayectoria de carga libre
+
+Tests 215-217 (+ las aserciones vacías de 209 y 214 sustituidas por comprobaciones reales). 2050/2050, `pw.js` `errors: []`, `ask_test` salida 0.
+
+### A. Reparto de los ataques modelo a modelo (Core p.144-147 «Dividing Attacks» / «Fighting On Multiple Fronts»; FAQ Core: cada modelo en contacto con distintas unidades enemigas elige a cuál ataca cuando le toca pelear)
+- Se elimina el reparto previo «por unidad» del paso 1.1. Ahora, en el momento en que la unidad pelea, el motor reparte los ataques **modelo a modelo** con las peanas reales (`fightSlots` / `attackAlloc`, rules.js):
+  - Fila de combate = fila delantera si algún enemigo la toca por el frente, columna de flanco si lo toca por el flanco, última fila si lo toca por detrás; un modelo cuyo contacto sea con un solo enemigo ataca a ese (forzado). Contacto = peanas a ≤ 0,3" (como el resto del motor).
+  - Modelo en la fila de combate sin contacto: 1 ataque contra la unidad enemiga **más cercana** (medida por su peana); si dos están igual de cerca (≤ 0,05"), elige el jugador (Core p.147).
+  - Modelo en contacto con varias unidades: elige cuál ataca y puede dividir sus ataques. Como todo reparto entero entre unidades es realizable dividiendo ataques, la ventana es **numérica**: «¿Cuántos de los N ataques diriges contra X?» (el resto, contra las demás). N cuenta solo los ataques de los modelos que de verdad pueden elegir; los forzados no se preguntan.
+  - Ataques de apoyo (Presión del combate / rango de apoyo): de los modelos de la segunda fila justo detrás de un modelo de la fila de combate delantera, contra la unidad más cercana a ese modelo; sin apoyo contra flancos ni retaguardia (Errata p.145). Errata p.145: solo combaten los modelos a ≤ M del enemigo.
+  - Los ataques extra de reglas/objetos (que el perfil de ataque suma por unidad) se atribuyen a los modelos que combaten en contacto; el ataque extra del campeón y los de su equipo propio son del campeón (si lleva equipo propio, su reparto es una ventana aparte).
+  - Los modelos que no están en un desafío no pueden atacar al personaje solitario retado (FAQ Core p.10): su conjunto de objetivos permitidos se filtra.
+  - El perfil de ataque devuelve ahora el desglose (`fs`: ataques por modelo, filas, apoyos, extras) para no duplicar cuentas.
+- Personajes unidos (Core p.208 «Characters in Combat»): antes se repartía un porcentaje por anchura de peanas (aproximado). Ahora K = ataques de los modelos de la fila de combate **en contacto real** con la peana del personaje, y el jugador decide cuántos de esos K dirige contra él (ventana «Ataques contra el personaje»).
+- IA: cada ventana pasa por `askH` → decisor aprendido (`ask:al…`, `ask:dj…`) con candidatos 0..N (si N > 8, nueve valores repartidos incluidos los extremos); la humana elige cualquier entero.
+- Pruebas: 215 (ventana al pelear, máximo = ataques libres, 0/1/2 cambian exactamente los ataques por unidad y el total se conserva), 216 (dos filas de combate frente + flanco; ataques contra el personaje con contacto real).
+
+### B. Trayectoria de carga libre (Core p.121-130 «Charge Move»)
+- Se elimina el popup de 4 puntos fijos. El jugador elige el **punto de contacto continuo** a lo largo de todo el borde enemigo (desplazamiento −lim…+lim desde el centro, 0,01" de resolución en el deslizador).
+- Validación exacta (`chargeSpan`): un contacto es posible si (1) el recorrido real, max(distancia declarada, recta hasta el contacto), no supera el alcance tirado (los límites de cada zona se afinan por bisección: la zona verde es exacta, test 217); (2) el sitio final es legal (`checkPlacement`: borde delantero en contacto y alineado, sin solapes ni terreno impasable); (3) el camino recto no atraviesa a otra unidad ni terreno, o puede virar para esquivar y le alcanza el movimiento (Core p.131, Contacto accidental). La rueda sigue siendo opcional si impediría completar la carga (Core p.126).
+- Un valor elegido fuera de la zona se ajusta al borde alcanzable más cercano (la interfaz solo deja moverse dentro).
+- La ventana es una hoja inferior que deja ver el mapa (se puede mover y hacer zoom): dibuja el **camino** (flecha de giro + recta) y la **posición final** de la unidad mientras se mueve el deslizador, antes de confirmar. Zona alcanzable en verde, no alcanzable en rojo; botones rápidos: contacto directo, centro, extremos.
+- IA: candidatos dentro de la zona alcanzable (directo, extremos, mitades, centros) y elección con el decisor aprendido.
+- Cargas conjuntas contra el mismo arco (jointOff), tropas de Escaramuza, unidades de un solo modelo y cargas forzadas conservan su colocación propia (la regla las fija).
+
+### Revisión de lo que había quedado aproximado en v843w
+- Punto 17 (cámara): medido en emulación iPhone 14 Pro 393×852: al elegir una unidad lejana queda centrada (197,278 de 393×556).
+- Tests con aserciones vacías (`|| true`, `ok(true…)`) sustituidos por comprobaciones reales.
+- Sigue sin poder medirse en un dispositivo físico: la nitidez al alejar (punto 12) y el rendimiento táctil.
+
+### Límites que siguen
+- Reparto modelo a modelo no aplica a unidades de edificio/guarnición (≥120 modelos), Lanza (FoF) ni Banda variopinta (equipo por posición): conservan el reparto por unidad. Los ataques extra de reglas de unidad se atribuyen a modelos en contacto (el libro no localiza el modelo).

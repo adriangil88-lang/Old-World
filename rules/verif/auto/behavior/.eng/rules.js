@@ -205,7 +205,20 @@ function rollSite(s, id, dice, th) {
   if (pr) { const pk = peekRollOff(s), lw = pk.win === 0 ? 1 : 0; aft = { title: `Resultado: despliega primero el ${pName(s, lw)}`, msg: `${pk.L.map(([a, b]) => `${pName(s, 0)} saca ${a} y ${pName(s, 1)} saca ${b}${a === b ? ' (empate: se repite)' : ''}`).join('. ')}.\nPierde la tirada el ${pName(s, lw)}, que coloca la primera unidad (Core p.308); después alternáis.`, tbls: [] }; }
   ackNeed(s, [0, 1], 'g:' + id, 'Tirada de dados: ' + lab, lab + ' — va a tirar ' + dl + '. ' + txt + (pr ? ' Se tiran los dos dados seguidos con este único aviso; el resultado se muestra en esta misma ventana.' : ''), tbls, true, aft ? { after: aft, okLabel: 'Tirar los dados' } : null);
 }
-let rzD6 = (s, id, th) => { if (s.askMode?.ack) rollSite(s, id, 'D6', th); return r6(s); };
+// v843w: registro de los dados reales tirados (solo con avisos activos) para mostrarlos en una ventana de RESULTADO con OK tras cada tanda (impactar / herir / salvar)
+let RDICE = [];
+let rzD6 = (s, id, th) => { if (s.askMode?.ack) rollSite(s, id, 'D6', th); const v = r6(s); if (s.askMode?.ack) { RDICE.push([id, v]); if (RDICE.length > 4000) RDICE = RDICE.slice(-1000); } return v; };
+// groups: [rótulo, regex del sitio, valor necesario | null, tipo]; muestra cada dado con ✔/✘
+function ackDiceRes(s, ps, key, title, msg, groups, from, extra) {
+  if (!s?.askMode?.ack) return;
+  const rolls = RDICE.slice(from), rows = [];
+  for (const [lab, re, need, kind] of groups) {
+    const d = rolls.filter(([id]) => re.test(id)).map(([, v]) => v); if (!d.length) continue;
+    rows.push([`${lab}${need ? ` (necesitas ${need}+)` : ''}: ${d.length} dado${d.length > 1 ? 's' : ''}`, d.map((v) => need ? `${v}${v !== 1 && (v >= need || (kind === 'hit' && v === 6)) ? '✔' : '✘'}` : String(v)).join('  ')]);
+  }
+  if (!rows.length) return;
+  ackT(s, ps, key + ':' + (s.drN = (s.drN || 0) + 1), title, msg, [tbKV('Dados lanzados', rows, -1, null, '✔ = supera el valor necesario; ✘ = falla (un 1 natural siempre falla). Estos son los dados reales de la tirada.'), ...(extra || [])]);
+}
 let rzD3 = (s, id, th) => { if (s.askMode?.ack) rollSite(s, id, 'D3', th); return r3(s); };
 let rzD2 = (s, id, th) => { if (s.askMode?.ack) rollSite(s, id, '2D6', th); return r2(s); };
 let rzD3b = (s, id) => { if (s.askMode?.ack) rollSite(s, id, '3D6 (se descarta el menor)'); return roll3Best(s); };
@@ -475,7 +488,7 @@ let LG = { blood: { impetuous: ['bm_doombull', 'bm_gorebull', 'bm_minotaurs', 'b
 let stDark = (u) => (u.allyList ?? CUR?.lists?.[u.owner]) === 'heralds' && (['lightCav', 'heavyCav', 'lightChar', 'heavyChar'].includes(D(u).tt) || (D(u).tt === 'char' && !!D(u).mount && !D(u).sr.some((x) => ['large', 'flyer', 'monster'].includes(x)))); // tipo de tropa caballería o carro (no caballería monstruosa; sí personajes sobre corcel o carro); Corceles de la Oscuridad (Heraldos)
 let regPsy = (u, r) => { if (!CUR || !(r === 'frenzy' || r === 'immunePsy' || r === 'stubborn' || r.startsWith('hatred'))) return false; const g = CUR.units.find((x) => x.id === u.detOf && x.models > 0 && !x.fleeing && unitDist(x, u) <= 3); return !!g && has0(g, r); }; // Psicología regimental: Frenesí, Odio, Inmune a psicología y Tozudez se confieren a los destacamentos a 3"
 let has_ = (u, r) => (r === 'unbreakable' && u.clash) ? true : (r === 'unbreakable' && ['emp_lector', 'emp_priest'].includes(u.type) && u.hostId && CUR?.units.some((h) => h.id === u.hostId && h.type === 'flagellants')) ? true : ((r === 'swiftstride') && (u.fx?.some((f) => f.k === 'quake') || CUR?.weather === 1)) ? false : (u.detOf && !u.wtOf && regPsy(u, r)) ? true : (r === 'flyer' && CUR?.cmdFx?.noFly !== undefined && CUR.cmdFx.noFly !== u.owner) ? false : (CUR && LG[(u.allyList ?? CUR.lists?.[u.owner])]?.[r]?.includes(u.type)) ? true : (r === 'finestHorses' && stDark(u)) ? true : (r === 'immunePsy' && nulnGuns(u)) ? true : ((r === 'frenzy' || r === 'hatred') && fx(u, 'lust')) ? true : (r === 'mtCover' && fx(u, 'hatchet')) ? true : (r === 'frenzy' && fx(u, 'lmkz')) ? true : (r === 'stubborn' && fx(u, 'lmks')) ? true : (r === 'stupidity' && fx(u, 'stupid')) ? true : (r === 'flammable' && fx(u, 'trollFlam')) ? true : (r === 'frenzy' && fx(u, 'brewF')) ? true : (r === 'fear' && (fx(u, 'apoF') || fx(u, 'bellFear'))) ? true : (r === 'immunePsy' && fx(u, 'bellIP')) ? true : (r === 'furiousCharge' && fx(u, 'primR')) ? true : (r === 'terror' && fx(u, 'apoF')?.t) ? true : (r === 'impetuous' && CUR && u.phantTag && phantasmNear(CUR, u)) ? true : (r === 'blessings' && u.rescue && CUR?.scn === 'matorea') ? true : (r === 'impetuous' && CUR?.scn === 'prophet' && u.owner === 0 && u.models > 0) ? true : (r === 'impetuous' && CUR?.scn === 'chalons' && u.owner === 1 && u.models > 0) ? true : has1(u, r);
-let has = (u, r) => { let v = has_(u, r); if (globalThis.__MUTR === r) return false; if (!v && r === 'stubborn' && !u.hadBreak && (u.joined || []).some((j) => j.models > 0 && D(j).sr.includes('tileanStoic'))) v = true; /* Estoicismo tileano */ if (v && r === 'impetuous' && [u, ...(u.joined || [])].some((m) => (m.items || []).some((i) => ITEMS[i]?.noImp))) v = false; if (v && globalThis.__hc) globalThis.__hc[r] = (globalThis.__hc[r] || 0) + 1; return v; };
+export let has = (u, r) => { let v = has_(u, r); if (globalThis.__MUTR === r) return false; if (!v && r === 'stubborn' && !u.hadBreak && (u.joined || []).some((j) => j.models > 0 && D(j).sr.includes('tileanStoic'))) v = true; /* Estoicismo tileano */ if (v && r === 'impetuous' && [u, ...(u.joined || [])].some((m) => (m.items || []).some((i) => ITEMS[i]?.noImp))) v = false; if (v && globalThis.__hc) globalThis.__hc[r] = (globalThis.__hc[r] || 0) + 1; return v; };
 let phantasmNear = (s, u) => u.models > 0 && (s.vortex || []).some((v) => v.owner !== u.owner && SPELLS[v.spell]?.effect === 'phantasm' && pointPolyDist({ x: v.x, y: v.y }, corners(u)) - 1.5 <= 12); // 12" desde el borde de la plantilla de 3" (radio 1,5")
 let has1 = (u, r) => r === 'frenzy' ? !!u.bfz || has0(u, r) && (!u.frenzyLost || !!u.brage || !!fx(u, 'hornF') /* Cuerno de la Cacería: también si la había perdido */ || !!fx(u, 'drunkFrenzy') || itemsOf(u).some((i) => i.noFrenzyLoss) || (u.joined || []).some((j) => j.models > 0 && itemsOf(j).some((i) => i.noFrenzyLoss)) || has0(u, 'witchbrew') || (u.joined || []).some((j) => j.models > 0 && has0(j, 'witchbrew'))) : (r === 'terror' && !!u.axeTerror) || has0(u, r); // Frenesí (Core): se pierde al perder una ronda de combate // Hacha de los Hombres: Terror tras matar a un personaje en desafío
 let LUMB = ['heavyChar', 'monCreature', 'behemoth']; // Lumbering (Core p.195): carros pesados, criaturas monstruosas y behemoths
@@ -2102,6 +2115,8 @@ function inDifficult(s, p) { return s.terrain.some((t) => (t.kind === 'forest' |
 // Separación máxima entre modelos de una unidad en formación de escaramuza (Core p.184: 1"; Formación Extendida: 3")
 export let spMaxOf = (u) => { const sr = D(u).sr; return !sr.includes('skirmish') ? 0 : sr.includes('extendedFormation') ? 3 : sr.includes('dispersedFormation') ? 2 : 1; };
 export let clampSp = (u, v) => Math.max(0, Math.min(spMaxOf(u), Math.round((+v || 0) * 4) / 4));
+// v843w: alcances REALES de mover y marchar (los mismos que usa previewMove: M con efectos de clima/hechizos/objetos; marcha = 2×M, 3×M en Columna de marcha) para dibujar los círculos del mapa
+export function moveLimits(s, u) { const o = CUR; CUR = s; try { const m = mvOf(u), mk = has(u, 'noMarch') || D(u).cat === 'mach' ? 0 : m * (isColumn(u) ? 3 : 2); return { move: m, march: mk }; } finally { CUR = o; } }
 export let isColumn = (u) => { const d = D(u); if (!['inf', 'cav'].includes(d.cat) || has(u, 'skirmish') || u.models <= 1 || (u.lance && u.models >= 3)) return false; const dm = dims(u); if (has(u, 'phalanxM') && has(u, 'closeOrder') && dm.files >= (d.minRank || 5)) return false; /* Falange: cuenta como en Orden de combate aunque sea más profunda que ancha */ return dm.ranks > dm.files; };
 export function rankBonus(u) {
   const d = D(u);
@@ -2765,6 +2780,7 @@ function woundAndSave0(s, def, hits, S, ap, { fixNeed = 0, alwaysW = 0, pav = fa
   const wardSrc = WRL; WRL = null; const rgSrc = s?.askMode?.ack ? [['Regeneración del perfil de la unidad', dd.regen || 0], ['Hechizo de regeneración', fx(def, 'regen')?.v || 0], ...dIt.map((i) => [i.name || 'Objeto', i.regen || 0]), ...bannersOf(def).map((b) => [b.name || 'Estandarte', b.regen || 0])].filter((r) => r[1] > 0 && r[1] < 7).map((r) => [r[0], r[1] + '+']).concat(rg0 > 0 && rg0 < 7 && rgA < rg0 ? [['Mejora de +1 (Escultor de piedra / Estandarte de Drakenhof)', rgA + '+']] : [], famil && (ward > 0 || rgA > 0) ? [['Familiar Demoníaco del enemigo (−1 a salvaciones especiales y regeneración, mín. 6+)', '−1']] : []) : null;
   const cleaveT = cleaveAll || cleave && (['regInf', 'heavyInf', 'lightCav', 'heavyCav', 'warBeasts'].includes(dd.tt) || (dd.cat === 'char' && dd.tt === 'char' && (!dd.mount || !(dd.sr || []).includes('large')))); // personaje a pie (infantería regular) o montado en caballería (ligera/pesada); no sobre monstruos grandes
   if (hits > 0 && (auto || need <= 6) && s?.askMode?.ack) ackWound(s, def, hits, S, ap, need, Tn, { wardSrc, rgSrc, tmods, smods, Tb: vsI ? dd.I : mCrew && dd.crewT ? dd.crewT : dd.T, auto, kbp: dIt0.some((i) => i.kbParry), wo: dIt0.some((i) => i.wardOnce), dry: has(def, 'dryDust') && flaming, vsI, noArmour, noWard, noRegen, svD, lion: ranged && !magical && has(def, 'lionCloak'), rustT, ward, rg, famil, ranged, magical, spellDmg, flaming, wnd, fixNeed });
+  const R0W = RDICE.length; let tSvLast = null;
   for (let i = 0; i < hits; i++) {
     if (need > 6) break;
     let r = rzD6(s, 'woundAndSave0:1');
@@ -2788,7 +2804,7 @@ function woundAndSave0(s, def, hits, S, ap, { fixNeed = 0, alwaysW = 0, pav = fa
     const cl = cleaveT && r === 6 && !auto;
     const svX = ranged && !magical && has(def, 'lionCloak') && svD <= 7 ? Math.max(2, Math.min(svD, 7) - 1) : svD; // Capa de león: +1 contra disparos no mágicos
     if (!noArmour && !killing && !cl && svX < 7) {
-      const t = Math.max(2, svX) + myAp + rustT;
+      const t = Math.max(2, svX) + myAp + rustT; tSvLast = t;
       const roll = () => { let x = rzD6(s, 'woundAndSave0:11'); if (x === 1 && rr1sv) x = rzD6(s, 'woundAndSave0:12'); else if (x === 6 && fx(def, 'morkCurse')) x = rzD6(s, 'woundAndSave0:13'); return x !== 1 && x >= t; };
       if (t <= 6) {
         saved = roll(); if (saved && rrSv) saved = roll(); // Segadora de Daith: repite las salvaciones superadas
@@ -2824,6 +2840,7 @@ function woundAndSave0(s, def, hits, S, ap, { fixNeed = 0, alwaysW = 0, pav = fa
     if (pool <= 0) break;
     through += Math.min(x, ((pool - 1) % pW) + 1);
   }
+  if (s?.askMode?.ack && !auto && hits > 0) { const nSv = wCnt - (ordK.length + ordM.length + ordS.length); ackDiceRes(s, [...new Set([def.owner, (WCTX?.att || def).owner])], 'wr:' + def.id, `Resultado: heridas y salvaciones contra ${def.name}`, `${hits} impacto${hits > 1 ? 's' : ''} → ${wCnt} herida${wCnt !== 1 ? 's' : ''} causada${wCnt !== 1 ? 's' : ''} → ${nSv} salvada${nSv !== 1 ? 's' : ''} → ${nSv < wCnt ? wCnt - nSv : 0} sin salvar (${Math.min(def.wounds, through)} Herida${through !== 1 ? 's' : ''} perdida${through !== 1 ? 's' : ''}).`, [['Dados para herir', /^woundAndSave0:[1-9]$/, need, 'wound'], ['Salvaciones (armadura)', /^woundAndSave0:1[123]$/, tSvLast, 'save'], ['Salvación especial / anulación', /^woundAndSave0:1[45]$/, null]], R0W); }
   WSLAST = { n: hits, w: wCnt, sv: wCnt - (ordK.length + ordM.length + ordS.length), need }; if (WSA) { WSA.n += hits; WSA.w += wCnt; WSA.sv += WSLAST.sv; WSA.need = need; }
   return { through, regen: regenSaved };
 }
@@ -4231,6 +4248,7 @@ function resolveShot0(s, u, target, ev, { standShoot = false } = {}) {
     let asyUsed = false, asyHurt = 0; HR1 = 0;
     const midB = u.champ && (u.opts?.includes('ms') || d.champBS) && !(arrow === 'swift'); // Alférez (HP 5) o campeón con HP superior (Tirador / Capitán de Jinetes)
     ackShoot(s, u, target, r.bs ?? d.BS, need, shotsN, mods, standShoot, { dist, range: r.range, shooters, per: typeof r.shots === 'string' ? null : r.shots, extraRk });
+    const R0S = RDICE.length;
     for (let i = 0; i < shotsN; i++) {
       const nd0 = need; if (midB && i === 0) need = Math.max(2, need - 1); // Alférez (campeón con Puntería 5): su disparo tiene +1 a impactar
       if (hitRoll(s, need, rer, mist) || (eyeM && hitRoll(s, need, rer, mist)) || ((r.bs ?? d.BS) >= 6 && (r.bs ?? d.BS) <= 10 && rzD6(s, 'resolveShot0:21') >= 12 - (r.bs ?? d.BS)) || (midB && i === 0 && d.champBS && (r.bs ?? d.BS) < 6 && (r.bs ?? d.BS) + 1 >= 6 && rzD6(s, 'resolveShot0:22') >= 12 - ((r.bs ?? d.BS) + 1))) { if ((crystalUse(s, target) || glitterUse(s, target)) && !hitRoll(s, need, rer, mist)) { logE(ev, 'Bola de Cristal: el impacto contra el personaje se repite y falla', { k: 'hold', id: target.id, owner: target.owner }); } else hits++; } // HP 6+: repite fallos (Core p.139)
@@ -4246,6 +4264,7 @@ function resolveShot0(s, u, target, ev, { standShoot = false } = {}) {
       else { const ne = ar === 'true' ? Math.max(2, need - penTrue) : need; if (hitRoll(s, ne, rer, mist)) eh = 1; if (ar === 'true') { hits += eh; enchTxt = ', Flechas certeras en un disparo'; } else enchTxt = `, ${ARROWS[ar]?.name || ar} en un disparo`; }
       if (eh && ar !== 'true') { const ap1 = (r.ap || 0) + (ar === 'bodkin' ? 2 : 0), w1 = { ...wopts, flaming: ar === 'moon' || wopts.flaming, magical: ar === 'moon' || wopts.magical, noArmour: !!r.noArmour }; const r6 = ar === 'hag' && rnd(s) < 1 / Math.max(1, 7 - Math.min(6, need)); enchW = woundAndSave(s, target, 1, r.s, ap1, r6 ? { ...w1, wmod: 2 } : w1).through; hits += 0; }
     }
+    ackDiceRes(s, [u.owner, target.owner], 'sr:' + u.id + ':' + target.id, `Resultado de impactar (disparo): ${u.name} contra ${target.name}`, `${shotsN} disparo${shotsN !== 1 ? 's' : ''} → ${hits} impacto${hits !== 1 ? 's' : ''}.`, [['Dados para impactar', /^(hitRoll|resolveShot0):/, need, 'hit']], R0S);
     if (r.hitD3 && hits > 0) { let h2 = 0; for (let k = 0; k < hits; k++) h2 += rzD3(s, 'resolveShot0:23'); logE(ev, `${u.name}: pistola de remaches — ${hits} impacto(s) → ${h2} impactos`, { k: 'hold', id: u.id, owner: u.owner }); hits = h2; } // Pistola de remaches: cada impacto causa D3 impactos
     if (HR1 > 0 && fx(u, 'mirror')) { const nm = HR1, rm = woundAndSave(s, u, nm, 3, 1, { magical: true }); applyWounds(u, rm.through); logE(ev, `Espejo Maldito: ${nm} 1 naturales al disparar → ${u.name} sufre ${rm.through} heridas`, { k: 'hit', id: u.id, owner: u.owner }); if (u.models <= 0) { destroy(s, u, ev); return; } }
     if (HR1 > 0 && r.nat1) { // 1 natural al impactar: otra tirada; con 1 el arma falla (Jezzail: muere un tirador; Globo de Viento Envenenado: D3 impactos al propio tirador)
@@ -4800,7 +4819,7 @@ function jointCharges(s, list) { // list: [{ cu, ct }]
     for (const b of blocks) { let x0 = b.c - b.w / 2; for (const it of b.its) { it.x.cu.jointOff = x0 + it.w / 2; x0 += it.w; } }
   }
 }
-function placeCharge(s, c, t) {
+function placeCharge(s, c, t, offX = null) {
   const cs = Math.cos(t.face), sn = Math.sin(t.face);
   const dx = c.x - t.x, dy = c.y - t.y;
   const fwd = dx * cs + dy * sn, lat = -dx * sn + dy * cs;
@@ -4816,7 +4835,33 @@ function placeCharge(s, c, t) {
   const lim = Math.max(0, ht + C.w / 2 - 1);
   off = Math.max(-lim, Math.min(lim, off));
   if (c.jointOff != null) off = Math.max(-lim, Math.min(lim, c.jointOff)); // Core p.130: cargas simultáneas contra el mismo arco (reparto conjunto del frente)
+  if (offX != null && offX !== 'lim') off = Math.max(-lim, Math.min(lim, +offX)); // v843w: trayectoria elegida por el jugador (punto de contacto a lo largo del frente enemigo)
+  if (offX === 'lim') return { lim, tg, ht, base: off };
   return { x: t.x + n.x * (hn + C.d / 2 + 0.03) + tg.x * off, y: t.y + n.y * (hn + C.d / 2 + 0.03) + tg.y * off, face };
+}
+
+// v843x — TRAYECTORIA DE LA CARGA LIBRE (Core p.121-130 «Charge Move»: giro de carga + recorrido en línea recta; la distancia no puede superar el alcance tirado; no se atraviesa a otra unidad; el borde delantero queda en contacto y alineado con el borde enemigo).
+// El jugador elige el PUNTO DE CONTACTO a lo largo de todo el borde enemigo (continuo, no cuatro posiciones): offset o ∈ [−lim, +lim] desde el centro del borde. La carga es posible en o si (1) el recorrido real, max(distancia declarada, recta hasta el contacto) [+ rueda si no es opcional], no supera el alcance; (2) el sitio final es legal (checkPlacement); (3) el recorrido recto desde donde está no atraviesa a otra unidad ni terreno impasable.
+export function chargeSpan(s, u, t, dist, total) {
+  const o0 = CUR; CUR = s;
+  try {
+    const pi = placeCharge(s, u, t, 'lim'), lim = pi.lim; if (!(lim > 0.05) || u.jointOff != null) return null;
+    const wheelOf = (p) => Math.abs(angDiff(p.face, u.face)) * dims(u).w / 2;
+    const blockedAt = (p, off) => { const N = Math.max(2, Math.ceil(Math.hypot(p.x - u.x, p.y - u.y) / 0.75)), tx = -Math.sin(p.face), ty = Math.cos(p.face); for (let k = 1; k < N; k++) { const f = k / N, w = off * Math.sin(Math.PI * f), q = { x: u.x + (p.x - u.x) * f + tx * w, y: u.y + (p.y - u.y) * f + ty * w, face: lerpFace(u.face, p.face, f) }; if (checkPlacement(s, u, q, { ignore: [t.id], enemyGap: 0 }) && unitDist({ ...u, ...q }, t) > 0.6) return true; } return false; };
+    const ok = (o) => { const p = placeCharge(s, u, t, o), L = Math.hypot(p.x - u.x, p.y - u.y); if (Math.max(dist, L) > total + 1e-6) return false; if (checkPlacement(s, u, { x: p.x, y: p.y, face: p.face, files: u.files }, { ignore: [t.id], enemyGap: 0 })) return false;
+      if (!blockedAt(p, 0)) return true; // camino recto libre; si no, Contacto accidental / obstáculo (Core p.131): la unidad debe virar para esquivar si puede y le alcanza el movimiento
+      const w = wheelOf(p), need = Math.max(dist, L) + (w > 0.3 ? w : 0); for (const off of [0.5, -0.5, 1, -1, 1.5, -1.5, 2, -2, 3, -3, 4, -4, 6, -6]) if (!blockedAt(p, off) && need + Math.PI * Math.PI * off * off / (4 * Math.max(L, 1)) <= total + 1e-6) return true; return false; };
+    const n = Math.max(8, Math.ceil(2 * lim / 0.25)), xs = Array.from({ length: n + 1 }, (_, j) => -lim + 2 * lim * j / n), fl = xs.map(ok), ivs = [];
+    const edge = (a, b) => { let lo = a, hi = b; const okA = ok(a); for (let k = 0; k < 14; k++) { const m = (lo + hi) / 2; if (ok(m) === okA) lo = m; else hi = m; } return okA ? lo : hi; }; // a: extremo que cumple; devuelve el límite exacto
+    for (let j = 0; j <= n; j++) { if (!fl[j]) continue; let k = j; while (k + 1 <= n && fl[k + 1]) k++; const a = j === 0 ? xs[0] : edge(xs[j], xs[j - 1]), b = k === n ? xs[n] : edge(xs[k], xs[k + 1]); ivs.push([Math.min(a, b), Math.max(a, b)]); j = k; }
+    return ivs.length ? { lim, ivs, od: pi.base } : null;
+  } finally { CUR = o0; }
+}
+export let chargeSnap = (sp, o) => { let best = null, bd = 1e9; for (const [a, b] of sp.ivs) { const c = Math.max(a, Math.min(b, o)), d = Math.abs(c - o); if (d < bd) { bd = d; best = c; } } return best; };
+// vista previa para la interfaz: dónde queda la unidad y por dónde pasa (misma geometría que la carga real)
+export function chargePreview(s, uid, tid, o) {
+  const u = s.units.find((x) => x.id === uid), t = s.units.find((x) => x.id === tid); if (!u || !t) return null;
+  const p = placeCharge(s, u, t, o); return { from: { x: u.x, y: u.y, face: u.face }, to: p, len: Math.hypot(p.x - u.x, p.y - u.y), wheel: Math.abs(angDiff(p.face, u.face)) * dims(u).w / 2, uid, tid };
 }
 
 let fearLd = (s, u, src) => { const b0 = psyLd(s, u), da = src && darkAura(src) ? 1 : 0, b = b0 - da; /* Core p.274 Aura oscura: -1 Ld por el Miedo/Terror que causa quien ocupa unas ruinas oscuras */ if (LASTLD && LASTLD.id === u.id && da) LASTLD.rows.push(['Aura oscura de las ruinas (Core p.274)', -da]); if (bannersOf(u).some((x) => x.godsBan)) return b; const maj = s.units.some((h) => h.owner !== u.owner && h.models > 0 && !h.fleeing && [h, ...joinedLive(h)].some((m) => (m.items || []).includes('dark_majesty') && cmdIn(h, u, m))); if (maj && LASTLD && LASTLD.id === u.id) LASTLD.rows.push(['Majestad Oscura enemiga', -1]); return maj ? Math.max(2, b - 1) : b; }; // Majestad Oscura: −1 Ld a los chequeos de Miedo y Terror
@@ -4910,6 +4955,20 @@ function chargeImpacts(s, u, t, dist, ev, riderPass = false) { // riderPass: FAQ
 
 // doCharge se ejecuta de una vez; doChargeG es un generador que cede el control tras resolver las reacciones (Core p.117-121: todas las reacciones antes de mover ninguna carga)
 function doCharge(s, u, t, ev, forced = false, opts = {}) { const g = doChargeG(s, u, t, ev, forced, opts); let r; do { r = g.next(); } while (!r.done); return r.value; }
+// v843w: ventajas e inconvenientes de un arma de combate frente al enemigo concreto (Fuerza, Perforación, Ataques, orden de golpe, reglas del arma)
+function wpnPros(d0, w, name, e) {
+  w = w || {}; const S = Math.min(10, d0.S + (w.sb || 0)), ap = (w.ap || 0) + (w.ab || 0), T = D(e).T, need = woundNeed(S, T), sv = svOf(e), svAp = sv > 0 ? Math.min(7, sv + ap) : 0;
+  const pro = [], con = [];
+  pro.push(`Fuerza ${S}${w.sb ? ` (${d0.S} ${w.sb > 0 ? '+' : '−'} ${Math.abs(w.sb)})` : ''}: hiere a ${e.name} (Resistencia ${T}) con ${need > 6 ? 'imposible' : need + '+'}`);
+  if (ap) pro.push(`Perforación de armadura ${ap}: su salvación pasa de ${sv > 0 ? sv + '+' : 'ninguna'} a ${sv > 0 ? (svAp > 6 ? 'ninguna' : svAp + '+') : 'ninguna'}`);
+  if (w.apCharge) pro.push(`+${w.apCharge} de Perforación el turno que carga`);
+  if (w.extra) pro.push(`+${w.extra} Ataque${w.extra > 1 ? 's' : ''} adicional${w.extra > 1 ? 'es' : ''} (arma de mano adicional)`);
+  if (w.thrust) pro.push('Estocada: los modelos de la segunda fila también atacan (arma de apoyo)');
+  if (w.last) con.push('Golpea el último en cada ronda (Core: Arma a dos manos / pesada): pierde la iniciativa de su perfil');
+  if (w.twoHands) con.push('Ocupa las dos manos: no puede combinarse con escudo ni con un arma adicional');
+  if (!pro.length) pro.push('Sin bonificadores: ataques y Fuerza del perfil');
+  return `${name}\n  Ventajas: ${pro.join('; ')}.\n  Desventajas: ${con.length ? con.join('; ') : 'ninguna en este combate'}.`;
+}
 function* doChargeG(s, u, t, ev, forced = false, opts = {}) {
   const d = D(u);
   if (SCENARIOS[s.scn]?.surprise && s.turn === 1 && !opts.redirected && !opts.surpriseOK) { // Batalla sorpresa: en la ronda 1 declarar una carga exige superar un chequeo de Liderazgo; si falla, no cuenta como declarada
@@ -5103,6 +5162,18 @@ function* doChargeG(s, u, t, ev, forced = false, opts = {}) {
   const from = { x: u.x, y: u.y, face: u.face };
   // Movimiento de carga (Core p.122-129): la distancia es el recorrido real (avance + rueda) y el camino debe estar libre
   let pos = placeCharge(s, u, t);
+  // v843w (Core p.128 «Charge Move»: lo que la regla deja libre lo elige el jugador): el PUNTO DE CONTACTO a lo largo del borde enemigo. Se ofrecen solo los contactos que el alcance de carga tirado permite
+  // (recorrido real = avance + rueda, con el mismo cálculo de abajo); contacto directo = el de la línea recta desde la posición actual (por defecto). La IA elige con su decisor aprendido (askH → aiPick).
+  if (!colFail && !forced && !opts.noPath && !u.hostId && !has(u, 'skirmish') && u.models > 1) {
+    const sp = chargeSpan(s, u, t, dist, total);
+    if (sp && (sp.ivs.length > 1 || sp.ivs[0][1] - sp.ivs[0][0] > 0.05)) {
+      const od = chargeSnap(sp, sp.od), f2 = (x) => (Math.round(x * 100) / 100).toFixed(2), cv = [od];
+      for (const [a, b] of sp.ivs) for (const x of [a, (a + b) / 2, b]) if (!cv.some((y) => Math.abs(y - x) < 0.15)) cv.push(x);
+      const lab = (x) => (Math.abs(x - od) < 0.01 ? 'Contacto directo (el de la línea recta)' : x < -sp.lim * 0.66 ? 'Contacto por un extremo del frente enemigo (izquierda)' : x > sp.lim * 0.66 ? 'Contacto por un extremo del frente enemigo (derecha)' : Math.abs(x) < sp.lim * 0.2 ? 'Contacto por el centro del frente enemigo' : x < 0 ? 'Contacto desplazado a la izquierda' : 'Contacto desplazado a la derecha') + ` (${f2(x)}")`;
+      const pick = askH(s, u.owner, 'chpath' + u.id + ':' + t.id, 'Trayectoria de la carga', `${u.name} carga contra ${t.name}: alcance ${total}" (Core p.128). Elige el punto de contacto en el borde enemigo; el camino (giro + recta) se dibuja en el mapa.`, cv.map((x) => [f2(x), lab(x)]), f2(od), { num: { min: sp.ivs[0][0], max: sp.ivs[sp.ivs.length - 1][1], step: 0.05, value: od, ivs: sp.ivs, unit: '" a lo largo del frente enemigo (0 = centro)', pv: { kind: 'charge', uid: u.id, tid: t.id } } });
+      const o = chargeSnap(sp, Number.isFinite(+pick) ? +pick : od); pos = placeCharge(s, u, t, o);
+    }
+  }
   const wheel = Math.abs(angDiff(pos.face, u.face)) * dims(u).w / 2;
   const need = Math.max(dist, Math.hypot(pos.x - u.x, pos.y - u.y) - dims(u).d / 2 * 0 + 0) + (wheel > 0.3 ? wheel : 0);
   let ok = !colFail && need <= total + 1e-6;
@@ -6249,7 +6320,7 @@ function effI(u, foes) {
 
 // ataques de `u` contra `e` en un paso de Iniciativa -> nº de impactos, S, AP...
 // Runa Maestra de Vacilación: el enemigo que carga al frente no cuenta como haber cargado (armas y reglas especiales)
-function attackProfile(u, e) {
+export function attackProfile(u, e) {
   if (u.chargeOK && e && u.chargeTarget === e.id && u.chargeSide === 'front' && bannersOf(e).some((b) => b.hesit)) { u.chargeOK = false; u.hesitNow = true; try { return attackProfile0(u, e); } finally { u.chargeOK = true; u.hesitNow = false; } }
   return attackProfile0(u, e);
 }
@@ -6325,14 +6396,14 @@ function attackProfile0(u, e) {
     mgC = { con: fi.slice(0, inC), oth: fi.slice(inC, Math.max(inC, rmEff)), sup: front ? [...Array(Math.max(0, Math.min(F, u.models - F))).keys()].map((q) => F + q).filter((i) => !fr.includes(i)) : [] };
   }
   if (d.xA) atk += mgC && d.xAo ? mgC.con.filter((i) => d.xAo.includes(u.mgP[i])).length : Math.round(inC * Math.min(1, (mgOf(u) && d.xAo ? d.xAo.reduce((t, k) => t + (u.mg[k] || 0), 0) : d.xA) / Math.max(1, u.models))); // Variopinto: Ataque adicional de los modelos con arma de mano adicional / puño de hierro (v829: los que están en contacto)
-  const atkPre = atk;
+  const atkPre = atk; let g1 = 0, g2 = 0; // v843x: ataques de apoyo (Presión del combate / rango de apoyo) por separado, para el reparto modelo a modelo
   // Presión del combate (FAQ 1.5.2, p.190): la infantería regular/pesada en Orden de combate (salvo el turno en que carga) tiene una segunda fila que también lucha
-  if (e && front && !bldFight && ['regInf', 'heavyInf'].includes(d.tt) && !u.chargeOK && !u.hesitNow && !d.spear && !d.melee?.thrust && !has(u, 'skirmish') && (mixed ? supN > 0 : u.models > rankModels)) atk += Math.min(inC, mixed ? supN : Math.min(u.models - rankModels, dm.files)) * a;
+  if (e && front && !bldFight && ['regInf', 'heavyInf'].includes(d.tt) && !u.chargeOK && !u.hesitNow && !d.spear && !d.melee?.thrust && !has(u, 'skirmish') && (mixed ? supN > 0 : u.models > rankModels)) { g1 = Math.min(inC, mixed ? supN : Math.min(u.models - rankModels, dm.files)) * a; atk += g1; }
   // Furia del sapo (Ripperdáctilos): contra una unidad enemiga con marcador de sapo de su bando, +1 Ataque (solo la montura) y repetir 1 al impactar
   let toadNow = false;
   if (e && has(u, 'toadRage') && (e.toadMk || []).includes(u.owner)) { toadNow = true; atk += rmEff; }
   // rango de apoyo
-  if ((!e || sideOfS(e, u) === 'front') /* Errata p.145: sin ataques de apoyo contra el flanco o la retaguardia enemigos */ && (front || (has(u, 'martial') && (d.melee?.thrust || d.melee?.dread))) && (d.melee?.thrust || (d.spear && !u.chargeOK) || (d.melee?.thrown && u.chargeOK) || ((has(u, 'extraRank') || fx(u, 'furyB')?.turn === (CUR ? turnKey(CUR) : '')) && !u.chargeOK)) && !(d.melee?.thrust && u.chargeOK)) atk += Math.max(0, supN - Math.max(0, fl - rankModels));
+  if ((!e || sideOfS(e, u) === 'front') /* Errata p.145: sin ataques de apoyo contra el flanco o la retaguardia enemigos */ && (front || (has(u, 'martial') && (d.melee?.thrust || d.melee?.dread))) && (d.melee?.thrust || (d.spear && !u.chargeOK) || (d.melee?.thrown && u.chargeOK) || ((has(u, 'extraRank') || fx(u, 'furyB')?.turn === (CUR ? turnKey(CUR) : '')) && !u.chargeOK)) && !(d.melee?.thrust && u.chargeOK)) { g2 = Math.max(0, supN - Math.max(0, fl - rankModels)); atk += g2; }
   if (mgC) { // v829: peso de cada grupo de equipo en los Ataques: en contacto a (+1 con arma de mano adicional / puño de hierro), resto de la fila de combate 1, fila de apoyo / Presión del combate: su parte de esos Ataques
     const W = {}, add = (k, v) => { W[k] = (W[k] || 0) + v; }, sA = Math.max(0, atk - atkPre - (toadNow ? rmEff : 0));
     for (const i of mgC.con) add(u.mgP[i], a + (d.xAo?.includes(u.mgP[i]) ? 1 : 0)); for (const i of mgC.oth) add(u.mgP[i], 1);
@@ -6480,7 +6551,7 @@ function attackProfile0(u, e) {
   const vialNow = !!CUR && u.vialK === turnKey(CUR);
   if (d.melee?.maw && !d.melee.maw.slot && has(u, 'poisoned') && !poisonSkip) poisonSkip = u.models; // Fauces rancias (1 ataque por modelo) no son envenenadas
   const bsA = e && its.some((i) => i.backstab) ? (() => { const g = Math.abs(angDiff(Math.atan2(u.y - e.y, u.x - e.x), e.face)); return g <= Math.PI / 4 ? 0 : g >= Math.PI * 0.75 ? 2 : 1; })() : 0; // Hoja del Apuñalaespaldas: flanco = repite fallos al herir; retaguardia = también al impactar
-  const P = { toadHit: toadNow, slayM, pois5: u.banner === 'aj_spider_bn' && (D(u).sr.includes('poisoned') || !!(d.slots && d.slots.some((x) => x.poison))), parts, poisonSkip, mountFrac, mS, mAp, wnd, rrw: rrw || bsA > 0, slay, hit, kb, mw, flaming, atk: cautNow || vialNow ? 0 : d.melee?.maw?.last ? (u._late ? Math.min(1, atk) : Math.max(0, atk - 1)) : atk, S, ap, ab, ws: Math.max(1, Math.min(10, d.WS + (fx(u, 'mwWS')?.v || 0) + (fx(u, 'yangM') ? 1 : 0) + wsX + (ch ? its.reduce((q, i) => q + (i.chWS || 0), 0) : 0) /* Yelmo de la Cacería: +1 HA el turno en que carga (FoF p.149) */ + (fx(u, 'danse')?.ws || 0)) - (bm ? bm.v : 0) - (e && [e, ...joinedLive(e)].some((m) => m.models > 0 && D(m).sr.includes('numbChill')) ? 1 : 0) - (fx(u, 'mut')?.ws || 0) - (fx(u, 'cursew')?.w === 'ws' ? 1 : 0) - (fx(u, 'foeb') ? 1 : 0) - (u.maulWS || 0) - acqV(u)), rr1: its.some((i) => i.rr1W) || (!!e && its.some((i) => i.lanternW) && (has(e, 'undead') || ['tk', 'vc', 'dm'].includes(D(e).faction))) || toadNow || u.banner === 'dml_decay' || (u.banner === 'empaj_sigmar' && !u.fought) || (has(u, 'choppas') && u.chargeOK) || !!fx(u, 'hammerS') || prot, pf: pf || prot || worthy || (!!CUR && (u.allyList ?? CUR.lists?.[u.owner]) === 'jadefleet' && ['ct_jade', 'ct_jade_spear', 'ct_lancers'].includes(u.type) && CUR.units.some((m) => m.models > 0 && m.owner === u.owner && m.merc && !m.fleeing && unitDist(m, u) <= 3)) || (u.type === 'br_errant' && !!CUR && (u.allyList ?? CUR.lists?.[u.owner]) === 'crusade' && CUR.units.some((g) => g.models > 0 && g.owner === u.owner && ruleNear(g, u, (m) => D(m).sr.includes('grailVow') || /^br_(duke|baron|prophetess|elisse|cecil)/.test(m.type), 6))) || [u, ...joinedLive(u)].some((m) => itemsOf(m).some((i) => i.rr1Hit)), djaf: !!fx(u, 'djaf'), poison: (has(u, 'poisoned') && !its.some((i) => i.cat === 'w')) /* v831 Core p.176: «attacks made with magic weapons» no son envenenados */ || !!(d.slots && d.slots.some((x) => x.poison)) || !!fx(u, 'bcPoison') || u.banner === 'b_vitriolic' || ramp === 1 || ramp === 2, sun: !!sun, noArm: noArm || (!!e && has(e, 'undead') && its.some((i) => i.antiUndead)), noRegen: (!!e && has(e, 'undead') && its.some((i) => i.antiUndead)) || its.some((i) => i.noRegenW) || !!d.melee?.noRegen, bz6: its.some((i) => i.bz6), noWard: noWardX,
+  const P = { fs: { a, rmEff, inC, fl, mgC: !!mgC, atkPre, g1, g2, atkEnd: atk, rankModels, supN }, toadHit: toadNow, slayM, pois5: u.banner === 'aj_spider_bn' && (D(u).sr.includes('poisoned') || !!(d.slots && d.slots.some((x) => x.poison))), parts, poisonSkip, mountFrac, mS, mAp, wnd, rrw: rrw || bsA > 0, slay, hit, kb, mw, flaming, atk: cautNow || vialNow ? 0 : d.melee?.maw?.last ? (u._late ? Math.min(1, atk) : Math.max(0, atk - 1)) : atk, S, ap, ab, ws: Math.max(1, Math.min(10, d.WS + (fx(u, 'mwWS')?.v || 0) + (fx(u, 'yangM') ? 1 : 0) + wsX + (ch ? its.reduce((q, i) => q + (i.chWS || 0), 0) : 0) /* Yelmo de la Cacería: +1 HA el turno en que carga (FoF p.149) */ + (fx(u, 'danse')?.ws || 0)) - (bm ? bm.v : 0) - (e && [e, ...joinedLive(e)].some((m) => m.models > 0 && D(m).sr.includes('numbChill')) ? 1 : 0) - (fx(u, 'mut')?.ws || 0) - (fx(u, 'cursew')?.w === 'ws' ? 1 : 0) - (fx(u, 'foeb') ? 1 : 0) - (u.maulWS || 0) - acqV(u)), rr1: its.some((i) => i.rr1W) || (!!e && its.some((i) => i.lanternW) && (has(e, 'undead') || ['tk', 'vc', 'dm'].includes(D(e).faction))) || toadNow || u.banner === 'dml_decay' || (u.banner === 'empaj_sigmar' && !u.fought) || (has(u, 'choppas') && u.chargeOK) || !!fx(u, 'hammerS') || prot, pf: pf || prot || worthy || (!!CUR && (u.allyList ?? CUR.lists?.[u.owner]) === 'jadefleet' && ['ct_jade', 'ct_jade_spear', 'ct_lancers'].includes(u.type) && CUR.units.some((m) => m.models > 0 && m.owner === u.owner && m.merc && !m.fleeing && unitDist(m, u) <= 3)) || (u.type === 'br_errant' && !!CUR && (u.allyList ?? CUR.lists?.[u.owner]) === 'crusade' && CUR.units.some((g) => g.models > 0 && g.owner === u.owner && ruleNear(g, u, (m) => D(m).sr.includes('grailVow') || /^br_(duke|baron|prophetess|elisse|cecil)/.test(m.type), 6))) || [u, ...joinedLive(u)].some((m) => itemsOf(m).some((i) => i.rr1Hit)), djaf: !!fx(u, 'djaf'), poison: (has(u, 'poisoned') && !its.some((i) => i.cat === 'w')) /* v831 Core p.176: «attacks made with magic weapons» no son envenenados */ || !!(d.slots && d.slots.some((x) => x.poison)) || !!fx(u, 'bcPoison') || u.banner === 'b_vitriolic' || ramp === 1 || ramp === 2, sun: !!sun, noArm: noArm || (!!e && has(e, 'undead') && its.some((i) => i.antiUndead)), noRegen: (!!e && has(e, 'undead') && its.some((i) => i.antiUndead)) || its.some((i) => i.noRegenW) || !!d.melee?.noRegen, bz6: its.some((i) => i.bz6), noWard: noWardX,
     rrHitMS: false, rrHit: bsA === 2 || (!!CUR && u.paymK === turnKey(CUR) && its.some((i) => i.paym)) || its.some((i) => i.rrHit || (i.chRR && u.chargeOK)) || (!!e && !u.fought && bannersOf(u).some((b) => b.honour) && !!rangedOf(e)) || (!!e && has(u, 'backstab') && sideOfS(e, u) !== 'front') || orionNow || (!!e && its.some((i) => i.audacity) && D(e).WS > D(u).WS) || (!!e && !u.fought && its.some((i) => i.disdain) && !!rangedOf(e)) || (!!e && has(u, 'ghostsight') && [e, ...joinedLive(e)].some((m) => D(m).wizard || (m.items || []).length || wardOf(m) || D(m).regen)), grudge: grudge0 + grudgeX,
     hatred: has(u, 'hatred') || (!!e && [...itemsOf(e), ...bannersOf(e)].some((i) => i.tapestry)) /* Tapiz Sucio: todos los modelos enemigos odian a la unidad que lo porta */ || (!!CUR && !!e && featCtl(CUR, 'monument') === u) /* Core p.273 Honour Thy Forebears: Odio (todos los enemigos) */ || (!!e && ((has(u, 'hatredChaos') && (['woc', 'bm', 'dm'].includes(D(e).faction) || !!alignOf(e))) || (has(u, 'hatredUndead') && has(e, 'undead')) || (has(u, 'hatredHeart') && (D(e).faction === 'orcs' || [e, ...joinedLive(e)].some((m) => m.models > 0 && D(m).wizard))))) || (!!e && its.some((i) => i.hatredWiz) && [e, ...joinedLive(e)].some((m) => m.models > 0 && !!D(m).wizard)) || (!!u.chargeOK && its.some((i) => i.chHatred)) || (!!e && its.some((i) => i.hatredFac && i.hatredFac.includes(D(e).faction))) || (!!e && [...its, ...bannersOf(u)].some((i) => i.hatredChar) && [e, ...joinedLive(e)].some((m) => m.models > 0 && D(m).cat === 'char')) || (!!e && has(e, 'undead') && its.some((i) => i.antiUndead)) || (!!e && !!alignOf(u) && alignOf(e) === ALIGN_FOE[alignOf(u)]) || (!!e && /^ct_(jade|lancers|miaoying)/.test(u.type) && ['woc', 'dm'].includes(D(e).faction) && !!CUR?.units.some((g) => g.owner === u.owner && g.models > 0 && [g, ...joinedLive(g)].some((m) => m.models > 0 && D(m).sr.includes('wrathStorm')))) || (!!e && !!fx(u, 'grudgeS') && [u, ...joinedLive(u)].some((m) => D(m).sr.includes('grudgelore'))) || !!fx(u, 'taskK') || (!!e && !!CUR?.grudgeT?.[u.owner] && [e, ...joinedLive(e)].some((m) => m.id === CUR.grudgeT[u.owner])) || (its.some((i) => i.chAd3) && ch) || (!!e && has(u, 'hatredOrcs') && D(e).faction === 'orcs') || (!!e && has(u, 'hatredDwarfs') && D(e).faction === 'dw') || (!!e && has(u, 'hatredHE') && D(e).faction === 'he') || (!!e && !!CUR && (u.allyList ?? CUR.lists?.[u.owner]) === 'talsyn' && D(u).faction === 'wood' && D(e).faction === 'bm') || (!!e && has(u, 'witchHunt') && [e, ...joinedLive(e)].some((m) => D(m).wizard)) || (!!e && hatesChars(u) && (D(e).cat === 'char' || joinedLive(e).length > 0)) };
   if (its.some((i) => i.scythe)) P.scy = true; // Destructor de Eternidades: puede hacer el ataque «Segador»
@@ -6877,6 +6948,68 @@ function mathIre(s, def, roll, need) {
   for (const m of [def, ...joinedLive(def)]) if (m && m.models > 0 && D(m).sr.includes('mathIre') && m._mathK !== turnKey(s)) { m._mathK = turnKey(s); if (COMBAT_EV) logE(COMBAT_EV, `Ira de Mathlann: el enemigo repite un impacto con éxito contra ${m.name}`, { k: 'hold', id: m.id, owner: m.owner }); return true; }
   return false;
 }
+// ===== v843x — REPARTO DE LOS ATAQUES MODELO A MODELO (Core p.144-147 «Dividing Attacks» y «Fighting On Multiple Fronts»; FAQ Core: «Models in base contact with different enemy units can choose which to attack when the model's turn to fight comes») =====
+// Cada modelo de una fila de combate (fila o columna con algún modelo en contacto de peana con el enemigo) ataca: en contacto de peana, tantos ataques como su Característica de Ataques y SOLO a las unidades que toca (si toca a varias, elige y puede dividir sus ataques);
+// sin contacto, 1 ataque contra la unidad enemiga más cercana (si dos están igual de cerca, elige el jugador). Los ataques de apoyo (modelos de la fila de detrás) siguen la misma regla del modelo que no toca. El jugador reparte en el momento de pelear (ventana numérica); la IA, con el decisor aprendido.
+// Devuelve null si la unidad no tiene filas reales (edificio/guarnición, Lanza, vista mixta): ahí queda el reparto por unidad de antes.
+export function fightSlots(s, u, foes, elig, profs, minus, champ, champBonus = 0) {
+  const R = unitModelRects(u); if (R.coarse || u.view || dims(u).lance || !R.rects.length) return null;
+  const f0 = profs[elig[0]]?.fs; if (!f0 || profs.some((p) => p.fs?.mgC)) return null; // Variopinto (equipo por posición): queda el reparto por unidad
+  const d = D(u), inf = d.cat === 'inf' || d.cat === 'cav', a = f0.a;
+  const eb = foes.map((e) => { const r = unitModelRects(e); return r.blocks || r.rects.map((q) => q.c); });
+  const dst = (c, i) => { let m = 1e9, bi = 0; eb[i].forEach((b, k) => { const dd = polyDist(c, b); if (dd < m) { m = dd; bi = k; } }); return [m, bi]; };
+  const cen = (c) => ({ x: c.reduce((t, p) => t + p.x, 0) / c.length, y: c.reduce((t, p) => t + p.y, 0) / c.length });
+  const lastRank = Math.max(...R.rects.map((q) => q.rank)), fr = new Set(), cont = [];
+  R.rects.forEach((q, k) => {
+    cont[k] = [];
+    foes.forEach((e, i) => { const [dd, bi] = dst(q.c, i); if (dd > 0.3) return; cont[k].push(i); const sd = sideOf(u, cen(eb[i][bi])); fr.add(sd === 'front' ? 'r0' : sd === 'rear' ? 'r' + lastRank : 'f' + q.file); });
+  });
+  const inRow = (q) => (fr.has('r0') && q.rank === 0) || (lastRank > 0 && fr.has('r' + lastRank) && q.rank === lastRank) || fr.has('f' + q.file);
+  const reach = (q) => !inf || elig.some((i) => { const Me = D(foes[i]).gM ?? D(foes[i]).M; return Me == null || Me >= 30 || dst(q.c, i)[0] <= Math.max(0, Me) + 0.05; }); // Errata p.145: solo combaten los modelos a ≤ M (del enemigo) de él
+  const nearest = (q, pool = elig) => { const dd = pool.map((i) => dst(q.c, i)[0]), mn = Math.min(...dd); return pool.filter((_, k) => dd[k] <= mn + 0.05); };
+  const slots = [], cIdx = R.rects.findIndex((q) => !q.ch && q.rank === 0 && q.file === champFileOf(u));
+  R.rects.forEach((q, k) => {
+    if (q.ch || !inRow(q) || !reach(q)) return;
+    const ct = cont[k].filter((i) => elig.includes(i)), touch = cont[k].length > 0;
+    slots.push({ k, n: touch ? a : 1, allowed: ct.length ? ct : nearest(q), touch, champ: !!champ && k === cIdx, front: q.rank === 0, file: q.file });
+  });
+  // ataques de apoyo (Presión del combate / rango de apoyo): modelos de la segunda fila justo detrás de un modelo de la fila de combate delantera; sin apoyo contra flancos ni retaguardia
+  const s1 = profs.some((p) => p.fs?.g1 > 0), s2 = profs.some((p) => p.fs?.g2 > 0);
+  if (s1 || s2) for (const x of slots.filter((y) => y.front)) {
+    if (s1 && !x.touch) continue;
+    const k2 = R.rects.findIndex((q) => !q.ch && q.rank === 1 && q.file === x.file); if (k2 < 0 || slots.some((y) => y.k === k2) || !reach(R.rects[k2])) continue;
+    const pool = elig.filter((i) => profs[i]?.fs && (profs[i].fs.g1 > 0 || profs[i].fs.g2 > 0)); if (!pool.length) continue;
+    slots.push({ k: k2, n: s1 ? a : 1, allowed: nearest(R.rects[k2], pool), touch: false, champ: false, front: false, file: x.file, sup: true });
+  }
+  if (champ && !slots.some((x) => x.champ) && slots.length) slots[0].champ = true;
+  { const cs = slots.find((x) => x.champ); if (cs) cs.n += champBonus; } // el ataque extra del campeón (y los de su equipo propio) son suyos
+  let extra = Math.max(0, f0.atkEnd - f0.atkPre - f0.g1 - f0.g2); // ataques adicionales de reglas/objetos del propio modelo en contacto (se atribuyen a los modelos que combaten en contacto)
+  const ct = slots.filter((x) => x.touch && !x.sup);
+  for (let j = 0; extra > 0 && ct.length; j++, extra--) ct[j % ct.length].n++;
+  let dd = minus; // ataques ya gastados por otras vías (espíritu rebelde, golpear primero) y modelos que dieron un paso al frente (Core p.147: no luchan ese turno)
+  for (const x of [...slots.filter((y) => y.sup).reverse(), ...slots.filter((y) => !y.touch && !y.sup).reverse(), ...slots.filter((y) => y.touch).reverse()]) { if (dd <= 0) break; const t = Math.min(dd, x.n); x.n -= t; dd -= t; }
+  return slots.filter((x) => x.n > 0);
+}
+function attackAlloc(s, u, foes, elig, profs, minus, champ, champSep, champBonus = 0) {
+  const slots = fightSlots(s, u, foes, elig, profs, minus, champ, champBonus); if (!slots) return null;
+  const per = foes.map(() => 0), cper = foes.map(() => 0), grp = new Map();
+  for (const x of slots) { const key = (champSep && x.champ ? 'C' : '') + x.allowed.slice().sort((p, q) => p - q).join(','); const g = grp.get(key) || { key, allowed: x.allowed.slice().sort((p, q) => p - q), n: 0, models: 0, champ: champSep && x.champ }; g.n += x.n; g.models++; grp.set(key, g); }
+  for (const g of grp.values()) {
+    const put = (i, v) => { (g.champ ? cper : per)[i] += v; };
+    let rem = g.n;
+    for (let j = 0; j < g.allowed.length; j++) {
+      const i = g.allowed[j];
+      if (j === g.allowed.length - 1 || rem <= 0) { if (rem > 0) put(i, rem); rem = 0; break; }
+      const others = g.allowed.slice(j + 1).map((x) => foes[x].name).join(', '), dfl = Math.round(rem / (g.allowed.length - j));
+      const cands = [...new Set(rem <= 8 ? [...Array(rem + 1).keys()] : [0, ...Array.from({ length: 7 }, (_, q) => Math.round(rem * (q + 1) / 8)), rem])];
+      const who = g.champ ? `El campeón (${g.n} ataque${g.n > 1 ? 's' : ''})` : `${g.models} modelo${g.models > 1 ? 's' : ''} de ${u.name} (${g.n} ataque${g.n > 1 ? 's' : ''} en total)`;
+      const msg = `${who} pueden dirigir sus ataques contra ${g.allowed.map((x) => foes[x].name).join(' o ')}.\nCada modelo en contacto de peana con varias unidades enemigas elige a cuál ataca y puede dividir sus ataques (Core p.144, «Dividing Attacks»); los que no tocan a nadie atacan a la unidad más cercana, y si hay dos igual de cerca elige el jugador (p.147).\n¿Cuántos de los ${rem} ataques diriges contra ${foes[i].name}? El resto, contra ${others}.`;
+      const v = askH(s, u.owner, `al${u.id}:${u._stI ?? 0}:${g.key}:${foes[i].id}`, 'Reparto de los ataques', msg, cands.map((c) => [String(c), String(c)]), String(Math.min(rem, dfl)), { num: { min: 0, max: rem, value: Math.min(rem, dfl), unit: 'ataques contra ' + foes[i].name } });
+      const c = Math.max(0, Math.min(rem, Math.round(+v) || 0)); put(i, c); rem -= c;
+    }
+  }
+  return { per, cper };
+}
 // v833 — Paso 1.1 (core.txt:7186-7199 «More Than One Combat Weapon» + faq_core.txt:182-189: «you must choose which weapon it will fight with when its combat is chosen during Step 1.1 of each and every Choose & Fight Combat sub-phase»; armas mágicas core.txt:10913-10916: «you must choose which they will use when their combat is chosen during Step 1.1 … the weapon chosen for the first round of a combat must be used for the duration of the combat»).
 // Cada elección es un popup en ese momento (bando humano) o una decisión del decisor aprendido (aiPick, bando de la IA); queda en la acción (s.ans / a.aip). Los perfiles (attackProfile, effI) leen el resultado (m.wpnPick, m.whipOn, m.oneHand, u.mawOff, u.wwHand); antes del primer paso 1.1 valen los valores por defecto del motor.
 let ONEH_RULES = ['gromrilW', 'foeRender', 'ensorcelled', 'ithilmarW'], ONEH_NM = { gromrilW: 'Armas de gromril', foeRender: 'Desgarrador de enemigos', ensorcelled: 'Armas encantadas', ithilmarW: 'Armas de ithilmar' }; // reglas que dan un beneficio a quien lucha con una sola arma de mano (FAQ faq_core.txt:867-873)
@@ -6889,7 +7022,7 @@ function step11Weapons(s, g, ev) {
     const vs = foes.map((e) => e.name).join(', ');
     // Reparto de los ataques de la unidad con varias unidades enemigas trabadas (Core p.144-147; lectura del motor: «todos contra una» solo contra una unidad en contacto de peana, o reparto según el contacto): se decide al elegir el combate (popup / decisor aprendido) y vale para todo el combate; antes, preferencia previa u.focus
     u.focus = null;
-    if (foes.length > 1) { const ct = foes.filter((e) => contactModels(u, e) > 0), cand = ct.length ? ct : foes; if (cand.length > 1) { const v = askH(s, u.owner, 'fo' + u.id + ':' + (s.w11N = (s.w11N || 0) + 1), 'Reparto de los ataques', `${u.name} está trabada con ${vs}. ¿Cómo reparte sus ataques?`, [['split', ct.length ? 'Según los modelos en contacto con cada unidad' : 'Por igual'], ...cand.map((e) => [e.id, 'Todos contra ' + e.name])], s.askMode?.[u.owner] ? 'split' : aiPick(s, u.owner, 'focus', ['split', ...cand.map((e) => e.id)])); u.focus = v === 'split' ? null : v; } }
+    // v843x: el reparto de los ataques ya no se decide aquí (por unidad): cada modelo reparte en el momento de pelear (attackAlloc)
     for (const m of [u, ...joinedLive(u)]) {
       if (m.models <= 0) continue;
       const d = D(m);
@@ -7075,7 +7208,7 @@ export function fightGroup(s, g, ev) {
     const T = D(e).T, sv = svOf(e), need = (S) => (S >= 2 * T ? 2 : S > T ? 3 : S === T ? 4 : S * 2 <= T ? 6 : 5);
     const val = (w) => { const S = Math.min(10, d0.S + (w.sb || 0)), ap = (w.ap || 0) + (w.ab || 0); const save = sv > 0 ? Math.min(1, Math.max(0, (sv + ap - 1) / 6)) : 1; return ((7 - need(S)) / 6) * (sv > 0 ? Math.min(1, Math.max(0, (sv + ap - 1) / 6)) : 1) * (w.last ? 0.9 : 1); };
     const nm = (w, d) => w?.name || d, hz = val(d0.meleeAlt) > val(d0.melee) ? '1' : '0', o = [hz, hz === '1' ? '0' : '1']; // v833: sin preferencia previa (mwPref): popup en el paso 1.1; IA con su decisor aprendido
-    const useAlt = askH(s, m.owner, 'mw' + m.id + ':' + e.id + ':' + (s.mwN = (s.mwN || 0) + 1), 'Arma de combate', `${m.name} (contra ${e.name}): ¿con qué arma combate?`, [['0', nm(d0.melee, 'Arma principal')], ['1', nm(d0.meleeAlt, 'Arma alternativa')]], s.askMode?.[m.owner] ? hz : aiPick(s, m.owner, 'meleeAlt', o)) === '1';
+    const useAlt = askH(s, m.owner, 'mw' + m.id + ':' + e.id + ':' + (s.mwN = (s.mwN || 0) + 1), 'Arma de combate', `${m.name} (contra ${e.name}): ¿con qué arma combate?\n\n${wpnPros(d0, d0.melee, nm(d0.melee, 'Arma principal'), e)}\n\n${wpnPros(d0, d0.meleeAlt, nm(d0.meleeAlt, 'Arma alternativa'), e)}`, [['0', nm(d0.melee, 'Arma principal')], ['1', nm(d0.meleeAlt, 'Arma alternativa')]], s.askMode?.[m.owner] ? hz : aiPick(s, m.owner, 'meleeAlt', o)) === '1';
     m.opts = (m.opts || []).filter((o) => o !== 'malt'); if (useAlt) m.opts.push('malt'); m.mwLock = e.id;
     logE(ev, `${m.name} elige su arma de combate: ${useAlt ? 'arma alternativa' : 'arma principal'}${(s.askMode && s.askMode[m.owner]) || s.ans ? ' (elección del jugador)' : ''}`, { k: 'hold', id: m.id, owner: m.owner });
   }
@@ -7175,8 +7308,12 @@ export function fightGroup(s, g, ev) {
       const totalAtk = Math.max(0, Math.max(...profs.map((x) => x.p.atk)) - selfA - (u._sfN || 0));
       const fIdx0 = foes.length > 1 && u.focus != null ? foes.findIndex((f) => f.id === u.focus) : -1, fIdx = fIdx0 >= 0 && (contactModels(u, foes[fIdx0]) > 0 || foes.every((f) => !(contactModels(u, f) > 0))) ? fIdx0 : -1; // si hay enemigos en contacto de peana hay que atacar a los que se toca (Core p.147) // Core p.144: el jugador elige a qué unidad enemiga en contacto ataca (preferencia u.focus); sin elección, reparto por igual
       const duelLoneX = (e) => !!(e.duel && e.duel.foeUnit === u.id && e.duel.me.k === 's' && duelKeep(s, e, u) && !(u.duel && u.duel.foeUnit === e.id && u.duel.me.k === 's')); // v835 (faq_core.txt:548-555): los modelos que no están en el desafío no pueden atacar al personaje solitario que participa en él; si no hay otra unidad enemiga, esos ataques se pierden (antes, con un solo enemigo, atacaban al retado)
+      let slotAl = null; // v843x: reparto modelo a modelo (si no hay filas reales, el de antes)
       const perFoe = foes.length === 1 ? [duelLoneX(foes[0]) ? 0 : totalAtk] : fIdx >= 0 ? foes.map((_, i) => (i === fIdx ? totalAtk : 0)) : (() => { // FAQ Core p.10: los modelos que no están en el desafío no pueden dirigir ataques contra el personaje solitario retado: los dirigen a la otra unidad en lugar de perderlos
         const elig = foes.map((e, i) => (e.duel && e.duel.foeUnit === u.id && e.duel.me.k === 's' && duelKeep(s, e, u) && !(u.duel && u.duel.foeUnit === e.id && u.duel.me.k === 's')) ? -1 : i).filter((i) => i >= 0);
+        { const chOk = !!u.champ && u.view !== 'rear' && !u._late && !(u.champRetired && engagedWith(s, u).some((x) => x.id === u.champRetired)), plus = chOk && !u.opts?.includes('ms') && !D(u).champNoA ? 1 : 0, gear = chOk && champGear(u), xa = gear ? D(u).champXA || 0 : 0, c2 = u.champ2 && u.champ && u.view !== 'rear' && !u._late && u.models > 2 ? 1 : 0;
+          const al = elig.length ? attackAlloc(s, u, foes, elig, profs.map((x) => x.p), selfA + (u._sfN || 0) + (u.frontLost || 0), chOk, gear, plus + xa + c2) : null;
+          if (al) { slotAl = { per: al.per, cper: al.cper, gear, plus, xa }; return al.per; } }
         const cw = elig.map((i) => contactModels(u, foes[i])); // Core p.147: la fila trabada con varias unidades ataca a las que toca (reparto según los modelos en contacto con cada una); sin contacto medible, a partes iguales
         if (cw.filter((x) => x > 0).length >= 2 && cw.some((x, a) => cw.some((y, b) => x !== y))) { const tot = cw.reduce((p, q) => p + q, 0), base = cw.map((x) => Math.floor(totalAtk * x / tot)); let rest = totalAtk - base.reduce((p, q) => p + q, 0); const ord = cw.map((x, k) => k).sort((p, q) => cw[q] - cw[p]); for (let k = 0; rest > 0; k = (k + 1) % ord.length) if (cw[ord[k]] > 0) { base[ord[k]]++; rest--; } return foes.map((_, i) => { const k = elig.indexOf(i); return k < 0 ? 0 : base[k]; }); }
         if (elig.length > 1 && cw.every((x) => !(x > 0))) { const dd = elig.map((i) => unitDist(u, foes[i])), mn = Math.min(...dd); const near = elig.filter((_, k) => dd[k] <= mn + 0.05); if (near.length > 1 && u.focus == null) { const pk = askH(s, u.owner, 'fc' + u.id, 'Objetivo de los ataques', `${u.name} no está en contacto de peana y varias unidades enemigas están a la misma distancia. ¿A cuál ataca? (Core p.147)`, near.map((i) => [foes[i].id, foes[i].name]), foes[near[0]].id); return foes.map((f) => (f.id === pk ? totalAtk : 0)); } if (near.length < elig.length) return foes.map((_, i) => { const k = near.indexOf(i); return k < 0 ? 0 : Math.floor(totalAtk / near.length) + (k < totalAtk % near.length ? 1 : 0); }); } // Core p.147: sin contacto con ningún enemigo, ataca a la unidad más cercana (a igual distancia, elige el jugador: u.focus)
@@ -7204,13 +7341,13 @@ export function fightGroup(s, g, ev) {
             stompLate.push({ u, e, through: rs.through, regen: rs.regen, hits: sn, n: sn, who: 'pisotón' });
           } }
           return; } }
-        let n = perFoe[i] + (u.champ && !u.opts?.includes('ms') && !D(u).champNoA && u.view !== 'rear' && i === 0 && !u._late && perFoe[i] > 0 && !(inDuel && u.duel.me.k === 'c' && u.duel.me.id !== '2') && !(u.champRetired && engagedWith(s, u).some((x) => x.id === u.champRetired)) ? 1 : 0);
-        if (u.champ2 && u.champ && u.view !== 'rear' && i === 0 && !u._late && perFoe[i] > 0 && u.models > 2 && !(inDuel && u.duel.me.id === '2')) n += 1; // Monje del Grial (Guardia de Terratenientes): segundo modelo de mando con las reglas de campeón (+1 Ataque)
+        let n = perFoe[i] + (slotAl ? 0 : u.champ && !u.opts?.includes('ms') && !D(u).champNoA && u.view !== 'rear' && i === 0 && !u._late && perFoe[i] > 0 && !(inDuel && u.duel.me.k === 'c' && u.duel.me.id !== '2') && !(u.champRetired && engagedWith(s, u).some((x) => x.id === u.champRetired)) ? 1 : 0);
+        if (!slotAl && u.champ2 && u.champ && u.view !== 'rear' && i === 0 && !u._late && perFoe[i] > 0 && u.models > 2 && !(inDuel && u.duel.me.id === '2')) n += 1; // Monje del Grial (Guardia de Terratenientes): segundo modelo de mando con las reglas de campeón (+1 Ataque)
         if (e.duel && e.duel.foeUnit === u.id && e.duel.me.k === 's' && duelKeep(s, e, u) && !(inDuel && u.duel.me.k === 's')) n = 0; // la tropa no puede atacar a un duelista
-        if (champGear(u) && u.view !== 'rear' && i === 0 && !u._late && perFoe[i] > 0 && !(inDuel && u.duel.me.k === 'c' && u.duel.me.id !== '2') && !(u.champRetired && engagedWith(s, u).some((x) => x.id === u.champRetired)) && n > 0) { // el campeón con objetos/armas propios ataca aparte, con su equipo; el resto de la unidad con el suyo
-          const plus = !u.opts?.includes('ms') && !D(u).champNoA ? 1 : 0, ch = champView(u), cn = D(u).A + plus + (D(u).champXA || 0);
+        if (champGear(u) && u.view !== 'rear' && (slotAl ? slotAl.cper[i] > 0 : i === 0 && perFoe[i] > 0) && !u._late && !(inDuel && u.duel.me.k === 'c' && u.duel.me.id !== '2') && !(u.champRetired && engagedWith(s, u).some((x) => x.id === u.champRetired)) && (slotAl || n > 0)) { // el campeón con objetos/armas propios ataca aparte, con su equipo; el resto de la unidad con el suyo
+          const plus = !u.opts?.includes('ms') && !D(u).champNoA ? 1 : 0, ch = champView(u), cn = slotAl ? slotAl.cper[i] : D(u).A + plus + (D(u).champXA || 0);
           const sw = duelSwing(s, ch, u, attackProfile(ch, e), cn, { k: 's', m: e }, e, `Campeón de ${u.name}`); sw.duel = false; sw.att = ch; pending.push(sw);
-          n = Math.max(0, n - Math.min(n, D(u).A + plus));
+          if (!slotAl) n = Math.max(0, n - Math.min(n, D(u).A + plus));
         }
         // Core p.199 (Champions in Combat): los modelos enemigos en contacto de peana con un campeón pueden dirigir sus ataques contra él; el exceso de Heridas no pasa a la unidad
         if (n > 0 && e.champ && e.models > 1 && !D(e).champNoA && !inDuel && !e.duel && !(e.champRetired && engagedWith(s, e).some((x) => x.id === e.champRetired)) && u.view !== 'rear' && i === 0 && usePos(s, u, 'dirChamp', 'dc' + u.id + ':' + e.id, 'Dirigir ataques al campeón', `${u.name}: los modelos en contacto de peana con el campeón de ${e.name} pueden dirigir sus ataques contra él. ¿Lo hacen? (Core p.199)`)) {
@@ -7219,15 +7356,22 @@ export function fightGroup(s, g, ev) {
         }
         if (!n) return;
         // Personajes en combate (Core p.208): los modelos en contacto pueden dirigir sus ataques contra un personaje unido
-        if (n > 1 && D(u).cat !== 'char') {
+        if (n > 0 && D(u).cat !== 'char') {
+          // v843x (Core p.208 «Characters in Combat»: los modelos en contacto de peana con el personaje pueden dirigir sus ataques contra él): K = ataques de los modelos de la fila de combate en CONTACTO REAL con su peana; el jugador decide cuántos de esos K ataques dirige contra él (ventana numérica); la IA, con el decisor
           const cj = joinedLive(e).filter((j) => !j.retiredFrom && !(e.duel && e.duel.me.k === 'j' && e.duel.me.id === j.id && duelKeep(s, e, byId(s, e.duel.foeUnit) || e)));
-          const c = cj.sort((a2, b2) => (D(b2).general ? 3 : 0) + (b2.std ? 2 : 0) + (D(b2).wizard ? 2 : 0) - ((D(a2).general ? 3 : 0) + (a2.std ? 2 : 0) + (D(a2).wizard ? 2 : 0)))[0];
-          if (c && (D(c).general || c.std || D(c).wizard || c.wounds <= 2)) {
-            const share = Math.min(n - 1, Math.max(1, Math.round(n * ((D(c).baseW || 25) / 25.4) / Math.max(1, dims(e).w))));
+          const ru = unitModelRects(u), re = unitModelRects(e), a0 = D(u).A || 1;
+          const KK = new Map(cj.map((j) => { const rj = re.rects.find((q) => q.ch && Math.abs(q.x - j.x) < 1e-6 && Math.abs(q.y - j.y) < 1e-6); return [j.id, rj ? ru.rects.filter((q) => !q.ch && polyDist(q.c, rj.c) <= 0.3).length * a0 : 0]; }));
+          for (const c of cj.sort((a2, b2) => (D(b2).general ? 3 : 0) + (b2.std ? 2 : 0) + (D(b2).wizard ? 2 : 0) - ((D(a2).general ? 3 : 0) + (a2.std ? 2 : 0) + (D(a2).wizard ? 2 : 0)))) {
+            const kk = Math.min(KK.get(c.id) || 0, n); if (kk <= 0) continue;
+            const worth = D(c).general || c.std || D(c).wizard || c.wounds <= 2, dfl = worth ? kk : 0;
+            const cands = [...new Set(kk <= 8 ? [...Array(kk + 1).keys()] : [0, ...Array.from({ length: 7 }, (_, q) => Math.round(kk * (q + 1) / 8)), kk])];
+            const sv = askH(s, u.owner, 'dj' + u.id + ':' + (u._stI ?? 0) + ':' + c.id, 'Ataques contra el personaje', `${u.name}: ${kk} ataque${kk > 1 ? 's' : ''} de los modelos en contacto de peana con ${c.name} (unido a ${e.name}) pueden dirigirse contra él (Core p.208, «Characters in Combat»). ¿Cuántos diriges contra ${c.name}? El resto, contra ${e.name}.`, cands.map((x) => [String(x), String(x)]), String(dfl), { num: { min: 0, max: kk, value: dfl, unit: 'ataques contra ' + c.name } });
+            const share = Math.max(0, Math.min(kk, Math.round(+sv) || 0)); if (share <= 0) continue;
             if (authTest(s, u, c, ev)) n -= share; else {
-            Object.assign(c, { x: e.x, y: e.y, face: e.face });
-            const sw = duelSwing(s, u, u, attackProfile(u, c), share, { k: 'j', m: c }, e, `${u.name} (contra ${c.name})`); sw.duel = false; pending.push(sw);
-            n -= share; }
+              Object.assign(c, { x: e.x, y: e.y, face: e.face });
+              const sw = duelSwing(s, u, u, attackProfile(u, c), share, { k: 'j', m: c }, e, `${u.name} (contra ${c.name})`); sw.duel = false; pending.push(sw);
+              n -= share; }
+            if (n <= 0) break;
           }
         }
         if (n > 0 && e.hand > 0 && !(u.duel && u.duel.foeUnit === e.id)) { const hn = handAlloc(s, u, e, n); if (hn > 0) { pending.push(handSwing(s, u, e, attackProfile(u, e), hn)); n -= hn; if (n <= 0) return; } }
@@ -7260,6 +7404,7 @@ export function fightGroup(s, g, ev) {
         const fdM = !e.feintUsed && D(e).sr.includes('feintDodge') && nn > 0 && useNeg(s, e, 'noFeint', 'fn' + e.id, 'Finta y esquiva', `${u.name} impacta a ${e.name}. ¿Usa Finta y esquiva (una vez por partida)?`) ? e : null; let feintN = 0;
         if (fdM && nn > 0) { fdM.feintUsed = true; feintN = Math.min(nn, Math.max(1, d.A)); announce(s, ev, `${fdM.name}: Finta y esquiva (una vez por partida) — ${u.name} repite los impactos con éxito de uno de sus modelos`, { k: 'hold', id: fdM.id, owner: fdM.owner }); }
         ackMelee(s, u, e, p.ws, Math.max(1, dd.WS - (bmE ? bmE.v : 0)), need0, nn, null);
+        const R0H = RDICE.length;
         for (let k = 0; k < nn; k++) {
           const pi = p.parts ? pCum.findIndex((c0) => Math.floor(k * pTot / Math.max(1, nn)) < c0) : -1;
           const zorga = zorgaMf > 0 && k >= nn - Math.round(nn * zorgaMf) ? 1 : 0; // v839 Collar de Zorga (rh.txt:1892-1898): solo las bestias de carga (montura, bestias de tiro) sufren −1 para impactar, no el jinete
@@ -7287,6 +7432,7 @@ export function fightGroup(s, g, ev) {
           if (r !== 1 && (r >= needG || r === 6) && itemsOf(e).some((x) => x.damned)) r = rzD6(s, 'fightGroup:36'); // Armadura de los Condenados
           if ((r !== 1 && (r >= needG || r === 6)) || (r >= 3 && itemsOf(u).some((x) => x.parravon || x.alwaysHit3) || (r >= 3 && bannersOf(u).some((b) => b.alwaysHit3)))) { if (itemsOf(u).some((x) => x.hammerLd)) { const [h1, h2] = rollLd(s, e, ldOf(s, e)); if (!(h1 === 1 && h2 === 1) && (h1 + h2 > ldOf(s, e) || (h1 === 6 && h2 === 6))) { hammerW++; continue; } } if ((D(e).cat === 'char' && crystalUse(s, e)) || glitterUse(s, e)) { const r2 = rzD6(s, 'fightGroup:37'); if (r2 !== 1 && (r2 >= needG || r2 === 6)) { hits++; if (pi >= 0) hb[pi]++; } } else { hits++; if (pi >= 0) hb[pi]++; } } // Martillo de Rectitud: Ld o herida automática sin armadura // Sello de Parravon: 3+ siempre acierta
         }
+        ackDiceRes(s, [u.owner, e.owner], 'hr:' + u.id + ':' + e.id, `Resultado de impactar: ${u.name} contra ${e.name}`, `${nn} ataque${nn !== 1 ? 's' : ''} → ${hits} impacto${hits !== 1 ? 's' : ''} sobre ${e.name}.`, [['Dados para impactar', /^fightGroup:/, need0, 'hit']], R0H);
         if (nTT && hits > 0) { hits = nTT; logE(ev, `${u.name} descarga el Mazo del Trueno: ${nTT} impactos bajo la plantilla`, { k: 'hold', id: u.id, owner: u.owner }); }
         if (dswN) dswBack(s, u, dswN, p, ev);
         if (nScy > 0) { const rsc = woundAndSave(s, e, nScy, p.S, p.ap, { ab: p.ab, kb: p.kb, dmg: p.mw, magical: true }); pending.push({ u, e, through: rsc.through, regen: rsc.regen, hits: nScy, n: 0, who: `${u.name} (Segador)` }); }
@@ -8851,6 +8997,15 @@ function modelsWithin(u, inFn) {
 let forceSec = (s, c) => !!s.prim && c.force != null && s.prim[c.owner] != null && c.force !== s.prim[c.owner];
 let genVP = (s, c) => (smallVP(s) ? 50 : forceSec(s, c) ? 50 : 100);
 let bsbVP = (s, c) => (smallVP(s) ? 25 : forceSec(s, c) ? 25 : 50);
+// v843w: PV que una unidad concede al rival según el sistema de puntuación de la partida (Core, «Puntos de victoria»: destruida = su coste entero; huyendo o a un cuarto (25 %) de su fuerza = la mitad). Las reglas de escenario/objeto que añaden PV extra se suman en scoreVP; aquí solo la base por unidad
+export function unitScore(s, u) {
+  const pts = unitPts(u); let vp = 0, st = 'en pie';
+  if (u.escaped) return { pts, cur: curPts(u), vp: 0, st: 'escapada (no puntúa)' };
+  if (u.models <= 0) { vp = pts; st = 'destruida'; }
+  else if (u.fleeing) { vp = Math.ceil(pts / 2); st = 'huyendo (mitad)'; }
+  else if (D(u).cat !== 'char' && ((D(u).cat === 'mach' || D(u).tt === 'behemoth' || (D(u).us === D(u).W && D(u).us > 1)) ? Math.max(0, u.wounds) + (u.joined || []).filter((j) => j.models > 0).reduce((x, j) => x + D(j).us, 0) <= u.startModels * D(u).W * 0.25 : usOf(u) <= u.startModels * D(u).us * 0.25)) { vp = Math.ceil(pts / 2); st = 'a un cuarto de su fuerza (mitad)'; }
+  return { pts, cur: curPts(u), vp, st };
+}
 export function scoreVP(s, forPlayer) {
   let vp = 0;
   if (s.grudgeT?.[forPlayer]) { const ch = s.units.flatMap((h) => [h, ...(h.joined || [])]).find((m) => m.id === s.grudgeT[forPlayer]); const host = ch && s.units.find((h) => h === ch || (h.joined || []).includes(ch)); if (ch && (ch.models <= 0 || ch.fleeing || ch.escaped || host?.fleeing || host?.escaped)) vp += 75; }
@@ -10419,6 +10574,30 @@ export function phaseInfo(s, u) {
   }
   return null;
 }
+// v843w: el PORQUÉ exacto (regla y causa) de que una unidad participe o no en la fase actual; lo muestra el botón ⓘ de la ficha
+let PHASE_WHY = [
+  [/^No está trabada en combate/, 'Solo luchan en la fase de Combate las unidades trabadas en combate cuerpo a cuerpo, es decir, con peanas en contacto con una unidad enemiga (Core, Fase de Combate). Esta unidad no está en contacto con ningún enemigo, así que no puede pelear. Si quiere combatir debe cargar en su fase de Movimiento.'],
+  [/^Ya ha peleado/, 'En cada ronda de combate cada modelo ataca una vez, por orden de Iniciativa (Core, Fase de Combate: «Orden de golpe»). Esta unidad ya ha resuelto sus ataques en esta ronda.'],
+  [/^No es su turno/, 'Solo el jugador activo mueve, dispara y lanza hechizos en su turno (Core, Secuencia de juego: «Fase de Estrategia, Movimiento, Disparo y Combate»); en la fase de Combate pelean las unidades de ambos bandos. Esta unidad es del jugador que no está activo.'],
+  [/^Trabada en combate: no puede mover/, 'Una unidad trabada en combate no puede mover en la fase de Movimiento: solo pelea (Core, «Combate»; Movimiento p.123). Para separarse debe vencer o huir.'],
+  [/^Trabada en combate: no dispara/, 'Core p.136 «Shooting»: una unidad no puede disparar si está trabada en combate, si cargó o marchó en la fase de Movimiento anterior o si está huyendo.'],
+  [/^Trabada en combate: no lanza/, 'Un Mago trabado en combate no puede lanzar hechizos en la fase de Estrategia (Core p.106-109 «Magia»: no se lanza estando trabado, salvo los hechizos que lo permiten expresamente).'],
+  [/^Está huyendo/, 'Una unidad que huye no puede mover por su cuenta, disparar ni lanzar: solo intenta reagruparse en la fase de Estrategia (Core p.131-133 «Huida» y «Reagrupar»).'],
+  [/^Estupidez/, 'Estupidez (Core p.178 y FAQ): al empezar su turno la unidad tira Liderazgo; si falla no puede actuar en ese turno salvo moverse hacia delante / quedarse quieta según la regla. Aquí la prueba falló.'],
+  [/^Ya ha (cargado|marchado|movido)/, 'Cada unidad realiza un único movimiento por fase de Movimiento: carga, marcha o movimiento normal (Core, Fase de Movimiento). Ya ha gastado su movimiento; si cargó o marchó tampoco podrá disparar (Core p.136).'],
+  [/^Sin arma de proyectiles/, 'Solo disparan las unidades con armas de proyectiles o hechizos de proyectil (Core p.136 «Shooting»). Esta unidad no tiene ninguno.'],
+  [/^Ya ha disparado/, 'Una unidad solo puede disparar una vez por fase de Disparo (Core p.136, «Cuántos disparos»: una unidad solo puede disparar una vez por fase de Disparo).'],
+  [/^No lanza hechizos/, 'Solo los Magos (unidades con Nivel de Magia) lanzan hechizos en la fase de Estrategia (Core p.106 «Magia»).'],
+  [/^No puede lanzar más hechizos/, 'El Mago ya ha lanzado tantos hechizos como su Nivel de Magia permite o ha sufrido un efecto (Pifia) que se lo impide este turno (Core p.107-109).'],
+  [/^Sin hechizos que lanzar/, 'Ningún hechizo conocido tiene un objetivo o condición válidos ahora (Core p.106-108: alcance, línea de visión, hechizos ya lanzados este turno).'],
+  [/^Sin enemigos a tiro|^Sin línea de visión|^Fuera de alcance/, 'Para disparar hace falta un objetivo con línea de visión y a alcance (Core p.136-137 «Check Line of Sight», «Range»). Detalle: '],
+];
+export function phaseWhy(s, u) {
+  const pi = phaseInfo(s, u); if (!pi) return null;
+  if (pi.can) return { can: true, txt: pi.txt, why: `Puede participar: ${pi.txt}. Cumple las condiciones de la fase (Core, secuencia de juego).` };
+  const m = PHASE_WHY.find(([re]) => re.test(pi.txt));
+  return { can: false, txt: pi.txt, why: m ? m[1] + (/Detalle:\s*$/.test(m[1]) ? pi.txt : '') : `${pi.txt}. Es la causa que impide a esta unidad participar en la fase actual.` };
+}
 export { spellKeys };
 // <<SITES (generado por rules/verif/auto/behavior/gensite.mjs; no editar a mano)
 Object.assign(SITE, {
@@ -10994,7 +11173,7 @@ Object.assign(SITETBL, {
 });
 // SITES>>
 
-export { sideOfS, gmap, mapAxis, mapRect, scaleScn, d6, d3, roll2d6, r6, roll3Best, rollExpr, tagOpts, askH, YN, WCTX, MODL, modT, modRows, tbBreak, sgn, modWhy, WSA, wsTxt, ACKHL, ackNeed, ackT, ackA, ackOwners, hash8, N10, tbHit, tbShoot, tbWound, tbKV, tbLd, tbList, TB_MISCAST, TB_MISFIRE, TB_ART, TB_SCAT, ackD, own, FACES, tbFaces, tbD6N, tbD6U, tbMods, SITE, RCTX, D6C, siteTable, PAIR_SKIP, rollSite, rzD6, rzD3, rzD2, rzD3b, rzExpr, RFN, ROLLCHK, RSKIP, siteOf, roll2d6q, rollLd, swiftD6, useNeg, focusFoe, usePos, GZ, gazeRoll, gazeD, DV, MXV, mixView, GRB, galrD, CRS, curseD, CULTD, cultD, ctHas, ctDarkMajor, BSV, bsDefView, VETV, vetD, vetRRuse, vetCredit, monTT, cavTT, infTT, frontN, rankSlots, rearDflt, pickRear, JOIN_PASS, bannersOf, nulnGuns, LG, stDark, regPsy, has_, has, phantasmNear, has1, LUMB, has0, CUR, crZeal, luckOK, luckTry, gainBless, reliqNear, ripLive, fx, facName, ALIGN_RE, alignOf, ALIGN_FOE, announce, locusFor, daemonicInstability, crewWOf, machCrewMode, R_, bmGeom, s_pfKey, ssOf, turnKey, ptIdx, fupPrev, SFEAT, SFEAT_CORE, cx, CLASSIC, rectGap, scnPost, TERR_MAX, ocDist, objsAt, objOK, bmCtl, dustTouch, dustHit, segPtD, WILD, rrFaces, wildDiscover, wildHeal, edgeSpots, spawnEdge, RO, glassHas, glassMod, pName, peekRollOff, rollOffWhy, rollOffAck, rollOff, clashDuel, clashStep, hieroGone, hieroInit, hieroSync, hieroPhaseEnd, necroHeal, startBattle, AI_DECIDER, APK, aiSide, CUR_EV, IN_SPELL, aiPick, smOf, firstRollAck, blessArmy, reapOpts, preyOpts, warOpts, mistsOpts, pnTasks, pnOpts, pnStep, ambChars, ambIssue, khazidAmbush, preStep, chaosCart, chaosMercs, wildTroll, SC_BM, smallVP, pointPolyDist, ptInPoly, segD, axeClear, axeSetup, dwMerc, ownPts, flankIssue, herdGap, hasWiz, chalonsIssue, STIR_Z, stirInit, stirLeft, stirElig, stirCan, stirCanChar, stirAdvance, stirPick, stirChar, stirAuto, stirEntryPos, placeIn, autoFlank, ALT_RULE, ZONE_CHOICE, FIRST_WIN, swapZones, altKind, timelyInit, altInit, altSplit, altEnd, altStart, altLeft, d_altLeft, altNext, altPlace, altDoZone, altDoFlankOk, altDoFirst, altDoPick, altDoDone, altDoAuto, placeDetOne, detToReserve, detArrive, logRaw, EFF_RES, effectNote, logE, logE0, inForest, u0, bldOcc, bldCap, bldFoot, enterBuilding, leaveBuilding, bagRect, bagTouch, hitsRuin, pathInForest, inDifficult, applyWindMod, vxNear, SKWT, wtParent, ldOf, psyLd, rectDist, DRAGON_BOW, VAUL, ARQUEBUS, RGI, NOXBR, BREATHW, FLIGHT, bwItem, BWP, bpGun, unityHarm, BLASTC, minerCartNear, rangedOf0, RG_OVR, CRWC, crewMix, rangedOf1, itemUsed, LASTLD, bestSave, ensorcOn, bnWard, hostBn, SV_MELEE, bugmanM, mortisNear, dragM, murdOk, slowM, mvOf, mvC, bileOn, scribeOn, acqV, mrOf, mrItems0, LADY_SP, staffResolve, mgOf, mgLbl, mgFl, ctrOut, mgCmdIdx, mgLayout, mgDefOrder, mgSync, mgAsk, mgStr, mgParse, mgCands, mgArrange, mgFightIdx, fmCan, fmBest, fmArrange, mgArrive, mgRemap, contactIdx, mgHole, MG_REAR, mgLose, casEnd, HIT_TBL, TSLAIN, tMM, cFail, thCF, thLd, clamp10, meleeHitNeed, woundNeed, shootBase, HR1, hitRoll, herdIssue, leerIssue, mineIssue, autoMines, WOUND1, sameTTc, ackWound, woundAndSave0, lerpFace, gkFeat, gkAwaken, placeHerdstones, featCtl, monumentOf, herdBM, herdNear, herdCast, herdCast0, PLACE_BLK, placeWhy, nearEnemy8, CHAR_CHARIOT, chMarkGate, runnersMaj, skinkScr, nudgeSkinks, lumberRoll, skirmBottleneck, skirmUnformed, _lnKey, _lnVar, _avKey, targetInArc, LOS_FIRST, MR, unitSig, unitModelRects, losRad, segPtDist, losFront, LOS_K, inFoot, losAround, is360, losBlockers, LOS_STAT, losEval, losTerrainSeg, losClear, losClearPt, losModels, mantleSafe, standBackSafe, isLone, loneProtected, wtProtected, lootBag, shootCheck1, cannonRisk, ogreMisfire, misfire, ART, artDie, hellRR, artDieM, artMaster, baseTouchN, charRect, unitRects, rectToUnit, cmdIn, ptCmdDist, slotRect, modelPts, sideOfC, champFileOf, baseRectAt, segPolyHit, champContacts, contactModels, shooterMask, frontShooters, frontShootIdx, bldTplHits, flameAimPt, flameExp, FLAME_K, flameAsk, flameHits, tplChampSplit, hitChampion, blastCount, tplCenter, tplPlan, tplExtras, circleFrac, coverMod, vanguardMoves, mixShoot, harpoonSel, crewWpnSel, crewGrpSel, pigeonBomb, resolveShot1, glitterUse, crystalUse, resolveShot0, flyOverCount, FLY_K, flyAttacks, flyHit, hiddenDie, hideCands, destroy, orcOnly, waaaghOn, isGobbo, immuneToPanic, undisc, isBSB, sameForce, uneasyAlly, susX, notFriendX, bsbNear, kingNear, gleamRR, lion, rollPsy, inGateZ, doWaaagh, bldCtl, isGB, PANIC_WILL, passPanicW, passPanic, musOk, passPanic0, nearestFoe, panicFlee, panicFromLosses, friendsPanicDestroyed, runAway, ptInZone, fleeSafeCheck, pushAway, skirmSeesHalf, chargePossible, skObstructs, inFrontArc, chargeArcOff, jointCharges, placeCharge, fearLd, despairOf, despair, causesFear, gloamF, darkBld, darkAura, darkImm, terrorTo, isElf, fervour, flamFear, fearUS, fearsFrom, bluntLance, supportCharges, formUpSk, formUpSkLoss, reSpreadSk, natAb, chargeImpacts, doCharge, boundIts, spellKeys0, yyW, windSp, famItem, famPos, cookSpell, spellTargets0, isMonster, covenMates, covenMiscast, nearWay, miscast, miscast1, pickFoe, nearForest, DFROM, DTGT, wizArmOK, wizArmoured, puppetNear, tryDispel, vortexClear, applySpell, retireLoseSelfSpells, removeRip, dispelRipOne, summonUnit, applySpell0, phantasmPanic, pushAwayStep, drainPen, ashPen, warpPen, cloudPen, nullPen, doCast, wyrdTake, doCast0, doppelLast, autoAssail, engageGroups, dualItem, dualHeur, dualTwo, effI, attackProfile, wpnFilter, isBeh, hatesChars, attackProfile0, disWin, restrains, royalG, tgCmd, duelKey, duelEligible, duelPower, duelRefOk, duelTarget, assailDuel, duelOn, duelKeep, mustDuel, setupDuels, endlessBonus, engaged4, handWin, handAlloc, handStrike, side0, handSwing, champGear, slotsOf, stompDuel, stompTw, champView, mountOwn, mountStepOf, charGroups, wsPenOf, dswBack, scyChoice, joinedStrike, mountOnlyPass, ldBreak, ackLd, ACKSRC, ackBreak, ackCast, dispList, castModsList, ackDispel, ackMelee, ackShoot, duelSwing, COMBAT_EV, mathIre, ONEH_RULES, step11Weapons, authTest, sideScore, usAfter, abominableAttack, motherlyAttack, bonegrinderAttack, giantAttack, zzzzap, resolveCombats, shrinkClose, movePursuer, movePursuer0, ptUnitDist, fanaticMove, beginStrategy, impetuousTests, beginMove, rallyTest, cmdLd, roarUse, toadPlace, falconFor, falconUse, rallyingCry, rallyFleeing, randomMoves, compulsoryMoves, featController, proxCtlU, proxController, towerCtlU, towerController, centerCtlU, bldCan, bldTrapped, trophy, stdsCaptured, deadOrFled, secretDone, kralDead, modelsWithin, forceSec, genVP, bsbVP, RES_COLS, RES_TBL, checkEnd, bagCtlU, bagCtl, finish, diffFrac, straddlesLow, terrainDisrupted, vortexMoveHits, vortexMoveHits0, terrainEffects, bastionTest, dangerTest, doJoin, expelExtraChars, doLeave, clashOpts, nomSetup, applyTop, applyTop0, apply1, apply0 };
+export { sideOfS, gmap, mapAxis, mapRect, scaleScn, d6, d3, roll2d6, r6, roll3Best, rollExpr, tagOpts, askH, YN, WCTX, MODL, modT, modRows, tbBreak, sgn, modWhy, WSA, wsTxt, ACKHL, ackNeed, ackT, ackA, ackOwners, hash8, N10, tbHit, tbShoot, tbWound, tbKV, tbLd, tbList, TB_MISCAST, TB_MISFIRE, TB_ART, TB_SCAT, ackD, own, FACES, tbFaces, tbD6N, tbD6U, tbMods, SITE, RCTX, D6C, siteTable, PAIR_SKIP, rollSite, RDICE, rzD6, ackDiceRes, rzD3, rzD2, rzD3b, rzExpr, RFN, ROLLCHK, RSKIP, siteOf, roll2d6q, rollLd, swiftD6, useNeg, focusFoe, usePos, GZ, gazeRoll, gazeD, DV, MXV, mixView, GRB, galrD, CRS, curseD, CULTD, cultD, ctHas, ctDarkMajor, BSV, bsDefView, VETV, vetD, vetRRuse, vetCredit, monTT, cavTT, infTT, frontN, rankSlots, rearDflt, pickRear, JOIN_PASS, bannersOf, nulnGuns, LG, stDark, regPsy, has_, phantasmNear, has1, LUMB, has0, CUR, crZeal, luckOK, luckTry, gainBless, reliqNear, ripLive, fx, facName, ALIGN_RE, alignOf, ALIGN_FOE, announce, locusFor, daemonicInstability, crewWOf, machCrewMode, R_, bmGeom, s_pfKey, ssOf, turnKey, ptIdx, fupPrev, SFEAT, SFEAT_CORE, cx, CLASSIC, rectGap, scnPost, TERR_MAX, ocDist, objsAt, objOK, bmCtl, dustTouch, dustHit, segPtD, WILD, rrFaces, wildDiscover, wildHeal, edgeSpots, spawnEdge, RO, glassHas, glassMod, pName, peekRollOff, rollOffWhy, rollOffAck, rollOff, clashDuel, clashStep, hieroGone, hieroInit, hieroSync, hieroPhaseEnd, necroHeal, startBattle, AI_DECIDER, APK, aiSide, CUR_EV, IN_SPELL, aiPick, smOf, firstRollAck, blessArmy, reapOpts, preyOpts, warOpts, mistsOpts, pnTasks, pnOpts, pnStep, ambChars, ambIssue, khazidAmbush, preStep, chaosCart, chaosMercs, wildTroll, SC_BM, smallVP, pointPolyDist, ptInPoly, segD, axeClear, axeSetup, dwMerc, ownPts, flankIssue, herdGap, hasWiz, chalonsIssue, STIR_Z, stirInit, stirLeft, stirElig, stirCan, stirCanChar, stirAdvance, stirPick, stirChar, stirAuto, stirEntryPos, placeIn, autoFlank, ALT_RULE, ZONE_CHOICE, FIRST_WIN, swapZones, altKind, timelyInit, altInit, altSplit, altEnd, altStart, altLeft, d_altLeft, altNext, altPlace, altDoZone, altDoFlankOk, altDoFirst, altDoPick, altDoDone, altDoAuto, placeDetOne, detToReserve, detArrive, logRaw, EFF_RES, effectNote, logE, logE0, inForest, u0, bldOcc, bldCap, bldFoot, enterBuilding, leaveBuilding, bagRect, bagTouch, hitsRuin, pathInForest, inDifficult, applyWindMod, vxNear, SKWT, wtParent, ldOf, psyLd, rectDist, DRAGON_BOW, VAUL, ARQUEBUS, RGI, NOXBR, BREATHW, FLIGHT, bwItem, BWP, bpGun, unityHarm, BLASTC, minerCartNear, rangedOf0, RG_OVR, CRWC, crewMix, rangedOf1, itemUsed, LASTLD, bestSave, ensorcOn, bnWard, hostBn, SV_MELEE, bugmanM, mortisNear, dragM, murdOk, slowM, mvOf, mvC, bileOn, scribeOn, acqV, mrOf, mrItems0, LADY_SP, staffResolve, mgOf, mgLbl, mgFl, ctrOut, mgCmdIdx, mgLayout, mgDefOrder, mgSync, mgAsk, mgStr, mgParse, mgCands, mgArrange, mgFightIdx, fmCan, fmBest, fmArrange, mgArrive, mgRemap, contactIdx, mgHole, MG_REAR, mgLose, casEnd, HIT_TBL, TSLAIN, tMM, cFail, thCF, thLd, clamp10, meleeHitNeed, woundNeed, shootBase, HR1, hitRoll, herdIssue, leerIssue, mineIssue, autoMines, WOUND1, sameTTc, ackWound, woundAndSave0, lerpFace, gkFeat, gkAwaken, placeHerdstones, featCtl, monumentOf, herdBM, herdNear, herdCast, herdCast0, PLACE_BLK, placeWhy, nearEnemy8, CHAR_CHARIOT, chMarkGate, runnersMaj, skinkScr, nudgeSkinks, lumberRoll, skirmBottleneck, skirmUnformed, _lnKey, _lnVar, _avKey, targetInArc, LOS_FIRST, MR, unitSig, unitModelRects, losRad, segPtDist, losFront, LOS_K, inFoot, losAround, is360, losBlockers, LOS_STAT, losEval, losTerrainSeg, losClear, losClearPt, losModels, mantleSafe, standBackSafe, isLone, loneProtected, wtProtected, lootBag, shootCheck1, cannonRisk, ogreMisfire, misfire, ART, artDie, hellRR, artDieM, artMaster, baseTouchN, charRect, unitRects, rectToUnit, cmdIn, ptCmdDist, slotRect, modelPts, sideOfC, champFileOf, baseRectAt, segPolyHit, champContacts, contactModels, shooterMask, frontShooters, frontShootIdx, bldTplHits, flameAimPt, flameExp, FLAME_K, flameAsk, flameHits, tplChampSplit, hitChampion, blastCount, tplCenter, tplPlan, tplExtras, circleFrac, coverMod, vanguardMoves, mixShoot, harpoonSel, crewWpnSel, crewGrpSel, pigeonBomb, resolveShot1, glitterUse, crystalUse, resolveShot0, flyOverCount, FLY_K, flyAttacks, flyHit, hiddenDie, hideCands, destroy, orcOnly, waaaghOn, isGobbo, immuneToPanic, undisc, isBSB, sameForce, uneasyAlly, susX, notFriendX, bsbNear, kingNear, gleamRR, lion, rollPsy, inGateZ, doWaaagh, bldCtl, isGB, PANIC_WILL, passPanicW, passPanic, musOk, passPanic0, nearestFoe, panicFlee, panicFromLosses, friendsPanicDestroyed, runAway, ptInZone, fleeSafeCheck, pushAway, skirmSeesHalf, chargePossible, skObstructs, inFrontArc, chargeArcOff, jointCharges, placeCharge, fearLd, despairOf, despair, causesFear, gloamF, darkBld, darkAura, darkImm, terrorTo, isElf, fervour, flamFear, fearUS, fearsFrom, bluntLance, supportCharges, formUpSk, formUpSkLoss, reSpreadSk, natAb, chargeImpacts, doCharge, wpnPros, boundIts, spellKeys0, yyW, windSp, famItem, famPos, cookSpell, spellTargets0, isMonster, covenMates, covenMiscast, nearWay, miscast, miscast1, pickFoe, nearForest, DFROM, DTGT, wizArmOK, wizArmoured, puppetNear, tryDispel, vortexClear, applySpell, retireLoseSelfSpells, removeRip, dispelRipOne, summonUnit, applySpell0, phantasmPanic, pushAwayStep, drainPen, ashPen, warpPen, cloudPen, nullPen, doCast, wyrdTake, doCast0, doppelLast, autoAssail, engageGroups, dualItem, dualHeur, dualTwo, effI, wpnFilter, isBeh, hatesChars, attackProfile0, disWin, restrains, royalG, tgCmd, duelKey, duelEligible, duelPower, duelRefOk, duelTarget, assailDuel, duelOn, duelKeep, mustDuel, setupDuels, endlessBonus, engaged4, handWin, handAlloc, handStrike, side0, handSwing, champGear, slotsOf, stompDuel, stompTw, champView, mountOwn, mountStepOf, charGroups, wsPenOf, dswBack, scyChoice, joinedStrike, mountOnlyPass, ldBreak, ackLd, ACKSRC, ackBreak, ackCast, dispList, castModsList, ackDispel, ackMelee, ackShoot, duelSwing, COMBAT_EV, mathIre, attackAlloc, ONEH_RULES, step11Weapons, authTest, sideScore, usAfter, abominableAttack, motherlyAttack, bonegrinderAttack, giantAttack, zzzzap, resolveCombats, shrinkClose, movePursuer, movePursuer0, ptUnitDist, fanaticMove, beginStrategy, impetuousTests, beginMove, rallyTest, cmdLd, roarUse, toadPlace, falconFor, falconUse, rallyingCry, rallyFleeing, randomMoves, compulsoryMoves, featController, proxCtlU, proxController, towerCtlU, towerController, centerCtlU, bldCan, bldTrapped, trophy, stdsCaptured, deadOrFled, secretDone, kralDead, modelsWithin, forceSec, genVP, bsbVP, RES_COLS, RES_TBL, checkEnd, bagCtlU, bagCtl, finish, diffFrac, straddlesLow, terrainDisrupted, vortexMoveHits, vortexMoveHits0, terrainEffects, bastionTest, dangerTest, doJoin, expelExtraChars, doLeave, clashOpts, nomSetup, applyTop, applyTop0, apply1, apply0, PHASE_WHY };
 export let __setCUR = (s) => { CUR = s; CUR_EV = null; };
 
 export const __ev = (s) => eval(s);

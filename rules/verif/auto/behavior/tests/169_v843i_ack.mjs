@@ -19,7 +19,7 @@ const stateSig = (s) => JSON.stringify([s.rng, s.units.map((u) => [u.id, u.x, u.
 T('v843i-melee-seq', CORE + ' (Combat phase: 1.2 To Hit chart, 1.3 To Wound chart)', 'Combate cuerpo a cuerpo: primero la tabla de impactar (HA 3 contra HA 3 → 4+, celda [3][3] resaltada), luego la de herir (F3 contra R4 → 5+); ningún dado se ha tirado antes del primer aviso; el resultado es idéntico al de sin avisos', () => {
   const r = mk(); const s = r.s; cur(s);
   const a = ackRun(s, (c) => { cur(c); const ev = []; R.resolveCombats(c, ev); return ev; });
-  const h = a.needs[0], w = a.needs[1];
+  const h = a.needs[0], w = a.needs.find((n) => n.title === 'Tirada para herir'); // v843w: entre los avisos aparecen las ventanas «Resultado…» con los dados reales
   eq(h.title, 'Tirada para impactar'); eq(a.needs[0].rolled, 0, 'dados antes del primer aviso');
   eq([h.tbls[0].hr, h.tbls[0].hc, h.tbls[0].need], [2, 2, '4+']); eq(h.tbls[0].rows[2][2], '4+', 'la celda resaltada contiene el objetivo');
   eq(w.title, 'Tirada para herir'); eq([w.tbls[0].hr, w.tbls[0].hc, w.tbls[0].need], [2, 3, '5+']); eq(w.tbls[0].rows[2][3], '5+');

@@ -1,7 +1,7 @@
 // Dibujo de la mesa en canvas (coordenadas del mundo en pulgadas).
 import { dims } from './geom.js';
 import { LOOKS as DLOOKS } from './dawn.js';
-import { D, alive, byId, rangedOf, shortName, labelName, unitTag } from './rules.js';
+import { D, alive, byId, rangedOf, shortName, labelName, unitTag, moveLimits } from './rules.js';
 import { FACTIONS, FIG_ALIAS, SPELLS, UNITS } from './data.js';
 const CAST_COL = { missile: '#ff7ad9', hex: '#9b6bff', assail: '#ff9b4a', vortex: '#5ac8ff', enchant: '#7be38a', conveyance: '#ffd75a' }; // color del proyectil de magia según el tipo de hechizo
 const fxCol = (e) => (e.k === 'cast' ? CAST_COL[SPELLS[e.spell]?.type] || '#c79bff' : '#ff8a5a');
@@ -114,10 +114,10 @@ export function resize(canvas) {
   canvas.width = Math.round(r.width * view.dpr); canvas.height = Math.round(r.height * view.dpr);
 }
 // Resolución dinámica: si los fotogramas tardan demasiado baja la resolución del lienzo (móvil/iPad/PC flojo); si sobra potencia la sube
-let resScale = 1, slow = 0, fast = 0;
+let resScale = 1, slow = 0, fast = 0; const RES_MIN = 0.8;
 export function adaptRes(ms) {
   if (ms > 30) { slow++; fast = 0; } else if (ms < 17) { fast++; slow = 0; } else { slow = fast = 0; }
-  if (slow >= 12 && resScale > 0.55) { resScale = Math.max(0.55, resScale - 0.15); slow = 0; return true; }
+  if (slow >= 12 && resScale > RES_MIN) { resScale = Math.max(RES_MIN, resScale - 0.1); slow = 0; return true; } // v843w: suelo 0,8 (antes 0,55): al alejar el zoom se dibujan más modelos, los fotogramas se alargaban y la resolución caía hasta ver la imagen borrosa
   if (fast >= 240 && resScale < 1) { resScale = Math.min(1, resScale + 0.15); fast = 0; return true; }
   return false;
 }
@@ -1407,13 +1407,10 @@ export function draw(canvas, s00, UI, G) {
   drawRival(ctx, s, UI, t);
   const act = alive(s);
   // alcance de movimiento / disparo
-  const sel = UI.sel ? byId(s, UI.sel) : null;
+  const sel = UI.sel ? byId(s, UI.sel) : null; let RING = null;
   if (sel && sel.models > 0) {
     if (UI.mode?.k === 'place' || (!UI.mode && UI.prev === 'move')) {
-      const m = D(sel).M;
-      ctx.lineWidth = 0.14; ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.setLineDash([0.5, 0.4]);
-      ctx.beginPath(); ctx.arc(sel.x, sel.y, m, 0, 7); ctx.stroke();
-      ctx.strokeStyle = 'rgba(207,169,74,.6)'; ctx.beginPath(); ctx.arc(sel.x, sel.y, m * 2, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+      RING = { x: sel.x, y: sel.y, ...moveLimits(s, sel) }; // v843w: se dibuja DESPUÉS de las unidades y con el alcance real del motor
     }
     if ((UI.mode?.k === 'shoot' || (!UI.mode && UI.prev === 'shoot')) && rangedOf(sel)) {
       const r = rangedOf(sel).range;
@@ -1422,6 +1419,10 @@ export function draw(canvas, s00, UI, G) {
     }
   }
   for (const u of act) drawUnitBody(ctx, s, u);
+  if (RING) { // círculos completos (sin tramos tapados por unidades o terreno): trazo oscuro de apoyo + trazo de color; mover (blanco) y marchar (dorado) con los valores exactos de previewMove
+    const lw = Math.max(0.12, 1.6 / (view.scale || 10)); ctx.save(); ctx.setLineDash([]);
+    for (const [rad, col] of [[RING.move, 'rgba(255,255,255,.9)'], [RING.march, 'rgba(235,190,70,.95)']]) { if (!(rad > 0)) continue; ctx.lineWidth = lw * 2.2; ctx.strokeStyle = 'rgba(0,0,0,.45)'; ctx.beginPath(); ctx.arc(RING.x, RING.y, rad, 0, Math.PI * 2); ctx.stroke(); ctx.lineWidth = lw; ctx.strokeStyle = col; ctx.beginPath(); ctx.arc(RING.x, RING.y, rad, 0, Math.PI * 2); ctx.stroke(); }
+    ctx.restore(); RING = null; }
   // anillos de estado
   for (const u of act) {
     if (u.fleeing) drawRing(ctx, u, '#9fb4ff', 0.2, 0.3, [0.3, 0.3]);
@@ -1440,6 +1441,12 @@ export function draw(canvas, s00, UI, G) {
     const gu = { ...sel, x: UI.ghost.x, y: UI.ghost.y, face: UI.ghost.face, files: UI.ghost.files ?? sel.files };
     arrow(ctx, { x: sel.x, y: sel.y }, { x: gu.x, y: gu.y }, 'rgba(255,255,255,.55)', 0.14, [0.4, 0.4], 0.8, viaOf(UI.ghost, gu));
     drawUnitBody(ctx, s, gu, { alpha: 0.9, ghost: true, ok: UI.ghostOk });
+  }
+  if (UI.chPrev) { // v843x: trayectoria de carga elegida (antes de confirmar): camino (giro + recta) y posición final
+    const cu = s.units.find((x) => x.id === UI.chPrev.uid);
+    if (cu) { const gu = { ...cu, x: UI.chPrev.to.x, y: UI.chPrev.to.y, face: UI.chPrev.to.face };
+      arrow(ctx, { x: cu.x, y: cu.y }, { x: gu.x, y: gu.y }, 'rgba(255,220,120,.9)', 0.2, [0.5, 0.35], 0.9, undefined);
+      drawUnitBody(ctx, s, gu, { alpha: 0.9, ghost: true, ok: true }); }
   }
   if (UI.mode?.k === 'deploy' && UI.ghost && sel) {
     drawUnitBody(ctx, s, { ...sel, x: UI.ghost.x, y: UI.ghost.y, face: UI.ghost.face }, { alpha: 0.85, ghost: true, ok: UI.ghostOk });
@@ -1568,10 +1575,9 @@ function t3line(ctx, pts, color, lw, dash = null) {
   ctx.beginPath(); pts.forEach((q, i) => { const p = t3p(q[0], q[1], q[2] || 0); if (i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); });
   ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]);
 }
-function t3circle(ctx, x, y, r, color, lw, dash = null, fill = null, z = 0.02) {
-  const pts = []; for (let i = 0; i < 48; i++) { const a = i / 48 * 7; pts.push([x + Math.cos(a) * r, y + Math.sin(a) * r, z]); }
-  const q = []; for (let i = 0; i < 48; i++) { const a = i / 48 * Math.PI * 2; q.push([x + Math.cos(a) * r, y + Math.sin(a) * r, z]); }
-  void pts; t3poly(ctx, q, fill, color, lw, dash);
+function t3circle(ctx, x, y, r, color, lw, dash = null, fill = null, z = 0.02) { // v843w: círculo cerrado (el último tramo faltaba: 48 puntos sin volver al primero) y más fino (120 lados)
+  const N = 120, q = []; for (let i = 0; i <= N; i++) { const a = i / N * Math.PI * 2; q.push([x + Math.cos(a) * r, y + Math.sin(a) * r, z]); }
+  t3poly(ctx, q, fill, color, lw, dash);
 }
 function t3rect(u, pad = 0, dw = null) {
   const { w, d } = dw || dims(u); const c = Math.cos(u.face), s = Math.sin(u.face);
@@ -1717,7 +1723,7 @@ function t3draw(canvas, s, UI) {
   const act = alive(s);
   const sel = UI.sel ? byId(s, UI.sel) : null;
   if (sel && sel.models > 0) {
-    if (UI.mode?.k === 'place' || (!UI.mode && UI.prev === 'move')) { const m = D(sel).M; t3circle(ctx, sel.x, sel.y, m, 'rgba(255,255,255,.55)', 1.2, [5, 4]); t3circle(ctx, sel.x, sel.y, m * 2, 'rgba(207,169,74,.65)', 1.2, [5, 4]); }
+    if (UI.mode?.k === 'place' || (!UI.mode && UI.prev === 'move')) { const L = moveLimits(s, sel); t3circle(ctx, sel.x, sel.y, L.move, 'rgba(255,255,255,.85)', 2.2); if (L.march > 0) t3circle(ctx, sel.x, sel.y, L.march, 'rgba(235,190,70,.95)', 2.2); } // v843w: alcances REALES del motor (mover M, marchar 2×M / 3×M en columna)
     if ((UI.mode?.k === 'shoot' || (!UI.mode && UI.prev === 'shoot')) && rangedOf(sel)) { const r = rangedOf(sel).range; t3circle(ctx, sel.x, sel.y, r, 'rgba(255,138,90,.75)', 1.4, [6, 5]); t3circle(ctx, sel.x, sel.y, r / 2, 'rgba(255,138,90,.35)', 1.2, [6, 5]); }
   }
   // huellas de unidad
@@ -1741,6 +1747,7 @@ function t3draw(canvas, s, UI) {
   const ghostBlock = (gu, ok) => { const c = ok ? '#6cbf5a' : '#c24a3f'; t3poly(ctx, t3rect(gu), c + '66', c, 2.2); const r = t3rect(gu); t3line(ctx, [r[0], r[1]], c, 4); };
   if (UI.mode?.k === 'place' && UI.ghost && sel) ghostBlock({ ...sel, x: UI.ghost.x, y: UI.ghost.y, face: UI.ghost.face, files: UI.ghost.files ?? sel.files }, UI.ghostOk);
   if (UI.mode?.k === 'deploy' && UI.ghost && sel) ghostBlock({ ...sel, x: UI.ghost.x, y: UI.ghost.y, face: UI.ghost.face }, UI.ghostOk);
+  if (UI.chPrev) { const cu = s.units.find((x) => x.id === UI.chPrev.uid); if (cu) { ghostBlock({ ...cu, x: UI.chPrev.to.x, y: UI.chPrev.to.y, face: UI.chPrev.to.face }, true); t3arrow(ctx, { x: cu.x, y: cu.y }, { x: UI.chPrev.to.x, y: UI.chPrev.to.y }, 'rgba(255,220,120,.95)', 0.2, [0.5, 0.35], 0.5, undefined); } } // v843x: trayectoria de carga elegida
   // figuras
   if (!useGL) for (const u of act) {
     const f = col(s, u.owner), data = D(u), { w, d, ranks, files } = dims(u);

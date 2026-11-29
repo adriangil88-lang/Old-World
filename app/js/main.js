@@ -3,7 +3,7 @@ import { rankBonus, maxMoveToward, deployFace, canReslot, phaseInfo, nearWall, f
 import { XMODELS, HDMESH, SPELLCARDS } from './hdmap.js';
 import { TROOP, mixMinOf, champBudgetSpec, champEligible, champIssues, champItemsOf, SCN_REQ, scnIssues, scnFit, setItemCut, itemFacOk, bmFit, optList, normArmy, handN, FIG_PROC, FIG_GENERIC, FIG_BORROW, FIG_ALIAS, catsOf, compOf, MARKS, marksFor, cmdAllowed, WIZ_LORES, LORE_NAME, UNITS, SPELLS, LORES, yyOptions, FACTIONS, ARMIES, PRESETS, EXAMPLES, unitCost, armyIssues, LISTS, listAllows, mercsFor, RULES, ITEMS, ARROWS, hasBow, arrowCost, itemBudget, bannerBudget, itemsCost, spiteBudget } from './data.js';
 import { RULE_SRC } from './rulesrc.js';
-import { unitTag, assignVariantNames } from './rules.js';
+import { unitTag, assignVariantNames, has, moveLimits, phaseWhy, unitScore, chargePreview } from './rules.js';
 import { unitChip, unitChipURL, labelName } from './render.js';
 const unitChipURLimg = (x) => { const u = unitChipURL(G.s, x); return u ? `<img class="uic" alt="" src="${u}">` : ''; };
 const UC = (u, peers) => unitChip(G.s, u, { peers }); // v843t: unidad en un selector = misma etiqueta que el mapa (icono, color, nombre, variante, nº de modelos)
@@ -195,11 +195,11 @@ function resume(sv0) {
 // v843i: tabla del libro como HTML compacto (la celda/fila que te toca resaltada)
 function tblHTML(t) {
   const cap = t.cap ? `<div class="tbcap">${esc(t.cap)}</div>` : '';
-  const need = t.need ? `<div class="tbneed">Necesitas: <b>${esc(t.need)}</b></div>` : '';
+  const need = t.need ? `<div class="tbneed">${t.k === 'grid' && t.hr !== undefined && t.rows[t.hr] && String(t.rows[t.hr][t.hc]) !== String(t.need) ? `Número de la tabla (sin modificadores): <b>${esc(t.rows[t.hr][t.hc])}</b> · con TODOS los modificadores (ver el desglose): ` : 'Necesitas: '}<b>${esc(t.need)}</b></div>` : '';
   const note = t.note ? `<div class="tbnote">${esc(t.note)}</div>` : '';
   if (t.k === 'grid') {
     const head = `<tr><th class="tbc">${esc(t.rh || '')}</th>${t.cols.map((c, j) => `<th class="${j === t.hc ? 'tbh hh' : 'tbh'}">${esc(c)}</th>`).join('')}</tr>`;
-    const body = t.rows.map((r, i) => `<tr><th class="${i === t.hr ? 'tbr hh' : 'tbr'}">${esc(t.rhs ? t.rhs[i] : i + 1)}</th>${r.map((v, j) => `<td class="${i === t.hr && j === t.hc ? 'hi' : i === t.hr || j === t.hc ? 'hl' : ''}">${esc(v)}</td>`).join('')}</tr>`).join('');
+    const body = t.rows.map((r, i) => `<tr><th class="${i === t.hr ? 'tbr hh' : 'tbr'}">${esc(t.rhs ? t.rhs[i] : i + 1)}</th>${r.map((v, j) => { const hit = i === t.hr && j === t.hc, fin = hit && t.need && String(t.need) !== String(v) ? ` <span class="tbfin">➜ ${esc(t.need)}</span>` : ''; return `<td class="${hit ? 'hi' : i === t.hr || j === t.hc ? 'hl' : ''}">${esc(v)}${fin}</td>`; }).join('')}</tr>`).join('');
     return `${cap}<div class="tbwrap"><table class="tbl">${t.ch ? `<caption>${esc(t.ch)}</caption>` : ''}<thead>${head}</thead><tbody>${body}</tbody></table></div>${need}${note}`;
   }
   if (t.k === 'list') {
@@ -207,27 +207,72 @@ function tblHTML(t) {
   }
   return `${cap}<div class="tbwrap"><table class="tbl tbllist"><tbody>${t.rows.map((r, i) => `<tr class="${i === t.hi ? 'hi' : ''}"><th class="tbr">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>${need}${note}`;
 }
+// v843w: historial de ventanas informativas: «← Anterior» / «Siguiente →» permiten releer los cuadros previos de la misma acción (solo lectura; el OK vale para el cuadro actual)
+let ACKH = [];
 function pickAck(need) {
   if (window.__TOW_AUTOACK) return Promise.resolve('ok');
   return new Promise((res) => {
     let el = $('reactPop'); if (!el) { el = document.createElement('div'); el.id = 'reactPop'; document.body.appendChild(el); }
     const hl = need.hl ? `<div class="atkline"><span class="rolechip">${esc(need.hl.role || 'Atacante')}</span> ${esc(need.hl.an)} <span class="arrow">→</span> <span class="rolechip tg">Objetivo</span> ${esc(need.hl.tn)}</div>` : '';
     if (need.hl) { UI.atkHi = need.hl; dirty = true; }
-    const draw = (n, label) => { el.innerHTML = `<div class="card ncard tbcard" role="alertdialog" aria-modal="true"><div class="tbscroll">${hl}<p class="nmsg"><b>${esc(n.title)}</b><br>${esc(n.msg).replace(/\n/g, '<br>')}</p>${(n.tbls || []).map(tblHTML).join('')}</div><div class="nrow"><button class="btn primary tbok" id="ackOk">${esc(label)}</button></div></div>`; };
-    draw(need, need.okLabel || 'OK');
+    const key = (n) => (n.title || '') + '|' + (n.msg || '');
+    const addH = (n) => { if (!ACKH.length || key(ACKH[ACKH.length - 1]) !== key(n)) ACKH.push(n); if (ACKH.length > 10) ACKH.shift(); };
+    let shown = !need.after, view = null; // view = índice del historial que se está releyendo (null = cuadro actual)
+    const draw = (n, label) => {
+      const idx = view == null ? ACKH.findIndex((x) => key(x) === key(n)) : view, old = view != null;
+      el.innerHTML = `<div class="card ncard tbcard" role="alertdialog" aria-modal="true"><div class="tbscroll">${hl}<p class="nmsg"><b>${esc(n.title)}</b><br>${esc(n.msg).replace(/\n/g, '<br>')}</p>${(n.tbls || []).map(tblHTML).join('')}</div><div class="nrow ackrow">${idx > 0 ? '<button class="btn" id="ackPrev" type="button">← Anterior</button>' : ''}${old ? '<button class="btn" id="ackNext" type="button">Siguiente →</button>' : `<button class="btn primary tbok" id="ackOk">${esc(label)}</button>`}</div></div>`;
+      const pv = $('ackPrev'), nx = $('ackNext');
+      if (pv) pv.addEventListener('click', (e) => { e.stopPropagation(); view = (view == null ? idx : view) - 1; draw(ACKH[view], ''); const sc = el.querySelector('.tbscroll'); if (sc) sc.scrollTop = 0; });
+      if (nx) nx.addEventListener('click', (e) => { e.stopPropagation(); const last = shown ? need.after || need : need; if (view + 1 >= ACKH.length - 0 || key(ACKH[view + 1]) === key(last)) { view = null; draw(last, shown && need.after ? 'Continuar' : need.okLabel || 'OK'); go(); } else { view++; draw(ACKH[view], ''); } const sc = el.querySelector('.tbscroll'); if (sc) sc.scrollTop = 0; });
+    };
+    addH(need); draw(need, need.okLabel || 'OK');
     el.hidden = false;
     for (const ev of ['pointerdown', 'touchstart', 'mousedown']) el.addEventListener(ev, (e) => e.stopPropagation());
-    let shown = !need.after; // v843u: tiradas con resultado en la MISMA ventana: primero el aviso (para qué sirve, quién tira, qué gana el ganador) y, tras «Tirar los dados», el resultado y lo que ocurre ahora
-    const go = () => { const ok = $('ackOk'); ok.focus(); ok.addEventListener('click', (e) => { e.stopPropagation(); if (!shown) { shown = true; draw(need.after, 'Continuar'); const sc = el.querySelector('.tbscroll'); if (sc) sc.scrollTop = 0; go(); return; } el.hidden = true; el.innerHTML = ''; UI.atkHi = null; dirty = true; res('ok'); }); };
+    // v843u: tiradas con resultado en la MISMA ventana: primero el aviso (para qué sirve, quién tira, qué gana el ganador) y, tras «Tirar los dados», el resultado y lo que ocurre ahora
+    const go = () => { const ok = $('ackOk'); if (!ok) return; ok.focus(); ok.addEventListener('click', (e) => { e.stopPropagation(); if (!shown) { shown = true; addH(need.after); draw(need.after, 'Continuar'); const sc = el.querySelector('.tbscroll'); if (sc) sc.scrollTop = 0; go(); return; } el.hidden = true; el.innerHTML = ''; UI.atkHi = null; dirty = true; res('ok'); }); };
     go();
+  });
+}
+// v843x: ventana numérica (reparto de ataques) / deslizante (punto de contacto de la carga). need.num = {min, max, step, value, unit, ivs?, pv?}; opts = puntos/valores sugeridos (botones). Devuelve el valor como texto.
+function pickNum(need) {
+  return new Promise((res) => {
+    let el = $('reactPop'); if (!el) { el = document.createElement('div'); el.id = 'reactPop'; document.body.appendChild(el); }
+    const n = need.num, ivs = n.ivs, int = !ivs, step = n.step || 1, pv = n.pv;
+    const snapV = (x) => { if (!ivs) return Math.max(n.min, Math.min(n.max, Math.round(x))); let b = null, bd = 1e9; for (const [a, c] of ivs) { const q = Math.max(a, Math.min(c, x)), d = Math.abs(q - x); if (d < bd) { bd = d; b = q; } } return b; };
+    let v = snapV(n.value);
+    const f2 = (x) => (int ? String(x) : (Math.round(x * 100) / 100).toFixed(2));
+    el.className = pv ? 'sheet' : ''; el._fc = 0;
+    const paint = () => {
+      const span = n.max - n.min || 1, track = ivs ? `background:linear-gradient(90deg,${[...ivs].map(([a, c]) => `transparent ${((a - n.min) / span * 100).toFixed(1)}%,#4c8f3a ${((a - n.min) / span * 100).toFixed(1)}%,#4c8f3a ${((c - n.min) / span * 100).toFixed(1)}%,transparent ${((c - n.min) / span * 100).toFixed(1)}%`).join(',')}),#6a2a24` : '';
+      const rest = int ? ` · el resto (${n.max - v}) contra las demás` : '';
+      el.innerHTML = `<div class="card ncard npcard" role="dialog" aria-modal="true"><p class="nmsg"><b>${esc(need.title)}</b><br>${esc(need.msg).replace(/\n/g, '<br>')}</p>
+        <div class="npval"><button class="btn" data-d="-1" aria-label="Menos">−</button><b id="npv">${f2(v)}</b><button class="btn" data-d="1" aria-label="Más">+</button></div>
+        <div class="npunit">${esc(n.unit || '')}${esc(rest)}</div>
+        <input type="range" id="npr" min="${n.min}" max="${n.max}" step="${int ? 1 : 0.01}" value="${v}" ${track ? `style="${track}"` : ''} aria-label="${esc(n.unit || 'valor')}">
+        ${ivs ? '<div class="npunit">Zona verde = puntos a los que llega la tirada de carga; el rojo no es alcanzable.</div>' : ''}
+        ${need.opts.length > 1 && ivs ? `<div class="nrow" style="flex-wrap:wrap;gap:6px;justify-content:flex-start">${need.opts.map(([k, l]) => `<button class="btn small" data-k="${esc(k)}">${esc(l)}</button>`).join('')}</div>` : ''}
+        <div class="nrow"><button class="btn primary" id="npok">Confirmar</button></div></div>`;
+      if (pv) { try { UI.chPrev = chargePreview(G.s, pv.uid, pv.tid, v); } catch { UI.chPrev = null; } dirty = true; if (!el._fc && UI.chPrev) { el._fc = 1; try { const m = { x: (UI.chPrev.from.x + UI.chPrev.to.x) / 2, y: (UI.chPrev.from.y + UI.chPrev.to.y) / 2 }; focus(m, 22); const sc = w2s(m); view.py -= view.h * 0.2; } catch { /* sin cámara */ } } }
+      const set = (x) => { v = snapV(x); paint(); };
+      el.querySelectorAll('[data-d]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); set(v + (+b.dataset.d) * (int ? 1 : step)); }));
+      el.querySelectorAll('[data-k]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); set(+b.dataset.k); }));
+      const r = el.querySelector('#npr'); r.addEventListener('input', (e) => { e.stopPropagation(); const x = snapV(+r.value); v = x; el.querySelector('#npv').textContent = f2(v); if (pv) { try { UI.chPrev = chargePreview(G.s, pv.uid, pv.tid, v); } catch { /* */ } dirty = true; } });
+      r.addEventListener('change', () => { r.value = v; paint(); });
+      el.querySelector('#npok').addEventListener('click', (e) => { e.stopPropagation(); el.hidden = true; el.innerHTML = ''; el.className = ''; UI.chPrev = null; dirty = true; res(f2(v)); });
+    };
+    el.hidden = false;
+    for (const ev of ['pointerdown', 'touchstart', 'mousedown']) el.addEventListener(ev, (e) => { if (e.target === el && pv) return; e.stopPropagation(); });
+    paint();
   });
 }
 function pickChoice(need) {
   if (need.ack) return pickAck(need);
+  if (need.num) return pickNum(need);
+  { const e0 = $('reactPop'); if (e0) e0.className = ''; }
   if (need.grid) return pickGrid(need);
   return new Promise((res) => {
     let el = $('reactPop'); if (!el) { el = document.createElement('div'); el.id = 'reactPop'; document.body.appendChild(el); }
-    el.innerHTML = `<div class="card ncard" role="dialog" aria-modal="true"><p class="nmsg"><b>${esc(need.title)}</b><br>${esc(need.msg)}</p><div class="nrow" style="flex-wrap:wrap;gap:6px">${need.opts.map(([v, l], i) => `<button class="btn ${i === 0 ? 'primary' : ''}" data-ci="${i}">${(() => { const x = G?.s && [...G.s.units, ...(G.s.reserves || [])].find((y) => y.id === v && l.startsWith(labelName(G.s, y))); return x ? unitChipURLimg(x) : ''; })()}${esc(l)}</button>`).join('')}</div></div>`;
+    el.innerHTML = `<div class="card ncard" role="dialog" aria-modal="true"><p class="nmsg"><b>${esc(need.title)}</b><br>${esc(need.msg).replace(/\n/g, '<br>')}</p><div class="nrow" style="flex-wrap:wrap;gap:6px">${need.opts.map(([v, l], i) => `<button class="btn ${i === 0 ? 'primary' : ''}" data-ci="${i}">${(() => { const x = G?.s && [...G.s.units, ...(G.s.reserves || [])].find((y) => y.id === v && l.startsWith(labelName(G.s, y))); return x ? unitChipURLimg(x) : ''; })()}${esc(l)}</button>`).join('')}</div></div>`;
     el.hidden = false;
     for (const ev of ['pointerdown', 'touchstart', 'mousedown']) el.addEventListener(ev, (e) => e.stopPropagation());
     el.querySelectorAll('[data-ci]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); el.hidden = true; el.innerHTML = ''; res(need.opts[+b.dataset.ci][0]); }));
@@ -238,7 +283,7 @@ function pickChoice(need) {
 const MG_COL = ['#c9a14a', '#6aa0d8', '#d26a5c', '#7fbf6a', '#b07fd0', '#4fc1b7', '#d89a5c'];
 function pickGrid(need) {
   return new Promise((res) => {
-    let el = $('reactPop'); if (!el) { el = document.createElement('div'); el.id = 'reactPop'; document.body.appendChild(el); }
+    let el = $('reactPop'); if (!el) { el = document.createElement('div'); el.id = 'reactPop'; document.body.appendChild(el); } el.className = '';
     const g = need.grid, F = g.files, n = g.n, lock = new Map(g.lock), gi = new Map(g.groups.map(([k], i) => [k, i])), let_ = (k) => String.fromCharCode(65 + (gi.get(k) ?? 25));
     let P = g.P.slice(), sel = -1;
     const cnt = (k) => P.filter((x, i) => x === k && !lock.has(i)).length; // sin los modelos de las ranuras del grupo de mando (★)
@@ -342,7 +387,7 @@ function dispatch(a, popt) {
   if (!r.ok) { toast(r.error, 'bad'); if (r.blocker && UI) { UI.atkHi = { atk: a.id, tgt: r.blocker, role: 'Dispara', tgRole: 'Bloquea' }; dirty = true; } return r; }
   G.actions.push(a);
   undoEnd(a, U0, r);
-  handleEvents(r.events, false);
+  G._hold = snap; handleEvents(r.events, false); G._hold = null; // v843w: el resumen del combate congela el tablero en el estado anterior hasta «Continuar»
   afterChange();
   save();
   return r;
@@ -390,9 +435,10 @@ function combatSummary(events) {
     const win = e.ra === e.rb ? 'Empate' : (e.ra > e.rb ? 0 : 1) === viewer() ? '✔ Victoria' : '✘ Derrota';
     return `<div class="pvr"><b>${esc(e.msg)}</b> <span class="chip ${win[0] === '✔' ? 'ok' : win[0] === '✘' ? 'warn' : ''}">${win}</span></div>`;
   });
+  if (G._hold) { UI.hold = G._hold; dirty = true; }
   const ov = document.createElement('div'); ov.className = 'pvov cs';
   ov.innerHTML = `<div class="card"><h1>Resumen del combate</h1>${rows.slice(-18).join('')}<div class="row"><button class="btn primary">Continuar</button></div></div>`;
-  ov.onclick = (e) => { if (e.target === ov || e.target.tagName === 'BUTTON') ov.remove(); };
+  ov.onclick = (e) => { if (e.target === ov || e.target.tagName === 'BUTTON') { ov.remove(); UI.hold = null; dirty = true; renderAll(); } };
   document.body.appendChild(ov);
 }
 
@@ -963,6 +1009,7 @@ function showRuleText(name, text) {
   openModal(`<div class="card spcard"><h3>${esc(name)}</h3><p style="white-space:pre-wrap;line-height:1.45">${esc(text)}</p><button class="btn primary" id="rtClose">Cerrar</button></div>`);
   $('rtClose').onclick = closeModal;
 }
+document.addEventListener('click', (e) => { const w = e.target.closest && e.target.closest('[data-phwhy]'); if (!w || !G) return; e.preventDefault(); e.stopPropagation(); const uu = byId(G.s, w.dataset.phwhy), pw = uu && phaseWhy(G.s, uu); if (pw) showRuleText(`${uu.name}: ${pw.can ? 'participa' : 'no participa'} en esta fase`, pw.why); }, true);
 document.addEventListener('click', (e) => {
   const t = e.target.closest && e.target.closest('#panelBody .chip[title]'); if (!t || e.target.closest('[data-card]')) return;
   const tx = t.getAttribute('title'); if (!tx) return; e.preventDefault(); e.stopPropagation();
@@ -1705,13 +1752,13 @@ function altPanel(s, my) {
 }
 function phaseBadge(u) { // estado de participación de la unidad en la fase actual
   const pi = phaseInfo(G.s, u); if (!pi) return '';
-  return `<div class="row"><span class="chip ${pi.can ? 'ok' : 'warn'}" title="Situación de esta ronda y fase">${pi.can ? '✓ Participa en esta fase' : '✗ No participa en esta fase'}</span><span class="muted">${esc(pi.txt)}</span></div>`;
+  return `<div class="row"><span class="chip ${pi.can ? 'ok' : 'warn'}" title="Situación de esta ronda y fase">${pi.can ? '✓ Participa en esta fase' : '✗ No participa en esta fase'}</span><span class="muted">${esc(pi.txt)}</span> <button class="btn small" data-phwhy="${u.id}" title="Por qué sí o por qué no" aria-label="Por qué sí o por qué no participa">ⓘ</button></div>`;
 }
 function phaseList() { // unidades del jugador que pueden participar ahora (tocar para seleccionar)
   const s = G.s, my = viewer(); if (!interactive() || ['deploy', 'over'].includes(s.phase)) return '';
   const mine = s.units.filter((x) => x.owner === my && x.models > 0 && !x.garrison), rows = mine.map((x) => [x, phaseInfo(s, x)]).filter(([, p]) => p);
   const ok = rows.filter(([, p]) => p.can), no = rows.filter(([, p]) => !p.can);
-  return `<h3>Participan en esta fase (${ok.length}/${rows.length})</h3>` + (ok.length ? ok.map(([x, p]) => `<button class="btn small" data-sel="${x.id}" title="${esc(p.txt)}">✓ ${esc(x.name)}</button>`).join(' ') : '<p class="muted">Ninguna de tus unidades puede participar ahora.</p>') + (no.length ? `<details><summary class="muted">No participan (${no.length})</summary>${no.map(([x, p]) => `<div class="row"><button class="btn small" data-sel="${x.id}">${esc(x.name)}</button><span class="muted">${esc(p.txt)}</span></div>`).join('')}</details>` : '');
+  return `<h3>Participan en esta fase (${ok.length}/${rows.length})</h3>` + (ok.length ? ok.map(([x, p]) => `<button class="btn small" data-sel="${x.id}" title="${esc(p.txt)}">✓ ${esc(x.name)}</button>`).join(' ') : '<p class="muted">Ninguna de tus unidades puede participar ahora.</p>') + (no.length ? `<details><summary class="muted">No participan (${no.length})</summary>${no.map(([x, p]) => `<div class="row"><button class="btn small" data-sel="${x.id}">${esc(x.name)}</button><span class="muted">${esc(p.txt)}</span> <button class="btn small" data-phwhy="${x.id}" aria-label="Por qué no participa">ⓘ</button></div>`).join('')}</details>` : '');
 }
 function unitTab() {
   const s = G.s; const u = UI.sel ? byId(s, UI.sel) : null;
@@ -1756,7 +1803,7 @@ function unitActions(u) {
       h += `<div class="row" style="flex-wrap:wrap;gap:4px"><span class="muted">${esc(c.name)} — conoce: ${(c.spells || []).map((k) => nm(k) + cardBtn(k)).join(', ') || '—'}.${pend ? ' Aún tienes una decisión pendiente sobre sus hechizos.' : ''}</span>${pend ? `<button class="btn small primary" data-act="spdecide" data-v="${c.id}">Decidir hechizos</button>` : ''}</div>`;
     }
     for (const c of [u, ...(u.joined || [])]) if (c.leering && c.models > 0 && !s.ready[c.owner]) h += `<div class="row"><span class="muted">Espíritu Mirón: marcador a más de 8" de todo enemigo (ahora en ${c.leerSet && c.leerPos ? Math.round(c.leerPos.x) + ',' + Math.round(c.leerPos.y) : 'Kralmaw'}).</span><button class="btn small${UI.leerSel === c.id ? ' on' : ''}" data-act="leer" data-v="${c.id}">Colocar marcador</button></div>`;
-    h += `<div class="row"><button class="btn small" data-act="rot" data-v="-0.2618">⟲ Girar</button><button class="btn small" data-act="rot" data-v="0.2618">⟳ Girar</button>${u.models > 1 ? `<button class="btn small" data-act="files" data-v="-1">− fila</button><button class="btn small" data-act="files" data-v="1">+ fila</button><button class="btn small" data-act="filesinfo" title="Qué ganas y pierdes con más o menos filas" aria-label="Información sobre las filas">ⓘ</button>${spMaxOf(u) > 0 ? `<button class="btn small" data-act="sp" data-v="-0.5" title="Separación entre modelos (escaramuza)">⇥ Sep.</button><button class="btn small" data-act="sp" data-v="0.5" title="Separación entre modelos (máx ${spMaxOf(u)}&quot;)">⇤ Sep. ${u.spPref || 0}"</button>` : ''}${u.lanceable && u.models >= 3 ? `<button class="btn small ${u.lance ? 'primary' : ''}" data-act="lance" title="Formación en Lanza (cuña)">⛛ Lanza</button>` : ''}` : ''}</div>`;
+    h += `<div class="row"><button class="btn small" data-act="rot" data-v="-0.2618">⟲ Girar</button><button class="btn small" data-act="rot" data-v="0.2618">⟳ Girar</button><button class="btn small" data-act="rot" data-v="1.5708" title="Girar 90° de golpe (solo se comprueba la posición final: Core p.124 «Turn»)">⟳ 90°</button><button class="btn small" data-act="rot" data-v="3.14159265" title="Media vuelta de golpe (180°; Core p.124 «Turn» y «Reform»: hasta 180°). Solo se comprueba la posición final, no los giros intermedios">↻ 180°</button>${u.models > 1 ? `<button class="btn small" data-act="files" data-v="-1">− fila</button><button class="btn small" data-act="files" data-v="1">+ fila</button><button class="btn small" data-act="filesinfo" title="Qué ganas y pierdes con más o menos filas" aria-label="Información sobre las filas">ⓘ</button>${spMaxOf(u) > 0 ? `<button class="btn small" data-act="sp" data-v="-0.5" title="Separación entre modelos (escaramuza)">⇥ Sep.</button><button class="btn small" data-act="sp" data-v="0.5" title="Separación entre modelos (máx ${spMaxOf(u)}&quot;)">⇤ Sep. ${u.spPref || 0}"</button>` : ''}${u.lanceable && u.models >= 3 ? `<button class="btn small ${u.lance ? 'primary' : ''}" data-act="lance" title="Formación en Lanza (cuña)">⛛ Lanza</button>` : ''}` : ''}</div>`;
   } else if (s.phase === 'strategy') {
     if (u.owner === s.active && s.manualReloc?.[u.owner]) for (const c of [u, ...(u.joined || [])].filter((c) => c.models > 0)) for (const k of c.items || []) { // Pociones: las bebe el jugador
       const it = ITEMS[k]; if (!(it?.potion || (it?.darkHeart && c.wounds < c.startModels * D(c).W)) || (c.used || {})[k] || (it.potion && c.potK === s.turn + ':' + s.active)) continue;
@@ -1978,9 +2025,16 @@ function logTab() {
   });
   return `<div class="lgf" id="lgf">${LOGF.map(([k, n]) => `<button data-lf="${k}" class="${f === k ? 'on' : ''}">${n}</button>`).join('')}</div>` + (rows.join('') || '<p class="muted">Nada que mostrar con este filtro.</p>');
 }
+function pointsPanel() { // v843w: puntos de cada bando y lo que da cada unidad (puntos iniciales / actuales / PV que concede al rival)
+  const s = G.s;
+  const side = (o) => { const mine = s.units.filter((u) => u.owner === o), rows = mine.map((u) => ({ u, sc: unitScore(s, u) })), base = rows.reduce((t, r) => t + r.sc.vp, 0), me = 1 - o; // PV que obtiene el RIVAL de las unidades de este bando
+    return `<h3 style="color:${FACTIONS[s.factions[o]].color}">${fname(o)}: ${scoreVP(s, o)} PV</h3><div class="muted">Puntos de ejército: ${rows.reduce((t, r) => t + r.sc.cur, 0)} actuales de ${rows.reduce((t, r) => t + r.sc.pts, 0)} iniciales. Las unidades de este bando han concedido ${base} PV a ${esc(fname(me))} (destruida = su coste; huyendo o a un cuarto de su fuerza = la mitad), más objetivos y reglas del escenario.</div>
+    <div class="tbwrap"><table class="tbl pts"><thead><tr><th>Unidad</th><th>Inicial</th><th>Actual</th><th>PV al rival</th><th>Estado</th></tr></thead><tbody>${rows.map(({ u, sc }) => `<tr><th class="tbr">${esc(u.name)}</th><td>${sc.pts}</td><td>${sc.cur}</td><td>${sc.vp}</td><td>${esc(sc.st)}</td></tr>`).join('')}</tbody></table></div>`; };
+  return `<details class="adv" open><summary><span>Puntos y PV<small>${scoreVP(s, 0)} – ${scoreVP(s, 1)}</small></span></summary>${side(0)}${side(1)}</details>`;
+}
 function armyTab() {
   const s = G.s;
-  return [0, 1].map((o) => `<h3 style="color:${FACTIONS[s.factions[o]].color}">${fname(o)}</h3><div class="muted" style="margin-bottom:6px">${scoreVP(s, o)} PV ahora · ${s.units.filter((u) => u.owner === o && u.models > 0).reduce((t, u) => t + curPts(u), 0)} pts en pie</div><div class="ulist">${s.units.filter((u) => u.owner === o).map(unitItem).join('')}</div>`).join('<div style="height:14px"></div>');
+  return pointsPanel() + [0, 1].map((o) => `<h3 style="color:${FACTIONS[s.factions[o]].color}">${fname(o)}</h3><div class="muted" style="margin-bottom:6px">${scoreVP(s, o)} PV ahora · ${s.units.filter((u) => u.owner === o && u.models > 0).reduce((t, u) => t + curPts(u), 0)} pts en pie</div><div class="ulist">${s.units.filter((u) => u.owner === o).map(unitItem).join('')}</div>`).join('<div style="height:14px"></div>');
 }
 // v843s: pestaña «Reglas de ejército»: TODAS las reglas aplicables a la unidad seleccionada, agrupadas por origen, con su descripción y su fuente
 const ARMY_KEYS = ['blessings', 'waaagh', 'athelLoren', 'undead', 'harmony', 'willDragons', 'nehek', 'blessingChaos', 'peasantry']; // reglas que son del ejército/lista, no de una unidad (criterio documentado en VERIFICACION.md ## v843s)
@@ -2129,15 +2183,17 @@ function diceFor(events) {
     sum = `<span>${esc(FNAME[G.s.factions[0]])} <b>${e.ra}</b></span><span>${esc(FNAME[G.s.factions[1]])} <b>${e.rb}</b></span>`;
   }
   box.hidden = false;
-  const draw = (settled) => { box.innerHTML = `<div class="dt">${title}</div><div class="dr">${dice.map((d) => `<span class="die ${settled ? d.cls : 'roll'}">${settled ? (d.v !== undefined ? d.v : face(d.ok)) : 1 + Math.floor(Math.random() * 6)}</span>`).join('')}</div>${settled ? `<div class="dsum">${sum}</div>` : ''}`; };
+  const draw = (settled) => { box.innerHTML = `<div class="dt">${title}</div><div class="dr">${dice.map((d) => `<span class="die ${settled ? d.cls : 'roll'}">${settled ? (d.v !== undefined ? d.v : face(d.ok)) : 1 + Math.floor(Math.random() * 6)}</span>`).join('')}</div>${settled ? `<div class="dsum">${sum}</div><button class="btn primary" id="diceOk" type="button">OK</button>` : ''}`; if (settled) { const ok = $('diceOk'); if (ok) ok.onclick = () => { box.hidden = true; }; } };
   draw(false); let n = 0;
-  diceIv = setInterval(() => { if (++n > 8) { clearInterval(diceIv); draw(true); diceTm = setTimeout(() => { box.hidden = true; }, 2600); } else draw(false); }, 75);
+  diceIv = setInterval(() => { if (++n > 8) { clearInterval(diceIv); draw(true); } else draw(false); }, 75);
 }
 
 // ---------- selección y modos ----------
 const t0Jade = (k) => k === 'ct_sentinel_jade';
 function cancelMode() { UI.mode = null; UI.targets = null; UI.ghost = null; UI.aimMark = null; if (UI.atkHi && UI.atkHi.tgRole === 'Bloquea') UI.atkHi = null; renderPlacebar(); dirty = true; }
-function selectUnit(id) { UI.sel = id; cancelMode(); renderPanel(); }
+function selectUnit(id) { UI.sel = id; cancelMode(); renderPanel(); keepInView(id); }
+// v843w: la unidad elegida siempre queda a la vista (solo se desplaza el encuadre; nunca se gira la cámara contra el jugador)
+function keepInView(id) { try { const u = G && byId(G.s, id); if (!u || !view.w || u.owner !== viewer()) return; const p = w2s({ x: u.x, y: u.y }); if (p.x < view.w * 0.1 || p.x > view.w * 0.9 || p.y < view.h * 0.1 || p.y > view.h * 0.75) { focus({ x: u.x, y: u.y }, view.scale); dirty = true; } } catch { /* sin vista aún */ } }
 
 function unitAct(act, v, c2) {
   const s = G.s; const u = byId(s, UI.sel); if (!u) return;
@@ -2566,7 +2622,7 @@ function loop(t) {
   const continuous = lastDrew; // el fotograma anterior también se dibujó: el intervalo mide el rendimiento real
   lastDrew = false;
   if (G && (dirty || gl3.dirty || animActive() || UI.fx.length || UI.targets || UI.rival || UI.mode)) {
-    draw(cv, PB.viewS || G.s, UI, G); dirty = false; gl3.dirty = false; lastDrew = true;
+    draw(cv, UI.hold || PB.viewS || G.s, UI, G); dirty = false; gl3.dirty = false; lastDrew = true;
     if (continuous && t && lastT && !document.hidden && adaptRes(t - lastT)) { resize(cv); dirty = true; } // gráficos adaptativos: ajusta la resolución según la potencia
   }
   lastT = t || 0;

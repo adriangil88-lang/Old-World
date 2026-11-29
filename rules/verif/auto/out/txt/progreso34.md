@@ -1,0 +1,2 @@
+# progreso34 — v843w
+Puntos 1-19 tratados (ver VERIFICACION.md ## v843w). Tests 209-214. Causas: ⓘ filas = `has` sin importar; Girar = validación de pasos de 15° en despliegue; zoom = meta viewport de index.html. Nuevos: trayectoria de carga, ventanas de resultado con dados, historial de ventanas, panel de puntos, phaseWhy, circulos reales, tabletas Ultra. Aproximado: reparto de ataques por unidad; contacto de carga entre 4 puntos.
