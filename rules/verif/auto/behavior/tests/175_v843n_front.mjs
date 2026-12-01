@@ -7,8 +7,8 @@ const REAL = (await import(APP + 'data.js')).UNITS; // datos reales de la app (e
 const blk = RSRC.slice(RSRC.indexOf('// <FRONT_TABLE>'), RSRC.indexOf('// </FRONT_TABLE>'));
 const FT = new Function('const exports = {}; ' + blk.replace('export const FRONT_TABLE =', 'return ').replace(/;\s*$/, ';'))();
 const PI = Math.PI;
-T('v843n-front-cobertura', 'render.js FRONT_TABLE + rules/verif/auto/out/front_table_v843n.tsv', 'Ninguna unidad (840) queda sin frente definido: yaw finito, fuente M/G/C y evidencia; G apunta a una unidad medida (M); M se mide en la propia unidad; C no cita captura', () => {
-  const ids = Object.keys(REAL); eq(ids.length, 840, 'nº de unidades');
+T('v843n-front-cobertura', 'render.js FRONT_TABLE + rules/verif/auto/out/front_table_v843n.tsv', 'Ninguna unidad (843) queda sin frente definido: yaw finito, fuente M/G/C y evidencia; G apunta a una unidad medida (M); M se mide en la propia unidad; C no cita captura', () => {
+  const ids = Object.keys(REAL); eq(ids.length, 874, 'nº de unidades');
   for (const id of ids) {
     const f = FT[id]; ok(f, 'sin frente definido: ' + id); ok(Array.isArray(f) && f.length === 4, 'formato: ' + id);
     ok(Number.isFinite(f[0]) && Math.abs(f[0]) <= 2 * PI + 1e-6, 'yaw no válido: ' + id); ok(['M', 'G', 'C'].includes(f[1]), 'fuente no válida: ' + id);
@@ -20,11 +20,11 @@ T('v843n-front-cobertura', 'render.js FRONT_TABLE + rules/verif/auto/out/front_t
   for (const id of Object.keys(FT)) ok(REAL[id], 'entrada de la tabla sin unidad: ' + id);
   const tsv = fs.readFileSync('/home/claude/tow/rules/verif/auto/out/front_table_v843n.tsv', 'utf8').split('\n').slice(1).filter(Boolean); eq(tsv.length, ids.length, 'tsv completo');
 });
-T('v843n-front-render', 'render.js: figYaw()', 'El dibujado 3D aplica FRONT_TABLE (figYaw) a todas las figuras (mallas y procedurales) y la unidad 2D dibuja su frente en +x local de u.face', () => {
+T('v843n-front-render', 'render.js: figYaw()', 'El dibujado 3D aplica FRONT_TABLE (figYaw) a todas las figuras (mallas y procedurales) y la peana 3D (t3rect) tiene su frente en +x local de u.face', () => {
   ok(/const ya = u\.face \+ figYaw\(ut, RM\)/.test(RSRC), 'la malla no usa figYaw');
   ok(/putF\(fid, x, y, 0\.13, u\.face \+ figYaw\(ut, null\)/.test(RSRC), 'la figura procedural no usa figYaw');
   ok(!/u\.face \+ \(RM\.yaw \|\| 0\)/.test(RSRC), 'queda un yaw que no pasa por la tabla');
-  ok(/ctx\.rotate\(u\.face\)[\s\S]{0,2600}ctx\.moveTo\(d \/ 2 \+ 0\.9, 0\)/.test(RSRC), 'el frente 2D no está en +x local de u.face');
+  ok(/function t3rect\(u[^)]*\) \{\s*const \{ w, d \} = dw \|\| dims\(u\); const c = Math\.cos\(u\.face\), s = Math\.sin\(u\.face\);\s*return \[\[1, -1\], \[1, 1\], \[-1, 1\], \[-1, -1\]\]\.map\(\(\[f, l\]\) => \[u\.x \+ c \* f \* \(d \/ 2/.test(RSRC), 'el frente de la peana 3D no está en +x local de u.face');
 });
 // el frente de la figura en el mundo = u.face + yaw + (frente nativo de la malla = −yaw, medido); las reglas usan u.face: los dos coinciden
 const dimsOf = (id) => { const d = REAL[id]; const models = Math.max(1, d.min || 1); return { x: 0, y: 0, face: 0, baseW: d.baseW, baseD: d.baseD, models, files: Math.max(1, Math.min(d.files || 1, models)), type: id }; };

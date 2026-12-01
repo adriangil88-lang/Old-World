@@ -1,6 +1,6 @@
 // IA: valoración lineal de estados (pesos aprendidos) + búsqueda de una jugada con muestreo de dados.
 // Aprende por autojuego (entrenamiento ES en Node) y online tras cada partida (regresión logística sobre el resultado).
-import { nearWall, vgStep, gsFor, ripPairs, animusSources, altRun, setAIDecider, firstRoll, gkJumpSpot, gkCanJump, engagedWith, commandRange, TABLE_W, TABLE_H, garrisonOpts, reinforcePos, ambushPos, checkPlacement, rangedOf, centerController, alive, clone, apply, previewMove, chargeTargets, legalShootTargets, spellTargets, castCheck, D, unitPts, curPts, isEngaged, canAct, scoreVP, usOf, spellKeys } from './rules.js';
+import { modelPts, skCands, dblEdge, nearWall, vgStep, gsFor, ripPairs, animusSources, altRun, setAIDecider, firstRoll, gkJumpSpot, gkCanJump, engagedWith, commandRange, TABLE_W, TABLE_H, garrisonOpts, reinforcePos, ambushPos, checkPlacement, rangedOf, centerController, alive, clone, apply, previewMove, chargeTargets, legalShootTargets, spellTargets, castCheck, D, unitPts, curPts, isEngaged, canAct, scoreVP, usOf, spellKeys } from './rules.js';
 import { unitDist, sideOf, dims, inRect } from './geom.js';
 import { SPELLS, ITEMS, UNITS, LORES } from './data.js';
 import { frydGen, FRYD_RE, ctlObjects, ctAll, setReplay, PREF_ASK } from './rules.js';
@@ -78,12 +78,13 @@ export function features(s, p) {
   const init = s.initUs || [usSum(0) || 1, usSum(1) || 1];
   f[9] = usSum(p) / (init[p] || 1) - usSum(q) / (init[q] || 1);
   const pts = (s.locs || []).slice(); if (s.obj) pts.push({ x: 36, y: 24 });
-  if (pts.length || s.sec === 'dom') {
+  const hasDom = /(^|\+)g?dom(\+|$)/.test(s.sec || '');
+  if (pts.length || hasDom) {
     const near = (list, pt) => { let m = 60; for (const u of list) if (D(u).cat !== 'char' && D(u).cat !== 'mach') m = Math.min(m, Math.hypot(u.x - pt.x, u.y - pt.y)); return m; };
     let o = 0;
     for (const pt of pts) o += Math.max(-1, Math.min(1, (near(en, pt) - near(me, pt)) / 24));
-    if (s.sec === 'dom') for (const pt of [{ x: 18, y: 12 }, { x: 54, y: 12 }, { x: 18, y: 36 }, { x: 54, y: 36 }]) o += Math.max(-1, Math.min(1, (near(en, pt) - near(me, pt)) / 24));
-    f[10] = o / Math.max(1, pts.length + (s.sec === 'dom' ? 4 : 0)) + (s.objVP ? (s.objVP[p] - s.objVP[q]) / 300 : 0);
+    if (hasDom) for (const pt of [{ x: 18, y: 12 }, { x: 54, y: 12 }, { x: 18, y: 36 }, { x: 54, y: 36 }]) o += Math.max(-1, Math.min(1, (near(en, pt) - near(me, pt)) / 24));
+    f[10] = o / Math.max(1, pts.length + (hasDom ? 4 : 0)) + (s.objVP ? (s.objVP[p] - s.objVP[q]) / 300 : 0);
   }
   // --- Rasgos tácticos aprendidos: sacrificio/inmovilización, retirada, pantalla y flancos ---
   const fr = (u) => Math.max(0, Math.min(1, u.wounds / Math.max(1, u.startModels * D(u).W)));
@@ -117,7 +118,9 @@ export function features(s, p) {
   { const ph = s.phase, zg = s.units.map((h) => h.zgen); let a1 = 0, b1 = 0, a0 = 0, b0 = 0;
     try { a0 = scoreVP(s, p); b0 = scoreVP(s, 1 - p); s.phase = 'over'; a1 = scoreVP(s, p); b1 = scoreVP(s, 1 - p); } catch (e) { a1 = a0; b1 = b0; } finally { s.phase = ph; s.units.forEach((h, i) => { h.zgen = zg[i]; if (h.zgen === undefined) delete h.zgen; }); }
     f[18] = Math.max(-2, Math.min(2, ((a1 - a0) - (b1 - b0)) / Math.max(1, tot) * 3)); }
-    const cov = (list) => list.reduce((v, u) => { if (D(u).cat === 'mach') return v; let c = 0; for (const T of s.terrain || []) { if (T.kind === 'deco' || !inRect({ x: u.x, y: u.y }, T)) continue; c = Math.max(c, T.kind === 'hill' ? 1 : ['wood', 'ruin', 'building', 'tower'].includes(T.kind) ? 0.8 : 0.3); } return v + c * curPts(u); }, 0);
+    // v909 H4: con Escaramuzadores modelo a modelo la cobertura es la de cada peana (fracción de modelos bajo terreno), no la del centro de la unidad: así la valoración aprendida distingue colocar los modelos uno a uno en el bosque de dejar el bloque con el centro dentro
+    const covAt = (p) => { let c = 0; for (const T of s.terrain || []) { if (T.kind === 'deco') continue; if (!inRect(p, T)) { if (['building', 'ruin', 'wall'].includes(T.kind) && Math.hypot(Math.max(Math.abs(p.x - T.x) - T.w / 2, 0), Math.max(Math.abs(p.y - T.y) - T.h / 2, 0)) <= 1.5) c = Math.max(c, 0.5); continue; } c = Math.max(c, T.kind === 'hill' ? 1 : ['wood', 'forest', 'ruin', 'building', 'tower', 'wall'].includes(T.kind) ? 0.8 : 0.3); } return c; }; // v910: cada modelo cuenta por su terreno (campo abierto, colina, edificio, bosque...) y por estar sobre un objetivo
+    const cov = (list) => list.reduce((v, u) => { if (D(u).cat === 'mach') return v; const P = u.mp && u.sp > 0 && u.models > 1 ? modelPts(u) : null; return v + (P && P.length ? P.reduce((t0, p) => t0 + covAt(p), 0) / P.length : covAt({ x: u.x, y: u.y })) * curPts(u); }, 0);
     f[17] = Math.max(-2, Math.min(2, (cov(me) - cov(en)) / tot * 3)); }
   // v830: Banda variopinta: valor (coste del equipo por modelo, del libro de ejércitos) de los modelos colocados en la fila delantera frente a la media de la unidad; el peso aprendido decide cuánto importa
   { let g = 0; const mv = (u) => { const L = u.mgP, n = L.length, F = Math.max(1, Math.min(u.files || 1, n)), os = optList(u.type), c = {}; const v = (k) => (c[k] ??= k === '_b' ? 0 : (os.find((o) => o.id === k)?.cost || 0)); let a = 0, fr = 0; for (let i = 0; i < n; i++) { a += v(L[i]); if (i < F) fr += v(L[i]); } return fr - (F * a) / n; };
@@ -220,6 +223,8 @@ function moveCandidates(s, u, cfg) {
     const ao = Math.atan2(L0.y - u.y, L0.x - u.x), dd = Math.hypot(L0.x - u.x, L0.y - u.y);
     for (const [mul, march] of [[1, false], [2, true]]) if (!march || cfg.march) tryDest(ao, Math.max(0.5, Math.min(d.M * mul, dd - (L0.r || 3) * 0.5)), march);
   }
+  // v908 (Core p.184-187): Escaramuzadores modelo a modelo: disposiciones del grupo, cobertura y repliegue; la valoración aprendida las compara con el resto de movimientos
+  if (u.models >= 3 && D(u).sr.includes('skirmish')) { for (const a of skCands(s, u, { fracs: [1, 0.5], march: false })) out.push(a); if (cfg.march) for (const a of skCands(s, u, { fracs: [1], march: true }).filter((q) => /^(line|wedge)/.test(q.sk))) out.push(a); }
   // reorientarse sin avanzar
   out.push({ t: 'move', id: u.id, x: u.x, y: u.y, face: base, march: false });
   out.push(...gar);
@@ -325,12 +330,14 @@ function optionGroups(s, p) {
       if (c.legAlt?.orig && s.turn === 1 && !(c.casted || []).length) G.push({ key: 'lg' + c.id, alts: [...c.legAlt.orig.filter((k) => k !== c.legAlt.repl).map((k) => ({ t: 'legPick', id: c.id, drop: k })), { t: 'legPick', id: c.id, drop: 'none' }] }); // Lore Legacy: qué hechizo tirado se sustituye (o ninguno), aprendido
       if (c.loreAlt && c.spellAlt && s.turn === 1 && !(c.casted || []).length) G.push({ key: 'lo' + c.id, alts: c.loreAlt.opts.filter((l) => l !== c.lore).map((l) => ({ t: 'loreSet', id: c.id, lore: l, blind: 1 })) }); // v843r: Saber del Mago (Core p.106-107, se elige al escribir la lista): decisión del decisor aprendido, a ciegas (no conoce las caras tiradas; las valora con tiradas nuevas en la simulación)
       if (c.spellAlt && s.turn === 1 && !(c.casted || []).length) { const A = c.spellAlt, sigOn = c.spells.includes(A.sig); G.push({ key: 'sa' + c.id, alts: [...A.rolls.filter((k) => !sigOn || c.spells.includes(k)).map((k) => ({ t: 'spellPick', id: c.id, drop: k })), ...(sigOn ? [{ t: 'spellPick', id: c.id, drop: 'sig' }] : []), ...(A.neh || []).flatMap((n) => A.rolls.map((k) => ({ t: 'spellPick', id: c.id, drop: k, take: n })))] }); } // Core p.110: descartar un hechizo tirado por la firma, o conservar todos (autoaprendizaje)
-      if (c.tomeAlt && s.turn === 1 && !(c.casted || []).length) for (const k of c.spells.filter((x) => x !== LORES[c.lore]?.sig)) G.push({ key: 'tm' + c.id + k, alts: [{ t: 'tomePick', id: c.id, drop: k, take: 'none' }, ...c.tomeAlt.pool.filter((x) => !c.spells.includes(x)).map((n) => ({ t: 'tomePick', id: c.id, drop: k, take: n }))] }); // Tomo de los Dioses Oscuros: qué hechizos tirados se sustituyen (autoaprendizaje)
+      if (c.tomeAlt && s.turn === 1 && !(c.casted || []).length) for (const k of c.spells.filter((x) => c.tomeAlt.free || x !== LORES[c.lore]?.sig)) G.push({ key: 'tm' + c.id + k, alts: [{ t: 'tomePick', id: c.id, drop: k, take: 'none' }, ...c.tomeAlt.pool.filter((x) => !c.spells.includes(x)).map((n) => ({ t: 'tomePick', id: c.id, drop: k, take: n }))] }); // Tomo de los Dioses Oscuros: qué hechizos tirados se sustituyen (autoaprendizaje)
       // v833: wpnPick — se decide en el momento (aiPick en la regla), sin alternativa previa
       if (D(c).cult && !c.cultUsed && !c.fleeing) G.push({ key: 'cu' + c.id, alts: [{ t: 'cult', id: c.id }] }); // Cultos Caóticos: alabar a los dioses (una vez por partida), momento elegido por la valoración aprendida
+      if (sr.includes('swallowWhole') && !c.fleeing && c.swallowK !== s.turn + ':' + c.owner) for (const e of engagedWith(s, c).filter((x) => ['regInf', 'heavyInf'].includes(D(x).tt))) G.push({ key: 'sw' + c.id + e.id, alts: [{ t: 'swallow', id: c.id, target: e.id }] }); // Tragar entero: opcional, valoración aprendida
       if (sr.includes('primRoar') && !c.roarUsed && !c.fleeing && !isEngaged(s, c)) G.push({ key: 'pr' + c.id, alts: [{ t: 'roar', id: c.id }] }); // Rugido Primigenio: opcional, valoración aprendida
       // v833: soulDir — se decide en el momento (aiPick en la regla), sin alternativa previa
       if (c.type === 'lm_temple') G.push({ key: 'ng' + c.id, alts: [{ t: 'pref', id: c.id, k: 'noGuard', v: !c.noGuard }] }); // Guardianes: transferir o no los impactos al Slann, valoración aprendida
+      if (D(c).hornIsha && !c.hornIshaUsed && !c.fleeing) G.push({ key: 'hi' + c.id, alts: [{ t: 'hornIsha', id: c.id }] }); // Cuerno de Isha (un solo uso): momento elegido por la valoración aprendida
       if (sr.includes('hornHunt') && !(c.used && c.used.horn)) G.push({ key: 'hn' + c.id, alts: [{ t: 'horn', id: c.id }] });
       if (sr.includes('skaryn')) G.push({ key: 'sk' + c.id, alts: alive(s, 1 - p).filter((e) => unitDist(h, e) <= 18).map((e) => ({ t: 'skaryn', id: c.id, target: e.id })) });
       if ((c.items || []).includes('power_scroll') && !c.used?.power) G.push({ key: 'pw' + c.id, alts: [{ t: 'pref', id: c.id, k: 'pwOn', v: !c.pwOn }] }); // Pergamino de Poder: cuándo usarlo (autoaprendizaje)
@@ -476,7 +483,8 @@ export function nextAction(s, cfg, st) {
       const en = alive(s, 1 - p).sort((a1, b1) => unitDist(g, a1) - unitDist(g, b1))[0], pos = gkJumpSpot(s, g);
       if (en && pos && Math.hypot(en.x - pos.x, en.y - pos.y) + 6 < unitDist(g, en)) return { t: 'gkjump', id: g.id, auto: true };
     }
-    if (s.turn >= 2 || s.stir) for (const ru of (s.reserves || []).filter((x) => x.owner === p && !x.hiddenIn && !x.detRes)) {
+    if (s.turn >= 2 || s.stir || (s.reserves || []).some((x) => x.owner === p && x.dblRes)) for (const ru of (s.reserves || []).filter((x) => x.owner === p && !x.hiddenIn && !x.detRes && (s.turn >= 2 || s.stir || x.dblRes))) {
+      if (ru.dblRes) { const ed = dblEdge(s, ru.owner); st.done.add('rsv' + ru.id); for (const y of [24, 12, 36, 6, 42]) { const pos = ambushPos(ru, ed, y); if (!checkPlacement(s, ru, { ...pos, files: ru.files }, { enemyGap: 1 })) { const t0 = { t: 'enter', id: ru.id, edge: ed, y }; if (apply(cloneS(s), t0).ok) return t0; } } st.done.delete('rsv' + ru.id); if (s.turn >= 6) st.done.add('rsv' + ru.id); continue; } // v906 H: reservas de dobles (Double Envelopment): entran por el borde corto del mapa en cualquier turno
       if (st.done.has('rsv' + ru.id)) continue;
       if (s.stir) { // Stirhügel: refuerzos escalonados (mitad en el turno 1, el resto en el 2); la zona de entrada la sortea el motor (D3)
         const idx = (s.reserves || []).filter((x) => x.owner === p).indexOf(ru);
@@ -492,7 +500,7 @@ export function nextAction(s, cfg, st) {
       if (ru.mineAmb) for (let i = 0; i < (s.mines?.[ru.owner] || []).length; i++) { const mk = s.mines[ru.owner][i], pos = { x: mk.x, y: mk.y, face: s.zones[ru.owner].y1 >= TABLE_H - 0.01 ? -Math.PI / 2 : Math.PI / 2, files: ru.files }; if (!checkPlacement(s, ru, pos, { enemyGap: 6 })) return { t: 'enter', id: ru.id, mine: i }; }
       if (ru.bmAmb) { for (const edge of ['top', 'bottom']) for (const xx of [22, 10, 34, 16, 28, 6, 38]) { const pos = ambushPos(ru, edge, xx); if (!checkPlacement(s, ru, pos, { enemyGap: 4 })) return { t: 'enter', id: ru.id, edge, x: xx }; } st.done.delete('rsv' + ru.id); if (s.turn >= 6) st.done.add('rsv' + ru.id); continue; }
       if (!ru.rescue) for (const dx of [0, 8, -8, 16, -16, 24, -24, 30, -30]) { const pos = reinforcePos(s, ru, 36 + dx); if (pos && !checkPlacement(s, ru, pos, { enemyGap: gap })) return { t: 'enter', id: ru.id, x: pos.x }; }
-      if (ru.ambusher) for (const edge of ru.rescue ? ['left'] : ['left', 'right', 'top', 'bottom']) for (const y of (edge === 'top' || edge === 'bottom' ? [36, 20, 52, 10, 62] : [24, 16, 32, 8, 40])) { const pos = ambushPos(ru, edge, y); if (!checkPlacement(s, ru, { ...pos, files: ru.files }, { enemyGap: 8 })) return { t: 'enter', id: ru.id, edge, y }; }
+      if (ru.ambusher) for (const edge of ru.rescue ? ['left'] : ['left', 'right', 'top', 'bottom']) for (const y of (edge === 'top' || edge === 'bottom' ? [36, 20, 52, 10, 62] : [24, 16, 32, 8, 40])) { const pos = ambushPos(ru, edge, y); if (!checkPlacement(s, ru, { ...pos, files: ru.files }, { enemyGap: D(ru).sr.includes('unseenThreat') ? 4 : 8 })) return { t: 'enter', id: ru.id, edge, y }; }
     }
     if (s.winter && p === 1 && s.phase === 'move') for (const u of alive(s, p)) {
       if (st.done.has(u.id) || !canAct(s, u) || !(u.type === 'goods_cart' || D(u).general)) continue;

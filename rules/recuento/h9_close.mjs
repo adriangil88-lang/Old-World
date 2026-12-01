@@ -1,0 +1,8 @@
+// v906 Fase H, bloque 9: cierres de filas PARCIAL/SIN_FUENTE de fases anteriores resueltas con la lectura visual del PDF o con sondas propias.
+import { row, DATA, R, srcLine, engLine } from './h_lib.mjs';
+const SC = R.SCENARIOS;
+export function run() {
+  row('westerland', 'War in the Shadowlands: zona A (franja de 7,5" hasta 9" del borde derecho), zona B (desde 9" del izquierdo), 15" entre ellas, objetivos en las esquinas interiores (mapa del PDF p.22 leído visualmente)', 'AJ Westerland PDF p.22 (lectura visual, rendering pdftoppm)', engLine('rules.js', /shadow: \{/), () => SC.shadow.z[0].x1 === 35 && SC.shadow.z[1].x0 === 9 && SC.shadow.z[0].y1 === 7.5 && SC.shadow.z[1].y0 === 22.5, { desc: 'SCENARIOS.shadow.z', nota: 'Resuelve AL-060 (antes SIN_FUENTE).' });
+  row('westerland', 'Objetos «extremadamente comunes» del AJ Westerland: el PDF (pp.36-38) no muestra asterisco en ningún objeto, así que ninguno es extremadamente común', 'AJ Westerland PDF pp.36-38 (lectura visual)', engLine('data.js', /aj_quietude: \{/), () => ['aj_quietude', 'aj_disruption', 'aj_spellcraft'].every((k) => !DATA.ITEMS[k].common && !DATA.ITEMS[k].xcommon), { desc: 'ITEMS aj_* sin marca de extremadamente común', nota: 'Resuelve AL-298.' });
+  row('profeta', 'El Profeta y el Cazador: zonas de despliegue de 12" para ambos bandos y Piedra de las Manadas a 6" del borde de la zona del defensor (mapa del AJ de los Elfos Silvanos p.18 leído visualmente)', 'AJ Elfos Silvanos PDF p.18 (lectura visual)', engLine('rules.js', /prophet: \{/), () => SC.prophet.z[0].y0 === 36 && SC.prophet.z[1].y1 === 12 && SC.prophet.feat.y === 6, { desc: 'SCENARIOS.prophet.z/feat', nota: 'Resuelve AW-381 (antes SIN_FUENTE).' });
+}

@@ -1,0 +1,744 @@
+id	fichero	clase	evidencia	nota
+C2-001	core_2	NA	-	Líneas 2001-2622 del texto: ambientación sin regla; sin efecto de juego.
+C2-002	core_2	OK	rules.js:PHASES(l.46) PHASE_NAME; createGame/despliegue en rules.js:1457	Resumen de la secuencia (reunir, escenario, terreno, despliegue, batalla, resultado): el motor la sigue (editor de ejército, escenario, terreno, despliegue, fases strategy/move/shoot/combat, victoria). El detalle se audita en sus secciones.
+C2-003	core_2	OK	main.js:315-319 (UNDO_OK solo deployMove/move/pref/join/leave; se vacía al tirar dados)	Tras tirar dados no hay deshacer (azar consumido borra la pila); el movimiento comprometido solo es reversible por el deshacer de diseño (el libro pide tolerancia al cambio de idea antes de comprometer); filosofía de diseño documentada.
+C2-004	core_2	OK	geom.js:84-91 polyDist (peana a peana, segmento a segmento), geom.js:105 unitDist	Distancias en pulgadas entre peanas más cercanas, calculadas siempre que se necesitan (no hay restricción de momento).
+C2-005	core_2	OK	geom.js:84 polyDist; rules.js:2366 rectDist; unitDist usado en alcances (p.ej. rules.js:6469)	«A menos de X» = distancia mínima de peana a peana <= X; cualquier parte de la peana cuenta porque se mide al borde.
+C2-006	core_2	NA	-	El motor no modela bandejas de movimiento: las unidades son siempre su peana (geom.js dims/corners); equivale a medir siempre por la peana.
+C2-007	core_2	OK	rules.js:3276-3284 (checkPlacement por cada posición del trayecto; unidades bloqueadas salvo pantalla de escaramuzadores)	Ninguna unidad puede mover a través de otra: cada paso del camino comprueba solape con unidades y el movimiento se rechaza con «Camino bloqueado».
+C2-008	core_2	OK	rules.js:3278-3281 (FAQ Core p.21: solo el borde delantero no puede atravesar; una esquina trasera sí al girar de ala)	La esquina puede atravesar otra unidad durante una maniobra de giro; el borde delantero no (FAQ Core p.21).
+C2-009	core_2	OK	rules.js:8464-8472 (Math.atan2(target.y-w.y,target.x-w.x) en persecución)	Directamente hacia = a lo largo de la línea entre centros; igual en huida (dirección opuesta).
+C2-010	core_2	OK	rules.js:56 d6 = 1+floor(rnd*6)	Dado de seis caras uniforme con PRNG sembrado.
+C2-011	core_2	OK	rules.js:57 d3 = 1+floor(rnd*3)	Distribución idéntica a D6/2 redondeado hacia arriba (cada valor 1/3).
+C2-012	core_2	OK	rules.js:3619 artDie=ART[rzD6-1]; 3629 artDieM (popup+tabla)	Seis caras 2,4,6,8,10,Avería; aviso con tabla antes de tirar.
+C2-013	core_2	OK	rules.js:149 TB_SCAT; 3911; 8954	Dado de dispersión: 2 caras ¡Impacto! (1-2) y 4 flechas (3-6).
+C2-014	core_2	OK	rules.js:3911, 8954-8968	Con ¡Impacto! no se mueve; con flecha se mueve en dirección aleatoria la distancia indicada ignorando terreno/unidades, y si cruza el borde de mesa se retira (FAQ Principios).
+C2-015	core_2	OK	rules.js:4493 hitRoll(need); 10 usos «>= need»	Éxito con N o más en todas las tiradas «N+» (p.ej. rules.js:2942 r<need falla).
+C2-016	core_2	OK	rules.js:63-70 rollExpr (suma n dados); 244 rollLd 2D6	NdX suma los dados.
+C2-017	core_2	OK	rules.js:2753 (need calculado tras modificadores), rules.js:63-70 rollExpr (suma tras tirar)	Modificadores aplicados tras la tirada; las divisiones de tiradas se tratan en cada regla (D3=D6/2 arriba en rules.js:57).
+C2-018	core_2	OK	rules.js:2942 (r === 1 falla antes de comparar con need), rules.js:4493	Se distingue el natural (r) del modificado (need/mod) en las tiradas de salvación/impacto.
+C2-019	core_2	OK	rules.js:1017-1050 rollOffWhy/rollOffAck	Tirada enfrentada con aviso; gana el mayor y se repite en empate.
+C2-020	core_2	DEFECTO	rules.js:2696-2703 hitRoll (HRR); rules.js:4495-4499 (rrU en disparo); rules.js:7797-7812 (rdd en combate); tests v889-c2020	v889 (b4b_veredictos.tsv): Core p.94 (core_rulebook.txt:2727-2729): un dado no puede repetirse mas de una vez, sea cual sea la fuente. El motor encadenaba repeticiones independientes sobre el mismo dado de impactar (Odio/estandarte/Furia primigenia/Reliquia de la Suerte...). Corregido en impactar cuerpo a cuerpo y disparo; NO auditadas las cadenas de tirada para herir, salvaciones y otros chequeos. [veredicto B4 anterior: OK]
+C2-021	core_2	OK	rules.js:5404, 5614 (repite el chequeo entero [a,b]); 4493	Se repiten todos los dados del chequeo múltiple (2D6 entero).
+C2-022	core_2	NA	-	Regla social de jugadores; el motor impone las reglas y no hay desacuerdos.
+C2-023	core_2	OK	"rules.js:3911 rad 1.5/2.5 (diámetro 3""/5""); 3874-3900 blastCount"	"Plantilla redonda de 3"" y 5""."
+C2-024	core_2	OK	"rules.js:3831-3870 flameHits (lágrima de ~8"")"	"Plantilla de llamas desde el borde frontal con longitud 8""."
+C2-025	core_2	OK	rules.js:3900 (d - hb < hole || d + hc <= rad)	Peana entera bajo la plantilla o parte bajo el agujero central = impacto automático.
+C2-026	core_2	OK	rules.js:3900 rzD6(...) >= 4	Parcialmente bajo la plantilla = 4+.
+C2-027	core_2	OK	data.js:1642 (de_crossbows: M, W, WS, BS, S, T, I, A, Ld) y rules.js:381 D(u)	Nueve características en el perfil de cada unidad y leídas por el motor.
+C2-028	core_2	OK	rules.js:2297-2300 ldOf (Math.min(10,…) y Math.max(2,…)); geom/rules usan tope 10 en bonos de Ld	Las características se mantienen en 0-10 en el caso que los modifica el motor (Ld tope 10, mínimo 2/1); no se excede 10 salvo reglas que lo permiten expresamente.
+C2-029	core_2	OK	rules.js:381-392 D(u) con b.mixRear/mixView; rules.js:5612-5613 (montura y jinete como modelos distintos: u.mount, personajes montados cat 'char' con mount true)	Los perfiles divididos se tratan como modelos distintos: la montura tiene su propio perfil/heridas (mixRear) y el jinete el suyo.
+C2-030	core_2	OK	rules.js:7786-7787	Con HA 0 el objetivo no se defiende (impacto automático) y un atacante con HA 0 no impacta; es la lectura exacta del libro.
+C2-031	core_2	OK	rules.js:4411	Con HP 0 no se hacen ataques a distancia (mensaje explícito Core p.97).
+C2-032	core_2	PARCIAL	rules.js:2855-2862 (TSLAIN: solo Resistencia a 0 → muere); Fuerza se limita a >= 1 en rules.js:2854, 6758, 6784-6816; Heridas a 0 no se contempla	v889 (b4b_veredictos.tsv): Core p.97 Characteristics of Zero (core_rulebook.txt:2848-2850): Fuerza, Resistencia o Heridas a 0 → muerto. Solo se implementa la Resistencia; Fuerza se fija a minimo 1 (un efecto -F que la llevara a 0 deberia matar al modelo). Alcance practico muy bajo (S1 + efecto -F); pendiente B4c. [veredicto B4 anterior: OK]
+C2-033	core_2	OK	rules.js:2683 cFail(r, v)	Test de característica: se supera con D6 <= v (r > v falla).
+C2-034	core_2	OK	rules.js:2297-2306 (ldOf toma el Ld más alto: campeón, mixRear, personajes unidos con Math.max)	El valor más alto de la unidad se usa en Liderazgo; para otras características las unidades mixtas pasan por D(u)/mixView que toma el perfil mayoritario (rules.js:381-388); las FAQ no piden más.
+C2-035	core_2	OK	rules.js:2683 (r === 6 falla; r === 1 supera; !(v > 0) falla)	Exactamente: 6 natural falla, 1 natural supera, característica 0 o «-» falla automáticamente.
+C2-036	core_2	OK	rules.js:244-250 rollLd (2D6 con aviso/tabla antes de tirar), 5379 pass = (1,1) || (sum <= ldOf && !(6,6))	Chequeo 2D6 <= Ld; aviso con tbLd antes de tirar (rules.js:144).
+C2-037	core_2	OK	rules.js:2299-2306 ldOf (Math.max con campeón y personajes unidos)	Se usa el Ld más alto de la unidad.
+C2-038	core_2	OK	rules.js:144 tbLd (2 supera, 12 falla), 5379 y 5613 okL	Doble 1 natural siempre supera; doble 6 natural siempre falla. Los 5 sitios sin comprobar el 6-6 (rules.js:6037, 6290, 6469, 8878, 10096) usan Ld <= 10 (tope de ldOf) y 6+6=12 nunca <= Ld, por lo que el resultado es idéntico.
+C2-039	core_2	OK	rules.js:2297 ldOf (ld = d.Ld − u.ldm + wb + fx mwLd…), rules.js:287-293 gazeD	Los modificadores se suman/restan a la característica antes de comparar.
+C2-040	core_2	OK	data.js:3488 unitCost (ppm por modelo + opciones + mando + objetos)	Valor en puntos y suma del ejército (armyIssues/armyCost del editor).
+C2-041	core_2	OK	data.js baseW/baseD por unidad (p.ej. de_crossbows baseW 25, baseD 25); geom.js:10 dims(u)	Cada modelo tiene peana rectangular con las dimensiones del libro; la huella de la unidad se calcula de ellas.
+C2-042	core_2	NA	-	Nota del diseñador sobre rebasar miniaturas físicas; sin efecto en el motor.
+C2-043	core_2	OK	data.js min/max por unidad (p.ej. de_crossbows min 10 max 30); armyIssues	Tamaño mínimo/máximo validado al crear el ejército.
+C2-044	core_2	OK	data.js:29-42 TROOP (categorías y subcategorías) y cat 'inf','cav','chariot','mon','mach','char'	Cinco categorías y subcategorías con sus reglas; «Personaje» como cat 'char'.
+C2-045	core_2	OK	data.js arm por unidad (light/heavy/plate/none) y armouras de monstruos/carros calculadas; rules.js salvación	Valor de armadura por modelo; los grandes lo traen definido en su perfil.
+C2-046	core_2	OK	data.js opts/champ/std/mus por unidad; unitCost data.js:3488	Equipo, opciones y modelos de mando (campeón, portaestandarte, músico) con su coste.
+C2-047	core_2	OK	data.js wizard {level, lore}; rules.js:1634 createGame (reparto de saberes)	Linaje y Nivel de Hechicería en el perfil.
+C2-048	core_2	OK	data.js sr[] por unidad; ITEMS	Reglas universales/de ejército/únicas como sr[] y objetos mágicos en ITEMS.
+C2-049	core_2	OK	rules.js UNITS cat 'char'/'mach'/chariot con models 1; D(u)	Los modelos únicos son una unidad de un modelo.
+C2-050	core_2	OK	rules.js:10147 a.k === 'formation' (se elige al desplegar y se cambia reformando, Core p.125)	Formación fijada por reglas; con varias el jugador elige y la cambia al reformar.
+C2-051	core_2	OK	geom.js:10-27 dims(u) (files×ranks, peana contra peana, la última fila con menos), rules.js:2263 isColumn	La unidad en Orden cerrado se coloca en rejilla de filas y columnas con el mismo número por fila y la trasera incompleta.
+C2-052	core_2	OK	rules.js:2263 isColumn (ranks > files = columna); inversa = Orden de combate	Más ancha que profunda o cuadrada no es columna: es Orden de combate.
+C2-053	core_2	OK	rules.js:2265-2282 rankBonus (cada fila tras la primera con >= minRank modelos, tope maxRank), data.js:29-42 TROOP	+1 por fila con los modelos mínimos de su tipo hasta el máximo del tipo.
+C2-054	core_2	OK	rules.js:2278-2280 (inRank = min(files, models − files·r) para la fila trasera incompleta)	La fila trasera incompleta cuenta si alcanza minRank.
+C2-055	core_2	OK	data.js:401 maxRank por regla (Horda ya incluida en maxRank: rules.js:2281 comentario)	Reglas especiales (Horda, etc.) suben maxRank en el perfil.
+C2-056	core_2	OK	rules.js:2270-2271 (u.dod: maxRank −1 por hechizo/terreno), disrupted/column/skirmish/garrison devuelven 0	El máximo se reduce por formación, hechizos o terreno.
+C2-057	core_2	OK	rules.js:8064-8066 (files >= ranks && closeOrder && !skirmish && usOf >= 10: +1)	FAQ p.101: solo Orden cerrado en Orden de combate con FU 10+ (una unidad de un modelo también), una sola vez por unidad.
+C2-058	core_2	OK	rules.js:2263 isColumn	Más profunda que ancha = Marcha en columna (solo inf/cav, no escaramuza, no lanza).
+C2-059	core_2	OK	rules.js:2266 rankBonus devuelve 0 si isColumn	La columna no reclama Bonus de filas.
+C2-060	core_2	OK	rules.js:5477-5483 (isColumn(u): sin Drilled colFail = la carga no se mueve y fracasa; Drilled reforma antes de mover por FAQ)	Una Columna de marcha no puede mover la carga (no se mueve y fracasa), salvo que la FAQ de Drilled permita reformar antes de mover.
+C2-061	core_2	OK	rules.js:2263 moveLimits: mk = m*(isColumn ? 3 : 2)	La marcha en columna triplica M (3×M) y en el resto 2×M.
+C2-062	core_2	OK	rules.js:7507-7509 (enemigo con usOf >= 5, o >= 10 si la unidad es Infantería pesada: regla propia del tipo, Core p.188; lado ≠ frontal y no Escaramuza)	Alterada al ser trabada por flanco/retaguardia por una unidad con FU 5+; los Escaramuzadores no causan Alteración (rules.js:7507 !has(e,'skirmish')).
+C2-063	core_2	OK	rules.js:9702 terrainDisrupted (diffFrac >= 0.25), 9745 (inside/tot >= 0.25)	Alterada al acabar el movimiento con 25% o más en terreno difícil (solo Orden cerrado).
+C2-064	core_2	OK	rules.js:9702 straddlesLow(s,u)	Alterada si acaba a horcajadas de un obstáculo lineal bajo (salvo Ruedas trituradoras, regla propia).
+C2-065	core_2	OK	rules.js:2266 (u.disrupted → 0)	Alterada no reclama Bonus de filas.
+C2-066	core_2	OK	rules.js:7507 (!has(e,'skirmish'))	Los Escaramuzadores enemigos no causan Alteración.
+C2-067	core_2	OK	rules.js:1113 applyWounds, 2861 (through)	Cada herida no salvada resta una Herida y a 0 el modelo es baja.
+C2-068	core_2	OK	rules.js:1113 (room = startModels*W − wounds, heridas al mismo modelo hasta matarlo)	Se pierden las Heridas de un modelo hasta matarlo antes de pasar al siguiente; no se reparten.
+C2-069	core_2	OK	rules.js:2601-2612 casEnd (popup «Retirar bajas»: el jugador elige extremo L/R; la IA con decisor aprendido aiPick 'casEnd')	Bajas desde la fila trasera por el extremo que elige el jugador, con los restantes adyacentes.
+C2-070	core_2	DEFECTO	rules.js:4409 (stLost); combate rules.js:6703/7608/7958	v889 (b4b_veredictos.tsv): Core p.146 (core_rulebook.txt:3044-3058, 4638): un modelo que dio un paso al frente no ataca (disparo ni combate) en esa fase. En Disparo no se descontaba; ahora los tiradores bajan por las bajas de la fase (phaseStart-models). Test v889-c2070. [veredicto B4 anterior: PARCIAL]
+C2-071	core_2	OK	rules.js:2601-2606 casEnd (M0 <= F: una fila; n par se retira por igual de ambos extremos, n impar elige)	Una sola fila pierde bajas por ambos extremos por igual.
+C2-072	core_2	OK	geom.js:157-171 sideOf (arcos desde las esquinas a 45°; cuatro cuadrantes de 90°)	Frontal/flanco/trasero desde las esquinas de la peana.
+C2-073	core_2	OK	geom.js:148 arcFrame(u), sideOf; unidad = bloque de modelos con mismo face	La orientación de la unidad es la de sus modelos (u.face).
+C2-074	core_2	OK	rules.js:5657-5660 spellTargets (inFrontArc), geom.js:310 losSweep(arc)	Arco de visión de 90° frontal por defecto.
+C2-075	core_2	OK	geom.js:310-365 losSweep/losEdge (rayos desde el arco de visión hacia cualquier parte de la peana)	Visión si hay una línea recta sin interrupciones desde el arco a cualquier parte del objetivo.
+C2-076	core_2	OK	geom.js:310 losSweep(obs: unidades y terreno bloquean), rules.js losEval	Los modelos/unidades bloquean; en la práctica solo ve la primera fila.
+C2-077	core_2	OK	rules.js losEval (id === a.id / misma unidad no bloquean)	Se ve a sí mismo y a su unidad.
+C2-078	core_2	OK	rules.js:3973-3989 coverMod (por modelo: ocultos <= mitad = parcial 1, > mitad = completa 2), 4425-4427 aplica	Cobertura parcial hasta la mitad oculta; completa si más de la mitad.
+C2-079	core_2	OK	data.js:29-42 TROOP y cat inf/cav/chariot/mon/mach	Cinco categorías con subcategorías y herencia de reglas por categoría (infTT/cavTT).
+C2-080	core_2	OK	data.js:29-42 TROOP (minRank, maxRank, us)	Coinciden con la tabla: inf regular 5/+2/1, pesada 4/+2/1, monstruosa 3/+2/3, caballería 5/+1/2, 4/+1/2, 3/+1/3, bestias 5/+1/1, carro ligero 3/+1/3, pesado -/-/5, monstruos y máquinas por Heridas, enjambres 3 sin bonus.
+C2-081	core_2	OK	rules.js:682 usOf (models × d.us + personajes unidos)	FU = modelos actuales por FU por modelo.
+C2-082	core_2	OK	data.js:401 y 7293 (d.us = d.W para monCreature/behemoth); rules.js:678 usOf mach = startModels·crewW	Monstruos: FU = Heridas iniciales; máquinas por dotación. Excepciones de data (ok_gorgers 3, bm_preyton 6) vienen de su libro de ejército.
+C2-083	core_2	OK	rules.js:5693-5712 castCheck (d.wizard), data.js wizard {level, lore}	Todo modelo con wizard lanza hechizos.
+C2-084	core_2	OK	data.js wizard.level 1..4; rules.js:1622 (picks = level)	Niveles 1 a 4 con tantos hechizos como el nivel.
+C2-085	core_2	OK	rules.js:1630-1660 (lk/lk0: el libro elige un saber de varios al crear la lista)	Cada Mago tiene su saber o elige uno entre varios al escribir la lista.
+C2-086	core_2	OK	rules.js:1622-1664 createGame (generación antes del despliegue, por Mago; orden irrelevante porque son independientes)	Los hechizos se generan antes del despliegue.
+C2-087	core_2	OK	rules.js:1622-1625 (picks por pool.splice(random) sin repetir = D6 repitiendo duplicados; extraRoll)	Equivale a tirar D6 por nivel repitiendo duplicados (muestreo sin reemplazo uniforme).
+C2-088	core_2	OK	rules.js:1662 u.spellAlt{sig, rolls} (popup en el despliegue: descartar uno y tomar la firma)	El descarte por la firma es opcional del jugador en popup (IA con decisor aprendido en la misma ventana).
+C2-089	core_2	OK	data.js LORES (cada saber: sig + pool de seis)	Seis numerados y uno de firma.
+C2-090	core_2	OK	rules.js:5712 type enchant/hex/conveyance/missile/vortex/assail en SPELLS	Seis categorías de hechizo.
+C2-091	core_2	OK	rules.js:5665 (enchant → alive(s,u.owner))	Encantamiento con objetivo solo amigo.
+C2-092	core_2	OK	rules.js:5736 («Ese hechizo ya se lanzó con éxito sobre esa unidad este turno (sin efecto adicional)»)	Mismo Encantamiento/Maleficio/Traslado repetido sobre la misma unidad en el turno se impide (sin efecto adicional).
+C2-093	core_2	OK	rules.js:5691 (alive(s, 1 − u.owner) en el retorno final de spellTargets0, solo enemigos)	Maleficio, Proyectil, Asalto y Vórtice con objetivo solo contra enemigos.
+C2-094	core_2	OK	rules.js:2686 clamp10, 6618/6645 effI (Math.max(1, Math.min(10, …))), 336 Math.min(10)	Los bonos/penalizaciones se acumulan sin pasar de 10 ni bajar de 1.
+C2-095	core_2	OK	rules.js:5675 (conveyance → amigos), 5736 (una vez por unidad y turno)	Traslado solo sobre amigos y una vez por unidad y turno.
+C2-096	core_2	OK	rules.js:5691 (sp.type !== missile … || losClear(s,u,e): proyectil exige línea de visión; solo enemigos)	Proyectil mágico solo contra enemigos con línea de visión del Mago.
+C2-097	core_2	OK	rules.js:3874-3911 (plantilla), vxClear 8967 (vortexClear)	Vórtice sin objetivo: plantilla colocada sin tocar peanas y con el agujero central en alcance.
+C2-098	core_2	OK	rules.js:8944-8968 beginStrategy (los vórtices se mueven al inicio de cada turno con dado de dispersión + distancia, aviso con tabla)	Los vórtices que se mueven lo hacen al inicio de cada turno y pueden dispersarse.
+C2-099	core_2	OK	rules.js:8967 (q = vortexClear(s, v.x, v.y, R0))	Si acaba sobre una unidad, se desplaza lo mínimo hasta no tocar peanas.
+C2-100	core_2	OK	rules.js:5676 (assail → engagedWith(s,u)), 5712 (solo lanzado en combate)	Asalto solo por un Mago trabado contra la unidad con la que combate; impacto automático.
+C2-101	core_2	OK	rules.js:5712-5714 (fase strategy para enchant/hex)	Encantamiento y Maleficio en la fase de Estrategia (subfase de Conjuración).
+C2-102	core_2	OK	rules.js:5713 phase 'move' para conveyance	Traslado en la fase de Movimiento.
+C2-103	core_2	OK	rules.js:5713 phase 'shoot' para missile/vortex	Proyectil y Vórtice en Disparo.
+C2-104	core_2	OK	rules.js:5712 («Los hechizos de asalto se lanzan solos en el combate»)	Asalto en combate cuando lucha el Mago.
+C2-105	core_2	OK	rules.js:5718-5719 (u.casted por clave y límite = Nivel)	Tantos hechizos por turno como el Nivel, cada uno una vez (u.casted.includes(key)).
+C2-106	core_2	OK	rules.js:5724 (u.fleeing → 'En huida'), 5697 (host fleeing)	Los Magos que huyen no lanzan.
+C2-107	core_2	OK	rules.js:5725 (trabado: solo enchant/self; assail aparte)	Trabado solo Asalto o hechizos de alcance Propio.
+C2-108	core_2	OK	rules.js:5693-5737 castCheck(s,u,key,target) + popup de lanzamiento en main.js	Se declara hechizo y objetivo antes de la tirada.
+C2-109	core_2	OK	rules.js:5665 inFrontArc(u,f), spellTargets0 (arco de visión sin exigir LdV, salvo proyectil)	Objetivo en el arco de visión del Mago; la LdV solo se exige al proyectil.
+C2-110	core_2	OK	rules.js:5660-5664 (alcance sp.range, unitDist)	Objetivo dentro del alcance.
+C2-111	core_2	OK	rules.js:5691 (key === glare || sp.engagedOk || !isEngaged(s,e)), 5665 (amigos: sp.engagedOk || !isEngaged)	Los hechizos no apuntan a unidades trabadas salvo los que lo indican (engagedOk / Mirada).
+C2-112	core_2	OK	rules.js:5697, 5725 ((sp.type === 'enchant' || sp.self) && !sp.friendRange → permitido trabado)	Alcance Propio sin objetivo (aura desde el lanzador) permitido trabado.
+c3-001	core_3	OK	rules.js:9993-10002 (solo los RiP persisten; los demás hechizos aplican su efecto en applySpell0 y no dejan estado)	Hechizo instantáneo: efecto inmediato sin efecto posterior (sin entrada en ripPairs ni fx).
+c3-002	core_3	OK	rules.js:9269 (endPlayerTurn: se eliminan los fx con endTurn al acabar el turno del lanzador)	Los hechizos que expiran al final del turno del lanzador se limpian en endPlayerTurn.
+c3-003	core_3	OK	rules.js:8762-8763 (en beginStrategy se filtran los fx con f.by === p: expiran en el Inicio de turno del lanzador, también en personajes unidos)	Los efectos que duran hasta el siguiente Inicio de turno expiran en beginStrategy del lanzador.
+c3-004	core_3	OK	rules.js:8944-8945 (vortex permanece: age < 999 para vx; ripPairs)	Permanece en juego sin límite de tiempo (edad 999 / sin caducidad) mientras viva el lanzador.
+c3-005	core_3	OK	rules.js:8944-8946 (filtro c && c.models > 0; terreno temp con src; fx con rip si el lanzador no vive)	Termina si el lanzador muere.
+c3-006	core_3	OK	rules.js:9998-10003 a.t === 'endRip' (el lanzador activo termina su hechizo en cualquier subfase; botón en la interfaz)	El lanzador puede terminar su RiP a voluntad (acción del jugador).
+c3-007	core_3	OK	rules.js:5693-5737 castCheck (no consulta ripPairs para impedir otros hechizos)	El Mago puede lanzar otros hechizos mientras mantiene un RiP.
+c3-008	core_3	OK	rules.js:5923 y 6390 (ripPairs(s).some(src,spell) → removeRip y aviso «termina de inmediato (FAQ)»)	Relanzar el mismo RiP lo termina de inmediato (FAQ Core Q&A RiP).
+c3-009	core_3	OK	rules.js:9993-9996 a.t === 'dispelRip' (solo fase strategy, no el lanzador), 5957-5965 dispelRipOne	Se puede intentar dispersar cada RiP rival una vez por turno en la Conjuración, tantos como existan (FAQ «as many as you wish»); la dispersión es Destino o de Mago en alcance (tryDispel, y DFROM para el alcance del vórtice por FAQ p.111).
+c3-010	core_3	OK	rules.js:5963 tryDispel(s, caster, sp.cv, …) (valor mínimo sp.cv, no el resultado original)	Se debe superar el valor de lanzamiento mínimo del hechizo.
+c3-011	core_3	OK	rules.js:9993-9996 (dispelRipOne sin comprobar la invocación original)	La invocación perfecta solo bloquea la dispersión inmediata (tryDispel perfect); luego el RiP se dispersa por la vía normal en turnos posteriores.
+c3-012	core_3	OK	rules.js:5700 (castCheck: wizard con armadura/escudo no lanza; excepto wizArmOK y hechizos ligados), 5802-5804 wizArmOK/wizArmoured (barda exenta: !ITEMS.barding), tryDispel usa wizArmoured	Un Mago con armadura o escudo no tira lanzar ni dispersar; barda, Armadura del Caos y las mágicas exentas excluidas; FAQ: los hechizos ligados sí.
+c3-013	core_3	OK	rules.js:9318-9319 (s.active = s.first; s.turn++), 8611 beginStrategy	La ronda son dos turnos, alternando activo; s.turn cuenta rondas.
+c3-014	core_3	OK	rules.js:1068 (s.first = win), 1195 (tirada y elección de turno), 1121 (s.active = s.first), rollOff 1017-1050	El primer turno lo fija el escenario o una tirada enfrentada con ventana.
+c3-015	core_3	OK	rules.js:10 MAX_TURNS = 6; 9321 (cap = s.maxT || MAX_TURNS, s.gend 'fixed'/'random')	Seis rondas por defecto con otros máximos por escenario (5-7).
+c3-016	core_3	OK	rules.js:46 PHASES ['strategy','move','shoot','combat']	Cuatro fases en orden.
+c3-017	core_3	OK	rules.js:8611-8618 beginStrategy (lista SOT de acciones de Inicio de turno con el orden elegido por el activo)	Inicio de turno: acciones y chequeos de reglas especiales en el orden que elige el jugador activo.
+c3-018	core_3	OK	rules.js:10116 y acciones rallycry/khaineBless (rules.js:10006-10016, comprobación !host.fleeing, fase strategy)	Mando: el activo elige un modelo no huido con regla de Mando; cada regla limita su uso por subfase en su acción.
+c3-019	core_3	OK	rules.js:5693 castCheck (fase strategy, no huyendo), tryDispel 5740 (el inactivo dispersa)	Conjuración: Magos no huidos lanzan Encantamiento/Maleficio y el inactivo puede dispersar.
+c3-020	core_3	OK	rules.js:9082-9101 rallyTest (2D6 ≤ Ld con modificadores), 8767 (subfase)	Cada unidad en huida hace un chequeo de Reagrupar: fallo sigue huyendo, éxito reagrupa.
+c3-021	core_3	OK	rules.js:9100 (u.freeReform = true)	Al reagrupar puede hacer una reforma gratuita.
+c3-022	core_3	OK	rules.js:9100 (u.noCharge = true)	No puede cargar ese turno.
+c3-023	core_3	OK	rules.js:4423 (u.moved || u.rallied || …) penaliza como movida en disparo	Cuenta como movida a efectos de disparo.
+c3-024	core_3	OK	rules.js:9086-9087 (frac < 0.5 → ld − 1; chk), ackLd 9083	Menos del 50% de modelos iniciales: −1 al Ld al reagrupar; el aviso lo muestra.
+c3-025	core_3	OK	rules.js:9086 (frac < 0.25 → solo (1,1))	Menos del 25%: solo reagrupa con doble 1 natural.
+c3-026	core_3	OK	rules.js:9156 (si falla el reagrupar: u.pendFlee = true), 9159-9189 Movimientos obligatorios (huyen después de las cargas, orden elegido por el jugador con popup)	Quien no reagrupa huye en Movimientos obligatorios.
+c3-027	core_3	OK	rules.js:3084 checkPlacement(..., enemyGap = 1) y 3281 (enemyGap: 0 solo en cargas/combate)	"Ninguna unidad no trabada puede acabar a 1"" o menos de un enemigo; el motor rechaza la posición final."
+c3-028	core_3	OK	rules.js:3084-3100 checkPlacement (posición validada al comprometer; el jugador elige el desplazamiento mínimo que cumple), rules.js:4964	"La regla de 1"" se exige en la posición final y el jugador ajusta el movimiento por la mínima distancia hasta que sea legal."
+c3-029	core_3	OK	rules.js:5024 comentario y 5030 (movesBegun: las cargas solo en la subfase 1), 9159-9189 obligatorios, 10116	Orden de subfases: cargas y reacciones, movimientos de carga, obligatorios, restantes; no se pueden declarar cargas tras mover otras unidades.
+c3-030	core_3	OK	rules.js:5025-5030 chargeWhy y chargeTargets (acción 'charge' 10892: a.target obligatorio)	Solo se entra en contacto declarando una carga contra una unidad concreta.
+c3-031	core_3	OK	rules.js:10862-10880 (cargas declaradas por el jugador); cargas obligadas solo por reglas (9077, 9045: forced=true)	No hay obligación de cargar salvo reglas especiales (Frenesí/Impetuosa/Movimiento aleatorio con forced=true).
+c3-032	core_3	OK	rules.js:5062-5066 (inFrontArc + losClear + skirmSeesHalf)	Se exige LdV de algún modelo y objetivo al menos en parte dentro del arco frontal (Escaramuzadores 360°).
+c3-033	core_3	OK	rules.js:5026-5042 chargeWhy/chargeTargets (isEngaged, fleeing, noCharge puesto por reagrupar en rules.js:9100)	No cargan trabadas, en huida ni reagrupadas este turno.
+c3-034	core_3	OK	rules.js:5477-5483 (Columna: puede declarar, pero colFail = no mueve y la carga fracasa; Drilled reforma por FAQ)	Columna de marcha declara pero no mueve la carga.
+c3-035	core_3	OK	rules.js:5021 chargeReach (M+6+…), 4987-5020 chargePossible (BFS con terreno impasable), 5062 unitDist(u,e) > reach	No se puede declarar una carga fuera del alcance máximo ni con obstáculos que la imposibilitan; una unidad que estorba no impide declarar.
+c3-036	core_3	OK	rules.js:5430-5435 (extra = enemigos que tocaría tras placeCharge; doChargeG reactOnly para cada uno)	Si no puede cargar sin contactar con otras unidades se declara también contra ellas y cada una resuelve su reacción.
+c3-037	core_3	OK	rules.js:5361-5367 (askH 'Reacción a la carga': Mantener, Defender y disparar, Huir, Disparar y huir; IA por aiPick)	Reacciones elegidas por el jugador inactivo en el momento (popup); la IA con el decisor aprendido.
+c3-038	core_3	OK	rules.js:5360 (react = 'auto' solo si !t.fleeing && !isEngaged), 5379 (t.fleeing → huye), isEngaged → aguanta	En huida no puede aguantar (huye); trabada debe aguantar.
+c3-039	core_3	OK	rules.js:5421-5424 (rangedOf(t) y shootCheck con standShoot: exige LdV al cargador)	Disparar requiere arma de proyectil y línea de visión al que carga.
+c3-040	core_3	OK	rules.js:5422 (dist >= mvOf(u): si la distancia es menor que el Movimiento del cargador no dispara y aguanta o huye)	Distancia menor que el Movimiento del que carga: no puede disparar.
+c3-041	core_3	OK	rules.js:3577 (Fuera de alcance solo bloquea si !standShoot), 5423 resolveShot	Dispara aunque esté fuera de alcance y luego aguanta (react 'shoot' deja t en su sitio).
+c3-042	core_3	OK	rules.js:4096 y 4600 (panicFromLosses solo si !standShoot)	El que carga no hace Pánico por el disparo de defensa.
+c3-043	core_3	OK	rules.js:5389 runAway(s, t, Math.atan2(t.y − ff.y, t.x − ff.x), …)	Huye directamente alejándose del centro de la unidad que carga; runAway gira la unidad.
+c3-044	core_3	OK	rules.js:10868-10872 (ssPick: una sola carga para Defender y disparar; popup 'sst' con las cargas), 5365 t.rcK una reacción por turno	Solo Defender y disparar (o Disparar y huir) contra una carga por turno y el jugador elige contra cuál.
+c3-045	core_3	OK	rules.js:10868-10869 (pick = carga de mayor usOf, empate rnd), 5389 fleeFrom	Si huye de varias cargas lo hace de la de mayor FU, empate al azar.
+c3-046	core_3	OK	rules.js:10881-10882 (paso 2: movimientos de carga en el orden declarado una a una)	Las cargas se resuelven una por una en el orden elegido por el activo.
+c3-047	core_3	OK	rules.js:5436 (yield: fin de las reacciones), 10878-10881 (paso 1 reacciones de todas, paso 2 movimientos)	Todas las reacciones antes de mover ninguna carga.
+c3-048	core_3	OK	rules.js:5438-5439, 5461-5463 (roll = forest ? min : max; total = range + roll)	2D6 conservando el mayor; se suma al Movimiento. Aviso con tabla antes de tirar (ackD 5439).
+c3-049	core_3	OK	rules.js:5626-5636 (si total < dist → carga fallida)	Sin alcance suficiente: carga fallida.
+c3-050	core_3	OK	rules.js:5634-5641 (maxStep = min(roll, dist − 1.05) hacia el objetivo)	"La carga fallida avanza hacia el objetivo la distancia de la tirada de carga (el mayor dado); el ejemplo del libro (1 y 5: mueve 5"") coincide."
+c3-051	core_3	OK	rules.js:5021 chargeReach (mvC(u) + 6 + bonos de reglas), 5459 maxPossible	Alcance máximo = Movimiento actual + 6.
+c3-052	core_3	OK	rules.js:2253 pathInForest (forest/swamp/wall/diff/danger), 5438 (min en lugar de max), 5440 M −1 (mín 1) con mcAll excepción	En terreno difícil/peligroso u obstáculo bajo descarta el dado mayor y −1 al Movimiento (mínimo 1).
+c3-053	core_3	OK	rules.js:5604-5605 (terrainDisrupted tras la carga), 9702	Acaba con 25% en terreno difícil o a horcajadas de obstáculo bajo: Alterada.
+c3-054	core_3	OK	rules.js:5139-5160 (chargeSpan: recorrido mínimo real entre contactos), placeCharge, jointCharges 5075	Se maximiza el contacto con la ruta más corta y recta y se alinea.
+c3-055	core_3	OK	rules.js:5503 («Core p.126: no está obligada si causaría una carga fallida»), 5547-5557 (solo una rueda y desvíos)	El cargador no gira/retrocede/lado/reordena/reforma, solo una rueda opcional.
+c3-056	core_3	OK	rules.js:5503	La rueda no es obligatoria si causaría carga fallida o impediría otra carga.
+c3-057	core_3	OK	rules.js:5600-5620 (alineación tras contactar: u.face del objetivo y rueda gratuita)	Tras contactar, segunda rueda gratuita para alinear de pleno.
+c3-058	core_3	OK	rules.js:5310 sideAtDeclare = sideOfC(t, u) (arco del objetivo en que está el que carga al declarar)	Frente/flanco/retaguardia según el arco en que está el cargador al declarar.
+c3-059	core_3	OK	rules.js:5619-5628 (alignFail: el objetivo se alinea; si no, hueco = carga desordenada y Alterada, Core p.159)	Si no puede alinear, el objetivo se alinea; si no, hueco y carga desordenada.
+c3-060	core_3	OK	rules.js:5584 u.chargeDisordered = …; 8064-8066 y siguiente (sin +1 de Iniciativa)	Carga desordenada: sin bonificador de Iniciativa por cargar.
+c3-061	core_3	OK	rules.js:5608-5612 (t.fleeing: la unidad que huía y es alcanzada se elimina: models=0, runDown, destroy)	Carga contra unidad en huida que se alcanza: se destruye.
+c3-062	core_3	OK	rules.js:5613-5618 (chequeo Ld para reformar: pass → u.freeReform; en cualquier caso return sin más movimiento)	Tras aniquilar, reforma con chequeo de Ld (con repetición de Veterano) y no mueve más.
+c3-063	core_3	OK	rules.js:5636 (maxStep = t.fleeing ? total : roll) y comentario «no ha fallado la carga»	Sin contacto con la unidad que huyó, mueve todo su alcance de carga hacia ella; sin carga fallida.
+c3-064	core_3	OK	rules.js:5396-5412 (rollLd; si falla «no logra redirigir» y sigue la carga contra la unidad en huida)	Redirigir exige chequeo de Ld y si falla debe aniquilar al huido; la elección de redirigir es popup 'Redirigir la carga' (rules.js:5401).
+c3-065	core_3	OK	rules.js:5409 doChargeG(..., {redirected:true}); 5416 (!opts.redirected: sin Defender y disparar); 5396 (!opts.redirected: no se redirige otra vez)	El objetivo de una carga redirigida solo puede Aguantar o Huir y si huye no se redirige de nuevo.
+c3-066	core_3	OK	rules.js:5409 (return yield* doChargeG contra alt; t ya huyó y no se destruye)	Al redirigir, el objetivo original conserva su huida a salvo.
+c3-067	core_3	OK	rules.js:5075-5085 jointCharges y 10880 (cargas al mismo arco se mueven a la vez maximizando contacto)	Cargas simultáneas contra el mismo arco repartiendo el frente.
+c3-068	core_3	OK	rules.js:5430-5435 (reactOnly contra extra), 5619-5628 alignFail (el objetivo se alinea; si no, hueco), 6619 disordFoes	Si no alinea con todos, los no alineados se alinean contra ella y se anota carga desordenada contra ellos.
+c3-069	core_3	OK	"rules.js:3098-3108 (checkPlacement: ninguna unidad acaba a <1 de un enemigo); rules.js:4965-4968 (huida sigue hasta 1"" del enemigo); rules.js:6333-6340 (pushAwayStep, Ceder terreno se detiene al contacto o a <1""); rules.js:5550-5579 (carga); rules.js:8547-8560 (persecucion a unidad nueva = carga)"	"v889 (b4b_veredictos.tsv): Leido Core p.131 (core_rulebook.txt:4047-4082) y p.132-134. Fuera de cargas no hay movimiento del motor que termine en contacto accidental: huida/Ceder terreno/colocaciones se detienen a >=1""; seguir/perseguir/arrasar contra enemigo nuevo se resuelve por su regla propia (p.157). Por eso no hace falta la rutina general comprometer/ceder/apartar. Sin DEFECTO alcanzable. [veredicto B4 anterior: PARCIAL]"
+c3-070	core_3	OK	"rules.js:5549-5570 (esquivar con rueda; popup 'Carga bloqueada': Seguir adelante / Detener a 1"")"	"Esquivar con rueda si completa la carga; si no, el jugador elige detener a 1"" (no es carga fallida) o continuar."
+c3-071	core_3	OK	rules.js:5571-5578 (bu.fleeing: aniquila y acaba sin reformar; si no huye: redirige la carga contra ella)	Contacto accidental al aniquilar: continuar contra la unidad que huía la destruye sin reformar; contra una unidad que no huye se trata como carga redirigida.
+c3-072	core_3	OK	rules.js:9156 (pendFlee) y 9159-9190 (las unidades en huida se mueven en Movimientos obligatorios, primero)	Las unidades en huida se mueven antes que otros movimientos obligatorios.
+c3-073	core_3	OK	rules.js:9189 askH 'Movimientos obligatorios (Core p.123): ¿Cuál se resuelve ahora?'	El jugador elige el orden de los demás movimientos obligatorios en popup.
+c3-074	core_3	OK	rules.js:3178-3181 (u.moved/charged → «Ya ha actuado»), 3171 (u.fleeing → «Unidad en huida»)	Las unidades en huida, que cargaron o ya movieron obligatoriamente no vuelven a mover en Movimientos restantes.
+c3-075	core_3	OK	rules.js:3189 limit = mvOf(u) (marcha ×2/×3), 2256 mcAll «a la velocidad de su modelo más lento»	Avanza hasta M y manda el modelo más lento.
+c3-076	core_3	OK	rules.js:3200-3225 (maniobras: avance recto o giro de ala; otras con coste)	Movimiento en línea recta salvo maniobra.
+c3-077	core_3	OK	rules.js:3189 (marcha = 2×M), 3191-3194 (solo avanzar y virar), 3568 (marchó: no dispara)	Marcha dobla M, solo rueda, y no dispara después.
+c3-078	core_3	OK	rules.js:3189 y 2263 moveLimits (isColumn ? 3 : 2)	En Columna de marcha triplica M.
+c3-079	core_3	OK	"rules.js:10788-10795 (a.march && p.test: chequeo de Ld al marchar a 8"" de enemigo no huido; Disciplinado exento)"	Chequeo de Enemigo avistado antes de marchar.
+c3-080	core_3	OK	rules.js:10798-10805 (marchFailed: se mueve normal pero cuenta como marcha)	Si falla se mueve normal y cuenta como marcha.
+c3-081	core_3	OK	rules.js:3234 y 3247 («Una sola maniobra por movimiento»), 3189 (límite 2×M)	Una maniobra por movimiento y ningún modelo mueve más del doble de M.
+c3-082	core_3	OK	rules.js:3265-3269 (wheelPath: coste = recorrido del modelo exterior, varias ruedas alternando)	La rueda cuenta lo que el modelo exterior; se puede ruedar varias veces alternando.
+c3-083	core_3	OK	rules.js:3244 (cost += M/4·round(deg/90): 90° = ¼ M, 180° = ½ M), 5020 canReslot (mando a la nueva fila delantera)	Girar 90° cuesta ¼ de M y 180° ½ de M.
+c3-084	core_3	OK	rules.js:3221 (atrás: mult = 2, solo sin marchar)	Retroceder: Movimiento a la mitad.
+c3-085	core_3	OK	rules.js:3222 (de lado: mult = 2, solo sin marchar)	De lado: Movimiento a la mitad.
+c3-086	core_3	OK	rules.js:3250-3251 (|dFiles| <= 5 → M/2; más de 5 no permitido)	Reordenar filas por mitad de M, hasta 5 modelos del frente.
+c3-087	core_3	OK	rules.js:3243, 3245 (reformar: cost += M, giro máximo 180°)	Reformar consume todo el movimiento y gira hasta 180° reordenando.
+c3-088	core_3	OK	rules.js:3207 (inPlace: giro sobre el centro), 3225-3228	Pivotar sobre el centro sin barrer unidades ni terreno (movimiento en el sitio).
+c3-089	core_3	OK	rules.js:3281 (noTable: !!wp || i < NS: una esquina puede cruzar el borde durante la maniobra si acaba totalmente en la mesa)	Los confines del mundo (Core p.125).
+c3-090	core_3	OK	rules.js:4890-4893 (dist = a + b, 2D6), 4936-4950 (se completa aunque salga de la mesa)	Tirada de huida 2D6 y avance recto completo.
+c3-091	core_3	OK	rules.js:5389 (ang = atan2 desde el centro del enemigo), 8399 (huida del combate desde el vencedor)	Huye directamente alejándose del centro del enemigo; en Movimientos obligatorios sigue su dirección.
+c3-092	core_3	OK	rules.js:4931-4936 (solo gira para rodear terreno impasable: hitsRuin → rumbo h)	Solo gira para rodear terreno impasable.
+c3-093	core_3	OK	rules.js:4938-4946 (!inTable(u): cualquier esquina fuera → models = 0)	Cualquier parte que toque o cruce el borde destruye la unidad.
+c3-094	core_3	OK	rules.js:4935 (amigos: passed; sin frenar) y 4976-4982 (separar hasta quedar libre)	Atraviesa amigas sin frenar y si queda encima sigue hasta quedar libre.
+c3-095	core_3	OK	rules.js:4950-4957 (peril: D6 por modelo que atravesó al enemigo, 1-3 pierde una Herida)	Chequeo de Peligro por modelo.
+c3-096	core_3	OK	"rules.js:4975-4982 (sigue hasta quedar a 1"": polyDist < 0.999)"	"Si acabaría encima o a 1"" del enemigo sigue hasta quedar a 1""."
+c3-097	core_3	OK	rules.js:4936-4937 (crossed: dangerTest), no reduce M	Sin penalizadores de M y con chequeos de Terreno peligroso.
+c3-098	core_3	OK	rules.js:8358 (mayor usOf, empate al azar), 10868-10869 (cargas)	Huir de varios enemigos: del de mayor US (empate al azar) en combate y cargas; en pánico por bajas viene de una sola fuente.
+c3-099	core_3	OK	rules.js:4890-4891 (u.fledPhase === turno:fase:activo → dist 0) y 4924 pushAway(dist<=0 no gira)	"Una sola huida por fase; la segunda no gira y recorre 0""."
+c3-100	core_3	OK	"rules.js:6332-6338 pushAwayStep (2"" sin girar, se detiene al contactar o a 1"" de enemigo)"	"Ceder terreno: 2"" directamente alejándose sin girar."
+c3-101	core_3	OK	rules.js:4893 (kind === 'fall': Math.max(a,b))	Retroceder en buen orden descarta la menor.
+c3-102	core_3	OK	rules.js:4916-4919 (kind === 'fall': fleeing = false, rallied, noCharge)	Reagrupa automáticamente al final.
+c3-103	core_3	OK	rules.js:5713 (conveyance: fase move)	Traslado en Movimientos restantes.
+c3-104	core_3	OK	rules.js:4938-4946 (solo huida/persecución 8533 sacan de la mesa), 3084 checkPlacement (noTable)	Nadie sale de la mesa salvo huyendo o persiguiendo.
+c3-105	core_3	OK	rules.js:9178 y reinfAt (3180), 8810 entrada de reservas; 8533-8535 refuerzos tras persecución	Los refuerzos entran en Movimientos obligatorios con la parte trasera en el borde mirando al centro.
+c3-106	core_3	OK	rules.js:3190 (u.noMarch: «Los refuerzos no pueden marchar»), 3180 reinfFresh (cuentan como movidos pero mueven normal en restantes)	No marchan, cuentan como movidos al disparar y pueden mover normal en Movimientos restantes.
+c3-107	core_3	OK	rules.js:3270-3275 feats (terreno difícil) y M−1 (mín 1)	−1 M (mín 1) si cualquier parte pasa por terreno difícil.
+c3-108	core_3	OK	rules.js:9702 y 9745 (25%)	Acabar con 25% o más en terreno difícil: Alterada.
+c3-109	core_3	OK	rules.js:3272 (tt.kind === 'wall' en feats), 2253 pathInForest	Los obstáculos lineales bajos se tratan como terreno difícil.
+c3-110	core_3	OK	rules.js:9772-9776 dangerTest (D6 por modelo, 1 = una Herida; por elemento), 9746 dang	Chequeo por modelo al empezar, pasar o acabar y por cada elemento.
+c3-111	core_3	OK	rules.js:2252 hitsRuin (ruinas/edificios/obstáculos altos impasables), 4931	El terreno impasable se rodea; los obstáculos altos son impasables.
+c3-112	core_3	OK	rules.js:3272 (forest como terreno difícil: diff/danger por escenografía acordada), data de terreno en createGame	Bosques tratados como difíciles por defecto con la opción peligrosa fijada al crear la mesa.
+c3-113	core_3	NA	-	"Reglas de decoración menor de 2""; el motor no genera elementos decorativos menores de 2"" (rules.js:814 tamaño mínimo 2"")."
+c3-114	core_3	OK	rules.js:3549 shootCheck1 y resolveShot0 4034-4600 (secuencia completa por unidad: declarar, impactar, herir, salvar, bajas y pánico)	Secuencia completa por unidad, una a una.
+c3-115	core_3	OK	rules.js:3552 (Sin armas de proyectil)	Solo disparan unidades con arma de proyectil.
+c3-116	core_3	OK	rules.js:3567-3571 (marchó/cargó/trabada), 3553 (huida)	No dispara quien cargó o marchó, está trabado o huye.
+c3-117	core_3	OK	rules.js:3812-3819 shooterMask (modelos de la fila delantera, cada uno con su losModels)	La línea de visión se evalúa por modelo de la fila delantera (todos si es Escaramuza).
+c3-118	core_3	OK	rules.js:3818 (polyDist(R.rects[i].c, tc) <= range por modelo), 3577	El alcance se comprueba por cada modelo.
+c3-119	core_3	OK	rules.js:3820-3823 frontShooters (n = modelos con LdV y alcance; los demás no disparan)	Los modelos sin LdV o fuera de alcance no disparan.
+c3-120	core_3	OK	rules.js:3577 (Fuera de alcance solo si !standShoot), 3818 shooterMask con range	En Defender y disparar se asume en alcance.
+c3-121	core_3	OK	rules.js:3812-3823 shooterMask/frontShooters (rank === 0 salvo Escaramuza/personajes), 4393-4398 (filas extra solo por colina/Objetivo grande/Volley)	Solo la fila delantera dispara salvo excepciones (colina, Objetivo grande, Disparo de andanada, Escaramuza).
+c3-122	core_3	OK	rules.js:3563-3565 (u.shot → «Ya ha disparado»; solo en fase de disparo del activo)	Una vez por fase de Disparo; los disparos por modelo salen de shooters/cnt (rules.js:4391-4412).
+c3-123	core_3	OK	rules.js:4034-4039 y resolveShot0 (un solo blanco por acción de disparo: shootCheck(s,u,target))	El disparo de la unidad se declara contra un único objetivo; no se divide.
+c3-124	core_3	OK	rules.js:2691 shootBase (HP1 6+, 2 5+, 3 4+, 4 3+, 5+ 2+)	Tabla de HP exacta.
+c3-125	core_3	OK	rules.js:2695-2706 hitRoll (r === 1 → false)	Un 1 natural siempre falla al disparar.
+c3-126	core_3	OK	rules.js:4493 ((r.bs ?? d.BS) >= 6 && <= 10 && rzD6 >= 12 − bs: HP6 6+, HP7 5+, HP8 4+, HP9 3+, HP10 2+)	La repetición de HP 6+ coincide con la tabla 2+/6+…2+/2+.
+c3-127	core_3	OK	rules.js:4424 (u.moved || u.rallied || trfMv: need += 1; excepto marksmen/mach)	Moverse y disparar −1, incluye reagrupar (rallied) y reformar (moved).
+c3-128	core_3	OK	rules.js:4421 (dist > r.range / 2 && !standShoot: need += 1)	Largo alcance −1 (más de la mitad).
+c3-129	core_3	OK	rules.js:4430 (standShoot: need++ «defensa de carga»), 4421 (!standShoot: sin largo alcance)	Defender y disparar −1 sin penalización de largo alcance.
+c3-130	core_3	OK	rules.js:3973-3989 coverMod (hidden*2 <= N → 1), 4426-4427	Cobertura parcial −1 (hasta la mitad oculta).
+c3-131	core_3	OK	rules.js:3985-3988 (hidden*2 > N → 2)	Cobertura completa −2 (más de la mitad oculta).
+c3-132	core_3	OK	rules.js:2695-2706 hitRoll (need 7 → 6 y luego 4+; 8 → 5+; 9 → 6; 10 imposible por x > 6)	Con 7+ hay que sacar 6 y repetir 4+/5+/6; 10 imposible.
+c3-133	core_3	OK	rules.js:2689 woundNeed(S,T) (comprobada contra la tabla del libro: S=T 4+, ±1 → 5+/3+, T−S 2..5 → 6+, S−T ≥ 2 → 2+, T−S ≥ 6 → imposible)	Tabla de Fuerza contra Resistencia exacta en las 100 casillas del Core.
+c3-134	core_3	OK	rules.js:2942 (r === 1 → continue: el 1 natural falla al herir)	Un 1 natural para herir falla.
+c3-135	core_3	OK	rules.js:2689 (df >= 6 → 7 «imposible»)	Fuerza seis o más por debajo de la Resistencia no hiere.
+c3-136	core_3	OK	rules.js:2950-2952 (t = max(2, sv) + PA; roll(): x !== 1 && x >= t)	Se salva con tirada igual o mayor al valor de armadura modificado.
+c3-137	core_3	OK	rules.js:2952 (x !== 1 && x >= t: el 1 natural nunca salva)	Un 1 natural siempre falla la salvación.
+c3-138	core_3	OK	rules.js:2404-2411 svOf (Math.max(2, sv − svb): mejoras de equipo con tope 2+)	El equipo mejora la armadura hasta 2+ como máximo.
+c3-139	core_3	OK	rules.js:2950 (svX < 7: sin armadura vale 7 y la PA se suma sobre 7 en rules.js:5283 Math.min(7, sv+ap))	Sin armadura cuenta como 7+ para modificadores.
+c3-140	core_3	DEFECTO	rules.js:2954-2970 (svRR: el dado de salvacion solo se repite una vez; t = Math.max(2, svX) + myAp + rustT sin cambios)	v889 (b4b_veredictos.tsv): La clausula PA (Core p.141) estaba bien (t = salvacion + PA) pero en la misma tirada la salvacion encadenaba repeticiones (repetir 1 + Segadora + Suerte + Juramento + piedra sobre el mismo dado) contra Core p.94 (core_rulebook.txt:2727-2729). Corregido en v889 con svRR y prueba v889-c2020-salvacion-un-dado-una-repeticion. [veredicto B4 anterior: OK]
+c3-141	core_3	OK	rules.js:2950-2951 (la PA solo entra en t de armadura; las salvaciones especiales usan wardT, rules.js:2879)	La salvación especial no la modifica la PA.
+c3-142	core_3	OK	rules.js:2941-2960 woundAndSave (armadura primero; luego especial, la mejor)	Primero armadura y luego la mejor especial.
+c3-143	core_3	OK	rules.js:1113 applyWounds, 2861	Cada herida sin salvar quita una Herida y a 0 es baja.
+c3-144	core_3	OK	rules.js:4849-4853 panicFromLosses (lost*us > startUs*0.25 con startModels de la fase)	Más del 25% de los modelos del inicio de la fase: chequeo de Pánico.
+c3-145	core_3	OK	rules.js:4845 panicFlee (u.models*2 > u.startModels → 'fall', si no 'flee')	Más del 50% de los iniciales: Retirada en buen orden; 50% o menos: huye.
+c3-146	core_3	OK	rules.js:4842-4843 (ang desde from = src del disparo)	Se aleja de la unidad cuyo disparo causó el Pánico.
+c3-147	core_3	OK	rules.js:4850 (u.panicTested === turno:fase:activo → return)	Un solo Pánico por unidad y fase.
+c3-148	core_3	OK	rules.js:5713 (missile/vortex en fase shoot)	Proyectil mágico y Vórtice se lanzan en la fase de Disparo.
+c3-149	core_3	OK	rules.js:3571 («Objetivo trabado en combate»)	No se dispara a unidades trabadas.
+c3-150	core_3	OK	rules.js:4393 (hillRank: una fila adicional por Puesto de tiro)	Una fila adicional en colina.
+c3-151	core_3	OK	rules.js:4397 (Math.ceil(mxV(rk) / 2) en filas traseras, solo si no se movió salvo steadfastDisc)	Disparo de andanada: mitad de cada fila trasera, redondeando arriba.
+c3-152	core_3	OK	rules.js:4286-4302 (plantillas/impactos automáticos sin tirada), 4493 hits sin tirar para plantilla	Los ataques automáticos impactan sin tirada.
+c3-153	core_3	OK	rules.js:1113 applyWounds, 2653 (exceso de heridas de un modelo se pierde)	Heridas múltiples: las heridas sobrantes no pasan al siguiente modelo (cada impacto no salvado se resuelve en un modelo).
+c3-154	core_3	DEFECTO	rules.js:10098 (accion swallow, nueva); data.js swallowWhole+bm_ghorgon; main.js/ai.js boton y alternativa IA. Verificados: rules.js:2946-2972 (Golpe letal: sin armadura ni regeneracion, pierde todas las Heridas restantes, p.172), 8167-8172 (Agarrar y...: through=lost*W), 8140-8150 (Devorar), 2633-2638 y 6499 (Collar de Shapesh, Daga mellada: modelo entero), 10465-10481 (Orbe de Laton), 4172-4178 (Aliento del Cambio)	v889 (b4b_veredictos.tsv): Core p.143 (core_rulebook.txt:4511-4517): baja directa = sin salvaciones salvo que se diga y las Heridas del perfil irrelevantes; FAQ (faq_core.txt:345-352): aplicar primero las heridas que quitan todas las restantes. Recorrido por fuente: todos los efectos de baja directa implementados lo cumplen, pero el Ghorgon (rh.txt:4731-4744 Tragar entero) NO tenia la regla: anadida (popup con tabla de Iniciativa antes de tirar, accion del jugador en Mando, IA por decisor aprendido, recupera 1 Herida). Sin releer uno a uno otros efectos de libros (p.ej. cathay_aj:1410). Test v889-c3154. [veredicto B4 anterior: PARCIAL]
+c3-155	core_3	OK	rules.js:2870-2880 woundAndSave usado por hechizos/habilidades (applyWounds) y beginStrategy 8970 vórtices	Los impactos fuera de la fase de Disparo se resuelven con las subfases 3 y 4 (herir, salvar, bajas) mediante woundAndSave + applyWounds.
+c3-156	core_3	OK	rules.js:8215 resolveCombats, 7632-7690 (el activo elige el combate; subfases 1-4 por combate)	El jugador activo elige el combate y se completan sus subfases.
+c3-157	core_3	OK	rules.js:8215 y 1060 (bucle hasta resolver todos los combates; sin acción de saltar)	Todos los combates se resuelven; nadie puede abstenerse.
+c3-158	core_3	OK	rules.js:9263 endPlayerTurn	Al acabar los combates termina el turno y pasa al inactivo.
+c3-159	core_3	OK	rules.js:2208 isEngaged = engagedWith(s,u).length > 0 (contacto de peana)	Contacto de peana con enemigo = trabada.
+c3-160	core_3	OK	rules.js:6717 contactModels(u,e) «lucha cada modelo cuya peana toca al enemigo (también por flanco, retaguardia o esquina)»	Todo modelo en contacto de peana lucha, incluso por flanco/retaguardia o esquina.
+c3-161	core_3	OK	rules.js:6702-6716 (rankModels = fila de combate completa), fightSlots 7355	La fila con algún modelo en contacto lucha completa.
+c3-162	core_3	OK	rules.js:6683 (supN = min(max(0, models − rankModels), front ? files : ranks)), 6686 y fightSlots (sup)	Ataques de apoyo desde la fila detrás de la de combate; no al flanco/retaguardia ni desde la fila de combate.
+c3-163	core_3	OK	rules.js:6717-6725 (inC = en contacto: A; resto: 1 ataque), 7360 slots	Con contacto tantos ataques como A; sin contacto uno.
+c3-164	core_3	OK	rules.js:6610-6645 effI y resolveCombats 8215 (orden de pasos por Iniciativa efectiva descendente)	Se ataca por Iniciativa de mayor a menor.
+c3-165	core_3	OK	rules.js:6619-6621 (min(floor(chargeDist), front ? 3 : 4); I máx 10)	+1 Iniciativa por pulgada completa, máx +3 frente y +4 flanco/retaguardia.
+c3-166	core_3	OK	rules.js:7648 («el jugador activo resuelve primero, pero las bajas no reducen los ataques simultáneos»)	Misma Iniciativa: primero el activo y las bajas no reducen los ataques simultáneos.
+c3-167	core_3	OK	rules.js:6702-6704 (fl = u.frontLost), 7958 (bajas antes de que ataquen), 7360	Un modelo muerto antes de atacar por Iniciativa superior pierde sus ataques (se descuentan de fila de combate y apoyo).
+c3-168	core_3	OK	rules.js:7608 (u.frontLost = 0 al inicio), 7360 (dd = minus: modelos que dieron un paso al frente no luchan)	Un modelo que da un paso al frente no lucha esa fase.
+c3-169	core_3	OK	rules.js:7394 y 7377 (popup de reparto de ataques entre varias unidades enemigas en contacto)	Cada modelo en contacto con varias unidades elige objetivo y divide ataques antes de tirar.
+c3-170	core_3	OK	rules.js:7692 (si no hay contacto con ninguna, se ataca a la más cercana; u.focus), 7394	Con contacto con varias, ataca a las que toca; sin contacto, a la más cercana.
+c3-171	core_3	OK	rules.js:6683-6686 (rfLine por lado/arco: varias filas de combate)	Trabada por varios arcos: una fila de combate por cada arco.
+c3-172	core_3	OK	rules.js:2675-2678 HIT_TBL y 2687 meleeHitNeed (las 10 filas coinciden celda a celda con la tabla de impactar del Core p.148)	Tabla de HA contra HA exacta.
+c3-173	core_3	OK	rules.js:7640 (r === 1 || !(r >= need || r === 6) → falla; el 6 natural siempre impacta)	Un 1 natural siempre falla; un 6 natural siempre impacta (fightGroup).
+c3-174	core_3	OK	rules.js:2689 woundNeed, 2942 (1 natural falla)	La tabla de heridas es la del libro y el 1 natural falla.
+C4-001	core_4	OK	rules.js:8325-8329 (alive0 !== alive1: el vencedor aniquiló al enemigo y no hay Prueba de Ruptura; puede contenerse o arrollar)	Un bando aniquilado: el otro gana sin Prueba de Ruptura.
+C4-002	core_4	OK	rules.js:7953 wounds.set(x.u.id, … + real + x.regen) y 8017	1 punto por Herida no salvada causada en el combate (real = heridas efectivas).
+C4-003	core_4	OK	rules.js:8077 (score += e.sasWounds de Defender y disparar de este turno)	Las heridas de Defender y disparar cuentan 1 punto cada una.
+C4-004	core_4	OK	rules.js:7902, 7953, 8017 (suma real + x.regen)	Las heridas salvadas por Regeneración siguen contando.
+C4-005	core_4	OK	rules.js:8056 (bestRank = max de rankBonus), 2265-2282 rankBonus	+1 por fila tras la primera con el mínimo del tipo, máximo por tipo; fila trasera incompleta según rankBonus.
+C4-006	core_4	OK	rules.js:2266 (u.disrupted → rankBonus 0)	Una unidad Desorganizada no reclama bonificación de filas.
+C4-007	core_4	OK	rules.js:8060 (std = max(std, 1 + cr…))	Estandarte +1 punto (aviso por objetos).
+C4-008	core_4	OK	rules.js:8061 (bsbCR / bsbPt = 1 + cr…, aparte de std)	Estandarte de Batalla +1 acumulable con el estandarte normal.
+C4-009	core_4	OK	rules.js:8079 (flank = flankSeen.size; rear = rearSeen.size * 2)	Flanco +1 y retaguardia +2 acumulables.
+C4-010	core_4	OK	rules.js:8043-8053 onHill (fila de combate más alta; +1 si es claramente mayor)	Terreno elevado +1 si la fila de combate está en posición más alta.
+C4-011	core_4	OK	rules.js:7911 (u.overkill += x.through − real0), 8089 ovk = min(5, Σ overkill)	Sobreeliminación +1 por herida sobrante del personaje en desafío, tope +5.
+C4-012	core_4	OK	rules.js:8062-8088 (co: otras bonificaciones por reglas: Lanza, Sol Ardiente, Orden de combate, runas, virtudes…)	Otras bonificaciones de reglas especiales sumadas en co.
+C4-013	core_4	OK	rules.js:8056 (bestRank = Math.max sobre unidades del bando en el combate)	Combates múltiples: solo la mayor bonificación de filas.
+C4-014	core_4	OK	rules.js:8060 (std = Math.max), 8061 (!bsbCR: Estandarte de Batalla siempre cuenta aparte)	Solo un estandarte (el mejor); el de Batalla siempre cuenta.
+C4-015	core_4	OK	rules.js:8058-8059 (flankSeen/rearSeen por e.id) y 8079	Un bono por unidad enemiga atacada y lado.
+C4-016	core_4	OK	rules.js:8053 (co += 1 solo si max(onHill propio) > max(onHill enemigo) + 0.25)	Terreno elevado: si hay unidades en lo alto en ambos bandos se anulan (gana la mayor altura clara).
+C4-017	core_4	OK	rules.js:8062-8066 y 8082-8088 (bucle sobre todas las unidades del bando: cada una aporta)	Otras bonificaciones se cuentan por cada unidad que cumple.
+C4-018	core_4	OK	rules.js:8346-8348 (win = mayor sc, lose), 8377 rzD2 + diff	Gana el bando con más puntos; el perdedor hace Prueba de Ruptura.
+C4-019	core_4	OK	rules.js:8346 (sc[0] === sc[1] → continue: siguen trabadas)	Empate: siguen trabadas hasta el siguiente turno.
+C4-020	core_4	OK	rules.js:8377-8393 (a + b + diff contra ld = ldOf(l); el Ld más alto vía ldOf)	2D6 + diferencia contra el Liderazgo más alto de la unidad.
+C4-021	core_4	OK	rules.js:8382 (else if nat > ld → 'break')	Tirada natural mayor que Ld: huye.
+C4-022	core_4	OK	rules.js:8383 (else if mod > ld → 'fall')	Natural ≤ Ld pero modificada > Ld: retrocede en buen orden.
+C4-023	core_4	OK	rules.js:8381 (a === 1 && b === 1 → 'give') y 8384 (else 'give')	Modificada ≤ Ld o doble 1: cede terreno.
+C4-024	core_4	OK	rules.js:8358 (mx = mayor usOf; empate al azar), 8399 ang desde main	Huye/retrocede de la unidad ganadora con mayor FU; empate al azar.
+C4-025	core_4	OK	rules.js:8385 (res === 'fall' && usW > usL * 2 → 'break', salvo Estandarte de los Firmes)	Si la FU del ganador es más del doble, quien retrocedería huye.
+C4-026	core_4	DEFECTO	rules.js:6336-6340 giveDir, rules.js:8412	v889 (b4b_veredictos.tsv): Core p.155 (core_rulebook.txt:4938-4948, Fig 155.1): Ceder terreno se aleja «de todas las unidades enemigas que la traban» (diagonal con dos). El motor solo se alejaba de la de mayor FU (main). Corregido (suma de vectores). Test v889-c4027-ceder-terreno-en-diagonal. Fila marcada OK en b4: reclasificada. [veredicto B4 anterior: OK]
+C4-027	core_4	DEFECTO	rules.js:8421-8426 (aviso «Unidad rodeada» + sin mover); giveDir rules.js:6336-6340	v889 (b4b_veredictos.tsv): Core p.155 (core_rulebook.txt:4950-4958): rodeada = no rompe contacto con alguno de los enemigos: el movimiento se detiene y quedan trabadas como en empate. Antes pushAwayStep movia parcialmente sin avisar. Ahora se simula, si sigue en contacto no se mueve y se avisa ANTES. Tests v889-c4027. [veredicto B4 anterior: PARCIAL]
+C4-028	core_4	OK	"rules.js:4975-4982 (separa hasta 1"" tras huir) y 6335-6337 (enemyGap 1)"	"Tras huir o retroceder no sigue en contacto de peana: se separa hasta 1""."
+C4-029	core_4	OK	rules.js:8407 («si cualquier parte de la unidad cruza el borde al ceder terreno, queda destruida»)	Ceder terreno fuera de la mesa: unidad destruida (FAQ).
+C4-030	core_4	DEFECTO	rules.js:8399-8408 (nuevo bloque «B4 v888» antes de ejecutar movimientos) y tests/243_v888_recuento_B4.mjs	Corregido: el motor preguntaba contenerse/perseguir (popup «Persecución») y a quién perseguir DESPUÉS de que el perdedor huyera (con la distancia de huida ya conocida). Core p.155: la decisión se toma antes de que el perdedor ceda terreno o tire la huida. Ahora la declaración (chequeo de contención y elección de la unidad perseguida) ocurre antes de runAway; la prueba comprueba que al preguntar el perdedor aún no ha huido y falla sin el arreglo.
+C4-031	core_4	OK	rules.js:6916-6932 restrains (popup «Contenerse (test de Liderazgo) / Perseguir», chequeo 2D6 ≤ Ld con aviso; superado → rrFree = reforma gratuita; fallo → la unidad sigue o persigue)	Contención con chequeo de Ld: si falla debe seguir o perseguir; si pasa se queda y reforma gratis. La IA decide con aiPick vía askH.
+C4-032	core_4	OK	rules.js:8449-8458 (res === 'give': dd <= 3 → placeCharge + checkPlacement; w.fupPT)	Seguir tras ceder terreno: se vuelve a contactar y quedan trabadas hasta el siguiente turno.
+C4-033	core_4	OK	rules.js:8452-8454 (placeCharge: el seguimiento coloca la unidad ya encarada al enemigo, equivale al giro libre de 90/180°)	El giro gratuito previo al seguimiento queda subsumido por la colocación que restablece el contacto (encarar al enemigo); no hay una configuración útil distinta.
+C4-034	core_4	DEFECTO	rules.js:8399-8408 (w.declRS.pk = popup 'pp' antes de las huidas), 8470 (ppk usa declRS.pk)	Corregido junto con C4-030: la unidad perseguida se declara antes de las tiradas de huida (antes se preguntaba tras la huida). Una sola unidad perdedora (que huye o retrocede, no la que cede terreno: pcs filtra res !== 'give').
+C4-035	core_4	OK	rules.js:8470-8480 (pa + pb = 2D6, pivota hacia ella y avanza esa distancia con ackA de aviso previo)	Tirada de persecución 2D6, pivotar para encararla y avanzar hacia ella (con aviso antes de tirar).
+C4-036	core_4	OK	rules.js:8326-8345 (arrolla: movimiento en línea recta od = 2D6 sin pivotar, «arrolla … en línea recta»)	Arrollar tras destruir al enemigo: movimiento de persecución recto sin pivotar.
+C4-037	core_4	OK	rules.js:8433 (if (engagedWith(s, w).length) continue)	No sigue ni persigue quien aún está en contacto de peana con un enemigo.
+C4-038	core_4	OK	"rules.js:8529 movePursuer0 (se detiene al tocar amigo o terreno impasable; el avance se hace por pasos de 0,25"")"	Si no puede completar el movimiento se detiene.
+C4-039	core_4	OK	rules.js:8484-8486 («alcanza y aniquila a …»: destroy + friendsPanic) y reforma con chequeo (restrains/freeReform)	Alcanza a la que huye: se destruye y puede reformar.
+C4-040	core_4	OK	rules.js:8491-8493 (retrocedió en buen orden: pursuitCharges con la distancia; «contará como carga»)	Alcanza a la que retrocedió en buen orden: se traban y cuenta como carga en el siguiente combate.
+C4-041	core_4	OK	rules.js:8529-8545 (movePursuer0: checkPlacement por pasos con terreno y amigos)	Persecución afectada por el terreno y se detiene al tocar amigo o impasable.
+C4-042	core_4	OK	rules.js:8541-8545 (fuera de la mesa: sale del juego sin ser destruida; vuelve como refuerzo en Movimientos obligatorios)	Persecución fuera de la mesa: sale sin ser destruida y regresa como refuerzo.
+C4-043	core_4	OK	rules.js:8547-8552 («choca con una unidad enemiga nueva: se coloca en contacto y cuenta como carga», placeCharge con rueda)	Persecución contra unidad nueva: cuenta como carga, rueda para maximizar contacto y alinear.
+C4-044	core_4	OK	rules.js:8547-8552 y 5571-5578 (unidad en huida distinta: se la arrolla como en carga)	Persecución contra otra unidad en huida: se la arrolla.
+C4-045	core_4	DEFECTO	rules.js:8330-8332 (finishG por combate), rules.js:8506-8510 (g2: el perseguidor entra en el combate pendiente)	v889 (b4b_veredictos.tsv): Core p.157 (core_rulebook.txt:5040-5056): perseguir a una unidad trabada cuyo combate no se ha resuelto = volver a luchar en esa fase contando como carga, sin perseguir otra vez ni chequeo. El motor luchaba TODOS los combates y despues resolvia roturas/persecuciones, asi que nunca habia combate pendiente (solo un aviso falso). Ahora cada combate se cierra (rotura, seguimiento, persecucion) antes de elegir el siguiente. Test v889-c4045; suite completa verde tras la refactorizacion. [veredicto B4 anterior: PARCIAL]
+C4-046	core_4	OK	rules.js:7621 (los Magos con hechizo de asalto lanzan en su turno de Iniciativa dentro de la secuencia de ataques)	Los hechizos de asalto se lanzan en el turno de Iniciativa del Mago.
+C4-047	core_4	OK	rules.js:3922 (MG_REAR = sp.type === 'assail': las bajas salen de los rangos traseros sin reducir la fila de combate)	Plantillas de asalto: impactos a rangos traseros.
+C4-048	core_4	OK	rules.js:8515-8527 shrinkClose («se mueven la mínima distancia posible para recuperar contacto, sin cambiar de frente ni reformar»)	Unidades que dejan de estar en contacto por bajas se acercan lo mínimo.
+C4-049	core_4	OK	"rules.js:2205-2208 (engagedWith: trabado = contacto de peana <0,12""); rules.js:8527-8540 shrinkClose (marca nmf si no se puede restablecer); rules.js:8374-8377 (nmf: sigue en el combate para la rotura)"	v889 (b4b_veredictos.tsv): Core p.158 «No More Foes» (core_rulebook.txt:5085-5089): la unidad que ya no puede tocar al enemigo deja de formar parte del combate al final del turno. El estado trabado es geometrico, asi que sin contacto no esta trabada ni se la considera en combates siguientes; el unico caso en que el contacto es irrecuperable en el motor (edificio, o ambos con otros contactos) ahora sigue contando hasta el final de la fase (Prueba de Rotura de este turno). Endurecimiento sin prueba ejecutable propia (el caso alcanzable solo es el edificio). [veredicto B4 anterior: PARCIAL]
+C4-050	core_4	OK	rules.js:6717 y 7360 fightSlots (la fila de combate asume el mismo número de modelos que la fila o columna mayor detrás: rfLine 6685)	Fila de combate incompleta completada con el mayor rango o fila posterior.
+C4-051	core_4	OK	rules.js:7157-7181 mountOnlyPass (joinedLive filtra al jinete muerto; ataques de la montura a su propio paso de Iniciativa, perdidos si el rival o el jinete han muerto, FAQ p.211) y charGroups 7160	Los ataques de la montura se resuelven en su paso; si el jinete ya no está vivo no entra en joinedLive y no ataca.
+C4-052	core_4	OK	rules.js:7377-7394 y fightGroup (lotes de dados por perfil de arma: attackAlloc agrupa por perfil/arma)	Armas diferentes en la fila: lotes de dados separados.
+C4-053	core_4	OK	rules.js:7786-7787 (HA 0: ataques fallan / reciben impacto automático) y 6700-6702 (A 0 → sin ataques)	HA 0 siempre falla/recibe golpes automáticos; A 0 no ataca.
+C4-054	core_4	OK	rules.js:9745 (inside/tot >= 0.25 en terreno difícil al empezar el Combate → disrupted)	Terreno difícil: 25% al inicio del Combate => Alterada y sin filas.
+C4-055	core_4	OK	rules.js:2253 pathInForest y 9745 (danger y forest cuentan como difíciles)	Peligroso y bosques cuentan como difíciles en combate.
+C4-056	core_4	OK	rules.js:9702 straddlesLow	Obstáculo lineal bajo: unidad a caballo queda Alterada.
+C4-057	core_4	OK	rules.js:5584 (obstáculo defendido: chargeDisordered salvo Volar)	Obstáculo bajo defendido: carga desordenada salvo Volar.
+C4-058	core_4	OK	rules.js:2252 hitsRuin (obstáculos altos t.high impasables)	Obstáculos altos tratados como impasables.
+C4-059	core_4	OK	rules.js:5619-5628 (alignFail: carga desordenada; hueco → Alterada)	Impasable impide alinear: carga desordenada; hueco => Alterada.
+C4-060	core_4	NA	-	"Decoración menor de 2"" no existe en el motor (sin elementos decorativos)."
+C4-061	core_4	OK	rules.js:4845 panicFlee (models*2 > startModels: retrocede en buen orden; si no, huye) y 4819 passPanic	Pánico: retrocede en buen orden si > 50% del inicio, huye si ≤ 50%.
+C4-062	core_4	OK	rules.js:4863-4870 (popup 'Pánico simultáneo': el jugador elige el orden), 10160 panicRank	Varios chequeos a la vez: el jugador elige el orden.
+C4-063	core_4	OK	rules.js:4849-4853 panicFromLosses (> 25% del inicio de la fase)	Bajas graves > 25% en una fase distinta de Combate causan Pánico.
+C4-064	core_4	OK	rules.js:4838 nearestFoe y 4842 panicFlee (from = origen; si no, enemigo más cercano que no huya)	Huye de la unidad que causó las bajas; si no, del enemigo más cercano.
+C4-065	core_4	OK	"rules.js:4857-4860 friendsPanicDestroyed (FU ≥ 5 de la destruida, amigos a ≤ 6"")"	"Amigo destruido FU ≥ 5 a 6"": pánico a los amigos."
+C4-066	core_4	OK	"rules.js:8423 (usOf(l)>=5 -> friendsPanicDestroyed(s,l,ev,true) tras el test de Ruptura, para huida y cesión) y 4857 (amigos a 6"")"	"El bloque de 8423 se ejecuta después de decidir huida/retroceso para toda unidad perdedora con FU>=5; friendsPanicDestroyed(...,true) hace el test de Pánico a las amigas a 6""."
+C4-067	core_4	OK	rules.js:4974-4981 (pushAway: through = amigas atravesadas: passPanicW → panicFlee 'atravesado por amigos en huida')	Atravesado por unidad amiga que huye: Pánico (huye del enemigo más cercano).
+C4-068	core_4	OK	rules.js:4850 (panicTested por turno:fase:activo), 4849 (!isEngaged, !fleeing; cargando exento por el flujo de la carga)	Un solo chequeo de Pánico por fase; exentos trabados y en huida.
+C4-069	core_4	OK	rules.js:4849 panicFromLosses no se llama desde el combate; las bajas en combate pasan por Prueba de Ruptura	Pánico no por bajas en combate.
+C4-070	core_4	OK	rules.js:6411-6420 y ITEMS (reglas de ejército sobre universales); acumulación en effI/ldOf	Reglas de ejército/únicas prevalecen y los efectos son acumulativos por diseño del motor (fx/mods).
+C2-113	core_2	OK	rules.js:6425 (total = a + b + … + Math.ceil(d.wizard.level / 2) …)	Tirada de lanzamiento 2D6 más Nivel/2 redondeado arriba (FAQ p.108).
+C2-114	core_2	OK	rules.js:6532 (if (!perfect && total < cvN) falla; se lanza si total >= cvN)	Se lanza si el resultado iguala o supera el valor de lanzamiento.
+C2-115	core_2	OK	rules.js:6425 (− (t.owner !== u.owner ? Math.max(mrOf(t), mrItems(t)) : 0): el mayor de la unidad, no acumulable)	Resistencia a la magia modifica la tirada contra unidades enemigas; vale la mayor.
+C2-116	core_2	OK	rules.js:6529 (perfect = a === 6 && b === 6) y 6532 (perfect: se lanza sin importar el valor) y 5806-5807 (tryDispel: if (perfect) return false)	Doble 6 natural: se lanza y no se puede dispersar.
+C2-117	core_2	OK	rules.js:5743 miscast1 (doble 1 natural: no se lanza salvo resultado 8-12 de la tabla de Disfunción)	Doble 1 natural: pifia; no se lanza salvo resultado 8-12 de la tabla.
+C2-118	core_2	OK	"rules.js:5776-5786 (r <= 4: S10 FP −4, plantilla 5"" centrada en el Mago; hitUnit por cada unidad: amigo o enemigo, impacto automático bajo el agujero/riesgo 4+ por blastCount)"	"Tabla 2-4: plantilla de 5"" sobre el Mago, F10 FP −4."
+C2-119	core_2	OK	"rules.js:5776-5786 (r 5-6: S6 FP −2, plantilla 3"")"	"Tabla 5-6: plantilla de 3"", F6 FP −2."
+C2-120	core_2	OK	rules.js:5788-5790 (r === 7: un impacto F4 FP −1 al Mago)	Tabla 7: el Mago sufre un impacto F4 FP −1.
+C2-121	core_2	OK	rules.js:5792-5794 (noMore = true; return 1: se lanza al valor de lanzamiento y se puede dispersar)	Tabla 8-9: se lanza y no puede lanzar más este turno (FAQ p.109).
+C2-122	core_2	OK	rules.js:5793 (return r >= 10 ? 2 : 1: 10+ con invocación perfecta)	Tabla 10-12: se lanza con invocación perfecta.
+C2-123	core_2	OK	rules.js:5792 (u.noMore = true para 8-12)	No puede intentar más hechizos el resto del turno.
+C2-124	core_2	OK	rules.js:6397-6400 (lanzamiento ligado: tot = ba + bb + Nivel de Poder; sin Nivel de Poder nada) y 6403 (tryDispel con boundPL)	Hechizos ligados: el Nivel de Poder se suma a la tirada y sin él no se suma nada.
+C2-125	core_2	OK	rules.js:6395-6402 (ligado: tirada 2D6 + Nivel de Poder sin pifia ni invocación perfecta propia: no hay rama miscast) y 5704	Al lanzar un ligado no hay pifia ni invocación perfecta.
+C2-126	core_2	DEFECTO	rules.js:5851 (useDS sin !bound) y rules.js:5866 (dbl1 && !bound); test v889-c2126	v889 (b4b_veredictos.tsv): Core p.109 (core_rulebook.txt:3347-3358): los objetos que dispersan funcionan contra ligados y no hay riesgo de Superado en el Arte. El motor prohibia el Pergamino de Dispersion contra un hechizo ligado y, con el Colgante, los dos 1 daban igual el fallo. Corregido. [veredicto B4 anterior: OK]
+C2-127	core_2	OK	rules.js:5704 (castCheck: «un único hechizo ligado por fase») y 6396 (u.boundPh = turnKey|phase)	Un único hechizo ligado por fase.
+C2-128	core_2	OK	rules.js:5703 (d.wizard && !wizArmOK … y !(sp.bound …): un ligado no exige ser Mago; (!d.wizard && …boundIts) en 5703)	Poseer un ligado no convierte en Mago.
+C2-129	core_2	OK	rules.js:5806-5807 (tryDispel: if (perfect) return false; en otro caso se permite el intento)	Se puede intentar dispersar cada hechizo salvo invocación perfecta.
+C2-130	core_2	OK	rules.js:5815 (popup 'Dispersar el hechizo': Mago nominado o 'Ninguno (dispersión del destino)'; la IA por aiPick)	Elegir entre dispersión de Mago y del destino (popup en el momento; IA con decisor aprendido).
+C2-131	core_2	OK	rules.js:5813-5815 (pool de Magos y askH elige un único Mago; cand)	Nominar a un único Mago dentro del alcance.
+C2-132	core_2	OK	rules.js:5811 dRange (Magos: Nivel >= 3 ? 24 : 18)	"Alcance de dispersión 18"" (Niveles 1-2) o 24"" (3-4)."
+C2-133	core_2	OK	rules.js:5813 (!h.fleeing, !h.stupid, !isEngaged(s, h) || (DTGT && DTGT.id === h.id))	No se nominan Magos que huyen o trabados (salvo hechizos que les apuntan a ellos o su unidad).
+C2-134	core_2	OK	rules.js:5901-5903 (s['fated' + owner] === turnKey: una dispersión del destino por turno)	Dispersión del destino una vez por turno.
+C2-135	core_2	OK	rules.js:5810 dMod (Math.ceil(Nivel/2) para Magos; la dispersión del destino no suma)	Dispersión: 2D6 + Nivel/2 redondeado arriba; destino sin suma.
+C2-136	core_2	OK	rules.js:5888 (x + y + dMod(cand) + … > total: debe superar el resultado de lanzamiento) y 5906 (destino: x + y > total)	Se dispersa si el resultado supera al de lanzamiento.
+C2-137	core_2	OK	rules.js:5888 ((x === 6 && y === 6) dispersa) y 5806-5807 (invocación perfecta no se dispersa)	Doble 6 natural al dispersar dispersa el hechizo, salvo invocación perfecta.
+C2-138	core_2	OK	rules.js:5868-5871 (doble 1 natural en dispersión de Mago: «Superado en el Arte» → miscast1 con «dispersar»/«deshacer»)	Doble 1 natural en dispersión de Mago: tabla adaptada.
+c3-175	core_3	OK	rules.js:2950-2952 (woundAndSave: misma salvación de armadura para melé y disparo)	Salvaciones de armadura igual que en disparo.
+c3-176	core_3	OK	rules.js:2653 casEnd y 7608-7630 (las bajas salen de la fila trasera; las heridas se asignan a modelos de la fila de combate y los rangos traseros avanzan)	Bajas de la fila trasera; heridas a modelos de la fila de combate.
+c3-177	core_3	PARCIAL	rules.js:6712-6714 (fl = u.frontLost; rmEff = rankModels - fl), rules.js:6745 (g1 = min(inC, ...)*a: apoyo limitado a inC)	v889 (b4b_veredictos.tsv): Core p.149 Excess Casualties (core_rulebook.txt:4795-4797): las bajas en exceso sobre la fila de combate reducen los ataques de apoyo. El motor limita el apoyo a inC (atacantes de la fila tras restar frontLost): con excesos (fl > fila) el apoyo cae a 0 en vez de reducirse solo en el exceso. Caso raro, no corregido (pendiente B4c: reparto exacto de quienes avanzan de fila). [veredicto B4 anterior: OK]
+TOTAL OK=0 PARCIAL=0 AUSENTE=0 NA=6	core_1	NA	-	Fila resumen de totales del fichero, no una cláusula de regla; no se cuenta.
+TOTAL OK=88 PARCIAL=36 AUSENTE=7 NA=7	core_2	NA	-	Fila resumen de totales del fichero, no una cláusula de regla; no se cuenta.
+TOTAL OK=119 PARCIAL=45 AUSENTE=10 NA=3	core_3	NA	-	Fila resumen de totales del fichero, no una cláusula de regla; no se cuenta.
+TOTAL OK=52 PARCIAL=30 AUSENTE=24 NA=4	core_6	NA	-	Fila resumen de totales del fichero, no una cláusula de regla; no se cuenta.
+TOTAL OK=55 PARCIAL=1 AUSENTE=1 NA=23	core_7	NA	-	Fila resumen de totales del fichero, no una cláusula de regla; no se cuenta.
+TOTAL OK=23 PARCIAL=16 AUSENTE=16 NA=4	faq_core_4	NA	-	Fila resumen de totales del fichero, no una cláusula de regla; no se cuenta.
+TOTAL OK=126 PARCIAL=47 AUSENTE=19 NA=6	faq_libros	NA	-	Fila resumen de totales del fichero, no una cláusula de regla; no se cuenta.
+C4-071	core_4	OK	"rules.js:8724-8728 (T 'Llegada de Emboscadores': s.turn>=2, D6 con rzD6 (tabla/aviso previo), llega con thrA, turno>=5 automática) y 10503-10517 (cualquier borde, enemyGap 8"" si u.ambusher)"	"Emboscadores: reserva, D6 desde la ronda 2, 1-3 retrasa, 4+ llega; a más de 8"" del enemigo; ronda 5 automática."
+C4-072	core_4	OK	rules.js:3562-3574 (shootCheck: Aliento no al Plantar cara; 3570 trabada; 3565 una vez por fase) y 4160-4162 (plantilla desde el frente, dentro del arco)	Arma de aliento: una vez por ronda en Disparo con plantilla; no en Plantar cara ni trabada.
+C4-073	core_4	OK	rules.js:2944 (myAp = ap + (r === 6 ? ab : 0)) y 2952 (t = Math.max(2, svX) + myAp)	Perforante/Armour Bane (X): solo con 6 natural al herir se mejora la PA en X.
+C4-074	core_4	OK	data.js:48 (av = ARM[arm] − shield − barding − hide, tope 7 = sin armadura) y svOf rules.js:2404	Piel acorazada (X) mejora el valor de armadura; sin armadura cuenta como 7+.
+C4-075	core_4	OK	rules.js:3119 (runnersMaj: mayoría del grupo) usado en 3431 (visión del carro sobre corredores) y 3120 (paso/coherencia con Escaramuzadores)	Corredores de carro (FAQ p.167: solo si la mayoría de los modelos la tiene).
+C4-076	core_4	OK	rules.js:5343-5361 (Contracarga: todos con la regla, carga al frente por caballería/carro/monstruo, dist >= M, una por turno t.ccKey, pivota y avanza D3+1 con rzD3, ambas unidades cuentan como cargadas; popup useNeg 'Contracarga')	Contracarga completa con popup opcional.
+C4-077	core_4	OK	rules.js:3574 (rg.cumbersome en standShoot) y 4035 (mu.some(hpQ && cumbersome) al Aguantar y disparar)	Aparatosa: no se puede usar al Aguantar y disparar.
+C4-078	core_4	OK	rules.js:1591-1592 (D(u).sr.includes('detachment') y regimiento) y 1691 (par regimental, máx. 2 destacamentos, 5+ modelos, ≤ mitad)	Destacamento/Unidad regimental: reglas de formación de ejército (p.282).
+C4-079	core_4	OK	"rules.js:2427 (dragM: infantería amiga, 10+ modelos, no huye, a ≤ 1"") y 2430 slowM"	"Arrastrado: sustituye su Movimiento por el de la unidad de infantería amiga de 10+ modelos a 1""."
+C4-080	core_4	OK	"rules.js:3204 (drillFree: reforma gratuita antes de mover salvo que huya), 5478 y 10796 (marcha a 8"" sin chequeo)"	Disciplinado: reforma gratis antes de mover y marcha cerca del enemigo sin chequeo.
+C4-081	core_4	OK	rules.js:2849 (solo ataques mágicos hieren), 986/2255/3275 (terreno como abierto, atraviesa), 591 JOIN_PASS y cats de unión (loner/ethereal no se mezclan)	Etéreo: terreno abierto, solo heridas mágicas; no se une con no etéreos.
+C4-082	core_4	OK	rules.js:4136-4142 (una vez por turno evKey, no trabada, popup useNeg 'Evasivos', runAway 'fall' directamente lejos del tirador y luego continúa el disparo)	Evasivo (FAQ: mayoría): una vez por turno, retroceso en buen orden y el disparo continúa.
+C4-083	core_4	OK	rules.js:6740-6742 y 6694-6696 (a += …; los modificadores de Ataques se suman al perfil y se tiran en el combate elegido)	Ataques extra (+X): modificador a la característica de Ataques.
+C4-084	core_4	OK	rules.js:3209-3211 (qt: giro rápido aunque marche si todos los modelos, incluidos personajes unidos, tienen fastCav, en orden abierto)	Caballería rápida: giro rápido tras marchar.
+C4-085	core_4	DEFECTO	rules.js:5323-5330 (carga) y rules.js:7504-7509 (combate): chequeo de Miedo; fearTested uno por turno; inmunes los que causan Miedo. Corregido en 7506/7508: el aviso y la repeticion usaban psyLd(s,u) mientras la tirada comparaba con fearLd(s,u,e)	v889 (b4b_veredictos.tsv): Core p.168 Miedo (core_rulebook.txt:5357-5375). La mecanica era correcta pero el Ld mostrado en el aviso del chequeo de combate (y la comprobacion previa a repetir) ignoraba fearLd (aura oscura, etc.) frente al que se usaba para resolver: corregido en v889 (ambos usan fearLd). [veredicto B4 anterior: OK]
+C4-086	core_4	OK	rules.js:5393 (Fuga fingida: tras huir como reacción se reagrupa de inmediato, rallied)	Fuga fingida: reacción de huida y reagrupamiento al final del movimiento.
+C4-087	core_4	OK	rules.js:6742 (rango de apoyo con extraRank o lanzas; no contra flancos/retaguardia, FAQ p.145)	Luchar en fila extra: ataque de apoyo.
+C4-088	core_4	DEFECTO	rules.js:5368-5369 (opción solo si la distancia >= M del cargador; corregido en v888: antes se ofrecía aun a menos de M), 5385-5388 (dispara con standShoot y luego huye) y 4889 (2D6 descartando el menor)	Corregido: «Disparar y huir» se ofrecía aunque la distancia al cargador fuese menor que su Movimiento (Core p.169: solo Aguantar o Huir). Test 243.
+C4-089	core_4	OK	rules.js:5603-5606 (firstCharge: si no ha cargado antes y hay contacto, t.disrupted = true; hasCharged tras la primera carga)	Primera carga: objetivo Desorganizado hasta el fin del Combate.
+C4-090	core_4	OK	"rules.js:3275 (pasa por encima de unidades y terreno), 2255 chargeTerr, 986; no termina a 1"" del enemigo ni encima; unión: JOIN con flyer en 2255/cat de unión"	Volar: sin penalización por terreno ni unidades; no se une con no voladores.
+C4-091	core_4	OK	rules.js:5203 flamFear y 5206 fearsFrom (bestias de guerra y enjambres temen a flamígeros aun inmunes a la psicología, FAQ p.12)	Ataques flamígeros: Miedo a bestias y enjambres.
+C4-092	core_4	OK	rules.js:2972 (!(flaming && has(def, 'flammable')) en la tirada de Regeneración)	Inflamable: sin Regeneración contra flamígero.
+C4-093	core_4	OK	rules.js:6696 (+1 Ataque al cargar o tras seguimiento, FAQ p.172, no a montura), 5319/5332/4772 (inmune a Miedo/Terror/Pánico), 9072-9077 (debe cargar), 5366-5377 (no huye como reacción), 6918 (no se contiene), 8353 (frenzyLost al perder el combate)	Frenesí completo con la FAQ.
+C4-094	core_4	OK	rules.js:6694 (a += 1 si furiousCharge, u.chargeOK y chargeDist >= 3)	"Carga furiosa: +1 Ataque con carga de 3"" o más."
+C4-095	core_4	OK	rules.js:6893-6902 (hatred: repetir impactos fallados solo en la primera ronda; hatredX por tipo de enemigo)	Odio (X): repite impactos fallidos en la primera ronda de combate.
+C4-096	core_4	OK	data.js:403 (d.maxRank + 1 si horde)	Horda: +1 al máximo de bonificación de filas.
+C4-097	core_4	OK	rules.js:3422 y 3580 (Howdah: perfil dividido y plataforma de tiro; sigue las reglas de Behemot)	Howdah: perfil dividido con plataforma de tiro.
+C4-098	core_4	OK	rules.js:4425 (ignoresCover: sin modificadores de cobertura al disparar)	Ignora cobertura.
+C4-099	core_4	OK	rules.js:4772 immuneToPanic, 5319/5332 (Miedo/Terror), 5366 y 5377 (sin huida como reacción)	Inmune a la psicología: pasa Miedo/Pánico/Terror; no puede huir como reacción.
+C4-100	core_4	OK	"rules.js:8271-8275 (Paso 1.1: impactos de carga al elegir el combate, antes de los desafíos) y 5254-5269 (I10, automáticos, F sin modificar, carga >= 3"")"	Impactos de carga según FAQ p.172.
+C4-101	core_4	OK	rules.js:9072-9080 (Impetuoso: chequeo de Liderazgo con rollLd; si falla debe cargar; Reprimir impetuosidad 9077) y ldOf(…, true) sin modificador de Banda de guerra	Impetuoso (FAQ): chequeo de Liderazgo; Banda de guerra no usa su modificador. Ver C4-138 (Contención corregida).
+C4-102	core_4	OK	rules.js:2946 (killing: 6 natural en combate, solo infantería/caballería, sin armadura ni regeneración, no con heridas automáticas) y 6778	Golpe letal: pierde todas las Heridas el modelo no salvado.
+C4-103	core_4	OK	rules.js:3429 (visión sobre o a través de otras unidades salvo otro Objetivo grande, FAQ p.173), 4393 (una fila adicional de disparo con Objetivo grande) y 4425 (sin modificador de cobertura si has(target,'large'))	Objetivo grande: sin cobertura, LdV, una fila más.
+C4-104	core_4	OK	rules.js:4784 (sin Mantened la posición), 4790 (kingNear), 4870 (otras unidades no hacen Pánico cuando Levas huye) y 2348 (sin Presencia inspiradora)	Levas: sin Presencia inspiradora ni Mantened la posición; no causan Pánico a unidades sin la regla.
+C4-105	core_4	OK	rules.js:9681 (hd.sr.includes('loner') !== cd...: solo se une a otra con Solitario) y data.js:4833 (general no Solitario)	Solitario: no General ni se une a unidad sin la regla.
+C4-106	core_4	OK	rules.js:602 has0 (magical) y 2849 (ethereal solo magical), woundAndSave0 param magical (6893 P.mag)	Ataques mágicos: armas y reglas mágicas marcan el ataque como mágico.
+C4-107	core_4	OK	rules.js:2439 mrOf (mayor modificador, no acumulable) y 6479 (total −= resistencia solo contra hechizos enemigos, también ligados)	Resistencia a la magia (−X): modificador no acumulable.
+C4-108	core_4	OK	rules.js:1670-1671 (u.merc) y 4790 (merc: sin Mantened la posición), 4786 sameForce (los personajes de otra lista no se unen)	Mercenarios: sin Presencia inspiradora ni Mantened la posición; no se unen personajes de otro ejército.
+C4-109	core_4	OK	rules.js:2625 (D6 1-4 pierde Herida, 5+ cae un cuidador; FAQ p.173) y 6858 (cada cuidador añade sus ataques)	Cuidadores de monstruos según FAQ.
+C4-110	core_4	OK	rules.js:2404-2406 (svOf: armadura de la mayoría en combate y contra disparos, xS/xSo) y 6743-6744 (grupos de equipo mgC con dados separados)	Tripulación mixta: armas y armadura distintas con la mayoría.
+C4-111	core_4	OK	rules.js:3568 (marcha: solo Mover y disparar si el arma lo permite), 3573 (moveOrFire: no tras mover por ningún motivo)	Mover y disparar / Mover o disparar.
+C4-112	core_4	OK	rules.js:2256 (mcAll: toda la unidad la tiene, FAQ p.12) y usos en terreno difícil/peligroso (repite 1 en peligroso)	Moverse a través de cobertura.
+C4-113	core_4	OK	rules.js:4480-4482 (popup 'Disparos múltiples': todos los disparos con −1 o uno solo sin penalizador; todos los modelos igual)	Disparos múltiples (X): −1 a impactar, mismo modo para toda la unidad.
+C4-114	core_4	OK	rules.js:2625-2650 (dmg por herida no salvada; el exceso no pasa a otro modelo) y 6788 sobreeliminación	Heridas múltiples (X): cada herida no salvada vale X; sin desbordamiento.
+C4-115	core_4	OK	rules.js:602 (openOrder) y 10156, 2540; formación Orden abierto en 3209-3211 (giro rápido), 3260 filas	Orden abierto: formación disponible con la regla.
+C4-116	core_4	OK	rules.js:7804 (6 natural al impactar, solo con 6+ para impactar need<=6, sin automáticos) y 7817 (woundAndSave con wmod: 2; FAQ p.175: +2 para herir, no herida automática)	Ataques envenenados (FAQ): 6 al impactar da +2 para herir.
+C4-117	core_4	OK	rules.js:4423 (−2 por mover y disparar si ponderous y no quickShot)	Ponderoso: −2 al mover y disparar.
+C4-118	core_4	OK	rules.js:4423 (quickShot sin −1) y 5413/5426 (Plantar cara a cualquier distancia: shootCheck standShoot)	Disparo rápido: sin −1; Plantar cara sin distancia mínima.
+C4-119	core_4	OK	rules.js:9115-9156 (subfase de Mando, personaje no trabado nomina unidad que huye en su alcance de mando; rallyTest 9090 inmediato; si falla, intenta de nuevo en Reagrupar)	Grito de reagrupamiento.
+C4-120	core_4	OK	rules.js:6693 y 6726 (randA: se tira el dado por cada modelo con Ataques aleatorios; curAs)	Ataques aleatorios.
+C4-121	core_4	OK	rules.js:9173-9180 (randomMoves: menor tirada si hay varios, FAQ p.176, mueve en Obligatorios, si alcanza carga con u.randRoll), 5360 (unidad cargada así debe Aguantar), 9069 y 9073 (no marcha ni declara cargas)	Movimiento aleatorio según FAQ.
+C4-122	core_4	OK	rules.js:2972 (Regeneración tras perder la Herida, no modificada por FP, cuenta para el resultado) y 2800 regen contabilizada en el resultado	Regeneración (FAQ).
+C4-123	core_4	OK	rules.js:3113 canReserve (no cargó/marchó/huyó, no trabada) y fase de Disparo al final	Movimiento de reserva.
+C4-124	core_4	OK	rules.js:2399/2429 y 7426 (shB: sin escudo con arma a dos manos en combate, sí contra disparos)	Requiere dos manos: sin escudo en combate.
+C4-125	core_4	OK	"rules.js:2003-2012 (despliegan tras todos, tirada enfrentada y alternan), 10603 (a más de 12""), 5036 (u.scouted no carga el turno 1)"	Exploradores.
+C4-126	core_4	OK	rules.js:8389 (una vez por partida, cargada este turno, orden cerrado con escudos: Cede terreno en lugar de retroceder; popup 'Muro de escudos')	Muro de escudos.
+C4-127	core_4	OK	rules.js:2260-2267 (formación Escaramuza), 1596 y 6 skirmish; reglas de formación en C4-146/148/149-150	Escaramuzadores (regla de formación).
+C4-128	core_4	OK	rules.js:8106 (stomp: rzExpr D6/stompN, impactos automáticos con F sin modificar) y 7708/7867/8119 (tras la Iniciativa 1, al final)	Pisotones (X) según FAQ.
+C4-129	core_4	OK	rules.js:6614 (first0: I10) y 6615 (last cancela con Golpear primero: sop && !first0)	Golpear primero: I10 y se anula con Golpear al final.
+C4-130	core_4	OK	rules.js:6615 (strikeLast: I1) y 7426	Golpear al final: I1.
+C4-131	core_4	OK	rules.js:8379 (Tozudos: primera Prueba de Ruptura, popup 'Tozudos', retrocede automáticamente en buen orden aun con FU>2x) y 596 regPsy (no se contagia con personaje)	Tozudo.
+C4-132	core_4	OK	rules.js:3183 (no mueve), 3554 (no dispara), 5039 (no carga), 5702 (no lanza), 5813 (no dispersa), 5345/5360 (debe Aguantar); chequeo al inicio de turno con la regla y contagio (591 JOIN_PASS)	Estupidez (FAQ p.178).
+C4-134	core_4	OK	rules.js:5332-5333 (Terror: chequeo al declarar la carga, ackLd + huye si falla; 5360 si no puede huir no tira), 8367 (−1 Ld del bando perdedor salvo causantes de Miedo/Terror, FAQ p.…) y 5192 causesFear (Terror implica Miedo)	Terror: chequeo al declarar carga o huye; −1 Ld en Ruptura; implica Miedo; los que causan Miedo/Terror son inmunes (FAQ).
+C4-135	core_4	OK	rules.js:4730-4736 (¡Timmm-berrr!: tirada enfrentada rollOff, el ganador elige el arco, D6 impactos con la F del modelo y FP −1 a las unidades en contacto, luego se retira)	Timmm-berrr: el ganador elige arco y causa D6 impactos.
+C4-136	core_4	OK	rules.js:8371-8372 (Inquebrantable: sin Prueba de Ruptura, cede terreno automáticamente) y 8360 (no ackBreak)	Inquebrantable: no hace Ruptura y cede terreno.
+C4-137	core_4	OK	rules.js:8370 (Inestable: pierde Heridas igual a la diferencia tras los resultados y antes de la Ruptura; reparto entre personajes y unidad) y 2972 (sin Regeneración para estas Heridas)	Inestable (FAQ p.180).
+C4-138	core_4	DEFECTO	rules.js:2296 (wb: modificador de Ld = bonificación de filas, máx. 10, salvo huyendo), 5178 (mayoría: repite la carga), ldOf(…, true) en restrains 6921 y en 9076 (Impetuoso sin el modificador); corregido v888: el Impetuoso puede Contenerse (6918)	Corregido: restrains() impedía Contenerse a toda unidad Impetuosa; la Banda de guerra (FAQ p.178) prevé que lo elija: solo Frenesí lo impide. Test 243.
+C4-139	core_4	OK	rules.js:2972 (!(magical && has(def, 'warpSpawned')) sin Regeneración contra mágicas) y 6792; la unión mixta en 591 JOIN y 9681	Surgido de la disformidad.
+C4-140	core_4	OK	rules.js:4003-4020 (movimiento de Vanguardia tras el despliegue, tirada de orden, solo no marcha), 5036 (no declara cargas en su primer turno, FAQ p.180)	Vanguardia según FAQ.
+C4-141	core_4	OK	rules.js:4830 (repite Ld fallido con Veterano de la mayoría), 5323/5335/5376 (también en Miedo/Terror/chequeos) y 6921 (Contención); la Ruptura no se repite (8361: solo repeticiones de objetos)	Veterano: repite chequeos de Liderazgo fallidos, no la Prueba de Ruptura.
+C4-142	core_4	OK	rules.js:4396-4398 (mitad de cada fila trasera redondeando arriba, solo si no se movió y no al Plantar cara) y 4404-4405 (grupos de equipo)	Fuego de salva.
+C4-143	core_4	OK	rules.js:3209-3211 (qt: giro rápido de hasta 90° tras mover sin marchar; orden abierto)	Giro rápido.
+C4-144	core_4	OK	rules.js:9710 terrainDisrupted (exige closeOrder y no skirmish: el orden abierto y las escaramuzas no sufren Desorganización por terreno)	Filas dispersas: el orden abierto no se desorganiza por terreno.
+C4-145	core_4	OK	rules.js:3189-3190 y 3306 (marcha ×2, ×3 en Columna de marcha; isColumn), 2262; columna sin cargar: chargeWhy 5036 ss (isColumn)	Orden de combate y Columna de marcha.
+C4-146	core_4	OK	rules.js:5055 (Escaramuzadores: arco de visión de 360° en cargas) y 4385 loose; sin flancos: sideOfS para escaramuzadores	Escaramuzadores: arcos de 360°, sin flancos.
+C4-149	core_4	OK	rules.js:4438 (need++ contra escaramuzadores de FU 1, salvo indirecto)	Fuego enemigo: −1 a impactar contra escaramuzadores de FU 1.
+C4-150	core_4	OK	rules.js:5236-5243 (ningún modelo se mueve más que su Movimiento al formar frente; los sobrantes pierden la coherencia) y 5587-5589 (se retiran bajas)	Escaramuzadores cargados/cargando: fila de combate sin superar M.
+C4-151	core_4	OK	rules.js:4979 skirmSeesHalf y 5055 (solo cargan a una unidad visible para más del 50 % de sus modelos, FAQ p.…)	Escaramuzadores cargan solo enemigo visible por más del 50 %.
+C4-152	core_4	OK	rules.js:2946 (msb && r === 6 && monTT(def): sin armadura ni Regeneración, pierde todas las Heridas) y 6778	Matamonstruos: Golpe Matamonstruos.
+C4-153	core_4	OK	rules.js:2946 (killing: sin armadura ni Regeneración 2972 !killing; la salvación mágica (Ward) se tira después)	Golpe letal vs Regeneración: sin armadura ni Regeneración; salvación mágica sí.
+TOTAL OK=102 PARCIAL=43 AUSENTE=7 NA=1	core_4	NA	-	Fila resumen de totales del fichero, no una cláusula de regla; no se cuenta.
+C5-002	core_5	OK	data.js:29-42 (TROOP.minRank por tipo: 5/4/3/5/4/3/5/3) y rules.js:2265 rankBonus (una fila cuenta solo si tiene al menos minRank modelos)	Modelos mínimos por fila para dar Bonificación de filas.
+C5-003	core_5	OK	data.js:29-42 (TROOP.maxRank: +2 infantería, +1 caballería y carro ligero) y data.js:403 (+1 Horda)	Bonificación máxima de filas por tipo de tropa.
+C5-004	core_5	OK	data.js:30 (regInf minRank 5, maxRank 2, us 1)	Infantería regular: 5 por fila, +2, FU 1; coincide con la tabla de Core p.100.
+C5-006	core_5	OK	data.js:32 (monInf 3, +2, us 3)	Infantería monstruosa: 3 por fila, +2, FU 3.
+C5-007	core_5	OK	data.js:40 (swarm minRank 99, maxRank 0, us 3)	Enjambres: sin filas, FU 3.
+C5-008	core_5	OK	data.js:33-36 (lightCav 5/+1/2; heavyCav 4/+1/2; monCav 3/+1/3; warBeasts 5/+1/1)	Tablas de caballería y bestias de guerra coinciden con el libro.
+C5-011	core_5	OK	rules.js:678-680 usOf (máquina: modelos iniciales × Heridas de la dotación) y data.js:401 (monstruos: us = W inicial)	Máquina de guerra: FU = Heridas iniciales.
+C5-012	core_5	OK	rules.js:6736-6737 (Presión del combate: segunda fila de la infantería regular/pesada en orden de combate salvo turno de carga; g1)	Press of Battle según FAQ p.190.
+C5-013	core_5	OK	rules.js:8070-8071 (Infantería masiva: +1 si su bando tiene mayor FU e incluye infantería regular/pesada)	Massed Infantry según FAQ p.190.
+C5-014	core_5	OK	rules.js:2872 (Parada: armadura −1 (mejor) solo si svOf > 3, es decir máximo 3+, con escudo, en combate) y 7426 (popup 'Arma de combate' arma de mano y escudo)	Parry: +1 a la armadura, máximo 3+.
+C5-015	core_5	OK	rules.js:6737 y 8071 y 7426 (['regInf','heavyInf'] en las tres reglas)	Press of Battle, Massed Infantry y Parry también para infantería pesada.
+C5-016	core_5	OK	rules.js:7508 (la Desorganización por flanco/retaguardia exige FU >= 10 si la unidad es de infantería pesada, 5 en el resto)	Steady in the Ranks.
+C5-017	core_5	OK	rules.js:9683-9684 (Torpe: unidad monInf/monCav solo admite personajes también Torpes)	Clumsy.
+C5-018	core_5	OK	rules.js:3429 (la línea de visión ignora a los Enjambres: D(o).tt === 'swarm')	Insignificant: se traza la línea de visión a través de un enjambre.
+C5-019	core_5	OK	rules.js:3512-3514 (los enjambres no cuentan como protectores/blancos al elegir entre personajes enemigos: D(f).tt !== 'swarm')	Insignificant: los enjambres se ignoran al elegir objetivo entre personajes.
+C5-020	core_5	OK	rules.js:4859 (D(gone).tt === 'swarm' → return: nunca causan Pánico)	No One Cares.
+C5-021	core_5	OK	rules.js:4775 undisc (enjambres y bestias de guerra) y 4785/4790 (sin Mantened la posición) y 2348 (sin Presencia inspiradora)	Undisciplined.
+C5-022	core_5	OK	rules.js:6879-6882 y data.js mountAtk (perfil jinete/montura) y has() sobre D(u).sr compartida por ambos	Split Profile (caballería): reglas especiales comunes salvo indicación.
+C5-023	core_5	OK	data.js mountAtk {a,S,ap,ws,i} (HA/F/I/A propias de la montura) y rules.js:6879-6882 (ataques de la montura aparte)	Jinete y montura con sus propias características y armas.
+C5-024	core_5	OK	rules.js:2675-2678 HIT_TBL con la HA del modelo (D(def).WS del jinete)	Los enemigos impactan contra la HA del jinete.
+C5-025	core_5	OK	rules.js:5259-5266 (impactos de carga) y 7713/7872 (Pisotón con d.stompS || d.mountAtk?.S: F de la montura)	Impactos de carga y Pisotón usan la F de la montura.
+C5-026	core_5	OK	rules.js:2404-2411 svOf (armadura del jinete; la barda se suma por avOpt)	La salvación usa la armadura del jinete.
+C5-027	core_5	OK	rules.js:2653 casEnd / applyWounds: el modelo es uno solo con las Heridas del jinete; al llegar a 0 se retira entero	Jinete a 0 Heridas retira el modelo entero.
+C5-028	core_5	OK	rules.js:6742 (ataques de apoyo solo del jinete: mountAtk no se añade en el rango de apoyo)	Cavalry Support: solo ataca el jinete.
+C5-029	core_5	OK	data.js:33-36 (heavyCav y monCav con mountAtk) y rules.js:9683 (Torpe para monCav); misma lógica C5-022..028	Heavy/Monstrous Cavalry: Split Profile, Cavalry Support y Clumsy.
+C5-030	core_5	OK	data.js carros (M de las bestias, crewT/crew) y rules.js:6879 (mountAtk de las bestias); 6702 perfil dividido	Carro ligero: Movimiento de las bestias; tripulación y bestias con características propias.
+C5-031	core_5	OK	rules.js:5259-5266 (impactos con F del carro) y 7713 (Pisotón stompS del carro); carro a 0 Heridas: destroy	Impactos/Pisotón con la F del carro.
+C5-032	core_5	OK	rules.js:9752 (terreno difícil = peligroso para carros: dangerTest(['difficult']))	Iron Shod Wheels: difícil = peligroso.
+C5-033	core_5	OK	rules.js:3273 (obstáculos lineales: no se pueden cruzar salvo Peso aplastante bajo) y 3272	Iron Shod Wheels: obstáculos lineales impasables.
+C5-034	core_5	DEFECTO	rules.js:9800: lost += x === 1 && has(u, chariot) ? rzD3 : 1 (corregido en v889; antes rzD3 con cualquier x <= th)	v889 (b4b_veredictos.tsv): Core p.194 Iron Shod Wheels (core_rulebook.txt:6412): solo un 1 natural en la prueba de terreno peligroso cuesta D3 Heridas. Con el umbral ampliado de Cenagal/Bosque denso (1-2) un 2 tambien costaba D3. Corregido con prueba v889-c5034-ruedas-herradas-solo-un-1-cuesta-d3. [veredicto B4 anterior: OK]
+C5-035	core_5	OK	rules.js:9649 (Ruedas que arrollan: solo se unen personajes en carro)	Churning Wheels.
+C5-036	core_5	OK	rules.js:3580 (Plataforma de tiro: carros y Howdah ven 360° al disparar)	Firing Platform al disparar.
+C5-037	core_5	OK	rules.js:5691 y 5701 (hechizos: visión 360° para carros y Howdah en spellTargets) y 3580	Firing Platform al lanzar hechizos.
+C5-038	core_5	OK	rules.js:5259 (impactos de carro pesado con FP −2)	Scythed Wheels.
+C5-039	core_5	OK	rules.js:601 LUMB y 3209/3211 (Lumbering: cuenta como orden cerrado aunque sea un solo modelo)	Lumbering: orden cerrado.
+C5-040	core_5	OK	rules.js:3295 (giro libre tras mover si no marcha/carga/huye) y 3209 (LUMB.includes(D(u).tt) en free/qt)	Lumbering: pivota hasta 90° tras mover.
+C5-041	core_5	OK	rules.js:9644 (Lumbering: no puede unirse ni ser unido)	Lumbering: sin personajes.
+C5-042	core_5	OK	data.js (personajes montados en monstruo: cat 'char' con mount y tt monCreature/behemoth, p.ej. dragones) y rules.js:9644-9645 (los monstruos y sus jinetes no se unen a unidades)	Ridden Monster.
+C5-043	core_5	OK	rules.js:601 LUMB incluye monCreature y behemoth; 9644	Lumbering de monstruos y behemots.
+C5-044	core_5	OK	rules.js:7713/7872 (behemoth: FP −2 salvo contra monstruo: d.tt === 'behemoth' && !eMon)	Thunderstomp: Pisotón con FP −2.
+C5-045	core_5	OK	rules.js:7713 (!eMon: no contra otro monstruo)	Thunderstomp: no contra otro monstruo.
+C5-046	core_5	OK	rules.js:2858 y 2926 (T de la dotación crewT en combate, T de la máquina fuera de combate: mCrew) y 676 crewWOf (Heridas de la dotación)	War Machines: Split Profile.
+C5-047	core_5	OK	rules.js:6701 (cada Herida perdida de la dotación da −1 Ataques, mínimo 1)	Cada Herida de la dotación da −1 a los Ataques.
+C5-048	core_5	OK	rules.js:2404 svOf (armadura de la dotación) y 2872	La salvación usa la armadura de la dotación.
+C5-049	core_5	OK	rules.js:2653 / applyWounds (máquina o dotación a 0 retira el modelo)	Dotación o máquina a 0 Heridas retira el modelo.
+C5-050	core_5	OK	rules.js:8396 (mach y res === 'break': destroy)	We're Not Paid to Fight.
+C5-051	core_5	OK	rules.js:3191 (Las máquinas no marchan)	Weapon of War: no marchan.
+C5-052	core_5	OK	rules.js:5041 (Máquinas de guerra no pueden cargar)	Weapon of War: no cargan.
+C5-053	core_5	OK	rules.js:8438 (D(w).cat === 'mach' && res !== 'give' → no persigue)	Weapon of War: no persiguen.
+C5-054	core_5	OK	rules.js:4892 (mach: dist = Math.max(1, dist − 1))	Weapon of War: −1 a la tirada de huida, mínimo 1.
+C5-055	core_5	OK	rules.js:4117 y 3580 (pivota sobre su centro justo antes de disparar sin contar como movida, FAQ p.197)	Pivote libre antes de disparar.
+C5-056	core_5	OK	rules.js:8438 (la máquina sí hace seguimiento: res === 'give')	Movimiento de seguimiento de máquinas.
+C5-057	core_5	OK	rules.js:8396 (solo 'break' la destruye; 'fall' y 'give' como normal)	La máquina que pierde puede retroceder en buen orden o ceder terreno.
+C5-058	core_5	OK	rules.js:3375 y geom.js:182 modelLocal (la dotación se coloca junto a la máquina, cada modelo una peana real)	Basing: tripulación junto a la máquina.
+C5-059	core_5	OK	rules.js:439 cmdN y 3879 (rf = models − champ − std − mus: tropa de filas = modelos que no son grupo de mando) y 2474-2526 frontLayout (el mando ocupa ranuras de la fila delantera)	Los modelos del grupo de mando cuentan como tropa salvo indicación.
+C5-060	core_5	OK	rules.js:2526 (frontLayout: Campeón/Estandarte/Músico en la fila delantera, centrados y se recolocan al girar/reformar), 2474 mgCmdIdx	Posición del grupo de mando en la fila delantera.
+C5-061	core_5	OK	data.js champWS/champLd/champ* (características propias del campeón) y rules.js:3875 y 6994	Campeón con características propias.
+C5-062	core_5	OK	rules.js:4355 (cs0.champ: el campeón dispara al mismo objetivo con sus características y armas: woundAndSave aparte)	Champions & Shooting.
+C5-063	core_5	OK	rules.js:6994-7004 (desafíos) y reparto de ataques sobre el campeón en el combate: sus ataques en la fila; ataques en contacto dirigibles (pm… 4374 para disparo; combate con focusFoe)	Champions in Combat.
+C5-064	core_5	OK	rules.js:6994 (askH 'Desafío': emite) y 7004 (acepta/rechaza como personaje), 6956 mustDuel	Champions & Challenges.
+C5-065	core_5	OK	rules.js:3875-3881 (plantilla: ¡Cuidado, señor! del campeón con 5+ de tropa; con menos recibe el impacto), 4546-4553 (ataque a modelo concreto) y 2777-2781 (impactos/pisotones)	Champions as Casualties (disparo).
+C5-066	core_5	OK	rules.js:2777-2781 (impactos de carga y pisotones solo al campeón si hay menos de cinco modelos de tropa), 2655-2656 (orden de pérdida) y el exceso no pasa a la unidad (casEnd)	Champions as Casualties (combate).
+C5-067	core_5	OK	rules.js:4546-4547 (loOn con pmSel.champ: target.models − cmdN >= 5, D6: 1 impacta al campeón) y 3881	¡Cuidado, señor! para el campeón.
+C5-068	core_5	OK	data.js (el portaestandarte comparte perfil y equipo de la unidad: u.std es una marca de la unidad) y rules.js:3879	Estandarte: mismas características y equipo que la unidad.
+C5-069	core_5	OK	rules.js:8060 (std: +1 punto de resultado de combate con estandarte, más el bonus del objeto)	Combat Result Bonus.
+C5-070	core_5	OK	rules.js:9351 (comentario/trophy), 8316 y 8486 (trophy(u) al destruir en combate o alcanzar al huir; no por disparo) y 9547 (+50 por estandarte; +50 si el PEB murió, huyó o huye)	Trophies of War.
+C5-071	core_5	OK	rules.js:2655-2656 (solo se pierde si campeón y portaestandarte son los dos últimos; el portaestandarte antes que el campeón; el músico primero)	Standard Bearers As Casualties.
+C5-072	core_5	OK	"rules.js:10797-10799 (marcha a 8"" del enemigo: Ld + musOk (+1) máx. 10)"	Quick Time.
+C5-073	core_5	OK	rules.js:8308 (m0/m1: +1 al resultado si hay empate y solo un bando tiene músico en la fila delantera, musOk)	Onwards To Victory.
+C5-074	core_5	OK	rules.js:9091-9093 (rallyTest: ld = min(10, ld + 1) con músico)	Steadying Rhythm.
+C5-075	core_5	OK	rules.js:2655-2656 (el músico se pierde el primero solo cuando quedan menos modelos que miembros del grupo de mando)	Musicians As Casualties.
+C5-076	core_5	OK	rules.js:9114 commandRange (cmdLd(c): Liderazgo del personaje en pulgadas) y 3669 cmdIn	Command range = Liderazgo en pulgadas.
+C5-077	core_5	OK	rules.js:9114 (D(c).general || isBSB(c)) ? (has(c,'large') ? 18 : 12) : …	"General y Portaestandarte de Batalla: 12"" (18"" con Objetivo grande)."
+C5-078	core_5	OK	rules.js:1485 (best = el marcado gen o, si no, el de mayor Ld y coste) y data.js:4833 (generación)	General = personaje de mayor Liderazgo.
+C5-079	core_5	OK	rules.js:1470 y data.js:4833 (!sr.includes('loner'): un Solitario no puede ser General)	Loner no puede ser General.
+C5-080	core_5	OK	rules.js:2348-2350 (gen: ld = Math.max(ld, Ld del General) salvo huida o efectos que lo impiden)	Inspiring Presence.
+C5-081	core_5	OK	rules.js:4776 isBSB y 1470 (el PEB es un personaje que no es el General; en la lista del ejército); FAQ: Ld ≤ al del General se valida en la creación de lista	El portador del Estandarte de Batalla no es el General.
+C5-082	core_5	OK	rules.js:2656 (u.banner = null) y 4776 (isBSB exige c.std y models > 0: al morir el portador se pierde)	Estandarte de Batalla perdido si muere el portador.
+C5-083	core_5	OK	rules.js:8060 (std = Math.max(std, 1 + …): un solo +1 aunque haya otro estandarte; el PEB cuenta una vez)	Combat Result Bonus +1 con Battle Standard sin acumular.
+C5-084	core_5	OK	rules.js:4783-4786 (Mantened la posición: repetir Pánico/Reagrupar y 2D6 de Ruptura (8368 bsbNear) salvo si el PEB huye)	Hold Your Ground.
+C5-085	core_5	OK	rules.js:4786 (!(c.retiredFrom && engagedWith…): el PEB que rechazó un desafío y se retira no da Mantened la posición mientras su unidad siga trabada con el retador) y 7015-7018	FAQ del Battle Standard.
+TOTAL OK=96 PARCIAL=46 AUSENTE=18 NA=4	core_5	NA	-	Fila resumen de totales del fichero, no una cláusula de regla; no se cuenta.
+core_1-001	core_1	NA	-	Cronología histórica (líneas 700-957): ambientación sin regla de juego ni efecto en el motor.
+core_1-002	core_1	NA	-	War & Conquest (958-1041): trasfondo sin regla de juego.
+core_1-003	core_1	NA	-	The Rise of Men (1042-1231): trasfondo sin regla de juego.
+core_1-004	core_1	NA	-	The Coming of Sigmar (1232-1349): trasfondo sin regla de juego.
+core_1-005	core_1	NA	-	Mundo actual (1350-1960): descripción de naciones, trasfondo sin regla de juego.
+core_1-006	core_1	NA	-	Enanos y cabecera de Orcos y Goblins (1960-2000): trasfondo sin regla de juego.
+core_8-052	core_8	OK	data.js:3322 y 3431 (validación de lista: objeto duplicado solo con asterisco (it.star); una sola categoría por modelo salvo personajes con nombre, linajes y regalos)	Unicidad de objetos mágicos, excepto asterisco y personajes con nombre.
+core_8-053	core_8	OK	rules.js:10113 (itemUsed: 'Poción ya usada') y 2955/2965/6406/5850 (u.used[...] una vez por partida en luck, charmed, pergaminos, paym 8217)	Objeto de un solo uso: una vez por partida.
+core_8-054	core_8	OK	rules.js:6654-6660 wpnFilter (un solo arma mágica, elegida en el paso 1.1 por popup 'Arma de combate' 7404-7428 y mantenida durante el combate: wpnCombat), 6759 (sin lanza con arma mágica) y 3542 pickWpnAsk (proyectil mágico elegido al disparar)	Armas mágicas: una sola, elección en 1.1 y se mantiene.
+core_8-055	core_8	OK	data.js:2580 (Hoja de Ogro 75 pts, F+2, FP −2, Perforante 1, Heridas múltiples D3) y rules.js:6781 (S += i.S, ap += i.ap, ab, mw)	Hoja de Ogro con el coste de la FAQ.
+core_8-056	core_8	OK	data.js:2581 (Espada de Batalla 60: F+1, FP −1, Perforante 1, +1 Ataque) y rules.js:6781	Espada de Batalla.
+core_8-057	core_8	OK	data.js:2582 (Hojas del Duelista 55: FP −1, +2 Ataques, dos manos) y rules.js:6781	Hojas del Duelista.
+core_8-058	core_8	OK	data.js:2590 (Mataconsuelos del Dragón 50: mágica, Matamonstruos slay) y rules.js:6781 (slayM) y 2946 (msb contra monstruos)	Espada Mataconsuelos del Dragón: Matamonstruos.
+core_8-059	core_8	OK	data.js:2583 (Hacha del Verdugo 45: F+1, FP −1, Golpe mortal kb, dos manos) y rules.js:6781 y 2946	Hacha del Verdugo.
+core_8-060	core_8	OK	data.js:2591 (Hacha Comehechizos 35: FP −1, Resistencia a la magia (−2) mr) y rules.js:2441 mrOf (it.mr)	Hacha Comehechizos.
+core_8-061	core_8	OK	data.js:2584 (Espada Gigante 30: F+1, Perforante 2, Heridas múltiples 2) y rules.js:6781	Espada Gigante.
+core_8-062	core_8	OK	data.js:2585 (Espada de Rapidez 25: Golpea primero sf) y rules.js:6614 (first0 con i.sf)	Espada de Rapidez.
+core_8-063	core_8	OK	data.js:2586 (Hoja Berserker 20: F+1, +1 Ataque, Impetuoso (grant), mágica; FAQ) y rules.js:6781 y 591 (impetuous)	Hoja Berserker según FAQ.
+core_8-064	core_8	OK	data.js:2587 (Espada de Poder* 20: F+1, FP −1) y rules.js:6781	Espada de Poder.
+core_8-065	core_8	OK	data.js:2588 (Hoja Mordiente 15: FP −2, Perforante 1) y rules.js:6781	Hoja Mordiente.
+core_8-066	core_8	OK	data.js:2589 (Espada de Precisión* 15: +1 para impactar en combate, hit:1) y rules.js:6781 (hit += i.hit)	Espada de Precisión.
+core_8-067	core_8	OK	data.js:2596 (Hoja Ardiente* 5: flamígera) y rules.js:6778 (flaming)	Hoja Ardiente.
+core_8-068	core_8	OK	data.js:2604 (Escudo Antihechizos* 25: escudo y wardMagic 5+) y rules.js:2897 (ward con i.wardMagic solo si spellDmg: Proyectil, Vórtice o Asalto)	Escudo Hechicero (Spellshield).
+core_8-069	core_8	OK	data.js:2602 (Armadura de Hierro Meteórico 20: sv 5 fixedSv) y rules.js:2408 svOf (fixedSv: no mejora ni empeora)	Armadura de Hierro Meteórico.
+core_8-070	core_8	OK	data.js:2603 (Escudo Encantado* 10: escudo y wardNM 6+ contra ataques no mágicos) y rules.js:2877-2882 (wardNM)	Escudo Encantado.
+core_8-071	core_8	OK	data.js:2606 (Escudo Hechizado* 5: escudo y charmed 5+ una vez) y rules.js:2965-2966 (used.charmed; después escudo ordinario)	Escudo Hechizado.
+core_8-072	core_8	OK	data.js:2597 (Armadura del Destino 70: sv 5 y ward 4+) y rules.js:2408 / 2882	Armadura del Destino.
+core_8-073	core_8	OK	data.js:2598 (Yelmo Deslumbrante 60: svb 1, máx. 2+, infCavOnly por FAQ) y rules.js:7127/7283/7757 (−1 a impactar al atacante) y data.js:3304/3401 (solo infantería o caballería)	Yelmo Deslumbrante con FAQ.
+core_8-074	core_8	OK	data.js:2599 (Acero Plateado 40: sv 3 fixedSv) y rules.js:2408	Armadura de Acero Plateado.
+core_8-075	core_8	OK	data.js:2600 (Escamas Relucientes 35: armadura ligera, glitter) y rules.js:4104 glitterUse (una vez por turno el rival repite un impacto contra el portador)	Escamas Relucientes.
+core_8-076	core_8	OK	data.js:2601 (Escudo del Guerrero Verdadero 30: escudo y wardShoot 5+) y rules.js:2882	Escudo del Guerrero Verdadero.
+core_8-077	core_8	OK	data.js:2607 (Piedra del Alba 35: rr1arm) y rules.js:2883 (rr1sv) y 2952 (roll con repetición del 1)	Piedra del Alba.
+core_8-078	core_8	OK	data.js:2608 (Talismán de Protección 30: ward 5+) y rules.js:2882	Talismán de Protección.
+core_8-079	core_8	OK	data.js:2605 (Moneda del Pagador* 25: paym un uso) y rules.js:6892 (rrHit con paym) y 8217-8218	Moneda del Pagador: repetir impactos fallidos en combate una vez.
+core_8-080	core_8	OK	data.js:2609 (Piedra de Obsidiana* 20: mr 1, hasta tres acumulables) y rules.js:2441 mrOf (suma de las piedras hasta 3)	Piedra de Obsidiana.
+core_8-081	core_8	OK	data.js:2610 (Piedra de la Suerte* 15: luck un uso) y rules.js:2955 (popup 'Piedra de la Suerte' al fallar la salvación)	Piedra de la Suerte.
+core_8-082	core_8	OK	data.js:2611 (Estandarte de Férrea Determinación 50) y rules.js:602 has0 (iron_resolve concede Obstinado)	Estandarte de Férrea Determinación.
+core_8-083	core_8	OK	data.js:2612 (Estandarte Afilado 40) y rules.js:6836-6837 (razor: Perforante 2)	Estandarte Afilado.
+core_8-084	core_8	OK	data.js:2613 (Estandarte Rampante 30) y rules.js:5179 y 5460 (repite la tirada de carga)	Estandarte Rampante.
+core_8-085	core_8	OK	data.js:2614 (Estandarte Llameante 25) y rules.js:3118 y 6778 (flamígeros por banner 'blazing')	Estandarte Llameante.
+core_8-086	core_8	OK	data.js:2615 (Estandarte de Guerra 25: cr 1) y rules.js:8060-8061 (+1 punto de resultado con cr)	Estandarte de Guerra.
+core_8-087	core_8	OK	data.js:3302-3304 y main.js:1338 (cat 's' solo para el portaestandarte de batalla; la unidad debe tener estandarte) y rules.js:2656	Solo el Portaestandarte de Batalla lleva estandarte mágico.
+core_8-088	core_8	OK	data.js:2682 (Sombrero de Mago 45: Mago nivel 1 con nowiz, Estupidez) y rules.js:1442 (hechizo al azar de un Saber a elegir) y 5345 stupid	Sombrero de Mago.
+core_8-089	core_8	OK	data.js:2683 (Alfombra Voladora 40: onFoot, infOnly, regHv) y rules.js:409 (Vuelo 8 y Zancada rápida) y 9640 (no se une a unidad)	Alfombra Voladora.
+core_8-090	core_8	OK	data.js:3235 (Poción de Curación* 35) y rules.js:10109-10117 (drink: fase de estrategia/Mando, uso único, D3 Heridas con rzD3)	Poción de Curación.
+core_8-091	core_8	OK	data.js:3231 (Poción de Fuerza* 25: +D3 Fuerza) y rules.js:10118 (fx 'potS' con rzD3, hasta fin de turno)	Poción de Fuerza.
+core_8-092	core_8	OK	data.js:3232 (Poción de Dureza* 20: +D3 Resistencia) y rules.js:10118	Poción de Dureza.
+core_8-093	core_8	OK	data.js:3233 (Poción de Velocidad* 10: +D3 Iniciativa) y rules.js:10118	Poción de Velocidad.
+core_8-094	core_8	OK	data.js:3234 (Poción de Temeridad* 5: Inmune a la psicología) y rules.js:10118 (v = 1 para 'P')	Poción de Temeridad.
+core_8-095	core_8	OK	rules.js:10115 (u.potK === turnKey: solo una poción por modelo y turno)	Una sola poción por modelo y fase de Mando.
+core_8-096	core_8	OK	rules.js:10109 (acción 'drink' del jugador: decide si y cuándo beberla; la IA por su decisor)	Pociones: el jugador decide si y cuándo beberlas.
+core_8-097	core_8	OK	data.js:3238 (Anillo Rubí 35 por FAQ) y rules.js:5650/5703-5704 (ring_fireball ligado, bound:1 = Nivel de Poder 1 de la FAQ; un ligado por fase)	Anillo Rubí de la Ruina según FAQ.
+core_8-098	core_8	OK	data.js:3237 y rules.js:5822 (fbOK) y 5850 (en lugar de dispersar, el hechizo se lanza y se tiran 2D6: cada 4+ una Herida)	Pergamino de Retroalimentación.
+core_8-099	core_8	OK	data.js:3239 y rules.js:5821 y 5839 (rr <= Nivel; si falla, rana)	Pergamino de Transmogrificación.
+core_8-100	core_8	OK	rules.js:5821-5845 (caster.frog: no lanza ni dispersa, sin equipo, características a 1 salvo Heridas; 4+ al inicio de turno para volver)	Transmogrificado.
+core_8-101	core_8	OK	data.js:2593 y rules.js:5884 (+1 a dispersión), 6439 (+1 lanzamiento), 7238; destrucción con doble natural	Varita de Azabache.
+core_8-102	core_8	OK	data.js:2594 y rules.js:1622-1626 y 1658 (elige los hechizos, incluida la firma)	Familiar de Saber.
+core_8-103	core_8	OK	data.js:2595 y rules.js:1630 y 1662 (dos Saberes; sustituir uno por la firma)	Familiar Arcano.
+core_8-104	core_8	OK	rules.js:5773 (Vara de Toma de Tierra: popup 'Vara de Toma de Tierra' una vez, repite la tabla de Desastre)	Vara de Toma de Tierra.
+core_8-105	core_8	OK	data.js:3236 y rules.js:6406 (popup 'Pergamino de Poder': D6 extra descartando el menor; doble 1 = pifia)	Pergamino de Poder.
+core_8-106	core_8	OK	data.js:3240 y rules.js:5850-5851 (popup 'Pergamino de Dispersión': D6 extra y descarta el menor; doble 1 = Superado)	Pergamino de Dispersión.
+TOTAL OK=106 PARCIAL=0 AUSENTE=0 NA=0	core_8	NA	-	Fila resumen de totales del fichero, no una cláusula de regla; no se cuenta.
+FQ1-001	faq_core_1	OK	rules.js:8066 (orden de combate: Orden cerrado con FU >= 10 reclama +1 punto de resultado de combate; FAQ p.101)	Bonificación de orden de combate con FU 10+.
+FQ1-002	faq_core_1	OK	rules.js:8973 (tras desplazarse el vórtice, vortexClear) y 5915-5919 (busca la posición libre más cercana: mínima distancia sin tocar peanas)	Vórtice que acaba sobre una unidad se mueve la mínima distancia.
+FQ1-003	faq_core_1	OK	rules.js:5710-5711 (Solo puede lanzar tantos hechizos por turno como su Nivel de Hechicería; los ligados aparte)	Un Mago intenta tantos hechizos como su Nivel.
+FQ1-004	faq_core_1	OK	rules.js:5709 (u.casted.includes(key): Ya lanzado este turno)	Cada hechizo solo una vez por turno.
+FQ1-005	faq_core_1	OK	rules.js:6425 (total = a + b + … + Math.ceil(d.wizard.level / 2))	Resultado de lanzamiento = tirada + Nivel/2 redondeado hacia arriba.
+FQ1-006	faq_core_1	OK	rules.js:5791-5792 (miscast1: 8-9 y 10-12 u.noMore = true)	8-9: no más hechizos el resto del turno.
+FQ1-007	faq_core_1	OK	rules.js:5813 (!h.fleeing y no estúpidos; solo Magos en el campo: h.models > 0)	Magos que huyen no pueden ser nominados.
+FQ1-008	faq_core_1	OK	rules.js:5813 (!isEngaged(s, h) || (DTGT && DTGT.id === h.id): un Mago trabado solo dispersa hechizos que le apuntan o a su unidad)	Mago trabado: solo hechizos que le apuntan.
+FQ1-009	faq_core_1	OK	rules.js:5810 dMod (Math.ceil(Nivel/2)) y 5888	Resultado de dispersión = tirada + Nivel/2 redondeado hacia arriba.
+FQ1-010	faq_core_1	OK	rules.js:10001-10003 (acción dispelRip: intento de dispersar un hechizo rival que permanece en juego) y 5957 dispelRipOne (dispersión del destino o de Mago)	Dispersar un hechizo que permanece en juego.
+FQ1-011	faq_core_1	OK	rules.js:5957-5990 dispelRipOne (alcance de dispersión del lanzador o, en un vórtice, de la plantilla: pool con dRange) y 5811	Mago dentro del alcance de dispersión del lanzador o de la plantilla.
+FQ1-012	faq_core_1	OK	rules.js:2873-2900 (la salvación especial se calcula aparte con wardT; las reglas que afectan a la armadura (svOf 2404-2423) no la tocan)	Ward: valor de Protección independiente de la armadura.
+FQ1-013	faq_core_1	OK	rules.js:6736-6737 y 7347 (fila de combate: modelos en contacto, y los de la fila o columna a distancia M del enemigo) y 5236 formación	Fila de combate según FAQ p.145.
+FQ1-014	faq_core_1	OK	rules.js:6742 y 7347 (ataque de apoyo: fila/columna detrás de la de combate, a distancia del Movimiento del enemigo)	Ataque de apoyo.
+FQ1-015	faq_core_1	OK	rules.js:6742 (!e || sideOfS(e, u) === 'front': sin apoyo contra flanco o retaguardia) y 7347 (modelo que no esté ya en la fila de combate)	Sin apoyo contra flanco/retaguardia ni desde fila de combate.
+FQ1-016	faq_core_1	OK	rules.js:6618-6621 (bonus = min(floor(chargeDist), 3 al frente / 4 flanco-retaguardia) y min(10, …))	Modificador de Iniciativa por cargar, máximo 10.
+FQ1-017	faq_core_1	OK	rules.js:4848-4855 panicFromLosses (pierde más del 25 % de los modelos del inicio de la fase, no trabada; en la fase de Combate no se llama) y passPanic	Heavy Casualties según FAQ.
+FQ1-018	faq_core_1	OK	rules.js:3119 runnersMaj y 3431 (los carros ven por encima o a través de modelos con Corredores si la mayoría los tiene)	Corredores de carro: línea de visión.
+FQ1-019	faq_core_1	OK	rules.js:3120 skinkScr (carros pasan por unidades amigas en escaramuza con la regla) y 3119	Corredores de carro: paso a través.
+FQ1-020	faq_core_1	OK	rules.js:4136-4142 (Evasivos: una vez por turno, popup, retira en buen orden directamente lejos del tirador) y has() con la mayoría	Evasivos según FAQ.
+FQ1-021	faq_core_1	OK	rules.js:5368-5369 y 5385-5388 (Disparar y huir: mayoría de modelos con la regla y armada con proyectiles; popup 'Reacción a la carga')	Fire & Flee con mayoría.
+FQ1-022	faq_core_1	OK	rules.js:8530 (FAQ p.170: salvo seguir o perseguir, vuela con su Movimiento de Vuelo; al seguir/perseguir mueve por el suelo) y 3275 (sobrevuela unidades y terreno)	Fly (X): vuelo salvo al seguir o perseguir.
+FQ1-023	faq_core_1	OK	rules.js:6696 (+1 Ataque si cargó o fupPrev (turno tras seguimiento), no a la montura) y 800 fupPrev	Frenesí según FAQ p.170.
+FQ1-024	faq_core_1	OK	rules.js:8271-8275 (Paso 1.1: Impactos al elegir el combate, antes de los desafíos)	Impactos de carga: paso 1.1.
+FQ1-025	faq_core_1	OK	rules.js:5254-5269 (automáticos, F sin modificar, I10)	Impactos de carga automáticos con F sin modificar.
+FQ1-026	faq_core_1	OK	rules.js:9072-9080 (Impetuoso: chequeo de Liderazgo al poder declarar carga; si falla debe declararla)	Impetuoso según FAQ.
+FQ1-027	faq_core_1	OK	rules.js:4425 (!has(target,'large'): sin modificador de cobertura) y 3981-3986 coverMod	Objetivo grande: sin cobertura.
+FQ1-028	faq_core_1	OK	rules.js:3429 (visión sobre o a través de otra unidad salvo otro Objetivo grande)	Objetivo grande: visión.
+FQ1-029	faq_core_1	OK	rules.js:4393 (extraRk + 1 con Objetivo grande)	Objetivo grande: fila adicional de disparo.
+FQ1-030	faq_core_1	OK	rules.js:2625 (D6 1-4 pierde la Herida; 5+ un cuidador)	Cuidadores de monstruos.
+FQ1-031	faq_core_1	OK	rules.js:7804 (6 natural al impactar; need <= 6; no automáticos) y 7817 (wmod: 2 al herir)	Ataques envenenados: +2 para herir.
+FQ1-032	faq_core_1	OK	rules.js:9173 (rzExpr de randM: se tiran los dados al mover para determinar el máximo) y 9180 (menor de varios)	Movimiento aleatorio: dados al mover.
+FQ1-033	faq_core_1	OK	rules.js:2972 (Regeneración tras perder la Herida; sin FP) y 2800 (regen cuenta para el resultado)	Regeneración según FAQ.
+FQ1-034	faq_core_1	OK	rules.js:5021 chargeReach (+3 con Zancada) y 5223 y has() de la unidad entera	"Swiftstride: +3"" de carga."
+FQ1-035	faq_core_1	OK	rules.js:5167 y 4882 y 5456-5460 (popup opcional de +D6 antes de la tirada de Carga, Huida o Persecución; la IA con aprendizaje)	Swiftstride: +D6 elegible.
+FQ1-036	faq_core_1	OK	rules.js:3113 canReserve (no cargó, marchó ni huyó)	Movimiento de reserva tras el Disparo.
+FQ1-037	faq_core_1	OK	rules.js:7708 y 7867 y 8106-8119 (Pisotones al final, tras la Iniciativa 1, automáticos con F sin modificar)	Pisotones según FAQ.
+FQ1-038	faq_core_1	OK	rules.js:9016 (ackLd 'Chequeo de Estupidez' al inicio del turno: Liderazgo, no trabada ni huyendo; u.stupid hasta su siguiente Inicio de turno) y 3183, 3554, 5039, 5702, 5813	Estupidez: chequeo y duración.
+FQ1-039	faq_core_1	OK	rules.js:3183 (Estúpida: no puede mover)	La unidad estúpida no mueve.
+FQ1-040	faq_core_1	OK	rules.js:3554 (no dispara) y 5702 (no lanza)	No dispara ni lanza.
+FQ1-041	faq_core_1	OK	rules.js:5813 (!h.stupid en el pool de dispersión)	No dispersa.
+FQ1-042	faq_core_1	OK	rules.js:5360 (react = t.stupid ? 'hold')	Estúpida debe Mantener la posición si es cargada.
+FQ1-043	faq_core_1	OK	rules.js:8370 (Inestable) y 2972 (sin Regeneración para estas Heridas)	Inestable: Heridas sin Regeneración.
+FQ1-044	faq_core_1	OK	rules.js:4020 (vgMoved) y 5036 (no declara carga en su primer turno)	Vanguardia: sin carga el primer turno.
+FQ1-045	faq_core_1	OK	rules.js:6921 (ldOf(s, w, true): sin modificador de Banda de guerra en Contención) y 2296	Banda de guerra: sin bonus en Contención.
+FQ1-046	faq_core_1	OK	rules.js:9076 (ldOf(s, u, true) en el chequeo del Impetuoso)	Banda de guerra: sin bonus en el chequeo del Impetuoso.
+FQ1-047	faq_core_1	OK	rules.js:3209-3211 (giro rápido: sin marchar, orden abierto, hasta 90° tras mover)	Quick Turn.
+FQ1-048	faq_core_1	OK	rules.js:5229-5243 (Escaramuzadores: al trabarse forman en contacto de peana y al acabar el combate vuelven a su separación elegida)	Escaramuzadores en combate.
+FQ1-049	faq_core_1	OK	rules.js:4979 skirmSeesHalf y 5055 (solo cargan a unidad visible para más del 50 %)	Escaramuzadores cargan a enemigo visible.
+FQ1-050	faq_core_1	OK	rules.js:5587-5589 (si algún escaramuzador no puede formar, la unidad pierde la coherencia: se retiran bajas)	Escaramuzadores sin hueco pierden la cohesión.
+FQ1-051	faq_core_1	OK	rules.js:6736-6737 (Presión del combate)	Press of Battle.
+FQ1-052	faq_core_1	OK	rules.js:8070-8071 (Infantería masiva)	Massed Infantry.
+FQ1-053	faq_core_1	OK	rules.js:2872 (Parada: armadura +1, tope 3+) y 7426	Parry.
+FQ1-054	faq_core_1	OK	rules.js:6737, 8071, 7426 (regInf y heavyInf)	Infantería pesada con las tres reglas.
+FQ1-055	faq_core_1	OK	rules.js:4117 y 3580 (pivote libre justo antes de disparar, sin contar como movida)	Weapon of War: pivote antes de disparar.
+FQ1-056	faq_core_1	OK	rules.js:8438 (la máquina hace seguimiento como normal)	Weapon of War: seguimiento.
+FQ1-057	faq_core_1	OK	rules.js:3508-3514 (personaje unido a unidad del mismo tipo de tropa no es objetivo salvo condiciones) y 2802	Personajes protegidos del disparo.
+FQ1-058	faq_core_1	OK	rules.js:2777-2781 y 4546-4553 (con menos de cinco modelos de tropa, primero un impacto a cada modelo de la unidad)	Menos de cinco modelos de tropa.
+FQ1-059	faq_core_1	OK	rules.js:4546-4547 y 2802 (¡Cuidado, señor! con 5+ modelos de tropa del mismo tipo)	Look Out Sir.
+FQ1-060	faq_core_1	OK	rules.js:7158 (si el rival o el jinete han muerto antes, los ataques de la montura se pierden) y 7683 duelLoneX	Desafíos y monturas.
+FQ1-061	faq_core_1	OK	data.js:4428 (Mayal: F+2, FP −2, Perforante 1, dos manos) y rules.js:6806 (F y Perforante solo contra modelos cargados)	Flail según FAQ.
+FQ1-062	faq_core_1	OK	rules.js:7385-7428 (pregunta de arma en el paso 1.1 de cada subfase de Elegir y Combatir: popup 'Arma de combate'; u.wpnPick) y 6654-6660	Arma al elegir el combate (1.1).
+FQ1-063	faq_core_1	OK	rules.js:6805 (Alabarda: FP −2 contra modelos cargados) y 6761	Halberd según FAQ.
+FQ1-064	faq_core_1	OK	data.js:4319 (Maza de armas: F+1, FP −1, Perforante 1) y rules.js:6806 (F y Perforante solo contra cargados)	Morning Star según FAQ.
+FQ1-065	faq_core_1	OK	rules.js:6760 (Lanza: caballería o monstruo; solo con chgE: carga; S+2 y FP) y 6759	Lance según FAQ.
+FQ1-066	faq_core_1	OK	rules.js:2423 (tope 2+ infantería/caballería)	Máximo de armadura 2+.
+FQ1-067	faq_core_1	OK	rules.js:2423 (big: carro, monstruo o máquina: tope 3+)	Máximo de armadura 3+ para carro/monstruo/máquina.
+FQ1-068	faq_core_1	OK	rules.js:4227-4229 (Aplastamiento: si la trayectoria encuentra una colina o terreno impasable (u obstáculo lineal alto) se detiene de inmediato)	Crunch.
+FQ1-069	faq_core_1	OK	rules.js:3984-3986 (más de la mitad dentro del bosque: cobertura parcial)	Woodland Boundaries.
+FQ1-071	faq_core_1	OK	data.js:2427 (Corcel de Sombras cv 8)	Steed of Shadows 8+.
+FQ1-072	faq_core_1	OK	data.js:2430 (Recipiente Demoníaco cv 9)	Daemonic Vessel 9+.
+FQ1-073	faq_core_1	OK	data.js:2431 (Vórtice del Caos: vx.diff:true = terreno difícil)	Vortex of Chaos: terreno difícil.
+FQ1-074	faq_core_1	OK	"rules.js:8959-8973 (la plantilla se mueve D6"" en cada Inicio de turno de ambos jugadores)"	"Vortex of Chaos: se mueve D6""."
+FQ1-075	faq_core_1	OK	data.js:2431 (D6+1 impactos F3 FP 0, all:true: amiga o enemiga) y rules.js:9714 vortexMoveHits y 8961-8965	Vortex of Chaos: D6+1 impactos F3.
+FQ1-076	faq_core_1	OK	data.js:2421 (Puerta Infernal cv 9)	Infernal Gateway 9+.
+FQ1-077	faq_core_1	OK	data.js:2352 (Espada Flamígera cv 7)	Flaming Sword 7+.
+FQ1-078	faq_core_1	OK	data.js:2368 (vx.diff:true, nolos:true)	Elemental Spirit: terreno difícil sin línea de visión.
+FQ1-079	faq_core_1	OK	"rules.js:8959-8973 (D6"" en cada Inicio de turno)"	"Elemental Spirit: D6""."
+FQ1-080	faq_core_1	OK	data.js:2368 (D3+3 impactos F4 FP −1; enemigas) y rules.js:8961-8965	Elemental Spirit: D3+3 impactos F4.
+FQ1-081	faq_core_1	OK	data.js:2354 (Murallas de Tierra cv 9)	Earthen Ramparts 9+.
+FQ1-082	faq_core_1	OK	"data.js:2355 (Senda Mística: unidad amiga que no huye y no ha movido, recolocada a 12"" a más de 6"" de enemigos)"	Travel Mystical Pathway.
+TOTAL AUSENTE=1 OK=79 PARCIAL=2	faq_core_1	NA	-	Fila resumen de totales del fichero, no una cláusula de regla; no se cuenta.
+F2-025	faq_core_2	OK	data.js:2586 (Hoja Berserker: F+1, +1 Ataque, Impetuoso) y rules.js:6781 y 6893 (arma cat 'w' = ataque mágico; FAQ p.339)	Hoja Berserker: Ataques mágicos.
+F2-029	faq_core_2	OK	rules.js:6425 (total = a + b + … + Math.ceil(d.wizard.level / 2))	Lanzar: 2D6 + Nivel/2 redondeando arriba.
+F2-030	faq_core_2	OK	rules.js:5810 dMod (Math.ceil(Nivel/2)) y 5888	Dispersión de Mago: 2D6 + Nivel/2 redondeando arriba.
+F2-031	faq_core_2	OK	rules.js:5888 (x + y + dMod > total: se dispersa solo si supera el resultado de lanzamiento)	Se dispersa si supera.
+F2-036	faq_core_2	OK	rules.js:2956-2959 (r final tras repeticiones: poison 7804 y killing 2946 usan el resultado final) y 2872 (Escudo Rencoroso: resultado final tras repeticiones)	Si se repite el dado, el efecto de la tirada natural previa se descarta.
+F2-037	faq_core_2	NA	-	Mover y devolver una unidad cuenta como take-back: regla de trato entre jugadores sobre la mesa física; el motor no admite deshacer movimientos tras mover (previewMove decide antes).
+F2-038	faq_core_2	OK	rules.js:8960-8961 (scHit: el Impacto del dado de dispersión deja dist 0: el objeto no se mueve; la flecha pequeña solo si la regla lo dice)	Impacto en el dado de dispersión: no se mueve.
+F2-039	faq_core_2	OK	rules.js:8972 y 8988 (offT: si cualquier parte cruza el borde de la mesa se retira del juego: removeRip)	Objeto cuya dispersión cruza el borde se retira.
+F2-040	faq_core_2	OK	rules.js:9144 (D(fh).Ld sin modificar), 10080-10084 (Cuerno de Isha con su propio Ld) y 8025: los tests con «Ld propio» usan D().Ld y no ldOf (que añade el General)	Un test con Ld propio no usa el Ld del General.
+F2-041	faq_core_2	OK	rules.js:10083 (c.hornIshaUsed = true antes de tirar el Liderazgo) y 8850 (Kanopi: se retira el objeto antes del chequeo)	Reglas de un solo uso con chequeo se consideran usadas aunque falle.
+F2-042	faq_core_2	DEFECTO	rules.js:6838 y 6812 (antes Math.min(10, S + …) en el Estandarte de carga y la Espada Demoníaca; ahora sin tope); el tope 10 queda solo en los hechizos de Maleficio/Encantamiento (6774) y poción (max 10); woundNeed 2689 sin tope	Corregido: antes capaba a F10 el +F del estandarte de carga y de la Espada Demoníaca; FAQ: sin máximo salvo regla. Test 243: F10 + 1 = F11.
+F2-043	faq_core_2	OK	rules.js:3187 y 10595 (files = Math.min(dest.files, models): admite files = 1) y 2264 isColumn	Orden cerrado/abierto de un modelo de frente.
+F2-044	faq_core_2	OK	rules.js:2978-2987 (las heridas no salvadas se aplican una a una en orden: ordK, ordM, ordS; el exceso de Heridas múltiples se pierde por modelo) y 7911 (overkill)	Heridas una a una; exceso de Heridas múltiples perdido.
+F2-045	faq_core_2	OK	rules.js:2982 (for x of [...ordK, ...ordM, ...ordS]: primero Golpe letal/Matamonstruos, luego múltiples, luego simples)	Orden de aplicación de heridas.
+F2-046	faq_core_2	OK	rules.js:6736-6737 (Press of Battle: segunda fila) y 2653 casEnd (las bajas salen de la primera fila de combate)	Press of Battle: bajas de la primera fila.
+F2-047	faq_core_2	OK	rules.js:2265 rankBonus (mayoría de modelos determina el máximo: mxR0/mixRear)	Dos tipos de tropa: la mayoría fija el máximo.
+F2-048	faq_core_2	OK	rules.js:2264 isColumn (models <= 1 no es columna) y has(u,'closeOrder') por unidad: una unidad de un modelo sigue en Orden cerrado	Orden cerrado de un modelo sigue siéndolo.
+F2-049	faq_core_2	OK	rules.js:3429 (o.id === A.id || o.id === B.id: la propia unidad no oculta)	Una unidad no se oculta a sí misma.
+F2-050	faq_core_2	OK	rules.js:2873-2900 wardT (se queda con el mejor valor; no se combinan)	Salvaciones no se combinan: se usa la mejor.
+F2-051	faq_core_2	OK	rules.js:5710-5711 (tantos hechizos por turno como su Nivel)	Hechizos por turno = Nivel.
+F2-052	faq_core_2	OK	rules.js:6285 y 6125 (los efectos Propios se reemplazan con filter + push: no acumulativos)	Hechizos Propios de área no acumulativos.
+F2-053	faq_core_2	OK	rules.js:6529-6532 (la repetición de una tirada fallida no evita el doble 1 natural: se aplica miscast1 sobre la tirada final) y 6398 doble 1	La repetición no evita la Disfunción.
+F2-054	faq_core_2	OK	rules.js:6425 y u.lastCast (el resultado fija la potencia; no se declara el valor)	Hechizo con dos valores de lanzamiento.
+F2-055	faq_core_2	OK	rules.js:5957-5967 dispelRipOne (tryDispel(s, caster, sp.cv, …): se dispersa contra el valor de lanzamiento mínimo del hechizo)	Permanece en juego lanzado al valor alto: se disipa contra el valor mínimo.
+F2-056	faq_core_2	OK	rules.js:5949 (todos los fx rip y vórtices) y 10001-10003 (acción dispelRip)	Se pueden intentar todos los hechizos que permanecen.
+F2-057	faq_core_2	OK	rules.js:5923 (applySpell: si ya estaba en juego, removeRip: el anterior termina al relanzarlo)	Relanzar un Permanece en juego termina el anterior.
+F2-058	faq_core_2	OK	rules.js:5700 (wizArmOK solo para lanzamientos no ligados) y 5703-5704 (los ligados no exigen estar sin armadura)	Un modelo con armadura o escudo puede lanzar un ligado.
+F2-059	faq_core_2	OK	rules.js:5806-5809 (tryDispel con boundPL: el Mago puede dispersar un ligado) y 5811 (alcance)	Dispersar un ligado con dispersión de Mago.
+F2-060	faq_core_2	OK	rules.js:5700 (la restricción de armadura solo mira objetos de armadura ITEMS cat 'a' con sv/svb: un atributo físico no la activa)	Atributo físico como armadura no impide lanzar o dispersar.
+F2-061	faq_core_2	OK	rules.js:6570 (autoAssail: rearChars(h).includes(u) → continue: solo lanza Asalto el Mago de la fila de combate, sin exigir contacto de peana) y 5679	Mago unido: Asalto desde la fila de combate.
+F2-062	faq_core_2	OK	rules.js:5937-5940 retireLoseSelfSpells (la unidad pierde los hechizos de alcance Propio) y 7018	Mago que rechaza desafío pierde beneficios de hechizos Propios.
+F2-086	faq_core_2	OK	rules.js:3568 (u.marched impide disparar salvo moveShoot) y 3562-3574 (aliento: no al Plantar cara)	Sin Arma de aliento tras marchar.
+F2-088	faq_core_2	OK	rules.js:4392 (hillRank: corners(u).every(inRect): la unidad debe estar entera sobre la colina)	Colina: la unidad entera para la fila extra.
+TOTAL NA=2 OK=74 PARCIAL=18	faq_core_2	NA	-	Fila resumen de totales del fichero, no una cláusula de regla; no se cuenta.
+27	faq_core_3	OK	rules.js:5345 (has(t,'counterCharge') y joinedLive(t).every(has counterCharge): la regla es del jinete; la montura no la concede) y data.js (sr de los jinetes)	Contracarga: regla del jinete, no de la montura.
+28	faq_core_3	OK	rules.js:5348 (maxStep = D3 + 1 con rzD3 sin tirada de carga: no cuenta como tirada de carga)	El movimiento de Contracarga D3+1 no es tirada de carga.
+30	faq_core_3	OK	rules.js:5345 (joinedLive(t).every(...): el personaje de caballería sin la regla impide la Contracarga de la unidad de infantería; el tipo de tropa no cambia)	Unidad de infantería con personaje de caballería: sin Contracarga.
+31	faq_core_3	OK	rules.js:5345-5348 (la Contracarga mueve D3+1 aunque el modelo tenga Movimiento aleatorio; su M no interviene)	Movimiento aleatorio: Contracarga D3+1.
+33	faq_core_3	OK	rules.js:4138 (!isEngaged(s, target): Evasivos no trabada)	Evasiva no sirve trabada en combate.
+37	faq_core_3	OK	rules.js:4423 (quickShot anula el −1 salvo que sea ponderous; con ambos se aplica el −1 habitual: (!quickShot || ponderous) y need += ponderous && !quickShot ? 2 : 1)	Ponderous + Quick Shot: −1 normal.
+52	faq_core_3	OK	rules.js:5203 flamFear y 5206 fearsFrom (bestias de guerra y enjambres temen a flamígeros aun inmunes a la psicología)	Bestias y enjambres temen a flamígeros.
+53	faq_core_3	OK	rules.js:5205 fearUS (solo la FU de los modelos que causan Miedo) y 5319	Miedo: solo cuenta la FU de los que causan Miedo.
+55	faq_core_3	OK	rules.js:2256 mcAll (toda la unidad con Moverse entre cobertura; un personaje sin la regla hace sufrir a la unidad y reduce el movimiento) y 2430 slowM	Moverse a través de cobertura con personaje sin la regla.
+TOTAL OK=33 PARCIAL=18 AUSENTE=14 NA=5	faq_core_3	NA	-	Fila resumen de totales del fichero, no una cláusula de regla; no se cuenta.

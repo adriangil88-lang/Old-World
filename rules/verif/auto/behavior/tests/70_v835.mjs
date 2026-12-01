@@ -4,7 +4,7 @@ const { UNITS, ITEMS } = DATA;
 const RH = 'rules/rh.txt';
 const venomFight = (k, f, opts, ans) => { const s = game([{ type: k, models: 1, opts }], [{ type: 'state_troops', models: 20 }], { f: [f, 'empire'] }); const a = U(s, k), d = U(s, 'state_troops'); d.files = 5; engage(s, a, d); cur(s);
   diceAll(4); return asks(s, (q) => fight(q), [0, 1], (n) => (n.title.includes('Aguij') || n.title.includes('Oleada') ? ans : undefined)); };
-for (const [k, f, opts, src] of [['tk_scorpion', 'tk', [], RH + ':6210-6212'], ['tk_necrosphinx', 'tk', [], RH + ':6328-6330'], ['tk_warsphinx', 'tk', ['es'], RH + ':6155,6166-6168']]) {
+for (const [k, f, opts, src] of [['tk_scorpion', 'tk', [], RH + ':6210-6212'], ['tk_necrosphinx', 'tk', ['es'], RH + ':6328-6330'], ['tk_warsphinx', 'tk', ['es'], RH + ':6155,6166-6168']]) {
   T('v835-sting-' + k, src, `${UNITS[k].name}: Aguijón venenoso — popup cada turno; si se usa, UN ataque a Iniciativa 10 (Golpea primero), F del modelo, sin FP, envenenado`, () => {
     const o = venomFight(k, f, opts, 'y'); ok(o.needs.some((n) => /Aguij/.test(n.title) && n.p === 0), 'no se pregunta'); const b = blows(o.r, UNITS[k].name); ok(b[0] && b[0].n === 1, 'el primer golpe no es el ataque único del aguijón: ' + JSON.stringify(b));
     const o2 = venomFight(k, f, opts, 'n'); ok(!blows(o2.r, UNITS[k].name).some((x) => x.n === 1 && blows(o2.r, UNITS[k].name).indexOf(x) === 0), 'sin aguijón sigue haciendo el ataque a I10');

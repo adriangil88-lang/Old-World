@@ -1,0 +1,11 @@
+{
+  "descripcion": "A/B v909 (Fase H4, HR-0036): la IA con la característica de cobertura por modelo (ai.js f[17]) contra la IA anterior (cobertura por unidad), mismos pesos (app/weights.json sin cambios), partidas de entrenamiento con Escaramuzadores (exp/ab.mjs, match de app/train.mjs, colores alternados).",
+  "series": [
+    { "partidas": 24, "puntuacion_candidata": 0.646, "dif_PV": 74.2 },
+    { "partidas": 24, "puntuacion_candidata": 0.458, "dif_PV": -95.9 }
+  ],
+  "total_partidas": 48,
+  "puntuacion_media": 0.552,
+  "criterio": "puntuación media >= 0,5 (no empeora)",
+  "sondeo_jugadas_por_modelo": { "escenarios": 24, "antes": 2, "despues": 6, "tipos": { "line1": 4, "cobertura": 2 } }
+}

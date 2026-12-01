@@ -1,0 +1,82 @@
+# v910 (Fase H5) — extractos de fuentes en internet, consultados el 2026-11-30 (WebSearch/WebFetch).
+# AVISO sobre el método: WebFetch devuelve un resumen del modelo con citas de ≤125 caracteres; donde la línea va entre «comillas» es cita literal de la página; lo demás es paráfrasis fiel de la herramienta (se marca [PARÁFRASIS]).
+# Formato: «## [ID] título — URL (fecha)» y debajo el extracto.
+
+## [W10-SACRIFICE] Regla especial «Sacrifice» (Cult Magister) — https://tow.whfb.app/special-rules/sacrifice (2026-11-30)
+1. «The blood of cultists and mutants is spilled without a moment's thought to further the plans of their daemonic masters.»
+2. «This special rule can only be used by a Cult Magister that has joined a unit.»
+3. «Before making a Casting roll, this model may make a sacrifice.»
+4. «One model belonging to this model's unit is immediately removed from play as a casualty.»
+5. «This model may then modify their Casting roll by adding the Wounds characteristic of the sacrificed model to the result.»
+6. «Note that this is a modification to the result of a roll - it does not negate a roll of a natural double 1.»
+
+## [W10-UNSEEN] Regla especial «Unseen Threat» (= «Amenaza invisible»; Chaos Cultists, AJ The March of Chaos) — https://tow.whfb.app/special-rules/unseen-threat (2026-11-30)
+Flavor: los Cultistas del Caos ocultan sus mutaciones, se acercan a enemigos que no los sospechan y revelan su lealtad en el último momento. [PARÁFRASIS]
+1. «If this unit is held in reserve, you may apply a +1 or -1 modifier to the result» (de la tirada de reserva); el modificador puede hacer que llegue este turno o más tarde. [CITA PARCIAL + PARÁFRASIS]
+2. Una unidad con la regla que llega de la reserva debe colocarse a más de 4" de cualquier unidad enemiga (en lugar de los 8" habituales). [PARÁFRASIS]
+
+## [W10-UNION] «An Unholy Union» (AJ The March of Chaos p.43) — https://tow.whfb.app/special-rules/an-unholy-union (2026-11-30)
+- Unidades de Guerreros del Caos a 6" de una unidad amiga de Brayherds de Hombres Bestia: «may re-roll any rolls To Hit of a natural 1.» (Personajes excluidos.)
+- Unidades de Brayherds a 6" de una unidad de Guerreros del Caos: repiten las tiradas para HERIR de 1 natural. (Personajes excluidos.) [PARÁFRASIS]
+- Una unidad de cualquiera de las dos listas a 6" de una unidad amiga de la otra lista puede aplicar un modificador −1 al resultado de cualquier tirada de Huida. [PARÁFRASIS]
+- Excepciones: personajes y unidades que aparecen en ambas listas (Chaos Spawn, Chaos Warhounds, Dragon Ogres, Dragon Ogre Shaggoths, Chaos Giants) no se ven afectadas. [PARÁFRASIS]
+
+## [W10-DARKGODS] «"For the Dark Gods!"» (p.43) — https://tow.whfb.app/special-rules/for-the-dark-gods (2026-11-30)
+- «must immediately roll on the Gaze of the Gods table» (un personaje del ejército Hordes of Chaos que mata a su oponente en un desafío).
+- «In addition, once per game, your General may re-roll the D6 when rolling on the Gaze of the Gods table.»
+
+## [W10-UNTRUST] «Untrusting Allies» (p.43) — https://tow.whfb.app/special-rules/untrusting-allies (2026-11-30)
+- «Though they both serve the Ruinous Powers, neither man nor beast fully trusts or respects the other.»
+- «Warriors of Chaos characters cannot join a Beastmen Brayherds unit» [CITA PARCIAL]: los personajes de cada lista no pueden unirse a unidades de la otra, y ninguno puede unirse a unidades de Chaos Cultists. [PARÁFRASIS]
+- Las unidades de cada lista «cannot use the Leadership characteristic of» los personajes de la otra lista. [CITA PARCIAL]
+
+## [W10-SHADOW] «The Shadow Grows» (Warriors of Chaos p.33; The March of Chaos p.43) — https://tow.whfb.app/special-rules/the-shadow-grows (2026-11-30)
+- «it must also include a non-character unit with the same Mark of Chaos.» [CITA PARCIAL]: cada personaje con una Marca de Caos distinta de la Indivisa exige una unidad no personaje con la misma Marca, y a la inversa. Ejemplo: dos personajes de Khorne exigen dos unidades no personaje marcadas por Khorne. [PARÁFRASIS]
+
+## [W10-HORDES] Lista de composición «Hordes of Chaos» (Army of Infamy, AJ The March of Chaos) — https://tow.whfb.app/warhammer-armies/hordes-of-chaos (2026-11-30)
+Sustituye a la lista del Ejército Grande de Ravening Hordes; se usa con las listas Warriors of Chaos y Beastmen Brayherds.
+- PERSONAJES (hasta el 50 % de los puntos): 0-1 Chaos Lord, Daemon Prince o Beastlord; 0-1 Exalted Champion, Sorcerer Lord o Great Bray-Shaman por 1.000 pts; Aspiring Champions, Exalted Sorcerers, Cult Magisters, Wargors, Bray-Shamans y Gorebulls; Champions of Ruin y Chieftains of Ruin.
+- BÁSICAS (al menos el 33 %): 1+ unidad de Chaos Marauders y/o Chaos Warriors; 1+ unidad de Gor Herds y/o Ungor Herds; Chaos Cultists y Chaos Warhounds; si el General es Chaos Lord, Exalted Champion o Daemon Prince: 0-1 unidad de Chosen Chaos Warriors como Básica; si el General es Beastlord o Wargor: 0-1 Bestigor Herd por 1.000 pts como Básica.
+- ESPECIALES (hasta el 33 %): Marauder Horsemen, Chaos Knights y Chaos Chariots; si el General es Chaos Lord, Exalted Champion o Daemon Prince: 0-1 unidad de Chosen Chaos Knights como Especial.
+- RARAS (hasta el 33 %): 0-1 Dragon Ogre Shaggoth; Chaos Spawn, Minotaur Herds, Dragon Ogres, Chimeras, Chaos Giants, Cygors y Ghorgons.
+- PORTAESTANDARTE: un Aspiring Champion o Wargor puede ser BSB por +25 pts; puede llevar un estandarte mágico sin límite de puntos además de su asignación de objetos.
+- OBJETOS: de la lista común o de la propia facción de la unidad (p. ej. un Beastlord, común o Brayherds).
+- Reglas especiales relacionadas (solo nombradas en la página): An Unholy Union, «For the Dark Gods!», Untrusting Allies, The Shadow Grows.
+
+## [W10-MAGISTER] Cult Magister (AJ The March of Chaos p.44) — https://tow.whfb.app/unit/cult-magister (2026-11-30)
+M4 WS5 BS2 S4 T4 W2 I4 A2 Ld8; 55 pts; Regular Infantry, Character; 25x25; Unit Size 1. Equipo: arma de mano y puñal sacrificial. Mago nivel 1: Daemonology o Dark Magic. Opciones: una de {arma de mano adicional +3, mangual (flail) +3}; Ambushers +5; objetos mágicos hasta 25 pts. Reglas: Lore of Chaos, Mark of Chaos Undivided, Sacrifice, Thralls of Chaos, Ambushers. Montura: ninguna.
+
+## [W10-CULTISTS] Chaos Cultists (AJ The March of Chaos p.45) — https://tow.whfb.app/unit/chaos-cultists (2026-11-30)
+Chaos Cultist M4 WS3 BS3 S3 T3 W1 I3 A1 Ld6; Apostle (campeón) M4 WS3 BS3 S3 T3 W1 I3 A2 Ld7. 6 pts/modelo. Regular Infantry, 25x25. Armas por omisión: «mixed weapons» (cuentan como dos armas de mano y armas arrojadizas); toda la unidad puede cambiarlas gratis por armas de mano y arcos cortos; un modelo puede ser Apostle por +7 por unidad. Reglas: Ambushers, Dark Pawns, Mark of Chaos Undivided, Open Order, Skirmishers, Unseen Threat, Warband.
+
+## [W10-FALANGE] Phalanx (regla especial, AJ p.37) — https://tow.whfb.app/special-rules/phalanx (2026-11-30, consultada dos veces; el modelo solo da paráfrasis)
+- Una unidad en Orden cerrado en la que la mayoría de los modelos tienen Phalanx cuenta como en Orden de combate («is considered to be in Combat Order rather than Marching Column»), aunque sea más profunda que ancha, siempre que tenga suficientes modelos por fila para la bonificación por filas.
+- Mientras es más profunda que ancha puede reclamar bonificación por filas y hacer movimientos de carga, pero no puede marchar al triple de su Movimiento.
+- Si una unidad enemiga con Primera Carga la carga, no queda Desorganizada.
+- Para adoptar la Columna de marcha (marchar al triple) debe ser más profunda que ancha y tener menos modelos por fila que los necesarios para la bonificación por filas.
+FAQ Core 1.5.3 (web_v907.txt:107): «Must a unit be in a Phalanx in order to not become Disrupted when charged by a unit with First Charge? A: Yes. Units do not gain the benefit of being in a particular formation if they are not in that formation.»
+DEFINICIÓN OPERATIVA (de esos dos textos): estar «en Falange» = unidad en Orden cerrado con la regla en la mayoría de los modelos, más profunda que ancha, con suficientes modelos por fila para la bonificación por filas (si no los tiene, es Columna de marcha y no Falange).
+
+## [W10-SCROLLS] Pergaminos de Incantación (AJ La Guerra de la Furia de Settra) — https://tow.whfb.app/magic-items/incantations-scrolls y https://tow.whfb.app/magic-items/using-incantations (2026-11-30)
+Todos «Unique». Costes y datos [PARÁFRASIS salvo lo citado]:
+- Scroll of Withering, 50 pts: Hex, VC 8, alcance 21". La unidad enemiga objetivo sufre «a -1 modifier to its Strength and Initiative characteristics», pierde salvaciones de Ward y Regeneración hasta tu próximo Start of Turn; puede apuntar a una unidad trabada.
+- Scroll of Summoning, 45 pts: Enchantment, VC 8, alcance 21". Efecto vigente por FAQ 1.5.3 (web_v907.txt:145): «The target friendly unit regains D3 lost Wounds and, until your next Start of Turn sub-phase, improves its Regeneration value by 1.»
+- Scroll of Awakening, 40 pts: Magic Missile, VC 9, alcance 27". Plantilla pequeña (3") sobre el centro de la unidad enemiga objetivo; cada modelo bajo ella arriesga un impacto F4 PA −2.
+- Scroll of the Outcast Dead, 35 pts: Magical Vortex, VC 8, alcance 18". Permanece en juego. Plantilla pequeña (3") a 18" del lanzador; cuenta como terreno difícil y se desvía D6" en cada Start of Turn; toda unidad (amiga o enemiga) que mueva a través o por encima sufre un impacto F4 PA −2 con Heridas múltiples (D3); las unidades que sufran heridas no salvadas hacen Pánico como por bajas fuertes.
+- Scroll of Urgency, 30 pts: Conveyance, VC 7, alcance 21". Si la unidad amiga objetivo ya movió en esta fase de Movimiento (los movimientos de carga fallidos no cuentan), puede mover otra vez inmediatamente.
+- Scroll of Righteous Smiting, 10 pts: Enchantment, VC 7, alcance Self. Permanece en juego. Las máquinas de guerra amigas dentro del alcance de mando del lanzador «can re-roll a single Artillery dice or Scatter dice per turn».
+Uso («Using Incantations»): High Priests hasta tres pergaminos; Mortuary Priests hasta dos; Necrotects y Arch Necrotects hasta uno. Una misma miniatura no puede llevar dos copias del mismo pergamino; en el ejército, dos personajes no pueden tener la misma combinación de pergaminos. Cada pergamino contiene un hechizo Atado: no se hace tirada de lanzamiento; el personaje hace un chequeo de Liderazgo con su propio Liderazgo; si lo supera, el hechizo se lanza a su Valor de Lanzamiento; si falla, «the scroll does not crumble and the character may attempt to perform it again in a later turn». Un uso con éxito agota el pergamino (solo se puede realizar una vez). Se puede dispersar como cualquier hechizo (el Dispel debe superar el VC). No hay percance ni invocación perfecta.
+
+## [W10-BARDED] Barded Skeletal Steed (AJ La Guerra de la Furia de Settra p.30) — https://tow.whfb.app/unit/barded-skeletal-steed y https://tow.whfb.app/unit/tomb-king y https://tow.whfb.app/unit/royal-herald (2026-11-30)
+Montura +16 pts (Skeletal Steed +12). Heavy Cavalry; M7 WS2 S3 I2 A1; 30x60 mm; equipo: pezuñas esqueléticas (arma de mano) y barda. Reglas: Counter Charge (añadida por FAQ 1.5.3 web_v907.txt:145), Nehekharan Undead, Swiftstride, Vanguard. Rey Funerario (160 pts) y Heraldo Real (60 pts) pueden elegir Skeletal Steed +12 o Barded Skeletal Steed +16 (Rey Funerario/Príncipe/Heraldo/Sumo Sacerdote/Sacerdote Mortuorio según rh.txt:5525-5541 para el Steed normal; la página del Almanack dice que la montura barda sirve a Tomb Kings, Liche Priests y Royal Heralds). Skeletal Steed (RH p.131): M8 WS2 S3 I2 A1, Heavy cavalry, 25x50, Nehekharan Undead, Swiftstride, Vanguard.
+
+## [W10-CATHAY] Lista de composición actualizada de Gran Cathay (AJ Breaching of the Great Bastion; FAQ 1.5.2, 18-mar-2026) — https://assets.warhammer-community.com/eng_18-03_warhammer_the_old_world_faq_and_errata_armies_of_grand_cathay-6quu5ow3zn-ifffabcydt.pdf (2026-11-30)
+«This updated Grand Army composition list is intended for use alongside the 'Forming Units' and 'Warhammer Armies' sections of the Warhammer: the Old World rulebook.»
+- PERSONAJES: hasta el 50 % de los puntos: 0-1 Cathayan Dragon por 1.000 pts; 0-1 Shugengan Lord, Gate Master, Lord Magistrate o Supreme Astromancer por 1.000 pts; Shugengan, Gate Keepers, Strategists y Astromancers (sin límite propio).
+- BÁSICAS: al menos el 25 % en Jade Warriors y Peasant Levy; si el General es Gate Master o Gate Keeper, 0-1 unidad de Jade Lancers como Básica.
+- ESPECIALES: hasta el 50 %: Jade Lancers, Crane Gunner Teams, Iron Hail Gunners; 0-2 máquinas de guerra por 1.000 pts (Fire Rain Rocket Batteries o Cathayan Grand Cannon); si el General es Shugengan Lord o Shugengan: 0-1 Cathayan Sentinel como Especial; si es Lord Magistrate o Strategist: 0-1 Sky Lantern como Especial.
+- RARAS: hasta el 25 %: Sky Lanterns y Cathayan Sentinels.
+- MERCENARIOS: hasta el 20 %.
+- ALIADOS: hasta el 25 % en un único contingente aliado de: cualquier lista de composición de Ejército de Infamia de Armies of Grand Cathay; o Dwarfen Mountain Holds, Empire of Man, Kingdom of Bretonnia (Uneasy), Wood Elf Realms (Uneasy) o High Elf Realms (Uneasy).
+- Pág. 27 Supreme Matriarch: 0-1 Jade Warriors o 0-1 Jade Lancers a Celestial Dragon Guard por +2 pts/modelo. Pág. 31: «A Lord Magistrate may be mounted on a Sky Lantern» (ver p.34).
+Unidades de esta lista que el motor NO tiene aún: Peasant Levy, Crane Gunner Teams, Iron Hail Gunners (como unidad), Supreme Astromancer, Astromancers, Cathayan Dragon (AJ Breaching of the Great Bastion, perfiles no obtenidos: ver notas HT-).

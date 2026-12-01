@@ -1,0 +1,101 @@
+libro	id	clase	file:line	nota
+leg_daemons	DD-001	DEFECTO	app/js/data.js:2016	Machacasangre sin ataques del Juggernaut (HA4 F5 I2 A2, pezunas F AP-2): 3 ataques en vez de 9; corregido (A:3 + mountAtk), test v891-dd001
+leg_daemons	DD-002	DEFECTO	app/js/data.js:1996	Sanguinarios Infanteria pesada (no regular); corregido, test v891-dd002
+leg_daemons	DD-003	DEFECTO	app/js/data.js:2025	Chillones Bestias de guerra (FU 1); corregido, test v891-dd002
+leg_daemons	DD-004	DEFECTO	app/js/data.js:2043	Hellflayer carro ligero (FU 3); corregido, test v891-dd002
+leg_daemons	DD-005	DEFECTO	app/js/data.js:2049	Carro de Buscadores carro ligero (FU 3); corregido, test v891-dd002
+leg_daemons	DD-006	DEFECTO	app/js/data.js:7301	Canon de Calaveras carro pesado FU 5 (era maquina FU 0); corregido, test v891-dd002
+leg_daemons	DD-007	DEFECTO	app/js/data.js:3616	Carro Ardiente: tamano de unidad 1 (permitia 3) y Ataques magicos; corregido, tests v891-dd002/006
+leg_daemons	DD-008	DEFECTO	app/js/data.js:2040	Canon de Calaveras sin Ataques magicos (Daemonico); corregido, test v891-dd006
+leg_daemons	DD-009	DEFECTO	app/js/data.js:3599	Carro Buscador Exaltado sin Orden cerrado ni Ataques magicos; corregido, test v891-dd006
+leg_daemons	DD-010	DEFECTO	app/js/data.js:1978	Heraldo de Tzeentch en carro sin Ataques magicos; corregido, test v891-dd006
+leg_daemons	DD-011	DEFECTO	app/js/rules.js:7801	Totem de Derramamiento: Daemons de Khorne por Alineacion (Furias/Moledor/Principe de Khorne); corregido, test v891-dd009
+leg_daemons	DD-012	DEFECTO	app/js/data.js:4222	Sabuesos de Carne: Emboscadores/Vanguardia comparten un 0-1 por 1.000 pts; corregido, test v891-dd010
+leg_daemons	DD-013	DEFECTO	app/js/data.js:5281	0-1 Heraldo por unidad de la misma Alineacion cuenta Furias y Moledor alineados; corregido, test v891-dd011
+leg_daemons	DD-014	DEFECTO	app/js/data.js:6247	Lanzallamas Exaltado exige el campeon (Piroclasto); corregido, test v891-dd012
+leg_daemons	DD-015	OK	app/js/data.js:1954	Heraldo de Khorne: perfil, 70 pts, Dones 50, Cleaving Blow
+leg_daemons	DD-016	OK	app/js/data.js:1957	Heraldo en Juggernaut: +50, T+1 H+1, jinete HA7 I6 / montura HA4 I2 F5
+leg_daemons	DD-017	OK	app/js/data.js:1960	Heraldo de Nurgle: Ataques envenenados, Regeneracion (6+)
+leg_daemons	DD-018	OK	app/js/data.js:1963	Palanquin de Nurgle: +40, +4 heridas, ataques aleatorios D6+1 (randA 4+D6), Envenenado
+leg_daemons	DD-019	OK	app/js/data.js:1966	Heraldo de Slaanesh: perfil y puntos
+leg_daemons	DD-020	OK	app/js/data.js:1972	Heraldo de Tzeentch: mago, Favor infernal, Dones 50
+leg_daemons	DD-021	OK	app/js/data.js:1981	Sanguinario: perfil, 355 pts, Vuelo, Ward 5+, armadura pesada, Gran Daemon
+leg_daemons	DD-022	OK	app/js/data.js:1984	Gran Inmundo (Nurgle): perfil y reglas
+leg_daemons	DD-023	OK	app/js/data.js:1987	Guardian de Secretos (Slaanesh): perfil y reglas
+leg_daemons	DD-024	OK	app/js/data.js:1990	Senor del Cambio (Tzeentch): perfil, nivel 4
+leg_daemons	DD-025	OK	app/js/data.js:1993	Principe Demonio: perfil, 4+ Ward, 0-1 por 1.000, no mago de Khorne (armyIssues)
+leg_daemons	DD-026	OK	app/js/data.js:1999	Portadores de la Plaga: perfil y puntos
+leg_daemons	DD-027	OK	app/js/data.js:2002	Daemonettes: perfil, Ataques envenenados, Corredor
+leg_daemons	DD-028	OK	app/js/data.js:2005	Horrores Rosas: perfil y reglas
+leg_daemons	DD-029	OK	app/js/data.js:2008	Nurglings: enjambre, perfil y reglas
+leg_daemons	DD-030	OK	app/js/data.js:2010	Horrores Azules: perfil y reglas
+leg_daemons	DD-031	OK	app/js/data.js:2013	Sabuesos de Carne: perfil, RM(-2), Contracarga
+leg_daemons	DD-032	OK	app/js/data.js:2019	Zumbadores de la Plaga: perfil, monturas, Vuelo
+leg_daemons	DD-033	OK	app/js/data.js:2022	Buscadores de Slaanesh: perfil, jinete y corcel
+leg_daemons	DD-034	OK	app/js/data.js:2028	Lanzallamas de Tzeentch: perfil, 18 pulgadas F4 PA-1 D3 llameante
+leg_daemons	DD-035	OK	app/js/data.js:2031	Furias del Caos: perfil, Vuelo, Alineacion por modelo (+2 pts)
+leg_daemons	DD-036	OK	app/js/data.js:2034	Bestia de Nurgle: perfil y reglas
+leg_daemons	DD-037	OK	app/js/data.js:2037	Engendros de Slaanesh: perfil, cola venenosa
+leg_daemons	DD-038	OK	app/js/data.js:2046	Horrores de Azufre: enjambre, perfil y reglas
+leg_daemons	DD-039	OK	app/js/data.js:2052	Moledor de Almas: perfil, armadura pesada, Alineacion +10
+leg_daemons	DD-040	OK	app/js/data.js:419	Trono de Sangre: +160, carro pesado, Impactos, Banquete de sangre
+leg_daemons	DD-041	OK	app/js/rules.js:627	Alineacion daemonica Khorne/Nurgle/Slaanesh/Tzeentch por tipo u opcion
+leg_daemons	DD-042	OK	app/js/rules.js:628	Odio mutuo Khorne-Slaanesh y Nurgle-Tzeentch
+leg_daemons	DD-043	OK	app/js/rules.js:654	Inestabilidad: heridas por diferencia de combate
+leg_daemons	DD-044	OK	app/js/rules.js:675	Inestabilidad daemonica con Foco, Favor infernal (max) y Totem de Guerra Eterna D3
+leg_daemons	DD-045	OK	app/js/rules.js:5308	Banquete de sangre del Trono de Sangre
+leg_daemons	DD-046	OK	app/js/rules.js:6991	Cazador de atencion (Slaanesh): desafios
+leg_daemons	DD-047	OK	app/js/rules.js:8107	Rastro viscoso de Nurgle
+leg_daemons	DD-048	OK	app/js/rules.js:6655	Almizcle soporifero
+leg_daemons	DD-049	OK	app/js/rules.js:2869	Golpe cortante (cleave), Regeneracion, Salvacion daemonica 5+ no magica
+leg_daemons	DD-050	OK	app/js/rules.js:4705	Ataque cortante de carros (slashN 2)
+leg_daemons	DD-051	OK	app/js/rules.js:7761	Ruedas de bronce del Canon de Calaveras
+leg_daemons	DD-053	OK	app/js/data.js:4971	Reclasificacion Basica/Especial/Rara segun alineacion del General
+leg_daemons	DD-054	OK	app/js/data.js:5279	0-1 Canon de Calaveras por 1.000; 0-1 Gran Daemon; 0-1 Principe por 1.000
+leg_daemons	DD-055	OK	app/js/data.js:3266	Campeon/estandarte/musico: costes +7/+7/+7 verificados con unitCost; Dones del campeon
+leg_darkelves	DE-001	DEFECTO	app/js/data.js:1639	Guerreros Oscuros 10+ sin maximo (max 40); corregido, test v891-de001
+leg_darkelves	DE-002	DEFECTO	app/js/data.js:1642	Ballesteros 10+ sin maximo; corregido
+leg_darkelves	DE-003	DEFECTO	app/js/data.js:1645	Sombras 5+ sin maximo; corregido
+leg_darkelves	DE-004	DEFECTO	app/js/data.js:1648	Corsarios 10+ sin maximo; corregido
+leg_darkelves	DE-005	DEFECTO	app/js/data.js:1651	Verdugos 10+ sin maximo; corregido
+leg_darkelves	DE-006	DEFECTO	app/js/data.js:1654	Guardia Negra 10+ sin maximo; corregido
+leg_darkelves	DE-007	DEFECTO	app/js/data.js:1657	Hermanas de la Masacre 10+ sin maximo; corregido
+leg_darkelves	DE-008	DEFECTO	app/js/data.js:1660	Caballeros Gelidos 5+ sin maximo; corregido
+leg_darkelves	DE-009	DEFECTO	app/js/data.js:1663	Brujos de Fuego Oscuro 5+ sin maximo; corregido
+leg_darkelves	DE-010	DEFECTO	app/js/data.js:1666	Brujas Elfas 10+ sin maximo; corregido
+leg_darkelves	DE-011	DEFECTO	app/js/data.js:1669	Jinetes Oscuros 5+ sin maximo; corregido
+leg_darkelves	DE-012	DEFECTO	app/js/data.js:1676	Arpias 5+ sin maximo; corregido
+leg_darkelves	DE-013	DEFECTO	app/js/data.js:1631	Bruja Sanguinaria: Odio (todos los enemigos), no solo Altos Elfos; corregido, test v891-de002
+leg_darkelves	DE-014	DEFECTO	app/js/data.js:1631	Asesino Oscuro: Odio (todos los enemigos); corregido, test v891-de002
+leg_darkelves	DE-015	OK	app/js/data.js:1600	Senor Oscuro: perfil, 130 pts, Dones 100, Odio (Altos Elfos), Odio eterno
+leg_darkelves	DE-016	OK	app/js/data.js:1612	Noble Oscuro: perfil, puntos y monturas
+leg_darkelves	DE-017	OK	app/js/data.js:1621	Hechicera: perfil, nivel 1-2, Lore de Oscuridad/Naggaroth
+leg_darkelves	DE-018	OK	app/js/data.js:1624	Suprema Hechicera: nivel 3-4 y limite 0-1
+leg_darkelves	DE-019	OK	app/js/data.js:1636	Maestro de Bestias: perfil, Aguijar bestia (goadBeast)
+leg_darkelves	DE-020	OK	app/js/data.js:3610	Santuario Sangriento: carro pesado, Medusa, Mirada petrea, FU 5
+leg_darkelves	DE-021	OK	app/js/data.js:1672	Medusa: perfil, Mirada petrea, RM
+leg_darkelves	DE-022	OK	app/js/data.js:1679	Lanzavirotes de repeticion: 48 pulgadas F6 PA-3, rafaga D3+3, 0-2 por 1.000
+leg_darkelves	DE-023	OK	app/js/data.js:1683	Hidra: perfil, Aliento flamigero, Regeneracion, Cabezas
+leg_darkelves	DE-024	OK	app/js/data.js:1687	Kharibdyss: perfil y reglas
+leg_darkelves	DE-025	OK	app/js/data.js:3600	Caldero de Sangre: +150, 0-1 por 1.000, Bendiciones de Khaine, Impactos
+leg_darkelves	DE-026	OK	app/js/data.js:5945	Asesino Oscuro: opciones, Dones de Khaine y objetos de campeon
+leg_darkelves	DE-027	OK	app/js/data.js:5707	Horror Negro: CV 9+, 18 pulgadas, plantilla 5 pulgadas, 2D6 pulgadas, peligroso
+leg_darkelves	DE-028	OK	app/js/data.js:5708	Palabra Maldita: CV 9+, 12 pulgadas, -1 HA o HP, expira otros Maleficios
+leg_darkelves	DE-029	OK	app/js/data.js:3266	Presupuestos de objetos del campeon y costes +x verificados
+leg_darkelves	DE-030	OK	app/js/rules.js:2453	Asesinos (Murderous): excluye dos armas de mano, armas a dos manos y lanzas
+leg_darkelves	DE-031	OK	app/js/rules.js:6666	Reflejos elficos: +1 I en la primera ronda
+leg_darkelves	DE-032	OK	app/js/rules.js:6552	Bendicion de Hekarti: repite una tirada de lanzamiento
+leg_darkelves	DE-033	OK	app/js/rules.js:8312	Mirada petrea de la Medusa
+leg_darkelves	DE-034	OK	app/js/rules.js:8942	Bestia caprichosa
+leg_darkelves	DE-035	OK	app/js/rules.js:10094	Aguijar bestia: pop-up en estrategia
+leg_darkelves	DE-036	OK	app/js/rules.js:10079	Bendiciones de Khaine del Caldero: pop-up en estrategia
+leg_darkelves	DE-037	OK	app/js/rules.js:2381	Grito de guerra de Khaine
+leg_darkelves	DE-038	OK	app/js/rules.js:2354	Aullido abisal
+leg_darkelves	DE-039	OK	app/js/rules.js:1668	Aquelarre maldito: hechizos del Lore
+leg_darkelves	DE-040	OK	app/js/rules.js:2926	Runas oscuras: salvacion especial 5+ no magica
+leg_darkelves	DE-041	OK	app/js/rules.js:1751	Oculto del Asesino Oscuro
+leg_darkelves	DE-042	OK	app/js/rules.js:2904	Capa de Dragon Marino
+leg_darkelves	DE-043	OK	app/js/rules.js:7838	Odio eterno: repite todas las rondas contra Altos Elfos, no aplica a la montura
+leg_darkelves	DE-044	OK	app/js/data.js:4094	Veteranos y estandarte magico comparten 0-1 por 1.000 (lg)
+leg_darkelves	DE-045	OK	app/js/data.js:4101	Sombras: Emboscadores/Corredores/Veteranos comparten limite (lg)
+leg_darkelves	DE-046	OK	app/js/data.js:5345	Limites de composicion: Caballeros Gelidos, Brujos, Caldero, Carros, Segador, Guardia Negra por Noble

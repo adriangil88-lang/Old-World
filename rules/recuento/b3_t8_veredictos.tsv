@@ -1,0 +1,83 @@
+id	mi_veredicto	evidencia	discrepancia
+faq_libros:C18	DEFECTO	rules.js:1631,1639 (Yin/Yang sustituía al azar la última tirada; ahora spellAlt con neh = hechizos de Yin/Yang: descarte opcional tras ver la tirada); test 237 v882-lore-yin	S
+faq_libros:C19	OK	data.js:4507,4512 (opción ln solo en gatekeeper/gatemaster a caballo y Shugengan tt monCreature data.js:2233); cathay_aj.txt:3154-3155	N
+faq_libros:C20	OK	rules.js:6707 chgE (solo contra modelos cargados), 6711 S+1 y FP1, 6712 Perforante 1 siempre; faq_cathay.txt:47-50	N
+faq_libros:C24	OK	rules.js:8616,8619 una sola aplicación +1/-1 por llegada (live(...) booleano, bcnPlus); faq_cathay.txt:75-79	N
+faq_libros:C26	OK	rules.js:4103,4195 el fx 'thund' se sustituye (filter+push): un único -1 M; faq_cathay.txt:74-78	N
+faq_libros:C27	OK	rules.js:6446 s.mwK === turnKey:propietario: una vez por turno y ejército; faq_cathay.txt:80-82	N
+faq_libros:F07	OK	rules.js:2861 ward 6+ solo si !magical; data.js:384,1434 (solo Rompehierros; fof.txt:940-942)	N
+faq_libros:F09	OK	data.js:1386 runeLore 2 (Señor), 1389 runeLore 1 (Herrero); rules.js:5759-5762 dRange 18+3(n-1)=21/18 y +n directo; faq_fof.txt:15-27	N
+faq_libros:F10	OK	data.js:1408 runeLore 3; rules.js:5759-5762 24 y +3; faq_fof.txt:22-23	N
+faq_libros:F14	OK	rules.js:4379 (soot sin montura y unitDist(máquina amiga)<=3 => cobertura completa)	N
+faq_libros:F18	OK	rules.js:3549-3550 tankCannon exige blanco en el arco frontal; Tanque cat cav (no pivota), data.js:535	N
+faq_libros:F21	OK	data.js:2629 (staffW, wiz:true), 3430 0-1 por modelo	N
+faq_libros:F23	OK	data.js:5556 (choice -> meleeAlt), rules.js:7498-7507 popup Arma de combate en el paso 1.1; rules.js:6691 apoyo solo sin carga	N
+faq_libros:F27	OK	data.js:5386 una vez por ejército (mut/gift/virtue/fspite)	N
+faq_libros:F28	DEFECTO	sonda attackProfile br_duke+kv_heroism: la montura recibía Golpe letal/Matamonstruos. Corregido rules.js:6728,6815-6816,7757 (kbBase/msbOff); test 237 v882-virtud-heroismo	S
+faq_libros:F44	OK	sonda masiva 48 objetos virtue/honour/gift/mut/fspite sobre todas las monturas: sin fuga a la montura salvo kv_heroism (corregido); h_warden onFoot (data.js:2749); data.js:3428	N
+faq_libros:R15	OK	sonda masiva (mismo guion) para gift/mut sobre monturas: sin diferencias; data.js:5386 una vez por ejército	N
+faq_libros:F29	OK	rules.js:9018-9027 falconFor/falconUse (no trabado, Ld propio sin modificar, un solo uso), 8890 popup al jugador; faq_fof.txt:65-70	N
+faq_libros:F32	OK	rules.js:1595-1597 un único Saber (lk) entre los de loresForWiz (1417); fof.txt:4837-4840	N
+faq_libros:F39	OK	rules.js:1644 (covenAlt: hechizo aleatorio de Batalla/Elementalismo), 10431 covenPick (descarte opcional por la firma elegida), main.js:983 popup	N
+faq_libros:F41	OK	rules.js:10509-10516 forestPlace (3"-9" por lado, tras terreno, 12" del centro, no en zona rival); faq_fof.txt:122-126	N
+faq_libros:F49	OK	data.js:1468-1469 dw_hewer crewW 2, A 2, baseW 50 baseD 75; faq_fof.txt:140-142	N
+faq_libros:F52	OK	rules.js:2346 ARQUEBUS magical:true, 2358 se aplica al objeto arquebus; faq_fof.txt:146	N
+faq_libros:F53	OK	rules.js:2983 gkFeat y 2986 gkJumpSpot solo bosque/pantano naturales (!vx !temp !column); faq_fof.txt:156-158	N
+faq_libros:F56	OK	rules.js:3526 blanco con hounds>0 => no se puede disparar a Orión; 2726-2733 reparto de heridas	N
+faq_libros:F60	OK	rules.js:10509-10516 forestPlace (mismo código que F41, id wow); faq_fof.txt:183-188	N
+faq_libros:F61	OK	data.js:2927 heaj_fury boundSpell hammerhand boundPL 1 (FAQ faq_fof.txt:183-186 PL 1)	N
+faq_libros:F62	OK	data.js:4353-4355 (kind war12: caballería ligera M8, fastCav+swiftstride, mountAtk WS3 I3 A1 S3); renegade_web.txt:118	N
+faq_libros:F63	OK	rules.js:7214,7700-7701 una vez por partida, repite los impactos con éxito de los ataques de UN modelo (min(nn,A)); faq_fof.txt:195-198	N
+faq_libros:Q01	DEFECTO	AUSENTE: dw_anvil no tenía presupuesto de runas (fof.txt:447-448 «Weapon, Armour and Talismanic runes up to 100 points»). Corregido data.js:1409 (monItems 100, runeCats wat), data.js:3337 (presupuesto), rules.js:412 (T/W de armadura → crewT/crewW: solo dotación); test 237 v882-yunque-runas	S
+faq_libros:Q02	OK	data.js:3297 champEligible excluye armas de runa de dw_royalwarriors_ga y dw_hammerers; faq_fof.txt:216-220	N
+faq_libros:Q03	DEFECTO	rules.js:7895 solo aplicaba wnd 4 con 'slayer', no con slayerDaemons/slayerDragons (FAQ las nombra); corregido (+D3 vs behemot); test 237 v882-ultimo-golpe-matademonios	S
+faq_libros:Q04	OK	data.js:805 dw_slayers_g mixRear; test ejecutable tests/32_fof_qa.mjs:14-21 (5 Matagigantes + 3 Matatrolls, estandarte y músico, portaestandarte último)	N
+faq_libros:Q11	OK	sonda R.joinCheck(dw_doomseeker, dw_slayers) = «Solo los personajes pueden unirse»; data.js:1392 cat inf; faq_fof.txt:225-231	N
+faq_libros:Q18	OK	rules.js:7980 rankBonus(u)*2 con b_griffon (data.js:2635); faq_fof.txt:274-279	N
+faq_libros:Q19	PARCIAL	rules.js:7903-7925 el segundo desafío se resuelve al instante, ambos luchan, monturas no (OK); pero el retado lo elegía el motor (mayor poder). Corregido rules.js:7913 (popup 'Duelista experto' con varios candidatos; IA con aiPick); test 237 v882-duelista	S
+faq_libros:Q20	OK	data.js:3785-3786 road_wardens_p ppm 19 para toda la unidad (capitán incluido, sin sobrecoste); faq_fof.txt:289-293	N
+faq_libros:Q23	OK	rules.js:5538 estacas dañan a caballería/carros que cargan; sin exención en Impactos/Pisotones (grep stakes en rules.js solo en carga/Fanático); faq_fof.txt:313-316	N
+faq_libros:Q27	OK	rules.js:6668-6671 solo los modelos de la primera fila a ≤ M pulgadas de la Lanza cuentan en contacto	N
+faq_libros:Q28	OK	rules.js:5582 la Lanza solo se embota si es cargada sin contracarga (t.chargeOK && chargeTarget===u.id && ccKey)	N
+faq_libros:Q30	OK	rules.js:3531,4320 hawkEye solo en tiro; los hechizos ligados no pasan por shootCheck	N
+faq_libros:Q32	OK	rules.js:4437 solo un disparo con flecha encantada (bowEnch, shotsN-1)	N
+faq_libros:Q34	OK	data.js:3427 (h_warden + Mago + armadura mágica = error); faq_fof.txt:329-331	N
+faq_libros:Q35	OK	rules.js:6691 martial solo apoya con thrust/dread (armas con Luchar en fila extra)	N
+faq_libros:Q36	OK	sonda R.joinCheck(he_korhil y he_chieftain con he_whitelions) = null (pueden unirse); faq_fof.txt:341-343	N
+faq_libros:R02	OK	data.js:4025 opciones f1-f3 +25 c/u; data.js:5018,5093 máximo 1 por cada 10 Goblins nocturnos y 3; faq_rh.txt:19-23	N
+faq_libros:R03	PARCIAL	rules.js:8563-8575 (popup en cualquier Inicio de turno, no huyendo ni en Columna); faq_rh.txt:25-29 ; corregido v882: popup Dirección de los Fanáticos (rules.js ~8569); salida inmediata en vez de subfase Movimientos Obligatorios	S
+faq_libros:R04	OK	data.js:4152 TROLLW para trolls/river/stone (y woc_trolls por sonda): armas adicionales +3 / dos manos +4, una por modelo; faq_rh.txt:32-34	N
+faq_libros:R05	OK	data.js:4152 motley en trolls, river_trolls, stone_trolls; sonda: woc_trolls también la tiene	N
+faq_libros:R06	OK	rules.js:6731,6770 chargeSA: sin carga se anulan F+1 y FP-1; faq_rh.txt:40-43	N
+faq_libros:R07	OK	data.js:2652 zeroOne y data.js:3430 0-1 por modelo; faq_rh.txt:45-47	N
+faq_libros:R08	OK	rules.js:8923 repetición del chequeo a 6" (popup, noQuell); faq_rh.txt:49-53	N
+faq_libros:R09	OK	sonda UNITS woc_*: woc_exalted_manticore/dragon, woc_lord_manticore/dragon y woc_{lord,exalted,aspiring}_daemon existen; faq_rh.txt:20-27	N
+faq_libros:R16	OK	data.js:2805-2806 infCavOnly, validación data.js:3401; faq_rh.txt:66-71	N
+faq_libros:R17	DEFECTO	rules.js:6351,6376 el Títere se aplicaba siempre y sin avisar («they may use it»); corregido: puppetUse (rules.js:5757) popup al dueño; IA con askH/aiPick; test 237 v882-titere	S
+faq_libros:R19	DEFECTO	rules.js:6785 el perfil se elegía una vez para toda la partida; la FAQ lo manda al elegir el combate en el paso 1.1 (cada subfase). Corregido smashaSet por turno:jugador; test 237 v882-skull-smasha	S
+faq_libros:R21	OK	data.js:2400 foetid_whirl vx hits D3+3 S4 ap3 diff (terreno difícil); dispersión D6 en cada Inicio de turno rules.js (mismo código verificado en F2-004); faq_rh.txt:93-99	N
+faq_libros:R23	OK	rules.js:6770 firstS+chargeS solo si u.chargedIds incluye al objetivo; faq_rh.txt:106-109	N
+faq_libros:R24	OK	rules.js:6753 chargedS: el modificador de F solo contra los cargados	N
+faq_libros:R28	DEFECTO	rules.js:6479 la Disfunción del Aquelarre Oscuro también saltaba con doble 6 natural; la FAQ (faq_rh.txt:136-143) dice solo doble 1. Corregido (con Cáliz se mantienen ambos resultados); test 237 v882-aquelarre	S
+faq_libros:R29	OK	data.js:2337 strangleroot cv 8	N
+faq_libros:R30	OK	data.js:2873 bmaj_warpedmoon single:true	N
+faq_libros:R31	OK	rules.js:6303-6306 una vez por turno, tipos swarm/monInf/monCav/monCreature/behemoth en rango de mando; 6414-6417 pierde 1 Herida y +1 antes de la tirada (nominación en la acción de lanzar); faq_rh.txt:148-157	N
+faq_libros:R32	OK	rules.js:6757 sbCharge: F solo contra cargados	N
+faq_libros:R33	OK	rules.js:8890 stoneShaper (Fase de Mando, no trabado, +1 a Regeneración hasta fin de turno con fx endTurn)	N
+faq_libros:R37	OK	data.js:1293-1295 tk_casket boundSpells light_death/light_protection con bound: 2 (data.js:2380-2381)	N
+faq_libros:R39	OK	data.js:3400 infCavCharOnly (infantería, caballería o carro); data.js:2816 tk_ages	N
+faq_libros:R40	OK	sonda UNITS woc_marauders*: base 30x30, ppm 6, gw +2, fl +1, sh +1, cultos +1, sk/oo 0 y amb +1 con máximo 1 por 1.000 (armyIssues devuelve el límite); data.js:4142-4147,6472; aj_westerland_ocr300.txt:1798-1836	N
+faq_libros:RQ01	OK	revisado con código en tramo 8 (lectura ciega fuente+motor)	N
+faq_libros:RQ02	OK	ídem	N
+faq_libros:RQ03	OK	ídem	N
+faq_libros:RQ04	OK	ídem	N
+faq_libros:RQ05	OK	ídem	N
+faq_libros:RQ06	OK	ídem	N
+faq_libros:RQ07	OK	ídem	N
+faq_libros:RQ08	OK	ídem	N
+faq_libros:RQ09	OK	ídem	N
+faq_libros:RQ10	DEFECTO	Familiar de Saber elegía sig+primeros N-1 sin elección; Ogdruz innato y ambos Saberes; corregido rules.js ~1600/1637 tomeAlt free + tomePick + main.js/ai.js; test v882-familiar-saber-eleccion-libre	S
+faq_libros:RQ13	OK	revisado con código	N
+faq_libros:RQ14	OK	revisado con código	N
+faq_libros:RQ15	DEFECTO	Títere Infernal aplicado sin decisión del dueño; corregido puppetUse (rules.js ~5757); test v882-titere-infernal-decision-del-dueno	S
+faq_libros:RQ26	OK	revisado con código	N

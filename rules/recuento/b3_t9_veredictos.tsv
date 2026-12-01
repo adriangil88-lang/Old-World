@@ -1,0 +1,210 @@
+id	mi_veredicto	evidencia	nota
+faq_libros:RQ12	OK	data.js:5006 (canGen: troll_hag solo con lista trollh), data.js:5150 (aviso si es General con otra lista), data.js:6646; faq_rh.txt:225-229	
+faq_libros:RQ17	OK	rules.js:1262 (sin campeones de 1 Herida el bando no nomina: «tirada normal») ; aj_chaos2.txt:785-798	acepta sin campeón -> tirada normal; ver nota de Bendiciones en RQ17 (bless solo si hay vencedor; ambigüedad, se mantiene)
+faq_libros:RQ18	OK	rules.js:1033 (mkT: banner:null, std:false, mus:false, sin unidad ni joined; solo el modelo) ; faq_rh.txt:255-259	
+faq_libros:RQ19	DEFECTO	rules.js:616-617 (fx() heredaba los efectos del anfitrión: el personaje unido ganaba Protuberancias/Garras/Carne). Corregido: WF_FX no se hereda; test 238 v883-lobos-piel-personaje-no-se-transfigura	
+faq_libros:RQ20	OK	rules.js:6002 (rrw del Fetiche solo en proyectiles lanzados por el portador; excluye ring_fireball, boundIts, extraBound, scintSpell) ; faq_rh.txt:226-231	
+faq_libros:RQ21	OK	rules.js:8388 (pb=0 si bloodGreed && has(frenzy)); has1 rules.js:600 (frenesí perdido = no frenético) ; faq_rh.txt:233-235	
+faq_libros:RQ22	OK	data.js:824 (max 1), data.js:4927 (main+ally >1 = HERD_MSG), data.js:5086 ; faq_rh.txt:240-247	
+faq_libros:RQ23	DEFECTO	rules.js:6482-6485: con doble natural (no 1) + Cáliz + Aquelarre solo sufrían la Pifia los OTROS magos; el FAQ dice «the caster and any other members». Corregido: miscast también al lanzador tras el impacto del Cáliz; test 238 v883-caliz-plaga-aquelarre-ambos-resultados	
+faq_libros:RQ24	OK	rules.js:5765 (dHeart solo en dMod) y rules.js:5766 (dRange sin dHeart) ; faq_rh.txt:257-258	
+faq_libros:RQ25	OK	data.js:1311 (slot xFix:1 S10 apA4 kb last msb: un ataque adicional por turno) ; rh.txt:6320-6325	
+faq_libros:RQ27	OK	rules.js:3166 (inamovible solo bloquea cuando !reserve; pivotar libre), rules.js:3093 canReserve ; faq_rh.txt:270-276	
+faq_libros:RQ28	OK	rules.js:2240-2241 (spMaxOf=1 para Escaramuzadores: la formación se recalcula con el nº de modelos y el espaciado ≤1") ; faq_rh.txt:277-278	modelos agregados: formación derivada, siempre coherente
+faq_libros:RQ29	OK	rules.js:8713-8714 (tests = usOf(res), la unidad que usa la regla; nomina popup) ; faq_rh.txt:285-290	
+faq_libros:RQ30	OK	data.js:3895 (Sv:4 fijo en tk_guardchariot, sin opción de escudo de tripulación) ; faq_rh.txt:285-290	
+core6-001	OK	data.js:1472-1474 (dw_bolt: R48 S6 FP-3 dmg 2, through, cumbersome, sr moveOrFire); core.txt:7608-7620	
+core6-002	OK	rules.js:4494-4498 (un impacto por fila si frente/retaguardia, por columna si flanco; dims().ranks cuenta la incompleta)	
+core6-003	OK	rules.js:4496 (sideOfS==="flank" → dm.files)	
+core6-004	OK	rules.js:4497 (rS - j; si ≤0 corta)	
+core6-005	DEFECTO	rules.js:4079: la ráfaga se elegía sola por criterio fijo (W1 y no Objetivo grande) para humano e IA; ahora popup en el momento (humano) y decisor aprendido (IA); test 238 v883-rafaga-lanzavirotes-popup	
+core6-006	OK	data.js:632,1478 (R60 mín12, S4(8) FP1(3), D3+1, bombard, indirect); rules.js:4279-4340	
+core6-007	OK	rules.js:4288 (plantilla centrada en tplCenter(target)); shootCheck mín/máx alcance (minRange en data)	
+core6-008	OK	rules.js:4280-4296 (artDieM: Avería→misfire; ¡Impacto! sin desviar; flecha: desvío = dado de Artillería)	
+core6-009	OK	rules.js:3847 (blastCount: modelos bajo la plantilla; entera bajo plantilla = impacto, parcial = 4+) y 4316	
+core6-010	OK	rules.js:4333-4336 (hInfo.hole: un solo modelo bajo el agujero con cs/cap/dmg; resto s/ap normales)	
+core6-011	OK	rules.js:4292-4295 (sin LDV un ¡Impacto! se desvía dado − HP, mín. 0; flecha normal); Ojo del Dragón 4293	
+core6-012	OK	rules.js:3582-3590 (misfire: 1 destruida; 2-4 pierde Herida y disabledUntil=turn+1; 5-6 no dispara)	
+core6-013	OK	data.js:552,1482 (cañón R48 S8 FP2 AB2 D3; gran cañón R60 S10 FP3 D3+1; cannon:true); rules.js:4161-4163 (artDieM, tabla de pólvora)	
+core6-014	OK	rules.js:10807-10818 (aim: punto objetivo en LDV, ≤alcance máx., en arco frontal; no tiene por qué ser enemigo)	
+core6-015	OK	rules.js:4175-4181 (dado de Artillería: Avería→tabla; número: strike = aim + dado)	
+core6-016	OK	rules.js:4183-4184 (segundo dado: Avería = len 0 (enterrada); número = rebote)	
+core6-017	OK	rules.js:4187-4197 (modelos bajo el punto/trayectoria; máx. uno por fila o columna con sideOfS)	
+core6-018	OK	rules.js:4209-4217 (otras unidades enemigas bajo la trayectoria; personajes protegidos por loneProtected salvo bajo el punto de impacto: FAQ Core p.15)	
+core6-019	OK	rules.js:4185-4186,4189 (se detiene en monstruoso/behemoth, y en colina/terreno impasable/obstáculo alto: Core p.227 + FAQ Core Crunch)	
+core6-020	OK	rules.js:4150-4160 (metralla: R12 declarado; Avería→tabla; número = impactos automáticos)	
+core6-021	OK	rules.js:4422-4427 (dos dados: disparos = suma; una Avería −1 impactar; dos = tabla de Avería)	
+core6-022	OK	data.js:540 (mortero R12-48 S2(6) FP2(3) AB1 D3, blast5); rules.js:4279	
+core6-023	OK	rules.js:4333-4336 (D3 solo al modelo bajo el agujero central)	
+core6-024	OK	rules.js:4116-4128 (columna de fuego: plantilla de llama frente al arco frontal hasta el alcance; flameAsk elige la colocación)	
+core6-025	OK	rules.js:4120-4122 (artDieM; Avería→misfire; número: desplaza la plantilla ese nº de pulgadas)	
+core6-026	OK	rules.js:4126 (flameHits: p.95 entera=impacto, parcial 4+)	
+core6-027	OK	rules.js:3582-3590 (misfire común; tabla mostrada antes con ackD)	
+core6-028	OK	rules.js:866 (total = ceil(TABLE_W/12)); Core p.268	
+core6-029	OK	rules.js:871-876 (≤8" cuenta 1, ≤12" 2, >12" 3; tamaño mínimo 2" y máx. TERR_MAX)	
+core6-030	PARCIAL	rules.js:852-880 (genTerrain: restricciones de 12" al centro, entre elementos del rival y 3" entre sí SÍ aplicadas; la elección y alternancia entre jugadores es de mesa y no se modela: el motor genera los elementos). Recomendación del libro («recommended way»), no regla obligatoria	
+core6-031	OK	sondeo: colina sin marcar y kind sin categoría se mueven como terreno abierto (rules.js:9584 diffFrac solo forest/swamp/diff/danger)	
+core6-032	OK	sondeo con el arnés (bosque: 4" refused "Excede 3\"" con M4; 3" ok); pantano y valla baja igual; rules.js:2411 mvOf + previewMove	
+core6-033	OK	rules.js:5391-5393 (2D6 conservando el MENOR si chargeTerr); pathInForest rules.js:2233 (trayectoria entre centros: límite conocido de huella, nota en VERIFICACION v882)	
+core6-034	DEFECTO	rules.js:9627-9631: la Alterada al acabar el movimiento solo contaba bosque/pantano; terreno difícil/peligroso de otro tipo (colina peligrosa del escenario, vórtices) no la causaba hasta el combate; corregido; test 238 v883-terreno-peligroso-no-bosque-alterada-al-acabar	
+core6-035	OK	rules.js:9663-9672 (dangerTest: un D6 por modelo y elemento, 1 pierde una Herida; Terreno peligroso también cuenta -1 M por sondeo)	
+core6-036	OK	rules.js:9584-9588 (diffFrac incluye t.danger: peligroso = difícil para combate)	
+core6-037	OK	rules.js:9666 (for f of dang: un test por elemento distinto)	
+core6-038	OK	sondeo: ruina/edificio e impasable → «Camino bloqueado: Terreno impasable»; rules.js:2234-2260 hitsRuin	
+core6-039	OK	rules.js:5581-5582 (alignFail/impassable: carga desordenada, Desorganizada si queda hueco)	
+core6-040	OK	sondeo: valla baja (kind wall) quita 1" de M (4" refused, 3" ok); rules.js:2233	
+core6-041	OK	rules.js:9591-9593 (straddlesLow → Alterada en combate)	
+core6-042	OK	rules.js:5540 (chargeObsK: muro bajo en contacto de la fila frontal; sin Volar → carga desordenada rules.js:5539)	
+core6-043	OK	sondeo: muro alto → «Camino bloqueado: Terreno impasable»; rules.js:2260 hitsRuin (t.high)	
+core6-044	OK	rules.js:9584-9588 + 9616-9650 (bosque = difícil; pantano peligroso; impasable por kind/imp)	
+core6-045	OK	tests/207 (huella real) + rules.js:3432 (bosque condicional en LDV); FAQ Core Woodland Boundaries: cobertura parcial con ≤mitad dentro (rules.js:3930)	
+core6-046	OK	rules.js:3432 (cond: bosque entre dos modelos fuera de él → solo LDV sin cruzarlo)	
+core6-047	OK	sondeo: colina se cruza como terreno abierto	
+core6-048	OK	rules.js:4348-4349 (hillRank: unidad entera sobre colina +1 fila de disparo; FAQ Core p.10)	
+core6-049	OK	rules.js:3405-3412 (high = A o B enteras sobre colina: solo bloquean las unidades en colina)	
+core6-050	OK	rules.js:3432 (cond: colina entre ambos y ninguno sobre ella)	
+core6-051	OK	rules.js:1367,1531 (kind deco ignorado en colocación/movimiento); hitsRuin no incluye deco	
+core6-052	NA	Permisivo («may obscure»); el motor no genera decoración que bloquee la LDV (solo la fija de escenarios)	
+core6-053	NA	Acuerdo previo de mesa; el motor fija la categoría por kind (forest difícil, swamp peligroso, ruin impasable, hill abierta)	
+core6-054	OK	rules.js:1509 (un solo rasgo especial: !s.terrain.some(special)); sigue las reglas del elemento	
+core6-055	OK	rules.js:802-803 (SFEAT en el centro de la mesa, a 0" del centro ≤12")	
+core6-056	OK	rules.js:3044-3053 (herdCtl: a ≤6", US≥5, no huyendo, el más cercano, empate enemigo = disputado)	
+core6-057	OK	rules.js:2208-2216 (garrisonOpts: ocupación al alcanzar el edificio); rules.js:5003 (no carga), 3402 (is360), 3930 (cobertura 2), enterBuilding rules.js:2218 (mediciones desde el edificio)	
+core6-058	OK	rules.js:2208-2216 (una sola unidad: !s.units.some(o.garrison===b.id)); salir: rules.js:10412 y 8358 (seguimiento/persecución)	
+core6-059	OK	rules.js:2419 (mrOf: controlador de herd/monolith +1 Resistencia a la Magia, no acumulable)	
+core6-060	OK	rules.js:6353,6365 (featCtl(s,"monolith")===u: repite un 1 natural de un dado del lanzamiento)	
+core6-061	OK	rules.js:900 (objsAt end: +50 PV al controlador del monolito)	
+core6-062	OK	rules.js:4776 (Pánico repetido del controlador), 8991 (Reagrupar repetido de todo el ejército), 6847 (Odio a todos)	
+core6-063	OK	rules.js:900 (+50 PV monumento)	
+core6-064	OK	rules.js:2205-2216 (bldOcc/bldCap/bldFoot: infantería US≤20 o personaje de cualquier tipo en ruinas oscuras; controla quien ocupa: rules.js:901)	
+core6-065	OK	rules.js:5145-5155 (darkAura -1 Ld al Miedo/Terror; darkImm inmune si no causa Miedo ni Terror)	
+core6-066	OK	rules.js:5009,5540 (se carga al elemento, defendido; sin flancos: Edificios Core p.273-276, rules.js:2202)	
+core6-067	OK	rules.js:4837 (huye sin moverse), 8319 (nunca Cede terreno ni Retrocede en buen orden), 8329 (Rompe → bldTrapped destruida)	
+core6-068	OK	rules.js:3847-3849 + bldTplHits rules.js:3789 (5+ bajo plantilla); rules.js:4201-4207 (¡Incoming!: D3 F4 FP-1, la bala se detiene)	
+core6-069	OK	rules.js:901,9471 (+100 PV al controlar)	
+core6-070	OK	rules.js:2205-2216 (torre: US≤10 e infantería/personaje de infantería)	
+core6-071	OK	rules.js:5009 (solo infantería o Fly(X) cargan la torre), 6645 (bldFight: ambas en formación de Escaramuza y solo cinco modelos en la fila de combate)	
+core6-072	OK	rules.js:3427 (skipUnits: A.garrison o B en torre)	
+core6-073	OK	rules.js:4837,4201,3789,901 (Duck & Cover, Incoming, Huddled, +100 PV)	
+core6-074	OK	data.js:5112 («El ejército supera el límite») + sondeo armyIssues	
+core6-075	OK	data.js:5076-5084 (troops: sin personajes/enjambres/bestias de guerra/máquinas) + sondeo: «Mínimo 3 unidades de tropa»	
+core6-076	OK	data.js:5154-5160 + sondeo: «Necesitas un General»	
+core6-077	NA	Documento de mesa (lista de muster); el constructor de ejércitos la sustituye	
+core6-078	OK	data.js:3720-3740 (INF: Ejército Grande y Ejércitos de Infamia como listas)	
+core6-079	OK	data.js:5174-5179 (Básicas ≥25 %, Personajes ≤50 %, Especiales ≤50 %, Raras ≤25 %, Mercenarios ≤20 %)	
+core6-080	OK	data.js:5084-5095 (min/max por unidad, per1k)	
+core6-081	OK	sondeo: dos Harald → «personaje único (solo uno por ejército)»	
+core6-082	OK	rules.js:1650-1659 (mercenarios: D6, 1 → tabla)	
+core6-083	OK	rules.js:1656-1657 (Noche pesada: Estupidez; si ya la tiene, stupidPlus +1)	
+core6-084	OK	rules.js:2411 (mvOf −1), 6595 (I −1, mín. 1)	
+core6-085	OK	rules.js:1658,8618-8628 (Emboscadores y reserva; con Emboscadores previos solo llega en turno 2 con 6 natural: lateAmb)	
+core6-086	OK	rules.js:2331 (apathy: Ld −1, mín. 2)	
+core6-087	OK	data.js:4907-4917 (un contingente, % de aliados, mínimo)	
+core6-088	OK	rules.js:9545 (personajes solo con su contingente), 4742-4747 (Presencia/Mantened solo dentro de la fuerza)	
+core6-089	OK	rules.js:4735-4737 (uneasy/suspicious: Levas, no «amigo» para hechizos, Sospechoso −1 Ld a 6": rules.js:2329)	
+core6-090	OK	rules.js:1670-1672, data.js:5096-5103 (hasta dos destacamentos, ≤mitad, sin mando)	
+core6-091	OK	rules.js:2150-2180 y 10479 (despliegue a ≤3", van a reserva juntos)	
+core6-092	OK	rules.js:2283 (Ld regimental a ≤3" si no huye, o el propio si es mayor)	
+core6-093	OK	rules.js:596 (regPsy: Frenesí, Odio, Inmune a psicología, Tozudez a ≤3")	
+core6-094	OK	rules.js:5374-5376 (declarar carga contra regimental que no huye; destacamentos a ≤3", no trabados ni huyendo, una por turno suppK)	
+core6-095	OK	rules.js:5378-5380 (Fuego de apoyo = Defensa de carga, shootCheck standShoot; si no puede, no hace otra acción)	
+core6-096	OK	rules.js:5381 (suppCharge) y su resolución en fase de cargas	
+core6-097	OK	rules.js:1433-1480 (createGame: tsize/TABLE_W×TABLE_H, mesa 72×48 estándar; tamaños mínimos por puntos en el setup)	
+core6-098	OK	rules.js:1901-1903 (despliegue alterno; máquinas a la vez; personajes al final a la vez)	
+core6-099	OK	rules.js:1790-1802 (reservas), 8618-8628 (llegada); inmóviles tocan el borde; personajes entran solos o con unidad con una tirada	
+core6-100	OK	rules.js:1170-1180 (preStep: ganador de la tirada elige primer turno)	
+core6-101	OK	rules.js:9205-9210 (seis rondas; aleatoria desde la ronda 5: D6+ronda≥10)	
+core6-102	OK	rules.js:9496 (rendirse: victoria del rival con todos los PV)	
+core6-103	NA	Límite de tiempo de mesa; el motor no tiene reloj de partida	
+core6-104	DEFECTO	rules.js:9445-9452: el resultado usaba siempre la tabla de torneo del Matched Play Guide; el Core manda ≥100 PV más = victoria, el doble = aplastante, otro = empate. Corregido: createGame(comp) → s.cmp; resultLabel Core en juego abierto y tabla de torneo en composiciones de juego equilibrado/Battle March; test 238 v883-resultado-core-100-pv-y-doble	
+core6-105	OK	rules.js:9317-9331 (unitScore: destruida/huida de la mesa 100 %, huyendo 50 % redondeo arriba, ≤25 % de FU (o Heridas) 50 %: FAQ Core p.286 cambia el 25 % del Core a 50 %)	
+core6-106	OK	rules.js:9420 (General muerto, fuera o huyendo +100: genVP)	
+core6-107	OK	rules.js:9431-9434 (+50 por estandarte capturado; +50 por Portaestandarte de batalla muerto/huyendo)	
+core6-108	OK	rules.js:889-905 (objsAt: objetivos de escenario y de rasgo especial puntúan al final/turno)	
+core6-109	OK	rules.js:690-720 (SCENARIOS: Campo de batalla, Reliquia, etc. con despliegue propio); selección en setup	
+core6-110	DEFECTO	rules.js:9214-9225 y 9495: el ejército roto daba +500 PV inventados y, si se rompían los dos, tope «Victoria ajustada»; Core p.290: el no roto logra victoria aplastante; si ambos, Puntos de Victoria. Corregido; test 238 v883-punto-ruptura-victoria-aplastante	
+core_7-004	OK	rules.js:180 SCENARIOS.gisoreux zonas 0-24/48-72	leido texto Core y codigo
+core_7-005	OK	rules.js:ZONE_CHOICE+alt	leido texto Core y codigo
+core_7-006	OK	rules.js:1037-1072 alt	leido texto Core y codigo
+core_7-007	OK	rules.js:983 RO.gisoreux=[1,0]; firstRoll rules.js:1153-1170 (+1 a quien acabo antes, sin eleccion)	leido texto Core y codigo
+core_7-008	OK	rules.js:693 gend random	leido texto Core y codigo
+core_7-009	OK	rules.js:966,4895,4925,8332 (s.block long; salvo flyer/ethereal)	leido texto Core y codigo
+core_7-010	NA	-	Sin mecanica (ambientacion/sugerencia)
+core_7-011	NA	-	Sin mecanica (ambientacion/sugerencia)
+core_7-012	NA	-	Sin mecanica (ambientacion/sugerencia)
+core_7-013	NA	-	Sin mecanica (ambientacion/sugerencia)
+core_7-014	PARCIAL	heredada: rules.js:SCENARIOS.tower (feat special+core+monolith, featPick) y createGame (se	Texto fuente leido; codigo NO re-leido en este tramo (solo ancla heredada); sin discrepancia vista
+core_7-015	PARCIAL	heredada: rules.js:1044 ZONE_CHOICE (tower), 1073, 1037-1072	Texto fuente leido; codigo NO re-leido en este tramo (solo ancla heredada); sin discrepancia vista
+core_7-016	OK	rules.js:983 RO.tower; firstRoll 1153-1170	leido texto Core y codigo
+core_7-017	PARCIAL	heredada: main.js:430 (selector sGend); rules.js:652, 5641-5650; rules.js:7 MAX_TURNS=6	Texto fuente leido; codigo NO re-leido en este tramo (solo ancla heredada); sin discrepancia vista
+core_7-018	NA	-	Sin mecanica (ambientacion/sugerencia)
+core_7-019	OK	rules.js:694 obj end 200 feat; rules.js:903	leido texto Core y codigo
+core_7-020	OK	rules.js:694,903 (+200 mas bonus normal del rasgo)	leido texto Core y codigo
+core_7-021	NA	-	Sin mecanica (ambientacion/sugerencia)
+core_7-022	NA	-	Sin mecanica (ambientacion/sugerencia)
+core_7-023	OK	main.js:713 TREE	leido texto Core y codigo
+core_7-024	OK	main.js:713 TREE	leido texto Core y codigo
+core_7-025	OK	main.js:713-714,840	leido texto Core y codigo
+core_7-026	NA	-	Sin mecanica (ambientacion/sugerencia)
+core_7-027	PARCIAL	heredada: main.js campaignMenu: selector 1/2/3 vueltas (tow_lr) y cLeague	Texto fuente leido; codigo NO re-leido en este tramo (solo ancla heredada); sin discrepancia vista
+core_7-028	OK	main.js:841-842 (CV 3, V 2, D 1)	leido texto Core y codigo
+core_7-029	NA	-	Sin mecanica (ambientacion/sugerencia)
+core_7-030	NA	-	Sin mecanica (ambientacion/sugerencia)
+core_7-031	NA	-	Sin mecanica (ambientacion/sugerencia)
+core_7-032	NA	-	Sin mecanica (ambientacion/sugerencia)
+core_7-033	NA	-	Sin mecanica (ambientacion/sugerencia)
+core_7-034	NA	-	Sin mecanica (ambientacion/sugerencia)
+core_7-035	PARCIAL	heredada: rules.js:createGame sec riches (L.rich), endPlayerTurn (no puntua por turno) y f	Texto fuente leido; codigo NO re-leido en este tramo (solo ancla heredada); sin discrepancia vista
+core_7-036	PARCIAL	heredada: rules.js:finish() bloque sec dom (cuenta unidades, s.domQ, victoria por mas cuar	Texto fuente leido; codigo NO re-leido en este tramo (solo ancla heredada); sin discrepancia vista
+core_7-037	PARCIAL	heredada: rules.js:682 (sec 'feat'), rules.js:5850-5851, 5342-5349	Texto fuente leido; codigo NO re-leido en este tramo (solo ancla heredada); sin discrepancia vista
+core_7-038	NA	-	Sin mecanica (ambientacion/sugerencia)
+core_7-039	NA	-	Sin mecanica (ambientacion/sugerencia)
+core_7-040	NA	-	Sin mecanica (ambientacion/sugerencia)
+core_7-041	OK	rules.js:1792 stirInit	leido texto Core y codigo
+core_7-042	OK	rules.js:1792-1830 stirInit/stirPick/stirAdvance	leido texto Core y codigo
+core_7-043	OK	rules.js:983 RO.surprise	leido texto Core y codigo
+core_7-044	PARCIAL	heredada: rules.js:SCENARIOS.surprise turns:6	Texto fuente leido; codigo NO re-leido en este tramo (solo ancla heredada); sin discrepancia vista
+core_7-045	OK	rules.js:5252 chequeo Liderazgo ronda 1	leido texto Core y codigo
+core_7-046	DEFECTO	rules.js:1870 stirEntryPos + 10380 (D3 ahora con popup previo rzD3 stirEntryPos:1)	D3 de zona de reserva era rnd() silencioso: ahora rzD3 con aviso previo (corregido)
+core_7-047	NA	-	Sin mecanica (ambientacion/sugerencia)
+core_7-048	OK	rules.js:3886 linkedArmy (cas 1-3 / 4+, D3|D6, minimos FU 5|10, Ld-1)	leido texto Core y codigo
+core_7-049	OK	rules.js:3886 linkedArmy (dead 1-2 / 3+, mitad redondeo arriba)	leido texto Core y codigo
+core_7-050	PARCIAL	heredada: rules.js:SCENARIOS.monolith (feat core monolith + colina 14")	Texto fuente leido; codigo NO re-leido en este tramo (solo ancla heredada); sin discrepancia vista
+core_7-051	PARCIAL	heredada: rules.js:ZONE_CHOICE.monolith + alt deployment	Texto fuente leido; codigo NO re-leido en este tramo (solo ancla heredada); sin discrepancia vista
+core_7-052	OK	rules.js:983 RO.monolith + gend	leido texto Core y codigo
+core_7-053	OK	rules.js:703 obj end 200 feat	leido texto Core y codigo
+core_7-054	NA	-	Sin mecanica (ambientacion/sugerencia)
+core_7-055	OK	main.js:699-700 + rules.js:3886 (perdedor lista original, ganador tira)	leido texto Core y codigo
+core_7-056	OK	rules.js:3886 (stage 3: cas 1-2, dead 1)	leido texto Core y codigo
+core_7-057	PARCIAL	heredada: rules.js:SCENARIOS.laststand (feat monolith/monumento + colina 14")	Texto fuente leido; codigo NO re-leido en este tramo (solo ancla heredada); sin discrepancia vista
+core_7-060	OK	rules.js:9497-9500 (victoria por duracion del defensor)	leido texto Core y codigo
+core_8-011	OK	data.js:2421 dk_gateway cv9 r12 (FAQ 9+)	VL/alcance/tipo/cifras leidos contra texto
+core_8-012	OK	data.js:2422 dk_phantasm cv9 r12; rules.js:6283	VL/alcance/tipo/cifras leidos contra texto
+core_8-013	OK	data.js:2423 dk_battle_lust cv9 12"; rules.js:6031	VL/alcance/tipo/cifras leidos contra texto
+core_8-015	OK	data.js:2351 storm_call cv7 r12; rules.js:6591 (-1 I), mvOf 2411	VL/alcance/tipo/cifras leidos contra texto
+core_8-016	OK	data.js:2352 flaming_sword cv7 (FAQ) D6+1 F3	VL/alcance/tipo/cifras leidos contra texto
+core_8-017	OK	data.js:2353 plague_rust cv9 r21 engagedOk; rules.js:2392	VL/alcance/tipo/cifras leidos contra texto
+core_8-018	PARCIAL	data.js:2368 elem_spirit cv9 r15 D3+3 F4 AP1	VL y cifras coinciden; mecanica de efecto (plantilla/aura/dados) solo comprobada por existencia de ancla, no re-leida
+core_8-019	OK	data.js:2354 earthen_ramparts cv9 r15; rules.js:3173,4994,5431	VL/alcance/tipo/cifras leidos contra texto
+core_8-020	OK	data.js:2356 wind_blast cv8 r15 D3+3 F5 AP1 push	VL/alcance/tipo/cifras leidos contra texto
+core_8-021	OK	data.js:2355 mystic_path cv10 r9 12"/6"	VL/alcance/tipo/cifras leidos contra texto
+core_8-022	OK	data.js:2405 drain_magic cv9 +2; rules.js:6297 drainPen (24")	VL/alcance/tipo/cifras leidos contra texto
+core_8-023	OK	data.js:2406 walk_worlds cv10; rules.js:3093	VL/alcance/tipo/cifras leidos contra texto
+core_8-024	PARCIAL	data.js:2407 fiery_conv cv10 r18 blast5 F4 AP2	VL y cifras coinciden; mecanica de efecto (plantilla/aura/dados) solo comprobada por existencia de ancla, no re-leida
+core_8-029	OK	data.js:2411 shield_saph cv8 r18; rules.js:6265	VL/alcance/tipo/cifras leidos contra texto
+core_8-031	OK	data.js:2373 mind_razor cv7 r15	VL/alcance/tipo/cifras leidos contra texto
+core_8-032	OK	data.js:2369 shim_dragon cv8 r12	VL/alcance/tipo/cifras leidos contra texto
+core_8-033	OK	data.js:2370 crystal_col cv10 r9 5"	VL/alcance/tipo/cifras leidos contra texto
+core_8-034	OK	data.js:2371 confound cv8 r9 permanece	VL/alcance/tipo/cifras leidos contra texto
+core_8-035	PARCIAL	data.js:2357 doppelganger cv9 2D6; rules.js:5993	VL y cifras coinciden; mecanica de efecto (plantilla/aura/dados) solo comprobada por existencia de ancla, no re-leida
+core_8-036	OK	data.js:2416 miasmic_mirage cv10 r15; rules.js:3173,4993	VL/alcance/tipo/cifras leidos contra texto
+core_8-038	OK	data.js:2384 deathly_cabal cv8	VL/alcance/tipo/cifras leidos contra texto
+core_8-039	PARCIAL	data.js:2384 (Miedo/Terror) - efecto no re-leido	VL y cifras coinciden; mecanica de efecto (plantilla/aura/dados) solo comprobada por existencia de ancla, no re-leida
+core_8-041	OK	data.js:2386 spirit_vortex cv10 r12 5"	VL/alcance/tipo/cifras leidos contra texto
+core_8-042	OK	data.js:2387 curse_years cv9 r15; rules.js:2838	VL/alcance/tipo/cifras leidos contra texto
+core_8-043	OK	data.js:2388 spectral_steed cv9 r12	VL/alcance/tipo/cifras leidos contra texto
+core_8-045	PARCIAL	data.js:2310 fist_gork cv8 blast5; rules.js:3864	VL y cifras coinciden; mecanica de efecto (plantilla/aura/dados) solo comprobada por existencia de ancla, no re-leida
+core_8-047	PARCIAL	data.js:2315 hand_gork cv7 r18 2D6	VL y cifras coinciden; mecanica de efecto (plantilla/aura/dados) solo comprobada por existencia de ancla, no re-leida
+core_8-049	PARCIAL	data.js:2313 evil_sun cv9	VL y cifras coinciden; mecanica de efecto (plantilla/aura/dados) solo comprobada por existencia de ancla, no re-leida
+core_8-050	PARCIAL	data.js:2314 ere_we_go cv8 +3 +D3	VL y cifras coinciden; mecanica de efecto (plantilla/aura/dados) solo comprobada por existencia de ancla, no re-leida
+core_8-051	PARCIAL	data.js:2316 foot_gork cv8 r15 2D6 D3+3 F5 AP1	VL y cifras coinciden; mecanica de efecto (plantilla/aura/dados) solo comprobada por existencia de ancla, no re-leida

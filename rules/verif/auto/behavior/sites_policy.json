@@ -120,7 +120,12 @@
   "firstRoll:1": "ventana propia firstRollAck (v843q: por qué, tabla y modificadores)",
   "firstRoll:2": "ventana propia firstRollAck (v843q)",
   "rollOff:1": "v843u: tirada enfrentada con ventana propia (para qué sirve, quién tira, qué gana el ganador; resultado en la misma ventana) en rollOffAck",
-  "rollOff:2": "v843u: segundo dado de la misma tirada enfrentada (ventana única en rollOffAck)"
+  "rollOff:2": "v843u: segundo dado de la misma tirada enfrentada (ventana única en rollOffAck)",
+  "gazeRoll:4": "repetición de la Mirada de los Dioses por la recompensa de victoria: el popup «Recompensa de victoria» (¿repites?) precede a la tirada",
+  "gazeRoll:5": "repetición única de la Mirada de los Dioses del General en Hordas del Caos (¡Por los Dioses Oscuros!, AJ La Marcha del Caos): el popup «¡Por los Dioses Oscuros!» (¿repites?) precede a la tirada",
+  "fastWater:1": "chequeo de Fuerza del agua rápida: el aviso informativo «Agua rápida» (con la regla y el umbral) precede a la tirada",
+  "fastWater:2": "D3 de arrastre del agua rápida: se avisa en el mismo aviso «Agua rápida» que el chequeo de Fuerza",
+  "roadMarch:1": "D3 del Camino bien mantenido: el aviso informativo «Camino bien mantenido» precede a la tirada"
  },
  "idN": {},
  "lab": {
@@ -332,7 +337,8 @@
   "apply0:24": "Marcha (Veterano): repite el chequeo de Liderazgo fallado; el nuevo 2D6 sustituye al primero.",
   "apply0:27": "Ojo del Dragón / Maw Rúnico: 1D6 contra el umbral del objeto (4+ por defecto). Con el umbral o más el lanzador debe elegir otro objetivo; con menos puede lanzarlo.",
   "resolveShot0:35": "Campeones de Chrace: una vez por turno repite el D6 de ¡Cuidado, señor! (resolveShot0:33) si ha salido 1 y el impacto iba a recaer en el personaje.",
-  "applySpell0:38": "«los efectos de cualquier otro Maleficio lanzado antes sobre la unidad objetivo expiran de inmediato» (antes solo Luna Mala)"
+  "applySpell0:38": "«los efectos de cualquier otro Maleficio lanzado antes sobre la unidad objetivo expiran de inmediato» (antes solo Luna Mala)",
+  "tplPlan:2": "Dado de dispersión de la plantilla del hechizo (Core p.95): 1-2 «¡Impacto!»: la plantilla no se mueve; 3-6 «Flecha»: se desvía en dirección al azar la distancia del D3+1\" siguiente."
  },
  "fnN": {},
  "noThr": [
@@ -692,6 +698,32 @@
     [
      "> I o un 6",
      "1D3 impactos del hechizo"
+    ]
+   ]
+  ],
+  "tplPlan:2": [
+   "Dado de dispersión de la plantilla del hechizo",
+   [
+    [
+     "1-2",
+     "¡Impacto!: la plantilla no se mueve"
+    ],
+    [
+     "3-6",
+     "Flecha: se desvía D3+1 pulgadas en dirección al azar"
+    ]
+   ]
+  ],
+  "createGame:20": [
+   "Corriente del agua rápida",
+   [
+    [
+     "1-3",
+     "La corriente fluye en el primer sentido del río"
+    ],
+    [
+     "4-6",
+     "La corriente fluye en el sentido contrario"
     ]
    ]
   ]

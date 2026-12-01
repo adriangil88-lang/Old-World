@@ -37,7 +37,7 @@ Comparación: v716 Core+FAQ 61,3 % exacto / 75,0 % ponderado (sin libros); antes
 
 Lo que queda (174 PARCIAL + 33 AUSENTE), por causa:
 - Sin texto fuente en rules/new: Chaos Cults (R04, R09, R10, R40, R41), Peregrinos (F24), Giant Slayers (Q04), perfil del Comandante Ingeniero (Q14), Banner of the King, Timmm-berrr, Aura/Escudo de la Dama, perfil de Razorgors, lista de mercenarios de varios libros, Aspirante montado (Ravening Hordes).
-- Límites del modelo del motor (bloques, sin modelos individuales ni perfil separado jinete/montura/dotación): posiciones de personajes en la unidad, coherencia de escaramuzadores, plantillas por modelo, Golpear primero solo del jinete, WS/I de la dotación, Howdah.
+- Límites del modelo del motor (v866a): las posiciones de personajes en la unidad ya son exactas (rejilla real: delante/flanco/retaguardia, tests 221); jinete/montura ya tienen perfiles de ataque propios (mountAtk, slots; test 222). Siguen sin dato: T/H/Ld propios de monturas ordinarias (el libro da perfil combinado), coherencia de escaramuzadores, Howdah.
 - Pendientes de implementación: recompensas entre batallas enlazadas Dawn (059, 071, 072, 081, 082), Leonen/Hollum prev, tesoros Dawn 113-125, editor de la segunda lista defensora, multijugador.
 
 ### Verificación ciega v732 (muestra de 1.000 filas OK, 20 lectores independientes)

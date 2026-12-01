@@ -1,0 +1,60 @@
+id	mi_veredicto	evidencia	nota
+C5-086	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-086)	sin cambios; ancla heredada reconfirmada por lectura
+C5-087	OK	rules.js:3404 region de golpes y mountAtk	
+C5-089	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-089)	sin cambios; ancla heredada reconfirmada por lectura
+C5-090	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-090)	sin cambios; ancla heredada reconfirmada por lectura
+C5-092	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-092)	sin cambios; ancla heredada reconfirmada por lectura
+C5-093	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-093)	sin cambios; ancla heredada reconfirmada por lectura
+C5-094	OK	rules.js:8461 movePursuer0 (Evade con popups evd/evp), rules.js:3486 isLone (infanteria/caballeria monstruosa tambien)	CORREGIDO v884: antes Evade automatico sin popup y el principe demoniaco no era Solitario
+C5-096	OK	rules.js:9529 joinCheck; autoJoin en despliegue	
+C5-097	OK	rules.js:9529 joinCheck + accion join (rules.js:10423 area de movimiento)	CORREGIDO v884: unirse inicia Movimientos restantes (movesBegun); test 239
+C5-098	OK	rules.js:9529 joinCheck; doLeave 9719 exige unidad sin mover	unidad no mueve tras unirse
+C5-099	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-099)	sin cambios; ancla heredada reconfirmada por lectura
+C5-100	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-100)	sin cambios; ancla heredada reconfirmada por lectura
+C5-101	OK	rules.js doJoin copia hechizos/maleficios no propios del personaje a la unidad (sk de SPELLS, excl. WF_FX); fx() hereda del anfitrion	CORREGIDO v884: faltaba la transferencia inversa personaje->unidad
+C5-102	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-102)	sin cambios; ancla heredada reconfirmada por lectura
+C5-103	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-103)	sin cambios; ancla heredada reconfirmada por lectura
+C5-104	OK	rules.js frontLayout/bodyPlan/charGeom (v866a)	antes NA; el motor ya modela ranuras
+C5-105	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-105)	sin cambios; ancla heredada reconfirmada por lectura
+C5-106	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-106)	sin cambios; ancla heredada reconfirmada por lectura
+C5-107	OK	rules.js:3404 losBlockers/losEval: la unidad anfitriona no tapa la LdV a su propio personaje de frente; si desde el flanco	CORREGIDO v884
+C5-108	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-108)	sin cambios; ancla heredada reconfirmada por lectura
+C5-109	PARCIAL	rules.js frontLayout/rearChars/charContact	Personaje fuera de la fila de combate: sin contacto real pierde ataques; no hay popup/mover por filas ni volver a posicion. Mecanica no modelada exacta
+C5-110	OK	rules.js:3522 pickWpnAsk usado en case shoot y en disparo de personajes unidos	CORREGIDO v884: eleccion de arma de proyectil ahora por popup
+C5-111	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-111)	sin cambios; ancla heredada reconfirmada por lectura
+C5-112	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-112)	sin cambios; ancla heredada reconfirmada por lectura
+C5-114	PARCIAL	rules.js frontLayout/charContact	Ver C5-109 (mover por las filas no modelado)
+C5-115	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-115)	sin cambios; ancla heredada reconfirmada por lectura
+C5-116	OK	rules.js:9700 expelExtraChars	
+C5-117	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-117)	sin cambios; ancla heredada reconfirmada por lectura
+C5-119	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-119)	sin cambios; ancla heredada reconfirmada por lectura
+C5-120	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-120)	sin cambios; ancla heredada reconfirmada por lectura
+C5-121	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-121)	sin cambios; ancla heredada reconfirmada por lectura
+C5-125	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-125)	sin cambios; ancla heredada reconfirmada por lectura
+C5-126	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-126)	sin cambios; ancla heredada reconfirmada por lectura
+C5-128	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-128)	sin cambios; ancla heredada reconfirmada por lectura
+C5-129	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-129)	sin cambios; ancla heredada reconfirmada por lectura
+C5-130	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-130)	sin cambios; ancla heredada reconfirmada por lectura
+C5-131	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-131)	sin cambios; ancla heredada reconfirmada por lectura
+C5-132	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-132)	sin cambios; ancla heredada reconfirmada por lectura
+C5-133	PARCIAL	rules.js:7061 champView	Campeon con equipo distinto usa su arma, pero sin eleccion separada de arma propia (popup)
+C5-134	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-134)	sin cambios; ancla heredada reconfirmada por lectura
+C5-135	OK	rules.js:2852 calculo de salvacion (escudo perdido si arma adicional y no oneHand), rules.js:7358 popup oneHand (tambien con escudo)	CORREGIDO v884: escudo se usaba con arma adicional
+C5-137	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-137)	sin cambios; ancla heredada reconfirmada por lectura
+C5-138	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-138)	sin cambios; ancla heredada reconfirmada por lectura
+C5-139	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-139)	sin cambios; ancla heredada reconfirmada por lectura
+C5-141	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-141)	sin cambios; ancla heredada reconfirmada por lectura
+C5-142	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-142)	sin cambios; ancla heredada reconfirmada por lectura
+C5-143	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-143)	sin cambios; ancla heredada reconfirmada por lectura
+C5-144	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-144)	sin cambios; ancla heredada reconfirmada por lectura
+C5-145	OK	rules.js:3522 pickWpnAsk; main.js barra de colocacion «Elegir al disparar»	CORREGIDO v884
+C5-151	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-151)	sin cambios; ancla heredada reconfirmada por lectura
+C5-153	OK	data.js:4391 DEW opciones rc/rh/rb ms:true	CORREGIDO v884: Elfos Oscuros personajes sin Disparos multiples
+C5-154	OK	data.js:4391 DEW rb (brace) ms:true	antes NA; el personaje druchii si lleva repeater handbow/brace
+C5-155	OK	data.js perfiles arrojadizos con moveShoot	CORREGIDO v884: 5 perfiles sin Mover y disparar
+C5-156	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-156)	sin cambios; ancla heredada reconfirmada por lectura
+C5-157	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-157)	sin cambios; ancla heredada reconfirmada por lectura
+C5-160	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-160)	sin cambios; ancla heredada reconfirmada por lectura
+C5-161	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-161)	sin cambios; ancla heredada reconfirmada por lectura
+C5-162	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-162)	sin cambios; ancla heredada reconfirmada por lectura
+C5-163	OK	rules.js (lectura de codigo real en tramo 10; fn: C5-163)	sin cambios; ancla heredada reconfirmada por lectura

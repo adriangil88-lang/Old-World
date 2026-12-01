@@ -105,6 +105,7 @@ export let RULES = {
   imperviousDef: ['Defensa impenetrable','Los enemigos no obtienen puntos de resultado de combate por estar trabados en el flanco o la retaguardia de este modelo.'],
   lumberDest: ['Destrucción desmedida','No puede marchar. Antes de mover puedes tirar un D6 y sumarlo a su Movimiento; con un 1 natural se detiene y no mueve más este turno.'],
   grindWheels: ['Ruedas trituradoras','El Pisotón de este modelo tiene FP −2, salvo contra behemots.'],
+  swallowWhole: ['Tragar entero', 'En la subfase de Mando de su turno, si está trabado con una o más unidades de infantería regular o pesada, puede nominar una (la unidad hace un test de Iniciativa; si lo falla, un modelo suyo se retira como baja, sin salvaciones y sin importar sus Heridas) y recupera 1 Herida perdida por cada modelo así retirado (RH Ghorgon).'],
   primRoar: ['Rugido primigenio', 'Una vez por partida, en Mando, chequeo de Liderazgo: si lo pasa, los Hombres Lagarto amigos a 7" ganan Carga Furiosa este turno.'],
   commandVoice: ['Voz de mando', 'Su Mando es 3" mayor (12"; 15" si es el General).'],
   precisionStrikes: ['Ataques de precisión', 'Una unidad de Guardia del Mar unida a ella mejora +1 la Penetración de sus armas.'],
@@ -240,7 +241,7 @@ export let RULES = {
   feigned: ['Fuga fingida', 'Si huye (o dispara y huye) como reacción a una carga, se reagrupa automáticamente al final de su movimiento.'],
   loner: ['Solitario', 'No puede ser tu General; un personaje Solitario solo se une a unidades Solitarias y una unidad Solitaria no admite personajes sin la regla.'],
   mtCover: ['Moverse entre la maleza', 'Sin penalizador de Movimiento en terreno difícil/peligroso (Core) y repiten 1s en tiradas de Terreno Peligroso.'],
-  martial: ['Maestría marcial', 'La unidad puede dar ataques de apoyo también por los flancos y la retaguardia, además de por el frente.'],
+  martial: ['Maestría marcial', 'Durante la primera ronda de combate, la unidad gana un modificador de +1 a su Habilidad de Armas. Además puede dar ataques de apoyo por los flancos y la retaguardia, además de por el frente (FAQ 1.5.3, 7-jul-2026).'],
   fireFlee: ['Disparar y huir', 'Como reacción a la carga dispara (Defender y disparar) y huye; la tirada de huida usa dos D6 descartando el menor.'],
   flammable: ['Inflamable', 'No puede hacer salvaciones de Regeneración contra heridas de ataques flamígeros.'],
   indisHunger: ['Hambre indiscriminada', 'En la subfase de Mando, trabada: una unidad enemiga trabada hace un chequeo de Iniciativa; si falla pierde 1 Herida y la Bruja recupera 1.'],
@@ -362,7 +363,8 @@ export let RULES = {
   bloodFrenzy: ['Frenesí de sangre', 'Cuando la montura (no el jinete) causa una herida no salvada a un modelo enemigo, queda sujeta a Frenesí (aunque lo hubiera perdido); el jinete no gana +1 Ataque.'],
   dwarfCrafted: ['Hecho por enanos', 'Sin el −1 para impactar al aguantar y disparar contra una carga.'],
   itRun: ['Golpear y huir', 'Si gana una ronda de combate, puede retroceder en buen orden en lugar de seguir o perseguir.'],
-  dispersedFormation: ['Formación dispersa', 'En formación de escaramuza, cada modelo debe estar a 2" de otro de su unidad (en vez de 1").'],
+  dispersedFormation: ['Formación dispersa', 'En formación de escaramuza, cada modelo debe estar a 3" de otro de su unidad (en vez de 1"). A diferencia de la mayoría de los escaramuzadores NO tiene visión de 360°: solo el arco de visión frontal de 90° (FAQ 1.5.3).'],
+  arc90: ['Visión de 90°', 'A diferencia de la mayoría de los escaramuzadores, este modelo no tiene visión de 360°: solo el arco de visión de 90° de su frente (FAQ 1.5.3: Pegaso y Pegaso con barda).'],
   extendedFormation: ['Formación extendida', 'En formación de escaramuza, cada modelo debe estar a 3" de otro de su unidad (en vez de 1"). La unidad puede mantenerse compacta.'],
   forgefire: ['Fuego de forja', 'La unidad a la que se une gana Penetración de armadura (2) y Ataques flamígeros.'],
   deathblow: ['Último golpe', 'Cuando un modelo muere en combate, la unidad que lo mató sufre un impacto de F3, FP −1.'],
@@ -418,7 +420,7 @@ let W = {
 export let FIG_PROC = new Set(['arachnarok', 'spider_riders', 'squig_hoppers', 'bm_harpies', 'he_ship', 'he_merwyrm', 'we_pack_cats', 'we_pack_boars', 'we_pack_bears', 'we_pack_cats_sk', 'we_pack_boars_sk', 'we_pack_bears_sk', 'dm_bloodletters', 'vc_thrall', 'sk_greyseer', 'vc_vargheists', 'woc_skinwolves', 'he_ishaya', 'he_stormweaver', 'he_stormweaver_uni', 'de_dreadlord_chariot', 'de_master_chariot', 'de_beastmaster_chariot', 'de_dreadlord_manticore', 'de_beastmaster_manticore', , 'de_deathhag_cauldron', 'dm_herald_khorne_throne', 'dm_herald_slaanesh_exalted', 'de_sorceress_pegasus', 'de_supreme_pegasus', 'tk_necroserpent', 'he_woodsmen', 'br_elisse', 'dw_sapper', 'goods_cart', 'dw_cart', 'dw_cart_miner']);
 // Unidades sin malla del mod que usan figura procedural genérica (el resto usa miniatura original, propia o por alias)
 export let FIG_GENERIC = new Set([]);
-export let FIG_ALIAS = { we_singer_unicorn: 'we_weaver_unicorn', emp_hulric: 'emp_ulric', sk_doomflayer: 'sk_warpgrinder', vc_wightlord: 'vc_wightking', vc_wightlord_steed: 'vc_wightking_steed', tk_summoned: 'tk_warriors', dm_herald_slaanesh_w1: 'dm_herald_slaanesh', dm_herald_slaanesh_w2: 'dm_herald_slaanesh', dm_herald_slaanesh_steed_w1: 'dm_herald_slaanesh_steed', dm_herald_slaanesh_steed_w2: 'dm_herald_slaanesh_steed', ng_warboss: 'gob_warboss', ng_bigboss: 'gob_bigboss', gob_oddgit: 'gob_oddnob', ng_oddnob: 'gob_oddnob', ng_oddgit: 'gob_oddnob', dw_cart: 'dw_bolt', dw_cart_miner: 'dw_bolt', dw_hewer: 'dw_bolt', dw_doomseeker: 'dw_dslayer', lm_oldblood_carno: 'lm_stegadon', lm_scar_carno: 'lm_stegadon', vc_ghoulking: 'vc_varghulf', woc_spawn: 'dm_fiends', woc_hellcannon: 'cd_magma', dw_scoutgyro: 'dw_gyro', dw_royalwarriors: 'dw_longbeards', bm_warped: 'bm_gor', dm_hellflayer: 'dm_seekerchariot', dm_brimstone: 'dm_bluehorrors', de_witchelves: 'de_sisters', de_darkriders: 'he_reavers', de_medusa: 'de_sorceress', sk_warpfire: 'sk_ratlinggun', sk_windmortar: 'sk_plagueclaw', sk_plaguepriest_furnace: 'sk_greyseer_bell', vc_blackcoach: 'vc_corpsecart', vc_batswarm: 'vc_fellbats', vc_vargheists: 'vc_varghulf', vc_terrorgheist: 'vc_varghulf', ct_lanterns_amb: 'ct_lanterns', ct_sentinel_jade: 'ct_sentinel', ct_sentinel_obsidian: 'ct_sentinel', ct_sentinel_granite: 'ct_sentinel', ct_sentinel_warpstone: 'ct_sentinel', he_chieftain_chariot: 'he_lionchariot', he_korhil_chariot: 'he_lionchariot', he_garrison: 'he_noble', he_chieftain: 'he_noble', he_korhil: 'he_noble', he_warlions: 'we_pack_cats', he_lionguard: 'he_whitelions', he_woodsmen: 'he_whitelions', ct_miaoying_h: 'ct_gatemaster', orc_bigs: 'orc_boyz', orc_ogre_bulls: 'woc_ogres', orc_bonegrinder: 'orc_giant', black_chariot: 'orc_boar_chariot', br_brigands: 'br_men_at_arms', br_brigands_bb: 'br_bowmen', br_bombard: 'great_cannon', wolf_riders_amb: 'wolf_riders', orc_frenzy: 'orc_boyz', goblins_sk: 'goblins', night_goblins_net: 'night_goblins', boar_bigs: 'boar_boyz', br_bowmen_fire: 'br_bowmen', br_bowmen_stakes: 'br_bowmen', br_pilgrims_rel: 'br_pilgrims', tk_warriors_ph: 'tk_warriors', tk_guard_ph: 'tk_guard', tk_swarm_amb: 'tk_swarm', tk_stalkers_amb: 'tk_stalkers', we_shadowdancer_w: 'we_shadowdancer', tk_warriors_sp: 'tk_warriors', woc_warriors_hb: 'woc_warriors', woc_warriors_gw: 'woc_warriors', woc_marauders_gw: 'woc_marauders', dw_slayers_ahw: 'dw_slayers', he_skycutter_bt: 'he_skycutter', dw_runelord: 'dw_runesmith' };
+export let FIG_ALIAS = { orc_bully: 'orc_boyz', we_singer_unicorn: 'we_weaver_unicorn', emp_hulric: 'emp_ulric', sk_doomflayer: 'sk_warpgrinder', vc_wightlord: 'vc_wightking', vc_wightlord_steed: 'vc_wightking_steed', tk_summoned: 'tk_warriors', dm_herald_slaanesh_w1: 'dm_herald_slaanesh', dm_herald_slaanesh_w2: 'dm_herald_slaanesh', dm_herald_slaanesh_steed_w1: 'dm_herald_slaanesh_steed', dm_herald_slaanesh_steed_w2: 'dm_herald_slaanesh_steed', ng_warboss: 'gob_warboss', ng_bigboss: 'gob_bigboss', gob_oddgit: 'gob_oddnob', ng_oddnob: 'gob_oddnob', ng_oddgit: 'gob_oddnob', dw_cart: 'dw_bolt', dw_cart_miner: 'dw_bolt', dw_hewer: 'dw_bolt', dw_doomseeker: 'dw_dslayer', lm_oldblood_carno: 'lm_stegadon', lm_scar_carno: 'lm_stegadon', vc_ghoulking: 'vc_varghulf', woc_spawn: 'dm_fiends', woc_hellcannon: 'cd_magma', dw_scoutgyro: 'dw_gyro', dw_royalwarriors: 'dw_longbeards', bm_warped: 'bm_gor', dm_hellflayer: 'dm_seekerchariot', dm_brimstone: 'dm_bluehorrors', de_witchelves: 'de_sisters', de_darkriders: 'he_reavers', de_medusa: 'de_sorceress', sk_warpfire: 'sk_ratlinggun', sk_windmortar: 'sk_plagueclaw', sk_plaguepriest_furnace: 'sk_greyseer_bell', vc_blackcoach: 'vc_corpsecart', vc_batswarm: 'vc_fellbats', vc_vargheists: 'vc_varghulf', vc_terrorgheist: 'vc_varghulf', ct_lanterns_amb: 'ct_lanterns', ct_sentinel_jade: 'ct_sentinel', ct_sentinel_obsidian: 'ct_sentinel', ct_sentinel_granite: 'ct_sentinel', ct_sentinel_warpstone: 'ct_sentinel', he_chieftain_chariot: 'he_lionchariot', he_korhil_chariot: 'he_lionchariot', he_garrison: 'he_noble', he_chieftain: 'he_noble', he_korhil: 'he_noble', he_warlions: 'we_pack_cats', he_lionguard: 'he_whitelions', he_woodsmen: 'he_whitelions', ct_miaoying_h: 'ct_gatemaster', orc_bigs: 'orc_boyz', orc_ogre_bulls: 'woc_ogres', orc_bonegrinder: 'orc_giant', black_chariot: 'orc_boar_chariot', br_brigands: 'br_men_at_arms', br_brigands_bb: 'br_bowmen', br_bombard: 'great_cannon', wolf_riders_amb: 'wolf_riders', orc_frenzy: 'orc_boyz', goblins_sk: 'goblins', night_goblins_net: 'night_goblins', boar_bigs: 'boar_boyz', br_bowmen_fire: 'br_bowmen', br_bowmen_stakes: 'br_bowmen', br_pilgrims_rel: 'br_pilgrims', tk_warriors_ph: 'tk_warriors', tk_guard_ph: 'tk_guard', tk_swarm_amb: 'tk_swarm', tk_stalkers_amb: 'tk_stalkers', we_shadowdancer_w: 'we_shadowdancer', tk_warriors_sp: 'tk_warriors', woc_warriors_hb: 'woc_warriors', woc_warriors_gw: 'woc_warriors', woc_marauders_gw: 'woc_marauders', dw_slayers_ahw: 'dw_slayers', he_skycutter_bt: 'he_skycutter', dw_runelord: 'dw_runesmith' };
 // v835 Aguijón venenoso (rh.txt:6166-6168, 6210-6212, 6328-6330): «Combat, S, -, Poisoned Attacks, Strike First. Notes: In combat, this model may choose to make one of its attacks each turn with this weapon» → ranura opcional de un ataque por modelo, F del modelo, sin FP ni Perforante, sin el Golpe letal del modelo
 let STING = { per: 1, sf: true, poison: true, apA: 0, abX: 0, noKb: true, opt: 'sting', optName: 'el Aguijón venenoso', optTxt: 'F, envenenado, Golpea primero' };
 // v835 Oleada de veneno de la Arachnarok (rh.txt:1522-1528): «Combat, S, -2, Multiple Wounds (D6), Poisoned Attacks, Strike First; may choose to make one of its attacks each turn with this weapon»
@@ -814,7 +816,7 @@ export let UNITS = {
     M: 6, WS: 3, BS: 1, S: 5, T: 4, W: 3, I: 1, A: 3, Ld: 5, arm: 'light', avOpt: { hide: 1 }, melee: { ab: 1 }, regen: 5, sr: ['closeOrder', 'fear', 'flammable', 'magRes', 'regen', 'stupidity', 'trollVomit'], baseW: 40, baseD: 40,
     blurb: 'Trolls de piedra: piel acorazada (1), Resistencia mágica (−1), vómito.' }),
   black_chariot: u({ id: 'black_chariot', faction: 'orcs', name: 'Carro de Jabalíes de Orcos Negros', cat: 'cav', tt: 'heavyChar', comp: 'rare', ppm: 130, min: 1, max: 1, files: 1,
-    M: 7, WS: 4, BS: 3, S: 4, T: 5, W: 4, I: 3, A: 4, Ld: 8, Sv: 3, slots: [{ n: 2, ws: 4, I: 3 }, { n: 2, ws: 3, S: 3, apA: 0, abX: 0, I: 3 }], mountAtk: { a: 2, S: 3, ap: 0 }, impact: { n: 'D6+1', S: 5, ap: 2 },
+    M: 7, WS: 4, BS: 3, S: 4, T: 5, W: 4, I: 3, A: 4, Ld: 8, Sv: 3, slots: [{ n: 2, ws: 4, I: 3, fcN: 2 }, { n: 2, ws: 3, S: 3, apA: 0, abX: 0, I: 3, chS: 1, chAp: 1 }], fcCrew: 2, mountAtk: { a: 2, S: 3, ap: 0 }, impact: { n: 'D6+1', S: 5, ap: 2 },
     sr: ['chariot', 'choppas', 'closeOrder', 'firstCharge', 'furiousCharge', 'ignorePanic', 'impact', 'tusker'], baseW: 50, baseD: 100,
     blurb: 'Arcane Journal: carro pesado (3+) con dos Orcos Negros (HA4, F4) y dos jabalíes. Carga furiosa, Impactos D6+1.' }),
   orc_boar_chariot: u({ id: 'orc_boar_chariot', faction: 'orcs', name: 'Carro de Jabalíes Orco', cat: 'cav', tt: 'heavyChar', comp: 'special', ppm: 90, min: 1, max: 1, files: 1,
@@ -845,11 +847,11 @@ export let UNITS = {
     blurb: 'Dos garrapatos encadenados: ataques y movimiento aleatorios, impactos de carga D6 (FP −3), Golpe letal.' }),
   gob_kiknik: u({ id: 'gob_kiknik', faction: 'orcs', name: 'Kiknik Toofsnatcha', cat: 'char', tt: 'char', comp: 'char', ppm: 105, general: true, mount: true, unique: true, noItems: true,
     M: 9, WS: 5, BS: 3, S: 4, T: 4, W: 3, I: 5, A: 4, Ld: 8, arm: 'light', avOpt: { shield: 1, hide: 1 }, melee: { sb: 2, ap: 1, ab: 2, magical: true, name: 'Da Skull Smasha (martillo)' }, meleeChoice: { sb: 0, ap: 2, ab: 2, mw: 2, magical: true, name: 'Da Skull Smasha (pico)' } /* v835 aj_orcs2.txt:911-916 (martillo F+2 FP −1 Perforante (2); pico F FP −2 Perforante (2) Heridas múltiples (2); mágica) + FAQ RH p.35: se elige en cada paso 1.1 */, mountAtk: { a: 2, S: 4, ap: 0, ab: 1 },
-    sr: ['ambush', 'chariotRun', 'fastCav', 'fearElves', 'impetuous', 'itRun', 'magical', 'rally', 'swiftstride', 'trophyRack', 'warband'], baseW: 25, baseD: 50,
+    sr: ['ambush', 'chariotRun', 'fastCav', 'fearElves', 'impetuous', 'itRun', 'magical', 'rally', 'swiftstride', 'trophyRack', 'warband'], baseW: 25, baseD: 50, mountNoMag: true, hidOpts: [{ id: 'malt', label: 'Da Skull Smasha (pico)', cost: 0, patch: { useAlt: true } }], // v900 C7 (la elección del pico no tenía efecto: faltaba la opción oculta 'malt' que aplica el perfil alternativo); v900 C7 (aj_orcs2.txt:911-914): «Ataques mágicos» es solo del arma Da Skull Smasha (jinete), no de las garras de Chompa (mountNoMag: la montura no hereda «magical»)
     blurb: 'Jefe de Guerra goblin con nombre sobre el lobo Chompa: ¡Golpea y huye! (al ganar puede retirarse en buen orden), Todos sigilosos (0-1 Jinetes de Lobo Emboscadores gratis; +1 a su llegada), Emboscador, Rompecráneos (martillo F+2, FP −1, Perforante 2, mágico) y Percha de Trofeos (al cargar, Miedo y +1 a la resolución).' }),
   orc_ogdruz: u({ id: 'orc_ogdruz', faction: 'orcs', name: 'Ogdruz Swampdigga', cat: 'char', tt: 'char', comp: 'char', ppm: 195, general: true, unique: true, noItems: true,
     M: 4, WS: 4, BS: 2, S: 4, T: 5, W: 3, I: 4, A: 2, Ld: 8, Sv: 6, regen: 5, melee: { sb: 2, ap: 1, twoHands: true }, sr: ['choppas', 'flammable', 'ignoreGobPanic', 'magical', 'regen', 'syphon', 'trollCalla', 'warband'], baseW: 30, baseD: 30,
-    wizard: { level: 3, lore: 'troll' }, lores: ['elementalism', 'troll'],
+    wizard: { level: 3, lore: 'troll' }, lores: ['elementalism', 'troll'], lorefamInnate: true,
     blurb: 'Weirdnob con nombre (nivel 3, Elementalismo o Magia Troll): Llamador de Trolls (los Trolls a su alcance usan su Ld), +1 a lanzar junto a Trolls (FU 6+), Chal de piel de troll (Regeneración 5+).' }),
   troll_hag: u({ id: 'troll_hag', faction: 'orcs', name: 'Bruja Troll', cat: 'char', tt: 'behemoth', comp: 'rare', ppm: 235, ib: 50,
     M: 5, WS: 2, BS: 2, S: 6, T: 5, W: 6, I: 2, A: 3, Ld: 8, arm: 'heavy', regen: 5, stompN: 'D6', ranged: { range: 8, s: 3, ap: 2, shots: 1, breath: true, panicHit: true, sr: [] },
@@ -923,7 +925,7 @@ export let UNITS = {
   br_outcast3: u({ id: 'br_outcast3', faction: 'bret', name: 'Mago Proscrito (nivel 3)', cat: 'char', tt: 'char', comp: 'char', ppm: 105, ib: 75, list: 'exiles',
     M: 4, WS: 3, BS: 3, S: 3, T: 3, W: 2, I: 3, A: 1, Ld: 7, arm: 'none', sr: ['magical', 'magRes', 'untutored'], wizard: { level: 3, lore: 'battle' }, lores: ['battle', 'daemonology', 'dark', 'elementalism', 'illusion', 'necro'], baseW: 25, baseD: 25,
     blurb: 'Solo Exiliados: Mago Proscrito de nivel 3.' }),
-  br_yeoman_guard: u({ id: 'br_yeoman_guard', faction: 'bret', name: 'Guardia de Terratenientes', tt: 'regInf', comp: 'core', ppm: 5, min: 10, max: 40, files: 5, list: 'exiles',
+  br_yeoman_guard: u({ id: 'br_yeoman_guard', faction: 'bret', name: 'Guardia de Terratenientes', tt: 'regInf', comp: 'core', ppm: 5, min: 10, max: 40, files: 5, list: 'exiles', champ2I: 2,
     M: 4, WS: 3, BS: 3, S: 3, T: 3, I: 3, A: 1, Ld: 6, arm: 'light', avOpt: { shield: 1 }, melee: { thrust: true }, bnMax: 25, sr: ['closeOrder', 'horde', 'peasantry', 'shieldwall', 'veteran', 'warband'], baseW: 25, baseD: 25,
     blurb: 'Solo Exiliados: campesinos curtidos con lanzas y escudos (5+), Muro de escudos, Veteranos, Horda.' }),
   br_men_at_arms: u({ id: 'br_men_at_arms', faction: 'bret', name: 'Hombres de Armas', tt: 'regInf', comp: 'core', ppm: 4, min: 10, max: 40, files: 5,
@@ -1019,11 +1021,14 @@ export let UNITS = {
     M: 5, WS: 3, BS: 3, S: 3, T: 3, I: 3, A: 1, Ld: 5, champLd: 6, arm: 'none', ranged: W.shortbow, sr: ['horde', 'markUndivided', 'mtCover', 'primalFury', 'warband', 'openOrder', 'skirmish'], baseW: 25, baseD: 25,
     blurb: 'Ungors con arcos cortos (18", disparo rápido).' }),
   bm_warped: u({ id: 'bm_warped', faction: 'bm', name: 'Gors Deformes', tt: 'regInf', comp: 'special', ppm: 16, min: 5, max: 30, files: 5, list: 'wild',
-    M: 5, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 3, A: 2, randA: 'D3', Ld: 7, arm: 'none', avOpt: { shield: 1 }, sr: ['blessingChaos', 'bloodRage', 'markUndivided', 'mtCover', 'openOrder', 'primalFury', 'stubborn', 'warband'], bnMax: 25, baseW: 30, baseD: 30,
+    M: 5, WS: 4, BS: 2, S: 3, T: 4, W: 1, I: 3, A: 2, randA: 'D3', Ld: 7, arm: 'none', avOpt: { shield: 1 }, sr: ['blessingChaos', 'bloodRage', 'markUndivided', 'mtCover', 'openOrder', 'primalFury', 'stubborn', 'warband'], bnMax: 0, champLd: 8, baseW: 30, baseD: 30,
     blurb: 'Gors Deformes (Splice-horn +8): Piel blindada (1), Ataques aleatorios (D3). Bendiciones del Caos (1-2 veneno, 3-4 PA −2, 5-6 T+1).' }),
   bm_hounds: u({ id: 'bm_hounds', faction: 'bm', name: 'Perros del Caos', cat: 'cav', tt: 'warBeasts', comp: 'core', ppm: 6, min: 5, max: 20, files: 5,
     M: 7, WS: 4, BS: 0, S: 3, T: 3, I: 3, A: 1, Ld: 6, arm: 'none', sr: ['loner', 'mtCover', 'swiftstride'], baseW: 25, baseD: 50,
     blurb: 'Jauría rápida y barata (M7, Zancada).' }),
+  bm_razorgors: u({ id: 'bm_razorgors', faction: 'bm', name: 'Manada de Razorgors', cat: 'cav', tt: 'warBeasts', comp: 'core', ppm: 52, min: 1, max: 6, files: 3, // v897 C5 (rh.txt:4327-4345; aj_beasts2.txt:723, 872)
+    M: 7, WS: 3, BS: 0, S: 5, T: 5, W: 3, I: 2, A: 4, Ld: 6, arm: 'light', melee: { ab: 1 }, impact: { n: 'D3', S: 5, ap: 0 }, sr: ['fear', 'foeRender', 'impact', 'loner', 'openOrder', 'primalFury', 'razorTusks', 'swiftstride'], baseW: 50, baseD: 75,
+    blurb: 'Mutantes enormes y espinosos: Miedo, Perforante (1), Impactos (D3), Desgarrador de enemigos y Colmillos afilados. Solitarios.' }),
   bm_bestigor: u({ id: 'bm_bestigor', faction: 'bm', name: 'Bestigors', tt: 'heavyInf', comp: 'special', ppm: 13, min: 5, max: 30, files: 5,
     M: 5, WS: 4, BS: 3, S: 4, T: 4, I: 4, A: 1, Ld: 7, champLd: 8, arm: 'heavy', melee: { sb: 2, ap: 2, ab: 1, twoHands: true, last: true }, sr: ['bloodRage', 'closeOrder', 'markUndivided', 'primalFury', 'warband'], baseW: 30, baseD: 30,
     blurb: 'Élite con armas a dos manos y armadura pesada.' }),
@@ -1045,7 +1050,7 @@ export let UNITS = {
     M: 7, WS: 4, BS: 2, S: 5, T: 4, W: 4, I: 2, A: 3, Ld: 8, arm: 'light', avOpt: { hide: 2 }, melee: { ab: 1, ap: 1 }, sr: ['closeOrder', 'fear', 'immunePsy', 'magical', 'quickening', 'stomp'], baseW: 50, baseD: 75,
     blurb: 'Antiguos y temibles: Miedo, piel acorazada (4+), armas encantadas.' }),
   bm_ghorgon: u({ id: 'bm_ghorgon', faction: 'bm', name: 'Ghorgon', tt: 'monInf', comp: 'rare', ppm: 245, min: 1, max: 1, files: 1,
-    M: 7, WS: 4, BS: 0, S: 6, T: 6, W: 6, I: 4, A: 5, Ld: 9, arm: 'light', regen: 6, melee: { ap: 2 }, sr: ['bloodGreed', 'closeOrder', 'frenzy', 'killingBlow', 'large', 'primalFury', 'regen', 'stomp', 'stubborn', 'terror', 'timber'], baseW: 60, baseD: 100,
+    M: 7, WS: 4, BS: 0, S: 6, T: 6, W: 6, I: 4, A: 5, Ld: 9, arm: 'light', regen: 6, melee: { ap: 2 }, sr: ['bloodGreed', 'closeOrder', 'frenzy', 'killingBlow', 'large', 'primalFury', 'regen', 'stomp', 'stubborn', 'swallowWhole', 'terror', 'timber'], baseW: 60, baseD: 100,
     blurb: 'Monstruo devorador: Terror, Frenesí, Golpe mortal, regeneración (6+).' }),
 
   // ====================== GUERREROS DEL CAOS (Ravening Hordes) ======================
@@ -1389,7 +1394,7 @@ export let UNITS = {
   dw_runesmith: u({ id: 'dw_runesmith', faction: 'dw', name: 'Herrero Rúnico', cat: 'char', tt: 'char', comp: 'char', ppm: 65, ib: 75, runeCats: 'wat', runeLore: 1,
     M: 3, WS: 5, BS: 4, S: 4, T: 4, W: 2, I: 2, A: 2, Ld: 9, arm: 'heavy', melee: { ab: 1 }, sr: ['forgefire', 'gromrilArm', 'gromrilW', 'hatredOrcs', 'magRes2', 'resolute', 'stubborn'], baseW: 25, baseD: 25,
     blurb: 'Saber rúnico: dispersa como Mago de nivel 1. Fuego de forja.' }),
-  dw_doomseeker: u({ id: 'dw_doomseeker', faction: 'dw', name: 'Buscadores de Fatalidad', cat: 'inf', tt: 'heavyInf', comp: 'special', min: 1, max: 1, files: 1, ppm: 50, ib: 50, runeCats: 'wk', tatMax: 3,
+  dw_doomseeker: u({ id: 'dw_doomseeker', faction: 'dw', name: 'Buscadores de Fatalidad', cat: 'inf', tt: 'heavyInf', comp: 'special', min: 1, max: 1, files: 1, ppm: 50, ib: 50, monItems: 50, runeCats: 'wk', tatMax: 3, /* v898 C6 (aj_dwarfs2.txt:1121 y 1330): «May purchase Weapon runes up to a total of 50 points» + hasta 3 tatuajes rúnicos: sin monItems el motor rechazaba cualquier runa en el Buscador de Fatalidad (solo los personajes llevan objetos) */
     M: 3, WS: 5, BS: 0, S: 5, T: 4, W: 2, I: 3, A: 4, randA: '2D3', Ld: 10, arm: 'none', impact: { n: 'D3+1', S: 5, ap: 0 }, sr: ['deathblow', 'firstFray', 'gromrilW', 'hatredOrcs', 'immunePsy', 'impact', 'loner', 'magRes2', 'resolute', 'skirmish', 'unbreakable', 'vanguard', 'whirlDeath'], baseW: 25, baseD: 25,
     blurb: 'Buscador de Fatalidad (0-3, mercenario): Impactos D3+1, Ataques 2D3, Primero a la refriega (+3" a la carga), Torbellino de muerte (4+ siempre hiere); sin Puntos de Victoria si muere; +100% de su coste al enemigo si sobrevive.' }),
   dw_dslayer: u({ id: 'dw_dslayer', faction: 'dw', name: 'Matademonios', cat: 'char', tt: 'char', comp: 'char', ppm: 130, ib: 100, runeCats: 'wtk', tatMax: 2,
@@ -1406,7 +1411,7 @@ export let UNITS = {
     blurb: 'Llevado en alto por tres escoltas (+3 Heridas, 3 ataques F4 propios). 0-1 Rey por 1.000 pts.' }),
   dw_anvil: u({ id: 'dw_anvil', faction: 'dw', name: 'Yunque del Destino', cat: 'mach', tt: 'war', comp: 'char', ppm: 235, min: 1, max: 1, files: 1,
     M: 3, WS: 6, BS: 4, S: 4, T: 7, crewT: 5, W: 5, crewW: 4, I: 3, A: 5, Ld: 9, Sv: 4, ward: 5, runeLore: 3, sr: ['gromrilArm', 'gromrilW', 'hatredOrcs', 'immovable', 'immunePsy', 'magRes3', 'resolute', 'unbreakable'], baseW: 60, baseD: 60,
-    wizard: { level: 0, lore: 'anvil' }, boundSpells: ['anvil_oath', 'anvil_hearth', 'anvil_haste', 'anvil_wrath'],
+    monItems: 100, runeCats: 'wat', /* B3 v882 (fof.txt:447-448): «May purchase Weapon, Armour and Talismanic runes up to a total of 100 points»; FAQ FoF p.40: las runas de armadura benefician solo a la dotación (Resistencia/Heridas → crewT/crewW, rules.js D()) */ wizard: { level: 0, lore: 'anvil' }, boundSpells: ['anvil_oath', 'anvil_hearth', 'anvil_haste', 'anvil_wrath'],
     blurb: 'Golpear las runas (hechizos ligados, Nivel de poder 3), dispersa como Mago de nivel 3, Escudo ancestral 5+, Resistencia mágica (−3). No se mueve. 0-1 Rey, Yunque o Señor de las Runas por 1.000 pts.' }),
   dw_gyrobomber: u({ id: 'dw_gyrobomber', faction: 'dw', name: 'Girobombardero', tt: 'monCreature', comp: 'rare', ppm: 95, min: 1, max: 1, files: 1,
     M: 8, WS: 4, BS: 3, S: 4, T: 5, W: 4, I: 2, A: 2, Ld: 9, arm: 'plate', impact: { n: 'D3+1', S: 4, ap: 0 },
@@ -1542,7 +1547,7 @@ export let UNITS = {
     M: 5, WS: 6, BS: 7, S: 4, T: 3, W: 2, I: 5, A: 3, Ld: 9, arm: 'light', ranged: { range: 24, s: 3, ap: 0, shots: 1 }, sr: ['accArch', 'ithilmarW', 'naval', 'strikeFirst', 'valour'], baseW: 25, baseD: 25,
     blurb: 'Comandante de guarnición (Arcane Journal): arco de guerra, Voz de mando y disciplina naval.' }),
   he_ishaya: u({ id: 'he_ishaya', faction: 'he', name: 'Ishaya Vess, Centinela de la Isla Silenciosa', cat: 'char', tt: 'char', comp: 'char', ppm: 170, general: true, noItems: true, unique: true,
-    M: 5, WS: 7, BS: 7, S: 4, T: 3, W: 3, I: 7, A: 3, Ld: 9, arm: 'heavy', avOpt: { shield: 1 }, melee: { sb: 1, ap: 2, ab: 1, magical: true }, ranged: { range: 24, s: 3, ap: 0, shots: 1 }, sr: ['commandVoice', 'ithilmarW', 'mathIre', 'naval', 'precisionStrikes', 'rally', 'strikeFirst', 'valour'], baseW: 25, baseD: 25,
+    M: 5, WS: 7, BS: 7, S: 4, T: 3, W: 3, I: 7, A: 3, Ld: 9, arm: 'heavy', avOpt: { shield: 1 }, melee: { sb: 1, ap: 2, ab: 1, magical: true }, ranged: { range: 24, s: 4, ap: 0, shots: 1, ab: 0, sr: ['volley'] } /* v898 C6 (aj_highelves.txt:1181, core.txt:7364): Arco de guerra = 24", F del portador (4), Fuego de volea */, sr: ['commandVoice', 'ithilmarW', 'magical' /* v898 C6 (aj_highelves.txt:1203): Ira de Mathlann tiene Ataques mágicos */, 'mathIre', 'naval', 'precisionStrikes', 'rally', 'strikeFirst', 'valour'], baseW: 25, baseD: 25,
     blurb: 'Ishaya Vess (Arcane Journal): Ira de Mathlann (F+1, FP −2, Perforante 1, mágica; repetir un impacto enemigo con éxito). Voz de mando (Mando 12", 15" si es General). Ataques de precisión: la Guardia del Mar unida mejora +1 la FP. Necesita Guardia del Mar.' }),
   he_stormweaver: u({ id: 'he_stormweaver', faction: 'he', name: 'Tejedor de Tormentas (nivel 1)', cat: 'char', tt: 'char', comp: 'char', ppm: 85, ib: 75,
     M: 5, WS: 4, BS: 4, S: 3, T: 3, W: 2, I: 4, A: 2, Ld: 9, arm: 'none', sr: ['elvenRef', 'ithilmarW', 'valour'], saphery: true, baseW: 25, baseD: 25,
@@ -1557,7 +1562,7 @@ export let UNITS = {
     M: 8, WS: 5, BS: 0, S: 4, T: 4, W: 1, I: 4, A: 2, Ld: 7, arm: 'none', sr: ['cleave', 'fear', 'mtCover', 'openOrder', 'swiftstride', 'vanguard'], baseW: 30, baseD: 60,
     blurb: 'Leones Blancos domados de Chrace (Arcane Journal): garras (armas de mano), Golpe hendiente, Miedo, Orden abierto, Zancada rápida, Vanguardia. 0-1 por 1.000 pts; Gran Ejército solo si incluye Leones Blancos de Chrace.' }),
   he_merwyrm: u({ id: 'he_merwyrm', faction: 'he', name: 'Merwyrm', tt: 'behemoth', comp: 'rare', ppm: 225, min: 1, max: 1, files: 1,
-    M: 6, WS: 6, BS: 0, S: 6, T: 6, W: 6, I: 3, A: 4, Ld: 8, arm: 'heavy', melee: { ap: 1, ab: 1, maw: { last: true, sb: 2, ap: 2, ab: 0 } }, impact: { n: 'D3', S: 6, ap: 0 }, stompN: 'D3+1', ranged: { range: 8, s: 2, ap: 2, shots: 1, breath: true, iDown: true, sr: [] },
+    M: 6, WS: 6, BS: 0, S: 6, T: 6, W: 6, I: 3, A: 4, Ld: 8, arm: 'heavy', melee: { ap: 1, ab: 1, abW: true, maw: { last: true, sb: 2, ap: 2, ab: 0 } }, impact: { n: 'D3', S: 6, ap: 0 }, stompN: 'D3+1', ranged: { range: 8, s: 2, ap: 2, shots: 1, breath: true, iDown: true, sr: [] },
     sr: ['abyssalCloak', 'closeOrder', 'enfeeblingCold', 'large', 'stomp', 'terror'], baseW: 60, baseD: 100,
     blurb: 'Criatura de las profundidades (0-1 con Guardia del Mar): Capa abisal (−2 a disparos a larga distancia), Frío debilitante (−1 F a enemigos en contacto), cola F+2 FP −2, aliento (−1 I).' }),
   he_whitelions: u({ id: 'he_whitelions', faction: 'he', name: 'Leones Blancos de Chrace', tt: 'regInf', comp: 'special', ppm: 14, min: 5, max: 30, files: 5,
@@ -1627,52 +1632,52 @@ export let UNITS = {
     M: 7, WS: 4, BS: 4, S: 3, T: 3, W: 3, I: 5, A: 2, Ld: 8, arm: 'none', mountAtk: { a: 1, S: 4, ap: 0, ab: 1 },sr: ['elvenRef', 'eternalHatred', 'hatredHE', 'hekarti', 'murderous', 'fear', 'firstCharge', 'stupidity', 'swiftstride'], baseW: 30, baseD: 60,
     wizard: { level: 3, lore: 'dark' }, blurb: 'Suprema Hechicera sobre un Gélido: Miedo.' }),
   de_deathhag: u({ id: 'de_deathhag', faction: 'de', name: 'Bruja Sanguinaria', cat: 'char', tt: 'char', comp: 'char', ppm: 70, general: true, ib: 75,
-    M: 5, WS: 6, BS: 6, S: 4, T: 3, W: 2, I: 7, A: 3, Ld: 8, arm: 'none', melee: { extra: 1, twoHands: true },sr: ['eternalHatred', 'frenzy', 'hatredHE', 'loner', 'murderous', 'poisoned', 'strikeFirst'], baseW: 25, baseD: 25,
+    M: 5, WS: 6, BS: 6, S: 4, T: 3, W: 2, I: 7, A: 3, Ld: 8, arm: 'none', melee: { extra: 1, twoHands: true },sr: ['eternalHatred', 'frenzy', 'hatred', 'loner', 'murderous', 'poisoned', 'strikeFirst'], baseW: 25, baseD: 25,
     blurb: 'Hag de Khaine: Frenesí, Veneno, Golpear primero.' }),
   de_assassin: u({ id: 'de_assassin', faction: 'de', name: 'Asesino Oscuro', cat: 'char', tt: 'char', comp: 'char', ppm: 80, ib: 50,
-    M: 5, WS: 8, BS: 7, S: 4, T: 3, W: 2, I: 7, A: 3, Ld: 8, arm: 'none', ranged: { range: 9, s: 4, ap: 0, shots: 2, ab: 0, ms: true, sr: ['quickShot'] },sr: ['eternalHatred', 'hatredHE', 'hidden', 'immunePsy', 'murderous', 'strikeFirst'], baseW: 25, baseD: 25,
+    M: 5, WS: 8, BS: 7, S: 4, T: 3, W: 2, I: 7, A: 3, Ld: 8, arm: 'none', ranged: { range: 9, s: 4, ap: 0, shots: 2, ab: 0, ms: true, sr: ['moveShoot', 'quickShot'] },sr: ['eternalHatred', 'hatred', 'hidden', 'immunePsy', 'murderous', 'strikeFirst'], baseW: 25, baseD: 25,
     blurb: 'Asesino del Templo de Khaine: Veneno, Exploradores, Golpear primero.' }),
   de_beastmaster: u({ id: 'de_beastmaster', faction: 'de', name: 'Maestro de Bestias', cat: 'char', tt: 'char', comp: 'char', ppm: 75, general: true, ib: 75,
     M: 5, WS: 7, BS: 7, S: 4, T: 3, W: 3, I: 5, A: 3, Ld: 9, arm: 'light', melee: { ap: 0 },sr: ['eternalHatred', 'goadBeast', 'hatredHE', 'murderous', 'strikeFirst'], baseW: 25, baseD: 25,
     blurb: 'Domador de monstruos.' }),
-  de_warriors: u({ id: 'de_warriors', faction: 'de', name: 'Guerreros Oscuros', tt: 'regInf', comp: 'core', ppm: 8, min: 10, max: 40, files: 5,
+  de_warriors: u({ id: 'de_warriors', faction: 'de', name: 'Guerreros Oscuros', tt: 'regInf', comp: 'core', ppm: 8, min: 10, max: 99, files: 5,
     M: 5, W: 1, WS: 4, BS: 4, S: 3, T: 3, I: 4, A: 1, Ld: 8, arm: 'light', avOpt: { shield: 1 }, sr: ['closeOrder', 'elvenRef', 'hatredHE', 'martial'], bnMax: 50, baseW: 25, baseD: 25,
     blurb: 'Infantería de lanzas de Naggarond (reglas reconstruidas). Odio a los Altos Elfos.' }),
-  de_crossbows: u({ id: 'de_crossbows', faction: 'de', name: 'Ballesteros Oscuros', tt: 'regInf', comp: 'core', ppm: 11, min: 10, max: 30, files: 5,
+  de_crossbows: u({ id: 'de_crossbows', faction: 'de', name: 'Ballesteros Oscuros', tt: 'regInf', comp: 'core', ppm: 11, min: 10, max: 99, files: 5,
     M: 5, W: 1, WS: 4, BS: 4, S: 3, T: 3, I: 4, A: 1, Ld: 8, arm: 'light', champBS: true, champNoA: true, ranged: { range: 24, s: 3, ap: 0, shots: 2, ab: 1, ms: true, sr: [] }, sr: ['closeOrder', 'elvenRef', 'hatredHE', 'martial'], bnMax: 50, baseW: 25, baseD: 25,
     blurb: 'Ballesteros de repetición (24", F3, Bane de Armadura (1), Disparos múltiples (2)).' }),
-  de_shades: u({ id: 'de_shades', faction: 'de', name: 'Sombras', tt: 'regInf', comp: 'special', ppm: 15, min: 5, max: 15, files: 5,
+  de_shades: u({ id: 'de_shades', faction: 'de', name: 'Sombras', tt: 'regInf', comp: 'special', ppm: 15, min: 5, max: 99, files: 5,
     M: 5, W: 1, WS: 5, BS: 5, S: 3, T: 3, I: 5, A: 1, Ld: 8, arm: 'none', champBS: true, champNoA: true, ranged: { range: 24, s: 3, ap: 0, shots: 2, ab: 1, ms: true, sr: [] },sr: ['elvenRef', 'evasive', 'hatredHE', 'mtCover', 'scouts', 'skirmish'], baseW: 25, baseD: 25,
     blurb: 'Exploradores con ballesta: Escaramuza, Exploradores.' }),
-  de_corsairs: u({ id: 'de_corsairs', faction: 'de', name: 'Corsarios Oscuros', tt: 'regInf', comp: 'core', ppm: 11, min: 10, max: 30, files: 5,
+  de_corsairs: u({ id: 'de_corsairs', faction: 'de', name: 'Corsarios Oscuros', tt: 'regInf', comp: 'core', ppm: 11, min: 10, max: 99, files: 5,
     M: 5, W: 1, WS: 4, BS: 4, S: 3, T: 3, I: 4, A: 1, Ld: 8, arm: 'light', ranged: { range: 12, s: 3, ap: 0, shots: 2, ab: 0, ms: true, sr: ['seaCloak', 'quickShot'] },sr: ['elvenRef', 'hatredHE', 'mtCover', 'openOrder', 'seaCloak'], bnMax: 50, baseW: 25, baseD: 25,
     blurb: 'Piratas de Karond Kar con espada y ballesta de mano.' }),
-  de_executioners: u({ id: 'de_executioners', faction: 'de', name: 'Verdugos de Har Ganeth', tt: 'regInf', comp: 'special', ppm: 15, min: 10, max: 30, files: 5,
+  de_executioners: u({ id: 'de_executioners', faction: 'de', name: 'Verdugos de Har Ganeth', tt: 'regInf', comp: 'special', ppm: 15, min: 10, max: 99, files: 5,
     M: 5, W: 1, WS: 5, BS: 4, S: 4, T: 3, I: 5, A: 1, Ld: 9, arm: 'heavy', melee: { sb: 2, ap: 1, twoHands: true }, sr: ['cleave', 'closeOrder', 'elvenRef', 'hatredHE', 'murderous', 'veteran'], bnMax: 50, baseW: 25, baseD: 25,
     blurb: 'Espadones de Har Ganeth (F+2, FP −1, Golpe hendiente, a dos manos).' }),
-  de_blackguard: u({ id: 'de_blackguard', faction: 'de', name: 'Guardia Negra de Naggarond', tt: 'regInf', comp: 'special', ppm: 15, min: 10, max: 30, files: 5,
+  de_blackguard: u({ id: 'de_blackguard', faction: 'de', name: 'Guardia Negra de Naggarond', tt: 'regInf', comp: 'special', ppm: 15, min: 10, max: 99, files: 5,
     M: 5, W: 1, WS: 5, BS: 4, S: 3, T: 3, I: 5, A: 1, Ld: 9, arm: 'plate', melee: { sb: 1, ap: 1, ab: 1, twoHands: true, dread: true },sr: ['closeOrder', 'elvenRef', 'eternalHatred', 'extraRank', 'hatredHE', 'immunePsy', 'martial', 'stubborn'], bnMax: 100, baseW: 25, baseD: 25,
     blurb: 'Alabarderos de élite de la Torre de Hierro. Tozudos.' }),
-  de_sisters: u({ id: 'de_sisters', faction: 'de', name: 'Hermanas de la Matanza', tt: 'regInf', comp: 'rare', ppm: 17, min: 10, max: 30, files: 5,
+  de_sisters: u({ id: 'de_sisters', faction: 'de', name: 'Hermanas de la Matanza', tt: 'regInf', comp: 'rare', ppm: 17, min: 10, max: 99, files: 5,
     M: 5, W: 1, WS: 5, BS: 4, S: 3, T: 3, I: 6, A: 2, Ld: 9, arm: 'none', avOpt: { shield: 1 }, melee: { ap: 1, ab: 1, twoHands: true }, sr: ['danceDeath', 'elvenRef', 'extraRank', 'hatredHE', 'impetuous', 'loner', 'murderous', 'openOrder'], bnMax: 50, baseW: 25, baseD: 25,
     blurb: 'Hermanas de la Matanza: látigo y broquel (FP −1, Bane de Armadura (1), lucha en fila extra, +1 armadura), Danza de la muerte (−1 al rango máximo del objetivo al cargar), Impetuosas.' }),
-  de_coldones: u({ id: 'de_coldones', faction: 'de', name: 'Caballeros Gélidos', cat: 'cav', tt: 'heavyCav', comp: 'special', ppm: 31, min: 5, max: 15, files: 5,
+  de_coldones: u({ id: 'de_coldones', faction: 'de', name: 'Caballeros Gélidos', cat: 'cav', tt: 'heavyCav', comp: 'special', ppm: 31, min: 5, max: 99, files: 5,
     M: 7, W: 1, WS: 5, BS: 4, S: 4, T: 4, I: 5, A: 1, Ld: 9, arm: 'heavy', avOpt: { shield: 1 }, lance: true, mountAtk: { a: 1, S: 4, ap: 0, ab: 1 },sr: ['closeOrder', 'elvenRef', 'fear', 'firstCharge', 'hatredHE', 'stupidity', 'swiftstride'], bnMax: 50, baseW: 30, baseD: 60,
     blurb: 'Caballería pesada sobre Gélidos: Miedo, Primera carga.' }),
-  de_warlocks: u({ id: 'de_warlocks', faction: 'de', name: 'Brujos de Fuego Maldito', cat: 'cav', tt: 'lightCav', comp: 'rare', ppm: 22, min: 5, max: 10, files: 5,
+  de_warlocks: u({ id: 'de_warlocks', faction: 'de', name: 'Brujos de Fuego Maldito', cat: 'cav', tt: 'lightCav', comp: 'rare', ppm: 22, min: 5, max: 99, files: 5,
     M: 9, W: 1, WS: 4, BS: 4, S: 4, T: 3, I: 5, A: 1, Ld: 8, arm: 'none', mountAtk: { a: 1, S: 3, ap: 0 }, sr: ['covenCursed', 'darkRunes', 'elvenRef', 'fastCav', 'hatredHE', 'openOrder', 'poisoned', 'swiftstride'], wizard: { level: 0, lore: 'dark' }, bnMax: 25, baseW: 30, baseD: 60,
     blurb: 'Jinetes malditos del Rey Brujo: Aquelarre maldito (un hechizo atado de Magia Oscura o Demonología), Runas Oscuras (5+ salvación especial contra no mágico).' }),
-  de_witchelves: u({ id: 'de_witchelves', faction: 'de', name: 'Brujas Elfas', tt: 'regInf', comp: 'special', ppm: 11, min: 10, max: 30, files: 5,
+  de_witchelves: u({ id: 'de_witchelves', faction: 'de', name: 'Brujas Elfas', tt: 'regInf', comp: 'special', ppm: 11, min: 10, max: 99, files: 5,
     M: 5, W: 1, WS: 4, BS: 4, S: 3, T: 3, I: 5, A: 1, Ld: 8, arm: 'none', melee: { extra: 1, twoHands: true }, sr: ['closeOrder', 'elvenRef', 'frenzy', 'hatredHE', 'horde', 'loner', 'murderous', 'poisoned'], bnMax: 50, baseW: 25, baseD: 25,
     blurb: 'Brujas Elfas (dos armas de mano; Hag +7): Orden cerrado, Frenesí, Odio (Altos Elfos), Horda, Solitarias, Asesinas, Ataques envenenados.' }),
-  de_darkriders: u({ id: 'de_darkriders', faction: 'de', name: 'Jinetes Oscuros', cat: 'cav', tt: 'lightCav', comp: 'core', ppm: 16, min: 5, max: 15, files: 5,
+  de_darkriders: u({ id: 'de_darkriders', faction: 'de', name: 'Jinetes Oscuros', cat: 'cav', tt: 'lightCav', comp: 'core', ppm: 16, min: 5, max: 99, files: 5,
     M: 9, WS: 4, BS: 4, S: 3, T: 3, I: 4, A: 1, Ld: 8, arm: 'light', spear: true, mountAtk: { a: 1, S: 3, ap: 0 }, sr: ['elvenRef', 'fastCav', 'hatredHE', 'openOrder', 'skirmish', 'swiftstride'], baseW: 30, baseD: 60,
     blurb: 'Caballería ligera con lanzas (Heraldo +6): Caballería rápida, Escaramuzadores, Odio.' }),
   de_medusa: u({ id: 'de_medusa', faction: 'de', name: 'Medusa Sangrienta', tt: 'monCreature', comp: 'rare', ppm: 85, min: 1, max: 1, files: 1,
     M: 7, WS: 5, BS: 5, S: 4, T: 4, W: 4, I: 5, A: 3, Ld: 7, arm: 'light', sr: ['closeOrder', 'elvenRef', 'fear', 'frenzy', 'hatredHE', 'magRes', 'murderous', 'poisoned', 'stonyStare'], baseW: 40, baseD: 40,
     ranged: { range: 18, s: 2, ap: 0, shots: 1, magical: true, dmg: 'D3', vsI: true, noArmour: true, sr: [] },
     blurb: 'Mirada petrificante (18", F2 contra Iniciativa, sin armadura, D3 heridas), Mirada pétrea en combate.' }),
-  de_harpies: u({ id: 'de_harpies', faction: 'de', name: 'Arpías', tt: 'regInf', comp: 'special', ppm: 11, min: 5, max: 15, files: 5,
+  de_harpies: u({ id: 'de_harpies', faction: 'de', name: 'Arpías', tt: 'regInf', comp: 'special', ppm: 11, min: 5, max: 99, files: 5,
     M: 5, W: 1, WS: 3, BS: 0, S: 3, T: 3, I: 5, A: 2, Ld: 6, arm: 'none', sr: ['flyer', 'mtCover', 'skirmish', 'swiftstride', 'scouts'], baseW: 25, baseD: 25,
     blurb: 'Voladoras (Vuelo 10) y escaramuzadoras (reglas reconstruidas).' }),
   de_boltthrower: u({ id: 'de_boltthrower', faction: 'de', name: 'Segador (lanzavirotes de repetición)', cat: 'mach', tt: 'war', comp: 'rare', ppm: 80, min: 1, max: 1, files: 1,
@@ -1707,10 +1712,10 @@ export let UNITS = {
     M: 6, WS: 4, BS: 5, S: 4, T: 3, W: 2, I: 6, A: 3, Ld: 6, arm: 'light', sr: ['aquatic', 'coldBlooded', 'poisoned'], baseW: 25, baseD: 25,
     blurb: 'Jefe de los skinks: Evasivo, jabalinas.' }),
   lm_skchief_terra: u({ id: 'lm_skchief_terra', faction: 'lm', name: 'Jefe Skink en Terradón', cat: 'char', tt: 'char', comp: 'char', ppm: 75, general: true, ib: 50, mount: true,
-    M: 10, WS: 4, BS: 5, S: 4, T: 4, W: 3, I: 6, A: 4, Ld: 6, mountAtk: { a: 1, S: 4, ap: 0 }, arm: 'light', sr: ['aquatic', 'coldBlooded', 'poisoned', 'dropRocks', 'fear', 'flyer', 'swiftstride'], baseW: 40, baseD: 40,
+    M: 10, WS: 4, BS: 5, S: 4, T: 4, W: 3, I: 6, A: 4, Ld: 6, mountAtk: { a: 1, S: 4, ap: 0 }, riderPoison: true, arm: 'light', sr: ['aquatic', 'coldBlooded', 'poisoned', 'dropRocks', 'fear', 'flyer', 'swiftstride'], baseW: 40, baseD: 40,
     blurb: 'Volando sobre un Terradón: Vuelo (10).' }),
   lm_skchief_ripper: u({ id: 'lm_skchief_ripper', faction: 'lm', name: 'Jefe Skink en Ripperdáctilo', cat: 'char', tt: 'char', comp: 'char', ppm: 80, general: true, ib: 50, mount: true,
-    M: 10, WS: 4, BS: 5, S: 4, T: 4, W: 3, I: 6, A: 3, Ld: 6, arm: 'light', mountAtk: { a: 2, S: 4, ap: 0 }, mountCleave: true, mountFC: true,sr: ['aquatic', 'coldBlooded', 'poisoned', 'cleave', 'fear', 'flyer', 'furiousCharge', 'impetuous', 'swiftstride', 'toadRage'], baseW: 40, baseD: 40,
+    M: 10, WS: 4, BS: 5, S: 4, T: 4, W: 3, I: 6, A: 3, Ld: 6, arm: 'light', mountAtk: { a: 2, S: 4, ap: 0 }, mountCleave: true, mountFC: true, riderPoison: true,sr: ['aquatic', 'coldBlooded', 'poisoned', 'cleave', 'fear', 'flyer', 'furiousCharge', 'impetuous', 'swiftstride', 'toadRage'], baseW: 40, baseD: 40,
     blurb: 'Volando sobre un Ripperdáctilo: Vuelo (10).' }),
   lm_skchief_steg: u({ id: 'lm_skchief_steg', faction: 'lm', name: 'Jefe Skink en Stegadón', cat: 'char', tt: 'behemoth', comp: 'char', ppm: 260, general: true, ib: 50, mount: true,
     M: 6, WS: 4, BS: 5, S: 5, T: 5, W: 6, I: 3, A: 5, Ld: 7, arm: 'plate', mountAtk: { a: 3, S: 5, ap: 3 },stompN: 'D3+2',sr: ['aquatic', 'coldBlooded', 'poisoned', 'closeOrder', 'immunePsy', 'large', 'stomp', 'stubborn', 'terror'], baseW: 60, baseD: 100,
@@ -1718,41 +1723,41 @@ export let UNITS = {
   lm_skpriest: u({ id: 'lm_skpriest', faction: 'lm', name: 'Sacerdote Skink (nivel 1)', cat: 'char', tt: 'char', comp: 'char', ppm: 60, ib: 50,
     M: 6, WS: 2, BS: 3, S: 3, T: 2, W: 2, I: 4, A: 1, Ld: 6, arm: 'light',sr: ['aquatic', 'coldBlooded', 'arcVassal'], baseW: 25, baseD: 25,
     wizard: { level: 1, lore: 'battle' }, blurb: 'Sacerdote skink: nivel 1.' }),
-  lm_skpriest_ancient: u({ id: 'lm_skpriest_ancient', faction: 'lm', name: 'Sacerdote Skink en Stegadón Ancestral (nivel 2)', cat: 'char', tt: 'behemoth', comp: 'char', ppm: 320, general: true, ib: 50, mount: true,
-    M: 6, WS: 3, BS: 3, S: 5, T: 5, W: 6, I: 3, A: 5, Ld: 6, arm: 'plate', mountAtk: { a: 4, S: 6, ap: 3 }, stompN: 'D3+2',sr: ['aquatic', 'coldBlooded', 'closeOrder', 'immunePsy', 'large', 'stomp', 'stubborn', 'terror'], baseW: 60, baseD: 100,
-    wizard: { level: 2, lore: 'elementalism' }, blurb: 'Sobre un Stegadón Ancestral: nivel 2, Terror.' }),
-  lm_saurus: u({ id: 'lm_saurus', faction: 'lm', name: 'Guerreros Saurios',tt: 'heavyInf', comp: 'core', ppm: 14, min: 10, max: 40, files: 5,
-    M: 4, W: 1, WS: 3, BS: 0, S: 4, T: 4, I: 1, A: 2, Ld: 8,melee: { ap: 1 }, arm: 'heavy', avOpt: { shield: 1 }, sr: ['closeOrder', 'coldBlooded'], baseW: 30, baseD: 30,
+  lm_skpriest_ancient: u({ id: 'lm_skpriest_ancient', faction: 'lm', name: 'Sacerdote Skink en Stegadón Ancestral (nivel 1)', cat: 'char', tt: 'behemoth', comp: 'char', ppm: 290, general: true, ib: 50, mount: true,
+    M: 6, WS: 3, BS: 3, S: 5, T: 5, W: 6, I: 3, A: 5, Ld: 6, arm: 'plate', mountAtk: { a: 4, S: 6, ap: 3 }, stompN: 'D3+2',sr: ['aquatic', 'arcVassal', 'coldBlooded', 'closeOrder', 'immunePsy', 'large', 'stomp', 'stubborn', 'terror'], baseW: 60, baseD: 100,
+    wizard: { level: 1, lore: 'battle' }, blurb: 'Sobre un Stegadón Ancestral: Mago de nivel 1 (nivel 2 por +30 pts), Vasallo arcano, Terror.' }),
+  lm_saurus: u({ id: 'lm_saurus', faction: 'lm', name: 'Guerreros Saurios',tt: 'heavyInf', comp: 'core', ppm: 14, min: 10, max: 99, files: 5,
+    M: 4, W: 1, WS: 3, BS: 0, S: 4, T: 4, I: 1, A: 2, Ld: 8,melee: { ap: 1 }, arm: 'heavy', avOpt: { shield: 1 }, sr: ['closeOrder', 'coldBlooded'], bnMax: 0, baseW: 30, baseD: 30,
     blurb: 'Infantería saurio con lanza y escudo. Tozudos.' }),
-  lm_skirmishers: u({ id: 'lm_skirmishers', faction: 'lm', name: 'Escaramuzadores Skink', tt: 'regInf', comp: 'core', ppm: 5, min: 10, max: 20, files: 5,
-    M: 6, W: 1, WS: 2, BS: 3, S: 3, T: 2, I: 4, A: 1, Ld: 5, arm: 'light', avOpt: { shield: 1 }, ranged: { range: 12, s: 3, ap: 0, shots: 1, ab: 0, ms: true, poison: true, sr: ['coldBlooded', 'quickShot'] },sr: ['coldBlooded', 'mtCover', 'skirmish'], baseW: 25, baseD: 25,
+  lm_skirmishers: u({ id: 'lm_skirmishers', faction: 'lm', name: 'Escaramuzadores Skink', tt: 'regInf', comp: 'core', ppm: 5, min: 10, max: 99, files: 5,
+    M: 6, W: 1, WS: 2, BS: 3, S: 3, T: 2, I: 4, A: 1, Ld: 5, arm: 'light', avOpt: { shield: 1 }, ranged: { range: 12, s: 3, ap: 0, shots: 1, ab: 0, ms: true, poison: true, sr: ['coldBlooded', 'quickShot'] },sr: ['coldBlooded', 'mtCover', 'skirmish'], champBS: true, champNoA: true, baseW: 25, baseD: 25,
     blurb: 'Skinks con jabalinas: Escaramuza, Evasivos.' }),
-  lm_swarm: u({ id: 'lm_swarm', faction: 'lm', name: 'Enjambres de la Jungla', tt: 'swarm', comp: 'core', ppm: 40, min: 3, max: 6, files: 3,
+  lm_swarm: u({ id: 'lm_swarm', faction: 'lm', name: 'Enjambres de la Jungla', tt: 'swarm', comp: 'core', ppm: 40, min: 3, max: 99, files: 3,
     M: 5, WS: 3, BS: 0, S: 2, T: 2, W: 5, I: 1, A: 5, Ld: 5, arm: 'none',sr: ['coldBlooded', 'immunePsy', 'loner', 'mtCover', 'poisoned', 'skirmish', 'unbreakable', 'vanguard'], baseW: 40, baseD: 40,
     blurb: 'Ranas y reptiles venenosos.' }),
-  lm_temple: u({ id: 'lm_temple', faction: 'lm', name: 'Guardia del Templo', tt: 'heavyInf', comp: 'core', ppm: 16, min: 10, max: 30, files: 4,
-    M: 4, W: 1, WS: 4, BS: 0, S: 4, T: 4, I: 1, A: 2, Ld: 8, arm: 'heavy', avOpt: { shield: 1 }, melee: { sb: 1, ap: 1, ab: 1, apCharge: 1, twoHands: true, thrust: true },sr: ['closeOrder', 'coldBlooded', 'tgGuardians', 'shieldwall', 'stubborn'], bnMax: 100, baseW: 30, baseD: 30,
+  lm_temple: u({ id: 'lm_temple', faction: 'lm', name: 'Guardia del Templo', tt: 'heavyInf', comp: 'core', ppm: 16, min: 10, max: 99, files: 4,
+    M: 4, W: 1, WS: 4, BS: 0, S: 4, T: 4, I: 1, A: 2, Ld: 8, arm: 'heavy', avOpt: { shield: 1 }, melee: { sb: 1, ap: 1, ab: 1, apCharge: 1, twoHands: true },sr: ['closeOrder', 'coldBlooded', 'tgGuardians', 'shieldwall', 'stubborn'], bnMax: 100, baseW: 30, baseD: 30,
     blurb: 'Élite saurio. Tozudos.' }),
-  lm_chameleon: u({ id: 'lm_chameleon', faction: 'lm', name: 'Skinks Camaleón', tt: 'regInf', comp: 'special', ppm: 11, min: 5, max: 10, files: 5,
-    M: 6, W: 1, WS: 2, BS: 4, S: 3, T: 2, I: 4, A: 1, Ld: 6, arm: 'light', ranged: { range: 12, s: 3, ap: 0, shots: 2, ab: 0, poison: true, sr: ['coldBlooded'] },sr: ['coldBlooded', 'evasive', 'mtCover', 'scouts', 'skirmish'], baseW: 25, baseD: 25,
+  lm_chameleon: u({ id: 'lm_chameleon', faction: 'lm', name: 'Skinks Camaleón', tt: 'regInf', comp: 'special', ppm: 11, min: 5, max: 99, files: 5,
+    M: 6, W: 1, WS: 2, BS: 4, S: 3, T: 2, I: 4, A: 1, Ld: 6, arm: 'light', ranged: { range: 12, s: 3, ap: 0, shots: 2, ab: 0, poison: true, sr: ['coldBlooded'] },sr: ['coldBlooded', 'evasive', 'mtCover', 'scouts', 'skirmish'], champBS: true, champNoA: true, baseW: 25, baseD: 25,
     blurb: 'Francotiradores camuflados: dardos envenenados, Exploradores.' }),
-  lm_coldones: u({ id: 'lm_coldones', faction: 'lm', name: 'Jinetes de Gélidos', cat: 'cav', tt: 'heavyCav', comp: 'special', ppm: 34, min: 5, max: 10, files: 5,
+  lm_coldones: u({ id: 'lm_coldones', faction: 'lm', name: 'Jinetes de Gélidos', cat: 'cav', tt: 'heavyCav', comp: 'special', ppm: 34, min: 5, max: 99, files: 5,
     M: 7, W: 1, WS: 4, BS: 0, S: 4, T: 4, I: 2, A: 4, Ld: 8,arm: 'heavy', avOpt: { shield: 1, hide: 1 }, melee: { ap: 1 }, mountAtk: { a: 2, S: 4, ap: 0, ab: 1, ws: 3, i: 2 },sr: ['closeOrder', 'coldBlooded', 'fear', 'stupidity', 'swiftstride'], bnMax: 50, baseW: 30, baseD: 60,
     blurb: 'Saurios sobre Gélidos: Miedo, Primera carga.' }),
   lm_terradons: u({ id: 'lm_terradons', faction: 'lm', name: 'Jinetes de Terradón', tt: 'monCav', comp: 'special', ppm: 32, min: 3, max: 99, files: 4,
-    M: 10, WS: 2, BS: 3, S: 3, T: 3, W: 2, I: 4, A: 2, Ld: 5, arm: 'light', avOpt: { hide: 1 }, mountAtk: { a: 1, S: 4, ap: 0, ws: 3, i: 2 }, ranged: { range: 12, s: 3, ap: 0, shots: 1, ab: 0, ms: true, poison: true, sr: ['coldBlooded', 'quickShot'] },sr: ['coldBlooded', 'dropRocks', 'fear', 'flyer', 'skirmish', 'swiftstride'], baseW: 40, baseD: 40,
+    M: 10, WS: 2, BS: 3, S: 3, T: 3, W: 2, I: 4, A: 2, Ld: 5, arm: 'light', avOpt: { hide: 1 }, mountAtk: { a: 1, S: 4, ap: 0, ws: 3, i: 2 }, ranged: { range: 12, s: 3, ap: 0, shots: 1, ab: 0, ms: true, poison: true, sr: ['coldBlooded', 'quickShot'] },sr: ['coldBlooded', 'dropRocks', 'fear', 'flyer', 'skirmish', 'swiftstride'], champBS: true, champNoA: true, baseW: 40, baseD: 40,
     blurb: 'Skinks voladores con jabalinas: Vuelo (10).' }),
-  lm_ripperdactyls: u({ id: 'lm_ripperdactyls', faction: 'lm', name: 'Jinetes de Ripperdáctilo', tt: 'monCav', comp: 'special', ppm: 40, min: 3, max: 8, files: 4,
+  lm_ripperdactyls: u({ id: 'lm_ripperdactyls', faction: 'lm', name: 'Jinetes de Ripperdáctilo', tt: 'monCav', comp: 'special', ppm: 40, min: 3, max: 99, files: 4,
     M: 10, WS: 2, BS: 3, S: 3, T: 3, W: 2, I: 4, A: 3, Ld: 5, arm: 'light', avOpt: { shield: 1, hide: 1 }, spear: true, mountAtk: { a: 2, S: 4, ap: 0 }, mountCleave: true, mountFC: true, sr: ['cleave', 'coldBlooded', 'fear', 'flyer', 'furiousCharge', 'impetuous', 'skirmish', 'swiftstride', 'toadRage'], baseW: 40, baseD: 40,
     blurb: 'Skinks voladores con ripperdáctilos (Furia del sapo): Vuelo (10).' }),
-  lm_kroxigor: u({ id: 'lm_kroxigor', faction: 'lm', name: 'Kroxigor', tt: 'monInf', comp: 'special', ppm: 49, min: 3, max: 6, files: 3,
+  lm_kroxigor: u({ id: 'lm_kroxigor', faction: 'lm', name: 'Kroxigor', tt: 'monInf', comp: 'special', ppm: 49, min: 3, max: 99, files: 3,
     M: 6, WS: 3, BS: 0, S: 5, T: 4, W: 3, I: 3, A: 3, Ld: 7,arm: 'heavy', melee: { sb: 2, ap: 2, ab: 1, twoHands: true, last: true },sr: ['aquatic', 'closeOrder', 'coldBlooded', 'fear', 'skirmScreen'], baseW: 40, baseD: 40,
     blurb: 'Ogros-cocodrilo con martillos lunares.' }),
   lm_salamander: u({ id: 'lm_salamander', faction: 'lm', name: 'Salamandras', tt: 'warBeasts', comp: 'rare', ppm: 75, min: 1, max: 99, files: 1,
     M: 6, WS: 3, BS: 3,S: 5, T: 4, W: 3,I: 4, A: 2, Ld: 4,arm: 'heavy', melee: { ap: 2 }, handR: { type: 'lm_skinkhandler', cost: 5, label: 'Cuidadores Skink (5 pts)', minPer: 3, maxPer: 99 }, ranged: { range: 8, s: 4, ap: 1, shots: 1, breath: true, flaming: true, sr: ['aquatic', 'coldBlooded'] },sr: ['aquatic', 'beastHandlers', 'coldBlooded', 'fear', 'skirmish'], baseW: 50, baseD: 75,
     blurb: 'Lagartos de fuego: aliento de fuego.' }),
-  lm_razordon: u({ id: 'lm_razordon', faction: 'lm', name: 'Razordones', tt: 'warBeasts', comp: 'rare', ppm: 60, min: 1, max: 3, files: 1,
-    M: 6, WS: 3, BS: 4,S: 5, T: 4, W: 3,I: 4, A: 2, Ld: 4,arm: 'heavy', melee: { ap: 2 }, handR: { type: 'lm_skinkhandler', cost: 5, label: 'Cuidadores Skink (5 pts)', minPer: 3, maxPer: 6 }, ranged: { range: 18, s: 4, ap: 1, shots: 'D3', ms: true, ab: 0, sr: ['aquatic', 'coldBlooded', 'quickShot'] },sr: ['aquatic', 'beastHandlers', 'coldBlooded', 'fear', 'skirmish'], baseW: 50, baseD: 75,
+  lm_razordon: u({ id: 'lm_razordon', faction: 'lm', name: 'Razordones', tt: 'warBeasts', comp: 'rare', ppm: 60, min: 1, max: 99, files: 1,
+    M: 6, WS: 3, BS: 4,S: 5, T: 4, W: 3,I: 4, A: 2, Ld: 4,arm: 'heavy', melee: { ap: 2 }, handR: { type: 'lm_skinkhandler', cost: 5, label: 'Cuidadores Skink (5 pts)', minPer: 3, maxPer: 99 }, ranged: { range: 18, s: 4, ap: 1, shots: 'D3', ms: true, ab: 0, sr: ['aquatic', 'coldBlooded', 'quickShot'] },sr: ['aquatic', 'beastHandlers', 'coldBlooded', 'fear', 'skirmish'], baseW: 50, baseD: 75,
     blurb: 'Lagartos de púas: 3 disparos de F4.' }),
   lm_stegadon: u({ id: 'lm_stegadon', faction: 'lm', name: 'Stegadón', tt: 'behemoth', comp: 'rare', ppm: 215, min: 1, max: 1, files: 1,
     M: 6, WS: 3, BS: 3, S: 5, T: 6, W: 5, I: 2, A: 4, Ld: 6, arm: 'plate', mountAtk: { a: 3, S: 5, ap: 3 }, ranged: { range: 36, s: 5, ap: 2, shots: 1, ab: 0, dmg: 'D3', poison: true },stompN: 'D3+2',sr: ['closeOrder', 'coldBlooded', 'immunePsy', 'impact', 'large', 'stomp', 'stubborn', 'terror'], baseW: 60, baseD: 100,impact: { n: 'D3+1', S: 5, ap: 0 }, 
@@ -1765,31 +1770,31 @@ export let UNITS = {
     wizard: { level: 1, lore: 'battle' }, lores: ['battle', 'illusion'], blurb: 'Troglodón: armadura pesada, garras venenosas (FP −2), escupitajo de veneno (aliento F3 FP −1; 5+ para herir siempre hiere), Pisotón (2), Terror, Rugido Primigenio (1/partida, Mando: Carga Furiosa a Hombres Lagarto a 7\").' }),
   // === SKAVEN (reglas reconstruidas: no hay libro en la colección) ===
   sk_warlord: u({ id: 'sk_warlord', faction: 'sk', name: 'Señor de la Guerra Skaven', cat: 'char', tt: 'char', comp: 'char', ppm: 90, general: true, ib: 100,
-    M: 5, WS: 6, BS: 4, S: 4, T: 4, W: 3, I: 7, A: 4, Ld: 7, arm: 'light',melee: { ap: 1 },sr: ['magical', 'scurry', 'verminValour', 'warband'], baseW: 25, baseD: 25,
+    M: 5, WS: 6, BS: 4, S: 4, T: 4, W: 3, I: 7, A: 4, Ld: 7, arm: 'light',melee: { ap: 1, wsW: true },sr: ['magical', 'scurry', 'verminValour', 'warband'], baseW: 25, baseD: 25,
     blurb: 'Caudillo skaven. 0-1 por 1.000 pts.' }),
   sk_chieftain: u({ id: 'sk_chieftain', faction: 'sk', name: 'Jefe Skaven', cat: 'char', tt: 'char', comp: 'char', ppm: 45, general: true, ib: 50,
-    M: 5, WS: 5, BS: 4, S: 4, T: 4, W: 2, I: 6, A: 3, Ld: 6, arm: 'light',melee: { ap: 1 },sr: ['magical', 'scurry', 'verminValour', 'warband'], baseW: 25, baseD: 25,
+    M: 5, WS: 5, BS: 4, S: 4, T: 4, W: 2, I: 6, A: 3, Ld: 6, arm: 'light',melee: { ap: 1, wsW: true },sr: ['magical', 'scurry', 'verminValour', 'warband'], baseW: 25, baseD: 25,
     blurb: 'Jefe de clan.' }),
   sk_greyseer: u({ id: 'sk_greyseer', faction: 'sk', name: 'Vidente Gris (nivel 3)', cat: 'char', tt: 'char', comp: 'char', ppm: 185, general: true, ib: 100, wsTok: true,
-    M: 5, WS: 3, BS: 3, S: 3, T: 4, W: 3, I: 5, A: 2, Ld: 7, arm: 'none', melee: { ap: 1 }, sr: ['magical', 'magRes', 'scurry', 'verminValour', 'warband'], baseW: 25, baseD: 25,
+    M: 5, WS: 3, BS: 3, S: 3, T: 4, W: 3, I: 5, A: 2, Ld: 7, arm: 'none', melee: { ap: 1, wsW: true }, sr: ['magical', 'magRes', 'scurry', 'verminValour', 'warband'], baseW: 25, baseD: 25,
     wizard: { level: 3, lore: 'elementalism' }, blurb: 'Vidente Gris: nivel 3.' }),
   sk_greyseer_bell: u({ id: 'sk_greyseer_bell', faction: 'sk', name: 'Vidente Gris en Campana Aullante (nivel 3)', cat: 'char', tt: 'heavyChar', comp: 'char', ppm: 370, general: true, ib: 100, wsTok: true, mount: true,
     M: 2, WS: 3, BS: 3, S: 5, T: 6, W: 7, I: 3, A: 6, Ld: 8, arm: 'heavy', Sv: 4, wardNMu: 5, wsMount: true, melee: { ap: 1 }, mountAtk: { a: 3, S: 5, ap: 0, ab: 2 }, impact: { n: 'D6+1', S: 5, ap: 2 },sr: ['magical', 'chariot', 'draggedAlong', 'impact', 'large', 'magRes3', 'scurryMasses', 'stubborn', 'terror'], baseW: 60, baseD: 100,
     wizard: { level: 3, lore: 'elementalism' }, blurb: 'Campana Aullante: Miedo, impactos de carga.' }),
   sk_plaguepriest: u({ id: 'sk_plaguepriest', faction: 'sk', name: 'Sacerdote de la Plaga', cat: 'char', tt: 'char', comp: 'char', ppm: 60, general: true, ib: 50,
-    M: 5, WS: 5, BS: 3, S: 4, T: 5, W: 2, I: 5, A: 3, Ld: 6, arm: 'none', melee: { ap: 1 },sr: ['cloudFlies', 'frenzy', 'magical', 'scurry', 'verminValour', 'warband'], baseW: 25, baseD: 25,
+    M: 5, WS: 5, BS: 3, S: 4, T: 5, W: 2, I: 5, A: 3, Ld: 6, arm: 'none', melee: { ap: 1, wsW: true },sr: ['cloudFlies', 'frenzy', 'magical', 'scurry', 'verminValour', 'warband'], baseW: 25, baseD: 25,
     blurb: 'Sacerdote del Clan Pestilens: Frenesí, Veneno.' }),
   sk_assassin: u({ id: 'sk_assassin', faction: 'sk', name: 'Maestro Asesino del Clan Eshin', cat: 'char', tt: 'char', comp: 'char', ppm: 90, ib: 50,
-    M: 6, WS: 8, BS: 7, S: 4, T: 4, W: 2, I: 8, A: 3, Ld: 7, arm: 'none', melee: { extra: 1 }, ranged: { range: 9, s: 3, ap: 0, shots: 2, ab: 0, ms: true, poison: true, sr: ['quickShot'] },sr: ['ambush', 'eshinInf', 'evasive', 'feigned', 'fireFlee', 'hidden', 'mtCover', 'poisoned', 'scurry', 'verminValour'], baseW: 25, baseD: 25,
+    M: 6, WS: 8, BS: 7, S: 4, T: 4, W: 2, I: 8, A: 3, Ld: 7, arm: 'none', melee: { extra: 1 }, ranged: { range: 9, s: 3, ap: 0, shots: 2, ab: 0, ms: true, poison: true, sr: ['moveShoot', 'quickShot'] },sr: ['ambush', 'eshinInf', 'evasive', 'feigned', 'fireFlee', 'hidden', 'mtCover', 'poisoned', 'scurry', 'verminValour'], baseW: 25, baseD: 25,
     blurb: 'Asesino: Veneno, Exploradores, Golpear primero.' }),
   sk_engineer: u({ id: 'sk_engineer', faction: 'sk', name: 'Ingeniero Brujo del Clan Skryre', cat: 'char', tt: 'char', comp: 'char', ppm: 35, ib: 50, wsTok: true,
-    M: 5, WS: 3, BS: 3, S: 3, T: 3, W: 2, I: 4, A: 2, Ld: 5, arm: 'none', melee: { ap: 1 }, sr: ['magical', 'scurry', 'verminValour', 'warband'], baseW: 25, baseD: 25,
+    M: 5, WS: 3, BS: 3, S: 3, T: 3, W: 2, I: 4, A: 2, Ld: 5, arm: 'none', melee: { ap: 1, wsW: true }, sr: ['magical', 'scurry', 'verminValour', 'warband'], baseW: 25, baseD: 25,
     blurb: 'Ingeniero Brujo: pistola de disformidad, nivel 1.' }),
-  sk_clanrats: u({ id: 'sk_clanrats', faction: 'sk', name: 'Ratas del Clan', tt: 'regInf', comp: 'core', ppm: 4, min: 20, max: 40, files: 5,
+  sk_clanrats: u({ id: 'sk_clanrats', faction: 'sk', name: 'Ratas del Clan', tt: 'regInf', comp: 'core', ppm: 4, min: 20, max: 40, files: 5, champLd: 5,
     M: 5, W: 1, WS: 3, BS: 3, S: 3, T: 3, I: 4, A: 1, Ld: 4, arm: 'light', sr: ['wtParent', 'closeOrder', 'horde', 'scurry', 'warband'], bnMax: 0, baseW: 25, baseD: 25,
     blurb: 'Infantería básica skaven (reglas reconstruidas): números abrumadores.' }),
   sk_giantrats: u({ id: 'sk_giantrats', faction: 'sk', name: 'Ratas Gigantes',tt: 'warBeasts', comp: 'core', ppm: 3, min: 10, max: 30, files: 3,
-    M: 6, WS: 2, BS: 0, S: 2, T: 3, W: 1, I: 4, A: 1, Ld: 3, arm: 'none', handR: { type: 'sk_packmaster', cost: 5, label: 'Maestros de Manada (5 pts)', minPer: 0, maxPer: 1 / 3, rear: true }, champNoA: true, champHand: true, sr: ['closeOrder', 'extraRank', 'horde', 'scurry', 'warband'], baseW: 25, baseD: 25,
+    M: 6, WS: 2, BS: 0, S: 2, T: 3, W: 1, I: 4, A: 1, Ld: 3, arm: 'none', handR: { type: 'sk_packmaster', cost: 5, label: 'Maestros de Manada (5 pts)', minPer: 0, maxPer: 1 / 3, rear: true, ld: 6, motley: true }, champLd: 7, champNoA: true, champHand: true, sr: ['closeOrder', 'extraRank', 'horde', 'scurry', 'warband'], baseW: 25, baseD: 25,
     blurb: 'Ratas gigantes: escaramuza.' }),
   sk_swarms: u({ id: 'sk_swarms', faction: 'sk', name: 'Enjambres de Ratas', tt: 'swarm', comp: 'core', ppm: 36, min: 3, max: 100, files: 3,
     M: 6, WS: 2, BS: 0, S: 2, T: 2, W: 5, I: 4, A: 5, Ld: 4, arm: 'none',sr: ['immunePsy', 'loner', 'skirmish', 'unbreakable', 'vanguard'], baseW: 40, baseD: 40,
@@ -1806,7 +1811,7 @@ export let UNITS = {
   sk_censer: u({ id: 'sk_censer', faction: 'sk', name: 'Portadores de Incensarios', tt: 'regInf', comp: 'rare', ppm: 13, min: 2, max: 10, files: 3,
     M: 5, W: 1, WS: 3, BS: 3, S: 3, T: 4, I: 3, A: 1, Ld: 5, arm: 'none', melee: { sb: 2, ap: 1, twoHands: true, firstRound: true, rr1: true }, sr: ['frenzy', 'poisoned', 'scurry', 'skirmish', 'stubborn', 'warband'], baseW: 25, baseD: 25,
     blurb: 'Incensarios de plaga: Frenesí, Veneno.' }),
-  sk_stormvermin: u({ id: 'sk_stormvermin', faction: 'sk', name: 'Vermín de la Tormenta', tt: 'regInf', comp: 'core', ppm: 10, min: 10, max: 100, files: 5,
+  sk_stormvermin: u({ id: 'sk_stormvermin', faction: 'sk', name: 'Vermín de la Tormenta', tt: 'regInf', comp: 'core', ppm: 10, min: 10, max: 100, files: 5, champLd: 6,
     M: 5, W: 1, WS: 4, BS: 3, S: 3, T: 3, I: 5, A: 1, Ld: 5, arm: 'heavy', melee: { sb: 1, ap: 1, ab: 1, apCharge: 1, twoHands: true, thrust: true },sr: ['wtParent', 'closeOrder', 'horde', 'scurry', 'warband'], bnMax: 50, baseW: 25, baseD: 25,
     blurb: 'Guardia de élite skaven con alabardas.' }),
   sk_jezzail: u({ id: 'sk_jezzail', faction: 'sk', name: 'Equipos de Jezzail', tt: 'regInf', comp: 'special', ppm: 19, min: 3, max: 100, files: 3,
@@ -1816,7 +1821,7 @@ export let UNITS = {
     M: 5, W: 1, WS: 3, BS: 3, S: 3, T: 3, I: 4, A: 1, Ld: 5, arm: 'light', ranged: { range: 9, s: 2, ap: 0, shots: 1, ab: 0, ms: true, pw: true, bombHits: 'D3', nat1: 'hits', sr: ['quickShot'] }, sr: ['scurry', 'skirmish', 'warband'], baseW: 25, baseD: 25,
     blurb: 'Globos de Viento Envenenado (9", F2, ataques envenenados, D3 impactos por impacto; con un 1 natural y otro 1, D3 impactos al propio tirador).' }),
   sk_ratogres: u({ id: 'sk_ratogres', faction: 'sk', name: 'Ogros Rata', tt: 'monInf', comp: 'special', ppm: 48, min: 3, max: 100, files: 3,
-    M: 6, WS: 4, BS: 1, S: 5, T: 4, W: 3, I: 4, A: 3, Ld: 5, arm: 'heavy', melee: { ab: 2 }, handR: { type: 'sk_packmaster', cost: 5, label: 'Maestros de Manada (5 pts)', minPer: 0, maxPer: 0.5, rear: true }, champNoA: true, champHand: true, sr: ['closeOrder', 'fear', 'frenzy', 'horde', 'safeHarm', 'scurry', 'warband'], baseW: 50, baseD: 50,
+    M: 6, WS: 4, BS: 1, S: 5, T: 4, W: 3, I: 4, A: 3, Ld: 5, arm: 'heavy', melee: { ab: 2 }, handR: { type: 'sk_packmaster', cost: 5, label: 'Maestros de Manada (5 pts)', minPer: 0, maxPer: 0.5, rear: true, ld: 6 }, champLd: 7, champNoA: true, champHand: true, sr: ['closeOrder', 'fear', 'frenzy', 'horde', 'safeHarm', 'scurry', 'warband'], baseW: 50, baseD: 50,
     blurb: 'Monstruos de combate del Clan Moulder: Frenesí.' }),
   sk_ratlinggun: u({ id: 'sk_ratlinggun', faction: 'sk', name: 'Ametralladora Ratling', tt: 'regInf', comp: 'special', ppm: 65, min: 1, max: 1, files: 1,
     M: 5, WS: 3, BS: 3, S: 3, T: 3, W: 2, I: 3, A: 2, Ld: 4, arm: 'light', baseW: 25, baseD: 50,
@@ -1827,7 +1832,7 @@ export let UNITS = {
     ranged: { range: 48, s: 6, ap: 3, shots: 1, ab: 0, lightning: true, cumbersome: true }, sr: ['skirmish', 'moveOrFire'],
     blurb: 'Rayo de disformidad: línea de 8D6", un impacto por modelo bajo la línea con F = dado de artillería, PA −3; tabla de averías propia.' }),
   sk_plagueclaw: u({ id: 'sk_plagueclaw', faction: 'sk', name: 'Catapulta de Garra de Plaga', cat: 'mach', tt: 'war', comp: 'rare', ppm: 110, min: 1, max: 1, files: 1,
-    M: 5, WS: 3, BS: 3, S: 3, T: 6, crewT: 3, W: 4, I: 2, A: 3, randA: 'D3+3', Ld: 6, Sv: 7, baseW: 50, baseD: 100,
+    M: 5, WS: 3, BS: 3, S: 3, T: 6, crewT: 4, W: 4, I: 2, A: 3, randA: 'D3+3', Ld: 6, Sv: 7, baseW: 50, baseD: 100,
     ranged: { range: 72, minRange: 12, s: 2, ap: 3, cs: 4, cap: 3, shots: 1, indirect: true, bombard: true, blast5: true, alwaysW: 6, dmg: '1', cumbersome: true }, sr: ['skirmish', 'bombard', 'moveOrFire', 'stubborn'],
     blurb: 'Catapulta de Garra de Plaga (12-72", plantilla de 5", F2 (4), PA −3; un 6 natural para herir siempre hiere).' }),
   sk_warpfire: u({ id: 'sk_warpfire', faction: 'sk', name: 'Lanzallamas de Disformidad', tt: 'regInf', comp: 'special', ppm: 75, min: 1, max: 1, files: 1,
@@ -1887,16 +1892,16 @@ export let UNITS = {
     M: 4, WS: 3, BS: 3, S: 3, T: 3, W: 2, I: 3, A: 1, Ld: 7, arm: 'none',sr: ['darkVit', 'fear', 'immunePsy', 'indom1', 'nehek', 'regen', 'unbreakable', 'undead', 'unstable'], baseW: 25, baseD: 25,
     wizard: { level: 1, lore: 'necro' },regen: 5,  blurb: 'Nigromante menor: nivel 1.' }),
   vc_wightking: u({ id: 'vc_wightking', faction: 'vc', name: 'Rey de los Tumularios', cat: 'char', tt: 'char', comp: 'char', ppm: 85, general: true, ib: 100,
-    M: 4, WS: 5, BS: 0, S: 5, T: 5, W: 3, I: 4, A: 3, Ld: 9, arm: 'heavy', regen: 5, sr: ['indom1', 'fear', 'immunePsy', 'killingBlow', 'rally', 'regen', 'undead', 'unbreakable', 'unstable'], baseW: 25, baseD: 25,
+    M: 4, WS: 5, BS: 0, S: 5, T: 5, W: 3, I: 4, A: 3, Ld: 9, arm: 'heavy', regen: 5, sr: ['indom1', 'fear', 'immunePsy', 'killingBlow', 'regen', 'undead', 'unbreakable', 'unstable'], baseW: 25, baseD: 25,
     blurb: 'Rey tumulario (reglas reconstruidas).' }),
   vc_wightlord: u({ id: 'vc_wightlord', faction: 'vc', name: 'Señor Tumulario', cat: 'char', tt: 'char', comp: 'char', ppm: 40, ib: 50,
-    M: 4, WS: 4, BS: 0, S: 4, T: 5, W: 2, I: 4, A: 2, Ld: 8, arm: 'heavy', regen: 6, sr: ['fear', 'immunePsy', 'killingBlow', 'rally', 'regen', 'undead', 'unbreakable', 'unstable'], baseW: 25, baseD: 25,
+    M: 4, WS: 4, BS: 0, S: 4, T: 5, W: 2, I: 4, A: 2, Ld: 8, arm: 'heavy', regen: 6, sr: ['fear', 'immunePsy', 'killingBlow', 'regen', 'undead', 'unbreakable', 'unstable'], baseW: 25, baseD: 25,
     blurb: 'Señor tumulario: Golpe Mortal, Regeneración (6+). Como Portaestandarte de Batalla (+25 pts): Mantened la Posición mejorado (el Inestable pierde D3 Heridas menos).' }),
   vc_wightking_steed: u({ id: 'vc_wightking_steed', faction: 'vc', name: 'Rey de los Tumularios en Corcel Esquelético', cat: 'char', tt: 'char', comp: 'char', ppm: 99, general: true, ib: 100, mount: true,
-    M: 7, WS: 5, BS: 0, S: 5, T: 5, W: 3, I: 4, A: 3, Ld: 9, arm: 'heavy', mountAtk: { a: 1, S: 3, ap: 0, ws: 2, i: 2 }, regen: 5, sr: ['indom1', 'fear', 'immunePsy', 'killingBlow', 'rally', 'regen', 'undead', 'unbreakable', 'unstable'], baseW: 30, baseD: 60,
+    M: 7, WS: 5, BS: 0, S: 5, T: 5, W: 3, I: 4, A: 3, Ld: 9, arm: 'heavy', mountAtk: { a: 1, S: 3, ap: 0, ws: 2, i: 2 }, regen: 5, sr: ['indom1', 'fear', 'immunePsy', 'killingBlow', 'regen', 'undead', 'unbreakable', 'unstable'], baseW: 30, baseD: 60,
     blurb: 'Sobre un Corcel Esquelético (reglas reconstruidas).' }),
   vc_wightlord_steed: u({ id: 'vc_wightlord_steed', faction: 'vc', name: 'Señor Tumulario en Corcel Esquelético', cat: 'char', tt: 'char', comp: 'char', ppm: 54, ib: 50, mount: true,
-    M: 7, WS: 4, BS: 0, S: 4, T: 5, W: 2, I: 4, A: 2, Ld: 8, arm: 'heavy', mountAtk: { a: 1, S: 3, ap: 0, ws: 2, i: 2 }, regen: 6, sr: ['fear', 'immunePsy', 'killingBlow', 'rally', 'regen', 'undead', 'unbreakable', 'unstable'], baseW: 30, baseD: 60,
+    M: 7, WS: 4, BS: 0, S: 4, T: 5, W: 2, I: 4, A: 2, Ld: 8, arm: 'heavy', mountAtk: { a: 1, S: 3, ap: 0, ws: 2, i: 2 }, regen: 6, sr: ['fear', 'immunePsy', 'killingBlow', 'regen', 'undead', 'unbreakable', 'unstable'], baseW: 30, baseD: 60,
     blurb: 'Sobre un Corcel Esquelético.' }),
   vc_knightshrouds: u({ id: 'vc_knightshrouds', faction: 'vc', name: 'Caballero de las Mortajas', cat: 'char', tt: 'char', comp: 'char', ppm: 110, ib: 25,
     regen: 6, M: 6, WS: 6, BS: 3, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 8, arm: 'none', sr: ['ethereal', 'fear', 'immunePsy', 'magical', 'undead', 'unbreakable'], baseW: 25, baseD: 25,
@@ -1904,7 +1909,7 @@ export let UNITS = {
   vc_knightshrouds_steed: u({ id: 'vc_knightshrouds_steed', faction: 'vc', name: 'Caballero de las Mortajas en Corcel Etéreo', cat: 'char', tt: 'char', comp: 'char', ppm: 145, ib: 25, mount: true,
     regen: 6, M: 8, WS: 6, BS: 3, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 8, arm: 'none', mountAtk: { a: 1, S: 3, ap: 0, ws: 2, i: 2 }, sr: ['ethereal', 'fear', 'immunePsy', 'magical', 'undead', 'unbreakable'], baseW: 30, baseD: 60,
     wizard: { level: 1, lore: 'necro' }, blurb: 'Espectro montado (reglas reconstruidas): Etéreo.' }),
-  vc_zombies: u({ id: 'vc_zombies', faction: 'vc', name: 'Zombis', tt: 'regInf', comp: 'core', ppm: 3, min: 20, max: 40, files: 5,regen: 6, M: 4, W: 1, WS: 2, BS: 0, S: 3, T: 3, I: 1, A: 1, Ld: 2, arm: 'none',sr: ['closeOrder', 'fear', 'horde', 'immunePsy', 'newlyDead', 'regen', 'unbreakable', 'undead', 'unstable'], baseW: 25, baseD: 25,
+  vc_zombies: u({ id: 'vc_zombies', faction: 'vc', name: 'Zombis', tt: 'regInf', comp: 'core', ppm: 3, min: 20, max: 40, files: 5,regen: 6, M: 4, W: 1, WS: 2, BS: 0, S: 3, T: 3, I: 1, A: 1, Ld: 2, arm: 'none',sr: ['closeOrder', 'fear', 'horde', 'immunePsy', 'newlyDead', 'regen', 'unbreakable', 'undead', 'unstable'], bnMax: 0 /* v896 C4 (leg_vampires.txt:454-456): los Zombis solo compran portaestandarte y músico; sin estandarte mágico */, baseW: 25, baseD: 25,
     blurb: 'Hordas de cadáveres.' }),
   vc_skeletons: u({ id: 'vc_skeletons', faction: 'vc', name: 'Guerreros Esqueleto', tt: 'regInf', comp: 'core', ppm: 5, min: 10, max: 99, files: 5,regen: 6, M: 4, W: 1, WS: 2, BS: 2, S: 3, T: 3, I: 2, A: 1, Ld: 5, arm: 'light', avOpt: { shield: 1 },sr: ['closeOrder', 'fear', 'horde', 'immunePsy', 'regen', 'unbreakable', 'undead', 'unstable'], bnMax: 50, baseW: 25, baseD: 25,
     blurb: 'Legiones esqueléticas con escudo.' }),
@@ -1924,7 +1929,7 @@ export let UNITS = {
     blurb: 'Espíritu gimiente (Lamento 8").' }),
   vc_cairnwraith: u({ id: 'vc_cairnwraith', faction: 'vc', name: 'Espectro del Túmulo', cat: 'char', tt: 'char', comp: 'char', ppm: 50,regen: 6, M: 6, WS: 4, BS: 0, S: 3, T: 3, W: 3, I: 2, A: 2, Ld: 6, arm: 'none', melee: { mw: 'D3', noArm: true },sr: ['ethereal', 'fear', 'immunePsy', 'indom1', 'magical', 'regen', 'terror', 'unbreakable', 'undead', 'unstable'], baseW: 25, baseD: 25,
     blurb: 'Espectro: Etéreo.' }),
-  vc_hexwraith: u({ id: 'vc_hexwraith', faction: 'vc', name: 'Espectro Maldito', cat: 'cav', tt: 'lightCav', comp: 'rare', ppm: 31, min: 5, max: 10, files: 5,regen: 6, M: 8, WS: 3, BS: 0, S: 3, T: 3, W: 1, I: 2, A: 1, Ld: 5, arm: 'none',sr: ['ethereal', 'fear', 'flaming', 'flyer', 'immunePsy', 'magical', 'openOrder', 'regen', 'spectralReapers', 'swiftstride', 'terror', 'unbreakable', 'undead', 'unstable'], baseW: 30, baseD: 60,
+  vc_hexwraith: u({ id: 'vc_hexwraith', faction: 'vc', name: 'Espectro Maldito', cat: 'cav', tt: 'lightCav', comp: 'rare', ppm: 31, min: 5, max: 10, files: 5,regen: 6, M: 8, WS: 3, BS: 0, S: 3, T: 3, W: 1, I: 2, A: 2, Ld: 5, arm: 'none',sr: ['ethereal', 'fear', 'flaming', 'flyer', 'immunePsy', 'magical', 'openOrder', 'regen', 'spectralReapers', 'swiftstride', 'terror', 'unbreakable', 'undead', 'unstable'], baseW: 30, baseD: 60,
     blurb: 'Jinete espectral: Etéreo.' }),
   vc_bloodknights: u({ id: 'vc_bloodknights', faction: 'vc', name: 'Caballeros de Sangre', cat: 'cav', tt: 'heavyCav', comp: 'rare', ppm: 39, min: 5, max: 99, files: 5,regen: 6, M: 7, W: 1, WS: 5, BS: 3, S: 4, T: 4, I: 4, A: 2, Ld: 7, arm: 'heavy', avOpt: { shield: 1, barding: 1 }, lance: true, mountAtk: { a: 1, S: 4, ap: 0 },sr: ['accursedW', 'closeOrder', 'counterCharge', 'darkVit', 'fear', 'firstCharge', 'flammable', 'immunePsy', 'indom1', 'martialPride', 'regen', 'swiftstride', 'unbreakable', 'undead', 'unstable'], baseW: 30, baseD: 60,
     bnMax: 50, blurb: 'Caballeros de Sangre: armas malditas (ataques mágicos, Perforante 1), Orgullo marcial (aceptan retos). 0-1 por cada 1.000 pts.' }),
@@ -1947,7 +1952,7 @@ export let UNITS = {
     regen: 6, M: 6, WS: 3, BS: 0, S: 3, T: 4, W: 4, I: 3, A: 1, randA: '1+2D6', Ld: 8, Sv: 4, impact: { n: 'D3+1', S: 4, ap: 0 }, wizard: { level: 1, lore: 'necro' }, sr: ['closeOrder', 'darkVit', 'firstCharge', 'indom1', 'chariot', 'fear', 'immunePsy', 'impact', 'undead', 'unbreakable', 'unstable'], baseW: 50, baseD: 100,
     blurb: 'Carro de Cadáveres (carro pesado 4+): Impactos (D3+1), Indomable (1), Regeneración (6+), Corpsemaster (nivel 1, Necromancia) y los Muertos Inquietos (ataques aleatorios).' }),
   vc_mortis: u({ id: 'vc_mortis', faction: 'vc', name: 'Motor Mortis', cat: 'mach', tt: 'war', comp: 'rare', ppm: 195, min: 1, max: 1, files: 1,
-    regen: 6, M: 8, WS: 3, BS: 0, S: 3, T: 5, W: 5, I: 3, A: 3, randA: '3+D6', Ld: 8, Sv: 4, impact: { n: 'D6+1', S: 5, ap: 0 }, sr: ['closeOrder', 'darkVit', 'firstCharge', 'flyer', 'chariot', 'fear', 'immunePsy', 'impact', 'large', 'reliquary', 'tome', 'undead', 'unbreakable', 'wailing'], baseW: 50, baseD: 100,
+    regen: 6, M: 8, WS: 3, BS: 0, S: 3, T: 5, W: 5, I: 3, A: 3, randA: '3+D6', Ld: 8, Sv: 4, impact: { n: 'D6+1', S: 5, ap: 0 }, sr: ['closeOrder', 'darkVit', 'firstCharge', 'flyer', 'chariot', 'fear', 'immunePsy', 'impact', 'large', 'reliquary', 'tome', 'undead', 'regen', 'unbreakable', 'wailing'], baseW: 50, baseD: 100,
     blurb: 'Motor Mortis (carro pesado 4+): Volar (8), Impactos (D6+1), Regeneración (6+), tres Banshees y la Horda espectral (ataques aleatorios). Relicario maldito (+1 M/I a los muertos vivientes cercanos) y Tomo blasfemo (+1 a lanzar). Treno quejumbroso (Lamento). Pendiente: el doble percance del Tomo.' }),
   // === DEMONIOS DEL CAOS (reglas reconstruidas: no hay libro en la colección) ===
   dm_herald_khorne: u({ id: 'dm_herald_khorne', faction: 'dm', name: 'Heraldo de Khorne', cat: 'char', tt: 'char', comp: 'char', ppm: 80, general: true, ib: 50,
@@ -1975,7 +1980,7 @@ export let UNITS = {
     M: 9, WS: 3, BS: 4, S: 3, T: 3, W: 2, I: 4, A: 5, Ld: 8, arm: 'none', ward: 5, mountAtk: { a: 3, S: 4, ap: 0, ws: 3, i: 4 },sr: ['fear', 'immunePsy', 'unbreakable', 'indom1', 'unstable', 'flyer', 'swiftstride', 'magical'], baseW: 40, baseD: 40,
     wizard: { level: 2, lore: 'illusion' }, blurb: 'Heraldo volador: Vuelo, nivel 2.' }),
   dm_herald_tzeentch_chariot: u({ id: 'dm_herald_tzeentch_chariot', faction: 'dm', name: 'Heraldo de Tzeentch en Carro Ardiente (nivel 2)', cat: 'char', tt: 'heavyChar', comp: 'char', ppm: 180, general: true, ib: 50, mount: true,
-    M: 8, WS: 3, BS: 4, S: 4, T: 5, W: 5, I: 4, A: 4, Ld: 8, arm: 'none', ward: 5, impact: { n: 'D6+1', S: 4, ap: 0 }, mountAtk: { a: 4, S: 4, ap: 0 }, sr: ['fear', 'immunePsy', 'unbreakable', 'indom1', 'unstable', 'chariot', 'flyer', 'impact', 'closeOrder', 'slashAtk'], baseW: 50, baseD: 100,
+    M: 8, WS: 3, BS: 4, S: 4, T: 5, W: 5, I: 4, A: 4, Ld: 8, arm: 'none', ward: 5, impact: { n: 'D6+1', S: 4, ap: 0 }, mountAtk: { a: 4, S: 4, ap: 0 }, sr: ['fear', 'immunePsy', 'unbreakable', 'indom1', 'unstable', 'magical', 'chariot', 'flyer', 'impact', 'closeOrder', 'slashAtk'], baseW: 50, baseD: 100,
     wizard: { level: 2, lore: 'illusion' }, blurb: 'Carro Ardiente: Vuelo, impactos, nivel 2 (reglas reconstruidas).' }),
   dm_bloodthirster: u({ id: 'dm_bloodthirster', faction: 'dm', name: 'Sanguinario', cat: 'char', tt: 'behemoth', comp: 'char', ppm: 355, general: true, ib: 100, mount: true,
     M: 8, WS: 10, BS: 5, S: 6, T: 6, W: 6, I: 7, A: 6, Ld: 9, arm: 'heavy', ward: 5,sr: ['impetuous', 'fear', 'immunePsy', 'unbreakable', 'indom2', 'unstable', 'flyer', 'large', 'terror', 'daemonicCharge', 'furiousCharge', 'impact', 'magRes2', 'magical'], baseW: 60, baseD: 100,impact: { n: 'D3', S: 6, ap: 2 }, 
@@ -1992,7 +1997,7 @@ export let UNITS = {
   dm_prince: u({ id: 'dm_prince', faction: 'dm', name: 'Príncipe Demonio', cat: 'char', tt: 'monInf', comp: 'char', ppm: 210, general: true, ib: 100,
     M: 6, WS: 7, BS: 5, S: 6, T: 5, W: 4, I: 7, A: 5, Ld: 9, arm: 'light', ward: 4, sr: ['fear', 'immunePsy', 'unbreakable', 'indom2', 'unstable', 'magical'], baseW: 50, baseD: 50,
     blurb: 'Príncipe Demonio (Legends): infantería monstruosa, Armadura del Caos, Daemonic.' }),
-  dm_bloodletters: u({ id: 'dm_bloodletters', faction: 'dm', name: 'Sanguinarios de Khorne', tt: 'regInf', comp: 'special', ppm: 14, min: 8, max: 99, files: 5,
+  dm_bloodletters: u({ id: 'dm_bloodletters', faction: 'dm', name: 'Sanguinarios de Khorne', tt: 'heavyInf', comp: 'special', ppm: 14, min: 8, max: 99, files: 5,
     M: 5, W: 1, WS: 5, BS: 3, S: 4, T: 3, I: 4, A: 1, Ld: 7, arm: 'light', ward: 5, melee: { ap: 1 },sr: ['fear', 'immunePsy', 'unbreakable', 'unstable', 'closeOrder', 'impetuous', 'magRes', 'magical'], baseW: 30, baseD: 30,
     blurb: 'Infantería sanguinaria: Frenesí.' }),
   dm_plaguebearers: u({ id: 'dm_plaguebearers', faction: 'dm', name: 'Portadores de la Plaga de Nurgle', tt: 'regInf', comp: 'special', ppm: 13, min: 7, max: 99, files: 5,
@@ -2013,7 +2018,7 @@ export let UNITS = {
     M: 8, W: 2, WS: 5, BS: 0, S: 4, T: 4, I: 4, A: 2, Ld: 7, arm: 'light', ward: 5, melee: { ab: 1 },sr: ['fear', 'immunePsy', 'unbreakable', 'unstable', 'closeOrder', 'counterCharge', 'impetuous', 'magRes2', 'magical'], baseW: 30, baseD: 60,
     blurb: 'Jauría veloz.' }),
   dm_bloodcrushers: u({ id: 'dm_bloodcrushers', faction: 'dm', name: 'Machacasangre de Khorne', cat: 'cav', tt: 'monCav', comp: 'rare', ppm: 65, min: 3, max: 99, files: 3,
-    M: 7, WS: 5, BS: 3, S: 4, T: 4, W: 3, I: 4, A: 1, Ld: 7, arm: 'light', avOpt: { barding: 1, hide: 1 }, ward: 5, impact: { n: '2', S: 5, ap: 0, perModel: true },sr: ['fear', 'immunePsy', 'unbreakable', 'unstable', 'closeOrder', 'impetuous', 'impact', 'magRes', 'swiftstride', 'magical'], baseW: 50, baseD: 75,
+    M: 7, WS: 5, BS: 3, S: 4, T: 4, W: 3, I: 4, A: 3, Ld: 7, arm: 'light', avOpt: { barding: 1, hide: 1 }, ward: 5, impact: { n: '2', S: 5, ap: 0, perModel: true }, mountAtk: { a: 2, S: 5, ap: 2, ws: 4, i: 2 } /* v891 C2 DD-001: Juggernaut HA4 F5 I2 A2, pezuñas de bronce F AP-2 (leg_daemons.txt:216,237) */,sr: ['fear', 'immunePsy', 'unbreakable', 'unstable', 'closeOrder', 'impetuous', 'impact', 'magRes', 'swiftstride', 'magical'], baseW: 50, baseD: 75,
     blurb: 'Caballería demoníaca: Frenesí, impactos.' }),
   dm_plaguedrones: u({ id: 'dm_plaguedrones', faction: 'dm', name: 'Zánganos de la Plaga de Nurgle', tt: 'monCav', comp: 'rare', ppm: 63, min: 3, max: 99, files: 3,
     regen: 6, M: 9, WS: 3, BS: 3, S: 4, T: 5, W: 3, I: 2, A: 4, Ld: 7, arm: 'none', ward: 5, melee: { ab: 1, noRegen: true }, mountAtk: { a: 3, S: 5, ap: 0, ab: 2 }, ranged: { range: 12, s: 5, ap: 1, shots: 1, ab: 0, dmg: 'D3', ms: true, sr: ['moveShoot'] }, sr: ['fear', 'immunePsy', 'unbreakable', 'unstable', 'flyer', 'poisoned', 'swiftstride', 'skirmish', 'magical'], baseW: 40, baseD: 40,
@@ -2021,7 +2026,7 @@ export let UNITS = {
   dm_seekers: u({ id: 'dm_seekers', faction: 'dm', name: 'Buscadores de Slaanesh', cat: 'cav', tt: 'lightCav', comp: 'special', ppm: 21, min: 5, max: 99, files: 5,
     M: 9, W: 1, WS: 4, BS: 3, S: 3, T: 3, I: 5, A: 1, Ld: 7, arm: 'none', ward: 5, melee: { ab: 2, ap: 1, extra: 1, twoHands: true },sr: ['fear', 'immunePsy', 'unbreakable', 'unstable', 'fastCav', 'counterCharge', 'swiftstride', 'openOrder', 'skirmish', 'poisoned', 'magical'], baseW: 30, baseD: 60,
     blurb: 'Jinetes veloces: Golpear primero.' }),
-  dm_screamers: u({ id: 'dm_screamers', faction: 'dm', name: 'Chillones de Tzeentch', tt: 'monInf', comp: 'rare', ppm: 44, min: 3, max: 99, files: 3,
+  dm_screamers: u({ id: 'dm_screamers', faction: 'dm', name: 'Chillones de Tzeentch', tt: 'warBeasts', comp: 'rare', ppm: 44, min: 3, max: 99, files: 3,
     M: 1, WS: 3, BS: 0, S: 4, T: 4, W: 2, I: 4, A: 2, Ld: 7, arm: 'none', ward: 5, melee: { ap: 1, mwMon: true }, sr: ['fear', 'immunePsy', 'unbreakable', 'unstable', 'flyer', 'skirmish', 'swiftstride', 'loner', 'slashAtk', 'magical'], baseW: 40, baseD: 60,
     blurb: 'Rayas voladoras: Vuelo.' }),
   dm_flamers: u({ id: 'dm_flamers', faction: 'dm', name: 'Lanzallamas de Tzeentch', tt: 'regInf', comp: 'rare', ppm: 40, min: 3, max: 6, files: 3,
@@ -2037,16 +2042,16 @@ export let UNITS = {
     M: 8, WS: 4, BS: 0, S: 4, T: 4, W: 3, I: 6, A: 3, Ld: 7, arm: 'none', ward: 5,sr: ['fear', 'immunePsy', 'unbreakable', 'unstable', 'closeOrder', 'swiftstride', 'soporific', 'magical'], baseW: 50, baseD: 75,
     blurb: 'Bestias de Slaanesh: Veneno.' }),
   dm_skullcannon: u({ id: 'dm_skullcannon', faction: 'dm', name: 'Cañón de Calaveras de Khorne', cat: 'mach', tt: 'war', comp: 'rare', ppm: 185, min: 1, max: 1, files: 1,
-    M: 7, WS: 5, BS: 4, S: 5, T: 5, W: 4, I: 2, A: 3, Ld: 8, Sv: 4, ward: 5, impact: { n: 'D3+1', S: 5, ap: 0 }, mountAtk: { a: 2, S: 4, ap: 1 }, stompN: 'D3', ranged: { range: 36, s: 8, ap: 2, shots: 1, ab: 2, dmg: 'D3', cannon: true, cumbersome: true, skullMis: true }, ranged2: { range: 8, s: 4, ap: 1, shots: 1, ab: 0, breath: true }, sr: ['brazenWheels', 'closeOrder', 'fear', 'immunePsy', 'unbreakable', 'unstable', 'impact', 'stomp', 'firstCharge', 'impetuous'], baseW: 50, baseD: 100,
+    M: 7, WS: 5, BS: 4, S: 5, T: 5, W: 4, I: 2, A: 3, Ld: 8, Sv: 4, ward: 5, impact: { n: 'D3+1', S: 5, ap: 0 }, mountAtk: { a: 2, S: 4, ap: 1 }, stompN: 'D3', ranged: { range: 36, s: 8, ap: 2, shots: 1, ab: 2, dmg: 'D3', cannon: true, cumbersome: true, skullMis: true }, ranged2: { range: 8, s: 4, ap: 1, shots: 1, ab: 0, breath: true }, sr: ['brazenWheels', 'closeOrder', 'fear', 'immunePsy', 'unbreakable', 'unstable', 'magical', 'impact', 'stomp', 'firstCharge', 'impetuous'], baseW: 50, baseD: 100,
     blurb: 'Cañón de Khorne (Carro pesado, armadura 4+): bala maciza 36" F8 PA −2 Bane (2) Heridas múltiples (D3), metralla (aliento F4 PA −1), Ruedas de bronce (pisotón PA −3 salvo behemots). Una Avería le quita 1 Herida.' }),
-  dm_hellflayer: u({ id: 'dm_hellflayer', faction: 'dm', name: 'Hellflayer de Slaanesh', cat: 'cav', tt: 'heavyChar', comp: 'rare', ppm: 145, min: 1, max: 1, files: 1,
-    M: 9, WS: 5, BS: 3, S: 3, T: 4, W: 4, I: 5, A: 6, Ld: 7, arm: 'none', Sv: 5, ward: 5, impact: { n: '2D6+1', S: 4, ap: 0 }, slots: [{ n: 4 }, { n: 'rest', poison: true, ab: 1 }], sr: ['fear', 'immunePsy', 'unbreakable', 'unstable', 'chariot', 'impact', 'closeOrder', 'counterCharge', 'firstCharge', 'swiftstride'], baseW: 60, baseD: 100,
+  dm_hellflayer: u({ id: 'dm_hellflayer', faction: 'dm', name: 'Hellflayer de Slaanesh', cat: 'cav', tt: 'lightChar', comp: 'rare', ppm: 145, min: 1, max: 1, files: 1,
+    M: 9, WS: 5, BS: 3, S: 3, T: 4, W: 4, I: 5, A: 6, Ld: 7, arm: 'none', Sv: 5, ward: 5, impact: { n: '2D6+1', S: 4, ap: 0 }, slots: [{ n: 4 }, { n: 'rest', poison: true, ab: 1 }], sr: ['fear', 'immunePsy', 'unbreakable', 'unstable', 'magical', 'chariot', 'impact', 'closeOrder', 'counterCharge', 'firstCharge', 'swiftstride'], baseW: 60, baseD: 100,
     blurb: 'Carro ligero con Alluress y dos Daemonettes: Armadura 5+, Impactos (2D6+1), Daemónico (salv. especial 5+), Contracarga; los corceles tienen ataques envenenados y Bane (1).' }),
   dm_brimstone: u({ id: 'dm_brimstone', faction: 'dm', name: 'Horrores de Azufre de Tzeentch', tt: 'swarm', comp: 'special', ppm: 38, min: 2, max: 99, files: 3,
     M: 5, WS: 2, BS: 2, S: 2, T: 3, W: 6, I: 2, A: 4, Ld: 5, arm: 'none', ward: 5,sr: ['fear', 'immunePsy', 'unbreakable', 'unstable', 'flaming', 'skirmish', 'loner', 'magical'], baseW: 40, baseD: 40,
     blurb: 'Enjambre de Tzeentch: Ataques flamígeros, escaramuzadores, Solitarios.' }),
-  dm_seekerchariot: u({ id: 'dm_seekerchariot', faction: 'dm', name: 'Carro de Buscadores de Slaanesh', cat: 'cav', tt: 'heavyChar', comp: 'rare', ppm: 100, min: 1, max: 3, files: 1,
-    M: 9, WS: 4, BS: 0, S: 3, T: 4, W: 4, I: 5, A: 4, Ld: 7, arm: 'none', Sv: 5, ward: 5, impact: { n: 'D3+1', S: 4, ap: 0 }, slots: [{ n: 2 }, { n: 'rest', poison: true, ab: 1 }], sr: ['chariot', 'counterCharge', 'fear', 'firstCharge', 'immunePsy', 'impact', 'openOrder', 'swiftstride', 'unbreakable', 'unstable'], baseW: 50, baseD: 100,
+  dm_seekerchariot: u({ id: 'dm_seekerchariot', faction: 'dm', name: 'Carro de Buscadores de Slaanesh', cat: 'cav', tt: 'lightChar', comp: 'rare', ppm: 100, min: 1, max: 3, files: 1,
+    M: 9, WS: 4, BS: 0, S: 3, T: 4, W: 4, I: 5, A: 4, Ld: 7, arm: 'none', Sv: 5, ward: 5, impact: { n: 'D3+1', S: 4, ap: 0 }, slots: [{ n: 2 }, { n: 'rest', poison: true, ab: 1 }], sr: ['chariot', 'counterCharge', 'fear', 'firstCharge', 'immunePsy', 'impact', 'openOrder', 'swiftstride', 'unbreakable', 'unstable', 'magical'], baseW: 50, baseD: 100,
     blurb: 'Carro Buscador (carro ligero, armadura 5+): Impactos (D3+1), Contracarga, Primera carga, Impetuoso; dos Daemonettes y dos corceles (envenenados, Bane (1)).' }),
   dm_soulgrinder: u({ id: 'dm_soulgrinder', faction: 'dm', name: 'Moledor de Almas', tt: 'behemoth', comp: 'rare', ppm: 255, min: 1, max: 1, files: 1,
     M: 8, WS: 3, BS: 3, S: 6, T: 6, W: 6, I: 3, A: 4, Ld: 7, arm: 'heavy', ward: 5, melee: { ap: 3 }, ranged: { range: 12, s: 4, ap: 1, shots: 'D6', ab: 0, grape: true, skullMis: true, cumbersome: true }, stompN: 'D6+1', sr: ['fear', 'immunePsy', 'unbreakable', 'unstable', 'killingBlow', 'large', 'stomp', 'terror', 'closeOrder', 'furiousCharge', 'reserveMove', 'magical'], baseW: 100, baseD: 150,
@@ -2087,28 +2092,28 @@ export let UNITS = {
     wizard: { level: 3, lore: 'beasts' }, blurb: 'Matarife con Caldero de Carnicero: Impactos (D3+1) y Ofrenda al Gran Maw.' }),
   ok_firebelly: u({ id: 'ok_firebelly', faction: 'ok', name: 'Panzafuego', cat: 'char', tt: 'char', comp: 'char', ppm: 110, ib: 50,impact: { n: '1', S: 4, ap: 0 }, M: 6, WS: 3, BS: 2, S: 4, T: 5, W: 4, I: 2, A: 3, Ld: 7, arm: 'none', ranged: { range: 8, s: 4, ap: 1, shots: 1, breath: true, flaming: true, sr: ['ogreCharge', 'fear'] },sr: ['fear', 'flaming', 'impact', 'ogreCharge', 'volcano'], baseW: 40, baseD: 40,
     wizard: { level: 1, lore: 'elementalism' }, blurb: 'Mago de fuego ogro: nivel 2.' }),
-  ok_bulls: u({ id: 'ok_bulls', faction: 'ok', name: 'Toros Ogro', tt: 'monInf', comp: 'core', ppm: 31, min: 3, max: 12, files: 3,
+  ok_bulls: u({ id: 'ok_bulls', faction: 'ok', name: 'Toros Ogro', tt: 'monInf', comp: 'core', ppm: 31, min: 3, max: 99, files: 3,
     impact: { n: '1', S: 4, ap: 0, perModel: true }, M: 6, WS: 3, BS: 2, S: 4, T: 4, W: 3, I: 2, A: 3, Ld: 7, arm: 'light',sr: ['closeOrder', 'fear', 'impact', 'ogreCharge'], baseW: 40, baseD: 40,
     blurb: 'Infantería ogra básica.' }),
   ok_gnoblars: u({ id: 'ok_gnoblars', faction: 'ok', name: 'Gnoblars', tt: 'regInf', comp: 'core', ppm: 2, min: 20, max: 99, files: 5,
     M: 4, W: 1, WS: 2, BS: 3, S: 2, T: 3, I: 3, A: 1, Ld: 5, arm: 'none',sr: ['closeOrder', 'horde', 'largelyInsig'], baseW: 25, baseD: 25,
     blurb: 'Pequeños goblinoides: escaramuza.' }),
-  ok_trappers: u({ id: 'ok_trappers', faction: 'ok', name: 'Trampeadores Gnoblar', tt: 'regInf', comp: 'core', ppm: 5, min: 10, max: 20, files: 5, champBS: true, champNoA: true, /* Snarefinger HP4 (leg_ogres L373) */
+  ok_trappers: u({ id: 'ok_trappers', faction: 'ok', name: 'Trampeadores Gnoblar', tt: 'regInf', comp: 'core', ppm: 5, min: 10, max: 99, files: 5, champBS: true, champNoA: true, /* Snarefinger HP4 (leg_ogres L373) */
     M: 4, W: 1, WS: 2, BS: 3, S: 2, T: 3, I: 3, A: 1, Ld: 5, arm: 'none',sr: ['largelyInsig', 'mtCover', 'scouts', 'skirmish', 'trapsSnares'], baseW: 25, baseD: 25,
     blurb: 'Exploradores gnoblar.' }),
   ok_sabretusks: u({ id: 'ok_sabretusks', faction: 'ok', name: 'Colmillos de Sable', cat: 'cav', tt: 'warBeasts', comp: 'core', ppm: 17, min: 2, max: 10, files: 2,
     M: 8, WS: 4, BS: 0, S: 4, T: 4, W: 2, I: 4, A: 2, Ld: 6, arm: 'none', melee: { ab: 1 }, sr: ['fear', 'impetuous', 'loner', 'mtCover', 'openOrder', 'skirmish', 'swiftstride'], baseW: 25, baseD: 50,
     blurb: 'Colmillos de Sable: Bane de Armadura (1), Miedo, Impetuosos, Escaramuzadores, Rapidez (Emboscada/Exploradores/Vanguardia opcionales).' }),
-  ok_ironguts: u({ id: 'ok_ironguts', faction: 'ok', name: 'Panzahierro', tt: 'monInf', comp: 'core', ppm: 39, min: 3, max: 9, files: 3,impact: { n: '1', S: 4, ap: 0, perModel: true }, M: 6, WS: 3, BS: 2, S: 4, T: 4, W: 3, I: 2, A: 3, Ld: 8, arm: 'heavy', melee: { sb: 2, ap: 2, ab: 1, twoHands: true, last: true },sr: ['closeOrder', 'fear', 'impact', 'ogreCharge'], baseW: 40, baseD: 40,
+  ok_ironguts: u({ id: 'ok_ironguts', faction: 'ok', name: 'Panzahierro', tt: 'monInf', comp: 'core', ppm: 39, min: 3, max: 99, files: 3,impact: { n: '1', S: 4, ap: 0, perModel: true }, M: 6, WS: 3, BS: 2, S: 4, T: 4, W: 3, I: 2, A: 3, Ld: 8, arm: 'heavy', melee: { sb: 2, ap: 2, ab: 1, twoHands: true, last: true },sr: ['closeOrder', 'fear', 'impact', 'ogreCharge'], baseW: 40, baseD: 40,
     blurb: 'Ogros de élite con armadura: Tozudos.' }),
-  ok_leadbelchers: u({ id: 'ok_leadbelchers', faction: 'ok', name: 'Plomiescupidores', tt: 'monInf', comp: 'special', ppm: 41, min: 3, max: 9, files: 3,impact: { n: '1', S: 4, ap: 0, perModel: true }, M: 6, WS: 3, BS: 3, S: 4, T: 4, W: 3, I: 2, A: 3, Ld: 7, arm: 'light', ranged: { range: 12, s: 4, ap: 1, shots: 'D6', ab: 0, sr: ['ogreCharge', 'fear'] },sr: ['closeOrder', 'fear', 'impact', 'ogreCharge'], baseW: 40, baseD: 40,
+  ok_leadbelchers: u({ id: 'ok_leadbelchers', faction: 'ok', name: 'Plomiescupidores', tt: 'monInf', comp: 'special', ppm: 41, min: 3, max: 99, files: 3,impact: { n: '1', S: 4, ap: 0, perModel: true }, M: 6, WS: 3, BS: 3, S: 4, T: 4, W: 3, I: 2, A: 3, Ld: 7, arm: 'light', ranged: { range: 12, s: 4, ap: 1, shots: 'D6', ab: 0, sr: ['ogreCharge', 'fear'] },sr: ['closeOrder', 'fear', 'impact', 'ogreCharge'], baseW: 40, baseD: 40,
     blurb: 'Ogros con cañones de mano.' }),
-  ok_maneaters: u({ id: 'ok_maneaters', faction: 'ok', name: 'Devoradores', tt: 'monInf', comp: 'special', ppm: 54, min: 2, max: 9, files: 3,impact: { n: '1', S: 5, ap: 0, perModel: true }, M: 6, WS: 4, BS: 4, S: 5, T: 4, W: 3, I: 3, A: 4, Ld: 8, arm: 'light',sr: ['closeOrder', 'fear', 'impact', 'ogreCharge'], baseW: 40, baseD: 40,
+  ok_maneaters: u({ id: 'ok_maneaters', faction: 'ok', name: 'Devoradores', tt: 'monInf', comp: 'special', ppm: 54, min: 2, max: 99, files: 3,impact: { n: '1', S: 5, ap: 0, perModel: true }, M: 6, WS: 4, BS: 4, S: 5, T: 4, W: 3, I: 3, A: 4, Ld: 8, arm: 'light',sr: ['closeOrder', 'fear', 'impact', 'ogreCharge'], baseW: 40, baseD: 40,
     blurb: 'Mercenarios ogros veteranos.' }),
-  ok_mournfang: u({ id: 'ok_mournfang', faction: 'ok', name: 'Caballería Colmillotriste', cat: 'cav', tt: 'monCav', comp: 'special', ppm: 64, min: 2, max: 5, files: 3,
+  ok_mournfang: u({ id: 'ok_mournfang', faction: 'ok', name: 'Caballería Colmillotriste', cat: 'cav', tt: 'monCav', comp: 'special', ppm: 64, min: 2, max: 99, files: 3,
     impact: { n: 'D3', S: 5, ap: 0, perModel: true }, M: 8, WS: 3, BS: 2, S: 4, T: 4, W: 4, I: 2, A: 6, Ld: 7, arm: 'light', avOpt: { hide: 1 }, mountAtk: { a: 3, S: 5, ap: 1, ab: 1, ws: 3, i: 2 }, sr: ['fear', 'closeOrder', 'swiftstride', 'impact', 'mournfangCharge'], baseW: 50, baseD: 100,
     blurb: 'Ogros sobre Colmillotriste: Ogro (F4, 3 A) + bestia (F5, 3 A, Colmillos monstruosos FP −1, Penetración 1). Piel acorazada (1), Miedo, Impactos (D3), Carga del Colmillotriste.' }),
-  ok_yhetees: u({ id: 'ok_yhetees', faction: 'ok', name: 'Yhetis', tt: 'monInf', comp: 'special', ppm: 46, min: 3, max: 6, files: 3,
+  ok_yhetees: u({ id: 'ok_yhetees', faction: 'ok', name: 'Yhetis', tt: 'monInf', comp: 'special', ppm: 46, min: 3, max: 99, files: 3,
     M: 7, WS: 3, BS: 0, S: 5, T: 4, W: 3, I: 4, A: 3, Ld: 7, arm: 'none', avOpt: { hide: 1 }, melee: { ap: 1, ab: 1 }, sr: ['fear', 'flammable', 'loner', 'mtCover', 'openOrder', 'swiftstride', 'numbChill', 'magical'], baseW: 40, baseD: 40,
     blurb: 'Yhetis: Piel acorazada (1), armas de escarcha (F, FP −1, Bane (1), mágicas), Miedo, Escalofrío entumecedor, Inflamables.' }),
   ok_gorgers: u({ id: 'ok_gorgers', faction: 'ok', name: 'Devoradores Gorger', tt: 'monInf', comp: 'rare', ppm: 90, min: 3, max: 6, files: 3,
@@ -2143,10 +2148,10 @@ export let UNITS = {
     M: 3, WS: 5, BS: 4, S: 4, T: 5, W: 3, I: 2, A: 3, Ld: 10, arm: 'heavy', sr: ['blackshard', 'resolute', 'stubborn', 'sorcCurse', 'infernalEng', 'ensorcelled'], baseW: 25, baseD: 25,
     wizard: { level: 3, lore: 'dark' }, blurb: 'Gran hechicero enano del caos: nivel 3 (reglas reconstruidas).' }),
   cd_daemonsmith_taurus: u({ id: 'cd_daemonsmith_taurus', faction: 'cd', name: 'Forjademonios en Gran Taurus', cat: 'char', tt: 'behemoth', comp: 'char', ppm: 205, ib: 50, mount: true,
-    M: 6, WS: 5, BS: 4, S: 5, T: 4, W: 6, I: 3, A: 5, Ld: 9, arm: 'heavy', mountAtk: { a: 3, S: 5, ap: 1, flame: true, horn: true }, stompN: 'D3', sr: ['sorcCurse', 'infernalEng', 'blackshard', 'resolute', 'bornFire', 'blazingBody', 'closeOrder', 'flyer', 'furiousCharge', 'large', 'stomp', 'swiftstride', 'terror'], baseW: 60, baseD: 100,
+    M: 6, WS: 5, BS: 4, S: 5, T: 4, W: 6, I: 3, A: 5, Ld: 9, arm: 'heavy', mountAtk: { a: 3, S: 5, ap: 1, flame: true, horn: true }, stompN: 'D3', sr: ['sorcCurse', 'infernalEng', 'blackshard', 'resolute', 'stubborn', 'ensorcelled', 'bornFire', 'blazingBody', 'closeOrder', 'flyer', 'furiousCharge', 'large', 'stomp', 'swiftstride', 'terror'], baseW: 60, baseD: 100,
     wizard: { level: 1, lore: 'dark' }, blurb: 'Sobre un Gran Taurus alado: Vuelo, Terror (reglas reconstruidas).' }),
   cd_prophet_taurus: u({ id: 'cd_prophet_taurus', faction: 'cd', name: 'Profeta Hechicero en Gran Taurus (nivel 3)', cat: 'char', tt: 'behemoth', comp: 'char', ppm: 315, general: true, ib: 100, mount: true,
-    M: 6, WS: 5, BS: 4, S: 5, T: 5, W: 7, I: 3, A: 6, Ld: 10, arm: 'heavy', mountAtk: { a: 3, S: 5, ap: 1, flame: true, horn: true }, stompN: 'D3', sr: ['sorcCurse', 'infernalEng', 'blackshard', 'resolute', 'bornFire', 'blazingBody', 'closeOrder', 'flyer', 'furiousCharge', 'large', 'rally', 'stomp', 'swiftstride', 'terror'], baseW: 60, baseD: 100,
+    M: 6, WS: 5, BS: 4, S: 5, T: 5, W: 7, I: 3, A: 6, Ld: 10, arm: 'heavy', mountAtk: { a: 3, S: 5, ap: 1, flame: true, horn: true }, stompN: 'D3', sr: ['sorcCurse', 'infernalEng', 'blackshard', 'resolute', 'stubborn', 'ensorcelled', 'bornFire', 'blazingBody', 'closeOrder', 'flyer', 'furiousCharge', 'large', 'stomp', 'swiftstride', 'terror'], baseW: 60, baseD: 100,
     wizard: { level: 3, lore: 'dark' }, blurb: 'Sobre un Gran Taurus alado: Vuelo, Terror, nivel 3 (reglas reconstruidas).' }),
   cd_khan: u({ id: 'cd_khan', faction: 'cd', name: 'Khan Hobgoblin', cat: 'char', tt: 'char', comp: 'char', ppm: 45, general: true, ib: 50,
     M: 4, WS: 5, BS: 4, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 7, arm: 'none',sr: ['backstab', 'evasive', 'levies', 'warband'], baseW: 25, baseD: 25,
@@ -2154,7 +2159,7 @@ export let UNITS = {
   cd_khan_wolf: u({ id: 'cd_khan_wolf', faction: 'cd', name: 'Khan Hobgoblin en Lobo Gigante', cat: 'char', tt: 'char', comp: 'char', ppm: 55, general: true, ib: 50, mount: true,
     M: 9, WS: 5, BS: 4, S: 4, T: 4, W: 2, I: 5, A: 3, Ld: 7, arm: 'none', mountAtk: { a: 1, S: 3, ap: 0, ws: 3, i: 3 },sr: ['backstab', 'evasive', 'levies', 'warband', 'fastCav', 'fireFlee', 'swiftstride'], baseW: 25, baseD: 50,
     blurb: 'Khan sobre lobo gigante.' }),
-  cd_taruk: u({ id: 'cd_taruk', faction: 'cd', name: 'Taur\'ruk Centauro Toro', cat: 'char', tt: 'char', comp: 'char', ppm: 145, general: true, ib: 75, mount: true,
+  cd_taruk: u({ id: 'cd_taruk', faction: 'cd', name: 'Taur\'ruk Centauro Toro', cat: 'char', tt: 'monCav', comp: 'char', ppm: 145, general: true, ib: 75, mount: true,
     M: 7, WS: 5, BS: 2, S: 5, T: 5, W: 4, I: 4, A: 4, Ld: 9, arm: 'heavy', avOpt: { hide: 1 }, impact: { n: 'D3+1', S: 5, ap: 0 }, melee: { ab: 1 }, sr: ['firstCharge', 'stampede', 'stubborn', 'ensorcelled', 'blackshard', 'fear', 'impact', 'swiftstride', 'loner'], baseW: 50, baseD: 75,
     blurb: 'Taur\'ruk: monstruo de caballería (Bane de Armadura (1), Piel acorazada (1), Impactos (D3+1), Estampida, Primera carga, Miedo).' }),
   cd_guard: u({ id: 'cd_guard', faction: 'cd', name: 'Guardia Infernal', tt: 'heavyInf', comp: 'core', ppm: 11, min: 10, max: 99, files: 5,
@@ -2230,11 +2235,11 @@ export let UNITS = {
   ct_strategist_lantern: u({ id: 'ct_strategist_lantern', faction: 'ct', name: 'Estratega en Linterna Celeste', cat: 'char', tt: 'char', comp: 'char', ppm: 175, ib: 50, mount: true,
     M: 8, WS: 4, BS: 4, S: 3, T: 5, W: 9, I: 3, A: 1, Ld: 9, arm: 'heavy', mountAtk: { a: 1, S: 5, ap: 0 }, sr: ['grandStrategist', 'harmony', 'willDragons', 'flyer', 'large', 'beacon'], baseW: 100, baseD: 100,
     blurb: 'Montado en Linterna Celeste (40 + 135 pts).' }),
-  ct_shugengan: u({ id: 'ct_shugengan', faction: 'ct', name: 'Señor Shugengan (nivel 2)', cat: 'char', tt: 'monCreature', comp: 'char', ppm: 220, general: true, ib: 100,
+  ct_shugengan: u({ id: 'ct_shugengan', faction: 'ct', ctYY: true, name: 'Señor Shugengan (nivel 2)', cat: 'char', tt: 'monCreature', comp: 'char', ppm: 220, general: true, ib: 100,
     M: 8, WS: 6, BS: 3, S: 4, T: 5, W: 7, I: 6, A: 4, Ld: 9, arm: 'light', ward: 5, avOpt: { hide: 2 }, melee: { ap: 1 }, mountAtk: { a: 3, S: 5, ap: 1, ab: 1 }, impact: { n: 'D3+1', S: 5, ap: 0 },
     sr: ['counterCharge', 'fear', 'flyer', 'impact', 'strikeFirst', 'swiftstride', 'willDragons', 'masteryWinds'], baseW: 60, baseD: 100,
     wizard: { level: 2, lore: 'elementalism' }, blurb: 'Criatura monstruosa (personaje) 60×100: Vuelo (9), Miedo, Armadura celestial (5+), Piel acorazada (2), Impactos D3+1, Golpear primero. Nivel 2 (+30 nivel 3, +60 nivel 4). Lore de Yang o Yin gratis.' }),
-  ct_shugengan_gen: u({ id: 'ct_shugengan_gen', faction: 'ct', name: 'General Shugengan (nivel 1)', cat: 'char', tt: 'monCreature', comp: 'char', ppm: 145, general: true, ib: 50,
+  ct_shugengan_gen: u({ id: 'ct_shugengan_gen', faction: 'ct', ctYY: true, name: 'General Shugengan (nivel 1)', cat: 'char', tt: 'monCreature', comp: 'char', ppm: 145, general: true, ib: 50,
     M: 8, WS: 5, BS: 3, S: 4, T: 5, W: 6, I: 5, A: 3, Ld: 8, arm: 'light', ward: 5, avOpt: { hide: 2 }, melee: { ap: 1 }, mountAtk: { a: 3, S: 5, ap: 1, ab: 1 }, impact: { n: 'D3+1', S: 5, ap: 0 },
     sr: ['counterCharge', 'fear', 'flyer', 'impact', 'strikeFirst', 'swiftstride', 'willDragons', 'masteryWinds'], baseW: 60, baseD: 100,
     wizard: { level: 1, lore: 'elementalism' }, blurb: 'Criatura monstruosa (personaje): Vuelo (9), Miedo, Armadura celestial (5+). Nivel 1 (+30 nivel 2).' }),
@@ -2255,6 +2260,31 @@ export let UNITS = {
   ct_lancers: u({ id: 'ct_lancers', faction: 'ct', name: 'Lanceros de Jade', cat: 'cav', tt: 'heavyCav', comp: 'special', ppm: 20, min: 5, max: 15, files: 5, ib: 50,
     M: 7, WS: 4, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 8, arm: 'heavy', avOpt: { shield: 1, barding: 1 }, spear: true, spearAp: 1, spearAb: 1, mountAtk: { a: 1, S: 3, ap: 0, ws: 3 }, sr: ['closeOrder', 'counterCharge', 'cataphract', 'horde', 'swiftstride', 'willDragons'], bnMax: 50, baseW: 30, baseD: 60,
     blurb: 'Heavy cavalry (20 pts + caballo): lanza cathayana, Cataphracts, Contracarga, Horda, Zancada. 0-1 por 1.000 pts como Básica. Adiestrados/Tozudos/Emboscadores (0-1 por 1.000).' }),
+  // === CATAY v911 H6 (AJ Breaching of the Great Bastion; tow.whfb.app, web_v911.txt W11-LEVY/CRANE/HAIL/ASTRO) ===
+  ct_levy: u({ id: 'ct_levy', faction: 'ct', name: 'Leva Campesina (lanzas largas)', tt: 'regInf', comp: 'core', ppm: 4, min: 10, max: 100, files: 5, champBS: true,
+    M: 4, WS: 2, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 5, champLd: 6, arm: 'none', sr: ['closeOrder', 'extraRank', 'horde', 'strikeFirst', 'warband'], baseW: 25, baseD: 25,
+    blurb: 'Infantería regular (4 pts): Orden cerrado, Horda, Banda de guerra. Lanzas largas (gratis): Golpear primero y Luchar en fila extra. Armadura ligera +1/modelo, Anciano campesino (campeón; HA2 HP4 A2 Ld6) +8, estandarte +5, músico +5, Emboscadores +1/modelo (0-1 por 1.000 pts).' }),
+  ct_levy_bow: u({ id: 'ct_levy_bow', faction: 'ct', name: 'Leva Campesina (arcos de guerra)', tt: 'regInf', comp: 'core', ppm: 4, min: 10, max: 100, files: 5, champBS: true,
+    M: 4, WS: 2, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 5, champLd: 6, arm: 'none', ranged: W.warbow, sr: ['closeOrder', 'horde', 'warband'], baseW: 25, baseD: 25,
+    blurb: 'Infantería regular (4 pts): Orden cerrado, Horda, Banda de guerra. Arcos de guerra (gratis). Escaramuzadores gratis en vez de Orden cerrado. Armadura ligera +1/modelo, Anciano campesino +8, estandarte +5, músico +5, Emboscadores +1/modelo (0-1 por 1.000 pts).' }),
+  ct_crane: u({ id: 'ct_crane', faction: 'ct', name: 'Equipos de Artilleros Grulla', tt: 'regInf', comp: 'special', ppm: 16, min: 3, max: 8, files: 4,
+    M: 4, WS: 3, BS: 3, S: 3, T: 3, W: 2, I: 3, A: 2, Ld: 7, arm: 'light', avOpt: { shield: 1, tower: 1 }, ranged: { range: 36, s: 6, ap: 2, shots: 1, ab: 2, cumbersome: true }, sr: ['moveOrFire', 'openOrder'], baseW: 25, baseD: 50,
+    blurb: 'Infantería regular (16 pts por equipo, 2 Heridas): cañón grulla (36", F6, FP −2, Perforación (2), Pesada, Mover o disparar), armadura ligera y escudos torre (+3 a la armadura contra ataques del arco frontal; nada contra flanco o retaguardia). Orden abierto. 0-1 unidad por 1.000 pts: Emboscadores +1/modelo y/o Movimiento de reserva +2/modelo.' }),
+  ct_ironhail: u({ id: 'ct_ironhail', faction: 'ct', name: 'Fusileros Granizo de Hierro', tt: 'regInf', comp: 'special', ppm: 12, min: 4, max: 12, files: 4, champBS: true, champNoA: true,
+    M: 4, WS: 3, BS: 3, S: 3, T: 3, W: 1, I: 3, A: 1, Ld: 7, arm: 'light', ranged: { range: 12, s: 3, ap: 1, shots: 'D3', ms: true, noPen: true, ab: 0, sr: ['moveShoot'] }, sr: ['openOrder', 'skirmish'], baseW: 25, baseD: 25,
+    blurb: 'Infantería regular (12 pts): fusil de granizo de hierro (12", F3, FP −1, Mover y disparar, Disparos múltiples (D3), sin penalizadores por largo alcance, Disparos múltiples ni Aguantar y disparar). Armadura ligera. Orden abierto o Escaramuzadores. Bombas de pólvora +2/modelo (toda la unidad). Tirador (campeón, HP4) +6 por unidad. Sin estandarte ni músico.' }),
+  ct_astromancer: u({ id: 'ct_astromancer', faction: 'ct', name: 'Astromante nivel 1', cat: 'char', tt: 'char', ttc: 'regInf', comp: 'char', ppm: 65, ib: 50, ctYY: true,
+    M: 4, WS: 3, BS: 3, S: 3, T: 3, W: 2, I: 3, A: 1, Ld: 8, arm: 'none', magRes: 1, sr: ['magical', 'magRes', 'masteryWinds'], baseW: 25, baseD: 25,
+    wizard: { level: 1, lore: 'elementalism' }, lores: ['battle', 'elementalism', 'illusion', 'high'], blurb: 'Infantería regular (personaje): mago de nivel 1 (Magia de Batalla, Elementalismo, Ilusionismo o Alta Magia) con Lore de Yang o Yin gratis. Ataques mágicos, Resistencia mágica (−1), Maestría de los vientos elementales. Nivel 2 +30. Objetos hasta 50 pts. Caballo cathayano +16.' }),
+  ct_astromancer_horse: u({ id: 'ct_astromancer_horse', faction: 'ct', name: 'Astromante a caballo nivel 1', cat: 'char', tt: 'char', comp: 'char', ppm: 81, ib: 50, mount: true, ctYY: true,
+    M: 7, WS: 3, BS: 3, S: 3, T: 3, W: 2, I: 3, A: 1, Ld: 8, arm: 'none', magRes: 1, mountAtk: { a: 1, S: 3, ap: 0, ws: 3 }, sr: ['magical', 'magRes', 'masteryWinds', 'counterCharge', 'swiftstride'], baseW: 30, baseD: 60,
+    wizard: { level: 1, lore: 'elementalism' }, lores: ['battle', 'elementalism', 'illusion', 'high'], blurb: 'Sobre caballo cathayano (+16; M7, HA3 F3 I3 A1): Contracarga, Zancada. Mago de nivel 1; nivel 2 +30.' }),
+  ct_supreme: u({ id: 'ct_supreme', faction: 'ct', name: 'Astromante Supremo nivel 2', cat: 'char', tt: 'char', ttc: 'regInf', comp: 'char', ppm: 125, ib: 100, ctYY: true,
+    M: 4, WS: 3, BS: 3, S: 3, T: 3, W: 3, I: 3, A: 2, Ld: 8, arm: 'none', magRes: 1, sr: ['magical', 'magRes', 'masteryWinds'], baseW: 25, baseD: 25,
+    wizard: { level: 2, lore: 'elementalism' }, lores: ['battle', 'elementalism', 'illusion', 'high'], blurb: 'Infantería regular (personaje): mago de nivel 2 (nivel 4 +60) con Lore de Yang o Yin gratis. Ataques mágicos, Resistencia mágica (−1), Maestría de los vientos elementales. Objetos hasta 100 pts. Caballo cathayano +16. 0-1 por 1.000 pts con el Señor Shugengan, el Maestro de la Puerta y el Magistrado Señor.' }),
+  ct_supreme_horse: u({ id: 'ct_supreme_horse', faction: 'ct', name: 'Astromante Supremo a caballo nivel 2', cat: 'char', tt: 'char', comp: 'char', ppm: 141, ib: 100, mount: true, ctYY: true,
+    M: 7, WS: 3, BS: 3, S: 3, T: 3, W: 3, I: 3, A: 2, Ld: 8, arm: 'none', magRes: 1, mountAtk: { a: 1, S: 3, ap: 0, ws: 3 }, sr: ['magical', 'magRes', 'masteryWinds', 'counterCharge', 'swiftstride'], baseW: 30, baseD: 60,
+    wizard: { level: 2, lore: 'elementalism' }, lores: ['battle', 'elementalism', 'illusion', 'high'], blurb: 'Sobre caballo cathayano (+16): Contracarga, Zancada. Mago de nivel 2; nivel 4 +60.' }),
   ct_cannon: u({ id: 'ct_cannon', faction: 'ct', name: 'Gran Cañón Cathayano', cat: 'mach', tt: 'war', comp: 'special', ppm: 130, min: 1, max: 1, files: 1,
     M: 4, WS: 3, BS: 3, S: 3, T: 6, W: 3, I: 3, A: 3, Ld: 7, Sv: 7, ranged: { range: 48, s: 10, ap: 3, shots: 1, ab: 3, dmg: 'D3+1', cannon: true, cumbersome: true }, sr: ['moveOrFire', 'skirmish', 'thunderous'], baseW: 60, baseD: 100,
     blurb: 'Cañón: 48", F10, FP −3, Penetración 3, Heridas múltiples D3+1, Impacto atronador (−1 M y sin Zancada hasta tu próximo turno a 2D6" del impacto). Tripulación 3. Cargador ogro +35.' }),
@@ -2362,7 +2392,7 @@ let SPELLS_ELEM = {
   blue_fire: { name: 'Fuego Azul', lore: 'chaos', type: 'missile', cv: 9, range: 18, hits: 'D6+3', s: 4, ap: 2, flaming: true, text: 'D6+3 impactos F4 FP −2, flamígeros.' },
   acquiescence: { name: 'Aquiescencia', lore: 'chaos', type: 'hex', cv: 6, range: 12, effect: 'acquiesce', text: 'Hasta el final de la fase de Combate, la unidad enemiga golpea la última.' },
   fleshy: { name: 'Abundancia Carnosa', lore: 'chaos', type: 'enchant', cv: 7, range: 0, effect: 'fleshy', text: 'Permanece en juego: el lanzador y su unidad +1 Resistencia (máx. 7).' },
-  viletide: { name: 'Marea Vil', lore: 'beasts', type: 'missile', cv: 9, range: 15, hits: '5D6', s: 1, ap: 0, noArmour: true, text: '5D6 impactos de F1 sin salvación por armadura.' },
+  viletide: { name: 'Marea Vil', lore: 'beasts', type: 'missile', cv: 9, range: 15, hits: '5D6', s: 1, ap: 2, text: 'El objetivo sufre 5D6 impactos de F1, cada uno con FP -2 (FAQ 1.5.3, 7-jul-2026: VC 9+).' },
   devolve: { name: 'Involucionar', lore: 'beasts', type: 'missile', cv: 8, range: 15, hitsFn: 'devolve', s: 0, ap: 0, text: 'La unidad objetivo hace un chequeo de Liderazgo: pierde tantas Heridas como la cantidad por la que lo falle.' },
   mantle_ghorok: { name: 'Manto de Ghorok', lore: 'beasts', type: 'enchant', cv: 8, range: 0, effect: 'mantle', text: 'Hasta el final del turno, el lanzador gana +D6 a Fuerza y Ataques; si sale 6, en su lugar pierde 1 Herida.' },
   elem_spirit: { name: 'Invocar Espíritu Elemental', lore: 'elementalism', type: 'vortex', cv: 9, range: 15, vx: { hits: 'D3+3', S: 4, ap: 1, diff: true, nolos: true, label: 'El Espíritu Elemental' }, text: 'Permanece en juego. Plantilla de 3" a 15"; terreno difícil a través del cual no hay línea de visión; se dispersa D6" en cada subfase de Inicio de turno. Las unidades enemigas que la atraviesan o sobre las que se mueve sufren D3+3 impactos F4 FP −1 (FAQ Core p.327).' },
@@ -2449,7 +2479,7 @@ export let LORES = {
   battle: { sig: 'hammerhand', pool: ['fireball', 'arrow_attraction', 'pillar_fire', 'arcane_urgency', 'oaken_shield', 'cowardly_flight'] },
   shadowlands: { sig: 'maelstrom', pool: ['blackened_bolts', 'veil_gloom', 'vortex_darkness', 'shadowed_assailants', 'crawling_mists', 'chains_darkness'] },
   wilds: { sig: 'swirling_mists', pool: ['durthu_wrath', 'ariel_blessing', 'spiteful_torrent', 'durthu_rage', 'hidden_paths', 'sapping_blight'] },
-  elementalism: { sig: 'storm_call', pool: ['flaming_sword', 'plague_rust', 'elem_spirit', 'earthen_ramparts', 'mystic_path', 'wind_blast'] },
+  elementalism: { sig: 'storm_call', pool: ['flaming_sword', 'plague_rust', 'elem_spirit', 'earthen_ramparts', 'wind_blast', 'mystic_path'] }, // v902 D: Core p.327 «5. Wind Blast, 6. Travel Mystical Pathway» (antes invertidos)
   illusion: { sig: 'glittering_robe', pool: ['mind_razor', 'shim_dragon', 'crystal_col', 'confound', 'doppelganger', 'miasmic_mirage'] },
   yang: { sig: 'yang_constellation', pool: ['yang_constellation', 'yang_bastion', 'yang_might'] },
   yin: { sig: 'yin_wind', pool: ['yin_wind', 'yin_mirror', 'yin_ancestral'] },
@@ -2462,7 +2492,7 @@ export let LORES = {
   daemonology: { sig: 'dm_summoning', pool: ['dm_steed', 'dm_gathering', 'dm_familiars', 'dm_vessel', 'dm_vortex', 'dm_vigour'] },
   primal: { sig: 'primordial_gloom', pool: ['call_wild', 'gloaming_wood', 'flock_doom_p', 'fury_beast', 'strangleroot', 'shaden_wodespan'] },
   beasts: { sig: 'viletide', pool: ['devolve', 'mantle_ghorok', 'viletide'] },
-  waaagh: { sig: 'fist_gork', pool: ['hand_gork', 'glare', 'bad_moon', 'evil_sun', 'ere_we_go', 'foot_gork'] },
+  waaagh: { sig: 'fist_gork', pool: ['glare', 'hand_gork', 'bad_moon', 'evil_sun', 'ere_we_go', 'foot_gork'] }, // v902 D: Core p.335 «1. Vindictive Glare, 2. Hand of Mork (or Gork)» (antes invertidos)
 };
 
 export let ARMIES = {
@@ -2471,9 +2501,9 @@ export let ARMIES = {
   wood: ['we_lord', 'we_lord_h', 'we_captain', 'we_spellsinger', 'we_spellweaver', 'we_branchwraith', 'we_ancient', 'we_glade_guard', 'we_eternal', 'we_dryads', 'we_glade_riders', 'we_rangers', 'we_wardancers', 'we_wild_riders', 'we_warhawks', 'we_treekin', 'we_treeman', 'we_lord_stag', 'we_captain_stag', 'we_lord_dragon', 'we_lord_eagle', 'we_captain_hawk', 'we_weaver_unicorn', 'we_singer_unicorn', 'we_shadowdancer', 'we_shadowdancer_w', 'we_waystalker', 'we_araloth', 'we_orion', 'we_scouts', 'we_waywatchers', 'we_sisters', 'we_eagle', 'we_pack_hounds', 'we_pack_cats', 'we_pack_boars', 'we_pack_bears', 'we_warden', 'we_guardians'],
   tk: ['tk_king', 'tk_prince', 'tk_herald', 'tk_hpriest', 'tk_mpriest', 'tk_warriors', 'tk_warriors_sp', 'tk_archers', 'tk_horsemen', 'tk_horse_archers', 'tk_guard', 'tk_guard_hb', 'tk_ushabti', 'tk_ushabti_bow', 'tk_necroknights', 'tk_carrion', 'tk_chariot', 'tk_king_chariot', 'tk_necrotect', 'tk_skirmishers', 'tk_swarm', 'tk_stalkers', 'tk_catapult', 'tk_casket', 'tk_warsphinx', 'tk_scorpion', 'tk_colossus', 'tk_necrosphinx', 'tk_king_dragon', 'tk_hpriest_dragon', 'tk_warriors_ph', 'tk_guard_ph', 'tk_swarm_amb', 'tk_stalkers_amb'],
   woc: ['woc_galrauch', 'woc_lord', 'woc_lord_steed', 'woc_exalted', 'woc_aspiring', 'woc_sorc_lord', 'woc_ex_sorc', 'woc_dprince', 'woc_warriors', 'woc_warriors_hb', 'woc_warriors_gw', 'woc_marauders', 'woc_marauders_gw', 'woc_forsaken', 'woc_knights', 'woc_knights_l', 'woc_horsemen', 'woc_hounds', 'woc_chosen', 'woc_chosen_knights', 'woc_ogres', 'woc_trolls', 'bm_dragon_ogres', 'woc_chariot', 'woc_gorechariot', 'woc_lord_chariot', 'woc_lord_manticore', 'woc_lord_dragon', 'woc_sorc_manticore', 'woc_chimera', 'woc_spawn', 'woc_hellcannon'],
-  bm: ['bm_herdstone', 'bm_beastlord', 'bm_wargor', 'bm_centigor_chief', 'bm_gbs', 'bm_bs', 'bm_doombull', 'bm_gorebull', 'bm_gor', 'bm_gor_aw', 'bm_ungor', 'bm_ungor_bow', 'bm_hounds', 'bm_bestigor', 'bm_minotaurs', 'bm_minotaurs_gw', 'bm_centigors', 'bm_harpies', 'bm_dragon_ogres', 'bm_ghorgon', 'bm_tuskchariot', 'bm_razorchariot', 'bm_beastlord_tusk', 'bm_giant', 'bm_shaggoth', 'bm_jabberslythe', 'bm_cockatrice', 'bm_cygor', 'bm_warped'],
+  bm: ['bm_herdstone', 'bm_beastlord', 'bm_wargor', 'bm_centigor_chief', 'bm_gbs', 'bm_bs', 'bm_doombull', 'bm_gorebull', 'bm_gor', 'bm_gor_aw', 'bm_ungor', 'bm_ungor_bow', 'bm_hounds', 'bm_razorgors', 'bm_bestigor', 'bm_minotaurs', 'bm_minotaurs_gw', 'bm_centigors', 'bm_harpies', 'bm_dragon_ogres', 'bm_ghorgon', 'bm_tuskchariot', 'bm_razorchariot', 'bm_beastlord_tusk', 'bm_giant', 'bm_shaggoth', 'bm_jabberslythe', 'bm_cockatrice', 'bm_cygor', 'bm_warped'],
   he: ['he_warlions', 'he_prince', 'he_prince_h', 'he_noble', 'he_chieftain', 'he_chieftain_chariot', 'he_korhil', 'he_korhil_chariot', 'he_garrison', 'he_ishaya', 'he_stormweaver', 'he_stormweaver_uni', 'he_ship', 'he_merwyrm', 'he_lionguard', 'he_woodsmen', 'he_archmage', 'he_mage', 'he_handmaiden', 'he_spearmen', 'he_archers', 'he_seaguard', 'he_reavers', 'he_reavers_bow', 'he_silverhelms', 'he_whitelions', 'he_swordmasters', 'he_phoenix', 'he_shadow', 'he_dragonprinces', 'he_sisters', 'he_eagle', 'he_boltthrower', 'he_tiranoc', 'he_lionchariot', 'he_prince_tiranoc', 'he_prince_griffon', 'he_prince_moon', 'he_archmage_moon', 'he_dragonmage', 'he_flamespyre', 'he_frostheart', 'he_prince_star', 'he_archmage_star', 'he_noble_eagle', 'he_mage_eagle', 'he_noble_griffon', 'he_skycutter', 'he_skycutter_bt', 'he_prince_sun', 'he_noble_sun'],
-  ct: ['ct_sentinel_jade', 'ct_sentinel_obsidian', 'ct_sentinel_granite', 'ct_sentinel_warpstone', 'ct_miaoying', 'ct_miaoying_h', 'ct_shugengan', 'ct_shugengan_gen', 'ct_magistrate', 'ct_magistrate_lantern', 'ct_strategist', 'ct_strategist_lantern', 'ct_gatemaster', 'ct_gatemaster_horse', 'ct_gatekeeper', 'ct_gatekeeper_horse', 'ct_jade', 'ct_jade_spear', 'ct_lancers', 'ct_cannon', 'ct_rockets', 'ct_lanterns', 'ct_lanterns_amb', 'ct_lanterns_hail', 'ct_lanterns_amb_hail', 'ct_sentinel'],
+  ct: ['ct_sentinel_jade', 'ct_sentinel_obsidian', 'ct_sentinel_granite', 'ct_sentinel_warpstone', 'ct_miaoying', 'ct_miaoying_h', 'ct_shugengan', 'ct_shugengan_gen', 'ct_magistrate', 'ct_magistrate_lantern', 'ct_strategist', 'ct_strategist_lantern', 'ct_gatemaster', 'ct_gatemaster_horse', 'ct_gatekeeper', 'ct_gatekeeper_horse', 'ct_jade', 'ct_jade_spear', 'ct_lancers', 'ct_cannon', 'ct_rockets', 'ct_lanterns', 'ct_lanterns_amb', 'ct_lanterns_hail', 'ct_lanterns_amb_hail', 'ct_sentinel', 'ct_astromancer', 'ct_astromancer_horse', 'ct_supreme', 'ct_supreme_horse', 'ct_levy', 'ct_levy_bow', 'ct_crane', 'ct_ironhail'],
   cd: ['cd_castellan', 'cd_seneschal', 'cd_daemonsmith', 'cd_prophet', 'cd_daemonsmith_taurus', 'cd_prophet_taurus', 'cd_khan', 'cd_khan_wolf', 'cd_taruk', 'cd_guard', 'cd_hobgoblins', 'cd_wolfriders', 'cd_ironsworn', 'cd_render', 'cd_kdaai', 'cd_mortar', 'cd_rocket', 'cd_magma', 'cd_bolt', 'cd_ironDaemon'],
   ok: ['ok_tyrant', 'ok_tyrant_stone', 'ok_tyrant_thunder', 'ok_bruiser', 'ok_bruiser_stone', 'ok_bruiser_thunder', 'ok_hunter', 'ok_hunter_stone', 'ok_hunter_thunder', 'ok_butcher', 'ok_butcher_cauldron', 'ok_slaughtermaster', 'ok_slaughter_cauldron', 'ok_firebelly', 'ok_bulls', 'ok_gnoblars', 'ok_trappers', 'ok_sabretusks', 'ok_ironguts', 'ok_leadbelchers', 'ok_maneaters', 'ok_mournfang', 'ok_yhetees', 'ok_gorgers', 'ok_giants', 'ok_ironblaster', 'ok_scraplauncher', 'ok_stonehorn', 'ok_thundertusk'],
   dm: ['dm_herald_khorne', 'dm_herald_khorne_jug', 'dm_herald_nurgle', 'dm_herald_nurgle_pal', 'dm_herald_slaanesh', 'dm_herald_slaanesh_steed', 'dm_herald_tzeentch', 'dm_herald_tzeentch_disc', 'dm_herald_tzeentch_chariot', 'dm_bloodthirster', 'dm_gud', 'dm_keeper', 'dm_lordchange', 'dm_prince', 'dm_bloodletters', 'dm_plaguebearers', 'dm_daemonettes', 'dm_pinkhorrors', 'dm_nurglings', 'dm_bluehorrors', 'dm_fleshhounds', 'dm_bloodcrushers', 'dm_plaguedrones', 'dm_seekers', 'dm_screamers', 'dm_flamers', 'dm_furies', 'dm_beast', 'dm_fiends', 'dm_skullcannon', 'dm_seekerchariot', 'dm_soulgrinder', 'dm_hellflayer', 'dm_brimstone'],
@@ -2488,13 +2518,14 @@ export let ARMIES = {
 export let STD_COST = 10, MUS_COST = 5, CHAMP_COST = 7;
 // coste de mando por unidad (campeón, portaestandarte, músico) según los libros
 let CMD = {
-  ct_jade: [6, 6, 6], ct_jade_spear: [6, 6, 6], ct_lancers: [6, 6, 6], ct_lanterns: [null, null, null], ct_lanterns_amb: [null, null, null], ct_cannon: [null, null, null], ct_rockets: [null, null, null], ct_sentinel: [null, null, null], ct_gatekeeper: [null, 25, null], ct_gatekeeper_horse: [null, 25, null],
+  ct_jade: [6, 6, 6], ct_jade_spear: [6, 6, 6], ct_levy: [8, 5, 5], ct_levy_bow: [8, 5, 5], ct_crane: [null, null, null], ct_ironhail: [6, null, null], ct_lancers: [6, 6, 6], ct_lanterns: [null, null, null], ct_lanterns_amb: [null, null, null], ct_cannon: [null, null, null], ct_rockets: [null, null, null], ct_sentinel: [null, null, null], ct_gatekeeper: [null, 25, null], ct_gatekeeper_horse: [null, 25, null],
   cd_guard: [6, 6, 6], cd_hobgoblins: [7, 5, 5], cd_sneakygits: [6, null, 6], cd_wolfriders: [8, 6, 6], cd_kdaai: [7, null, null], cd_blunderbuss: [7, 6, 6], cd_ironsworn: [7, 7, 7], cd_hailshot: [7, 7, 7], cd_render: [6, 6, 6], cd_centaurs: [7, 7, 7], cd_manburner: [null, null, null], cd_taurus: [null, null, null], cd_mortar: [null, null, null], cd_rocket: [null, null, null], cd_magma: [null, null, null], cd_bolt: [null, null, null], cd_ironDaemon: [null, null, null], cd_seneschal: [null, 25, null], cd_castellan: [null, null, null], cd_daemonsmith: [null, null, null], cd_prophet: [null, null, null], cd_daemonsmith_taurus: [null, null, null], cd_prophet_taurus: [null, null, null], cd_khan: [null, null, null], cd_khan_wolf: [null, null, null], cd_taruk: [null, null, null],
-  ok_bulls: [6, 6, 6], ok_gnoblars: [4, 4, 4], ok_trappers: [null, null, null], ok_sabretusks: [null, null, null], ok_ironguts: [7, 7, 7], ok_leadbelchers: [8, null, 6], ok_maneaters: [7, 7, 7], ok_mournfang: [7, 7, 7], ok_yhetees: [null, null, null], ok_gorgers: [8, null, null], ok_giants: [null, null, null], ok_ironblaster: [null, null, null], ok_scraplauncher: [null, null, null], ok_stonehorn: [null, null, null], ok_thundertusk: [null, null, null], ok_bruiser: [null, 25, null],
+  ok_bulls: [6, 6, 6], ok_gnoblars: [5, null, null], ok_trappers: [5, null, null], ok_sabretusks: [null, null, null], ok_ironguts: [7, 7, 7], ok_leadbelchers: [8, null, 6], ok_maneaters: [7, 7, 7], ok_mournfang: [7, 7, 7], ok_yhetees: [7, null, null], ok_gorgers: [null, null, null], ok_giants: [null, null, null], ok_ironblaster: [null, null, null], ok_scraplauncher: [null, null, null], ok_stonehorn: [null, null, null], ok_thundertusk: [null, null, null], ok_bruiser: [null, 25, null],
   dm_bloodletters: [7, 7, 7], dm_plaguebearers: [6, 6, 6], dm_daemonettes: [6, 6, 6], dm_pinkhorrors: [6, 6, 6], dm_nurglings: [null, null, null], dm_hellflayer: [null, null, null], dm_brimstone: [null, null, null], dm_bluehorrors: [null, null, null], dm_fleshhounds: [null, null, null], dm_bloodcrushers: [7, 7, 7], dm_plaguedrones: [7, 7, 7], dm_seekers: [6, 6, 6], dm_screamers: [null, null, null], dm_flamers: [null, null, null], dm_furies: [null, null, null], dm_beast: [null, null, null], dm_fiends: [null, null, null], dm_skullcannon: [null, null, null], dm_seekerchariot: [null, null, null], dm_burningchariot: [null, null, null], dm_soulgrinder: [null, null, null],
-  vc_zombies: [null, 5, 5], vc_skeletons: [5, 5, 5], vc_ghouls: [6, null, null], vc_direwolves: [6, null, null], vc_graveguard: [6, 6, 6], vc_blackknights: [6, 6, 6], vc_bloodknights: [7, 7, 7], vc_vargheists: [7, null, null], vc_terrorgheist: [null, null, null], vc_blackcoach: [null, null, null], vc_batswarm: [null, null, null], vc_fellbats: [null, null, null], vc_spirithosts: [null, null, null], vc_banshee: [null, null, null], vc_cairnwraith: [null, null, null], vc_hexwraith: [6, null, null], vc_horrors: [7, null, null], vc_varghulf: [null, null, null], vc_corpsecart: [null, null, null], vc_mortis: [null, null, null],
-  sk_clanrats: [7, 5, 5], sk_warpfire: [null, null, null], sk_windmortar: [null, null, null], sk_warpgrinder: [null, null, null], sk_doomflayer: [null, null, null], sk_plaguepriest_furnace: [null, null, null], sk_stormvermin: [8, 6, 6], sk_plaguemonks: [6, 6, 6], sk_gutter: [7, null, null], sk_nightrunners: [6, null, null], sk_jezzail: [null, null, null], sk_globadiers: [null, null, null], sk_giantrats: [7, null, null], sk_swarms: [null, null, null], sk_ratogres: [7, null, null], sk_censer: [null, null, null], sk_ratlinggun: [null, null, null], sk_warplightning: [null, null, null], sk_plagueclaw: [null, null, null], sk_doomwheel: [null, null, null], sk_hellpit: [null, null, null], sk_chieftain: [null, 25, null],
-  lm_saurus: [7, 7, 7], lm_skirmishers: [5, null, null], lm_swarm: [null, null, null], lm_temple: [7, 7, 7], lm_chameleon: [6, null, null], lm_coldones: [7, 7, 7], lm_terradons: [6, null, null], lm_ripperdactyls: [6, null, null], lm_kroxigor: [7, null, null], lm_salamander: [null, null, null], lm_razordon: [null, null, null], lm_stegadon: [null, null, null], lm_bastiladon: [null, null, null], lm_troglodon: [null, null, null], lm_scar: [null, 25, null], lm_scar_cold: [null, 25, null], lm_slann: [null, 25, null], lm_skchief: [null, 25, null], lm_skchief_terra: [null, 25, null], lm_skchief_ripper: [null, 25, null], lm_skchief_steg: [null, 25, null],
+  vc_zombies: [null, 5, 5], vc_skeletons: [5, 5, 5], vc_ghouls: [6, null, null], vc_direwolves: [6, null, null], vc_graveguard: [6, 6, 6], vc_blackknights: [6, 6, 6], vc_bloodknights: [7, 7, 7], vc_vargheists: [7, null, null], vc_terrorgheist: [null, null, null], vc_blackcoach: [null, null, null], vc_batswarm: [null, null, null], vc_fellbats: [null, null, null], vc_spirithosts: [null, null, null], vc_banshee: [null, null, null], vc_cairnwraith: [null, null, null], vc_hexwraith: [6, null, null], vc_horrors: [7, null, null], vc_varghulf: [null, null, null], vc_corpsecart: [null, null, null], vc_mortis: [null, null, null], /* v896 C4 (leg_vampires.txt:90-95): solo un Esbirro Vampiro o un Señor Tumulario puede ser Portaestandarte de Batalla, por +25 pts */ vc_count: [null, null, null], vc_ghoulking: [null, null, null], vc_count_nightmare: [null, null, null], vc_count_dragon: [null, null, null], vc_count_terror: [null, null, null], vc_count_coven: [null, null, null], vc_necromancer: [null, null, null], vc_necro_nightmare: [null, null, null], vc_acolyte: [null, null, null], vc_wightking: [null, null, null], vc_wightking_steed: [null, null, null], vc_knightshrouds: [null, null, null], vc_knightshrouds_steed: [null, null, null], vc_necro_terror: [null, null, null], vc_necro_dragon: [null, null, null], vc_ghoulking_terror: [null, null, null], vc_necro_mortis: [null, null, null], vc_acolyte_mortis: [null, null, null], vc_acolyte_nightmare: [null, null, null], vc_thrall: [null, 25, null], vc_thrall_nightmare: [null, 25, null], vc_thrall_coven: [null, 25, null], vc_wightlord: [null, 25, null], vc_wightlord_steed: [null, 25, null],
+  sk_clanrats: [7, 5, 5], sk_warpfire: [null, null, null], sk_windmortar: [null, null, null], sk_warpgrinder: [null, null, null], sk_doomflayer: [null, null, null], sk_plaguepriest_furnace: [null, null, null], sk_stormvermin: [8, 6, 6], sk_plaguemonks: [6, 6, 6], sk_gutter: [7, null, null], sk_nightrunners: [6, null, null], sk_jezzail: [null, null, null], sk_globadiers: [null, null, null], sk_giantrats: [7, null, null], sk_swarms: [null, null, null], sk_ratogres: [7, null, null], sk_censer: [null, null, null], sk_ratlinggun: [null, null, null], sk_warplightning: [null, null, null], sk_plagueclaw: [null, null, null], sk_doomwheel: [null, null, null], sk_hellpit: [null, null, null], sk_chieftain: [null, 25, null], sk_warlord: [null, null, null], sk_greyseer: [null, null, null], sk_greyseer_bell: [null, null, null], sk_engineer: [null, null, null], sk_plaguepriest: [null, null, null], sk_plaguepriest_furnace: [null, null, null], sk_assassin: [null, null, null], /* v896 C4 (leg_skaven.txt:88-93): solo un Jefe Skaven puede ser Portaestandarte de Batalla */
+  lm_saurus: [7, 7, 7], lm_skirmishers: [5, null, null], lm_swarm: [null, null, null], lm_temple: [7, 7, 7], lm_chameleon: [6, null, null], lm_coldones: [7, 7, 7], lm_terradons: [6, null, null], lm_ripperdactyls: [6, null, null], lm_kroxigor: [7, null, null], lm_salamander: [null, null, null], lm_razordon: [null, null, null], lm_stegadon: [null, null, null], lm_bastiladon: [null, null, null], lm_troglodon: [null, null, null], lm_scar: [null, 25, null], lm_scar_cold: [null, 25, null], lm_slann: [null, 25, null], lm_skchief: [null, 25, null], lm_skchief_terra: [null, 25, null], lm_skchief_ripper: [null, 25, null], lm_skchief_steg: [null, 25, null], lm_scar_carno: [null, 25, null], lm_oldblood: [null, null, null], lm_oldblood_cold: [null, null, null], lm_oldblood_carno: [null, null, null], lm_skpriest: [null, null, null], lm_skpriest_ancient: [null, null, null],
+  ok_bruiser_stone: [null, 25, null], ok_bruiser_thunder: [null, 25, null], ok_tyrant: [null, null, null], ok_tyrant_stone: [null, null, null], ok_tyrant_thunder: [null, null, null], ok_hunter: [null, null, null], ok_hunter_stone: [null, null, null], ok_hunter_thunder: [null, null, null], ok_butcher: [null, null, null], ok_butcher_cauldron: [null, null, null], ok_slaughtermaster: [null, null, null], ok_slaughter_cauldron: [null, null, null], ok_firebelly: [null, null, null],
   de_warriors: [5, 5, 5], de_witchelves: [7, 7, 7], de_darkriders: [6, 6, 6], de_medusa: [null, null, null], de_shrine: [null, null, null], de_scourge: [null, null, null], de_coldchariot: [null, null, null], de_crossbows: [5, 5, 5], de_shades: [6, null, null], de_corsairs: [6, 6, 6], de_executioners: [6, 6, 6], de_blackguard: [7, 7, 7], de_sisters: [7, 7, 7], de_coldones: [7, 7, 7], de_warlocks: [6, null, null], de_harpies: [null, null, null], de_boltthrower: [null, null, null], de_hydra: [null, null, null], de_kharibdyss: [null, null, null], de_master: [null, 25, null], de_master_steed: [null, 25, null], de_master_cold: [null, 25, null],
   state_veterans: [5, 5, 5], free_company: [7, null, null], emp_archers: [5, null, null], flagellants: [7, 7, null], pistoliers: [8, null, 6], outriders: [6, null, 6], inner_circle: [7, 7, 7], demigryph_knights: [7, 7, 7], steam_tank: [null, null, null],
   state_halberds: [5, 5, 5], state_spears: [5, 5, 5], state_swords: [5, 5, 5], crossbowmen: [5, 5, 5], handgunners: [5, 5, 5], greatswords: [8, 6, 6], empire_knights: [6, 6, 6],
@@ -2521,7 +2552,7 @@ export let ITEMS = {
   bm_diestro: { bm: true, name: 'Hoja de Diestro', cat: 'w', cost: 10, ap: 1, prof: { I: 1 }, text: 'FP −1, mágica. +1 a la Iniciativa del portador.' },
   bm_helm: { bm: true, name: 'Yelmo del Valor', cat: 'a', cost: 25, svb: 1, helmRR: true, text: 'Puede llevarse con otra armadura: +1 armadura. Una vez por partida, el portador (y la unidad a la que se una) puede repetir los 2D6 de una Prueba de Ruptura.' },
   bm_hauberk: { bm: true, name: 'Cota Acolchada', cat: 'a', cost: 20, sv: 5, svNoAp: 1, text: 'Armadura pesada; +1 armadura contra ataques con FP − (máx. 2+).' },
-  bm_ironshield: { bm: true, name: 'Escudo con Borde de Hierro', cat: 'a', cost: 15, svb: 1, prof: { A: 1 }, text: 'Escudo. El portador (no su montura) tiene +1 Ataque, que debe hacerse con un arma de mano normal.' },
+  bm_ironshield: { bm: true, name: 'Escudo con Borde de Hierro', cat: 'a', cost: 15, svb: 1, shieldI: true, prof: { A: 1 }, text: 'Escudo. El portador (no su montura) tiene +1 Ataque, que debe hacerse con un arma de mano normal.' },
   bm_mantle: { bm: true, name: 'Manto en Sombras', cat: 'a', cost: 10, sv: 6, infOnly: true, mantleSafe: true, text: 'Solo infantería. Armadura ligera; el portador no puede ser objetivo de disparos ni hechizos enemigos a 6" de una unidad amiga, aunque sea el objetivo más cercano.' },
   bm_authority: { bm: true, name: 'Talismán de Autoridad', cat: 't', cost: 30, single: true, authority: true, text: 'Un solo uso. Los modelos enemigos que quieran atacar al portador en la Fase de Combate hacen antes un chequeo de Liderazgo (el suyo); si lo fallan, no pueden atacar este turno.' },
   bm_warding: { bm: true, name: 'El Talismán Protector', cat: 't', cost: 15, ward: 6, text: 'Salvación especial 6+ contra cualquier herida.' },
@@ -2574,7 +2605,7 @@ export let ITEMS = {
   ct_longma: { fac: 'ct', name: 'Lanza del Espíritu Longma', cat: 'w', cost: 25, chS: 1, chAp: 3, ab: 1, cavMonCh: true, text: 'Solo caballería/monstruo/carro. F+1, −3 AP, Perforación (1), Mágica; solo el turno de carga.' },
   ct_sunmoon: { fac: 'ct', name: 'Hojas del Sol y la Luna', cat: 'w', cost: 20, ap: 1, A: 1, twoH: true, kbParry: 4, text: 'Mágicas, dos manos, +1 Ataque, −1 AP. Si le hacen Golpe mortal, 4+ lo detiene.' },
   ct_warbird: { fac: 'ct', name: 'Armadura del Pájaro Guerrero', cat: 'a', cost: 45, sv: 5, infOnly: true, regHv: true, text: 'Solo infantería regular o pesada. Armadura pesada; Vuelo (9), Contracarga, Zancada; no puede unirse a una unidad.' },
-  ct_nangau: { fac: 'ct', name: 'Escudo de Nan-Gau', cat: 'a', cost: 20, svb: 1, svCharged: true, text: 'Escudo; si fue cargado, armadura +2 (máx. 2+).' },
+  ct_nangau: { fac: 'ct', name: 'Escudo de Nan-Gau', cat: 'a', cost: 20, svb: 1, shieldI: true, svCharged: true, text: 'Escudo; si fue cargado, armadura +2 (máx. 2+).' },
   ct_kunlan: { fac: 'ct', name: 'Cristal de Kunlan', cat: 't', cost: 35, ward: 5, kunlan: true, text: 'Salvación especial 5+; con un 6 natural, cada enemigo en contacto sufre un impacto F3 flamígero.' },
   ct_crownjade: { fac: 'ct', name: 'Corona de Jade', cat: 't', cost: 20, wardMagic: 4, text: 'Salvación especial 4+ contra Proyectiles mágicos, Vórtices y Asaltos.' },
   ogre_blade: { name: 'Hoja de Ogro', cat: 'w', cost: 75, S: 2, ap: 2, ab: 1, mw: 'D3', text: 'F+2, −2 AP, Perforación (1), Heridas múltiples (D3).' },
@@ -2598,12 +2629,12 @@ export let ITEMS = {
   bedazzling: { name: 'Yelmo Deslumbrante', cat: 'a', cost: 60, svb: 1, bedaz: true, infCavOnly: true, text: '+1 a la armadura (máx. 2+); los enemigos que lo atacan sufren −1 para impactar.' },
   silvered: { name: 'Armadura de Acero Plateado', cat: 'a', cost: 40, sv: 3, fixedSv: true, text: 'Armadura 3+ que no puede mejorarse.' },
   glittering: { name: 'Escamas Relucientes', cat: 'a', cost: 35, sv: 6, glitter: true, text: 'Armadura ligera (6+). Una vez por turno, el rival repite una tirada para impactar hecha contra el portador.' },
-  warrior_true: { name: 'Escudo del Guerrero Verdadero', cat: 'a', cost: 30, svb: 1, wardShoot: 5, text: '+1 armadura (escudo) y salvación 5+ contra disparos.' },
+  warrior_true: { name: 'Escudo del Guerrero Verdadero', cat: 'a', cost: 30, svb: 1, shieldI: true, wardShoot: 5, text: '+1 armadura (escudo) y salvación 5+ contra disparos.' },
   meteoric: { name: 'Armadura de Hierro Meteórico', cat: 'a', cost: 20, sv: 5, fixedSv: true, text: 'Armadura 5+ que no puede mejorarse ni empeorar.' },
-  ench_shield: { name: 'Escudo Encantado', cat: 'a', cost: 10, svb: 1, wardNM: 6, star: true, text: 'Escudo (+1 armadura) y salvación 6+ contra ataques no mágicos.' },
-  spellshield: { name: 'Escudo Antihechizos*', cat: 'a', cost: 25, svb: 1, wardMagic: 5, star: true, text: 'Es un escudo (+1 armadura). Salvación especial 5+ contra heridas causadas por un Proyectil mágico, un Vórtice mágico o un hechizo de Asalto.' },
+  ench_shield: { name: 'Escudo Encantado', cat: 'a', cost: 10, svb: 1, shieldI: true, wardNM: 6, star: true, text: 'Escudo (+1 armadura) y salvación 6+ contra ataques no mágicos.' },
+  spellshield: { name: 'Escudo Antihechizos*', cat: 'a', cost: 25, svb: 1, shieldI: true, wardMagic: 5, star: true, text: 'Es un escudo (+1 armadura). Salvación especial 5+ contra heridas causadas por un Proyectil mágico, un Vórtice mágico o un hechizo de Asalto.' },
   paymaster: { name: 'Moneda del Pagador*', cat: 't', cost: 25, paym: true, star: true, text: 'Un solo uso: repite todas las tiradas para impactar falladas durante la fase de Combate.' },
-  charmed: { name: 'Escudo Hechizado', cat: 'a', cost: 5, svb: 1, charmed: 5, star: true, text: 'Escudo y una salvación especial 5+ (una sola vez).' },
+  charmed: { name: 'Escudo Hechizado', cat: 'a', cost: 5, svb: 1, shieldI: true, charmed: 5, star: true, text: 'Escudo y una salvación especial 5+ (una sola vez).' },
   dawnstone: { name: 'Piedra del Alba', cat: 't', cost: 35, rr1arm: true, text: 'Repite los 1 naturales de la salvación de armadura.' },
   protection: { name: 'Talismán de Protección', cat: 't', cost: 30, ward: 5, text: 'Salvación especial 5+.' },
   lodestone: { name: 'Piedra de Obsidiana', cat: 't', cost: 20, mr: 1, star: true, text: 'Resistencia a la magia (−1) (hasta 3, se acumulan).' },
@@ -2672,7 +2703,7 @@ export let ITEMS = {
   choppiest: { fac: 'orcs', name: 'Da Choppiest Choppa', cat: 'w', cost: 35, S: 1, ap: 3, text: 'F+1, −3 AP.' },
   pigstikka: { fac: 'orcs', name: 'Pigstikka de Porko', cat: 'w', cost: 40, S: 1, ap: 1, ab: 1, mountOnly: true, chargeSA: true, text: 'Solo caballería, monstruo o carro. F+1, −1 AP (solo el turno en que carga; FAQ), Perforación (1), mágica. El turno en que carga, +1 Ataque por cada fila de la unidad enemiga.' },
   last_waaagh: { fac: 'orcs', name: 'Hacha del Último Gran Waaagh', cat: 'w', cost: 75, S: 2, ap: 2, aRoll: 'D6', aLose6: true, slow: true, twoH: true, text: 'F+2, −2 AP, Ataques adicionales (+D6), mágica, requiere dos manos, golpea último. Si sale un 6 natural en los +D6, pierde esa regla al final de la fase de Combate.' },
-  trollhide: { fac: 'orcs', name: 'Pantalones de Piel de Troll', cat: 'a', cost: 40, svb: 1, regen: 5, star: true, text: '+1 armadura y Regeneración 5+.' },
+  trollhide: { fac: 'orcs', name: 'Pantalones de Piel de Troll', cat: 'a', cost: 40, svb: 1, regen: 5, text: '+1 armadura y Regeneración 5+.' },
   mork_armour: { fac: 'orcs', name: 'Armadura de Mork', cat: 'a', cost: 30, sv: 5, mr: 2, text: 'Armadura pesada y Resistencia a la magia (−2).' },
   b_butchery: { fac: 'orcs', name: 'Da Banner of Butchery', cat: 's', cost: 35, bn: true, chS: 1, text: '+1 Fuerza al cargar.' },
   b_raggedy: { fac: 'orcs', name: 'Big Red Raggedy Flag', cat: 's', cost: 50, bn: true, cr: 1, eyeWS: 1, text: '+1 a la HA de la unidad (máx. 10) y +1 punto de resolución de combate.' },
@@ -2759,7 +2790,7 @@ export let ITEMS = {
   he_lm_cloak: { fac: 'he', name: 'La Capa del Maestro del Saber', cat: 't', cost: 25, wardMM: 4, text: 'El portador y su unidad: 4+ especial contra Proyectiles mágicos.' },
   he_opal: { fac: 'he', name: 'Amuleto de Ópalo*', cat: 't', cost: 20, star: true, wardOnce: 1, text: 'Un solo uso: salvación especial 2+ contra una herida.' },
   he_cloak_beards: { fac: 'he', name: 'La Capa de Barbas', cat: 'e', cost: 30, grant: ['terror'], noLd: true, noLdAny: true, text: 'El portador causa Terror; ningún otro modelo puede usar su Liderazgo.' },
-  he_seed: { fac: 'he', name: 'Semilla del Renacimiento*', cat: 'e', cost: 20, star: true, regen: 5, text: 'Regeneración (5+).' },
+  he_seed: { fac: 'he', name: 'Semilla del Renacimiento', cat: 'e', cost: 20, regen: 5, text: 'Regeneración (5+).' },
   he_null_stone: { fac: 'he', name: 'Piedra Nula', cat: 'e', cost: 75, nullStone: true, text: 'Todos los Magos (amigos o enemigos) en su alcance de mando: −1 a lanzar y dispersar. En la subfase de Mando de su turno, si no está trabado, puede hacer un chequeo de Liderazgo (sin modificar): si lo supera, hasta tu siguiente Inicio de turno no puede ser objetivo de hechizos y es inmune a sus efectos.' },
   he_sigil: { fac: 'he', name: 'Sello de Asuryan*', cat: 'x', cost: 40, star: true, wiz: true, spellbreak: 1, text: 'Un solo uso: dispersa automáticamente un hechizo (no una invocación perfecta).' },
   he_silvery_wand: { fac: 'he', name: 'Varita Plateada', cat: 'x', cost: 15, wiz: true, xspell: 1, text: 'El portador conoce un hechizo más de lo normal para su nivel.' },
@@ -2814,10 +2845,10 @@ export let ITEMS = {
   tk_flail: { fac: 'tk', name: 'Mayal de Calaveras', cat: 'w', twoH: true, cost: 35, firstS: 3, chargeS: true, ap: 1, mw: '2', text: 'F+3 (solo contra enemigos a los que cargó este turno), FP −1, Heridas múltiples (2).' },
   tk_serpent: { fac: 'tk', name: 'Báculo Serpiente', cat: 'w', twoH: true, cost: 20, S: 2, ap: 2, grant: ['poisoned'], liche: true, text: 'Solo Sacerdotes: F+2, FP −2, envenenado.' },
   tk_ages: { infCavCharOnly: true, fac: 'tk', name: 'Armadura de las Eras', cat: 'a', cost: 50, sv: 6, ageArm: true, text: 'Armadura ligera; los enemigos repiten las heridas con éxito contra el portador.' },
-  tk_ptra: { fac: 'tk', name: 'Escudo de Ptra', cat: 'a', cost: 25, svb: 1, ptra: true, text: 'Escudo; quien ataca al portador tiene −1 HA.' },
+  tk_ptra: { fac: 'tk', name: 'Escudo de Ptra', cat: 'a', cost: 25, svb: 1, shieldI: true, ptra: true, text: 'Escudo; quien ataca al portador tiene −1 HA.' },
   tk_sacred_eye: { fac: 'tk', name: 'Icono del Ojo Sagrado', bn: true, cat: 's', cost: 50, eyeWS: 1, text: '+1 HA a la unidad.' },
   tk_mirage: { fac: 'tk', name: 'Estandarte Espejismo', bn: true, cat: 's', cost: 20, shootMinus: 1, text: 'Los disparos contra la unidad tienen −1 para impactar.' },
-  tk_rakaph: { fac: 'tk', name: 'Icono de Rakaph', bn: true, cat: 's', cost: 40, rakaph: true, text: 'Salvo al cargar, la unidad puede hacer una reforma gratuita en cualquier momento de su movimiento.' },
+  tk_rakaph: { fac: 'tk', name: 'Icono de Rakaph', bn: true, cat: 's', cost: 40, rakaph: true, text: 'Salvo que haya hecho un movimiento de carga, una unidad con el Icono de Rakaph puede hacer una única reforma gratuita después de mover durante la subfase de Movimientos restantes (FAQ 1.5.3).' },
   tk_dunes: { fac: 'tk', name: 'Capa de las Dunas', cat: 'e', cost: 50, footOnly: true, infOnly: true, grant: ['flyer'], fly: 9, dunes: true, text: 'Solo infantería: Vuelo (9); cada unidad enemiga sobre la que pase en la subfase de movimientos restantes sufre D6 impactos de F2, FP −1.' },
   tk_rulership: { fac: 'tk', name: 'Icono del Gobierno*', cat: 'e', cost: 35, star: true, rulership: true, text: 'Solo carros: dobla su Fuerza de Unidad (de 3 a 6); sus impactos por carga tienen FP −2 y son mágicos.' },
   tk_deathmask: { fac: 'tk', name: 'Máscara Mortuoria de Kharnutt', cat: 'e', cost: 20, grant: ['terror'], text: 'El portador causa Terror.' },
@@ -2866,14 +2897,14 @@ export let ITEMS = {
   bmaj_fullplate: { fac: 'bm', name: 'Armadura Completa del Caos*', star: true, chaosArm: true, cat: 'a', cost: 40, sv: 4, ward: 5, text: 'Armadura completa (puede llevarla un Mago sin penalizador); salvación especial 5+.' },
   bmaj_heavy: { fac: 'bm', name: 'Armadura Pesada del Caos*', star: true, chaosArm: true, cat: 'a', cost: 30, sv: 5, ward: 5, text: 'Armadura pesada (puede llevarla un Mago sin penalizador); salvación especial 5+.' },
   bmaj_fur: { fac: 'bm', name: 'Piel de Sharggu', cat: 'a', cost: 20, svShoot: 2, text: 'Puede llevarse con otra armadura: mejora la armadura en 2 (máx. 2+) contra disparos no mágicos.' },
-  bmaj_chalice: { fac: 'bm', name: 'Cáliz de la Lluvia Oscura', cat: 'e', cost: 50, single: true, cmdUse: 'chalice', text: 'Un solo uso, Fase de Mando (si no está trabado): hasta tu próximo inicio de turno el alcance de las armas de proyectil enemigas se reduce a la mitad (redondeando arriba) y sus máquinas de guerra no pueden disparar.' },
-  bmaj_cornucopia: { fac: 'bm', name: 'Cornucopia de la Obesidad', cat: 'e', cost: 30, cornu: true, text: 'Al elegirse el combate del portador, los enemigos en contacto de peana hacen un chequeo de Resistencia; si lo fallan pierden una Herida.' },
+  bmaj_chalice: { fac: 'bm', name: 'Cáliz de la Lluvia Oscura', cat: 't', cost: 50, single: true, cmdUse: 'chalice', text: 'Un solo uso, Fase de Mando (si no está trabado): hasta tu próximo inicio de turno el alcance de las armas de proyectil enemigas se reduce a la mitad (redondeando arriba) y sus máquinas de guerra no pueden disparar.' },
+  bmaj_cornucopia: { fac: 'bm', name: 'Cornucopia de la Obesidad', cat: 't', cost: 30, cornu: true, text: 'Al elegirse el combate del portador, los enemigos en contacto de peana hacen un chequeo de Resistencia; si lo fallan pierden una Herida.' },
   bmaj_tapestry: { fac: 'bm', name: 'Tapiz Sucio', bn: true, cat: 's', cost: 15, grant: ['hatred'], tapestry: true, text: 'La unidad gana Odio (todos los enemigos), pero todos la odian.' },
   bmaj_gore: { fac: 'bm', name: 'Estandarte Sangriento', bn: true, goreBan: true, cat: 's', cost: 50, text: 'Para declarar una carga contra esta unidad hay que superar un chequeo de Ld; si falla no se mueve y cuenta como carga fallida.' },
   bmaj_warpedmoon: { fac: 'bm', name: 'Estandarte de la Luna Distorsionada', bn: true, cat: 's', cost: 45, cmdUse: 'icon', single: true, text: 'Fase de Mando, si no está trabado: chequeo de Ld (sin modificar); si lo supera, hasta tu próximo inicio de turno los enemigos no pueden usar Volar (X).' },
   bmaj_beast: { fac: 'bm', name: 'Estandarte de la Bestia', bn: true, cat: 's', cost: 40, text: 'Carga máxima +3" y suma +D3 a la tirada de carga.' },
   bmaj_hunthorn: { fac: 'bm', name: 'Cuerno de la Gran Cacería', cat: 'e', cost: 35, hunthorn: true, text: 'Una vez por turno, tras tirar la llegada de una unidad con Emboscadores en reserva, si el portador está en el campo y no huye, +1 o −1 al resultado.' },
-  bmaj_scourge: { fac: 'bm', name: 'Azote de los Cargados', cat: 'x', cost: 25, boundSpell: 'call_wild', boundPL: 2, text: 'Hechizo atado Llamada de lo Salvaje (Saber Primigenio, Nivel de Poder 2).' },
+  bmaj_scourge: { fac: 'bm', name: 'Azote de los Cargados', cat: 'e', cost: 25, boundSpell: 'call_wild', boundPL: 2, text: 'Hechizo atado Llamada de lo Salvaje (Saber Primigenio, Nivel de Poder 2).' },
   bmaj_dirge: { fac: 'bm', name: 'Himno Cacofónico (objeto)', cat: 'e', cost: 15, dirge: true, text: 'Mientras su unidad esté a 18" del portador, los músicos enemigos no pueden usar sus reglas (¡Hacia la victoria!, Ritmo constante, Paso rápido).' },
   bmaj_shadowgave: { fac: 'bm', name: 'Sangre del Sombrío*', cat: 'x', cost: 35, star: true, wiz: true, single: true, autoDisp: 'bmaj_shadowgave', text: 'Un solo uso en lugar de disipar: el hechizo se disipa automáticamente (no una invocación perfecta).' },
   bmaj_daemonheart: { fac: 'bm', name: 'Corazón de Demonio', cat: 'x', cost: 30, wiz: true, dHeart: true, text: 'Al intentar disipar, cuenta su Nivel de Magia como uno más que el del Mago cuyo hechizo disipa (o uno más que el Nivel de Poder en hechizos atados).' },
@@ -2883,7 +2914,7 @@ export let ITEMS = {
   empaj_pearl: { fac: 'empire', name: 'Dagas de Perla', cat: 'w', cost: 35, ap: 1, Ad3: true, rrHit: true, twoH: true, text: 'FP −1, mágicas, Ataques extra (D3), dos manos; repite los impactos fallados.' },
   empaj_silvered: { fac: 'empire', list: 'knights', name: 'Hoja de Acero Plateado', cat: 'w', cost: 30, S: 1, ap: 1, antiUndead: true, text: 'F+1, FP −1, mágica, Odio (No muertos); los No muertos no tienen salvación de armadura ni regeneración contra ella. Solo Órdenes de Caballería.' },
   empaj_arquebus: { fac: 'empire', list: 'nuln', name: 'Arcabuz Maravilloso de Von Trickschotte', cat: 'w', cost: 25, arquebus: true, noLong: true, text: 'Solo Estado Libre de Nuln. Disparo 36", F5, FP −2, Perforación (1), Heridas múltiples (D3); el portador no sufre el −1 a larga distancia.' },
-  empaj_gorgon: { fac: 'empire', list: 'knights', name: 'Escudo de la Gorgona', cat: 'a', cost: 40, svb: 1, gorgonA: true, text: 'Escudo, solo Órdenes de Caballería: los modelos enemigos en contacto de peana con el portador sufren −1 a su característica de Ataques (mín. 1).' },
+  empaj_gorgon: { fac: 'empire', list: 'knights', name: 'Escudo de la Gorgona', cat: 'a', cost: 40, svb: 1, shieldI: true, gorgonA: true, text: 'Escudo, solo Órdenes de Caballería: los modelos enemigos en contacto de peana con el portador sufren −1 a su característica de Ataques (mín. 1).' },
   empaj_crystal: { fac: 'empire', name: 'Bola de Cristal', cat: 't', cost: 20, crystalBall: true, text: 'Una vez por turno haces repetir a tu oponente una tirada para impactar o herir contra un personaje amigo dentro del alcance de mando del portador.' },
   empaj_ward: { fac: 'empire', name: 'Amuleto del Cazador de Brujas*', cat: 't', cost: 20, star: true, mr: 2, witchW: true, text: 'Resistencia a la magia (−2); una vez por partida el portador puede repetir una salvación de armadura fallada.' },
   empaj_hourglass: { fac: 'empire', name: 'Reloj de Arena del Matador', cat: 't', cost: 10, monWS: true, text: 'Los monstruos enemigos en contacto sufren −1 a su HA.' },
@@ -2891,7 +2922,7 @@ export let ITEMS = {
   empaj_sigmar: { fac: 'empire', name: 'Tapiz del Triunfo de Sigmar', bn: true, cat: 's', cost: 40, text: 'Repite los 1 naturales para herir en la primera ronda de combate.' },
   empaj_morr: { fac: 'empire', name: 'Icono de Morr', bn: true, cat: 's', cost: 25, grant: ['fear'], text: 'La unidad causa Miedo (Terror si ya lo tenía).' },
   empaj_nuln: { fac: 'empire', list: 'nuln', name: 'Estandarte del Estado Libre de Nuln', bn: true, cat: 's', cost: 20, grant: ['stubborn'], text: 'Solo Nuln: la unidad gana Tozudos.' },
-  empaj_magnifier: { fac: 'empire', list: 'nuln', name: 'Lupa Maravillosa de Squintsoffen*', cat: 'e', cost: 35, star: true, noLong: true, text: 'Solo Nuln: el portador y la unidad a la que se una no sufren el −1 para impactar a larga distancia.' },
+  empaj_magnifier: { fac: 'empire', list: 'nuln', name: 'Lupa Maravillosa de Squintsoffen', cat: 'e', cost: 35, noLong: true, text: 'Solo Nuln: el portador y la unidad a la que se una no sufren el −1 para impactar a larga distancia.' },
   empaj_fortune: { fac: 'empire', name: 'Anillo de la Fortuna', cat: 'e', cost: 20, single: true, fortuneW: true, text: 'Un solo uso: el portador puede repetir cualquier tirada para herir fallada durante la Fase de Combate.' },
   empaj_twice: { fac: 'empire', name: 'Armadura Doblemente Bendecida', cat: 'a', cost: 25, sv: 4, boundSpell: 'hammerhand', boundPL: 2, text: 'Armadura completa; el portador puede lanzar Mano de Martillo (Magia de Batalla) como hechizo atado con Nivel de Poder 2.' },
   empaj_taal: { fac: 'empire', name: 'Anillo de Taal', cat: 'e', cost: 20, single: true, boundSpell: 'oaken_shield', boundPL: 3, text: 'Un solo uso: el portador puede lanzar Escudo de Roble (Magia de Batalla) como hechizo atado con Nivel de Poder 3.' },
@@ -2903,7 +2934,7 @@ export let ITEMS = {
   brsaj_stout: { fac: 'bret', name: 'Espada del Valiente', cat: 'w', cost: 25, S: 2, ap: 1, ab: 1, twoH: true, grant: ['immunePsy'], text: 'F+2, FP −1, Perforación (1), Inmune a la psicología, mágica, dos manos.' },
   brsaj_foebreaker: { fac: 'bret', name: 'Rompeenemigos', cat: 'w', cost: 20, S: 1, onWound: 'foeb', text: 'F+1, mágico. El modelo enemigo que sufra una o más heridas no salvadas hace un chequeo de Resistencia; si falla, −1 a HA y Ataques (mín. 1) hasta el final de la siguiente Fase de Combate.' },
   brsaj_anointed: { fac: 'bret', name: 'Armadura Ungida', cat: 'a', cost: 45, sv: 5, anointed: true, needGrail: true, noMonMount: true, text: 'Solo Voto del Grial, infantería o caballería: armadura pesada; mientras tenga la Bendición de la Dama es inmune a Golpe letal y Heridas múltiples (X).' },
-  brsaj_ironspike: { fac: 'bret', name: 'Escudo de Púas de Hierro', cat: 'a', cost: 20, svb: 1, ironspike: true, list: 'exiles', text: 'Solo Exiliados: escudo; si el rival saca 1 natural para impactar o herir, sufre un impacto F3 FP −1.' },
+  brsaj_ironspike: { fac: 'bret', name: 'Escudo de Púas de Hierro', cat: 'a', cost: 20, svb: 1, shieldI: true, ironspike: true, list: 'exiles', text: 'Solo Exiliados: escudo; si el rival saca 1 natural para impactar o herir, sufre un impacto F3 FP −1.' },
   brsaj_grail: { fac: 'bret', name: 'Colgante del Grial', cat: 't', cost: 40, single: true, lastStand: 2, needGrail: true, text: 'Solo Voto del Grial, un solo uso: al perder su última Herida tira D6; con 2+ no la pierde.' },
   brsaj_lucky: { fac: 'bret', name: 'Reliquia de la Suerte', cat: 't', cost: 25, star: true, luckR: true, list: 'exiles', text: 'Solo Exiliados: una vez por ronda el portador repite una tirada para impactar o herir, o una salvación de armadura o especial, fallada.' },
   brsaj_parravon: { fac: 'bret', name: 'Sello de Parravon', cat: 'e', cost: 35, parravon: true, text: 'Sus tiradas de impacto con 3+ siempre aciertan.' },
@@ -2916,7 +2947,7 @@ export let ITEMS = {
   // --- Altos Elfos (Arcane Journal 3) ---
   heaj_seagold: { fac: 'he', name: 'Hoja de Oro Marino', cat: 'w', cost: 40, S: 1, ap: 1, mw: 'D3', list: 'garrison', text: 'F+1, FP −1, mágica, Heridas múltiples (D3). Solo Guarnición de la Guardia Marina.' },
   heaj_stars: { fac: 'he', name: 'Armadura de las Estrellas', cat: 'a', cost: 40, sv: 5, noKB: true, infCavOnly: true, text: 'Infantería o caballería: armadura pesada; inmune a Golpe letal (si recibe uno, puede hacer salvaciones de armadura y regeneración y pierde una sola Herida).' },
-  heaj_golden: { fac: 'he', name: 'Escudo Dorado', cat: 'a', cost: 30, svb: 1, goldenSh: true, text: 'Escudo: los enemigos que dirigen sus ataques contra el portador en combate repiten las tiradas para impactar de 6 natural.' },
+  heaj_golden: { fac: 'he', name: 'Escudo Dorado', cat: 'a', cost: 30, svb: 1, shieldI: true, goldenSh: true, text: 'Escudo: los enemigos que dirigen sus ataques contra el portador en combate repiten las tiradas para impactar de 6 natural.' },
   heaj_atrazar: { fac: 'he', name: 'Diadema de Atrazar', cat: 't', cost: 55, prof: { W: 1, profTinfCav: true }, text: 'El portador tiene +1 Herida en su perfil; si es de infantería o caballería, además +1 Resistencia.' },
   heaj_incense: { fac: 'he', name: 'Incienso Sagrado', cat: 'e', cost: 35, shootMinus: 1, text: 'Los disparos contra el portador y su unidad sufren −1 adicional para impactar.' },
   heaj_resilience: { fac: 'he', name: 'Estandarte de Resiliencia', bn: true, cat: 's', cost: 80, prof: { T: 1 }, text: 'La unidad gana +1 Resistencia.' },
@@ -3009,13 +3040,13 @@ export let ITEMS = {
   dml_twinheads: { fac: 'dm', name: 'Dos Cabezas', cat: 'x', cost: 20, wiz: true, extraSpell: true, text: 'Conoce un hechizo más.' },
   dml_discord: { fac: 'dm', name: 'Estandarte de la Discordia', cat: 's', cost: 60, bn: true, grant: ["magRes3"], text: 'Solo Tzeentch: Resistencia a la magia (−3) a la unidad; amigos a 6": (−1).' },
   dml_changeB: { fac: 'dm', name: 'Estandarte del Cambio', cat: 's', cost: 45, bn: true, changeB: true, text: 'Solo Tzeentch: al inicio de la Fase de Combate una unidad enemiga trabada con el portador sufre 3D6 impactos F2 sin FP.' },
-  dml_sorcery: { fac: 'dm', name: 'Icono de Hechicería*', cat: 's', cost: 35, bn: true, star: true, sorcery: true, text: 'Solo Horrores Rosas: los hechizos ligados se lanzan con un Nivel de Poder igual al doble de su bonus de fila.' },
+  dml_sorcery: { fac: 'dm', name: 'Icono de Hechicería*', cat: 's', cost: 35, bn: true, star: true, sorcery: true, onlyT: ['dm_pinkhorrors'], text: 'Solo Horrores Rosas: los hechizos ligados se lanzan con un Nivel de Poder igual al doble de su bonus de fila.' },
   // --- Elfos Oscuros (Legends) ---
   del_axe: { fac: 'de', name: 'Hacha del Verdugo', cat: 'w', cost: 70, ap: 2, kb: true, slow: true, wnd: 2, text: 'FP −2, Golpe letal, mágica, golpea último; hiere siempre con 2+.' },
   del_ruin: { fac: 'de', name: 'Espada de la Ruina', cat: 'w', cost: 65, noSaves: true, noRegenW: true, text: 'Mágica; sin salvación de armadura, especial ni regeneración contra sus heridas.' },
   del_lifetaker: { fac: 'de', name: 'Tomador de Vidas', cat: 'w', cost: 35, rangedI: { range: 24, s: 3, ap: 1, ab: 1, shots: 'D3+1', ms: true, magical: true, poison: true, sr: [] }, text: 'Disparo 24", F3, FP −1, Perforación (1), Disparos múltiples (D3+1), ataques envenenados y mágicos.' },
   del_whip: { fac: 'de', name: 'Látigo de Agonía', cat: 'w', cost: 30, S: 1, ap: 1, sf: true, whipT: true, text: 'Solo Maestros de Bestias Altos: F+1, FP −1, mágico, Ataca primero; el modelo que sufra una herida no salvada tiene −1 R el resto de la partida.' },
-  del_ghrond: { fac: 'de', name: 'Escudo de Ghrond', cat: 'a', cost: 40, svb: 1, sMinus: 1, text: 'Escudo; los ataques contra él sufren −1 Fuerza.' },
+  del_ghrond: { fac: 'de', name: 'Escudo de Ghrond', cat: 'a', cost: 40, svb: 1, shieldI: true, sMinus: 1, text: 'Escudo; los ataques contra él sufren −1 Fuerza.' },
   del_blood: { fac: 'de', name: 'Armadura de Sangre', infCavOnly: true, cat: 'a', cost: 30, sv: 5, bloodArm: true, text: 'Infantería o caballería: armadura 5+ que mejora 1 por herida no salvada causada (máx. 2+).' },
   del_khaeleth: { fac: 'de', name: 'Colgante de Khaeleth', cat: 't', cost: 40, wardS: [5, 4], text: 'Salvación especial 5+ contra heridas de ataques de F4 o menos y 4+ contra F5 o más.' },
   del_pearl: { fac: 'de', name: 'Perla de la Desolación Infinita', cat: 't', cost: 15, grant: ["immunePsy"], text: 'El portador y su unidad ganan Inmune a la psicología.' },
@@ -3034,12 +3065,12 @@ export let ITEMS = {
   lml_scimitar: { fac: 'lm', name: 'Cimitarra del Sol Resplandeciente', cat: 'w', cost: 50, ap: 1, Ad3: true, flaming: true, text: 'FP −1, Ataques extra (+D3), flamígera, mágica.' },
   lml_lostsun: { fac: 'lm', name: 'Bastón del Sol Perdido', cat: 'w', cost: 40, S: 1, twoH: true, rangedI: { range: 12, s: 4, ap: 3, ab: 0, shots: 3, ms: true, magical: true, sr: [] }, text: 'Combate F+1 mágico, dos manos; disparo 12", F4, FP −3, mágico, Disparos múltiples (3).' },
   lml_piranha: { fac: 'lm', name: 'Hoja de Piraña', cat: 'w', cost: 35, ap: 1, mw: "2", text: 'FP −1, mágica, Heridas múltiples (2).' },
-  lml_mirror: { fac: 'lm', name: 'Escudo del Estanque Espejo', cat: 'a', cost: 40, svb: 1, mirror: true, text: 'Escudo; el lanzador de un proyectil que le hiera sufre un impacto F5 FP −2.' },
+  lml_mirror: { fac: 'lm', name: 'Escudo del Estanque Espejo', cat: 'a', cost: 40, svb: 1, shieldI: true, mirror: true, text: 'Escudo; el lanzador de un proyectil que le hiera sufre un impacto F5 FP −2.' },
   lml_coldhide: { fac: 'lm', name: 'Piel de Sangre Fría', cat: 'a', cost: 20, svb: 1, grant: ['stupidity'], text: 'Compatible con otra armadura: +1 a la armadura (máx. 2+), pero sufre Estupidez.' },
   lml_glyph: { fac: 'lm', name: 'Collar de Glifos', cat: 't', cost: 45, ward: 5, mr: 2, text: 'Salvación especial 5+ y Resistencia a la magia (−2).' },
   lml_quetzl: { fac: 'lm', name: 'Aura de Quetzl', cat: 't', cost: 40, bedaz: true, text: 'Los enemigos que le atacan en combate sufren −1 para impactar.' },
   lml_sunstd: { fac: 'lm', name: 'Estandarte Solar de Chotec', cat: 's', cost: 40, bn: true, shootMinus: 1, text: 'Los enemigos no pueden aguantar y disparar ante su carga; disparos contra la unidad con −1 adicional.' },
-  lml_skavenpelt: { fac: 'lm', name: 'Estandarte de Piel de Skaven', cat: 's', cost: 35, bn: true, grant: ["frenzy", "hatred"], text: 'La unidad gana Frenesí y Odio (Skaven).' },
+  lml_skavenpelt: { fac: 'lm', name: 'Estandarte de Piel de Skaven', cat: 's', cost: 35, bn: true, grant: ["frenzy"], hatredFac: ['sk'], text: 'La unidad gana Frenesí y Odio (Skaven).' },
   lml_prophecy: { fac: 'lm', name: 'Tótem de la Profecía', cat: 's', cost: 30, bn: true, grant: ["fear"], text: 'La unidad causa Miedo.' },
   lml_jaguar: { fac: 'lm', name: 'Estandarte del Jaguar', cat: 's', cost: 20, bn: true, jaguar: true, text: 'En una persecución tira un D6 extra y descarta el más bajo.' },
   lml_feathers: { fac: 'lm', name: 'Capa de Plumas', cat: 'e', cost: 40, grant: ["flyer", "swiftstride"], fly: 10, footOnly: true, onlyT: ['lm_skchief', 'lm_skpriest'], text: 'Solo Héroes Skink de infantería: Volar (10) y Zancada veloz.' },
@@ -3059,7 +3090,7 @@ export let ITEMS = {
   okl_thunder: { fac: 'ok', name: 'Mazo del Trueno', twoH: true, cat: 'w', cost: 90, S: 2, ap: 2, ab: 1, slow: true, thunder: true, text: 'F+2, FP −2, Perforación (1), mágico, dos manos, golpea último. En lugar de atacar: una tirada para impactar; si acierta, plantilla de 3" sobre la unidad (un impacto por modelo bajo ella).' },
   okl_tender: { fac: 'ok', name: 'Ablandador', cat: 'w', cost: 70, S: 2, ap: 3, mw: "D3", A: 1, slow: true, text: 'F+2, FP −3, Ataques extra (+1), mágico, Heridas múltiples (D3), golpea último.' },
   okl_skullp: { fac: 'ok', name: 'Arrancacráneos', cat: 'w', cost: 45, kb: true, sf: true, text: 'Golpe letal, mágico, Ataca primero.' },
-  okl_bloodc: { fac: 'ok', name: 'Cuchilla de Sangre', cat: 'w', cost: 30, ap: 1, heal: true, text: 'FP −1, mágica. Solo Emisarios del Gran Maw: recupera una Herida si causa heridas no salvadas.' },
+  okl_bloodc: { fac: 'ok', name: 'Cuchilla de Sangre', cat: 'w', cost: 30, ap: 1, heal1: true, text: 'FP −1, mágica. Solo Emisarios del Gran Maw: recupera una Herida si causa heridas no salvadas.' },
   okl_gutmaw: { fac: 'ok', name: 'Panza del Maw', cat: 'a', cost: 45, sv: 5, duelHeal: true, text: 'Armadura pesada; recupera una Herida por herida no salvada causada en desafío.' },
   okl_mastodon: { fac: 'ok', name: 'Armadura de Mastodonte', cat: 'a', cost: 40, sv: 4, ward: 6, text: 'Armadura completa y salvación especial 6+.' },
   okl_spangle: { fac: 'ok', name: 'Fragmento Brillante', cat: 't', cost: 35, ward: 4, spangle: true, text: 'Salvación especial 4+; con un 1 natural en la tirada de salvación se destruye.' },
@@ -3080,7 +3111,7 @@ export let ITEMS = {
   skl_nurglitch: { fac: 'sk', name: 'Hoja de Nurglitch', cat: 'w', cost: 35, S: 1, onWound: 'nurglitch', text: 'F+1, mágica. Cada herida no salvada: test de R o −1 R el resto de la partida.' },
   skl_globe: { fac: 'sk', name: 'Globo de la Muerte*', cat: 'w', cost: 25, star: true, rangedI: { range: 9, ab: 0, ap: 0, s: 0, shots: 1, magical: true, globe: true, pickModel: true, sr: ['moveShoot'] }, text: 'Un solo uso, 9", mágico, Mover y disparar: apunta a un modelo; plantilla de 3" y test de I o pierde una Herida.' },
   skl_warparmour: { fac: 'sk', name: 'Armadura de Piedra Bruja*', cat: 'a', cost: 25, sv: 5, star: true, wizOk: true, text: 'Armadura pesada que puede llevar un Mago sin penalización.' },
-  skl_cautious: { fac: 'sk', name: 'Escudo Cauteloso', cat: 'a', cost: 20, svb: 1, cautious: true, text: 'Escudo; al elegirse su combate puede empuñarse a dos manos: +3 a la armadura pero 0 Ataques en esa Fase de Combate.' },
+  skl_cautious: { fac: 'sk', name: 'Escudo Cauteloso', cat: 'a', cost: 20, svb: 1, shieldI: true, cautious: true, text: 'Escudo; al elegirse su combate puede empuñarse a dos manos: +3 a la armadura pero 0 Ataques en esa Fase de Combate.' },
   skl_magnet: { fac: 'sk', name: 'Imán de Sombras', cat: 't', cost: 40, shootMinus: 1, text: 'Los disparos contra el portador y su unidad sufren −1 adicional para impactar.' },
   skl_amulet: { fac: 'sk', name: 'Amuleto de Piedra Bruja', cat: 't', cost: 35, wardNM: 4, text: 'Salvación especial 4+ contra ataques no mágicos.' },
   skl_storm: { fac: 'sk', name: 'Estandarte de la Tormenta', cat: 's', cost: 65, bn: true, single: true, cmdUse: 'storm', text: 'Un solo uso, Fase de Mando: los enemigos no pueden Volar y todo disparo enemigo sufre −1 para impactar hasta tu próximo turno.' },
@@ -3122,7 +3153,7 @@ export let ITEMS = {
   aj_akrit: { fac: 'orcs', name: 'Da Akrit Axe', cat: 'w', cost: 30, firstS: 1, chargeS: true, ab: 1, rrHit: true, text: 'F+1 solo contra enemigos a los que cargó este turno (FAQ), Penetración (1); repite los impactos fallados.' },
   aj_backstabber: { fac: 'orcs', name: 'Hoja del Apuñalaespaldas*', cat: 'w', cost: 25, star: true, S: 1, ap: 1, backstab: true, onlyT: ['gob_warboss', 'gob_bigboss', 'ng_warboss', 'ng_bigboss'], text: 'Solo Jefes Goblin y Goblin Nocturnos: F+1, FP −1, mágica; trabado con el flanco enemigo repite las heridas fallidas, con la retaguardia repite impactos y heridas fallidos.' },
   aj_deadard: { fac: 'orcs', name: "Armadura Dead 'Ard", cat: 'a', cost: 35, sv: 4, prof: { T: 1 }, onlyT: ['orc_warboss', 'orc_warboss_boar', 'black_warboss', 'orc_bigboss', 'black_bigboss'], text: 'Solo Jefes Orcos y Orcos Negros de infantería, caballería o carro: armadura completa; +1 Resistencia.' },
-  aj_spiteful: { fac: 'orcs', name: 'Escudo Rencoroso', cat: 'a', cost: 20, svb: 1, spiteful: true, text: 'Escudo. Cuando un enemigo saca un 1 natural para impactar contra el portador en combate, sufre un impacto de F4 FP − (también con un 1 natural al herir; solo contra el portador).' },
+  aj_spiteful: { fac: 'orcs', name: 'Escudo Rencoroso', cat: 'a', cost: 20, svb: 1, shieldI: true, spiteful: true, text: 'Escudo. Cuando un enemigo saca un 1 natural para impactar contra el portador en combate, sufre un impacto de F4 FP − (también con un 1 natural al herir; solo contra el portador).' },
   aj_finda: { fac: 'orcs', name: 'Buscamagos Brillante', cat: 't', cost: 45, mr: 2, hatredWiz: true, text: 'Resistencia mágica (−2) y Odio (Magos enemigos).' },
   aj_effigy: { fac: 'orcs', name: 'Efigie de Mork', cat: 't', cost: 35, parry: true, text: '−1 para impactar en combate contra el portador.' },
   aj_teef: { fac: 'orcs', name: 'Collar de Dientes Benditos', cat: 'e', cost: 50, rr1save: true, text: 'Repite los 1 naturales en salvaciones de armadura, anulación o Regeneración.' },
@@ -3151,7 +3182,7 @@ export let ITEMS = {
   b_tapestry: { fac: 'wood', name: 'Tapiz de Talsyn', cat: 's', cost: 80, bn: true, bsbOnly: true, list: 'talsyn', text: 'Solo PEB de la Hueste de Talsyn: alcance de mando 18" y +1 Ld (máx. 10) a las unidades amigas en él.' },
   b_springtide: { fac: 'wood', name: 'Estandarte de la Primavera', cat: 's', cost: 20, bn: true, grant: ['quickShot'], text: 'La unidad tiene Disparo rápido.' },
   moonstone: { fac: 'wood', name: 'Piedra Lunar de los Caminos Ocultos', cat: 'e', cost: 30, single: true, boundSpell: 'forest_walker', boundPL: 3, text: 'Un solo uso: hechizo atado Caminante del Bosque (Saber de Athel Loren) con Nivel de Poder 3.' },
-  hagtree: { fac: 'bm', name: 'Fetiche del Árbol Bruja', cat: 'x', cost: 30, wiz: true, text: 'Cuando lanza con éxito un Proyectil mágico, repite las tiradas para herir fallidas.' },
+  hagtree: { fac: 'bm', name: 'Fetiche del Árbol Bruja', cat: 'x', cost: 30, wiz: true, text: 'Siempre que su portador lance con éxito un Proyectil mágico, puede repetir cualquier tirada para herir de un 1 natural (FAQ 1.5.3).' },
   jagged_dagger: { fac: 'bm', name: 'Daga Dentada', cat: 'x', cost: 15, wiz: true, text: 'Solo un mago unido a una unidad: antes de su tirada de lanzamiento puede sacrificar un modelo de la unidad y sumar sus Heridas a la tirada (no anula un doble 1).' },
   favour_gods: { fac: 'woc', name: 'Favor de los Dioses*', cat: 't', cost: 5, single: true, star: true, text: 'Un solo uso: el portador puede repetir el D6 al tirar en la tabla de la Mirada de los Dioses (se pregunta en el momento).' },
   dark_majesty: { fac: 'woc', gift: 1, name: 'Don: Majestad Oscura', cat: 'g2', cost: 50, text: 'Si no huye: las unidades enemigas que hagan un chequeo de Miedo o Terror dentro de su alcance de mando sufren −1 al Liderazgo (mín. 2).' },
@@ -3173,7 +3204,7 @@ export let ITEMS = {
   aj_meteor: { name: 'Martillo Meteoro', cat: 'w', cost: 50, ap: 3, wnd: 3, twoH: true, text: 'FP −3, mágico, Requiere dos manos. Al herir, un 3+ siempre tiene éxito sea cual sea la Resistencia del objetivo.' },
   aj_hellaxe: { name: 'Hacha Forjada en el Infierno', cat: 'w', cost: 30, S: 1, ap: 1, ab: 3, flaming: true, text: 'F+1, FP −1, Perforación (3), Ataques flamígeros, mágica.' },
   aj_sorrow: { name: 'Espada del Pesar', cat: 'w', cost: 30, rangedI: { range: 30, s: 5, ap: 1, ab: 2, dmg: 2, shots: 1, magical: true, noWard: true, noRegen: true, sr: [] }, text: 'Arma de proyectil (no se usa en combate): 30", F5, FP −1, Perforación (2), mágica, Heridas múltiples (2). No se permiten salvaciones especiales ni de Regeneración.' },
-  aj_levshield: { name: 'Escudo Levitante', cat: 'a', cost: 25, svb: 1, infOnly: true, text: 'Solo infantería. Es un escudo; además el portador puede usarlo junto a un arma con Requiere dos manos en combate.' },
+  aj_levshield: { name: 'Escudo Levitante', cat: 'a', cost: 25, svb: 1, shieldI: true, infOnly: true, text: 'Solo infantería. Es un escudo; además el portador puede usarlo junto a un arma con Requiere dos manos en combate.' },
   aj_hauberk: { name: 'Cota del Explorador', cat: 'a', cost: 20, sv: 5, infOnly: true, grant: ['mtCover', 'scouts'], text: 'Solo infantería. Armadura pesada; su portador gana Moverse entre la maleza y Exploradores.' },
   aj_fortitude: { name: 'Icono de Entereza', cat: 't', cost: 35, noMW: true, infCavOnly: true, text: 'Solo infantería o caballería. Inmune a Heridas múltiples (X): si lo hiere un ataque con esa regla, sufre una sola herida.' },
   aj_ironhide: { name: 'Talismán de Piel de Hierro', cat: 't', cost: 30, rr6w: true, infOnly: true, text: 'Solo infantería. Todo modelo enemigo que impacte al portador en la fase de Disparo o de Combate repite los 6 naturales para herir. No funciona contra ataques que impactan automáticamente.' },
@@ -3217,7 +3248,7 @@ export let ITEMS = {
   heart_wilds: { fac: 'bret', name: 'Corazón de lo Salvaje', cat: 'x', cost: 40, wiz: true, heartW: true, text: '+1 a cualquier tirada de lanzamiento mientras esté en un elemento de terreno «natural»: bosques o terreno difícil o peligroso (no construcciones).' },
   we_tattoos: { fac: 'wood', nobleOnly: 1, name: 'Tatuajes talismánicos', cat: 'kin', cost: 10, ward: 6, list: 'owh', text: 'Solo Cacería Salvaje (Caudillos del Rey Cazador): salvación especial 6+.' },
   diadem_power: { fac: 'bret', name: 'Diadema del Poder', cat: 'x', cost: 35, wiz: true, list: 'crusade', diademP: true, text: 'Solo Cruzada Errante: +1 a lanzar proyectiles mágicos, vórtices y asaltos.' },
-  flamestrike: { fac: 'bret', name: 'Varita de Golpe de Llama', cat: 'e', cost: 15, list: 'exiles', single: true, boundPL: 3, boundSpell: 'wand_fireball', text: 'Solo Exiliados. Un solo uso: hechizo ligado Bola de Fuego (Nivel de Poder 3) (aj_bretonnia p.: «Un solo uso»).' },
+  flamestrike: { fac: 'bret', name: 'Varita de Golpe de Llama', cat: 'x', wiz: true, cost: 15, list: 'exiles', single: true, boundPL: 3, boundSpell: 'wand_fireball', text: 'Solo Exiliados. Un solo uso: hechizo ligado Bola de Fuego (Nivel de Poder 3) (aj_bretonnia p.: «Un solo uso»).' },
   kv_audacity: { fac: 'bret', virtue: 1, name: 'Virtud: Audacia', cat: 'kv', cost: 35, audacity: true, text: 'Repite los fallos al impactar contra enemigos con mayor HA.' },
   kv_duty: { fac: 'bret', virtue: 1, notGeneral: 1, noJoin: true, name: 'Virtud: Deber', cat: 'kv', cost: 25, dutyV: true, text: '+1 al resultado de combate mientras el General siga vivo. No puede ser el General.' },
   kv_disdain: { fac: 'bret', virtue: 1, name: 'Virtud: Noble Desdén', cat: 'kv', cost: 10, disdain: true, text: 'En la primera ronda repite los fallos al impactar contra unidades con armas de proyectiles.' },
@@ -3280,11 +3311,13 @@ let CHAMP_IB = [
   [/^lm_temple$/, 50], [/^lm_saurus$/, 25], [/^lm_coldones$/, 25],         // Revered Guardian / Spawn Leader / Pack Leader
   [/^ok_ironguts$/, 25], [/^ok_maneaters$/, 50], [/^ok_mournfang$/, 25],   // Gutlord / Maneater Captain / Crusher
   [/^sk_stormvermin$/, 25], [/^sk_gutter$/, 25], [/^sk_plaguemonks$/, 25], // Fangleader / Assassin / Plague Deacon
+  [/^sk_(ratogres|giantrats)$/, 25],                                       // v896 C4 (leg_skaven.txt:469): Master Moulder (Maestro Moldeador) hasta 25 pts de objetos mágicos
   [/^vc_graveguard$/, 25], [/^vc_blackknights$/, 25], [/^vc_bloodknights$/, { n: 25, vp: 25 }], // Seneschal / Hell Knight / Kastellan (poderes 25 + objetos 25)
   [/^bm_warherd(_shtw|_awth|_awtw)?$/, 25],                                // Foe-render (AJ Hombres Bestia, Manada Primigenia)
+  [/^dm_flamers$/, 50],                                                    // v892 C2b DDm: Lanzallamas Exaltado (Dones Demoníacos hasta 50 pts; solo con la mejora Exaltado, ver champBudgetSpec; leg_daemons.txt:836)
 ];
 let cutB = (b) => (ITEM_CUT ? Math.floor(b * (100 - ITEM_CUT) / 100) : b);
-export let champBudgetSpec = (type) => { for (const [re, b] of CHAMP_IB) if (re.test(type)) return typeof b === 'number' ? { n: b } : b; return null; };
+export let champBudgetSpec = (type, opts) => { if (type === 'dm_flamers' && opts && !opts.some((o) => /^ex[23]?$/.test(o))) return null; /* v892 C2b: solo el Lanzallamas Exaltado compra Dones */ for (const [re, b] of CHAMP_IB) if (re.test(type)) return typeof b === 'number' ? { n: b } : b; return null; };
 export let champItemsOf = (opts) => (opts || []).filter((x) => typeof x === 'string' && x.startsWith('ci:')).map((x) => x.slice(3));
 export let champItemsCost = (opts) => champItemsOf(opts).reduce((t, k) => t + (ITEMS[k]?.cost || 0), 0);
 // ¿Puede el campeón de esta unidad comprar este objeto? (mismas restricciones que los personajes, salvo lo que solo tiene sentido en un personaje)
@@ -3293,12 +3326,13 @@ export function champEligible(type, k, comp = 'grand') {
   if (!it || !d || !sp) return false;
   if (it.bm && comp !== 'bm') return false;
   if (!itemFacOk(it, d, [])) return false;
-  if (it.bn || it.cat === 's' || it.mut || it.gift || it.virtue || it.fspite || it.kindred || it.honour || it.wiz || it.mageOnly || it.lordOnly || it.nobleOnly || it.hpOnly || it.rulership || it.bsbOnly || it.mountOnly || it.needGrail || it.locus || it.foco || it.noJoin || it.mundane || it.notGeneral || it.dwOpt || (it.onlyT && !it.onlyT.includes(type)) || (it.onlyRe && !it.onlyRe.test(type)) || (it.notRe && it.notRe.test(type))) return false;
+  if (d.faction === 'dm' && it.fac === 'dm' && it.align && dmAlign(type, []) !== it.align) return false; // v892 C2b: Dones de la Alineación del Lanzallamas (Tzeentch)
+  if (it.bn || it.cat === 's' || it.mut || it.gift || it.virtue || it.fspite || it.kindred || it.honour || (it.wiz && d.faction !== 'dm') || it.mageOnly || it.lordOnly || it.nobleOnly || it.hpOnly || it.rulership || it.bsbOnly || it.mountOnly || it.needGrail || it.locus || it.foco || it.noJoin || it.mundane || it.notGeneral || it.dwOpt || (it.onlyT && !it.onlyT.includes(type)) || (it.onlyRe && !it.onlyRe.test(type)) || (it.notRe && it.notRe.test(type))) return false;
   if (d.faction === 'dw') return !!it.rune && !(it.cat === 'w' && /^(dw_royalwarriors_ga|dw_hammerers)$/.test(type)) /* v835: también los grandes martillos de los Martilladores (faq_fof.txt fof-qa-002: «the Hammerers’ great hammers are unique types of weapon») */ /* FAQ FoF: el campeón con gran hacha de gromril / gran martillo no puede poner runas de arma (son armas únicas) */ && sp[it.cat] !== undefined && !it.rsOnly && !it.engOnly && !it.boltOnly && !it.cannonOnly && !(it.cat === 'a' && d.arm === 'none');
   if (it.vpow) return sp.vp !== undefined;
-  if (!['w', 'a', 't', 'e'].includes(it.cat) || sp.n === undefined) return false;
+  if (!(['w', 'a', 't', 'e'].includes(it.cat) || (d.faction === 'dm' && it.wiz && it.cat === 'x')) || sp.n === undefined) return false;
   const mon = /mon|behemoth|monster/i.test(d.tt || '') || d.cat === 'mon';
-  if (it.cat === 'a' && d.arm === 'none') return false;
+  if (it.cat === 'a' && d.arm === 'none' && !it.noWound2) return false; // Túnicas Demoníacas no son armadura
   if (it.infOnly && (d.cat !== 'inf' || mon)) return false;
   if (it.regHv && (/swarm|war/.test(d.tt || '') || (d.sr || []).includes('skirmish'))) return false; // Core p.340: solo tipo de tropa «infantería regular» o «pesada» (no ligera/escaramuzador/enjambre/bestia de guerra)
   if ((it.infCavOnly || it.infCavCharOnly) && (!['inf', 'cav'].includes(d.cat) || mon)) return false;
@@ -3311,8 +3345,8 @@ export function champIssues(type, opts, champ, comp = 'grand') {
   const d = UNITS[type], out = [], nm = d?.name || type;
   for (const id of opts || []) { const o = optList(type).find((x) => x.id === id); if (o?.champ && !champ) out.push(`${nm}: ${o.label} requiere el campeón`); }
   const ids = champItemsOf(opts); if (!ids.length) return out;
-  const sp = champBudgetSpec(type);
-  if (!sp) return [...out, `${nm}: su campeón no puede comprar objetos mágicos`];
+  const sp = champBudgetSpec(type, opts);
+  if (!sp) return [...out, `${nm}: su campeón no puede comprar objetos mágicos${type === 'dm_flamers' ? ' (solo el Lanzallamas Exaltado puede comprar Dones Demoníacos)' : ''}`];
   if (!champ) out.push(`${nm}: los objetos del campeón requieren el campeón de la unidad`);
   const seen = {}, cats = {}, masters = {}, spent = {};
   for (const k of ids) {
@@ -3334,7 +3368,7 @@ export function champIssues(type, opts, champ, comp = 'grand') {
 function runeIssues(d, its, banner, bsb, list) {
   const out = [], cnt = {}, seen = {}, masters = {};
   const allow = d.runeE ? 'g' : d.runeCats || '';
-  if (d.cat === 'char' && itemsCost(its) > itemBudget(d.id, list)) out.push(`${d.name}: runas ${itemsCost(its)}/${itemBudget(d.id, list)} pts`);
+  if ((d.cat === 'char' || d.monItems) && itemsCost(its) > itemBudget(d.id, list)) out.push(`${d.name}: runas ${itemsCost(its)}/${itemBudget(d.id, list)} pts`);
   for (const k of its) {
     const it = ITEMS[k];
     if (it.dwOpt) { if (!['dw_king', 'dw_thane', 'dw_runelord', 'dw_runesmith'].includes(d.id)) out.push(`${d.name}: no puede llevar ${it.name}`); continue; }
@@ -3367,7 +3401,8 @@ function runeIssues(d, its, banner, bsb, list) {
   return out;
 }
 // Objetos permitidos: los de su ejército; en las Coronas Renegadas solo los comunes, más los de Bretonia (Caballero Renegado) o del Imperio (Proscrito Noble)
-export let itemFacOk = (it, d, opts = []) => (!it.fac && d.faction !== 'dm') || (!!it.fac && (d.list === 'renegade' ? (it.fac === 'bret' && opts.includes('rk')) || (it.fac === 'empire' && opts.includes('no')) : it.fac === d.faction));
+export let RUIN_IDS = new Set(['woc_champion_ruin', 'woc_champion_ruin_steed', 'woc_champion_ruin_daemon', 'woc_champion_ruin_dragon', 'woc_champion_ruin_chariot', 'bm_chieftain_ruin', 'bm_chieftain_ruin_tusk']); // v911 H6: Campeones/Jefes de la Ruina (Tabla de Recompensas, Dones y Mutaciones, siempre General posible)
+export let itemFacOk = (it, d, opts = []) => (!it.fac && d.faction !== 'dm') || ((it.gift || it.mut) && RUIN_IDS.has(d.id) && (it.name !== 'Mutación: Runa de la Bestia Ascendente' || /^bm_/.test(d.id))) /* v911 H6 (web_v911.txt W11-CHAMPION/W11-CHIEFTAIN): Campeón y Jefe de la Ruina toman Dones Y Mutaciones del Caos (hasta 50 pts); la Runa de la Bestia Ascendente es solo de Jefes hombres bestia */ || (!!it.fac && (d.list === 'renegade' ? (it.fac === 'bret' && opts.includes('rk')) || (it.fac === 'empire' && opts.includes('no')) : it.fac === d.faction));
 let DM_AL_RE = { khorne: /^dm_(herald_khorne|bloodletters|fleshhounds|bloodcrushers|skullcannon|bloodthirster)/, nurgle: /^dm_(herald_nurgle|plaguebearers|nurglings|beast|plaguedrones|gud)/, slaanesh: /^dm_(herald_slaanesh|daemonettes|seekers|seekerchariot|fiends|hellflayer|keeper)/, tzeentch: /^dm_(herald_tzeentch|pinkhorrors|bluehorrors|brimstone|flamers|screamers|burning|lordchange)/ };
 export let dmAlign = (type, opts = []) => { for (const k in DM_AL_RE) if (DM_AL_RE[k].test(type)) return k; if (['dm_prince', 'dm_furies', 'dm_soulgrinder'].includes(type)) { const m = { kh: 'khorne', nu: 'nurgle', sl: 'slaanesh', tz: 'tzeentch' }; for (const o of opts) if (m[o]) return m[o]; } return null; };
 export function itemIssues(type, items, banner, bsb = false, list = 'grand', opts = []) {
@@ -3379,13 +3414,14 @@ export function itemIssues(type, items, banner, bsb = false, list = 'grand', opt
   { const mg = itemsCost(its.filter((k) => ITEMS[k].mut || ITEMS[k].gift)); const mgMax = 50 + (list === 'wild' ? 25 : 0); if (mg > mgMax) out.push(`${d.name}: Mutaciones o Dones hasta ${mgMax} pts (${mg})`); }
   { const sp = itemsCost(its.filter((k) => ITEMS[k].fspite)); if (sp > spiteBudget(type)) out.push(`${d.name}: Duendes del Bosque ${sp}/${spiteBudget(type)} pts`); }
   if (its.filter((k) => ITEMS[k].ctBomb).length > 1) out.push(`${d.name}: solo un tipo de bombas`);
+  { const bn = its.filter((k) => ITEMS[k].bigName); if (bn.length > 1) out.push(`${d.name}: solo un Gran Nombre (leg_ogres.txt:116)`); if (bn.length && !/^ok_(tyrant|bruiser|hunter)(_stone|_thunder)?$|^ok_(slaughtermaster|butcher)(_cauldron)?$/.test(type)) out.push(`${d.name}: no puede llevar un Gran Nombre (solo Tirano, Matón, Cazador, Maestro Matarife y Carnicero)`); }
   if (its.filter((k) => ITEMS[k].kindred).length > 1) out.push(`${d.name}: solo un Linaje`);
   { const vp = its.filter((k) => ITEMS[k].vpow), vb = vpBudget(type); if (vp.length && itemsCost(vp) > vb) out.push(`${d.name}: poderes vampíricos ${itemsCost(vp)}/${vb} pts`); }
-  { const mi = its.filter((k) => !ITEMS[k].vpow && !ITEMS[k].mundane && !ITEMS[k].honour && !ITEMS[k].mut && !ITEMS[k].gift && !ITEMS[k].virtue && !ITEMS[k].fspite && !ITEMS[k].kindred); if ((d.cat === 'char' || d.monItems) && itemsCost(mi) > itemBudget(type, list)) out.push(`${d.name}: objetos ${itemsCost(mi)}/${itemBudget(type)} pts`); }
+  { const mi = its.filter((k) => !ITEMS[k].bigName && !ITEMS[k].vpow && !ITEMS[k].mundane && !ITEMS[k].honour && !ITEMS[k].mut && !ITEMS[k].gift && !ITEMS[k].virtue && !ITEMS[k].fspite && !ITEMS[k].kindred); if ((d.cat === 'char' || d.monItems) && itemsCost(mi) > itemBudget(type, list)) out.push(`${d.name}: objetos ${itemsCost(mi)}/${itemBudget(type)} pts`); }
   const cats = {}, seen = {};
   for (const k of its) {
     const it = ITEMS[k];
-    if (!itemFacOk(it, d, opts)) out.push(`${d.name}: ${it.name} es de otro ejército`);
+    if (!itemFacOk(it, d, opts) && !(it.gift && it.fac === 'woc' && list === 'blood' && /^bm_(doombull|gorebull)$/.test(type))) out.push(`${d.name}: ${it.name} es de otro ejército`); // v897 C5 (aj_beasts2.txt:790-796): Guardianes de las Piedras de las Manadas: Toros de la Perdición y Gorebulls pueden tomar Dones del Caos (RH p.77)
     if (it.mountOnly && !d.mount && d.cat === 'char' && !/_h$|duke|baron|paladin|boar/.test(type)) out.push(`${d.name}: ${it.name} solo para montados`);
     if (it.onlyT && !it.onlyT.includes(type)) out.push(`${d.name}: ${it.name} no está disponible para este personaje`);
     if (d.faction === 'dm' && it.fac === 'dm') { if (it.align && dmAlign(type, opts) !== it.align) out.push(`${d.name}: ${it.name} solo para Daemons de ${{ khorne: 'Khorne', nurgle: 'Nurgle', slaanesh: 'Slaanesh', tzeentch: 'Tzeentch' }[it.align]}`); if (it.foco && !opts.includes('locus')) out.push(`${d.name}: ${it.name} solo para el Foco Demoníaco`); if (it.noImprove && its.some((x) => x !== k && ITEMS[x]?.cat === 'a')) out.push(`${d.name}: los Atavíos de Nurgle no se pueden mejorar (sin otra armadura)`); }
@@ -3404,6 +3440,7 @@ export function itemIssues(type, items, banner, bsb = false, list = 'grand', opt
     if (it.wiz && !d.wizard) out.push(`${d.name}: ${it.name} solo para magos`);
     if (it.slann && type !== 'lm_slann') out.push(`${d.name}: ${it.name} solo para el Slann`); // «Slann Mage-Priest may purchase a single Discipline of the Old Ones» (leg_lizardmen.txt:688)
     if (it.twoH && it.cat === 'w' && (opts || []).includes('sh')) out.push(`${d.name}: ${it.name} exige las dos manos (no se puede llevar escudo)`);
+    if (it.nobleOnly && !it.kindred && !/^we_(lord|captain)/.test(type)) out.push(`${d.name}: ${it.name} no está disponible para este personaje`); // v900 C7 (aj_wood2.txt:773-775 «Wood Elf Nobles… Talismanic Tattoos»): los Tatuajes (sin Linaje) solo para Nobles
     if (it.kindred) {
       const noble = /^we_(lord|captain)/.test(type), mage = /^we_(spellweaver|spellsinger|weaver_|singer_)/.test(type), foot = !d.mount;
       if (!noble && !mage) out.push(`${d.name}: los Linajes son solo para Nobles y Magos elfos silvanos`);
@@ -3428,12 +3465,14 @@ export function itemIssues(type, items, banner, bsb = false, list = 'grand', opt
     if (it.lordOnly && d.wizard) out.push(`${d.name}: ${it.name} es solo para Señores`);
     if (it.onFoot && it.honour && d.mount) out.push(`${d.name}: ${it.name} no puede ir montado`);
     if ((it.staffW || it.headbutt) && its.filter((x) => x === k).length > 1 && !seen['_1pm' + k]) { seen['_1pm' + k] = 1; out.push(`${d.name}: ${it.name} es 0-1 por modelo (FAQ)`); } // Bastón de Mago (FoF p.76) y 'Eadbuttin' 'At (RH p.44)
+    if (it.scr && !seen['_scr']) { seen['_scr'] = 1; const sc = its.filter((x) => ITEMS[x]?.scr), cap = type === 'tk_hpriest' ? 3 : type === 'tk_mpriest' ? 2 : /necrotect|archnecro/.test(type) ? 1 : 0; if (sc.length > cap) out.push(`${d.name}: como máximo ${cap} Pergaminos de Incantación (Sumo Sacerdote 3, Sacerdote Mortuorio 2, Necrotecto 1)`); if (new Set(sc).size < sc.length) out.push(`${d.name}: no puede llevar dos copias del mismo pergamino`); }
+    if (it.maxN && its.filter((x) => x === k).length > it.maxN && !seen['_mx' + k]) { seen['_mx' + k] = 1; out.push(`${d.name}: como máximo ${it.maxN} ${it.name.replace('*', '')} por Mago`); } // v900 C7 (aj_tk2.txt:1489): «up to three Tablets of Tahoth»
     if (!it.star) { if (seen[k]) out.push(`${d.name}: ${it.name} duplicado`); seen[k] = 1; if (!it.mut && !it.gift && !it.virtue && !it.fspite && !it.kindred && !it.extraArm && !it.langPr) cats[it.cat] = (cats[it.cat] || 0) + 1; }
   }
   for (const c in cats) if (cats[c] > 1) out.push(c === 'h' ? `${d.name}: solo un Honor élfico` : `${d.name}: solo un objeto no común por categoría`);
   if (its.filter((k) => k === 'lodestone').length > 3) out.push(`${d.name}: máximo 3 Piedras de Obsidiana`);
   if (banner && ITEMS[banner]?.rune) out.push('Las runas solo pueden inscribirse en estandartes enanos');
-  if (banner && d.faction === 'dm') { const bi = ITEMS[banner]; if (d.cat === 'char' && !opts.includes('locus')) out.push(`${d.name}: solo el Foco Demoníaco puede llevar un Icono Demoníaco entre los personajes`); if (bi?.align && dmAlign(type, opts) !== bi.align) out.push(`${d.name}: ${bi.name} solo para Daemons de otra alineación`); if (bi?.foco && !opts.includes('locus')) out.push(`${d.name}: ${bi.name} solo para el Foco Demoníaco`); }
+  if (banner && d.faction === 'dm') { const bi = ITEMS[banner]; if (d.cat === 'char' && !opts.includes('locus')) out.push(`${d.name}: solo el Foco Demoníaco puede llevar un Icono Demoníaco entre los personajes`); if (bi?.align && dmAlign(type, opts) !== bi.align) out.push(`${d.name}: ${bi.name} solo para Daemons de otra alineación`); if (bi?.foco && !opts.includes('locus')) out.push(`${d.name}: ${bi.name} solo para el Foco Demoníaco`); if (bi?.onlyT && !bi.onlyT.includes(type)) out.push(`${d.name}: ${bi.name} solo para ${bi.onlyT.map((t) => UNITS[t]?.name || t).join(', ')}`); /* v892 C2b: Icono de Hechicería, solo Horrores Rosas (leg_daemons.txt:1271) */ }
   if (banner) { if (ITEMS[banner]?.fac && !itemFacOk(ITEMS[banner], d, opts)) out.push('Estandarte de otro ejército'); if (!ITEMS[banner]?.bn) out.push('Estandarte mágico inválido'); else if (ITEMS[banner].cost > bannerBudget(type, list) && !bsb) out.push(`Estandarte mágico: máximo ${bannerBudget(type, list)} pts`); }
   if (banner && (ITEMS[banner]?.footOnly || ITEMS[banner]?.infOnly) && !ctInf(optView(d, opts || []))) out.push(`${d.name}: ${ITEMS[banner].name} solo para unidades de infantería`); // «Models whose troop type is ‘infantry’ only» (Estandarte de los Vientos del Desierto, aj_tk2.txt:1436)
   return out;
@@ -3466,6 +3505,7 @@ export function optView(b, ids) {
       if (p.slots) d.slots = p.slots; // v835: ranuras de ataque añadidas por una opción (Aguijón venenoso de la Esfinge de Guerra)
       for (const r of p.delSr || []) d.sr = d.sr.filter((x) => x !== r);
       for (const r of p.addSr || []) if (!d.sr.includes(r)) d.sr.push(r); }
+    { const mI = act.reduce((t, o) => t + (o.patch?.dMountI || 0), 0), mAdd = Object.assign({}, ...act.map((o) => o.patch?.mountAdd || {})); if (d.mountAtk && (mI || Object.keys(mAdd).length)) d.mountAtk = { ...d.mountAtk, ...mAdd, ...(mI ? { i: Math.min(10, (d.mountAtk.i ?? d.I) + mI) } : {}) }; } // v892 C2b: bonos solo de la montura (dMountI: +I de la Mosca de la Podredumbre; mountAdd: rasgos del ataque de la montura)
     // La armadura (Sv) sigue a las opciones de armadura/escudo/barda: si el perfil base tenía el Sv derivado de su armadura, se recalcula con las opciones elegidas
     if (act.some((o) => o.patch && (o.patch.arm !== undefined || o.patch.avOpt)) && !act.some((o) => o.patch && o.patch.Sv !== undefined) && b.Sv === av(b.arm || 'none', b.avOpt || {})) d.Sv = av(d.arm || 'none', d.avOpt || {});
     // Variopinto (Core): armas distintas por modelo, con tiradas por lote; wsl = arma de combate (lote de Ataques proporcional a los modelos que la llevan), wrg = arma de proyectil (esos modelos disparan)
@@ -3532,6 +3572,7 @@ export let FXD = {
   nofly: ['Sin vuelo', 'Las unidades enemigas pierden Volar mientras dure el efecto.'],
   goadA: ['Aguijón de Ataque', 'Aguijón: Ataques adicionales (el valor indicado, máx. 10) hasta el final del turno.'],
   hornF: ['Cuerno de guerra', 'Cuerno de la Cacería: conserva (o recupera) Frenesí aunque lo hubiera perdido, hasta el final del turno.'],
+  hornIsha: ['Cuerno de Isha', 'Suena el Cuerno de Isha: +1 para impactar y +1 para herir (a distancia y en combate) para la Doncella de la Reina y su unidad hasta tu siguiente Inicio de turno (FoF p.187).'],
   cult: ['Culto', 'Alabar a los dioses (Cultos Caóticos, AJ Westerland): los modelos del Culto ganan su beneficio hasta tu siguiente Inicio de turno.'],
   bellLd: ['Campana: −1 Liderazgo', 'Tañido disonante: −1 Liderazgo (mín. 2) hasta el próximo inicio de turno del skaven.'],
   bellFear: ['Campana: Miedo', 'Muro de sonido impío: la unidad skaven gana Miedo hasta el próximo inicio de turno.'],
@@ -3588,13 +3629,14 @@ let WE_TAL = { we_wardancers: 'rare' };
 let WE_TAL_NO = ['we_waystalker', 'we_waywatchers', 'we_glade_riders', 'we_wild_riders', 'we_warhawks', 'we_pack_hounds', 'we_pack_cats', 'we_pack_boars', 'we_pack_bears'];
 
 // Variantes de lista (Arcane Journal Elfos Silvanos): El Espíritu de Kurnous (Cacería Salvaje, AJ p.29) y El Bosque Despierto (Hueste de Talsyn, AJ p.33)
-let mkVariant = (base, id, o) => { const b = UNITS[base]; UNITS[id] = { ...b, ...o, id, sr: [...(o.sr || b.sr), ...(o.addSr || [])] }; if (o.Sv === undefined && (o.arm !== undefined || o.avOpt !== undefined) && b.Sv === av(b.arm || 'none', b.avOpt || {})) UNITS[id].Sv = av(UNITS[id].arm || 'none', UNITS[id].avOpt || {}); delete UNITS[id].addSr; if (!o.legacy) delete UNITS[id].legacy; FIG_ALIAS[id] = FIG_ALIAS[base] || base; if (CMD[base]) CMD[id] = CMD[base]; const k = ARMIES[b.faction].indexOf(base); ARMIES[b.faction].splice(k + 1, 0, id); };
+let mkVariant = (base, id, o) => { const b = UNITS[base]; UNITS[id] = { ...b, ...o, id, sr: [...(o.sr || b.sr), ...(o.addSr || [])] }; if (o.Sv === undefined && (o.arm !== undefined || o.avOpt !== undefined) && b.Sv === av(b.arm || 'none', b.avOpt || {})) UNITS[id].Sv = av(UNITS[id].arm || 'none', UNITS[id].avOpt || {}); delete UNITS[id].addSr; if (o.maxRank === undefined && UNITS[id].sr.includes('horde') && !(b.sr || []).includes('horde') && b.maxRank != null) UNITS[id].maxRank = Math.min(b.maxRank + 1, 3); /* Core p.171 Horda (v875 Fase B3): una variante que gana Horda (Manadas de caza, Perros Primigenios) sube en 1 el máximo de bonificación por filas de su tipo de tropa */ if (!o.legacy) delete UNITS[id].legacy; FIG_ALIAS[id] = FIG_ALIAS[base] || base; if (CMD[base]) CMD[id] = CMD[base]; const k = ARMIES[b.faction].indexOf(base); ARMIES[b.faction].splice(k + 1, 0, id); };
 for (const [b, n] of [['we_glade_riders', 'Jinetes del Claro'], ['we_warhawks', 'Jinetes de Halcón de Guerra'], ['we_pack_hounds', 'Jauría de sabuesos'], ['we_pack_cats', 'Jauría de felinos'], ['we_pack_boars', 'Jauría de jabalíes'], ['we_pack_bears', 'Osos de Loren']]) if (UNITS[b]) { mkVariant(b, b + '_sk', { name: `${UNITS[b].name} (Espíritu de Kurnous)`, list: 'owh', extraCost: (UNITS[b].extraCost || 0) + 10, addSr: ['furiousCharge', 'impetuous'], kurnousSpirit: true }); if (WE_OWH[b]) WE_OWH[b + '_sk'] = WE_OWH[b]; }
 // Monturas de personaje de Daemons (Legends): Trono de Sangre de Khorne y Carro Buscador Exaltado de Slaanesh
 mkVariant('dm_herald_khorne', 'dm_herald_khorne_throne', { name: 'Heraldo de Khorne en Trono de Sangre', tt: 'heavyChar', ppm: 240, M: 7, T: 5, W: 6, arm: 'heavy', mount: true, impact: { n: 'D6+1', S: 5, ap: 0 }, mountAtk: { a: 5, S: 5, ap: 0 }, baseW: 50, baseD: 100, addSr: ['chariot', 'impact', 'firstCharge', 'gorefeast', 'totemBlood'], blurb: 'Trono de Sangre (+160): Impactos D6+1, Banquete de sangre (recupera Heridas con 6 por herida de impacto), Tótem del derramamiento (los Daemons de Khorne a su mando que cargaron repiten 1s al impactar).' });
 mkVariant('dm_herald_slaanesh', 'dm_herald_slaanesh_chariot', { name: 'Heraldo de Slaanesh en Carro Buscador', tt: 'lightChar', ppm: 185, M: 9, T: 4, W: 6, arm: 'heavy', mount: true, impact: { n: 'D3+1', S: 4, ap: 0 }, mountAtk: { a: 4, S: 3, ap: 0, ab: 1 }, baseW: 50, baseD: 100, addSr: ['chariot', 'impact', 'firstCharge', 'counterCharge', 'openOrder'], blurb: 'Carro Buscador (+100): carro ligero, armadura 5+, Impactos (D3+1), Primera carga, Contracarga.' });
 FIG_ALIAS.dm_herald_slaanesh_chariot = 'dm_seekerchariot';
-mkVariant('dm_herald_slaanesh', 'dm_herald_slaanesh_exalted', { name: 'Heraldo de Slaanesh en Carro Buscador Exaltado', tt: 'heavyChar', ppm: 270, M: 9, T: 4, W: 8, arm: 'heavy', mount: true, impact: { n: 'D6+1', S: 4, ap: 0 }, mountAtk: { a: 7, S: 3, ap: 0 }, baseW: 100, baseD: 150, addSr: ['chariot', 'impact', 'firstCharge'], blurb: 'Carro Buscador Exaltado (+185): Impactos D6+1, Primera carga, 3 Daemonettes y 4 Corceles.' });
+Object.assign(FIG_ALIAS, { ct_levy: 'ct_jade_spear', ct_levy_bow: 'ct_jade', ct_crane: 'ct_jade_spear', ct_ironhail: 'ct_jade', ct_astromancer: 'ct_strategist', ct_astromancer_horse: 'ct_gatemaster_horse', ct_supreme: 'ct_strategist', ct_supreme_horse: 'ct_gatemaster_horse' }); // v911 H6: figuras de VASSAL/TTS más parecidas (infantería cathayana, estratega, caballo de guerra cathayano)
+mkVariant('dm_herald_slaanesh', 'dm_herald_slaanesh_exalted', { name: 'Heraldo de Slaanesh en Carro Buscador Exaltado', tt: 'heavyChar', ppm: 270, M: 9, T: 4, W: 8, arm: 'heavy', mount: true, impact: { n: 'D6+1', S: 4, ap: 0 }, mountAtk: { a: 7, S: 3, ap: 0 }, baseW: 100, baseD: 150, addSr: ['chariot', 'impact', 'firstCharge', 'closeOrder', 'magical'], blurb: 'Carro Buscador Exaltado (+185): Impactos D6+1, Primera carga, 3 Daemonettes y 4 Corceles.' });
 mkVariant('de_deathhag', 'de_deathhag_cauldron', { name: 'Bruja Sanguinaria en Caldero de Sangre', tt: 'heavyChar', ppm: 220, M: 2, S: 5, T: 5, W: 7, arm: 'heavy', mount: true, impact: { n: 'D6+1', S: 5, ap: 0 }, mountAtk: { a: 2, S: 3, ap: 0 }, slots: [{ n: 2, ws: 4, S: 3, apA: 0, abX: 0, I: 5 }, { n: 'rest' }], baseW: 60, baseD: 100, addSr: ['chariot', 'impact', 'large', 'terror', 'magRes', 'khaineBless', 'closeOrder', 'draggedAlong', 'elvenRef'], blurb: 'Caldero de Sangre (+150, 0-1 por 1.000 pts): Impactos D6+1, Terror, RM(−1), Bendiciones de Khaine (VL 9+: salvación 5+ para las Brujas cercanas).' });
 for (const [b, nm] of [['de_dreadlord', 'Señor Oscuro'], ['de_master', 'Noble Oscuro']]) mkVariant(b, b + '_chariot', { name: `${nm} en Carro de Gélidos`, slots: [{ n: 2, ws: 5, S: 4, apA: 0, abX: 0, I: 5 }, { n: 4, ws: 3, S: 4, apA: 0, abX: 1, I: 2 }, { n: 'rest' }], tt: 'heavyChar', ppm: UNITS[b].ppm + 125, M: 7, S: Math.max(UNITS[b].S, 5), T: 5, W: UNITS[b].W + 4, arm: 'heavy', mount: true, impact: { n: 'D6+1', S: 5, ap: 0 }, mountAtk: { a: 6, S: 4, ap: 0 }, baseW: 50, baseD: 100, addSr: ['chariot', 'impact', 'fear', 'firstCharge', 'stupidity'], blurb: 'Carro de Gélidos (+125): Impactos D6+1, Miedo, Primera carga, Estupidez; 2 Caballeros Aurigas (HA5 F4 I5) y 2 Gélidos (HA3 F4 I2 A2, Perforante (1) solo de los Gélidos).' });
 // Monturas de personaje de Elfos Oscuros (Legends): Mantícora, Pegaso Oscuro y Carro Corredor
@@ -3610,7 +3652,7 @@ FIG_ALIAS.de_shrine = FIG_ALIAS.de_medusa || 'de_medusa';
 mkVariant('de_dreadlord_dragon', 'de_supreme_dragon', { name: 'Suprema Hechicera en Dragón Negro (nivel 3)', ppm: 430, ib: 100, WS: 4, BS: 4, S: 3, T: 6, W: 9, I: 5, A: 8, Ld: 8, arm: 'plate', sr: ['elvenRef', 'eternalHatred', 'hatredHE', 'hekarti', 'murderous', 'closeOrder', 'flyer', 'large', 'stomp', 'swiftstride', 'terror'], wizard: { level: 3, lore: 'dark' }, blurb: 'Suprema Hechicera sobre Dragón Negro (Legends Elfos Oscuros p.18: Vuelo 10, aliento nocivo, Pisotón D6, +3 R y +6 H).' });
 { const k = ARMIES.de.indexOf('de_medusa'); ARMIES.de.splice(k + 1, 0, 'de_shrine'); }
 // Carro Ardiente de Tzeentch (Legends): unidad rara voladora con Flamer Exaltado, 3 Horrores Azules y 2 Gritones
-UNITS.dm_burningchariot = { ...UNITS.dm_seekerchariot, id: 'dm_burningchariot', name: 'Carro Ardiente de Tzeentch', ppm: 190, M: 9, WS: 2, BS: 5, S: 4, T: 4, W: 4, I: 4, A: 9, Ld: 7, arm: 'heavy', impact: { n: 'D6+1', S: 4, ap: 0 }, mountAtk: { a: 7, S: 3, ap: 0 }, wizard: { level: 1, lore: 'illusion' }, ranged: { range: 18, s: 4, ap: 1, shots: 'D3', ms: true, ab: 0, flaming: true, sr: ['quickShot'] }, sr: ['closeOrder', 'daemonic', 'flyer', 'impact', 'chariot', 'fear', 'immunePsy', 'unbreakable', 'unstable', 'flaming'], blurb: 'Carro Ardiente: Vuelo (9), Impactos D6+1, Flamer Exaltado (nivel 1, Llama disforme 18").' };
+UNITS.dm_burningchariot = { ...UNITS.dm_seekerchariot, id: 'dm_burningchariot', name: 'Carro Ardiente de Tzeentch', min: 1, max: 1, tt: 'heavyChar', us: TROOP.heavyChar.us, minRank: 99, maxRank: 0, /* v892 C2b DDm: carro pesado (leg_daemons.txt:907), FU 5 */ ppm: 190, M: 9, WS: 2, BS: 5, S: 4, T: 4, W: 4, I: 4, A: 9, Ld: 7, arm: 'heavy', impact: { n: 'D6+1', S: 4, ap: 0 }, mountAtk: { a: 7, S: 3, ap: 0 }, wizard: { level: 1, lore: 'illusion' }, ranged: { range: 18, s: 4, ap: 1, shots: 'D3', ms: true, ab: 0, flaming: true, sr: ['quickShot'] }, sr: ['closeOrder', 'daemonic', 'flyer', 'impact', 'chariot', 'fear', 'immunePsy', 'unbreakable', 'unstable', 'magical', 'flaming'], blurb: 'Carro Ardiente: Vuelo (9), Impactos D6+1, Flamer Exaltado (nivel 1, Llama disforme 18").' };
 FIG_ALIAS.dm_burningchariot = 'dm_burning'; FIG_ALIAS.empire_captain_peg = 'empire_general_peg'; // v843k: Pegasus Knight (mod 2426060468) // v843k: modelo propio (Burning Chariot of Tzeentch, mod 2430383879)
 { const k = ARMIES.dm.indexOf('dm_seekerchariot'); ARMIES.dm.splice(k + 1, 0, 'dm_burningchariot'); }
 mkVariant('wolf_riders', 'wolf_riders_snk', { name: 'Jinetes de Lobo de Kiknik (Todos sigilosos: Emboscadores)', addSr: ['ambush'], needsKiknik: true });
@@ -3633,7 +3675,7 @@ for (const [b, id, nm, ml] of [['gob_warboss', 'gob_warboss_wolf', 'Jefe de Guer
 // Carro de Jabalíes de Orcos Negros como montura de personaje (AJ Orcos: Jefe de Guerra o Gran Jefe Orco Negro por +130 pts; FAQ RH: solo con la lista ¡Waaagh! Nómada)
 for (const [b, id, nm] of [['black_warboss', 'black_warboss_chariot', 'Jefe de Guerra Orco Negro en Carro de Jabalíes'], ['black_bigboss', 'black_bigboss_chariot', 'Gran Jefe Orco Negro en Carro de Jabalíes']]) {
   const r = UNITS[b], c = UNITS.black_chariot;
-  mkVariant(b, id, { name: nm, ppm: r.ppm + 130, tt: 'heavyChar', M: c.M, S: Math.max(r.S, c.S), T: Math.max(r.T, c.T), W: r.W + c.W, A: r.A + c.A, Sv: 3, mount: true, mountAtk: { ...c.mountAtk }, impact: { ...c.impact }, slots: [{ n: 2, ws: c.WS, S: c.S, I: c.I, apA: 0, abX: 0 }, { n: 'rest' }], baseW: 50, baseD: 100, lists: ['nomad'], addSr: c.sr.filter((x) => !r.sr.includes(x)),
+  mkVariant(b, id, { name: nm, ppm: r.ppm + 130, tt: 'heavyChar', M: c.M, S: Math.max(r.S, c.S), T: Math.max(r.T, c.T), W: r.W + c.W, A: r.A + c.A, Sv: 3, mount: true, mountAtk: { ...c.mountAtk }, impact: { ...c.impact }, slots: [{ n: 2, ws: c.WS, S: 4, I: c.I, fcN: 2 }, { n: 2, ws: 3, S: 3, apA: 0, abX: 0, I: 3, chS: 1, chAp: 1 }, { n: 'rest' }], fcCrew: 3, baseW: 50, baseD: 100, lists: ['nomad'], addSr: c.sr.filter((x) => !r.sr.includes(x)),
     blurb: 'Carro de Jabalíes de Orcos Negros como montura (+130): carro pesado (AV 3+, 4 Heridas), 2 Orcos Negros de tripulación (HA4 F4), 2 jabalíes (F3), Impactos D6+1. Heridas del carro + las del personaje; tira salvación con la mejor armadura (carro o personaje).' });
   UNITS[id].sr = UNITS[id].sr.filter((x) => x !== 'quell'); FIG_ALIAS[id] = FIG_ALIAS.black_chariot || 'black_chariot'; OR_NOMAD.push(id);
 }
@@ -3649,8 +3691,8 @@ for (const b of ['ct_cannon', 'ct_rockets']) {
   mkVariant(b, b + '_ogre_gp', { name: UNITS[b].name + ' (con Cargador ogro y bombas de pólvora)', ppm: UNITS[b].ppm + 43, M: UNITS[b].M + 1, ogreLoader: true, addSr: ['stubborn'],
     ranged: { ...r0, multi: [{ ...r0 }, { range: 9, s: 3, ap: 0, ab: 1, shots: 1, crew: 4, bombHits: 'D3', sr: ['moveShoot', 'quickShot'] }] } });
 }
-// Guardia Celestial del Dragón (Matriarca suprema, Miao Ying): 0-1 Guerreros y 0-1 Lanceros de Jade, +1 pt/modelo: +1 HA, +1 Ld, Armadura celestial (6+)
-for (const b of ['ct_jade', 'ct_lancers']) { const d = UNITS[b]; mkVariant(b, b + '_cdg', { name: d.name + ' (Guardia Celestial del Dragón)', ppm: d.ppm + 1, WS: d.WS + 1, Ld: d.Ld + 1, ward: 6, cdg: true }); }
+// Guardia Celestial del Dragón (Matriarca suprema, Miao Ying): FAQ Cathay 1.5.2 (18-mar-2026, p.27): 0-1 unidad de Guerreros de Jade O 0-1 de Lanceros de Jade (una sola unidad en total), +2 pts/modelo (antes +1 y una de cada): +1 HA, +1 Ld, Armadura celestial (6+)
+for (const b of ['ct_jade', 'ct_lancers']) { const d = UNITS[b]; mkVariant(b, b + '_cdg', { name: d.name + ' (Guardia Celestial del Dragón)', ppm: d.ppm + 2, WS: d.WS + 1, Ld: d.Ld + 1, ward: 6, cdg: true }); }
 // Guarnición de la Guardia Marina (AJ Altos Elfos): Pride of the Fleet / Old World Rangers / From the Storm Clouds
 mkVariant('he_seaguard', 'he_seaguard_g', { name: 'Guardia del Mar (Orgullo de la Flota: Unidad regimental)', list: 'garrison', addSr: ['regimental'] });
 mkVariant('he_seaguard', 'he_seaguard_dr', { name: 'Guardia del Mar (Orgullo de la Flota: Disciplinados)', list: 'garrison', addSr: ['drilled', 'regimental'] });
@@ -3704,7 +3746,7 @@ export let INF = {
     comp: { pistoliers: 'rare', state_troops: 'special', crossbowmen: 'special', handgunners: 'special' },
     chk: (n, per, out) => { if (n((t) => t === 'emp_grandmaster') > 1) out.push('Órdenes: 0-1 Gran Maestre'); if (!n((t) => t === 'emp_chaptermaster' || t === 'emp_grandmaster')) out.push('Órdenes: al menos un Maestre de Capítulo'); if (n((t) => ['emp_lector', 'emp_hulric', 'emp_lector_altar', 'emp_ulric'].includes(t)) > per) out.push('Órdenes: 0-1 Lector de Sigmar o Sumo Sacerdote de Ulric por cada 1.000 pts'); if (n((t) => t === 'empire_knights') < per) out.push(`Órdenes: al menos ${per} unidad(es) de Caballeros del Imperio`); if (n((t) => ['state_troops', 'crossbowmen', 'handgunners'].includes(t)) > per) out.push('Órdenes: 0-1 unidad de Tropas Estatales o Misiles por cada 1.000 pts'); } },
   royal: { fac: 'dw', core: 0.25, rare: 0.25, merc: [],
-    allow: ['dw_king', 'dw_king_shield', 'dw_thane', 'dw_anvil', 'dw_runelord', 'dw_runesmith', 'dw_warriors', 'dw_warriors_gw', 'dw_longbeards', 'dw_quarrellers', 'dw_hammerers', 'dw_bolt', 'dw_grudge', 'dw_rangers', 'dw_ironbreakers', 'dw_irondrakes', 'dw_royalwarriors', 'dw_royalwarriors_ga', 'dw_cart', 'dw_dslayer', 'dw_drslayer', 'dw_slayers'],
+    allow: ['dw_king', 'dw_king_shield', 'dw_thane', 'dw_anvil', 'dw_runelord', 'dw_runesmith', 'dw_longbeards', 'dw_quarrellers', 'dw_hammerers', 'dw_bolt', 'dw_grudge', 'dw_rangers', 'dw_ironbreakers', 'dw_irondrakes', 'dw_royalwarriors', 'dw_royalwarriors_ga', 'dw_cart', 'dw_dslayer', 'dw_drslayer', 'dw_slayers'],
     comp: { dw_slayers: 'core', dw_slayers_g: 'core', dw_longbeards: 'core', dw_rangers: 'rare', dw_ironbreakers: 'rare', dw_irondrakes: 'rare', dw_cart: 'special' },
     chk: (n, per, out, army) => { const UG = army ? generalOf(army)?.type === 'dw_ungrim' : n((t) => t === 'dw_ungrim') > 0; /* los privilegios exigen que Ungrim sea el General */ if (!n((t) => ['dw_king', 'dw_king_shield', 'dw_thane'].includes(t))) out.push('Clan Real: al menos un Rey o Thane'); { const ug = UG; if (!ug && n((t) => ['dw_dslayer', 'dw_drslayer', 'dw_slayers', 'dw_slayers_g'].includes(t))) out.push('Clan Real: Matadores solo si Ungrim Ironfist es el General (Rey de la Fortaleza Matadora)'); if (n((t) => t === 'dw_slayers' || t === 'dw_slayers_g') > per) out.push('Clan Real: 0-1 unidad de Matatrolls por cada 1.000 pts'); } if (n((t) => t === 'dw_anvil' || t === 'dw_runelord') > per) out.push('Clan Real: 0-1 Yunque del Destino o Señor de las Runas por cada 1.000 pts'); if (n((t) => t === 'dw_bolt' || t === 'dw_grudge') > 3 * per) out.push(`Clan Real: máximo ${3 * per} máquinas de guerra`); if (n((t) => t === 'dw_doomseeker') > (UG ? 4 * per : 4)) out.push(UG ? 'Clan Real: 0-4 Buscadores de Fatalidad por cada 1.000 pts (con Ungrim de General)' : 'Clan Real: 0-4 Buscadores de Fatalidad'); if (n((t) => t === 'dw_hewer') > per) out.push('Clan Real: 0-1 Cortagoblins por cada 1.000 pts'); } },
   expedition: { fac: 'dw', core: 0.25, rare: 0.33, merc: [], promote: [[['dw_rangers'], 'rare', 'core', 'per'], [['dw_scoutgyro'], 'special', 'core', 'per']],
@@ -3713,12 +3755,12 @@ export let INF = {
     chk: (n, per, out) => { if (!n((t) => t === 'dw_engineer' || t === 'dw_sapper')) out.push('Expedición: al menos un Ingeniero o Zapador'); if (n((t) => t === 'dw_thunderers_em') > per) out.push('Expedición: 0-1 unidad de Francotiradores expedicionarios por cada 1.000 pts'); if (n((t) => t === 'dw_dslayer' || t === 'dw_drslayer') > 1) out.push('Expedición: 0-1 Matademonios o Matadragones'); if (n((t) => t === 'dw_doomseeker') > 2 * per) out.push(`Expedición: máximo ${2 * per} Buscadores de Fatalidad`); if (n((t) => t === 'dw_hewer') > per) out.push('Expedición: 0-1 Cortagoblins por cada 1.000 pts'); if (n((t) => t === 'dw_rangers') > per) out.push('Expedición: 0-1 unidad de Montaraces por cada 1.000 pts'); if (n((t) => t === 'dw_slayers' || t === 'dw_slayers_ahw' || t === 'dw_slayers_g') > 1) out.push('Expedición: 0-1 unidad de Matatrolls'); if (n((t) => ['dw_organ', 'dw_flame', 'dw_organ_ff', 'dw_flame_ff'].includes(t)) > 2 * per) out.push(`Expedición: máximo ${2 * per} Cañones Órgano o Lanzallamas`); if (n((t) => ['dw_bolt', 'dw_grudge', 'dw_cannon', 'dw_cannon_ff'].includes(t)) > 3 * per) out.push(`Expedición: máximo ${3 * per} máquinas de guerra especiales`); } },
   wolves: { fac: 'woc', core: 0.25, rare: 0.33, merc: ['bm_gor', 'bm_gor_aw', 'bm_ungor', 'bm_ungor_bow'], extra: ['bm_dragon_ogres', 'bm_shaggoth', 'bm_giant'],
     allow: [...WOC_LORD, 'woc_sorc_lord', 'woc_sorc_manticore', 'woc_exalted', 'woc_ex_sorc', 'woc_aspiring', 'woc_chieftain', 'woc_chieftain_horse', 'woc_marauders', 'woc_marauders_gw', 'woc_berserkers', 'woc_horsemen', 'woc_hounds', 'woc_warriors', 'woc_warriors_hb', 'woc_warriors_gw', 'woc_huscarls', 'woc_skinwolves', 'woc_chariot', 'woc_marauders_amb', 'woc_marauders_gw_amb', 'woc_horsemen_amb', 'woc_aspiring_amb', 'woc_ogres', 'woc_trolls', 'bm_dragon_ogres', 'bm_shaggoth', 'bm_giant', 'woc_spawn', 'woc_spawn_khorne', 'woc_spawn_nurgle', 'woc_spawn_slaanesh', 'woc_spawn_tzeentch', 'woc_gspawn', 'woc_gspawnk', 'woc_gspawnn', 'woc_gspawns', 'woc_gspawnt'],
-    comp: { woc_spawn: 'special', woc_spawn_khorne: 'special', woc_spawn_nurgle: 'special', woc_spawn_slaanesh: 'special', woc_spawn_tzeentch: 'special', woc_marauders_amb: 'core', woc_marauders_gw_amb: 'core', woc_horsemen_amb: 'core', woc_aspiring_amb: 'char', woc_ogres: 'rare', woc_trolls: 'rare', bm_dragon_ogres: 'rare' },
-    chk: (n, per, out) => { if (n((t) => [...WOC_LORD, 'woc_sorc_lord', 'woc_sorc_manticore'].includes(t)) > 1) out.push('Lobos del Mar: 0-1 Señor del Caos, Príncipe Demonio o Señor Hechicero'); if (n((t) => t === 'woc_exalted' || t === 'woc_ex_sorc') > per) out.push('Lobos del Mar: 0-1 Campeón Exaltado o Hechicero Exaltado por cada 1.000 pts'); if (n((t) => t === 'bm_shaggoth') > n((t) => t === 'bm_dragon_ogres')) out.push('Lobos del Mar: 0-1 Shaggoth por unidad de Ogros Dragón'); if (n((t) => t === 'bm_giant') > per) out.push('Lobos del Mar: 0-1 Gigante del Caos por cada 1.000 pts'); if (n((t) => t.startsWith('woc_gspawn')) > per) out.push('Lobos del Mar: 0-1 Engendro Gigante del Caos por cada 1.000 pts'); } },
+    comp: { woc_warriors: 'special', woc_warriors_hb: 'special', woc_warriors_gw: 'special' /* v897 C5 (aj_chaos2.txt:739): Guerreros del Caos son Especiales en Lobos del Mar */, woc_spawn: 'special', woc_spawn_khorne: 'special', woc_spawn_nurgle: 'special', woc_spawn_slaanesh: 'special', woc_spawn_tzeentch: 'special', woc_marauders_amb: 'core', woc_marauders_gw_amb: 'core', woc_horsemen_amb: 'core', woc_aspiring_amb: 'char', woc_ogres: 'rare', woc_trolls: 'rare', bm_dragon_ogres: 'rare' },
+    chk: (n, per, out) => { if (n((t) => /^woc_(lord|dprince|sorc_)/.test(t)) > 1) out.push('Lobos del Mar: 0-1 Señor del Caos, Príncipe Demonio o Señor Hechicero'); if (n((t) => /^woc_(exalted|exsorc|ex_sorc)/.test(t)) > per) out.push('Lobos del Mar: 0-1 Campeón Exaltado o Hechicero Exaltado por cada 1.000 pts'); if (n((t) => t === 'bm_shaggoth') > n((t) => t === 'bm_dragon_ogres')) out.push('Lobos del Mar: 0-1 Shaggoth por unidad de Ogros Dragón'); if (n((t) => t === 'bm_giant') > per) out.push('Lobos del Mar: 0-1 Gigante del Caos por cada 1.000 pts'); if (n((t) => t.startsWith('woc_gspawn')) > per) out.push('Lobos del Mar: 0-1 Engendro Gigante del Caos por cada 1.000 pts'); } },
   heralds: { fac: 'woc', core: 0.33, rare: 0.25, merc: ['bm_centigor_chief', 'bm_centigors'], extra: ['bm_dragon_ogres', 'bm_shaggoth', 'bm_giant'], promote: [[['woc_chariot'], 'special', 'core', 1]],
     allow: [...WOC_LORD, 'woc_sorc_lord', 'woc_sorc_manticore', 'woc_exalted', 'woc_ex_sorc', 'woc_aspiring', 'woc_knights', 'woc_knights_l', 'woc_horsemen', 'woc_hounds', 'woc_chariot', 'woc_chosen_knights', 'woc_chosen_chariot', 'woc_chimera', 'bm_dragon_ogres', 'woc_gorechariot', 'bm_shaggoth', 'bm_giant', 'woc_warpfire', 'woc_spawn', 'woc_spawn_khorne', 'woc_spawn_nurgle', 'woc_spawn_slaanesh', 'woc_spawn_tzeentch', 'woc_gspawn', 'woc_gspawnk', 'woc_gspawnn', 'woc_gspawns', 'woc_gspawnt'],
     comp: { woc_chariot: 'special', bm_dragon_ogres: 'special', woc_spawn: 'special', woc_spawn_khorne: 'special', woc_spawn_nurgle: 'special', woc_spawn_slaanesh: 'special', woc_spawn_tzeentch: 'special' },
-    chk: (n, per, out) => { if (n((t) => WOC_LORD.includes(t)) > 1) out.push('Heraldos: 0-1 Señor del Caos o Príncipe Demonio'); if (n((t) => t === 'woc_exalted' || t === 'woc_exalted_cchariot' || t === 'woc_sorc_lord' || t === 'woc_sorc_manticore') > per) out.push('Heraldos: 0-1 Campeón Exaltado o Señor Hechicero por cada 1.000 pts'); if (!n((t) => t === 'woc_knights' || t === 'woc_knights_l')) out.push('Heraldos: al menos una unidad de Caballeros del Caos'); if (n((t) => t === 'woc_chosen_knights') > 1) out.push('Heraldos: 0-1 unidad de Caballeros Elegidos'); if (n((t) => t === 'woc_chosen_chariot') > per) out.push('Heraldos: 0-1 Carro de Elegidos por cada 1.000 pts'); if (n((t) => t === 'bm_shaggoth') > n((t) => t === 'bm_dragon_ogres')) out.push('Heraldos: 0-1 Shaggoth por unidad de Ogros Dragón'); if (n((t) => t === 'bm_giant') > per) out.push('Heraldos: 0-1 Gigante del Caos por cada 1.000 pts'); if (n((t) => t.startsWith('woc_gspawn')) > per) out.push('Heraldos: 0-1 Engendro Gigante del Caos por cada 1.000 pts'); if (n((t) => t.startsWith('woc_warpfire')) > 1) out.push('Heraldos: 0-1 Dragón Fuego Disforme'); } },
+    chk: (n, per, out) => { if (n((t) => /^woc_(lord|dprince)/.test(t)) > 1) out.push('Heraldos: 0-1 Señor del Caos o Príncipe Demonio'); if (n((t) => /^woc_(exalted|sorc_)/.test(t)) > per) out.push('Heraldos: 0-1 Campeón Exaltado o Señor Hechicero por cada 1.000 pts'); if (!n((t) => t === 'woc_knights' || t === 'woc_knights_l')) out.push('Heraldos: al menos una unidad de Caballeros del Caos'); if (n((t) => t === 'woc_chosen_knights') > 1) out.push('Heraldos: 0-1 unidad de Caballeros Elegidos'); if (n((t) => t === 'woc_chosen_chariot') > per) out.push('Heraldos: 0-1 Carro de Elegidos por cada 1.000 pts'); if (n((t) => t === 'bm_shaggoth') > n((t) => t === 'bm_dragon_ogres')) out.push('Heraldos: 0-1 Shaggoth por unidad de Ogros Dragón'); if (n((t) => t === 'bm_giant') > per) out.push('Heraldos: 0-1 Gigante del Caos por cada 1.000 pts'); if (n((t) => t.startsWith('woc_gspawn')) > per) out.push('Heraldos: 0-1 Engendro Gigante del Caos por cada 1.000 pts'); if (n((t) => t.startsWith('woc_warpfire')) > 1) out.push('Heraldos: 0-1 Dragón Fuego Disforme'); } },
   royalhost: { fac: 'tk', core: 0.33, rare: 0.25, merc: [], promote: [[['tk_guard', 'tk_guard_hb', 'tk_guard_ph', 'tk_guardchariot'], 'special', 'core', 1]],
     allow: ['tk_king', 'tk_king_chariot', 'tk_prince', 'tk_mpriest', 'tk_herald', 'tk_chariot', 'tk_guardchariot', 'tk_guard', 'tk_guard_hb', 'tk_guard_ph', 'tk_archers', 'tk_warriors', 'tk_warriors_sp', 'tk_warriors_ph', 'tk_horsemen', 'tk_skirmishers', 'tk_skirmishers_amb', 'tk_horse_archers', 'tk_ushabti', 'tk_ushabti_bow', 'tk_necroknights', 'tk_scorpion', 'tk_warsphinx', 'tk_catapult'],
     comp: { tk_guardchariot: 'special', tk_skirmishers_amb: 'special', tk_guard: 'special', tk_guard_hb: 'special', tk_guard_ph: 'special', tk_skirmishers: 'special', tk_horse_archers: 'special' },
@@ -3728,11 +3770,11 @@ export let INF = {
     comp: { tk_swarm: 'special', tk_chariot: 'special' },
     chk: (n, per, out) => { if (!n((t) => t === 'tk_hpriest' || t === 'tk_mpriest')) out.push('Culto Mortuorio: al menos un Sumo Sacerdote o Sacerdote Funerario'); if (n((t) => t === 'tk_prince' || t === 'tk_archnecro') > per) out.push('Culto Mortuorio: 0-1 Príncipe Funerario o Arch Necrotecto por cada 1.000 pts'); if (n((t) => t === 'tk_scorpion') < per) out.push(`Culto Mortuorio: al menos ${per} Escorpión(es) de la Tumba`); if (n((t) => t === 'tk_catapult') > 2 * per) out.push(`Culto Mortuorio: máximo ${2 * per} Catapultas de Calaveras`); if (n((t) => t === 'tk_casket') > per) out.push('Culto Mortuorio: 0-1 Ataúd de las Almas por cada 1.000 pts'); } },
   blood: { fac: 'bm', core: 0.33, rare: 0.33, merc: [], extra: ['woc_ogres', 'woc_trolls'], promote: [[['bm_minotaurs', 'bm_minotaurs_gw'], 'special', 'core', 'per']],
-    allow: ['bm_doombull', 'bm_gorebull', 'bm_wargor', 'bm_centigor_chief', 'bm_bs', 'bm_minotaurs', 'bm_minotaurs_gw', 'bm_gor', 'bm_gor_aw', 'bm_ungor', 'bm_ungor_bow', 'bm_hounds', 'bm_dragon_ogres', 'bm_harpies', 'bm_centigors', 'bm_centigors_sons', 'bm_ghorgon', 'bm_shaggoth', 'bm_giant', 'woc_ogres', 'woc_trolls', 'bm_herdstone'],
-    comp: { bm_herdstone: 'core', bm_minotaurs: 'special', bm_minotaurs_gw: 'special', bm_ghorgon: 'special', woc_ogres: 'rare', woc_trolls: 'rare' },
+    allow: ['bm_doombull', 'bm_gorebull', 'bm_wargor', 'bm_centigor_chief', 'bm_bs', 'bm_minotaurs', 'bm_minotaurs_gw', 'bm_gor', 'bm_gor_aw', 'bm_ungor', 'bm_ungor_bow', 'bm_hounds', 'bm_razorgors', 'bm_dragon_ogres', 'bm_harpies', 'bm_centigors', 'bm_centigors_sons', 'bm_ghorgon', 'bm_shaggoth', 'bm_giant', 'woc_ogres', 'woc_trolls', 'bm_herdstone'],
+    comp: { bm_herdstone: 'core', bm_razorgors: 'special', bm_minotaurs: 'special', bm_minotaurs_gw: 'special', bm_ghorgon: 'special', woc_ogres: 'rare', woc_trolls: 'rare' },
     chk: (n, per, out) => { if (n((t) => t === 'bm_doombull') > per) out.push('Sangre Minotauro: 0-1 Toro de la Perdición por cada 1.000 pts'); if (n((t) => t === 'bm_bs') > per) out.push('Sangre Minotauro: 0-1 Chamán Bray por cada 1.000 pts'); if (n((t) => t === 'bm_minotaurs' || t === 'bm_minotaurs_gw') < per) out.push(`Sangre Minotauro: al menos ${per} Manada(s) de Minotauros`); if (n((t) => t === 'bm_dragon_ogres') > per) out.push('Sangre Minotauro: 0-1 unidad de Ogros Dragón por cada 1.000 pts'); if (n((t) => t === 'bm_shaggoth') > per) out.push('Sangre Minotauro: 0-1 Shaggoth por cada 1.000 pts'); if (!n((t) => t === 'bm_doombull' || t === 'bm_gorebull')) out.push('Sangre Minotauro: el General debe ser Toro de la Perdición o Gorebull'); } },
   wild: { fac: 'bm', core: 0.33, rare: 0.33, merc: [], extra: ['woc_spawn'], promote: [[['bm_tuskchariot'], 'special', 'core', 'per']],
-    allow: ['bm_beastlord', 'bm_beastlord_tusk', 'bm_gbs', 'bm_wargor', 'bm_centigor_chief', 'bm_bs', 'bm_gor', 'bm_gor_aw', 'bm_ungor', 'bm_ungor_bow', 'bm_warped', 'bm_centigors_sons', 'bm_gor_amb', 'bm_gor_aw_amb', 'bm_ungor_amb', 'bm_ungor_bow_amb', 'bm_hounds', 'bm_primalhounds', 'bm_warherd', 'bm_warherd_shtw', 'bm_warherd_awth', 'bm_warherd_awtw', 'bm_tuskchariot', 'bm_bestigor', 'bm_harpies', 'bm_dragon_ogres', 'bm_centigors', 'bm_razorchariot', 'bm_cockatrice', 'bm_preyton', 'bm_preyton_amb', 'bm_preyton_fr', 'bm_shaggoth', 'bm_jabberslythe', 'bm_cygor', 'bm_giant', 'woc_spawn', 'bm_herdstone'],
+    allow: ['bm_beastlord', 'bm_beastlord_tusk', 'bm_gbs', 'bm_wargor', 'bm_centigor_chief', 'bm_bs', 'bm_gor', 'bm_gor_aw', 'bm_ungor', 'bm_ungor_bow', 'bm_warped', 'bm_centigors_sons', 'bm_gor_amb', 'bm_gor_aw_amb', 'bm_ungor_amb', 'bm_ungor_bow_amb', 'bm_hounds', 'bm_razorgors', 'bm_primalhounds', 'bm_warherd', 'bm_warherd_shtw', 'bm_warherd_awth', 'bm_warherd_awtw', 'bm_tuskchariot', 'bm_bestigor', 'bm_harpies', 'bm_dragon_ogres', 'bm_centigors', 'bm_razorchariot', 'bm_cockatrice', 'bm_preyton', 'bm_preyton_amb', 'bm_preyton_fr', 'bm_shaggoth', 'bm_jabberslythe', 'bm_cygor', 'bm_giant', 'woc_spawn', 'bm_herdstone'],
     comp: { bm_preyton: 'special', bm_preyton_amb: 'special', bm_preyton_fr: 'special', woc_spawn: 'rare', bm_warped: 'special', bm_tuskchariot: 'special', bm_bestigor: 'special', bm_gor_amb: 'core', bm_gor_aw_amb: 'core', bm_ungor_amb: 'core', bm_ungor_bow_amb: 'core' },
     chk: (n, per, out) => { if (!n((t) => t.startsWith('bm_warherd'))) out.push('Manada Salvaje: al menos una Manada Primigenia'); if (n((t) => ['bm_beastlord', 'bm_beastlord_tusk', 'bm_gbs'].includes(t)) > per) out.push('Manada Salvaje: 0-1 Señor de las Bestias o Gran Chamán Bray por cada 1.000 pts'); if (n((t) => t === 'bm_dragon_ogres') > 1) out.push('Manada Salvaje: 0-1 unidad de Ogros Dragón'); if (n((t) => t === 'bm_cockatrice' || t.startsWith('bm_preyton')) > per) out.push('Manada Salvaje: 0-1 Cocatriz o Preyton por cada 1.000 pts'); } },
 };
@@ -3785,10 +3827,10 @@ mkVariant('outriders', 'road_wardens', { name: 'Guardacaminos del Imperio', ppm:
 mkVariant('outriders', 'road_wardens_p', { name: 'Guardacaminos del Imperio (pistolas)', ppm: 19, min: 4, max: 12, A: 1, ranged: { ...W.pistols }, blurb: 'Guardacaminos con pares de pistolas (12", 2 disparos).' });
 if (CMD.outriders) { CMD.road_wardens = [6, null, 6]; CMD.road_wardens_p = [6, null, 6]; }
 mkVariant('greatswords', 'teutogen', { name: 'Guardia Teutógena', ppm: 13, min: 5, max: 20, WS: 4, S: 3, T: 4, Ld: 8, I: 3, melee: { sb: 1, ap: 2, twoHands: true }, sr: ['closeOrder', 'drilled', 'stubborn', 'veteran', 'blessUlric', 'wolfHammer'], blurb: 'Guardia personal de Ar-Ulric: coraza completa, martillos de lobo. 0-1 por cada Sacerdote de Ulric.' });
-CMD.teutogen = [8, 7, 7]; UNITS.greatswords.opts = [...(UNITS.greatswords.opts || []), { id: 'gt', label: 'Guardianes del Templo (0-1 unidad)', cost: 1, lim: 1, patch: { addSr: ['guardTemple'] } }];
+CMD.teutogen = [8, 7, 7]; UNITS.teutogen.tt = 'heavyInf'; /* v898 C6 (aj_empire2.txt:1219): «Troop Type: Heavy infantry» */ UNITS.teutogen.opts = [...(UNITS.teutogen.opts || []), { id: 'gt', label: 'Guardianes del Templo (0-1 unidad)', cost: 1, lim: 1, patch: { addSr: ['guardTemple'] } }];
 UNITS.emp_harbinger = { ...UNITS.emp_priest, id: 'emp_harbinger', name: 'Heraldo del Apocalipsis', ppm: 65, M: 4, WS: 5, BS: 2, S: 4, T: 4, W: 2, I: 4, A: 3, Ld: 8, melee: null, sr: ['furiousCharge', 'immunePsy', 'impetuous', 'hatred', 'feelNoPain', 'unbreakable', 'prayerDamned', 'zealot'], blurb: 'Predicador del fin del mundo: se une a Flagelantes. 0-1 si hay Flagelantes.', wizard: undefined };
 delete UNITS.emp_harbinger.wizard; FIG_ALIAS.emp_harbinger = FIG_ALIAS.emp_priest || 'emp_priest'; ARMIES.empire.push('emp_harbinger');
-mkVariant('ok_bulls', 'imp_ogres', { name: 'Ogros Imperiales (mercenarios)', comp: 'merc', ppm: 31, BS: 3, champBS: true, melee: { ab: 1 }, min: 3, max: 12, A: 3, sr: ['closeOrder', 'fear', 'impact', 'ogreCharge', 'motley'], impact: { n: '1', S: 4, ap: 0, perModel: true }, blurb: 'Mercenarios ogros del Imperio. 0-1 unidad como mercenarios.' });
+mkVariant('ok_bulls', 'imp_ogres', { name: 'Ogros Imperiales (mercenarios)', comp: 'merc', ppm: 29, /* v906 H: web tow.whfb.app actualizada 2026-07-10 (new/renegade_web.txt:241) manda sobre el AJ impreso (31) */  BS: 3, champBS: true, melee: { ab: 1 }, min: 3, max: 12, A: 3, sr: ['closeOrder', 'fear', 'impact', 'ogreCharge', 'motley'], impact: { n: '1', S: 4, ap: 0, perModel: true }, blurb: 'Mercenarios ogros del Imperio. 0-1 unidad como mercenarios.' });
 // Terrores de las profundidades (AJ Reyes Funerarios, Culto Mortuorio): Escorpión de la Tumba / Necroserpientes, +2 pts por modelo
 if (UNITS.tk_scorpion) UNITS.tk_scorpion.opts = [...(UNITS.tk_scorpion.opts || []), { id: 'amb', label: 'Emboscadores (+5 pts)', cost: 5, patch: { addSr: ['ambush'] } }]; // Ravening Hordes (Tomb Scorpion): puede tener Emboscadores +5
 for (const id of ['tk_scorpion', 'tk_necroserpent']) if (UNITS[id]) UNITS[id].opts = [...(UNITS[id].opts || []), { id: 'tb', label: 'Terrores de las profundidades', cost: 2, list: 'mortuary', patch: { addSr: ['terrorsBelow'] } }];
@@ -3847,15 +3889,20 @@ UNITS.orc_ogre_bulls.opts = [
   { id: 'if', label: 'Puño de hierro (por modelo)', cost: 4, cnt: true, xA: true, xS: true },
 ]; // AJ Orcos y Goblins (Ogros de las Tierras Yermas): cada modelo una de: arma de mano adicional +3, arma a dos manos +4, puño de hierro +4; armadura pesada +4 por modelo (toda la unidad)
 // Carro de Jabalíes de Orcos Negros: cada Orco Negro de la tripulación debe llevar un arma de mano adicional (+1) o un arma a dos manos (+2): tres combinaciones para los dos tripulantes
-{ const GW = { sb: 2, ap: 2, ab: 1, last: true };
+{ const GW = { sb: 2, ap: 2, ab: 1, last: true }, BOAR = { n: 2, ws: 3, S: 3, apA: 0, abX: 0, I: 3, chS: 1, chAp: 1 };
   UNITS.black_chariot.opts = [
-    { id: 'cw_hh', label: 'Tripulación: dos armas de mano adicionales (+1 c/u)', cost: 2, per: 'unit', group: 'cw', patch: { dA: 2 } },
-    { id: 'cw_hg', label: 'Tripulación: un arma de mano adicional (+1) y un arma a dos manos (+2)', cost: 3, per: 'unit', group: 'cw', patch: { dA: 1, set: { slots: [{ n: 1, ...GW }, { n: 'rest' }] } } },
-    { id: 'cw_gg', label: 'Tripulación: dos armas a dos manos (+2 c/u)', cost: 4, per: 'unit', group: 'cw', patch: { set: { slots: [{ n: 2, ...GW }, { n: 'rest' }] } } }]; }
+    // v900 C7 (aj_orcs2.txt:1166-1170): las ranuras de ataque deben repartir TODOS los ataques: tripulantes (HA4 I3) y jabalíes (HA3 F3 I3, sin armas especiales); antes «arma adicional» no daba el ataque extra y las otras combinaciones perdían los ataques de los jabalíes
+    { id: 'cw_hh', label: 'Tripulación: dos armas de mano adicionales (+1 c/u)', cost: 2, per: 'unit', group: 'cw', patch: { dA: 2, set: { slots: [{ n: 4, ws: 4, I: 3, fcN: 2 }, BOAR] } } },
+    { id: 'cw_hg', label: 'Tripulación: un arma de mano adicional (+1) y un arma a dos manos (+2)', cost: 3, per: 'unit', group: 'cw', patch: { dA: 1, set: { slots: [{ n: 1, ws: 4, I: 3, fcN: 1, ...GW }, { n: 2, ws: 4, I: 3, fcN: 1 }, BOAR] } } },
+    { id: 'cw_gg', label: 'Tripulación: dos armas a dos manos (+2 c/u)', cost: 4, per: 'unit', group: 'cw', patch: { set: { slots: [{ n: 2, ws: 4, I: 3, fcN: 2, ...GW }, BOAR] } } }]; }
 CMD.orc_ogre_bulls = [7, 6, 6]; // Cabecilla +7, portaestandarte +6, Bramador (músico) +6
 MERCS.orcs = { ...(MERCS.orcs || {}), grand: ['orc_ogre_bulls', 'orc_bonegrinder'], nomad: ['orc_ogre_bulls', 'orc_bonegrinder'], trollh: ['orc_ogre_bulls', 'orc_bonegrinder'] };
 // AJ Orcos y Goblins (Perros de Guerra): Ogros de las Tierras Yermas y 0-1 Gigante Triturador en Gran Ejército de Orcos y Goblins, Guerreros del Caos y Manadas de Bestias
+// v900 C7 (aj_orcs2.txt «Dogs Of War»: «Badlands Ogre Bulls may be taken as Mercenaries in any army made using any Grand Army composition list that includes a Mercenaries category»): también en los Gran Ejército con categoría de Mercenarios del Imperio y de los Enanos (el Gigante Triturador solo en las tres listas citadas)
+for (const f of ['empire', 'dw']) if (MERCS[f]?.grand) MERCS[f].grand = [...new Set([...MERCS[f].grand, 'orc_ogre_bulls'])];
 MERCS.woc = { ...(MERCS.woc || {}), grand: [...new Set([...((MERCS.woc || {}).grand || []), 'orc_ogre_bulls', 'orc_bonegrinder'])] }; MERCS.bm = { ...(MERCS.bm || {}), grand: [...new Set([...((MERCS.bm || {}).grand || []), 'orc_ogre_bulls', 'orc_bonegrinder'])] };
+// v906 H (tow.whfb.app «Lizardmen/Ogre Kingdoms/Skaven/Chaos Dwarfs/Dark Elves Legacy Army List», actualizada 2024-12-27/30: «Mercenaries … including: Badlands Ogre Bulls») + AJ Orcos y Goblins (Dogs of War: «in any army made using any Grand Army composition list that includes a Mercenaries category»): las listas Legacy con categoría de Mercenarios (20 %) admiten los Toros Ogro de las Tierras Yermas
+for (const f of ['lm', 'ok', 'sk', 'cd', 'de']) MERCS[f] = { ...(MERCS[f] || {}), grand: [...new Set([...((MERCS[f] || {}).grand || []), 'orc_ogre_bulls'])] };
 INF.knights.chk0 = INF.knights.chk; INF.knights.chk = (n, per, out) => { INF.knights.chk0(n, per, out); if (n((t) => t.endsWith('_ww')) > 1) out.push('Caballeros Pantera: 0-1 unidad mercenaria de la Orden del Lobo Blanco'); };
 // ===== Arcane Journal: Enanos (unidades nuevas) =====
 Object.assign(RULES, { marksmen: ['Francotiradores expedicionarios', 'Sin penalizador a impactar por mover y disparar.'], ancFury: ['Furia ancestral', 'En un turno en que carga 3" o más (o sigue un combate), la unidad obtiene +1 a su Fuerza (Clan Real).'] });
@@ -3864,25 +3911,25 @@ mkVariant('dw_royalwarriors', 'dw_royalwarriors_ga', { name: 'Guerreros del Clan
 UNITS.dw_royalwarriors_ga.sr = UNITS.dw_royalwarriors_ga.sr.filter((x) => x !== 'shieldwall');
 mkVariant('dw_engineer', 'dw_sapper', { list: 'expedition', name: 'Ingeniero Zapador', ppm: 70, ib: 50, Ld: 9, blurb: 'Zapador de la Fuerza Expedicionaria: ¡Atrincheraos! (Mando: chequeo de Liderazgo, él y su unidad quedan Atrincherados). Terreno hostil: los enemigos que terminen su movimiento a alcance de mando (sin huir ni trabado) hacen un chequeo de Terreno Peligroso.', sr: ['digIn', 'dwarfCrafted', 'gromrilArm', 'hatredOrcs', 'magRes', 'resolute', 'stubborn'], addSr: ['hostileTerrain'] });
 CMD.emp_engineer = [null, 25, null]; CMD.emp_chaptermaster = [null, 25, null]; // AJ Imperio: Portaestandarte de batalla de Nuln (Ingeniero) / Órdenes de Caballería (Maestre de Capítulo) por +25 pts
-CMD.dw_runesmith = [null, 25, null]; CMD.dw_engineer = [null, 25, null]; CMD.dw_sapper = [null, 25, null]; // AJ Enanos: Portaestandarte de Batalla Herrero Rúnico (Clan Real) / Ingeniero (Expedición) por +25 pts
+for (const k of ['dw_king', 'dw_king_shield', 'dw_anvil', 'dw_runelord', 'dw_dslayer', 'dw_drslayer']) CMD[k] = [null, null, null]; /* v898 C6: FoF p.39 + AJ Enanos pp.28/32: el Portaestandarte de Batalla es solo el Thane (Gran Ejército), el Thane o Herrero Rúnico (Clan Real) o el Thane o Ingeniero (Expedición); Rey, Señor de las Runas, Yunque y Matadores no */ CMD.dw_runesmith = [null, 25, null]; CMD.dw_engineer = [null, 25, null]; CMD.dw_sapper = [null, 25, null]; // AJ Enanos: Portaestandarte de Batalla Herrero Rúnico (Clan Real) / Ingeniero (Expedición) por +25 pts
 mkVariant('dw_thunderers', 'dw_thunderers_em', { name: 'Atronadores (Francotiradores expedicionarios)', ppm: 11, list: 'expedition', addSr: ['marksmen'], expedMarks: true, blurb: 'Atronadores sin penalizador por mover y disparar. 0-1 unidad por cada 1.000 pts.' });
 // ===== Arcane Journal: Guerreros del Caos (unidades nuevas) =====
 Object.assign(RULES, { relentless: ['Guerreros implacables', 'Salvación especial 6+ contra heridas causadas por ataques enemigos no mágicos.'] });
 mkVariant('woc_aspiring', 'woc_chieftain', { list: 'wolves', name: 'Jefe de Tribu Marauder', ppm: 65, baseW: 30, baseD: 30, arm: 'light', avOpt: {}, ward: 6, ib: 50, sr: ['ambush', 'gaze', 'markUndivided', 'rally', 'warband'], blurb: 'Líder de los Bárbaros (armadura ligera, Emboscada, Mirada de los Dioses). Puede ser PEB.' });
-mkVariant('woc_marauders', 'woc_berserkers', { baseW: 30, baseD: 30, list: 'wolves', name: 'Berserkers de la Tribu Marauder', ppm: 8, comp: 'core', M: 5, WS: 4, S: 3, T: 4, Ld: 7, min: 5, max: 99, sr: ['frenzy', 'markUndivided', 'mtCover', 'openOrder', 'relentless', 'skirmish', 'warband'], blurb: 'Fanáticos frenéticos: Frenesí, Guerreros implacables (6+ especial).' });
+mkVariant('woc_marauders', 'woc_berserkers', { baseW: 30, baseD: 30, list: 'wolves', name: 'Berserkers de la Tribu Marauder', ppm: 8, comp: 'core', M: 5, WS: 4, S: 3, T: 4, Ld: 7, champLd: 8 /* v897 C5 (aj_chaos2.txt:1234): Cazacabezas Ld 8 */, min: 5, max: 99, sr: ['frenzy', 'markUndivided', 'mtCover', 'openOrder', 'relentless', 'skirmish', 'warband'], blurb: 'Fanáticos frenéticos: Frenesí, Guerreros implacables (6+ especial).' });
 mkVariant('woc_chieftain', 'woc_chieftain_horse', { name: 'Jefe de Tribu Marauder (caballo de guerra)', ppm: 79, mount: true, M: 8, baseW: 30, baseD: 60, mountAtk: { a: 1, S: 3, ap: 0, ws: 3 }, addSr: ['counterCharge', 'fastCav', 'swiftstride'], blurb: 'Jefe de Tribu sobre caballo de guerra (+14 pts): Contracarga, Caballería rápida, Zancada.' });
 CMD.woc_berserkers = [8, 6, 6]; CMD.woc_chieftain = [null, 25, null]; CMD.woc_chieftain_horse = [null, 25, null];
-mkVariant('woc_horsemen', 'woc_huscarls', { list: 'wolves', name: 'Huscarls de la Tribu Marauder', ppm: 18, comp: 'special', WS: 4, T: 4, Ld: 7, arm: 'light', min: 5, max: 99, sr: ['closeOrder', 'counterCharge', 'furiousCharge', 'markUndivided', 'swiftstride', 'warband'], blurb: 'Guardia de los Jefes: Carga furiosa, Contracarga.' });
+mkVariant('woc_horsemen', 'woc_huscarls', { list: 'wolves', name: 'Huscarls de la Tribu Marauder', ppm: 18, comp: 'special', WS: 4, T: 4, Ld: 7, champLd: 8 /* v897 C5 (aj_chaos2.txt:1338): Primera Espada Ld 8 */, arm: 'light', min: 5, max: 99, sr: ['closeOrder', 'counterCharge', 'furiousCharge', 'markUndivided', 'swiftstride', 'warband'], blurb: 'Guardia de los Jefes: Carga furiosa, Contracarga.' });
 CMD.woc_huscarls = [8, 6, 6];
 mkVariant('bm_centigors', 'bm_centigors_sons', { name: 'Hijos de Ghorros (Centigors)', ppm: 19, WS: 5, Ld: 7, melee: { ...(UNITS.bm_centigors.melee || {}), ab: 1 }, max: 15, blurb: 'Solo con Ghorros Warhoof, 0-1 manada de Centigors (+2 pts/modelo): +1 HA y +1 Ld (máx. 10) y Perforante (1).' });
 mkVariant('woc_trolls', 'woc_skinwolves', { baseW: 50, baseD: 50, list: 'wolves', name: 'Lobos de Piel', ppm: 45, comp: 'special', M: 7, WS: 5, BS: 0, S: 4, T: 4, W: 3, I: 4, A: 3, Ld: 7, arm: 'none', regen: 5, melee: null, min: 2, max: 99, sr: ['bloodRage', 'fear', 'markUndivided', 'openOrder', 'primalFury', 'regen', 'skirmish', 'swiftstride', 'warpedForm'], blurb: 'Hombres lobo de Norsca (M7); Miedo, peanas 50×50 (Erratas Ravening Hordes). Forma deformada: Garras agrandadas / Protuberancias / Carne endurecida (se elige al combatir).' });
 UNITS.woc_skinwolves.sr = [...new Set(UNITS.woc_skinwolves.sr)];
 CMD.woc_skinwolves = [7, null, null];
-mkVariant('woc_chariot', 'woc_chosen_chariot', { list: 'heralds', name: 'Carro del Caos de Elegidos', ppm: 140, comp: 'special', WS: 5, S: 4, Ld: 9, A: 4, sr: ['chariot', 'closeOrder', 'counterCharge', 'firstCharge', 'impact', 'markUndivided', 'magical'], blurb: 'Carro de los Elegidos: armas encantadas, Contracarga, Impactos D6+1. 0-1 por cada 1.000 pts.' });
+mkVariant('woc_chariot', 'woc_chosen_chariot', { list: 'heralds', name: 'Carro del Caos de Elegidos', ppm: 140, comp: 'special', WS: 5, S: 4, Ld: 9, A: 4, sr: ['chariot', 'closeOrder', 'counterCharge', 'ensorcelled', 'firstCharge', 'impact', 'markUndivided'], /* v897 C5 (aj_chaos2.txt:1406 + rh.txt:5003-5005): Armas hechizadas solo afecta a UN arma de mano y cesa con cualquier otra arma (alabardas): antes el carro tenía «magical» en todos sus ataques */ blurb: 'Carro de los Elegidos: armas encantadas, Contracarga, Impactos D6+1. 0-1 por cada 1.000 pts.' });
 mkVariant('woc_marauders', 'woc_marauders_amb', { list: 'wolves', name: 'Bárbaros del Caos (Incursores marinos: Emboscadores)', ppm: 7, addSr: ['ambush'] });
 mkVariant('woc_marauders_gw', 'woc_marauders_gw_amb', { list: 'wolves', name: 'Bárbaros del Caos a dos manos (Incursores marinos: Emboscadores)', ppm: 8, addSr: ['ambush'] });
 mkVariant('woc_horsemen', 'woc_horsemen_amb', { list: 'wolves', name: 'Jinetes Bárbaros (Incursores marinos: Emboscadores)', ppm: 13, addSr: ['ambush'] });
-mkVariant('woc_aspiring', 'woc_aspiring_amb', { list: 'wolves', name: 'Campeón Aspirante (Emboscador)', extraCost: 10, addSr: ['ambush'] });
+mkVariant('woc_aspiring', 'woc_aspiring_amb', { list: 'wolves', name: 'Campeón Aspirante (Emboscador)', addSr: ['ambush'] }); // v897 C5 (aj_chaos2.txt:796-799): +10 pts por modelo (el sobrecoste se aplicaba dos veces: ppm + extraCost = +20)
 for (const k of ['woc_marauders_amb', 'woc_marauders_gw_amb', 'woc_horsemen_amb', 'woc_aspiring_amb']) { const b = k.replace('_amb', ''); MARK_COST[k] = MARK_COST[b]; if (CMD[b]) CMD[k] = CMD[b]; }
 // Incursora sin igual (Frydaal, AJ Caos): 0-1 unidad de Bárbaros o Jinetes Bárbaros con Emboscadores gratis (en cualquier lista con Frydaal)
 for (const b of ['woc_marauders', 'woc_marauders_gw', 'woc_horsemen']) {
@@ -3890,14 +3937,46 @@ for (const b of ['woc_marauders', 'woc_marauders_gw', 'woc_horsemen']) {
   MARK_COST[k] = MARK_COST[b]; if (CMD[b]) CMD[k] = CMD[b];
   if (INF.wolves && !INF.wolves.allow.includes(k)) { INF.wolves.allow.push(k); INF.wolves.comp[k] = 'core'; }
 }
+// ===== Arcane Journal: The March of Chaos (2026) — v907 Fase H2 =====
+// Fuente: índice oficial tow.whfb.app (cada ficha cita «Arcane Journal: The March of Chaos p.xx»): perfiles, puntos, tipo de tropa y reglas. El TEXTO COMPLETO de las reglas nuevas no está en un PDF local: Sacrificio/Amenaza invisible/Peones oscuros/Esclavos del Caos se implementan según el resumen de la ficha (PARCIAL, ver rules/new/web_v907.txt).
+Object.assign(RULES, { // v910 H5: textos literales (tow.whfb.app, web_v910.txt W10-*), traducidos; sustituyen los resúmenes de la ficha de v907
+  darkPawns: ['Peones oscuros', 'Poco se espera de los habitantes del Viejo Mundo seducidos por el poder de los Dioses Oscuros. Las unidades amigas no hacen chequeos de Pánico cuando esta unidad es destruida; tampoco las unidades amigas a 6" o menos de ella cuando se rompe y huye del combate, ni cuando esta unidad huye a través de ellas.'],
+  unseenThreat: ['Amenaza invisible', 'Los Cultistas del Caos ocultan sus mutaciones, se acercan a enemigos que no los sospechan y revelan su lealtad en el último momento. Si esta unidad está en reserva, puedes aplicar un modificador +1 o −1 al resultado de la tirada de reserva (puede ayudarla a llegar este turno o hacer que llegue más tarde). Una unidad con esta regla que llega desde la reserva debe colocarse a más de 4" de cualquier unidad enemiga, en lugar de los 8" habituales.'],
+  sacrifice: ['Sacrificio', 'La sangre de cultistas y mutantes se derrama sin pensarlo para favorecer los planes de sus amos daemónicos. Esta regla especial solo puede usarla un Magister Cultista que se haya unido a una unidad. Antes de hacer una tirada de lanzamiento, este modelo puede hacer un sacrificio: un modelo de la unidad del Magister se retira de inmediato del juego como baja. Entonces el Magister puede modificar su tirada de lanzamiento sumando al resultado la característica de Heridas del modelo sacrificado. Nótese que es una modificación al resultado de una tirada: no anula un doble 1 natural.'],
+  thralls: ['Esclavos del Caos', 'Un Magister Cultista no puede ser tu General y solo puede unirse a una unidad con la regla especial Peones oscuros.'],
+  unholyUnion: ['Una Unión Impía', 'Los siervos del Caos que se reúnen y ven el esplendor oscuro de los otros compiten por demostrar su valía a sus dioses daemónicos. Las unidades de Guerreros del Caos a 6" o menos de una unidad amiga de Brayherds de Hombres Bestia pueden repetir las tiradas para impactar de 1 natural. Las unidades de Brayherds a 6" o menos de una unidad de Guerreros del Caos pueden repetir las tiradas para herir de 1 natural. Una unidad de cualquiera de las dos listas a 6" o menos de una unidad amiga de la otra puede aplicar un modificador −1 al resultado de cualquier tirada de Huida. Los personajes y las unidades que aparecen en ambas listas (Engendros del Caos, Perros del Caos, Ogros Dragón, Shaggoths Ogro Dragón y Gigantes del Caos) no se ven afectados.'],
+  forDarkGods: ['¡Por los Dioses Oscuros!', 'Los campeones mortales y bestiales compiten por la atención de sus amos. Un personaje de un ejército de Hordas del Caos que mata a su oponente en un desafío debe tirar de inmediato en la tabla de la Mirada de los Dioses. Además, una vez por partida, tu General puede repetir el D6 al tirar en la tabla de la Mirada de los Dioses.'],
+  untrustingAllies: ['Aliados desconfiados', 'Aunque ambos sirven a los Poderes Ruinosos, ni el hombre ni la bestia confían del todo ni respetan al otro. Los personajes de Guerreros del Caos no pueden unirse a unidades de Brayherds de Hombres Bestia y viceversa, y ninguno puede unirse a unidades de Cultistas del Caos. Las unidades de cada lista no pueden usar la característica de Liderazgo de los personajes de la otra lista.'],
+  shadowGrows: ['La Sombra Crece', 'A medida que los Dioses Oscuros ganan influencia, sus campeones mortales reclutan guerreros afines que juran lealtad a uno de los dioses del Caos. Si un personaje del ejército tiene una Marca de Caos distinta de la Indivisa, el ejército debe incluir también una unidad no personaje con la misma Marca (y a la inversa). Ejemplo: dos personajes de Khorne exigen dos unidades no personaje marcadas por Khorne.'],
+});
+
+mkVariant('woc_marauders', 'woc_cultists', { name: 'Cultistas del Caos', list: 'hordes', ppm: 6, min: 1, max: 100, M: 4, WS: 3, BS: 3, S: 3, T: 3, I: 3, A: 1, Ld: 6, champLd: 7, arm: 'none', melee: undefined, sr: ['ambush', 'darkPawns', 'markUndivided', 'openOrder', 'skirmish', 'unseenThreat', 'warband'], baseW: 25, baseD: 25, blurb: 'AJ La Marcha del Caos p.45: Infantería regular, 6 pts/modelo; Apóstol (A2, Ld7) +7 pts por unidad. Armas mixtas: dos armas de mano y armas arrojadizas, o cambio gratuito a arma de mano y arcos cortos. Tamaño de unidad indicado como «1» en la ficha (no se ha podido contrastar el máximo).' });
+delete UNITS.woc_cultists.melee;
+mkVariant('woc_ex_sorc', 'woc_magister', { name: 'Magister Cultista (nivel 1)', list: 'hordes', ppm: 55, M: 4, WS: 5, BS: 2, S: 4, T: 4, W: 2, I: 4, A: 2, Ld: 8, arm: 'none', avOpt: {}, ward: 0, sr: ['markUndivided', 'sacrifice', 'thralls'], baseW: 25, baseD: 25, wizard: { level: 1, lore: 'daemonology' }, lores: ['daemonology', 'dark'], blurb: 'AJ La Marcha del Caos p.44: Infantería regular (personaje), mago de nivel 1 (Daemonología o Magia Oscura). Arma de mano y daga sacrificial; arma de mano adicional +3 o mangual +3; Emboscadores +5; objetos hasta 25 pts.' });
+delete UNITS.woc_magister.chaosLore; delete UNITS.woc_magister.general;
+mkVariant('woc_aspiring', 'woc_champion_ruin', { name: 'Campeón de la Ruina', list: 'hordes', ppm: 90, M: 4, WS: 6, BS: 3, S: 4, T: 4, W: 3, I: 5, A: 3, Ld: 8, arm: 'heavy', avOpt: {}, ward: 0, sr: ['chaosArmour', 'ensorcelled', 'gaze', 'markUndivided', 'rally'], baseW: 30, baseD: 30, blurb: 'AJ La Marcha del Caos p.36: Infantería pesada (personaje); arma de mano y armadura pesada; arma de mano adicional +3 / arma a dos manos +4 / lanza de caballería (montado) +4, escudo +2; monturas: Corcel del Caos +16, Montura demoníaca +35, Carro del Caos +110, Dragón del Caos +285; cambio de Marca +10; Dones y Mutaciones del Caos hasta 50 pts en total; tira 3 veces en la Tabla de Recompensas del Caos (incluidas) y puede comprar hasta 3 tiradas adicionales a +25 pts cada una; objetos hasta 100 pts. Siempre puede ser el General. Perfil narrativo (el AJ no lo concibe para Juego igualado, salvo permiso del organizador).' });
+delete UNITS.woc_champion_ruin.general;
+mkVariant('bm_wargor', 'bm_chieftain_ruin', { name: 'Jefe de la Ruina', list: 'hordes', ppm: 70, M: 5, WS: 5, BS: 3, S: 4, T: 5, W: 3, I: 4, A: 3, Ld: 7, arm: 'none', avOpt: {}, sr: ['bloodRage', 'foeRender', 'gaze', 'markUndivided', 'mtCover', 'primalFury', 'warband'], baseW: 30, baseD: 30, blurb: 'AJ La Marcha del Caos p.37: Infantería pesada (personaje); arma de mano; arma de mano adicional +3 / arma a dos manos +4, armadura ligera +2 / pesada +4, escudo +2; Dones y Mutaciones del Caos hasta 50 pts en total; Carro de Tuskgor +85; tira 3 veces en la Tabla de Recompensas del Caos (incluidas) y puede comprar hasta 3 tiradas adicionales a +25 pts cada una; objetos hasta 100 pts. Trompa de guerra (solo General). Siempre puede ser el General. Perfil narrativo (no concebido para Juego igualado, salvo permiso del organizador).' });
+delete UNITS.bm_chieftain_ruin.general;
+// Lista «Hordas del Caos» (AJ La Marcha del Caos; tow.whfb.app/warhammer-armies/hordes-of-chaos, web_v910.txt W10-HORDES; v910 H5: completa, sustituye a la versión PARCIAL de v907): Personajes hasta 50 %, Básicas al menos 33 %, Especiales hasta 33 %, Raras hasta 33 %.
+// Personajes: 0-1 Señor del Caos/Príncipe Demonio/Señor de las Bestias; 0-1 Campeón Exaltado/Señor Hechicero/Gran Chamán Bray por 1.000 pts; Aspirantes, Hechiceros Exaltados, Magisters, Wargors, Chamanes Bray, Gorebulls, Campeones y Jefes de la Ruina.
+// Básicas: Bárbaros y Guerreros del Caos (1+), Manadas de Gors y Ungors (1+), Cultistas, Perros del Caos; con General Señor/Exaltado/Príncipe: 0-1 Elegidos (Básica); con General Señor de las Bestias/Wargor: 0-1 Bestigors por 1.000 pts (Básica).
+// Especiales: Jinetes Bárbaros, Caballeros del Caos y Carros del Caos; con General Señor/Exaltado/Príncipe: 0-1 Caballeros Elegidos (Especial). Raras: 0-1 Shaggoth; Engendros, Minotauros, Ogros Dragón, Quimeras, Gigantes, Cygors y Ghorgons.
+let HORDES_BM = ['bm_gor', 'bm_gor_aw', 'bm_ungor', 'bm_ungor_bow', 'bm_hounds', 'bm_beastlord', 'bm_beastlord_tusk', 'bm_wargor', 'bm_gbs', 'bm_bs', 'bm_gorebull', 'bm_chieftain_ruin', 'bm_shaggoth', 'bm_bestigor', 'bm_minotaurs', 'bm_minotaurs_gw', 'bm_dragon_ogres', 'bm_giant', 'bm_cygor', 'bm_ghorgon'];
+INF.hordes = { fac: 'woc', core: 0.33, rare: 0.33, special: 0.33, merc: [], extra: HORDES_BM,
+  allow: [...WOC_LORD, 'woc_sorc_lord', 'woc_sorc_manticore', 'woc_exalted', 'woc_ex_sorc', 'woc_aspiring', 'woc_champion_ruin', 'woc_magister', 'woc_cultists', 'woc_marauders', 'woc_marauders_gw', 'woc_warriors', 'woc_warriors_hb', 'woc_warriors_gw', 'woc_hounds', 'woc_horsemen', 'woc_knights', 'woc_knights_l', 'woc_chariot', 'woc_chosen', 'woc_chosen_knights', 'woc_spawn', 'woc_chimera', ...HORDES_BM],
+  comp: { woc_cultists: 'core', woc_hounds: 'core', bm_hounds: 'core', woc_horsemen: 'special', woc_knights: 'special', woc_knights_l: 'special', woc_chariot: 'special', woc_chosen: 'special', woc_chosen_knights: 'rare', bm_bestigor: 'special', bm_minotaurs: 'rare', bm_minotaurs_gw: 'rare', bm_dragon_ogres: 'rare', woc_chimera: 'rare', bm_ghorgon: 'rare', bm_cygor: 'rare', bm_giant: 'rare', bm_shaggoth: 'rare', woc_spawn: 'rare' },
+  chk: (n, per, out) => { if (n((t) => /^woc_(lord|dprince)/.test(t) || /^bm_beastlord/.test(t)) > 1) out.push('Hordas del Caos: 0-1 Señor del Caos, Príncipe Demonio o Señor de las Bestias'); if (n((t) => /^woc_(exalted|sorc_lord|sorc_manticore)/.test(t) || t === 'bm_gbs') > per) out.push('Hordas del Caos: 0-1 Campeón Exaltado, Señor Hechicero o Gran Chamán Bray por cada 1.000 pts'); if (n((t) => t === 'bm_shaggoth') > 1) out.push('Hordas del Caos: 0-1 Shaggoth'); if (!n((t) => /^woc_(marauders|warriors)/.test(t))) out.push('Hordas del Caos: al menos 1 unidad de Bárbaros y/o Guerreros del Caos'); if (!n((t) => /^bm_(gor|ungor)/.test(t))) out.push('Hordas del Caos: al menos 1 unidad de Manadas de Gors y/o Ungors'); } };
+LISTS.woc.hordes = 'Hordas del Caos';
 // ===== Arcane Journal: Reyes Funerarios (unidades nuevas) =====
-mkVariant('tk_chariot', 'tk_guardchariot', { list: 'royalhost', name: 'Carros de la Guardia de la Tumba', comp: 'special', ppm: 49, min: 3, max: 9, S: 4, Sv: 4, melee: { sb: 1, ap: 1, ab: 1, apCharge: 1, twoHands: true }, ranged: null, impact: { n: 'D3+1', S: 4, ap: 0, perModel: true }, spear: false, sr: ['chariot', 'cleave', 'dryDust', 'immunePsy', 'impact', 'indom2', 'khopesh', 'openOrder', 'regen', 'reserveMove', 'swiftstride', 'undead', 'unbreakable', 'unstable'], blurb: 'Carros ligeros con Guardias de la Tumba (alabardas y escudos): Impactos (D3+1), Indomable (2), Regeneración (6+). Puede llevar Capitán de la Tumba (+7).' });
+mkVariant('tk_chariot', 'tk_guardchariot', { list: 'royalhost', name: 'Carros de la Guardia de la Tumba', comp: 'special', ppm: 49, min: 3, max: 9, S: 4, Sv: 4, melee: { sb: 1, ap: 1, ab: 1, apCharge: 1, twoHands: true }, ranged: null, impact: { n: 'D3+1', S: 4, ap: 0, perModel: true }, spear: false, sr: ['chariot', 'cleave', 'dryDust', 'fear', 'immunePsy', 'impact', 'indom2', 'khopesh', 'openOrder', 'regen', 'reserveMove', 'swiftstride', 'undead', 'unbreakable', 'unstable'], blurb: 'Carros ligeros con Guardias de la Tumba (alabardas y escudos): Impactos (D3+1), Indomable (2), Regeneración (6+). Puede llevar Capitán de la Tumba (+7).' });
 mkVariant('tk_necrotect', 'tk_archnecro', { list: 'mortuary', name: 'Arch Necrotecto', ppm: 90, WS: 4, W: 3, I: 3, A: 3, Ld: 8, regen: 5, ib: 75, sr: ['dryDust', 'flammable', 'immunePsy', 'khopesh', 'overseer', 'regen', 'stoneShaper', 'undead', 'unbreakable', 'unstable'], blurb: 'Capataz supremo: Capataz inmortal (+D3 Iniciativa a una unidad) y Escultor de piedra (Regeneración +1 a constructos). 0-1 con los Príncipes por cada 1.000 pts. Objetos hasta 75 pts.' });
 mkVariant('tk_ushabti', 'tk_vushabti', { list: 'mortuary', name: 'Ushabti Venerables', ppm: 56, M: 4, WS: 5, S: 5, T: 4, W: 3, I: 2, A: 3, Ld: 8, addSr: ['magRes2', 'khopesh'], blurb: 'Ushabti ancestrales (F7, PA −3, Resistencia a la magia 2). Culto Mortuorio.' });
-mkVariant('tk_necroknights', 'tk_necroserpent', { list: 'mortuary', tt: 'monCav', name: 'Necroserpientes', ppm: 38, comp: 'special', M: 7, WS: 3, BS: 0, S: 5, T: 4, W: 3, I: 3, A: 3, Ld: 7, arm: 'none', avOpt: { hide: 1 }, spear: false, mountAtk: null, min: 2, max: 8, sr: ['undead', 'fear', 'immunePsy', 'unbreakable', 'unstable', 'openOrder', 'impact', 'indom1', 'regen', 'swiftstride', 'ambush', 'mtCover', 'poisoned'], blurb: 'Serpientes de piedra sin jinete: Emboscada, Zancada, Impactos. 0-1 como Básicas.' });
+mkVariant('tk_necroknights', 'tk_necroserpent', { list: 'mortuary', tt: 'monCav', name: 'Necroserpientes', ppm: 38, comp: 'special', M: 7, WS: 3, BS: 0, S: 5, T: 4, W: 3, I: 3, A: 3, Ld: 7, arm: 'none', avOpt: { hide: 1 }, spear: false, mountAtk: null, impact: { n: '1', S: 5, ap: 0, perModel: true } /* v900 C7 (aj_tk2.txt:1293-1299; Core «Impact Hits … unmodified Strength characteristic of the model»): F5 de la Necroserpiente, no la F4 heredada */, min: 2, max: 8, sr: ['undead', 'fear', 'immunePsy', 'unbreakable', 'unstable', 'openOrder', 'impact', 'indom1', 'regen', 'swiftstride', 'ambush', 'mtCover', 'poisoned'], blurb: 'Serpientes de piedra sin jinete: Emboscada, Zancada, Impactos. 0-1 como Básicas.' });
+if (UNITS.tk_necroserpent && !(UNITS.tk_necroserpent.opts || []).some((o) => o.id === 'tb')) UNITS.tk_necroserpent.opts = [...(UNITS.tk_necroserpent.opts || []), { id: 'tb', label: 'Terrores de las profundidades', cost: 2, list: 'mortuary', patch: { addSr: ['terrorsBelow'] } }]; // v900 C7 (aj_tk2.txt:857-858 «Any Tomb Scorpion or unit of Necroserpents may have this special rule for +2 points per model»): el bucle de la línea ~3805 se ejecutaba antes de crear la Necroserpiente y no le daba la opción
 CMD.tk_mpriest = [null, 25, null]; CMD.tk_vushabti = CMD.tk_ushabti; CMD.tk_guardchariot = [7, 7, 7]; CMD.dw_doomseeker = [null, null, null]; CMD.tk_archnecro = [null, null, null]; CMD.tk_necroserpent = [null, null, null];
 // ===== Arcane Journal: Hombres Bestia (unidades nuevas) =====
-mkVariant('bm_hounds', 'bm_primalhounds', { list: 'wild', name: 'Perros Primigenios', ppm: 6, comp: 'core', min: 10, max: 40, Ld: 5, addSr: ['horde', 'closeOrder', 'motley', 'warband'], mixRear: { type: 'bm_ravager', optional: true, perFront: 3, label: 'Ungor Ravagers (+7 pts)', sr: ['closeOrder', 'horde', 'leaderPack', 'mtCover', 'primalFury', 'swiftstride', 'warband'] }, blurb: 'Jaurías salvajes (M7, Horda, Tropa abigarrada). Pueden incluir un Ungor Ravager (+7 pts) por cada tres Perros Primigenios; los Ravagers ocupan siempre la(s) fila(s) trasera(s) y los perros las delanteras (Líder de la manada).' });
+mkVariant('bm_hounds', 'bm_primalhounds', { list: 'wild', name: 'Perros Primigenios', ppm: 6, comp: 'core', min: 10, max: 40, Ld: 5, sr: ['closeOrder', 'horde', 'motley', 'mtCover', 'swiftstride', 'warband'], mixRear: { type: 'bm_ravager', optional: true, perFront: 3, label: 'Ungor Ravagers (+7 pts)', sr: ['closeOrder', 'horde', 'leaderPack', 'mtCover', 'primalFury', 'swiftstride', 'warband'] }, blurb: 'Jaurías salvajes (M7, Horda, Tropa abigarrada). Pueden incluir un Ungor Ravager (+7 pts) por cada tres Perros Primigenios; los Ravagers ocupan siempre la(s) fila(s) trasera(s) y los perros las delanteras (Líder de la manada).' });
 UNITS.woc_hhandler = u({ id: 'woc_hhandler', faction: 'woc', name: 'Cuidador de Perros del Caos', cat: 'char', tt: 'char', comp: 'char', ppm: 15, min: 1, max: 1, files: 1, hidden: true, M: 5, WS: 5, BS: 3, S: 4, T: 4, W: 1, I: 4, A: 1, Ld: 8, arm: 'heavy', sr: ['handler', 'loner', 'markUndivided', 'mtCover', 'vanguard'], opts: [{ id: 'hw', label: 'Arma de mano adicional (gratis)', cost: 0, group: 'w', patch: { melee: { extra: 1 } } }, { id: 'wp', label: 'Látigo (gratis)', cost: 0, group: 'w', patch: { melee: { whip: true } } }], baseW: 30, baseD: 30, blurb: 'Personaje especial que acompaña a una unidad de Perros del Caos (RH p.68): no puede abandonarla; las unidades de Perros a su alcance de mando pueden usar su Liderazgo.' }); // Ravening Hordes: Chaos Warhound Handler
 FIG_ALIAS.woc_hhandler = 'woc_marauders';
 for (const k of ['bm_hounds', 'woc_hounds']) { UNITS[k].sr = [...new Set([...UNITS[k].sr, 'openOrder'])]; UNITS[k].opts = [{ id: 'ah', label: 'Piel blindada (1) (+1 pt por modelo)', cost: 1, patch: { avOpt: { hide: 1 } } }, { id: 'poi', label: 'Ataques envenenados (+1 pt por modelo)', cost: 1, patch: { addSr: ['poisoned'] } }, { id: 'vg', label: 'Vanguardia (+5 pts por unidad)', cost: 5, per: 'unit', patch: { addSr: ['vanguard'] } }, { id: 'hh', label: 'Acompañada por un Cuidador de Perros del Caos (+15 pts)', cost: 15, per: 'unit', patch: {} }, { id: 'hhw', label: 'Cuidador: arma de mano adicional (gratis)', cost: 0, group: 'hhg', patch: {} }, { id: 'hhp', label: 'Cuidador: látigo (gratis)', cost: 0, group: 'hhg', patch: {} }]; } // Ravening Hordes (Warhounds): Loner, Move through Cover, Open Order, Swiftstride; opciones de Piel blindada, Ataques envenenados y Vanguardia
@@ -3990,10 +4069,11 @@ mkVariant('state_veterans', 'state_vets', { name: 'Tropas Estatales Veteranas', 
 {
   const WP = [{ id: 'hb', label: 'Alabardas', cost: 1, group: 'w', patch: { melee: { sb: 1, ap: 1, ab: 1, apCharge: 1, twoHands: true } } }, { id: 'sp', label: 'Lanzas de empuje', cost: 1, group: 'w', patch: { melee: { thrust: true } } }, { id: 'sh', label: 'Escudos', cost: 1, patch: SH }];
   UNITS.state_troops.opts = WP; UNITS.state_vets.opts = [...WP, { id: 'dr', label: 'Disciplinados (Drilled)', cost: 1, patch: { addSr: ['drilled'] } }];
-  for (const k of ['state_troops', 'state_vets', 'handgunners']) UNITS[k].opts = [...(UNITS[k].opts || []), { id: 'nsg', label: 'Sargento gratis (destacamento de Nuln)', cost: -5, list: 'nuln', patch: {} }]; // AJ Imperio (Nuln State Troops): un modelo de cada destacamento puede ser Sargento (campeón) gratis
+  for (const k of ['state_troops', 'state_vets', 'handgunners']) UNITS[k].opts = [...(UNITS[k].opts || []), { id: 'nsg', label: 'Sargento gratis (destacamento de Nuln)', cost: -5, per: 'unit', list: 'nuln', patch: {} }]; // v898 C6: per 'unit' (antes el −5 se aplicaba a cada modelo) — AJ Imperio (Nuln State Troops): un modelo de cada destacamento puede ser Sargento (campeón) gratis
   UNITS.state_halberds.legacy = { to: 'state_troops', opts: ['hb'] }; UNITS.state_spears.legacy = { to: 'state_troops', opts: ['sp', 'sh'] }; UNITS.state_swords.legacy = { to: 'state_troops', opts: ['sh'] }; UNITS.state_veterans.legacy = { to: 'state_vets', opts: ['hb', 'dr'] };
   for (const id of ['crossbowmen', 'handgunners']) UNITS[id].opts = [{ id: 'la', label: 'Armadura ligera', cost: 1, patch: { arm: 'light' } }];
-  UNITS.handgunners.opts.push({ id: 'nsg', label: 'Sargento gratis (destacamento de Nuln)', cost: -5, list: 'nuln', patch: {} });
+  UNITS.handgunners.opts.push({ id: 'nsg', label: 'Sargento gratis (destacamento de Nuln)', cost: -5, per: 'unit', list: 'nuln', patch: {} });
+  UNITS.outriders.opts = [...(UNITS.outriders.opts || []), { id: 'vo', label: 'Batidores veteranos (0-1 en Nuln): sus armas de proyectiles no son Pesadas (FAQ 1.5.3)', cost: 0, per: 'unit', list: 'nuln', patch: {} }]; // FoF p.29 (FAQ 1.5.3, 7-jul-2026): solo 0-1 unidad de Batidores de un ejército de Nuln se designa Veteran Outriders
   for (const [id, row] of [['state_troops', [5, 5, 5]], ['state_vets', [5, 5, 5]]]) CMD[id] = row;
 }
   // --- Orcos y Goblins ---
@@ -4156,10 +4236,10 @@ mkVariant('state_veterans', 'state_vets', { name: 'Tropas Estatales Veteranas', 
   for (const k of ['sk_ratogres', 'sk_giantrats']) UNITS[k].opts = [{ id: 'tc', label: 'Cazacosas en vez de látigo (+5 por Maestro de Manada; máx. uno por Maestro)', cost: 5, cnt: true, patch: {} }];
   UNITS.sk_nightrunners.opts = [{ id: 'ahw', label: 'Armas de mano adicionales', cost: 2, patch: { melee: { extra: 1 } } },
     { id: 'sl', label: 'Hondas', cost: 2, group: 'r', patch: { ranged: { range: 18, s: 3, ap: 0, shots: 2, ab: 0, ms: true, sr: [] } } },
-    { id: 'tw', label: 'Armas arrojadizas', cost: 1, group: 'r', patch: { ranged: { range: 9, s: 3, ap: 0, shots: 2, ab: 0, ms: true, sr: ['quickShot'] } } }];
+    { id: 'tw', label: 'Armas arrojadizas', cost: 1, group: 'r', patch: { ranged: { range: 9, s: 3, ap: 0, shots: 2, ab: 0, ms: true, sr: ['moveShoot', 'quickShot'] } } }];
   UNITS.sk_gutter.opts = [
     { id: 'sl', label: 'Hondas', cost: 2, group: 'r', patch: { ranged: { range: 18, s: 3, ap: 0, shots: 2, ab: 0, ms: true, sr: [] } } },
-    { id: 'tw', label: 'Armas arrojadizas', cost: 1, group: 'r', patch: { ranged: { range: 9, s: 3, ap: 0, shots: 2, ab: 0, ms: true, sr: ['quickShot'] } } },
+    { id: 'tw', label: 'Armas arrojadizas', cost: 1, group: 'r', patch: { ranged: { range: 9, s: 3, ap: 0, shots: 2, ab: 0, ms: true, sr: ['moveShoot', 'quickShot'] } } },
     { id: 'amb', label: 'Emboscadores', cost: 1, patch: { addSr: ['ambush'] } },
     { id: 'poi', label: 'Ataques envenenados', cost: 2, patch: { addSr: ['poisoned'] } }];
   UNITS.sk_plaguemonks.opts = [{ id: 'ahw', label: 'Armas de mano adicionales', cost: 2, patch: { melee: { extra: 1 } } }];
@@ -4168,36 +4248,37 @@ mkVariant('state_veterans', 'state_vets', { name: 'Tropas Estatales Veteranas', 
   UNITS.lm_bastiladon.opts = [{ id: 'se', label: 'Motor Solar en vez de Arca de Sotek', cost: 15, patch: { set: { wizard: { level: 0, lore: 'lmsun' }, boundSpells: ['lm_beam'] }, delSr: ['arkSotek'] } }];
   UNITS.lm_saurus.opts = [{ id: 'ts', label: 'Lanzas de empuje', cost: 1, patch: { melee: { thrust: true, ap: 0 } } },
     { id: 'sw', label: 'Muro de escudos (0-1 por 1.000 pts)', cost: 1, per1000: true, patch: { addSr: ['shieldwall'] } }];
-  UNITS.lm_skirmishers.opts = [{ id: 'bp', label: 'Cerbatanas en vez de jabalinas y escudos', cost: 1, patch: { set: { avOpt: undefined }, ranged: { range: 12, s: 3, ap: 0, shots: 2, ab: 0, poison: true, sr: ['coldBlooded'] } } },
-    { id: 'sc', label: 'Exploradores (0-1 por 1.000 pts)', cost: 10, per: 'unit', per1000: true, group: 'vg', patch: { addSr: ['scouts'] } },
-    { id: 'vg', label: 'Vanguardia (0-1 por 1.000 pts)', cost: 5, per: 'unit', per1000: true, group: 'vg', patch: { addSr: ['vanguard'] } }];
+  UNITS.lm_skirmishers.opts = [{ id: 'bp', label: 'Cerbatanas en vez de jabalinas y escudos', cost: 1, patch: { set: {}, avOpt: { shield: 0 }, ranged: { range: 12, s: 3, ap: 0, shots: 2, ab: 0, poison: true, sr: ['coldBlooded'] } } },
+    { id: 'sc', label: 'Exploradores (0-1 por 1.000 pts)', cost: 10, per: 'unit', per1000: true, group: 'vg', lg: 'Escaramuzadores Skink: Exploradores o Vanguardia', patch: { addSr: ['scouts'] } },
+    { id: 'vg', label: 'Vanguardia (0-1 por 1.000 pts)', cost: 5, per: 'unit', per1000: true, group: 'vg', lg: 'Escaramuzadores Skink: Exploradores o Vanguardia', patch: { addSr: ['vanguard'] } }];
   UNITS.lm_coldones.opts = [{ id: 'cs', label: 'Lanzas de caballería', cost: 1, patch: { set: { spear: true }, melee: { ap: 0 } } },
     { id: 'dr', label: 'Disciplinados', cost: 2, patch: { addSr: ['drilled'] } }];
   UNITS.lm_terradons.opts = [{ id: 'fb', label: 'Bolas de sanguijuela de fuego en vez de jabalinas', cost: 1, patch: { ranged: { range: 6, s: 4, ap: 0, shots: 1, ab: 0, flaming: true, ms: true, sr: ['coldBlooded', 'quickShot'] } } }];
   // --- Reinos Ogros ---
   UNITS.ok_bulls.opts = [
     { id: 'ahw', label: 'Armas de mano adicionales', cost: 3, group: 'w', patch: { melee: { extra: 1 } } },
-    { id: 'if', label: 'Puños de hierro', cost: 4, group: 'w', patch: { melee: { extra: 1 }, avOpt: { shield: 1 } } }];
+    { id: 'if', label: 'Puños de hierro', cost: 4, group: 'w', patch: { melee: { extra: 1 }, avOpt: { shield: 1 }, set: { ifist: true } } }];
   UNITS.ok_ironguts.opts = [{ id: 'vt', label: 'Veteranos', cost: 2, patch: { addSr: ['veteran'] } }];
+  UNITS.ok_leadbelchers.champBS = true; // v893 C3: Thunderfist BS 4 (+1) y A 4 (+1)
   UNITS.ok_leadbelchers.opts = [{ id: 'vt', label: 'Veteranos', cost: 2, patch: { addSr: ['veteran'] } }];
-  UNITS.ok_maneaters.opts = [
-    { id: 'ahw', label: 'Armas de mano adicionales', cost: 3, group: 'w', patch: { melee: { extra: 1 } } },
-    { id: 'if', label: 'Puños de hierro', cost: 4, group: 'w', patch: { melee: { extra: 1 }, avOpt: { shield: 1 } } },
-    { id: 'gw', label: 'Armas a dos manos', cost: 4, group: 'w', patch: { melee: GWP } },
-    { id: 'op', label: 'Pistola ogra', cost: 6, group: 'p', patch: { ranged: { range: 24, s: 4, ap: 1, shots: 1, ab: 1, sr: ['quickShot'] } } },
-    { id: 'bp', label: 'Par de pistolas ogras', cost: 12, group: 'p', patch: { ranged: { range: 24, s: 4, ap: 1, shots: 2, ab: 1, sr: ['quickShot'] } } },
-    { id: 'ha', label: 'Armadura pesada en vez de ligera', cost: 3, patch: { arm: 'heavy' } }];
+  UNITS.ok_maneaters.opts = [ // v893 C3: Tropa variopinta (leg_ogres.txt:398-425): «cualquier modelo de la unidad» elige su arma, pistola y armadura (por modelo; el arma de cada modelo se resuelve por separado)
+    { id: 'ahw', label: 'Arma de mano adicional (por modelo)', cost: 3, cnt: true, xA: true },
+    { id: 'if', label: 'Puño de hierro (por modelo)', cost: 4, cnt: true, xA: true, xS: true },
+    { id: 'gw', label: 'Arma a dos manos (por modelo)', cost: 4, cnt: true, wsl: { sb: 2, ap: 2, ab: 1, last: true } },
+    { id: 'op', label: 'Pistola ogra (por modelo)', cost: 6, cnt: true, wrg: { range: 24, s: 4, ap: 1, shots: 1, ab: 1, sr: ['quickShot'] } },
+    { id: 'bp', label: 'Par de pistolas ogras (por modelo)', cost: 12, cnt: true, xA: true, wrg: { range: 24, s: 4, ap: 1, shots: 2, ab: 1, ms: true, sr: ['quickShot'] } },
+    { id: 'ha', label: 'Armadura pesada en vez de ligera (por modelo)', cost: 3, cnt: true, xS: true }];
   UNITS.ok_mournfang.opts = [
     { id: 'gw', label: 'Armas a dos manos', cost: 4, group: 'w', patch: { melee: GWP } },
-    { id: 'if', label: 'Puños de hierro', cost: 4, group: 'w', patch: { melee: { extra: 1 }, avOpt: { shield: 1 } } },
+    { id: 'if', label: 'Puños de hierro', cost: 4, group: 'w', patch: { melee: { extra: 1 }, avOpt: { shield: 1 }, set: { ifist: true } } },
     { id: 'ha', label: 'Armadura pesada en vez de ligera', cost: 3, patch: { arm: 'heavy' } }];
   UNITS.ok_sabretusks.opts = [
     { id: 'amb', label: 'Emboscadores', cost: 3, group: 'v', patch: { addSr: ['ambush'] } },
     { id: 'sc', label: 'Exploradores', cost: 2, group: 'v', patch: { addSr: ['scouts'] } },
     { id: 'vg', label: 'Vanguardia', cost: 1, group: 'v', patch: { addSr: ['vanguard'] } }];
   UNITS.ok_yhetees.opts = [
-    { id: 'sc', label: 'Exploradores (0-1 por 1.000 pts)', cost: 3, group: 'v', per1000: true, patch: { addSr: ['scouts'] } },
-    { id: 'vg', label: 'Vanguardia (0-1 por 1.000 pts)', cost: 2, group: 'v', per1000: true, patch: { addSr: ['vanguard'] } }];
+    { id: 'sc', label: 'Exploradores (0-1 por 1.000 pts)', cost: 3, group: 'v', per1000: true, lg: 'Yhetis: Exploradores o Vanguardia', patch: { addSr: ['scouts'] } },
+    { id: 'vg', label: 'Vanguardia (0-1 por 1.000 pts)', cost: 2, group: 'v', per1000: true, lg: 'Yhetis: Exploradores o Vanguardia', patch: { addSr: ['vanguard'] } }];
   // --- Condes Vampiro ---
   UNITS.vc_skeletons.opts = [{ id: 'ts', label: 'Lanzas de empuje', cost: 1, patch: { melee: { thrust: true } } }];
   UNITS.vc_graveguard.opts = [
@@ -4215,13 +4296,23 @@ mkVariant('state_veterans', 'state_vets', { name: 'Tropas Estatales Veteranas', 
     { id: 'st', label: 'Tozudos (0-1 por 1.000 pts)', cost: 2, per1000: true, patch: { addSr: ['stubborn'] } }];
   UNITS.ct_jade.opts = CTO; UNITS.ct_jade_spear.opts = CTO;
   UNITS.ct_lancers.opts = [...CTO, { id: 'amb', label: 'Emboscadores (0-1 por 1.000 pts)', cost: 1, per1000: true, patch: { addSr: ['ambush'] } }];
+  const CTL = [{ id: 'la', label: 'Armadura ligera (+1 pt por modelo)', cost: 1, patch: { arm: 'light' } },
+    { id: 'amb', label: 'Emboscadores (+1 pt por modelo; 0-1 por 1.000 pts)', cost: 1, per1000: true, patch: { addSr: ['ambush'] } }];
+  UNITS.ct_levy.opts = CTL;
+  UNITS.ct_levy_bow.opts = [...CTL, { id: 'sk', label: 'Escaramuzadores en vez de Orden cerrado (gratis)', cost: 0, patch: { delSr: ['closeOrder'], addSr: ['skirmish'] } }];
+  UNITS.ct_crane.opts = [{ id: 'amb', label: 'Emboscadores (+1 pt por modelo; 0-1 unidad por 1.000 pts)', cost: 1, per1000: true, lg: 'Artilleros Grulla: Emboscadores / Movimiento de reserva', patch: { addSr: ['ambush'] } },
+    { id: 'rm', label: 'Movimiento de reserva (+2 pts por modelo; 0-1 unidad por 1.000 pts)', cost: 2, per1000: true, lg: 'Artilleros Grulla: Emboscadores / Movimiento de reserva', patch: { addSr: ['reserveMove'] } }];
+  UNITS.ct_ironhail.opts = [{ id: 'gb', label: 'Bombas de pólvora (+2 pts por modelo, toda la unidad)', cost: 2, patch: { set: { ranged2: { range: 9, s: 3, ap: 0, ab: 1, shots: 1, bombHits: 'D3', sr: ['moveShoot', 'quickShot'] } } } }];
+  const CTA = (lvls) => lvls.map(([lv, c]) => ({ id: 'w' + lv, label: 'Mago de nivel ' + lv, cost: c, group: 'm', patch: { set: { wizard: { level: lv, lore: 'elementalism' } } } }));
+  UNITS.ct_astromancer.opts = CTA([[2, 30]]); UNITS.ct_astromancer_horse.opts = CTA([[2, 30]]);
+  UNITS.ct_supreme.opts = CTA([[4, 60]]); UNITS.ct_supreme_horse.opts = CTA([[4, 60]]);
   // --- Demonios ---
   UNITS.dm_fleshhounds.opts = [
-    { id: 'amb', label: 'Emboscadores (0-1 por 1.000 pts)', cost: 3, group: 'v', per1000: true, patch: { addSr: ['ambush'] } },
-    { id: 'vg', label: 'Vanguardia (0-1 por 1.000 pts)', cost: 2, group: 'v', per1000: true, patch: { addSr: ['vanguard'] } }];
+    { id: 'amb', label: 'Emboscadores (0-1 por 1.000 pts)', cost: 3, group: 'v', per1000: true, lg: 'Sabuesos: Emboscadores / Vanguardia', patch: { addSr: ['ambush'] } },
+    { id: 'vg', label: 'Vanguardia (0-1 por 1.000 pts)', cost: 2, group: 'v', per1000: true, lg: 'Sabuesos: Emboscadores / Vanguardia', patch: { addSr: ['vanguard'] } }];
   UNITS.dm_plaguedrones.opts = [
-    { id: 'pb', label: 'Probóscide de plaga (+1 Iniciativa)', cost: 2, patch: { dI: 1 } },
-    { id: 'vs', label: 'Aguijón venenoso', cost: 2, patch: { melee: { ap: 1 } } }];
+    { id: 'pb', label: 'Probóscide de plaga (+1 Iniciativa solo de la Mosca; leg_daemons.txt:458-466)', cost: 2, patch: { dMountI: 1 } },
+    { id: 'vs', label: 'Aguijón venenoso', cost: 2, patch: { mountAdd: { sting: true } } }];
   // --- Reyes Funerarios ---
   UNITS.tk_warriors.opts = [{ id: 'ts', label: 'Lanzas de empuje', cost: 1, patch: { melee: { thrust: true } } }, { id: 'la', label: 'Armadura ligera', cost: 1, patch: { arm: 'light' } }];
   UNITS.tk_warriors_sp.legacy = { to: 'tk_warriors', opts: ['ts'] };
@@ -4230,7 +4321,7 @@ mkVariant('state_veterans', 'state_vets', { name: 'Tropas Estatales Veteranas', 
     { id: 'cc', label: 'Contracarga (0-1 por 1.000 pts)', cost: 1, per1000: true, patch: { addSr: ['counterCharge'] } }];
   UNITS.tk_horse_archers.opts = [{ id: 'la', label: 'Armadura ligera', cost: 1, patch: { arm: 'light' } }];
   // --- Personajes: Imperio ---
-  const LB = { range: 30, s: 3, ap: 0, shots: 1, ab: 1, sr: ['volley'] }, PS1 = { range: 12, s: 4, ap: 1, shots: 1, ab: 0, ms: true, sr: ['quickShot'] };
+  const LB = { range: 30, s: 3, ap: 0, shots: 1, ab: 1, sr: ['volley'] }, PS1 = { range: 12, s: 4, ap: 1, shots: 1, ab: 1, sr: ['quickShot'] };
   const EMPW = (mounted) => [
     { id: 'ahw', label: 'Arma de mano adicional', cost: 3, group: 'w', patch: { melee: { extra: 1 } } },
     { id: 'gw', label: 'Arma a dos manos', cost: 4, group: 'w', patch: { melee: GWP } },
@@ -4267,7 +4358,9 @@ mkVariant('state_veterans', 'state_vets', { name: 'Tropas Estatales Veteranas', 
         o('ord_morr', 'Orden: Caballeros de Morr', 3, 15, { p: { addSr: ['hatredUndead', 'wardNM6', ...(spec ? ['fear', 'magical'] : [])] } }),
         o('ord_heart', 'Orden: Corazón Ardiente', 3, 15, { p: { addSr: ['hatredHeart', 'heartInit', ...(chr ? [] : ['heartOnly']), ...(spec ? ['rr1HitC', 'rr1WoundC'] : [])] } })]; };
     UNITS.emp_grandmaster.opts = [...KNW, ...ORD(true, true)]; UNITS.emp_chaptermaster.opts = [...KNW, ...ORD(true, true)];
-    UNITS.empire_knights.opts = ORD(false, false); UNITS.demigryph_knights.opts = ORD(false, false); UNITS.inner_circle.opts = ORD(false, true); }
+    UNITS.empire_knights.opts = ORD(false, false); UNITS.demigryph_knights.opts = ORD(false, false); UNITS.inner_circle.opts = ORD(false, true);
+    // v898 C6 (aj_empire2.txt:955-957): la unidad mercenaria de la Orden del Lobo Blanco de un ejército Pantera necesita las mejoras de esa Orden (las variantes _ww se crearon antes y no las tenían: el ejército nunca podía ser válido)
+    UNITS.empire_knights_ww.opts = ORD(false, false).filter((x) => /^ord_wolf/.test(x.id)); UNITS.inner_circle_ww.opts = ORD(false, true).filter((x) => /^ord_wolf/.test(x.id)); }
 
   UNITS.emp_witchhunter.opts = [
     { id: 'ahw', label: 'Arma de mano adicional', cost: 3, group: 'w', patch: { melee: { extra: 1 } } },
@@ -4287,7 +4380,7 @@ mkVariant('state_veterans', 'state_vets', { name: 'Tropas Estatales Veteranas', 
     { id: 'gw', label: 'Arma a dos manos', cost: 4, group: 'w', patch: { melee: GWP } },
     { id: 'xb', label: 'Ballesta', cost: 6, group: 'w', patch: { ranged: W.crossbow } },
     { id: 'hg', label: 'Arcabuz', cost: 6, group: 'w', patch: { ranged: W.handgun } },
-    { id: 'ps', label: 'Pistola', cost: 5, group: 'p', patch: { ranged: { range: 12, s: 4, ap: 1, shots: 1, ab: 0, ms: true, sr: ['quickShot'] } } },
+    { id: 'ps', label: 'Pistola', cost: 5, group: 'p', patch: { ranged: { range: 12, s: 4, ap: 1, shots: 1, ab: 1, sr: ['quickShot'] } } },
     { id: 'sh', label: 'Escudo', cost: 2, patch: { avOpt: { shield: 1 } } }];
   UNITS.dw_runelord.opts = UNITS.dw_runesmith.opts = [
     { id: 'gw', label: 'Arma a dos manos', cost: 4, patch: { melee: GWP } },
@@ -4304,7 +4397,7 @@ mkVariant('state_veterans', 'state_vets', { name: 'Tropas Estatales Veteranas', 
     { id: 'sh', label: 'Escudo', cost: 2, patch: { avOpt: { shield: 1 } } },
     ...(black ? [] : [{ id: 'ha', label: 'Armadura pesada en vez de ligera', cost: 3, group: 'a', patch: { arm: 'heavy' } },
       { id: 'fz', label: 'Frenesí en vez de armadura (0-1 por 1.000 pts)', cost: 3, group: 'a', per1000: true, patch: { arm: 'none', addSr: ['frenzy'] } },
-      { id: 'wp', label: 'Pintura de guerra (requiere Frenesí)', cost: 5, req: ['fz'], patch: { addSr: ['warpaint'] } }])];
+      { id: 'wp', label: 'Pintura de guerra (requiere Frenesí)', cost: 5, req: ['fz'], patch: { ward: 6, addSr: ['warpaint'] } }])];
   UNITS.orc_warboss.opts = ORCW(false, false); UNITS.orc_bigboss.opts = ORCW(false, false);
   UNITS.orc_warboss_boar.opts = ORCW(true, false);
   UNITS.black_warboss.opts = ORCW(false, true); UNITS.black_bigboss.opts = ORCW(false, true);
@@ -4387,14 +4480,19 @@ for (const [sfx, nm, cost, src] of [['eagle', 'en Gran Águila', 60, 'he_noble_e
   UNITS[id] = { ...b, id, name: 'Comandante de Guarnición en Cortacielos (De las nubes: Emboscador)', list: 'garrison', ppm: b.ppm + 10, sr: [...b.sr, 'ambush'] };
   FIG_ALIAS[id] = 'he_skycutter'; ARMIES.he.push(id); INF.garrison.allow.push(id); if (CMD.he_garrison) CMD[id] = CMD.he_garrison;
 }
+  // v898 C6 (aj_highelves.txt:741-765, 920-947; fof.txt:6050): Portaestandarte de batalla = Noble (Gran Ejército), Noble o Caudillo Chracio (Hueste de Chracia), Noble o Comandante de Guarnición (Guarnición); ningún otro personaje alto elfo (por +25 pts)
+  for (const k of Object.keys(UNITS)) if (UNITS[k].faction === 'he' && UNITS[k].cat === 'char') CMD[k] = /^he_(noble|chieftain|garrison)/.test(k) ? [null, 25, null] : [null, null, null];
+  // v898 C6: las unidades «exclusivas» del Arcane Journal solo están en sus propias listas de Ejército de Infamia (el libro las define «unique to» ellas; solo Tejedor de Tormentas, Leones de Guerra, Merwyrm, Korhil e Ishaya tienen frase de acceso al Gran Ejército)
+  for (const k of ['he_chieftain', 'he_chieftain_chariot', 'he_lionguard', 'he_woodsmen']) UNITS[k].list = 'chracia';
+  for (const k of ['he_ship', 'he_garrison', 'he_garrison_eagle', 'he_garrison_griffon', 'he_garrison_skycutter']) UNITS[k].list = 'garrison';
   const DEW = (mounted) => [
     { id: 'ahw', label: 'Arma de mano adicional', cost: 3, group: 'w', patch: { melee: { extra: 1 } } },
     { id: 'gw', label: 'Arma a dos manos', cost: 4, group: 'w', patch: { melee: { sb: 2, ap: 2, ab: 1, twoHands: true, last: true } } },
     { id: 'hb', label: 'Alabarda', cost: 3, group: 'w', patch: { melee: { sb: 1, ap: 1, ab: 1, apCharge: 1, twoHands: true, thrust: true } } },
     ...(mounted ? [{ id: 'ln', label: 'Lanza', cost: 4, group: 'w', patch: { set: { lance: true } } }] : []),
-    { id: 'rc', label: 'Ballesta de repetición', cost: 6, group: 'r', patch: { ranged: { range: 24, s: 3, ap: 0, shots: 2, ab: 1, sr: [] } } },
-    { id: 'rh', label: 'Arco de mano de repetición', cost: 5, group: 'r', patch: { ranged: { range: 12, s: 3, ap: 0, shots: 2, ab: 0, sr: ['quickShot'] } } },
-    { id: 'rb', label: 'Pareja de arcos de mano de repetición', cost: 10, group: 'r', patch: { ranged: { range: 12, s: 3, ap: 0, shots: 4, ab: 0, sr: ['quickShot'] } } },
+    { id: 'rc', label: 'Ballesta de repetición', cost: 6, group: 'r', patch: { ranged: { range: 24, s: 3, ap: 0, shots: 2, ab: 1, ms: true, sr: [] } } }, // Core p.217: Disparos múltiples (2)
+    { id: 'rh', label: 'Arco de mano de repetición', cost: 5, group: 'r', patch: { ranged: { range: 12, s: 3, ap: 0, shots: 2, ab: 0, ms: true, sr: ['quickShot'] } } }, // Core p.217: Disparos múltiples (2)
+    { id: 'rb', label: 'Pareja de arcos de mano de repetición', cost: 10, group: 'r', patch: { ranged: { range: 12, s: 3, ap: 0, shots: 4, ab: 0, ms: true, sr: ['quickShot'] } } }, // Core p.217: Disparos múltiples (4)
     { id: 'sh', label: 'Escudo', cost: 2, patch: { avOpt: { shield: 1 } } },
     { id: 'ha', label: 'Armadura pesada en vez de ligera', cost: 3, group: 'a', patch: { arm: 'heavy' } },
     { id: 'fp', label: 'Armadura completa en vez de ligera', cost: 6, group: 'a', patch: { arm: 'plate' } },
@@ -4477,7 +4575,7 @@ for (const [sfx, nm, cost, src] of [['eagle', 'en Gran Águila', 60, 'he_noble_e
   UNITS.sk_warlord.opts = SKW; UNITS.sk_chieftain.opts = SKW;
   const OKW = [
     { id: 'ahw', label: 'Arma de mano adicional', cost: 4, group: 'w', patch: { melee: { extra: 1 } } },
-    { id: 'if', label: 'Puño de hierro', cost: 6, group: 'w', patch: { melee: { extra: 1 }, avOpt: { shield: 1 } } },
+    { id: 'if', label: 'Puño de hierro', cost: 6, group: 'w', patch: { melee: { extra: 1 }, avOpt: { shield: 1 }, set: { ifist: true } } },
     { id: 'gw', label: 'Arma a dos manos', cost: 5, group: 'w', patch: { melee: { sb: 2, ap: 2, ab: 1, twoHands: true, last: true } } },
     { id: 'pi', label: 'Pistola ogra', cost: 6, group: 'r', patch: { ranged: { range: 24, s: 4, ap: 1, shots: 1, ab: 1, sr: ['quickShot'] } } },
     { id: 'pb', label: 'Pareja de pistolas ogras', cost: 12, group: 'r', patch: { ranged: { range: 24, s: 4, ap: 1, shots: 2, ab: 1, sr: ['quickShot'] }, melee: { extra: 1 } } },
@@ -4538,12 +4636,12 @@ for (const [sfx, nm, cost, src] of [['eagle', 'en Gran Águila', 60, 'he_noble_e
   const CS = ['asaph', 'closeOrder', 'horde', 'motley', 'regimental', 'steadfastDisc', 'regen', 'undead', 'fear', 'immunePsy', 'unbreakable', 'unstable'];
   const RS = [...CS, 'swiftstride'];
   for (const [id, ph] of [['tk_cohort', false], ['tk_cohort_ph', true]]) {
-    mkVariant('tk_warriors_sp', id, { list: 'royalhost', champI: 3, name: ph ? 'Cohorte de Infantería Esqueleto (Falange)' : 'Cohorte de Infantería Esqueleto', comp: 'core', ppm: 5, min: 20, max: 60, arm: 'light', extraCost: ph ? 10 : 0, sr: [...CS.filter((x) => x !== 'asaph'), 'asaph', ...(ph ? ['phalanx'] : [])], mixRear: { type: 'tk_cohort_a', min: 10, minFront: 10, label: 'Arqueros de la Hueste Real (5 pts)', sr: [...CS, ...(ph ? ['phalanx'] : [])] }, blurb: 'Cohorte mixta: al menos 10 Guerreros de la Hueste Real (lanza de empuje, armadura ligera y escudo) en las filas delanteras y 10 Arqueros (arcos de guerra) detrás. Flechas de Asaph, Disciplina Firme (Fuego de Salva tras mover o al Aguantar y Disparar), Regeneración (6+).' + (ph ? ' Falange nehekharita (+10 pts por unidad).' : '') });
+    mkVariant('tk_warriors_sp', id, { list: 'royalhost', champI: 3, name: ph ? 'Cohorte de Infantería Esqueleto (Falange)' : 'Cohorte de Infantería Esqueleto', comp: 'core', ppm: 5, min: 20, max: 60, arm: 'light', extraCost: ph ? 10 : 0, sr: [...CS.filter((x) => x !== 'asaph'), 'asaph', ...(ph ? ['phalanx'] : [])], mixRear: { type: 'tk_cohort_a', rearName: 'Arqueros de la Hueste Real', frontName: 'Guerreros de la Hueste Real', min: 10, minFront: 10, label: 'Arqueros de la Hueste Real (5 pts)', sr: [...CS, ...(ph ? ['phalanx'] : [])] }, blurb: 'Cohorte mixta: al menos 10 Guerreros de la Hueste Real (lanza de empuje, armadura ligera y escudo) en las filas delanteras y 10 Arqueros (arcos de guerra) detrás. Flechas de Asaph, Disciplina Firme (Fuego de Salva tras mover o al Aguantar y Disparar), Regeneración (6+).' + (ph ? ' Falange nehekharita (+10 pts por unidad).' : '') });
   }
   UNITS.tk_cohort_a = u({ id: 'tk_cohort_a', faction: 'tk', name: 'Arquero de la Hueste Real', tt: 'regInf', comp: 'core', ppm: 5, min: 1, max: 1, files: 5, M: 4, WS: 2, BS: 2, S: 3, T: 3, I: 2, A: 1, Ld: 5, arm: 'light', regen: 6, ranged: W.warbow, sr: CS, baseW: 25, baseD: 25 });
   FIG_ALIAS.tk_cohort_a = 'tk_archers';
   for (const [id, cc] of [['tk_cohort_cav', false], ['tk_cohort_cav_cc', true]]) {
-    mkVariant('tk_horsemen', id, { list: 'royalhost', name: cc ? 'Cohorte de Caballería Esqueleto (Contracarga)' : 'Cohorte de Caballería Esqueleto', comp: 'core', ppm: cc ? 13 : 12, min: 10, max: 30, arm: 'light', spear: true, sr: [...RS, 'vanguard', ...(cc ? ['counterCharge'] : [])], mixRear: { type: cc ? 'tk_cohort_ca_cc' : 'tk_cohort_ca', min: 5, minFront: 5, label: 'Arqueros a caballo de la Hueste Real (11 pts)', sr: [...RS, 'vanguard', ...(cc ? ['counterCharge'] : [])] }, blurb: 'Cohorte mixta: al menos 5 Jinetes de la Hueste Real (lanza de caballería, armadura ligera y escudo) delante y 5 Arqueros a caballo (arcos de guerra) detrás. Flechas de Asaph, Disciplina Firme, Vanguardia, Regeneración (6+).' + (cc ? ' Contracarga (+1 pt/modelo).' : '') });
+    mkVariant('tk_horsemen', id, { list: 'royalhost', name: cc ? 'Cohorte de Caballería Esqueleto (Contracarga)' : 'Cohorte de Caballería Esqueleto', comp: 'core', ppm: cc ? 13 : 12, min: 10, max: 30, arm: 'light', spear: true, sr: [...RS, 'vanguard', ...(cc ? ['counterCharge'] : [])], mixRear: { type: cc ? 'tk_cohort_ca_cc' : 'tk_cohort_ca', rearName: 'Arqueros a caballo de la Hueste Real', frontName: 'Jinetes de la Hueste Real', min: 5, minFront: 5, label: 'Arqueros a caballo de la Hueste Real (11 pts)', sr: [...RS, 'vanguard', ...(cc ? ['counterCharge'] : [])] }, blurb: 'Cohorte mixta: al menos 5 Jinetes de la Hueste Real (lanza de caballería, armadura ligera y escudo) delante y 5 Arqueros a caballo (arcos de guerra) detrás. Flechas de Asaph, Disciplina Firme, Vanguardia, Regeneración (6+).' + (cc ? ' Contracarga (+1 pt/modelo).' : '') });
   }
   for (const id of ['tk_cohort_cav', 'tk_cohort_cav_cc']) UNITS[id].opts = []; // equipo fijo (AJ TK2): Contracarga ya es la variante _cc, +1 pt/modelo sin límite por 1.000 pts
   UNITS.tk_cohort_ca = u({ id: 'tk_cohort_ca', faction: 'tk', name: 'Arquero a caballo de la Hueste Real', tt: 'heavyCav', cat: 'cav', comp: 'core', ppm: 11, min: 1, max: 1, files: 5, M: 8, WS: 2, BS: 3, S: 3, T: 3, I: 2, A: 1, Ld: 5, arm: 'light', regen: 6, ranged: W.warbow, mountAtk: { a: 1, S: 3, ap: 0, ws: 3 }, sr: RS, baseW: 25, baseD: 50 });
@@ -4587,7 +4685,7 @@ let NAMED = {
   thorgrim: ['dw_thorgrim', 'Thorgrim Ulleksson, Kharl del Dammaz Kron', 'dw', 250, { M: 3, WS: 6, BS: 4, S: 4, T: 5, W: 3, I: 3, A: 3, Ld: 10, arm: 'heavy', avOpt: { shield: 1 }, melee: { sb: 2, ap: 1, ab: 1, magical: true, mw: 'D6', parry: true }, tt: 'char', baseW: 25, baseD: 25, sr: ['gromrilArm', 'grudgelore', 'grudgestone', 'hatredOrcs', 'magRes', 'rally', 'resolute', 'skaldour', 'stubborn'], blurb: 'Rencor-Saldador (F+2, PA−1, mágica) y Armadura de Skaldour (especial 4+ contra Golpe mortal / Heridas múltiples).' }, ['grand', 'royal']],
   ungrim: ['dw_ungrim', 'Ungrim Ironfist, Rey Matador de Karak Kadrin', 'dw', 315, { M: 3, WS: 9, BS: 4, S: 4, T: 6, W: 3, I: 5, A: 4, Ld: 10, arm: 'plate', avOpt: {}, ward: 5, melee: { sb: 2, ap: 3, magical: true }, tt: 'char', baseW: 25, baseD: 25, sr: ['deathblow', 'gromrilArm', 'hatredOrcs', 'immunePsy', 'magRes2', 'monsterSlayer', 'rally', 'resolute', 'slayer', 'slayerKing', 'unbreakable'], blurb: 'Hacha de Dargo (F+2, PA−3, mágica, Matamonstruos), Corona de Matador (+2 armadura, especial 5+).' }, ['grand', 'royal']],
   burlok: ['dw_burlok', 'Burlok Damminson', 'dw', 85, { M: 3, WS: 5, BS: 5, S: 4, T: 4, W: 2, I: 2, A: 3, Ld: 10, arm: 'heavy', avOpt: {}, melee: { sb: 0, ap: 2, artS: true, flaming: true }, ranged: { range: 10, s: 3, ap: 2, shots: 1, ab: 1, hitD3: true, sr: [] }, tt: 'char', baseW: 25, baseD: 25, sr: ['dwarfCrafted', 'gromrilArm', 'hatredOrcs', 'magRes', 'prepPos', 'rangeFind', 'resolute', 'standBack', 'stubborn'], blurb: 'Ingeniero: martillo de fragua (F por dado de Artillería, ataques flamígeros, PA−2) y óptica telemétrica.' }, ['grand', 'expedition']],
-  frydaal: ['woc_frydaal', 'Frydaal la Forjadora de Cadenas', 'woc', 235, { M: 4, WS: 6, BS: 3, S: 5, T: 4, W: 3, I: 5, A: 4, Ld: 9, arm: 'plate', avOpt: { shield: 1 }, ward: 5, melee: { sb: 2, ap: 1, twoHands: true, last: false, chargedS: true, extraD3: true }, impact: { n: '1', S: 5, ap: 0 }, tt: 'char', baseW: 30, baseD: 30, sr: ['ambush', 'chainmaker', 'cmdCaptain', 'gaze', 'impact', 'magical', 'markUndivided', 'peerless', 'rally'], blurb: 'Tormenta Furiosa (F+2 solo contra los enemigos a los que cargó este turno (FAQ), PA−1, mágica, Ataques adicionales (D3)). Emboscadora.' }, ['grand', 'wolves', 'heralds']],
+  frydaal: ['woc_frydaal', 'Frydaal la Forjadora de Cadenas', 'woc', 235, { M: 4, WS: 6, BS: 3, S: 5, T: 4, W: 3, I: 5, A: 4, Ld: 9, arm: 'plate', avOpt: { shield: 1 }, ward: 5, melee: { sb: 2, ap: 1, twoHands: true, last: false, chargedS: true, extraD3: true }, impact: { n: '1', S: 5, ap: 0 }, tt: 'char', baseW: 30, baseD: 30, sr: ['ambush', 'chainmaker', 'cmdCaptain', 'ensorcelled', 'gaze', 'impact', 'magical', 'markUndivided', 'peerless', 'rally'], blurb: 'Tormenta Furiosa (F+2 solo contra los enemigos a los que cargó este turno (FAQ), PA−1, mágica, Ataques adicionales (D3)). Emboscadora.' }, ['grand', 'wolves', 'heralds']],
   apophas: ['tk_apophas', 'Príncipe Apophas, el Escarabajo Maldito', 'tk', 130, { M: 4, WS: 4, BS: 3, S: 4, T: 3, W: 4, I: 1, A: 5, Ld: 8, arm: 'light', avOpt: {}, opts: [], regen: 5, melee: { ap: 1 }, ranged: { range: 8, s: 2, ap: 0, shots: 1, ab: 0, breath: true, alwaysW: 4, sr: [] }, tt: 'char', baseW: 25, baseD: 25, sr: ['ambush', 'flyer', 'indom2', 'khopesh', 'loner', 'undead', 'regen', 'scarabPrince', 'reaper', 'terror', 'unstable'], blurb: 'Enjambre de escarabajos: aliento de F2 (hiere a 4+). Emboscador, vuela, Terror.' }, ['grand', 'mortuary']],
   nekaph: ['tk_nekaph', 'Nekaph, Emisario de Settra', 'tk', 120, { M: 4, WS: 5, BS: 3, S: 4, T: 4, W: 2, I: 4, A: 3, Ld: 8, arm: 'light', avOpt: {}, opts: [], regen: 5, melee: { sb: 2, ap: 2, mw: 2, twoHands: true, sbCharge: true, magical: true }, tt: 'char', baseW: 25, baseD: 25, sr: ['dryDust', 'flammable', 'sworn', 'heraldDespair', 'indom2', 'killingBlow', 'undead', 'regen', 'settraChamp', 'unbreakable', 'unstable', 'fear', 'immunePsy'], blurb: 'Mayal de Reyes Conquistados (F+2 solo si cargó este turno, PA−2, mágica, Heridas múltiples 2). Siempre desafía.' }, ['grand', 'royalhost']],
   kralmaw: ['bm_kralmaw', 'Kralmaw, el Profeta de la Ruina', 'bm', 245, { M: 5, WS: 3, BS: 3, S: 4, T: 5, W: 4, I: 3, A: 2, Ld: 8, arm: 'none', ward: 4, avOpt: {}, melee: { sb: 2, ap: 2, ab: 1, twoHands: true, last: true }, tt: 'char', baseW: 30, baseD: 30, sr: ['braystaff', 'grisly', 'futureSight', 'gaze', 'markUndivided', 'primalFury', 'warband'], wizard: { level: 4, lore: 'dark' }, lores: ['dark', 'primal'], beastLore: true, blurb: 'Gran Chamán Bray de nivel 4 (Magia Oscura o Primigenia) con Tótem Macabro. Espíritu Mirón: lanza Devolver como hechizo ligado (NP 3), desde el propio Kralmaw en lugar del marcador.' }, ['grand', 'wild']],
@@ -4604,8 +4702,33 @@ for (const [key, [id, name, fac, ppm, o, lists]] of Object.entries(NAMED)) {
   ARMIES[fac].push(id);
   for (const l of lists) if (INF[l] && !INF[l].allow.includes(id)) INF[l].allow.push(id);
 }
+UNITS.dw_burlok.Sv = av('heavy', {}); // v898 C6 (aj_dwarfs2.txt:974): «Furnace hammer, rivet gun, and heavy armour» = 5+ (heredaba el 4+ del Rey Enano con armadura pesada y escudo)
+UNITS.emp_harald.Sv = av('plate', { barding: 1 }); // v898 C6 (aj_empire2.txt:1040-1041): «full plate armour» + «Barded Warhorse (barding)» = 3+ como el resto de caballería con arnés (el Sv quedó en 4 por heredar el perfil del Maestre sin armadura completa)
+UNITS.woc_frydaal.Sv = av('plate', { shield: 1 }); // v897 C5 (aj_chaos2.txt:1045): armadura completa y escudo = 3+ (heredaba el 4+ del Señor del Caos sin escudo)
 UNITS.bm_kralmaw.general = false; UNITS.dw_burlok.general = false; UNITS.tk_nekaph.general = false; UNITS.tk_apophas.general = false;
+// v900 C7 (rh.txt:6712-6722 «Nehekharan Undead»: todos los No muertos tienen Miedo, Inmunes a la psicología, Inquebrantables e Inestables; aj_tk2.txt:1022-1023, 1155): Apophas (Terror ya implica Miedo) y el Arch Necrotecto no los tenían todos en la lista de reglas
+for (const id of ['tk_apophas', 'tk_archnecro']) if (UNITS[id]) for (const k of ['fear', 'immunePsy', 'unbreakable', 'unstable']) if (!UNITS[id].sr.includes(k) && !(k === 'fear' && UNITS[id].sr.includes('terror'))) UNITS[id].sr.push(k);
+UNITS.tk_apophas.Sv = av('light', {}); UNITS.tk_nekaph.Sv = av('light', {}); // v900 C7 (aj_tk2.txt:1023 «light armour»; 1112 «light armour»): armadura ligera = 6+ (heredaban el 5+ del Rey Funerario con armadura pesada)
 // Settra: carro pesado nombrado
+/* v910 Fase H5 (AJ La Guerra de la Furia de Settra; web_v910.txt W10-SCROLLS): Pergaminos de Incantación. Hechizo atado: sin tirada de lanzamiento, chequeo de Liderazgo del portador; si falla el pergamino se conserva; si acierta se lanza a su Valor de Lanzamiento y el pergamino se agota. */
+Object.assign(SPELLS, {
+  tk_scr_withering: { name: 'Marchitez', lore: 'item', type: 'hex', cv: 8, range: 21, effect: 'wither', engagedOk: true, incant: true, bound: 1, text: 'Maleficio (VL 8, 21"): la unidad enemiga objetivo (incluso trabada) sufre −1 a Fuerza e Iniciativa y pierde salvaciones especiales y Regeneración hasta tu próximo Inicio de turno.' },
+  tk_scr_summoning: { name: 'Convocación', lore: 'item', type: 'enchant', cv: 8, range: 21, effect: 'summon', friendRange: 21, incant: true, bound: 1, text: 'Encantamiento (VL 8, 21"): la unidad amiga objetivo recupera D3 Heridas perdidas y mejora en 1 su Regeneración hasta tu próximo Inicio de turno (FAQ 1.5.3).' },
+  tk_scr_awakening: { name: 'Despertar', lore: 'item', type: 'missile', cv: 9, range: 27, hitsFn: 'blast3', s: 4, ap: 2, incant: true, bound: 1, text: 'Proyectil mágico (VL 9, 27"): plantilla pequeña (3") sobre el centro de la unidad objetivo; cada modelo bajo ella sufre un impacto de F4 PA −2.' },
+  tk_scr_outcast: { name: 'Los Muertos Desterrados', lore: 'item', type: 'vortex', cv: 8, range: 18, vx: { size: 3, dist: 'D6', all: true, hits: '1', S: 4, ap: 2, dmg: 'D3', diff: true, label: 'Los Muertos Desterrados' }, incant: true, bound: 1, text: 'Vórtice mágico (VL 8, 18"): permanece en juego. Plantilla pequeña (3"), terreno difícil, se dispersa D6" en cada Inicio de turno; toda unidad que mueva a través o por encima sufre un impacto de F4 PA −2 con Heridas múltiples (D3).' },
+  tk_scr_urgency: { name: 'Urgencia', lore: 'item', type: 'conveyance', cv: 7, range: 21, effect: 'haste', incant: true, bound: 1, text: 'Transporte (VL 7, 21"): la unidad amiga objetivo que ya movió en esta fase de Movimiento (las cargas fallidas no cuentan) puede mover otra vez de inmediato.' },
+  tk_scr_smiting: { name: 'Golpe Justiciero', lore: 'item', type: 'enchant', cv: 7, range: 0, effect: 'smiting', incant: true, bound: 1, text: 'Encantamiento (VL 7, a sí mismo): permanece en juego. Las máquinas de guerra amigas dentro del alcance de mando del lanzador pueden repetir un dado de Artillería o de Dispersión por turno.' },
+});
+let SCR = [['withering', 'Pergamino de la Marchitez', 50], ['summoning', 'Pergamino de Convocación', 45], ['awakening', 'Pergamino del Despertar', 40], ['outcast', 'Pergamino de los Muertos Desterrados', 35], ['urgency', 'Pergamino de Urgencia', 30], ['smiting', 'Pergamino del Golpe Justiciero', 10]];
+for (const [k, nm, c] of SCR) ITEMS['tk_scr_' + k] = { fac: 'tk', name: nm + '*', cat: 'x', cost: c, star: true, wiz: true, scr: true, incant: true, boundSpell: 'tk_scr_' + k, text: `Incantación (única en el ejército). ${SPELLS['tk_scr_' + k].text} Chequeo de Liderazgo para usarlo; si falla se conserva; si acierta se agota.` };
+/* v910 Fase H5 (AJ Tomb Kings, Corcel Esquelético +12 / Corcel Esquelético Acorazado +16 con Contracarga; web_v910.txt W10-BARDED) */
+for (const [b, sh] of [['tk_king', 'king'], ['tk_prince', 'prince'], ['tk_herald', 'herald'], ['tk_hpriest', 'hpriest']]) {
+  const B = UNITS[b];
+  mkVariant(b, 'tk_' + sh + '_steed', { name: B.name + ' en Corcel Esquelético', ppm: B.ppm + 12, M: 8, mount: true, mountAtk: { a: 1, S: 3, ap: 0, ws: 2, i: 2 }, baseW: 25, baseD: 50, general: B.general, blurb: B.blurb + ' Corcel Esquelético (+12 pts).' });
+  FIG_ALIAS['tk_' + sh + '_steed'] = 'vc_wightlord_steed';
+  mkVariant('tk_' + sh + '_steed', 'tk_' + sh + '_barded', { name: B.name + ' en Corcel Esquelético Acorazado', ppm: B.ppm + 16, M: 7, mountAtk: { a: 1, S: 3, ap: 0, ws: 2, i: 2 }, avOpt: { ...(B.avOpt || {}), barding: 1 }, baseW: 30, baseD: 60, addSr: ['counterCharge'], blurb: B.blurb + ' Corcel Esquelético Acorazado (+16 pts, Contracarga).' });
+  FIG_ALIAS['tk_' + sh + '_barded'] = 'vc_wightlord_steed';
+}
 mkVariant('tk_king_chariot', 'tk_settra', { name: 'Settra el Imperecedero', ppm: 445, unique: true, noItems: true, lists: ['grand', 'royalhost'], general: true, WS: 7, S: 6, T: 5, W: 8, I: 3, A: 5, Ld: 10, arm: 'plate', avOpt: {}, melee: { ap: 3, sb: 0, flaming: true, magical: true, twoHands: true }, mountAtk: { a: 4, S: 3, ap: 0 }, impact: { n: '2D3', S: 5, ap: 0, flaming: true, magical: true }, tt: 'heavyChar', ib: 0, runeCats: undefined, ward: 5, baseW: 100, baseD: 150, wizard: { level: 1, lore: 'necro' }, nehLore: true, addSr: ['indom3', 'settraGreat', 'noKneel', 'arise', 'sunBlade', 'crownNeh'], blurb: 'El Gran Rey de Nehekhara en el Carro de los Dioses (impactos 2D3 mágicos y flamígeros), Mago nivel 1, Indómito (3). Debe ser General.' });
 UNITS.tk_settra.sr = UNITS.tk_settra.sr.filter((x) => x !== 'indom2');
 for (const l of ['royalhost']) if (INF[l] && !INF[l].allow.includes('tk_settra')) INF[l].allow.push('tk_settra');
@@ -4623,7 +4746,7 @@ let SPAWN_NAME = { '': '', k: ' de Khorne', n: ' de Nurgle', s: ' de Slaanesh', 
 export let SPAWN_IDS = [];
 for (const fac of ['woc', 'bm']) for (const [g, [cost, extra]] of Object.entries(SPAWN_GODS)) {
   const id = `${fac}_gspawn${g}`; SPAWN_IDS.push(id);
-  UNITS[id] = { ...UNITS.bm_giant, id, faction: fac, name: `Engendro Gigante del Caos${SPAWN_NAME[g]}`, ppm: 145 + cost, randM: '3D6', randA: '1+D6', baseW: 60, baseD: 100, M: 3, WS: 3, BS: 0, S: 6, T: 6, W: 6, I: 3, A: 1, Ld: 10, arm: 'heavy', melee: { ab: 2, ap: 1, maw: { ap: 2, ab: 2, heal: true, last: true, may: true } }, stompN: 'D6', blurb: 'Behemoth: Fauces rechinantes (1 ataque por turno, FP −2: recupera 1 Herida por Herida causada), Movimiento aleatorio (3D6), Ataques aleatorios (D6+1), Terror, Inquebrantable, Pisotón (D6). Se maldice con el rasgo de un dios. 0-1 por cada 1.000 pts como Singular.', lists: ['grand'], sr: ['closeOrder', 'firstCharge', 'immunePsy', 'large', 'randMove', 'stomp', 'terror', 'timber', 'unbreakable', ...(g ? ['cursedGods'] : []), ...extra] };
+  UNITS[id] = { ...UNITS.bm_giant, id, faction: fac, name: `Engendro Gigante del Caos${SPAWN_NAME[g]}`, ppm: 145 + cost, randM: '3D6', randA: '1+D6', baseW: 60, baseD: 100, M: 3, WS: 3, BS: 0, S: 6, T: 6, W: 6, I: 3, A: 1, Ld: 10, arm: 'heavy', Sv: av('heavy', {}) /* v897 C5 (aj_chaos2.txt:1439-1440): «scaly skin (counts as heavy armour)» = 5+; heredaba el 6+ del Gigante */, melee: { ab: 2, ap: 1, maw: { ap: 2, ab: 2, heal: true, last: true, may: true } }, stompN: 'D6', blurb: 'Behemoth: Fauces rechinantes (1 ataque por turno, FP −2: recupera 1 Herida por Herida causada), Movimiento aleatorio (3D6), Ataques aleatorios (D6+1), Terror, Inquebrantable, Pisotón (D6). Se maldice con el rasgo de un dios. 0-1 por cada 1.000 pts como Singular.', lists: ['grand'], sr: ['closeOrder', 'firstCharge', 'immunePsy', 'large', 'randMove', 'stomp', 'terror', 'timber', 'unbreakable', ...(g ? ['cursedGods'] : []), ...extra] };
   if (extra.includes('impact')) UNITS[id].impact = { n: 'D3', S: 6, ap: 0 };
   if (extra.includes('regen')) UNITS[id].regen = 5;
   if (!UNITS[id].sr.includes('regen')) delete UNITS[id].regen;
@@ -4634,7 +4757,7 @@ UNITS.bm_gspawn_ = undefined; delete UNITS.bm_gspawn_;
 for (const [fac, extra] of [['bm', []]]) {
   for (const [sfx, ex, cost] of [['', [], 0], ['_amb', ['ambush'], 10], ['_fr', ['frenzy'], 5]]) {
     const id = `bm_preyton${sfx}`;
-    UNITS[id] = { ...UNITS.bm_cygor, id, faction: 'bm', name: `Preyton${sfx === '_amb' ? ' (Emboscador)' : sfx === '_fr' ? ' (Frenesí)' : ''}`, tt: 'monCreature', comp: 'special', ppm: 160 + cost, M: 6, WS: 5, BS: 0, S: 5, T: 5, W: 4, I: 5, A: 4, Ld: 6, arm: 'heavy', stompN: undefined, ranged: undefined, impact: { n: 'D3', S: 5, ap: 1, ab: 1 }, baseW: 75, baseD: 50, lists: ['grand'], melee: { ap: 2, ab: 1 }, blurb: 'Criatura monstruosa voladora: Impactos (D3) con Corona de astas, Terror. Sus enemigos cercanos sufren Pánico si decide reagrupar (referencia).', sr: ['closeOrder', 'crown', 'endlessMalice', 'flyer', 'large', 'terror', ...ex] };
+    UNITS[id] = { ...UNITS.bm_cygor, id, faction: 'bm', name: `Preyton${sfx === '_amb' ? ' (Emboscador)' : sfx === '_fr' ? ' (Frenesí)' : ''}`, tt: 'monCreature', comp: 'special', ppm: 160 + cost, M: 6, WS: 5, BS: 0, S: 5, T: 5, W: 4, I: 5, A: 4, Ld: 6, arm: 'heavy', Sv: av('heavy', {}), stompN: undefined, ranged: undefined, impact: { n: 'D3', S: 5, ap: 1, ab: 1 }, baseW: 75, baseD: 50, lists: ['grand'], melee: { ap: 2, ab: 1 }, blurb: 'Criatura monstruosa voladora: Impactos (D3) con Corona de astas, Terror. Sus enemigos cercanos sufren Pánico si decide reagrupar (referencia).', sr: ['closeOrder', 'crown', 'endlessMalice', 'flyer', 'large', 'terror', ...ex] };
     delete UNITS[id].stompN; delete UNITS[id].ranged;
     UNITS[id].lists = ['grand', 'wild'];
     if (!ex.length) delete UNITS[id].extraNothing;
@@ -4647,12 +4770,12 @@ for (const [fac, extra] of [['bm', []]]) {
 Object.assign(RULES, { explosiveDemise: ['Final explosivo', 'Al perder su última Herida, toda unidad (amiga o enemiga) a 6" sufre D6 impactos de F5, PA −2.'], fireChaos: ['Fuego y Caos', 'Salvación especial 5+ contra heridas de ataques mágicos o flamígeros.'], warpAura: ['Aura de fuego del Caos', 'Ningún otro modelo (amigo o enemigo) puede hacer salvación especial a 3" o menos de él.'] });
 for (const [sfx, lv] of [['', 0], ['_w1', 1], ['_w2', 2]]) {
   const id = `woc_warpfire${sfx}`;
-  UNITS[id] = { ...UNITS.bm_cygor, id, faction: 'woc', name: `Dragón Warpfire${lv ? ` (Mago nivel ${lv})` : ''}`, tt: 'behemoth', comp: 'rare', ppm: 375 + (lv === 1 ? 30 : lv === 2 ? 60 : 0), lists: ['grand'], M: 6, WS: 6, BS: 0, S: 6, T: 6, W: 6, I: 3, A: 5, Ld: 8, arm: 'plate', stompN: 'D6', melee: { ap: 2 }, baseW: 60, baseD: 100,
+  UNITS[id] = { ...UNITS.bm_cygor, id, faction: 'woc', name: `Dragón Warpfire${lv ? ` (Mago nivel ${lv})` : ''}`, tt: 'behemoth', comp: 'rare', ppm: 375 + (lv === 1 ? 30 : lv === 2 ? 60 : 0), lists: ['grand'], M: 6, WS: 6, BS: 0, S: 6, T: 6, W: 6, I: 3, A: 5, Ld: 8, arm: 'plate', Sv: av('plate', {}) /* v897 C5 (aj_chaos2.txt:1490-1491): «draconic scales (counts as full plate armour)» = 4+; heredaba el 6+ del Cygor */, stompN: 'D6', melee: { ap: 2 }, baseW: 60, baseD: 100,
     ranged: { range: 24, minRange: 6, s: 4, ap: 1, shots: 1, indirect: true, bombard: true, cumbersome: true, cyclops: true, flaming: true, dmg: 'D3+1' },
     sr: ['closeOrder', 'explosiveDemise', 'fireChaos', 'flyer', 'large', 'magical', 'magRes2', 'markUndivided', 'regen', 'stomp', 'swiftstride', 'terror', 'warpAura'], regen: 5,
     blurb: 'Behemoth volador (Vuelo 10): Ráfaga de fuego de disformidad (6"-24", plantilla 3", F4/8, PA −1/−3, flamígera, Heridas múltiples D3+1), Aura de fuego del Caos, Final explosivo. 0-1 como Singular en el Gran Ejército.' };
-  if (lv) { UNITS[id].wizard = { level: lv, lore: 'battle' }; UNITS[id].lores = ['battle', 'daemonology', 'dark']; delete UNITS[id].chaosLore; } else delete UNITS[id].wizard;
-  delete UNITS[id].beastLore; if (!lv) delete UNITS[id].chaosLore; FIG_ALIAS[id] = FIG_ALIAS.woc_lord_dragon || 'woc_lord_dragon'; ARMIES.woc.push(id);
+  if (lv) { UNITS[id].wizard = { level: lv, lore: 'battle' }; UNITS[id].lores = ['battle', 'daemonology', 'dark']; UNITS[id].chaosLore = true; /* v897 C5 (aj_chaos2.txt:1504 + rh.txt:3598-3603): «Lore of Chaos» — al descartar un hechizo aleatorio puede elegir la firma o el hechizo de su Marca (Vientos del Caos) */ } else delete UNITS[id].wizard;
+  delete UNITS[id].beastLore; UNITS[id].chaosLore = true; FIG_ALIAS[id] = FIG_ALIAS.woc_lord_dragon || 'woc_lord_dragon'; ARMIES.woc.push(id);
 }
 
 
@@ -4666,11 +4789,10 @@ UNITS.war_wagon = { ...UNITS.steam_tank, id: 'war_wagon', faction: 'empire', nam
   blurb: 'Carro de Guerra (AV 3+, 6 heridas): dotación de 6 (3 armas de proyectil: trabuco 12" F3 PA−1 D3 disparos sin penalizadores, rifle largo 36" F4 PA−1 Bane(1) con Pieza voluminosa que elige modelo, rifle de repetición 24" F4 PA−1 Bane(1) 3 disparos; 3 de combate: bola y cadena F+3 PA−2 Bane(1) Golpea al final, alabarda de gancho F+1 PA−2 Bane(2), atrapahombres PA−1 Golpe letal; el resto, armas de mano) + 2 caballos (A1); Impactos (D6+1), Pisotón (D3+1). 0-1 por cada 1.000 pts. ' };
 delete UNITS.war_wagon.stompN2; FIG_ALIAS.war_wagon = FIG_ALIAS.steam_tank || 'steam_tank'; ARMIES.empire.push('war_wagon');
 
-{ // Ingeniero Imperial sobre Carro de Guerra (montura de personaje, +140): un solo bloque; el Ingeniero aporta su arma de mano y su pistola de repetición
+{ // Ingeniero Imperial sobre Carro de Guerra (montura de personaje, +140): un solo bloque; el Ingeniero aporta su arma de mano; su arma de proyectil es una opción del Ingeniero (+8/+10/+20) que se suma a las armas de la dotación
   const w = UNITS.war_wagon, e = UNITS.emp_engineer;
-  UNITS.emp_engineer_wagon = { ...w, id: 'emp_engineer_wagon', name: 'Ingeniero Imperial en Carro de Guerra', cat: 'char', comp: 'char', ppm: e.ppm + 8 + w.ppm, mount: true, general: false, ws: undefined, W: w.W + e.W, A: w.A + e.A, BS: e.BS, Ld: Math.max(w.Ld, e.Ld),
-    ranged: { ...w.ranged, multi: [...w.ranged.multi, { range: 12, s: 4, ap: 1, shots: 3, ms: true, ab: 1, bs: e.BS, sr: ['quickShot'] }] },
-    sr: [...new Set([...w.sr, ...e.sr])], blurb: 'Ingeniero montado en Carro de Guerra (+140 pts a los del Ingeniero): dotación y armas del Carro (ver Carro de Guerra) más la pistola de repetición del Ingeniero; Maestro de balística y Nubes de hollín. 6+2 Heridas = 6 del Carro + 2 del Ingeniero.' };
+  UNITS.emp_engineer_wagon = { ...w, id: 'emp_engineer_wagon', name: 'Ingeniero Imperial en Carro de Guerra', cat: 'char', comp: 'char', ppm: e.ppm + w.ppm, mount: true, general: false, ws: undefined, W: w.W + e.W, A: w.A + e.A, BS: e.BS, Ld: Math.max(w.Ld, e.Ld),
+    sr: [...new Set([...w.sr, ...e.sr])], blurb: 'Ingeniero montado en Carro de Guerra (+140 pts a los del Ingeniero): dotación y armas del Carro (ver Carro de Guerra) más el arma de proyectil que elija el Ingeniero; Maestro de balística y Nubes de hollín. 6+2 Heridas = 6 del Carro + 2 del Ingeniero.' };
   delete UNITS.emp_engineer_wagon.ws; FIG_ALIAS.emp_engineer_wagon = FIG_ALIAS.war_wagon || 'steam_tank'; ARMIES.empire.push('emp_engineer_wagon');
   if (CMD.war_wagon) CMD.emp_engineer_wagon = CMD.war_wagon;
 }
@@ -4683,12 +4805,18 @@ UNITS.emp_engineer.opts = [
   { id: 'pgb', label: 'Bombas de paloma (24", tabla D6; en lugar de disparar normalmente)', cost: 20, group: 'w', patch: { ranged: { range: 24, s: 4, ap: 1, shots: 1, ab: 0, pigeon: true, sr: [] } } },
   { id: 'la', label: 'Armadura ligera', cost: 3, patch: { arm: 'light' } },
 ];
+// Tanque de Vapor (FoF p.76-77, FAQ FoF 1.5.3): «Can a Steam Tank fire both its steam cannon and steam gun during the same Shooting phase? Yes.» La ametralladora de vapor (Steam gun: F2, Arma de aliento, sin salvación por armadura) es un segundo ataque de disparo del propio Tanque (tirada propia, sin chequeo de HP), además del cañón de vapor
+UNITS.steam_tank.crewRg = [{ range: 8, s: 2, ap: 0, shots: 1, ab: 0, breath: true, noArmour: true, steamGun: true, crew: 1, bs: 4, sr: [] }];
 // Tanque de Vapor (FoF p.76-77, FAQ FoF): el Ingeniero Comandante (HA3 HP4 F3 I3 A1 Ld8, arma de mano) puede llevar un arma de proyectil propia que dispara el mismo turno que el cañón de vapor (la elige el jugador: un solo ataque de disparo del Ingeniero por fase)
 UNITS.steam_tank.opts = [
   { id: 'hlr', label: 'Rifle largo de Hochland (36", F4, PA−1, Bane(1), Pieza voluminosa, Ponderoso; elige modelo) — Ingeniero Comandante', cost: 10, patch: { crewWpn: { range: 36, s: 4, ap: 1, shots: 1, ab: 1, cumbersome: true, pickModel: true, bs: 4, cw: 'hlr', sr: ['ponderous'] } } },
   { id: 'pgb', label: 'Bombas de paloma (24", tabla D6) — Ingeniero Comandante', cost: 20, patch: { crewWpn: { range: 24, s: 4, ap: 1, shots: 1, ab: 0, pigeon: true, cw: 'pgb', sr: [] } } },
   { id: 'rpp', label: 'Pistola de repetición (12", F4, PA−1, Bane(1), 3 disparos) — Ingeniero Comandante', cost: 8, patch: { crewWpn: { range: 12, s: 4, ap: 1, shots: 3, ms: true, ab: 1, bs: 4, cw: 'rpp', sr: ['quickShot'] } } },
 ];
+
+// v898 C6 (aj_empire2.txt:1472-1474 «An Empire Engineer may be mounted on a War Wagon … +140 points»): el Ingeniero en Carro de Guerra cuesta 45 + 140 (antes +8 por una pistola de repetición que el libro no incluye) y su arma de proyectil (opcional) se SUMA a las de la dotación en vez de sustituirlas
+{ const w = UNITS.war_wagon, e = UNITS.emp_engineer, ew = UNITS.emp_engineer_wagon;
+  ew.opts = e.opts.map((o) => (o.patch?.ranged ? { ...o, patch: { crewWpn: { ...o.patch.ranged, bs: e.BS, cw: o.id } } } : o)); }
 
 let lname = (list) => Object.values(LISTS).map((o) => o[list]).find(Boolean) || 'esta lista';
 export let mercsFor = (faction, list) => [...((MERCS[faction] && MERCS[faction][list || 'grand']) || []), ...(INF[list]?.extra || [])];
@@ -4716,7 +4844,7 @@ export let ALLY_TABLE = {
   woc: [AA('orcs', 'uneasy'), AA('bm'), AA('tk', 'suspicious')],
   bm: [AA('orcs', 'uneasy'), AA('woc'), AA('tk', 'suspicious')],
   tk: [AA('orcs', 'suspicious'), AA('woc', 'suspicious'), AA('bm', 'suspicious')],
-  ct: [AA('empire'), AA('dw'), AA('bret', 'suspicious'), AA('wood', 'suspicious'), AA('he')],
+  ct: [AA('empire'), AA('dw'), AA('bret', 'uneasy'), AA('wood', 'uneasy'), AA('he', 'uneasy')], // v910 H5: lista de composición actualizada (FAQ Cathay 1.5.2 / AJ Breaching of the Great Bastion, web_v910.txt W10-CATHAY): Dwarfs e Imperio de confianza; Bretonia, Elfos Silvanos y Altos Elfos «Uneasy»
   lm: [AA('he')], ok: [AA('orcs')], de: [AA('woc', 'uneasy')], sk: [AA('woc', 'uneasy')], vc: [AA('tk')], cd: [AA('woc')],
 };
 let ALLY_AOI = new Set(['empire', 'dw', 'bret', 'he', 'wood', 'orcs', 'woc', 'bm', 'tk', 'ct']); // «Any … Army of Infamy composition list» de su propia facción (los Legends no lo tienen)
@@ -4980,9 +5108,14 @@ export function catsOf(army, list = 'grand', limit = 2000) {
     if (has(['vc_wightking', 'vc_wightlord', 'vc_wightking_steed', 'vc_wightlord_steed'])) move(['vc_graveguard', 'vc_blackknights'], 'special', 'core'); // con Tumularios, 0-1 unidad Básica
     if (/^vc_ghoulking/.test(generalOf(army)?.type || '')) { move(['vc_vargheists'], 'rare', 'special'); move(['vc_terrorgheist'], 'rare', 'special'); } // solo si el GENERAL es un Rey Ghoul Strigoi
   }
+  if (list === 'hordes') { // v910 H5 (web_v910.txt W10-HORDES): con General Señor/Exaltado/Príncipe: 0-1 Elegidos (Básica) y 0-1 Caballeros Elegidos (Especial); con General Señor de las Bestias/Wargor: 0-1 Bestigors por 1.000 pts (Básica)
+    const gt = generalOf(army)?.type || '';
+    if (/^woc_(lord|exalted|dprince)/.test(gt)) { move(['woc_chosen'], 'special', 'core'); move(['woc_chosen_knights'], 'rare', 'special'); }
+    if (/^bm_(beastlord|wargor)/.test(gt)) for (let i = 0, per = per1k(limit); i < per; i++) move(['bm_bestigor'], 'special', 'core');
+  }
   if (list === 'grand' && army.some((e) => e.models && UNITS[e.type].faction === 'ct')) {
     const per = per1k(limit);
-    for (let i = 0; i < per; i++) move(['ct_lancers'], 'special', 'core');
+    { const gt = generalOf(army)?.type || ''; if (/^ct_(gatemaster|gatekeeper)/.test(gt)) move(['ct_lancers', 'ct_lancers_cdg'], 'special', 'core'); } // v910 H5 (lista actualizada, FAQ Cathay 1.5.2): solo si el General es un Maestro o un Guardián de la Puerta, 0-1 unidad de Lanceros de Jade como Básica (antes: una por cada 1.000 pts)
     if (has(['ct_shugengan', 'ct_shugengan_gen'])) move(['ct_sentinel', 'ct_sentinel_jade', 'ct_sentinel_obsidian', 'ct_sentinel_granite', 'ct_sentinel_warpstone'], 'rare', 'special');
     else if (has(['ct_magistrate', 'ct_magistrate_lantern', 'ct_strategist_gen', 'ct_strategist_lantern_gen'])) move(['ct_lanterns', 'ct_lanterns_amb', 'ct_lanterns_hail', 'ct_lanterns_amb_hail'], 'rare', 'special');
   }
@@ -4993,16 +5126,33 @@ let OWN_EXTRA = /^(dm_herald|bm_(bestigor|minotaurs|jabberslythe|cygor|ghorgon)|
 let _ownR = {};
 // ¿La unidad tiene restricción propia en su lista? Se detecta con los validadores de la propia lista: 10 copias generan un aviso distinto de los genéricos de categoría/porcentaje.
 let OWN_BAD = /Raras|Especiales|Básicas|Singulares|Personajes: máx|máximo \d+ ?%|Armas Combinadas|supera el l|puntos|Mercenari|Gran Refriega|Battle March|solo en|no disponible|mínimo \d+ unidades? no personaje/i;
+// v903 E2 — FAQ Guía de juego igualado p.17 (faq_core.txt, «Combined Arms»): «Note that 1+, for example, is a restriction». Unidades marcadas «1+» (también «1+ … por 1.000 pts») en las listas de composición: quedan fuera de los máximos de Armas Combinadas
+let ONE_PLUS = {
+  'ok|grand': ['ok_bulls'], 'vc|grand': (t) => !!UNITS[t].wizard && UNITS[t].cat === 'char', 'cd|grand': ['cd_guard', 'cd_blunderbuss'], 'lm|grand': ['lm_saurus'], 'sk|grand': ['sk_clanrats'],
+  'dw|royal': ['dw_king', 'dw_king_shield', 'dw_thane'], 'dw|expedition': ['dw_engineer', 'dw_sapper'], 'empire|knights': ['emp_chaptermaster', 'empire_knights'],
+  'bret|crusade': /^br_(paladin|errant$)/, 'bret|exiles': ['br_realm', 'br_realm_foot', 'br_yeoman_guard', 'br_bowmen', 'br_bowmen_fire', 'br_bowmen_stakes'], 'bm|wild': /^bm_warherd/, 'woc|heralds': ['woc_knights', 'woc_knights_l'], 'wood|talsyn': ['we_eternal'],
+  'tk|royalhost': ['tk_king', 'tk_king_chariot', 'tk_king_dragon', 'tk_prince', 'tk_chariot'], 'tk|mortuary': ['tk_hpriest', 'tk_hpriest_dragon', 'tk_mpriest', 'tk_scorpion'],
+};
+export let isOnePlus = (type, list) => { const d = UNITS[type], e = d && ONE_PLUS[d.faction + '|' + (list || 'grand')]; return !!e && (typeof e === 'function' ? e(type) : e instanceof RegExp ? e.test(type) : e.includes(type)); };
 export function ownRestricted(type, list) {
   const k = type + '|' + (list || 'grand'); if (k in _ownR) return _ownR[k];
+  if (isOnePlus(type, list)) return (_ownR[k] = true);
   let r = OWN_EXTRA.test(type);
   if (!r) try { const mk = (n) => Array.from({ length: n }, () => ({ type, models: UNITS[type].min || 1, items: [], opts: [], reg: null })); const a1 = armyIssues(mk(1), 2000, 'open', list), a7 = armyIssues(mk(10), 2000, 'open', list); r = [...a1, ...a7].some((m) => !OWN_BAD.test(m) && /0-\d|máximo|por cada (?!\d)/i.test(m)); } catch (e) { r = false; }
   return (_ownR[k] = r);
 }
 export let ISSUE_HOOKS = []; // v828: comprobaciones de composición añadidas al final del archivo (tras construir las listas recomendadas)
+ISSUE_HOOKS.push((army, list, out) => { const seenC = {}; for (const e of army) { const sc = (e.items || []).filter((k) => ITEMS[k]?.scr).sort(); if (!e.models || !sc.length) continue; const key = sc.join('+'); if (seenC[key]) out.push(`Pergaminos de Incantación: dos personajes no pueden llevar la misma combinación de pergaminos (${sc.map((k) => ITEMS[k].name.replace('*', '')).join(', ')})`); seenC[key] = 1; } }); // AJ Settra, «Using Incantations»: mismas combinaciones prohibidas
 // ¿Puede este tipo ser el General en esta lista? FAQ RH (faq_rh.txt:225-228): una Bruja Troll es una opción Rara del Ejército Grande y no puede ser su General; sí puede serlo de una Horda Troll
 let HERD_MSG = 'Piedra de Manada: 0-1 por ejército, también con un contingente aliado de Hombres Bestia (FAQ RH)';
-let canGen = (t, list) => !!UNITS[t]?.general || (t === 'troll_hag' && list === 'trollh');
+let canGen = (t, list) => !!UNITS[t]?.general || (t === 'troll_hag' && list === 'trollh') || (t === 'bm_gorebull' && list === 'blood'); // v897 C5: el General de la Sangre de Minotauro es un Toro de la Perdición o un Gorebull (aj_beasts2.txt:762)
+// v904 (migración de listas guardadas): una partida guardada conserva su lista tal cual (el estado se rehace desde ella), pero si los límites actuales de composición (p. ej. los de Enanos del Caos: Demonio de Hierro 0-1 por cada 1.000 pts, Cañón de Llamas, etc.) ya no la admiten, se avisa al reanudarla con los motivos exactos. Devuelve [{ owner, fac, issues }]; excluye los «mínimos» (la lista a medias de un editor no cuenta).
+export function savedListNotes(armies, limit, comp = 'open', lists = [], factions = []) {
+  const isMin = (x) => /^Necesitas|^Mínimo [23]|Unidades básicas|: al menos|requieren|exigen|^Aliados \([^)]*\): (el contingente necesita|Mínimo [23])/.test(x.replace(/^Dobles \([^)]*\): /, ''));
+  const out = [];
+  (armies || []).forEach((a, o) => { if (!a || !a.length) return; let iss = []; try { iss = armyIssues(a, limit, comp, (lists && lists[o]) || 'grand', null).filter((x) => !isMin(x)); } catch { iss = []; } if (iss.length) out.push({ owner: o, fac: factions[o] || null, issues: iss }); });
+  return out;
+}
 export function armyIssues(army, limit, comp = 'open', list = 'grand', xo = null) {
   army = normArmy(army);
   if (xo?.doubles) return doublesArmyIssues(army, limit, comp, list, xo);
@@ -5014,6 +5164,8 @@ export function armyIssues(army, limit, comp = 'open', list = 'grand', xo = null
   if (comp !== 'bm') for (const e of army) if (e.models) for (const k of [...(e.items || []), ...(e.banner ? [e.banner] : [])]) if (ITEMS[k]?.bm) out.push(`${ITEMS[k].name}: solo en listas de Battle March`);
   for (const e of army) if (e.models) for (const k of [...(e.items || []), ...(e.banner ? [e.banner] : [])]) if (ITEMS[k]?.list && !(ITEMS[k].list === 'knights' ? String(list).startsWith('knights') : ITEMS[k].list === list)) out.push(`${ITEMS[k].name}: solo en ${lname(ITEMS[k].list)}`);
   for (const e of army) if (e.models && !listAllows(e.type, list)) out.push(`${UNITS[e.type].name}: no disponible en ${lname(list)}`);
+  // v895 C3c (core_rulebook.txt:10868-10873): «only one of each magic item can be included in your army»; excepciones: objetos de personajes con nombre y objetos «extremadamente comunes» (*)
+  { const seenIt = new Set(), rep = new Set(); for (const e of army) if (e.models && !UNITS[e.type]?.unique) { const mine = new Set([...(e.items || []), ...(e.banner && e.std ? [e.banner] : []), ...champItemsOf(e.opts)]); for (const k of mine) { const it = ITEMS[k]; if (!it || it.star || it.dup || it.mundane || it.rune || it.bigName || it.mut || it.gift || it.virtue || it.fspite || it.kindred || it.honour || it.vpow) continue; if (seenIt.has(k) && !rep.has(k)) { out.push(`${it.name}: solo un ejemplar de cada objeto mágico en el ejército (Core p.336), salvo los extremadamente comunes (*)`); rep.add(k); } seenIt.add(k); } } }
   for (const e of army) if (e.models && e.type === 'night_gobs') { const fo = (e.opts || []).find((o) => /^f[123]$/.test(o)); if (fo && e.models < 10 * +fo[1]) out.push(`${UNITS[e.type].name}: 0-1 Fanático por cada 10 Goblins nocturnos, máximo 3 (FAQ RH p.25)`); }
   { const ordOf = (e) => ((e.opts || []).find((o) => o.startsWith('ord_')) || '').replace(/^ord_(wolf).*/, 'ord_$1'), ordE = army.filter((e) => e.models && ordOf(e)), isCh = (e) => UNITS[e.type]?.cat === 'char';
     for (const e of army) if (e.models && /_ww$/.test(e.type) && !(e.opts || []).some((o) => /^ord_wolf/.test(o))) out.push('Caballeros Pantera: la unidad mercenaria debe pertenecer a la Orden del Lobo Blanco (elige su mejora de Orden)');
@@ -5036,7 +5188,7 @@ export function armyIssues(army, limit, comp = 'open', list = 'grand', xo = null
   for (const e of army) { const m = e.models && UNITS[e.type]?.mixRear; if (!m) continue; const mx = e.mix || 0, fr = e.models - mx; const nm = UNITS[e.type].name;
     if (m.optional) { if (mx > Math.floor(e.models / (m.perFront + 1))) out.push(`${nm}: un Ungor Ravager por cada tres Perros Primigenios como máximo`); if (fr < UNITS[e.type].min) out.push(`${nm}: al menos ${UNITS[e.type].min} Perros Primigenios`); }
     else if (m.ratio) { if (mx < mixMinOf(m, e.models)) out.push(`${nm}: al menos un Pastor de Garrapatos por cada cinco Garrapatos`); if (fr < m.minFront) out.push(`${nm}: al menos ${m.minFront} Garrapatos`); }
-    else { if (mx < m.min) out.push(`${nm}: al menos ${m.min} Ungors`); if (fr < m.minFront) out.push(`${nm}: al menos ${m.minFront} Gors`); } }
+    else { if (mx < m.min) out.push(`${nm}: al menos ${m.min} ${m.rearName || 'Ungors'}`); if (fr < m.minFront) out.push(`${nm}: al menos ${m.minFront} ${m.frontName || 'Gors'}`); } }
   { const fa = army.filter((e) => e.models && /_famb$/.test(e.type)); if (fa.length > 1) out.push('Frydaal: 0-1 unidad de Bárbaros o Jinetes Bárbaros con Emboscadores gratis'); if (fa.length && !army.some((e) => e.models && e.type === 'woc_frydaal')) out.push('Emboscadores gratis (Incursora sin igual): requiere a Frydaal en la lista'); }
   for (const e of army) if (e.models && UNITS[e.type]?.ctMax) { const n = (e.opts || []).filter((id) => typeof id === 'string' && id.startsWith('ct_')).length; if (n > UNITS[e.type].ctMax) out.push(`${UNITS[e.type].name}: como máximo ${UNITS[e.type].ctMax} Rasgo(s) Caótico(s)`); if (n && !['grand', 'wolves', 'heralds'].includes(list) && INF[list]?.fac === 'woc') out.push(`${UNITS[e.type].name}: los Rasgos Caóticos solo se pueden comprar en el Gran Ejército de los Guerreros del Caos o en los Ejércitos de Infamia del AJ Guerreros del Caos`); } // AJ Westerland p.40
   const tot = army.reduce((t, e) => t + unitCost(e.type, e.models, e.std, e.mus, e.champ, e.items, e.banner, e.arrows, e.mark, e.mix, e.opts), 0);
@@ -5046,9 +5198,13 @@ export function armyIssues(army, limit, comp = 'open', list = 'grand', xo = null
   const CATS = catsOf(army, list, limit);
   const own = (f) => !INF[list] || INF[list].fac === f;
   if (list === 'heralds') {
-    for (const e of army) if (e.models && UNITS[e.type].cat === 'char' && !UNITS[e.type].mount && !UNITS[e.type].sr.includes('flyer') && !/Cav|Char/.test(UNITS[e.type].tt || '') && !/steed|manticore|dragon|chariot|prince/.test(e.type)) out.push(`Heraldos: ${UNITS[e.type].name} debe ir montado o volar (Hueste Montada)`);
+    for (const e of army) if (e.models && UNITS[e.type].cat === 'char' && !UNITS[e.type].mount && !UNITS[e.type].sr.includes('flyer') && !/Cav|Char/.test(UNITS[e.type].tt || '') && !/steed|manticore|dragon|chariot|prince/.test(e.type) && e.type !== 'woc_frydaal' /* v897 C5 (aj_chaos2.txt:1035-1037): Frydaal «may be included in any army … that includes this option» y «must be fielded as presented here» (a pie): la regla específica prevalece sobre Hueste Montada */) out.push(`Heraldos: ${UNITS[e.type].name} debe ir montado o volar (Hueste Montada)`);
     const mk = (f) => army.filter((e) => e.models && e.mark && e.mark !== 'undivided' && f(UNITS[e.type]));
     for (const m of Object.keys(MARKS)) if (m !== 'undivided') { const c = mk((d) => d.cat === 'char').filter((e) => e.mark === m).length, t = mk((d) => d.cat !== 'char').filter((e) => e.mark === m).length; if (c !== t) out.push(`Heraldos: Marca de ${MARKS[m]} — personajes (${c}) y unidades (${t}) deben igualarse (La Sombra Crece)`); }
+  }
+  if (list === 'hordes') { // v910 H5 (La Sombra Crece, AJ La Marcha del Caos p.43; web_v910.txt W10-SHADOW): cada personaje con una Marca distinta de la Indivisa exige una unidad no personaje con la misma Marca, y a la inversa
+    const mk = (f) => army.filter((e) => e.models && e.mark && e.mark !== 'undivided' && f(UNITS[e.type]));
+    for (const m of Object.keys(MARKS)) if (m !== 'undivided') { const c = mk((d) => d.cat === 'char').filter((e) => e.mark === m).length, t = mk((d) => d.cat !== 'char').filter((e) => e.mark === m).length; if (c !== t) out.push(`Hordas del Caos: Marca de ${MARKS[m]} — personajes (${c}) y unidades no personaje (${t}) deben igualarse (La Sombra Crece)`); }
   }
   for (const e of army) if (e.models && e.type === 'woc_dprince' && e.mark === 'khorne' && (e.opts || []).some((o) => /^w[1-4]$/.test(o))) out.push('Príncipe Demonio: no puede ser Mago si lleva la Marca de Khorne');
   if (!INF[list] && army.some((e) => e.models && e.type === 'he_warlions')) { // Leones de Guerra (AJ Altos Elfos): 0-1 por 1.000 pts y solo si hay Leones Blancos de Chrace
@@ -5081,13 +5237,19 @@ export function armyIssues(army, limit, comp = 'open', list = 'grand', xo = null
     if (list === 'mortuary' ? (e.type === 'tk_hpriest' || e.type === 'tk_mpriest') && !gens : canGen(e.type, list)) gens++; // Culto Mortuorio: el Hierofante (Liche Priest) es el General
     cnt[e.type] = (cnt[e.type] || 0) + 1;
   }
+  { const g0 = generalOf(army); for (const e of army) if (e.models && (e.items || []).some((k) => ITEMS[k]?.genOnly) && e !== g0) out.push(`${UNITS[e.type].name}: ${ITEMS[(e.items || []).find((k) => ITEMS[k]?.genOnly)].name} solo para el General del ejército`); } // v894 C3b: «Army General only» (Kineater)
   for (const e of army) if (e.models) out.push(...itemIssues(e.type, e.items, e.std ? e.banner : null, UNITS[e.type].cat === 'char' && !!e.std, list, e.opts || []), ...champIssues(e.type, e.opts, e.champ, comp));
   if (army.filter((e) => e.models && e.type === 'bm_herdstone' && !e.ally).length > 1) out.push(HERD_MSG); // 0-1 Piedra de Manada por ejército (aj_beasts.txt:716)
   if (army.filter((e) => e.models && e.std && UNITS[e.type].cat === 'char').length > 1) out.push('Solo un Portaestandarte de Batalla por ejército');
+  for (const e of army) if (e.models && e.std && UNITS[e.type].cat === 'char' && UNITS[e.type].faction === 'he' && !/^he_(noble|chieftain|garrison)/.test(e.type)) out.push(`${UNITS[e.type].name}: solo un Noble${list === 'chracia' ? ' o un Caudillo Chracio' : list === 'garrison' ? ' o un Comandante de Guarnición' : ''} puede ser Portaestandarte de batalla`); // v898 C6 (aj_highelves.txt:765, 947; fof.txt:6050)
+  if (list === 'nuln' && army.filter((e) => e.models && e.type === 'outriders' && (e.opts || []).includes('vo')).length > 1) out.push('Batidores veteranos: solo 0-1 unidad de Batidores de un ejército de Nuln puede designarse Batidores veteranos');
   if (list === 'nuln') for (const e of army) if (e.models && e.std && UNITS[e.type].cat === 'char' && !/^(empire_captain|emp_engineer)/.test(e.type)) out.push(`${UNITS[e.type].name}: en Nuln solo un Capitán del Imperio o un Ingeniero Imperial puede ser Portaestandarte de batalla`);
   if (String(list).startsWith('knights')) for (const e of army) if (e.models && e.std && UNITS[e.type].cat === 'char' && e.type !== 'emp_chaptermaster') out.push(`${UNITS[e.type].name}: en las Órdenes de Caballería solo un Maestre de Capítulo puede ser Portaestandarte de batalla`);
   if (list === 'wolves') for (const e of army) if (e.models && e.std && UNITS[e.type].cat === 'char' && !/^woc_(aspiring|chieftain)/.test(e.type)) out.push(`${UNITS[e.type].name}: en Lobos del Mar solo un Campeón Aspirante o un Jefe de Tribu Marauder puede ser Portaestandarte de batalla`);
   if (list === 'heralds') for (const e of army) if (e.models && e.std && UNITS[e.type].cat === 'char' && !/^woc_(exalted|aspiring)/.test(e.type)) out.push(`${UNITS[e.type].name}: en Heraldos de la Oscuridad solo un Campeón Exaltado o un Campeón Aspirante puede ser Portaestandarte de batalla`);
+  if (list === 'royalhost') for (const e of army) if (e.models && e.std && UNITS[e.type].cat === 'char' && e.type !== 'tk_herald') out.push(`${UNITS[e.type].name}: en la Hueste Real Nehekhariana solo un Heraldo Real puede ser Portaestandarte de batalla`);
+  if (list === 'mortuary') for (const e of army) if (e.models && e.std && UNITS[e.type].cat === 'char' && e.type !== 'tk_mpriest') out.push(`${UNITS[e.type].name}: en el Culto Mortuorio solo un Sacerdote Funerario puede ser Portaestandarte de batalla`);
+  for (const e of army) if (e.models && e.std && UNITS[e.type].cat === 'char' && UNITS[e.type].faction === 'wood' && !/^we_captain/.test(e.type) && !(list === 'talsyn' && e.type === 'we_warden')) out.push(`${UNITS[e.type].name}: en los Elfos Silvanos solo un Capitán del Claro${list === 'talsyn' ? ' o un Guardián de Talsyn' : ''} puede ser Portaestandarte de batalla`); // v900 C7 (aj_wood2.txt:742-745, 944-947; fof.txt:4639)
   for (const e of army) if (e.models) { const d = UNITS[e.type]; if (d.min && e.models < (e.reg && d.sr.includes('detachment') ? Math.min(5, d.min) : d.min)) out.push(`${d.name}: mínimo ${e.reg && d.sr.includes('detachment') ? Math.min(5, d.min) : d.min} modelos`); if (d.max && e.models > d.max) out.push(`${d.name}: máximo ${d.max} modelos`); }
   for (const e of army) if (e.models && (e.opts || []).length) { const ne = normEntry(e); if (ne.type === 'night_gobs') { const f = [1, 2, 3].find((k) => ne.opts.includes('f' + k)) || 0; if (f > Math.min(3, Math.floor(e.models / 10))) out.push(`Goblins Nocturnos: máximo 1 Fanático por cada 10 modelos (3 como mucho); ${f} con ${e.models}`); } }
   { // Regimientos y destacamentos (Core p.282)
@@ -5112,25 +5274,25 @@ export function armyIssues(army, limit, comp = 'open', list = 'grand', xo = null
   if (tot > limit) out.push(`El ejército supera el límite (${tot}/${limit})`);
   // Composición de juego equilibrado (Matched Play Guide p.13)
   if (comp === 'melee') {
-    for (const e of army) if (e.models) { const c = unitCost(e.type, e.models, e.std, e.mus, e.champ, e.items, e.banner, e.arrows, e.mark, e.mix, e.opts); if (c > limit * 0.25) out.push(`Gran Refriega: ${UNITS[e.type].name} supera el 25 % (${c} pts)`); }
-    const lv = (n) => army.filter((e) => e.models && UNITS[e.type].wizard?.level === n).length;
+    for (const e of army) if (e.models && !UNITS[e.type].unique) { const c = unitCost(e.type, e.models, e.std, e.mus, e.champ, e.items, e.banner, e.arrows, e.mark, e.mix, e.opts); if (c > limit * 0.25) out.push(`Gran Refriega: ${UNITS[e.type].name} supera el 25 % (${c} pts)`); }
+    const lv = (n) => army.filter((e) => e.models && !UNITS[e.type].unique && UNITS[e.type].wizard?.level === n).length; // Guía p.13: «las limitaciones no se aplican a los personajes con nombre»
     if (lv(3) > Math.floor(limit / 1000)) out.push(`Gran Refriega: máximo ${Math.floor(limit / 1000)} Mago(s) de nivel 3`);
     if (lv(4) > Math.floor(limit / 2000)) out.push(`Gran Refriega: máximo ${Math.floor(limit / 2000)} Mago(s) de nivel 4`);
   }
   if (comp === 'combined') {
     const extra = Math.max(0, Math.floor((limit - 2000) / 1000));
-    const lim = { char: 3 + extra, core: 4 + extra, special: 3 + extra, rare: 2 + extra }, nm = { char: 'Personajes', core: 'Básicas', special: 'Especiales', rare: 'Singulares' };
+    const lim = { char: 3 + extra, core: 4 + extra, special: 3 + extra, rare: 2 + extra, merc: 2 + extra }, nm = { char: 'Personajes', core: 'Básicas', special: 'Especiales', rare: 'Singulares', merc: 'Mercenarios' };
     // Matched Play FAQ p.17: las unidades con restricción propia en su lista (0-X, por 1.000 pts, 1+, condicionadas…), los destacamentos, los personajes con nombre y los mercenarios no se ven limitados por estos máximos.
-    const exempt = (e) => { const d = UNITS[e.type]; return e.reg || d.unique || d.cat === 'merc' || ownRestricted(e.type, list); };
-    for (const k of Object.keys(lim)) { const n = army.filter((e) => e.models && UNITS[e.type].comp === k && !exempt(e)).length; if (n > lim[k]) out.push(`Armas Combinadas: ${nm[k]} máximo ${lim[k]} (${n})`); }
+    const exempt = (e) => { const d = UNITS[e.type]; return e.reg || d.unique || ownRestricted(e.type, list); }; // Guía p.14: «0-2 a Singulares y Mercenarios»; solo los personajes con nombre y lo ya restringido quedan fuera
+    for (const k of Object.keys(lim)) { const n = army.filter((e) => e.models && (k === 'merc' ? compOf(e.type, list) === 'merc' : compOf(e.type, list) !== 'merc' && UNITS[e.type].comp === k) && !exempt(e)).length; if (n > lim[k]) out.push(`Armas Combinadas: ${nm[k]} máximo ${lim[k]} (${n})`); }
   }
   if (comp === 'bm' || comp === 'st') { // Battle March p.23 (y Seize the Tower, Infamy): mín. 2 unidades no personaje (en BM valen máquinas), personaje ≤25 %, (BM: US ≤20), Básica ≤35 %, Especial ≤30 %, Rara/Mercenaria ≤25 %
     const nm2 = army.filter((e) => e.models && UNITS[e.type].cat !== 'char' && !['swarm', 'warBeasts'].includes(UNITS[e.type].tt) && (comp === 'bm' || UNITS[e.type].cat !== 'mach')).length;
     if (nm2 < 2) out.push('Mínimo 2 unidades que no sean personajes');
     { // 0-X por 1.000 puntos: en Battle March solo se puede incluir UNA opción de ese tipo (unidad, personaje o mejora)
       const LIM = /\b0-\d+[^.]*por 1\.?000/i; let used = 0;
-      for (const e of army) if (e.models) { const d = UNITS[e.type]; if (LIM.test(d.blurb || '')) used++; for (const id of e.opts || []) { const o = optList(e.type).find((x) => x.id === id); if (o && (o.per1000 || o.lim) && /1\.?000/.test(o.label || '') || (o && o.per1000)) used++; } }
-      if (used > 1) out.push(`Battle March: solo se puede incluir una opción «0-X por 1.000 puntos» (hay ${used})`);
+      for (const e of army) if (e.models) { const d = UNITS[e.type]; if (LIM.test(d.blurb || '') || (comp === 'bm' && e.type === 'rock_lobber')) used++; for (const id of e.opts || []) { const o = optList(e.type).find((x) => x.id === id); if (o && (o.per1000 || o.lim) && /1\.?000/.test(o.label || '') || (o && o.per1000)) used++; } }
+      if (used > 1) out.push(`${comp === 'st' ? 'Seize the Tower' : 'Battle March'}: solo se puede incluir una opción «0-X por 1.000 puntos» (hay ${used})`);
     }
     army.forEach((e, i) => { if (!e.models) return; const c = unitCost(e.type, e.models, e.std, e.mus, e.champ, e.items, e.banner, e.arrows, e.mark, e.mix, e.opts), cat = CATS[i], d = UNITS[e.type], us = e.models * (d.us || 1);
       if (cat === 'char' && c > limit * 0.25) out.push(`${comp === 'st' ? 'Seize the Tower' : 'Battle March'}: ${d.name} supera el 25 % (${c} pts)`);
@@ -5144,11 +5306,12 @@ export function armyIssues(army, limit, comp = 'open', list = 'grand', xo = null
   if (comp === 'bm' || list === 'mortuary') { const mk = army.find((e) => e.models && e.gen && UNITS[e.type]?.cat === 'char' && UNITS[e.type].sr.includes('loner')); if (mk) out.push(`${UNITS[mk.type].name}: un personaje Solitario no puede ser el General`); } // Core p.203 también aquí
   if (comp !== 'bm' && list !== 'mortuary') { // General (Core p.203): el personaje de mayor Liderazgo del ejército (si hay empate, elige el jugador); un personaje Solitario no puede serlo; el Portaestandarte de Batalla no es el General ni supera su Liderazgo
     const chs = army.filter((e) => e.models && UNITS[e.type].cat === 'char'), maxLd = Math.max(0, ...chs.filter((e) => !UNITS[e.type].sr.includes('loner') || e.std).map((e) => UNITS[e.type].Ld || 0)); // FAQ Core p.20 (109/110): un personaje con una regla que le impide ser el General (Solitario) puede tener más Liderazgo que el General; el Portaestandarte de Batalla no
-    const okGen = (e) => canGen(e.type, list) && !UNITS[e.type].sr.includes('loner') && !e.std && (UNITS[e.type].Ld || 0) >= maxLd;
+    const okGen = (e) => canGen(e.type, list) && !UNITS[e.type].sr.includes('loner') && !e.std && ((UNITS[e.type].Ld || 0) >= maxLd || RUIN_IDS.has(e.type)); // v911 H6: «You may always choose a Champion of Ruin or a Chieftain of Ruin to be your army's General» (web_v911.txt W11-REWARDS)
     const marked = chs.find((e) => e.gen && canGen(e.type, list));
+    if (list === 'royalhost' && chs.some((e) => e.gen && !['tk_king', 'tk_king_chariot', 'tk_king_dragon', 'tk_prince', 'tk_settra', 'tk_apophas'].includes(e.type))) out.push('Hueste Real Nehekhariana: el General debe ser un Rey Funerario o un Príncipe Funerario (El Lenguaje de los Sacerdotes)');
     if (chs.some((e) => e.gen && e.type === 'troll_hag' && list !== 'trollh')) out.push('Bruja Troll: no puede ser el General de un ejército hecho con la lista del Ejército Grande (es una opción Rara; solo puede serlo de una Horda Troll; faq_rh.txt:225-228)');
     if (marked && UNITS[marked.type].sr.includes('loner')) out.push(`${UNITS[marked.type].name}: un personaje Solitario no puede ser el General`);
-    else if (marked && marked.std) out.push(`${UNITS[marked.type].name}: el Portaestandarte de Batalla no puede ser el General`);
+    else if (marked && marked.std && marked.type !== 'lm_slann') out.push(`${UNITS[marked.type].name}: el Portaestandarte de Batalla no puede ser el General`); // v893 C3: el Slann puede ser a la vez General y Portaestandarte de Batalla (leg_lizardmen.txt:87)
     else if (chs.some((e) => canGen(e.type, list)) && (marked ? !okGen(marked) : !chs.some(okGen))) out.push('El General debe ser el personaje de mayor Liderazgo del ejército (Core p.203)');
   }
   if (gens < 1 && !(comp === 'bm' && army.some((e) => e.models && UNITS[e.type].cat === 'char'))) out.push('Necesitas un General'); // Battle March p.23: cualquier personaje puede ser el General
@@ -5158,6 +5321,7 @@ export function armyIssues(army, limit, comp = 'open', list = 'grand', xo = null
   { const fac = army.find((e) => e.models)?.type; const af = fac ? UNITS[fac].faction : null; const mm = list === 'renegade' || list === 'jadefleet' ? 0.33 : ['nomad', 'trollh', 'exiles', 'crusade', 'wolves', 'heralds', 'royal', 'expedition', 'nuln'].includes(list) ? 0.25 : 0.2; if (by.merc > limit * mm) out.push(`Mercenarios: máximo ${Math.round(mm * 100)} %`); void af; }
   if (army.filter((e) => e.models && e.type === 'imp_ogres').length > 1) out.push('Mercenarios: 0-1 unidad de Ogros Imperiales');
   if (army.filter((e) => e.models && e.type === 'orc_bonegrinder').length > 1) out.push('Orcos: 0-1 Gigante Triturador');
+  if (list !== 'renegade' && army.filter((e) => e.models && /^dw_impmerc/.test(e.type)).length > 1) out.push('Mercenarios: 0-1 unidad de Mercenarios Enanos Imperiales'); // v898 C6 (aj_dwarfs2.txt:1243): «0-1 unit of Imperial Dwarf Mercenaries» en cualquier lista de Fortalezas Enanas / Imperio (solo se comprobaba en Coronas Renegadas)
   if (army.some((e) => e.models && /^ok_/.test(e.type))) { // Reinos Ogros (Legends): requisitos del libro
     const per = per1k(limit), L = army.filter((e) => e.models);
     if (!L.some((e) => e.type === 'ok_bulls')) out.push('Ogros: al menos 1 unidad de Toros Ogro');
@@ -5166,7 +5330,7 @@ export function armyIssues(army, limit, comp = 'open', list = 'grand', xo = null
       const o = e.opts || [], nm = UNITS[e.type].name;
       if (e.type === 'ok_maneaters' && o.filter((x) => ['fi', 'fp', 'fs', 'fv'].includes(x)).length > 2) out.push(`${nm}: máximo 2 reglas gratuitas (Inmunes, Envenenados, Tozudos, Vanguardia)`);
       if (o.includes('lo') && !e.std) out.push(`${nm}: el Gnoblar vigía requiere portaestandarte`);
-      if (o.includes('if') && (e.items || []).some((k) => ITEMS[k]?.cat === 'w')) out.push(`${nm}: el Puño de hierro no se combina con un arma mágica`);
+      // v895 C3c: leg_ogres.txt «An Ironfist cannot be used alongside a magic weapon to gain an extra attack, or to improve the wielder's armour value»: la compra es legal, solo pierde el beneficio (rules.js magicBlocksExtra / svOf)
     }
   }
   if (troops < 3 && comp !== 'bm' && comp !== 'st') out.push('Mínimo 3 unidades de tropa');
@@ -5175,6 +5339,13 @@ export function armyIssues(army, limit, comp = 'open', list = 'grand', xo = null
   if (by.special > limit * 0.5) out.push('Especiales: máximo 50 %');
   { const rm = INF[list] ? INF[list].rare : ['talsyn', 'exiles', 'crusade'].includes(list) ? 0.33 : 0.25; if (by.rare > limit * rm) out.push(`Raras: máximo ${Math.round(rm * 100)} %`); }
   if (list === 'exiles' && by.special > limit * 0.33) out.push('Exiliados: Especiales máximo 33 %');
+  if (list === 'hordes') { // v910 H5 (web_v910.txt W10-HORDES)
+    if (by.special > limit * 0.33) out.push('Hordas del Caos: Especiales máximo 33 %');
+    const gt = generalOf(army)?.type || '', nn = (f) => army.filter((e) => e.models && f(e.type)).length, lordG = /^woc_(lord|exalted|dprince)/.test(gt), beastG = /^bm_(beastlord|wargor)/.test(gt);
+    if (nn((x) => x === 'woc_chosen') > (lordG ? 1 : 0)) out.push('Hordas del Caos: 0-1 unidad de Elegidos del Caos solo si el General es un Señor del Caos, Campeón Exaltado o Príncipe Demonio');
+    if (nn((x) => x === 'woc_chosen_knights') > (lordG ? 1 : 0)) out.push('Hordas del Caos: 0-1 unidad de Caballeros Elegidos solo si el General es un Señor del Caos, Campeón Exaltado o Príncipe Demonio');
+    if (nn((x) => x === 'bm_bestigor') > (beastG ? per1k(limit) : 0)) out.push('Hordas del Caos: 0-1 Manada de Bestigors por 1.000 pts solo si el General es un Señor de las Bestias o un Wargor');
+  }
   if (list === 'renegade') { // Coronas Renegadas (AJ La Guerra de la Furia de Settra p.37)
     if (by.special > limit * 0.33) out.push('Coronas Renegadas: Especiales máximo 33 %');
     const per = per1k(limit), L = army.filter((e) => e.models), nn = (f) => L.filter((e) => f(e.type)).length, wo = (f, o) => L.filter((e) => f(e.type) && (e.opts || []).includes(o)).length;
@@ -5237,13 +5408,18 @@ export function armyIssues(army, limit, comp = 'open', list = 'grand', xo = null
   if (army.some((e) => e.models && UNITS[e.type].faction === 'ct')) {
     const per = per1k(limit), n = (f) => army.filter((e) => e.models && f(e.type)).length;
     if (n((t) => t.endsWith('_cdg')) && !n((t) => ['ct_miaoying', 'ct_miaoying_h'].includes(t))) out.push('Catay: la Guardia Celestial del Dragón requiere a Miao Ying');
-    if (n((t) => t === 'ct_jade_cdg') > 1 || n((t) => t === 'ct_lancers_cdg') > 1) out.push('Catay: 0-1 Guerreros de Jade y 0-1 Lanceros de Jade como Guardia Celestial del Dragón');
+    if (n((t) => t.endsWith('_cdg')) > 1) out.push('Catay: 0-1 unidad de Guerreros de Jade o 0-1 de Lanceros de Jade como Guardia Celestial del Dragón (FAQ Cathay 1.5.2)');
     if (n((t) => ['ct_miaoying', 'ct_miaoying_h'].includes(t)) > 1) out.push('Catay: Miao Ying solo una vez (elige forma Humana o Dragón al desplegar)');
     for (const jt of ['ct_jade']) { // cathay_aj L1786-1791: 0-1 unidad por 1.000 pts puede ser Instruida, Tozuda o comprar un estandarte mágico (una sola unidad reúne las tres mejoras); alabardas y escudos son la misma entrada (Guerreros de Jade): se cuentan juntas
       const nu = army.filter((e) => e.models && (e.type === 'ct_jade' || e.type === 'ct_jade_spear') && ((e.opts || []).some((o) => o === 'dr' || o === 'st') || (e.std && e.banner && ITEMS[e.banner] && !ITEMS[e.banner].mundane))).length;
       if (nu > per) out.push(`Catay: Guerreros de Jade (alabardas y escudos): Instruidos, Tozudos y estandarte mágico son para 0-1 unidad por cada 1.000 pts (${nu})`); }
+    if (list === 'grand' || !list) { // v910 H5: lista actualizada de Gran Cathay (FAQ Cathay 1.5.2, web_v910.txt W10-CATHAY)
+      if (n((t) => ['ct_shugengan', 'ct_gatemaster', 'ct_gatemaster_horse', 'ct_magistrate', 'ct_magistrate_lantern', 'ct_supreme', 'ct_supreme_horse'].includes(t)) > per) out.push('Catay: 0-1 Señor Shugengan, Maestro de la Puerta, Magistrado Señor (o Astromante Supremo) por cada 1.000 pts');
+      if (n((t) => ['ct_cannon', 'ct_rockets', 'ct_cannon_ogre', 'ct_rockets_ogre', 'ct_cannon_ogre_gp', 'ct_rockets_ogre_gp'].includes(t)) > 2 * per) out.push(`Catay: máximo ${2 * per} máquinas de guerra (Cañones y Baterías de Cohetes, 0-2 por 1.000 pts)`);
+    } else {
     if (n((t) => ['ct_shugengan', 'ct_magistrate', 'ct_magistrate_lantern'].includes(t)) > per) out.push('Catay: 0-1 Señor Shugengan o Magistrado Señor por cada 1.000 pts');
     if (n((t) => ['ct_cannon', 'ct_rockets', 'ct_cannon_ogre', 'ct_rockets_ogre', 'ct_cannon_ogre_gp', 'ct_rockets_ogre_gp'].includes(t)) > 3 * per) out.push(`Catay: máximo ${3 * per} máquinas de guerra (Cañones y Baterías de Cohetes)`);
+    }
   }
   if (army.some((e) => e.models && UNITS[e.type].faction === 'cd')) {
     const per = per1k(limit), n = (f) => army.filter((e) => e.models && f(e.type)).length;
@@ -5276,8 +5452,8 @@ export function armyIssues(army, limit, comp = 'open', list = 'grand', xo = null
     if (n((t) => t === 'dm_prince') > per) out.push('Demonios: 0-1 Príncipe Demonio por cada 1.000 pts');
     if (n((t) => t === 'dm_skullcannon') > per) out.push('Demonios: 0-1 Cañón de Calaveras por cada 1.000 pts');
     const GOD = { k: /^dm_(herald_khorne|bloodletters|fleshhounds|bloodcrushers|skullcannon)/, n: /^dm_(herald_nurgle|plaguebearers|nurglings|beast|plaguedrones)/, s: /^dm_(herald_slaanesh|daemonettes|seekers|seekerchariot|fiends|hellflayer)/, t: /^dm_(herald_tzeentch|pinkhorrors|bluehorrors|brimstone|flamers|screamers|burning)/ };
-    for (const g in GOD) { const hs = n((t) => GOD[g].test(t) && /herald/.test(t)), us = n((t) => GOD[g].test(t) && !/herald/.test(t)); if (hs > us) out.push('Demonios: 0-1 Heraldo por unidad con la misma Alineación Demoníaca'); }
-    { const loci = army.filter((e) => e.models && (e.opts || []).includes('locus')); if (loci.length > 1) out.push('Demonios: solo un Heraldo puede ser el Foco Demoníaco'); if (loci.some((e) => !e.std)) out.push('Demonios: el Foco Demoníaco ha de ser Portaestandarte de Batalla'); const seen = {}; for (const e of army) if (e.models && UNITS[e.type].faction === 'dm') for (const k of [...(e.items || []), e.std ? e.banner : null].filter(Boolean)) { const it = ITEMS[k]; if (it && it.fac === 'dm' && !it.star) { if (seen[k]) out.push(`Demonios: ${it.name} solo puede elegirse una vez por ejército`); seen[k] = 1; } } }
+    const AGK = { k: 'kh', n: 'nu', s: 'sl', t: 'tz' }; /* v891 C2 DD-011: Furias y Moledor de Almas cuentan como unidad de la Alineación elegida */ for (const g in GOD) { const hs = n((t) => GOD[g].test(t) && /herald/.test(t)), us = n((t) => GOD[g].test(t) && !/herald/.test(t)) + army.filter((e) => e.models && (e.type === 'dm_furies' || e.type === 'dm_soulgrinder') && (e.opts || []).includes(AGK[g])).length; if (hs > us) out.push('Demonios: 0-1 Heraldo por unidad con la misma Alineación Demoníaca'); }
+    { const loci = army.filter((e) => e.models && (e.opts || []).includes('locus')); if (loci.length > 1) out.push('Demonios: solo un Heraldo puede ser el Foco Demoníaco'); if (loci.some((e) => !e.std)) out.push('Demonios: el Foco Demoníaco ha de ser Portaestandarte de Batalla'); const seen = {}; for (const e of army) if (e.models && UNITS[e.type].faction === 'dm') for (const k of [...(e.items || []), ...champItemsOf(e.opts), e.std ? e.banner : null].filter(Boolean)) { const it = ITEMS[k]; if (it && it.fac === 'dm' && !it.star) { if (seen[k]) out.push(`Demonios: ${it.name} solo puede elegirse una vez por ejército`); seen[k] = 1; } } }
   }
   if (army.some((e) => e.models && UNITS[e.type].faction === 'vc')) {
     const per = per1k(limit), n = (f) => army.filter((e) => e.models && f(e.type)).length;
@@ -5309,6 +5485,7 @@ export function armyIssues(army, limit, comp = 'open', list = 'grand', xo = null
   if (army.some((e) => e.models && UNITS[e.type].faction === 'sk')) {
     const per = per1k(limit), n = (f) => army.filter((e) => e.models && f(e.type)).length;
     if (n((t) => t === 'sk_warlord' || /^sk_greyseer/.test(t)) > per) out.push('Skaven: 0-1 Señor de la Guerra o Vidente Gris por cada 1.000 pts');
+    for (const e of army) if (e.models && e.std && UNITS[e.type].cat === 'char' && e.type !== 'sk_chieftain') out.push(`${UNITS[e.type].name}: solo un Jefe Skaven puede ser Portaestandarte de Batalla`); // v896 C4 (leg_skaven.txt:88-90)
     if (n((t) => t === 'sk_engineer' || t === 'sk_assassin' || /^sk_plaguepriest/.test(t)) > per) out.push('Skaven: 0-1 Ingeniero Brujo, Maestro Asesino o Sacerdote de la Plaga por cada 1.000 pts');
     const eng = n((t) => t === 'sk_engineer'), pri = n((t) => /^sk_plaguepriest/.test(t));
     if (n((t) => t === 'sk_stormvermin') > per) out.push('Skaven: 0-1 unidad de Vermin de Élite por cada 1.000 pts');
@@ -5395,7 +5572,7 @@ export function armyIssues(army, limit, comp = 'open', list = 'grand', xo = null
   if (own('woc') && army.some((e) => e.models && UNITS[e.type].faction === 'woc')) {
     const per = per1k(limit), n = (f) => army.filter((e) => e.models && f(e.type)).length;
     if (!INF[list] && n((t) => ['woc_lord', 'woc_lord_steed', 'woc_lord_manticore', 'woc_lord_dragon', 'woc_lord_chariot', 'woc_dprince', 'woc_lord_daemon'].includes(t)) > 1) out.push('Guerreros del Caos: 0-1 Señor del Caos o Príncipe Demonio');
-    if (!INF[list] && n((t) => ['woc_exalted', 'woc_sorc_lord', 'woc_sorc_manticore', 'woc_exalted_manticore', 'woc_exalted_dragon', 'woc_exalted_daemon', 'woc_sorc_daemon'].includes(t)) > per) out.push('Guerreros del Caos: 0-1 Campeón Exaltado o Señor Hechicero por cada 1.000 pts');
+    if (!INF[list] && n((t) => ['woc_exalted', 'woc_sorc_lord', 'woc_sorc_manticore', 'woc_exalted_manticore', 'woc_exalted_dragon', 'woc_exalted_daemon', 'woc_sorc_daemon', 'woc_exalted_steed', 'woc_sorc_steed'].includes(t)) > per) out.push('Guerreros del Caos: 0-1 Campeón Exaltado o Señor Hechicero por cada 1.000 pts');
     if (n((t) => t === 'woc_chosen') > 1) out.push('Guerreros del Caos: 0-1 unidad de Elegidos');
     if (n((t) => t === 'woc_chosen_knights') > 1) out.push('Guerreros del Caos: 0-1 unidad de Caballeros Elegidos');
   }
@@ -5435,6 +5612,8 @@ export function armyIssues(army, limit, comp = 'open', list = 'grand', xo = null
   if (army.filter((e) => e.models && /^woc_warpfire/.test(e.type)).length > 1) out.push('Dragón Warpfire: 0-1 por ejército');
   if (army.filter((e) => e.models && e.type === 'war_wagon').length > per1k(limit)) out.push('Carro de Guerra: 0-1 por cada 1.000 pts');
   if (army.filter((e) => e.models && /^bm_preyton/.test(e.type)).length > per1k(limit)) out.push('Preyton: 0-1 por cada 1.000 pts');
+  for (const e of army) if (e.models && e.std && UNITS[e.type].cat === 'char' && UNITS[e.type].faction === 'bret' && !/^br_paladin/.test(e.type)) out.push(`${UNITS[e.type].name}: solo un Paladín puede ser Portaestandarte de Batalla`); // v897 C5 (aj_bretonnia.txt:822-826, 1004-1008)
+  for (const e of army) if (e.models && e.std && UNITS[e.type].cat === 'char' && /^bm_/.test(e.type) && !(list === 'blood' ? /^bm_(gorebull|wargor)$/ : /^bm_wargor$/).test(e.type)) out.push(`${UNITS[e.type].name}: ${list === 'blood' ? 'solo un Gorebull o un Wargor' : 'solo un Wargor'} puede ser Portaestandarte de Batalla`); // v897 C5 (aj_beasts2.txt:735-738, 890-892)
   { const seen = {}; for (const e of army) if (e.models && UNITS[e.type].unique) { if (seen[e.type]) out.push(`${UNITS[e.type].name}: personaje único (solo uno por ejército)`); seen[e.type] = 1; } }
   return out;
 }
@@ -5483,7 +5662,7 @@ if (UNITS.dm_prince) {
   ];
 }
 // Demonio de Hierro: Rompecráneos (+10): sustituye la Cañonada; Impactos 2D6+2 y Perforante (1)
-if (UNITS.cd_ironDaemon) UNITS.cd_ironDaemon.opts = [{ id: 'sk', label: 'Rompecráneos (en vez de Cañonada de vapor)', cost: 10, patch: { set: { impact: { n: '2D6+2', S: 8, ap: 2, ab: 1 }, ranged: null } } }];
+if (UNITS.cd_ironDaemon) UNITS.cd_ironDaemon.opts = [{ id: 'sk', label: 'Rompecráneos (en vez de Cañonada de vapor)', cost: 10, patch: { set: { impact: { n: '2D6+2', S: 8, ap: 0, ab: 1 }, ranged: null } } }]; // C1 (leg_chaosdwarfs.txt:489-490): solo cambia a Impactos (2D6+2) y gana Perforante (1); sin FP −2 (ese es de las Pisadas)
 // Guardia Infernal / Juramentados (libro Legacy de Enanos del Caos): opciones
 {
   const FG = { melee: { sb: 1, ap: 1, ab: 1, twoHands: true, fg: true }, ranged: { range: 18, s: 4, ap: 1, shots: 1, ab: 1 } };
@@ -5493,8 +5672,8 @@ if (UNITS.cd_ironDaemon) UNITS.cd_ironDaemon.opts = [{ id: 'sk', label: 'Rompecr
     { id: 'fg', label: 'Fireglaives', cost: 4, group: 'w', patch: FG },
     { id: 'hb', label: 'Trabucos de granizo', cost: 5, group: 'w', patch: { ranged: HB } },
     { id: 'sh', label: 'Escudos', cost: 1, patch: SH },
-    { id: 'dr', label: 'Disciplinados (Drilled)', cost: 1, per1000: true, patch: { addSr: ['drilled'] } },
-    { id: 'bs', label: 'Armadura de Escudo Negro', cost: 1, per1000: true, patch: { addSr: ['blackshard'] } },
+    { id: 'dr', label: 'Disciplinados (Drilled; 0-1 unidad por 1.000 pts, compartido con Escudo Negro)', cost: 1, per1000: true, lg: 'Guardia Infernal: Disciplinados / Armadura de Escudo Negro', patch: { addSr: ['drilled'] } }, // C1 (leg_chaosdwarfs.txt:287-289): un único «0-1 unidad por 1.000 pts» para ambas mejoras
+    { id: 'bs', label: 'Armadura de Escudo Negro (0-1 unidad por 1.000 pts, compartido con Disciplinados)', cost: 1, per1000: true, lg: 'Guardia Infernal: Disciplinados / Armadura de Escudo Negro', patch: { addSr: ['blackshard'] } },
   ];
   if (UNITS.cd_ironsworn) UNITS.cd_ironsworn.opts = [
     { id: 'gw', label: 'Armas a dos manos', cost: 2, group: 'w', patch: { melee: GWP } },
@@ -5559,6 +5738,9 @@ for (const [k, x] of Object.entries(FLYX)) if (UNITS[k]) { UNITS[k].gM = UNITS[k
 // Movimiento terrestre (M del perfil de la montura/criatura) de voladores cuyo M guardado es el de Vuelo (FAQ Core p.170: al luchar aterrizan y usan su M); fuentes: FoF (Pegaso 8, Grifo 6, Hipogrifo 7), Core/AJ (Águila Gigante 2, Halcón de Guerra 2, Wyvern 4, Mantícora 6, Dragones 6, Quimera 6, Necroesfinge 6, Jabberslythe 6, Cocatriz 4, Terradón 2, Girocóptero 1)
 let GM_FIX = { empire_general_peg: 8, empire_captain_peg: 8, empire_lord_peg: 8, emp_general_griffon: 6, we_warhawks: 2, we_warhawks_sk: 2, we_captain_hawk: 2, we_lord_eagle: 2, we_eagle: 2, he_eagle: 2, he_noble_eagle: 2, he_mage_eagle: 2, he_garrison_eagle: 2, orc_warboss_wyvern: 4, he_prince_griffon: 6, he_noble_griffon: 6, he_garrison_griffon: 6, he_prince_moon: 6, he_prince_star: 6, he_archmage_star: 6, he_prince_sun: 6, he_noble_sun: 6, he_archmage_moon: 6, he_dragonmage: 6, he_flamespyre: 2, he_frostheart: 2, woc_lord_manticore: 6, woc_sorc_manticore: 6, woc_exalted_manticore: 6, woc_lord_dragon: 6, woc_exalted_dragon: 6, woc_chimera: 6, tk_necrosphinx: 6, bm_jabberslythe: 6, bm_cockatrice: 4, dw_gyrobomber: 1, dw_gyro: 1, lm_skchief_terra: 2, lm_terradons: 2, /* v840: Swiftfeather Roc M 2 (fof.txt:6808-6811); Rot Fly M 1 (leg_daemons.txt:455-458); Screamer M 1 (leg_daemons.txt:901-905); Spirit Horde M 6 (leg_vampires.txt:737-745, 693-700); Spectral Steed M 8 (leg_vampires.txt:660-662) */ he_skycutter: 2, he_skycutter_bt: 2, he_skycutter_amb: 2, he_skycutter_bt_amb: 2, he_garrison_skycutter: 2, he_garrison_skycutter_amb: 2, dm_plaguedrones: 1, dm_burningchariot: 1, dm_burning: 1, vc_mortis: 6, vc_necro_mortis: 6, vc_acolyte_mortis: 6, vc_count_coven: 6, vc_thrall_coven: 6, vc_hexwraith: 8 };
 for (const [k, x] of Object.entries(GM_FIX)) if (UNITS[k] && UNITS[k].gM == null) UNITS[k].gM = x;
+for (const k of ['lm_skchief_ripper', 'lm_ripperdactyls']) if (UNITS[k]) UNITS[k].gM = 2; // v893 (C3): el Ripperdáctilo tiene M 2 en tierra y Volar (9) (leg_lizardmen.txt:225, 475); FLYX guardaba el M 10 antiguo como M terrestre
+// v893 (C3): los personajes Ogro a pie y con Caldero son «Infantería monstruosa (personaje)»: Fuerza de Unidad 3 por modelo (Core, tabla de tipos de tropa) y no son carros (el Caldero no hace del Carnicero un carro pesado: sin Pesadez ni FP −2 en los Impactos); leg_ogres.txt:101, 138, 179, 218
+for (const k of ['ok_tyrant', 'ok_bruiser', 'ok_hunter', 'ok_butcher', 'ok_slaughtermaster', 'ok_firebelly', 'ok_butcher_cauldron', 'ok_slaughter_cauldron']) if (UNITS[k]) { UNITS[k].us = 3; if (UNITS[k].tt === 'heavyChar') { UNITS[k].tt = 'char'; UNITS[k].minRank = 99; UNITS[k].maxRank = 0; } }
 // Orden abierto (libro): Perros de Guerra del Caos, Arqueros Esqueleto y Jinetes Arqueros Esqueleto lo tienen entre sus reglas especiales
 for (const k of ['woc_hounds', 'bm_hounds', 'tk_archers', 'tk_horse_archers', 'tk_horse_archers_mo']) if (UNITS[k] && !UNITS[k].sr.includes('openOrder')) UNITS[k].sr = [...UNITS[k].sr, 'openOrder'];
 FIG_ALIAS.woc_galrauch = 'woc_lord_dragon';
@@ -5856,7 +6038,7 @@ for (const [base, id, comp, nm] of [['black_bigboss', 'cd_blackboss', 'char', 'J
 // Unidades regimentales y destacamentos (libros: Imperio, Enanos, Altos Elfos, Reyes Funerarios, Gran Catay, Enanos del Caos)
 {
   const R = ['state_troops', 'state_vets', 'handgunners', 'crossbowmen', 'greatswords', 'dw_ironbreakers', 'he_spearmen', 'tk_warriors', 'tk_warriors_sp', 'tk_guard', 'ct_jade', 'ct_jade_spear', 'cd_guard', 'cd_ironsworn'];
-  const Dt = ['state_troops', 'state_vets', 'handgunners', 'crossbowmen', 'free_company', 'emp_archers', 'dw_irondrakes', 'he_archers', 'he_seaguard', 'tk_archers', 'ct_jade', 'ct_jade_spear', 'cd_ironsworn'];
+  const Dt = ['state_troops', 'state_vets', 'handgunners', 'crossbowmen', 'free_company', 'emp_archers', 'dw_irondrakes', 'he_archers', 'he_seaguard', 'tk_archers', 'ct_jade', 'ct_jade_spear'];  // C1 (leg_chaosdwarfs.txt:252-253): los Juramentados Infernales NO tienen Destacamento
   for (const [id, d] of Object.entries(UNITS)) {
     if (d.cat === 'char' || d.cat === 'mach') continue;
     const base = [...R, ...Dt].find((b) => id === b || id.startsWith(b + '_'));
@@ -5869,7 +6051,7 @@ for (const [base, id, comp, nm] of [['black_bigboss', 'cd_blackboss', 'char', 'J
 for (const f of Object.keys(ARMIES)) ARMIES[f] = [...new Set(ARMIES[f])].filter((id) => !UNITS[id]?.legacy);
 
 // Correcciones v512: el Ataque de un personaje montado incluye los ataques de la montura (A = jinete + mountAtk.a); estas variantes lo tenían sin sumar.
-let A_MOUNT_FIX = {"we_lord_stag": 6, "we_captain_stag": 5, "br_duke_hippo": 9, "br_baron_pegasus": 7, "he_stormweaver_uni": 4, "de_dreadlord_steed": 5, "de_dreadlord_cold": 5, "de_dreadlord_dragon": 10, "de_master_steed": 4, "de_master_cold": 4, "de_supreme_cold": 3, "lm_oldblood_cold": 7, "lm_scar_cold": 6, "lm_skchief_ripper": 5, "lm_skchief_steg": 6, "vc_count_nightmare": 5, "vc_count_dragon": 9, "vc_count_terror": 8, "vc_count_coven": 8, "vc_thrall_nightmare": 4, "vc_wightking_steed": 4, "vc_wightlord_steed": 3, "vc_knightshrouds_steed": 4, "dm_herald_khorne_jug": 5, "dm_herald_slaanesh_steed": 4, "dm_herald_tzeentch_disc": 5, "ok_hunter_stone": 8, "ok_hunter_thunder": 7, "cd_khan_wolf": 4, "ct_gatekeeper_horse": 3, "ct_gatemaster_horse": 4, "de_dreadlord_manticore": 8, "de_sorceress_pegasus": 4, "de_supreme_pegasus": 5, "de_beastmaster_manticore": 7, "orc_bigboss_boar": 4, "black_warboss_boar": 5, "black_bigboss_boar": 4, "orc_weirdboy_boar": 2, "orc_weirdnob_boar": 3, "gob_warboss_wolf": 5, "gob_warboss_wolf_amb": 5, "gob_bigboss_wolf": 4, "gob_bigboss_wolf_amb": 4, "gob_oddnob_wolf": 3, "gob_oddnob_wolf_amb": 3, "gob_oddgit_wolf": 2, "gob_oddgit_wolf_amb": 2, "lm_oldblood_carno": 9, "lm_scar_carno": 8, "cd_prophet_bale": 6, "br_duke_peg": 7, "br_duke_rpeg": 8, "br_baron_peg": 6, "br_baron_hippo": 8, "br_paladin_peg": 5, "br_paladin_rpeg": 6, "dm_herald_slaanesh_steed_w1": 4, "dm_herald_slaanesh_steed_w2": 4};
+let A_MOUNT_FIX = {"we_lord_stag": 6, "we_captain_stag": 5, "br_duke_hippo": 9, "br_baron_pegasus": 7, "he_stormweaver_uni": 4, "de_dreadlord_steed": 5, "de_dreadlord_cold": 5, "de_dreadlord_dragon": 10, "de_master_steed": 4, "de_master_cold": 4, "de_supreme_cold": 3, "lm_oldblood_cold": 7, "lm_scar_cold": 6, "lm_skchief_ripper": 5, "lm_skchief_steg": 6, "vc_count_nightmare": 5, "vc_count_dragon": 9, "vc_count_terror": 8, "vc_count_coven": 8, "vc_thrall_nightmare": 4, "vc_wightking_steed": 4, "vc_wightlord_steed": 3, "vc_knightshrouds_steed": 4, "dm_herald_khorne_jug": 5, "dm_herald_slaanesh_steed": 4, "dm_herald_tzeentch_disc": 5, "ok_hunter_stone": 8, "ok_hunter_thunder": 7, "cd_khan_wolf": 4, "ct_gatekeeper_horse": 3, "ct_gatemaster_horse": 4, "de_dreadlord_manticore": 8, "de_sorceress_pegasus": 4, "de_supreme_pegasus": 5, "de_beastmaster_manticore": 7, "orc_bigboss_boar": 4, "black_warboss_boar": 5, "black_bigboss_boar": 4, "orc_weirdboy_boar": 2, "orc_weirdnob_boar": 3, "gob_warboss_wolf": 5, "gob_warboss_wolf_amb": 5, "gob_bigboss_wolf": 4, "gob_bigboss_wolf_amb": 4, "gob_oddnob_wolf": 3, "gob_oddnob_wolf_amb": 3, "gob_oddgit_wolf": 2, "gob_oddgit_wolf_amb": 2, "lm_oldblood_carno": 9, "lm_scar_carno": 8, "cd_prophet_bale": 6, "br_duke_peg": 7, "br_duke_rpeg": 8, "br_baron_peg": 6, "br_baron_hippo": 8, "br_paladin_peg": 5, "br_paladin_rpeg": 6, "dm_herald_slaanesh_steed_w1": 4, "dm_herald_slaanesh_steed_w2": 4, "empire_general_h": 4, "orc_warboss_boar": 5, "we_lord_h": 5, "gob_warboss_spider": 7, "gob_bigboss_spider": 6, "woc_chieftain_horse": 4, "br_sergeant_mtd": 3}; // v871: recuento ciego, Ataques del jinete + los de la montura (fof.txt:1799 General A3 + Warhorse A1; rh.txt:401 Orc Warboss A4 + Boar A1; rh.txt:493/755 Goblin Warboss A4 + Gigantic Spider A3)
 for (const [k, a] of Object.entries(A_MOUNT_FIX)) if (UNITS[k]) UNITS[k].A = a;
 if (UNITS.de_dreadlord_dragon) { UNITS.de_dreadlord_dragon.T = 6; UNITS.de_dreadlord_dragon.W = 9; } // Dragón Negro: +3 R y +6 H (Legends Elfos Oscuros p.18)
 // v513: personajes en carro (Core p.205: personaje, tripulación y bestias atacan cada uno con su perfil → A total = suma). Legends Elfos Oscuros pp.15-16.
@@ -5973,7 +6155,7 @@ for (const k of ['cd_khan', 'cd_khan_wolf']) {
     { id: 'sb', label: 'Arco corto en vez de armas arrojadizas', cost: 2, group: 'r', patch: { ranged: W.shortbow } },
     { id: 'ahw', label: 'Arma de mano adicional', cost: 3, group: 'w', patch: { melee: { extra: 1 } } },
     { id: 'gw', label: 'Arma a dos manos', cost: 4, group: 'w', patch: { melee: { sb: 2, ap: 2, ab: 1, twoHands: true, last: true } } },
-    ...(mounted ? [{ id: 'ln', label: 'Lanza de caballería', cost: 2, group: 'w', patch: { set: { lance: true } } }] : []),
+    ...(mounted ? [{ id: 'ln', label: 'Lanza de caballería', cost: 2, group: 'w', patch: { set: { spear: true, lance: false } } }] : []), // C1 (leg_chaosdwarfs.txt:205): «Cavalry spear» (lanza de caballería: +1 F y FP −1 al cargar), no la Lanza de justa
     { id: 'sh', label: 'Escudo', cost: 2, patch: { avOpt: { shield: 1 } } },
     { id: 'la', label: 'Armadura ligera', cost: 3, patch: { arm: 'light' } },
   ];
@@ -5985,7 +6167,7 @@ UNITS.emp_harbinger.opts = [
 ];
 // v530: Ingeniero Enano (FoF): pistola +6 / par de pistolas +10 / arcabuz +8 (el motor solo admite un arma de disparo: se ofrecen como excluyentes); arma a dos manos +4
 UNITS.dw_engineer.opts = [
-  { id: 'ps', label: 'Pistola', cost: 6, group: 'p', patch: { rangedPri: { range: 12, s: 4, ap: 1, shots: 1, ab: 0, ms: true, sr: ['quickShot'] } } },
+  { id: 'ps', label: 'Pistola', cost: 6, group: 'p', patch: { rangedPri: { range: 12, s: 4, ap: 1, shots: 1, ab: 1, sr: ['quickShot'] } } },
   { id: 'bp', label: 'Par de pistolas', cost: 10, group: 'p', patch: { rangedPri: W.pistols } },
   { id: 'hg', label: 'Arcabuz (puede sumarse a la pistola: se elige un arma por fase de disparo)', cost: 8, patch: { rangedAdd: W.handgun } },
   { id: 'gw', label: 'Arma a dos manos', cost: 4, group: 'w', patch: { melee: { sb: 2, ap: 2, ab: 1, twoHands: true, last: true } } },
@@ -6031,8 +6213,10 @@ for (const k of ['ok_hunter_stone', 'ok_hunter_thunder']) if (UNITS[k]) UNITS[k]
 // v539: Cañón de Hierro (Ironblaster) y Lanzachatarra (Scraplauncher) ogros según el libro: carros pesados (Armadura 4+) con dotación y rinox, no máquinas de guerra.
 // Aproximación declarada: el motor usa una sola HA/F para los ataques de la dotación (Gnoblars HA2 F2; aquí se usa la del grupo mayoritario) y el rinox con F5 y Penetración 2.
 Object.assign(UNITS.ok_ironblaster, {
-  cat: 'cav', tt: 'heavyChar', M: 6, WS: 3, BS: 3, S: 4, T: 6, W: 5, I: 3, A: 7, Ld: 7, arm: 'none', Sv: 4, baseW: 60, baseD: 100,
-  impact: { n: 'D6+1', S: 5, ap: 0 }, mountAtk: { a: 3, S: 5, ap: 0, ab: 2 },
+  cat: 'cav', tt: 'heavyChar', M: 6, WS: 3, BS: 3, S: 4, T: 6, W: 5, I: 2, A: 7, Ld: 7, arm: 'none', Sv: 4, baseW: 60, baseD: 100,
+  // v894 C3b (leg_ogres.txt:518-532): cada miembro de la dotación con su perfil — Rinoceronte HA3 F5 I2 A3 Perforante (2); Cañonero HA3 F4 I2 A3; Gnoblar HA2 F2 I3 A1 (antes: 4 ataques de F4 HA3 con I3, aproximación declarada)
+  impact: { n: 'D6+1', S: 5, ap: 0 }, mountAtk: { a: 3, S: 5, ap: 0, ab: 2, ws: 3, i: 2 },
+  slots: [{ apA: 0, abX: 2, nsf: true, n: 3, ws: 3, S: 5, I: 2 }, { apA: 0, abX: 0, nsf: true, crew: true, n: 1, ws: 2, S: 2, I: 3 }, { n: 'rest' }],
   ranged: { range: 36, s: 10, ap: 3, shots: 1, ab: 2, dmg: 'D3+1', cannon: true, cumbersome: true, ogreMis: true },
   ranged2: { range: 8, s: 4, ap: 1, shots: 1, ab: 0, breath: true, ogreMis: true },
   sr: ['chariot', 'closeOrder', 'fear', 'firstCharge', 'impact', 'large'],
@@ -6088,7 +6272,6 @@ UNITS.ok_gorgers.opts = [{ id: 'sc', label: 'Exploradores', cost: 3, patch: { ad
   // Pistolas ogras: Disparos múltiples (2); el par añade el ataque extra de combate (también Devoradores)
   const PB = { range: 24, s: 4, ap: 1, shots: 2, ab: 1, ms: true, sr: ['quickShot'] };
   for (const k of ['ok_tyrant', 'ok_bruiser']) for (const o of UNITS[k].opts) if (o.id === 'pb') o.patch = { ranged: { ...PB }, melee: { extra: 1 } };
-  for (const o of UNITS.ok_maneaters.opts) if (o.id === 'bp') { o.patch = { ranged: { ...PB }, melee: { extra: 1 } }; o.group = 'p'; }
   // Devoradores: Tropa variopinta, 0-2 reglas gratuitas, vigía gnoblar; Ogros / Panzahierro: vigía gnoblar
   UNITS.ok_maneaters.sr = [...new Set([...UNITS.ok_maneaters.sr, 'motley'])];
   const LO = { id: 'lo', label: 'Gnoblar vigía en el estandarte', cost: 5, per: 'unit', patch: { addSr: ['lookOut'] } };
@@ -6106,10 +6289,10 @@ UNITS.ok_gorgers.opts = [{ id: 'sc', label: 'Exploradores', cost: 3, patch: { ad
   // Gigante: Iniciativa 2
   UNITS.ok_giants.I = 2;
   // Gorger: criatura monstruosa, unidad de 1
-  Object.assign(UNITS.ok_gorgers, { tt: 'monCreature', min: 1, max: 1, files: 1 });
+  Object.assign(UNITS.ok_gorgers, { tt: 'monCreature', min: 1, max: 1, files: 1, us: UNITS.ok_gorgers.W, minRank: 99, maxRank: 0 });
   // Gran Nombre / objetos: restricciones y efectos
   Object.assign(ITEMS.bn_mawseeker, { infOnly: true }); Object.assign(ITEMS.bn_mountaineater, { infOnly: true }); Object.assign(ITEMS.bn_longstrider, { infOnly: true });
-  Object.assign(ITEMS.bn_giantbreaker, { alwaysDuel: true, noFleeCh: true }); Object.assign(ITEMS.bn_kineater, { cmdr: true });
+  Object.assign(ITEMS.bn_giantbreaker, { mustAccept: true, noFleeCh: true }); Object.assign(ITEMS.bn_kineater, { cmdr: true, genOnly: true }); for (const k of Object.keys(ITEMS)) if (/^bn_(mawseeker|mountaineater|giantbreaker|kineater|longstrider|beastkiller|deathcheater)$/.test(k)) ITEMS[k].bigName = true; // v894 C3b: los Grandes Nombres son una opción propia (leg_ogres.txt:116,152,192; «a single Big Name»), no objetos mágicos; Giantbreaker: solo «cannot refuse a challenge» (mustAccept), no está obligado a lanzar retos; Kineater: solo el General del ejército
   Object.assign(ITEMS.okl_bloodc, { onlyT: ['ok_butcher', 'ok_butcher_cauldron', 'ok_slaughtermaster', 'ok_slaughter_cauldron'] });
   Object.assign(ITEMS.okl_bull, { bullStd: true });
 }
@@ -6159,7 +6342,7 @@ ARMIES.de.push('de_coldchariot');
 
 // v563 Enanos del Caos: Soplones Furtivos (Sneaky Gits, Especial)
 UNITS.cd_sneakygits = u({ id: 'cd_sneakygits', faction: 'cd', name: 'Soplones Furtivos', tt: 'regInf', comp: 'special', ppm: 6, min: 10, max: 99, files: 5,
-  M: 4, W: 1, WS: 4, BS: 4, S: 3, T: 3, I: 4, A: 1, Ld: 5, arm: 'none', melee: { extra: 1 }, ranged: { range: 9, s: 3, ap: 0, shots: 2, ab: 0, ms: true, sr: ['quickShot'] },
+  M: 4, W: 1, WS: 4, BS: 4, S: 3, T: 3, I: 4, A: 1, Ld: 5, arm: 'none', melee: { extra: 1 }, ranged: { range: 9, s: 3, ap: 0, shots: 2, ab: 0, ms: true, sr: ['moveShoot', 'quickShot'] },
   sr: ['ambush', 'backstab', 'evasive', 'levies', 'mtCover', 'skirmish'], baseW: 25, baseD: 25,
   blurb: 'Hobgoblins sigilosos (Emboscadores, Puñalada trasera, Evasivos, Levas, Moverse a cubierto, Escaramuzadores): dos armas de mano y armas arrojadizas.' });
 UNITS.cd_sneakygits.opts = [{ id: 'la', label: 'Armadura ligera', cost: 1, patch: { arm: 'light' } }];
@@ -6174,14 +6357,18 @@ FIG_ALIAS.cd_sneakygits = 'cd_hobgoblins';
     { id: 'la', label: 'Armadura ligera', cost: 1, patch: { arm: 'light' } }];
   delete UNITS.cd_wolfriders.ranged;
   UNITS.cd_wolfriders.avOpt = { shield: 1 };
+  UNITS.cd_wolfriders.champBS = true; UNITS.cd_wolfriders.bnMax = 0; // C1 (leg_chaosdwarfs.txt:358, 372-375): el Jefe tiene HP 4; sin estandarte mágico
+  UNITS.cd_hobgoblins.champLd = 5; UNITS.cd_hobgoblins.bnMax = 0; // C1 (:317, 327-330): el Jefe tiene Ld 5; sin estandarte mágico
+  UNITS.cd_kdaai.champLd = 8; // C1 (:299): el Quemahombres tiene Ld 8
   UNITS.cd_wolfriders.opts = [{ id: 'cs', label: 'Lanzas de caballería', cost: 0, patch: { set: { spear: true } } },
     { id: 'sb', label: 'Arcos cortos', cost: 1, patch: { ranged: SB } },
-    { id: 'ff', label: 'Huida fingida (0-1 por 1.000 pts)', cost: 2, per1000: true, patch: { addSr: ['feigned'] } },
-    { id: 'rm', label: 'Movimiento de reserva (0-1 por 1.000 pts)', cost: 1, per1000: true, patch: { addSr: ['reserveMove'] } }];
+    { id: 'ff', label: 'Huida fingida (0-1 unidad por 1.000 pts, compartido con Movimiento de reserva)', cost: 2, per1000: true, lg: 'Jinetes de Lobo Hobgoblin: Huida fingida / Movimiento de reserva', patch: { addSr: ['feigned'] } }, // C1 (:376-378): un único «0-1 unit per 1,000 points» para ambas reglas
+    { id: 'rm', label: 'Movimiento de reserva (0-1 unidad por 1.000 pts, compartido con Huida fingida)', cost: 1, per1000: true, lg: 'Jinetes de Lobo Hobgoblin: Huida fingida / Movimiento de reserva', patch: { addSr: ['reserveMove'] } }];
   UNITS.cd_render.opts = [{ id: 'gw', label: 'Armas a dos manos', cost: 4, group: 'w', patch: { melee: GWP } },
     { id: 'sh', label: 'Escudos', cost: 3, group: 'w', patch: { avOpt: { shield: 1 } } }];
-  UNITS.cd_mortar.opts = [{ id: 'ol', label: 'Cargador ogro (+1 a la recarga lenta; la dotación gana +2 Heridas y +2 Ataques)', cost: 20, patch: { set: { ogreSlow: true, W: 6, A: 5 } } }, { id: 'sc', label: 'Carro de Vapor (remolcable por el Demonio de Hierro)', cost: 10, patch: { set: { steamCar: true } } }]; UNITS.cd_mortar_hb.opts = UNITS.cd_mortar.opts;
+  UNITS.cd_mortar.opts = [{ id: 'ol', label: 'Cargador ogro (+1 a la recarga lenta; la dotación gana +2 Heridas y +2 Ataques)', cost: 20, patch: { set: { ogreSlow: true, crewW: 5, A: 5, mountAtk: { a: 2, S: 4, ap: 0, ws: 3, i: 2 } } } } /* C1 (leg_chaosdwarfs.txt:608-609): el Cargador ogro da a la DOTACIÓN +2 H (H5) y +2 A, con HA3 F4 I2; antes subía la H de la máquina (W 6) y dejaba la dotación en H3, y los ataques extra iban con F3 */, { id: 'sc', label: 'Carro de Vapor (remolcable por el Demonio de Hierro)', cost: 10, patch: { set: { steamCar: true } } }]; UNITS.cd_mortar_hb.opts = UNITS.cd_mortar.opts;
 for (const k of ['cd_rocket', 'cd_magma']) if (UNITS[k]) UNITS[k].opts = [...(UNITS[k].opts || []), { id: 'sc', label: 'Carro de Vapor (remolcable por el Demonio de Hierro)', cost: 10, patch: { set: { steamCar: true } } }];
+for (const k of ['cd_rocket', 'cd_magma']) if (UNITS[k + '_hb']) UNITS[k + '_hb'].opts = UNITS[k].opts; // C1 (leg_chaosdwarfs.txt:581, 654-655): Ligado al infierno y Carro de Vapor son opciones independientes
   UNITS.cd_ironDaemon.opts = [...(UNITS.cd_ironDaemon.opts || []), { id: 'hb', label: 'Ligado al infierno', cost: 35, patch: { addSr: ['hellbound', 'terror', 'magical'], delSr: ['fear'] } }];
 }
 
@@ -6212,13 +6399,16 @@ for (const k of ['cd_rocket', 'cd_magma']) if (UNITS[k]) UNITS[k].opts = [...(UN
   { const u = UNITS.dm_herald_tzeentch; u.wizard = { ...u.wizard, level: 1 };
     u.ranged = { range: 18, s: 3, ap: 0, shots: 2, ab: 0, flaming: true, sr: ['quickShot'] }; // Llamas de Tzeentch
     addO('dm_herald_tzeentch', [wiz('dm_herald_tzeentch', 2, 30), wiz('dm_herald_tzeentch', 3, 60)]); }
+  // v892 C2b DDm (leg_daemons.txt:733,756-764,882-893): el Heraldo de Tzeentch conserva sus Llamas de Tzeentch sobre el Disco y el Carro de Tzeentch (equipo del Heraldo, no de la montura); la dotación Horror Azul del Carro Ardiente dispara Llamas de Tzeentch (3 modelos, HP3)
+  for (const k of ['dm_herald_tzeentch_disc', 'dm_herald_tzeentch_chariot']) if (UNITS[k]) UNITS[k].ranged = { ...UNITS.dm_herald_tzeentch.ranged };
+  if (UNITS.dm_burningchariot) UNITS.dm_burningchariot.crewRg = [{ ...UNITS.dm_herald_tzeentch.ranged, crew: 3, bs: 3 }];
   // Heraldo de Nurgle: no es mago de serie (nivel 1 +30, nivel 2 +60); Espada de la plaga (Perforación 1)
   { const u = UNITS.dm_herald_nurgle; const lo = u.wizard?.lore || 'battle'; delete u.wizard; u.melee = { ab: 1, noRegen: true };
     addO('dm_herald_nurgle', [...[1, 2].map((n) => ({ id: 'w' + n, label: 'Mago de nivel ' + n, cost: 30 * n, group: 'm', patch: { set: { wizard: { level: n, lore: lo } } } })),
       { id: 'dh', label: 'Cabezas de la muerte (12", F+1, FP −1, Mover y disparar, Heridas múltiples (D3))', cost: 10, group: 'dh', patch: { ranged: { range: 12, s: 6, ap: 1, shots: 1, ab: 0, dmg: 'D3', ms: true, sr: ['moveShoot'] } } }]); }
   // Hellblade (F−1, Golpe cortante) y Espada de la plaga (Perforación 1)
   UNITS.dm_plaguebearers.melee = { ...(UNITS.dm_plaguebearers.melee || {}), ab: 1, noRegen: true };
-  for (const k of ['dm_bloodletters', 'dm_herald_khorne', 'dm_herald_khorne_jug']) { addSrU(k, 'cleave'); UNITS[k].melee = { ap: 1, ...(UNITS[k].melee || {}) }; }
+  for (const k of ['dm_bloodletters', 'dm_herald_khorne', 'dm_herald_khorne_jug', 'dm_bloodcrushers', 'dm_herald_khorne_throne', 'dm_skullcannon']) { addSrU(k, 'cleave'); if (k !== 'dm_skullcannon') UNITS[k].melee = { ap: 1, ...(UNITS[k].melee || {}) }; } // v892 C2b DDm: Hellblade (F−1, Golpe cortante) también en los Sanguinarios de los Machacasangre, el Trono de Sangre (Heraldo y dotación) y la dotación del Cañón de Calaveras (leg_daemons.txt:213-214,246,291)
 }
 
 // v620 Demonios (leg_daemons): Foco Demoníaco, alineaciones opcionales, Dones/Iconos por alineación, Inestabilidad y salvación Demoníaca
@@ -6237,13 +6427,14 @@ for (const k of ['cd_rocket', 'cd_magma']) if (UNITS[k]) UNITS[k].opts = [...(UN
     const LT = LORES.dm_tzeentch ? [LORES.dm_tzeentch.sig, ...LORES.dm_tzeentch.pool] : undefined;
     UNITS.dm_flamers.ranged = { range: 18, s: 4, ap: 1, shots: 'D3', ms: true, ab: 0, flaming: true, sr: ['quickShot'] };
     UNITS.dm_flamers.lores = ['daemonology', 'dark', 'elementalism', 'illusion'];
+    Object.assign(UNITS.dm_flamers, { champBS: true, champNoA: true }); // v892 C2b DDm: el Pyroclasto y el Lanzallamas Exaltado tienen HP5 y el mismo A2 (sin +1 A de campeón) (leg_daemons.txt:815-816)
     UNITS.dm_flamers.opts = [...(UNITS.dm_flamers.opts || []),
-      { id: 'ex', label: 'Lanzallamas Exaltado (campeón mejorado; Mago nivel 1, Favor infernal (1))', cost: 40, per: 'unit', group: 'm', patch: { set: { wizard: { level: 1, lore: 'illusion' }, legacyLore: LT }, addSr: ['indom1'] } },
-      { id: 'ex2', label: 'Lanzallamas Exaltado nivel 2', cost: 70, per: 'unit', group: 'm', patch: { set: { wizard: { level: 2, lore: 'illusion' }, legacyLore: LT }, addSr: ['indom1'] } },
-      { id: 'ex3', label: 'Lanzallamas Exaltado nivel 3', cost: 100, per: 'unit', group: 'm', patch: { set: { wizard: { level: 3, lore: 'illusion' }, legacyLore: LT }, addSr: ['indom1'] } }];
+      { id: 'ex', needChamp: true, label: 'Lanzallamas Exaltado (campeón mejorado; Mago nivel 1, Favor infernal (1))', cost: 40, per: 'unit', group: 'm', patch: { set: { wizard: { level: 1, lore: 'illusion' }, legacyLore: LT, champWd: 3 }, addSr: ['indom1'] } },
+      { id: 'ex2', needChamp: true, label: 'Lanzallamas Exaltado nivel 2', cost: 70, per: 'unit', group: 'm', patch: { set: { wizard: { level: 2, lore: 'illusion' }, legacyLore: LT, champWd: 3 }, addSr: ['indom1'] } },
+      { id: 'ex3', needChamp: true, label: 'Lanzallamas Exaltado nivel 3', cost: 100, per: 'unit', group: 'm', patch: { set: { wizard: { level: 3, lore: 'illusion' }, legacyLore: LT, champWd: 3 }, addSr: ['indom1'] } }];
   }
   // Cola venenosa del Engendro de Slaanesh (un ataque por turno, golpea primero) y garras perforantes
-  if (UNITS.dm_fiends) { Object.assign(UNITS.dm_fiends, { melee: { ab: 2, ap: 1 }, mountAtk: { a: 1, S: 4, ap: 0, tail: true, tailAp: 0 } }); }
+  if (UNITS.dm_fiends) { Object.assign(UNITS.dm_fiends, { melee: { ab: 2, ap: 1, extra: 1 } /* v892 C2b DDm: garras perforantes: Ataques extra (1) (leg_daemons.txt:546,1457-1459) */, slots: [{ per: 1, poison: true, apA: 0, abX: 0, sf: true }, { n: 'rest' }] /* cola venenosa: 1 ataque por modelo, envenenado y Golpea primero (txt:540-542) */ }); delete UNITS.dm_fiends.mountAtk; }
   // Perforante/Veneno solo del corcel: Buscadores, Heraldo de Slaanesh en Corcel, Carro Buscador, Hellflayer, Heraldo en Carro Buscador
   const STEED = { n: 'rest', poison: true, abX: 1, apA: 0, S: 3 };
   if (UNITS.dm_seekers) Object.assign(UNITS.dm_seekers, { A: 2, melee: { ab: 2, ap: 1, extra: 1, twoHands: true }, slots: [{ per: 2 }, STEED] });
@@ -6252,7 +6443,7 @@ for (const k of ['cd_rocket', 'cd_magma']) if (UNITS[k]) UNITS[k].opts = [...(UN
   if (UNITS.dm_hellflayer) Object.assign(UNITS.dm_hellflayer, { baseW: 100, baseD: 60, melee: { ab: 2, ap: 1, extra: 3 }, slots: [{ n: 7 }, STEED] });
   if (UNITS.dm_herald_slaanesh_chariot) Object.assign(UNITS.dm_herald_slaanesh_chariot, { A: 7, slots: [{ n: 8 }, STEED] });
   // Aguijón venenoso de los Zánganos: uno de los ataques de la Mosca (F, FP −1, Perforante 1)
-  if (UNITS.dm_plaguedrones) UNITS.dm_plaguedrones.opts = UNITS.dm_plaguedrones.opts.map((o) => o.id === 'vs' ? { ...o, patch: { set: { mountAtk: { a: 3, S: 5, ap: 0, ab: 2, sting: true } } } } : o);
+  if (UNITS.dm_plaguedrones) /* v892 C2b: el Aguijón venenoso se añade al ataque de la Mosca sin sustituirlo (conserva HA e I propias; patch.mountAdd en dm_plaguedrones.opts) */
   // Palanquín de Nurgle: el Heraldo no es mago de serie (nivel 1 +30, nivel 2 +60); +40 sobre el Heraldo
   if (UNITS.dm_herald_nurgle_pal) { const p = UNITS.dm_herald_nurgle_pal, lo = p.wizard?.lore || 'battle'; delete p.wizard; p.ppm = UNITS.dm_herald_nurgle.ppm + 40; p.opts = [...(UNITS.dm_herald_nurgle.opts || []).filter((o) => o.group === 'm' || o.id === 'dh' || o.id === 'locus')]; }
   // Dones e Iconos Demoníacos: alineación, Foco, una sola vez por ejército
@@ -6331,7 +6522,7 @@ UNITS.emp_archers.opts = [...(UNITS.emp_archers.opts || []),
 UNITS.br_brigands.opts = [...(UNITS.br_brigands.opts || []),
   { id: 'ahw', label: 'Arma de mano adicional', cost: 2, group: 'a', patch: { melee: { extra: 1 } } },
   { id: 'sh', label: 'Escudo', cost: 1, group: 'a', patch: { avOpt: { shield: 1 } } },
-  { id: 'ps', label: 'Pistola (por modelo)', cost: 2, cnt: true, wrg: { range: 12, s: 4, ap: 1, shots: 1, ab: 0, ms: true, sr: ['quickShot'] } },
+  { id: 'ps', label: 'Pistola (por modelo)', cost: 2, cnt: true, wrg: { range: 12, s: 4, ap: 1, shots: 1, ab: 1, sr: ['quickShot'] } },
   { id: 'bb', label: 'Trabuco (por modelo)', cost: 4, cnt: true, wrg: { range: 12, s: 3, ap: 1, shots: 'D3', ms: true, noPen: true, ab: 0, sr: ['volley'] } },
   { id: 'cb', label: 'Ballesta (por modelo)', cost: 3, cnt: true, wrg: { ...W.crossbow } },
   { id: 'co', label: 'Orden cerrado en vez de Orden abierto (0-1 unidad por 1.000 pts)', cost: 0, group: 'f', patch: { delSr: ['openOrder'], addSr: ['closeOrder'] } },
@@ -6357,7 +6548,7 @@ UNITS.woc_huscarls.opts = [
 if (!UNITS.vc_necro_terror) {
   const nm = UNITS.vc_necromancer;
   for (const [id, base, nom, ppm, T, W, A] of [['vc_necro_terror', 'vc_count_terror', 'Nigromante Maestro en Terror Abisal (nivel 3)', 250, 5, 7, 5], ['vc_necro_dragon', 'vc_count_dragon', 'Nigromante Maestro en Dragón Zombi (nivel 3)', 345, 5, 8, 7]]) {
-    mkVariant(base, id, { name: nom, ppm, WS: nm.WS, BS: nm.BS, S: nm.S, T, W, I: nm.I, A, Ld: nm.Ld, wizard: { ...nm.wizard }, lores: nm.lores, sr: [...UNITS[base].sr.filter(s => s !== 'indom2'), 'indom1', 'nehek'].filter((s, i, a) => a.indexOf(s) === i) });
+    mkVariant(base, id, { name: nom, ppm, WS: nm.WS, BS: nm.BS, S: nm.S, T, W, I: nm.I, A, Ld: nm.Ld, wizard: { ...nm.wizard }, lores: nm.lores, opts: (nm.opts || []).map((o) => ({ ...o })) /* v896 C4 (leg_vampires.txt:200-202): el Nigromante Maestro solo puede ser de nivel 4 (+30); no hereda las armas/armaduras/niveles del Conde */, sr: [...UNITS[base].sr.filter(s => s !== 'indom2'), 'indom1', 'nehek'].filter((s, i, a) => a.indexOf(s) === i) });
     FLYX[id] = 9;
     for (const k in ITEMS) if (ITEMS[k].onlyT?.includes('vc_necro_nightmare')) ITEMS[k].onlyT.push(id);
   }
@@ -6369,6 +6560,7 @@ if (!UNITS.vc_thrall_coven) {
   mkVariant('vc_count_coven', 'vc_thrall_coven', { name: 'Esbirro Vampiro en Trono del Aquelarre', ppm: 285, WS: th.WS, BS: th.BS, S: th.S, T: 5, W: 7, I: th.I, A: th.A + 4, randA: (th.A + 4) + '+D6', Ld: th.Ld, ib: th.ib, wizard: undefined });
   mkVariant('vc_terrorgheist', 'vc_ghoulking_terror', { name: 'Rey Ghoul Strigoi en Terrorgheist', cat: 'char', comp: 'char', ppm: 330, min: 1, max: 1, files: 1, general: true, ib: gk.ib, mount: true, M: 6, WS: gk.WS, BS: gk.BS, S: gk.S, T: 6, W: 8, I: gk.I, A: gk.A + 4, Ld: gk.Ld, arm: 'light', addSr: ['hatred', 'hunger', 'poisoned', 'darkVit', 'indom1'] });
   FLYX.vc_ghoulking_terror = 9;
+  CMD.vc_thrall_coven = CMD.vc_thrall; // v896 C4: el Esbirro en Trono del Aquelarre sigue pudiendo ser Portaestandarte de Batalla (mkVariant copiaba el CMD del Conde)
   for (const k in ITEMS) {
     if (ITEMS[k].onlyT?.includes('vc_thrall_nightmare')) ITEMS[k].onlyT.push('vc_thrall_coven');
     if (ITEMS[k].onlyT?.includes('vc_ghoulking')) ITEMS[k].onlyT.push('vc_ghoulking_terror');
@@ -6448,9 +6640,9 @@ for (const k of ['dm_burning', 'dm_burningchariot']) if (UNITS[k]) { UNITS[k].Sv
 // v611 Estegadón exacto (Legacy Hombres Lagarto): la bestia (HA3 F5 FP−3 I2, 4 Ataques; Antiguo HA4 F6 I1, 3 Ataques) y la Dotación Skink (5 × HA2 F3 I4, jabalinas envenenadas) atacan cada una con su perfil y a su Iniciativa
 {
   const beast = (n, S, ws, I) => ({ n, S, apA: 3, ws, I });
-  const crew = { n: 5, S: 3, apA: 0, ws: 2, I: 4, poison: true };
-  Object.assign(UNITS.lm_stegadon, { WS: 2, S: 3, I: 4, A: 9, slots: [beast(4, 5, 3, 2), { n: 'rest', S: 3, apA: 0, ws: 2, I: 4, poison: true }], mountAtk: { ...UNITS.lm_stegadon.mountAtk, a: 0 }, sr: [...new Set([...UNITS.lm_stegadon.sr, 'poisoned'])] });
-  Object.assign(UNITS.lm_skchief_steg, { A: 12, slots: [beast(4, 5, 3, 2), crew, { n: 'rest' }], mountAtk: { ...UNITS.lm_skchief_steg.mountAtk, a: 0 } });
+  const crew = { n: 5, S: 3, apA: 0, ws: 2, I: 4 }; // v895 C3c: «Poisoned Attacks (javelins only)» (leg_lizardmen.txt:557,610; Core p.? javelin «far too flimsy to be used in hand-to-hand combat»): la dotación en combate usa armas de mano, no envenenadas
+  Object.assign(UNITS.lm_stegadon, { WS: 2, S: 3, I: 4, A: 9, slots: [beast(4, 5, 3, 2), { n: 'rest', S: 3, apA: 0, ws: 2, I: 4 }], mountAtk: { ...UNITS.lm_stegadon.mountAtk, a: 0 }, sr: UNITS.lm_stegadon.sr.filter((r) => r !== 'poisoned') });
+  Object.assign(UNITS.lm_skchief_steg, { A: 12, slots: [beast(4, 5, 3, 2), crew, { n: 'rest', poison: true }], mountAtk: { ...UNITS.lm_skchief_steg.mountAtk, a: 0 } });
   Object.assign(UNITS.lm_skpriest_ancient, { A: 9, slots: [beast(3, 6, 4, 1), crew, { n: 'rest' }], mountAtk: { ...UNITS.lm_skpriest_ancient.mountAtk, a: 0, S: 6 } });
   // Arco gigante de la montura (Stegadón / Estegadón Ancestral montado por personaje): lo dispara la dotación Skink (HP 3); cerbatanas gigantes opcionales
   { const bow = { range: 36, s: 5, ap: 2, shots: 1, ab: 0, dmg: 'D3', poison: true, bs: 3 }, bpP = { ranged: { range: 18, s: 3, ap: 0, shots: '2D6', ab: 0, poison: true, cumbersome: true, dmg: undefined, bs: 3 } };
@@ -6458,7 +6650,9 @@ for (const k of ['dm_burning', 'dm_burningchariot']) if (UNITS[k]) { UNITS[k].Sv
     UNITS.lm_skchief_steg.opts = [{ id: 'bp', label: 'Cerbatanas gigantes en vez de arco gigante', cost: 0, group: 'stb', patch: bpP }];
     UNITS.lm_skpriest_ancient.opts = [{ id: 'bp', label: 'Cerbatanas gigantes en vez de arco gigante', cost: 0, group: 'stb', patch: bpP }, ...(UNITS.lm_skpriest_ancient.opts || [])]; }
   // Bastiladón: Cachiporra atronadora (F, FP −3, Golpea el último) del Bastiladón y 3 Skinks de dotación (HA2 F3 I4, jabalinas envenenadas); AV 3+
-  Object.assign(UNITS.lm_bastiladon, { WS: 2, S: 3, I: 4, A: 6, melee: undefined, slots: [{ n: 3, S: 4, apA: 3, ws: 3, I: 1, last: true }, { n: 'rest', S: 3, apA: 0, ws: 2, I: 4, poison: true }], sr: [...new Set([...UNITS.lm_bastiladon.sr, 'poisoned'])] });
+  Object.assign(UNITS.lm_bastiladon, { WS: 2, S: 3, I: 4, A: 6, melee: undefined, slots: [{ n: 3, S: 4, apA: 3, ws: 3, I: 1, last: true }, { n: 'rest', S: 3, apA: 0, ws: 2, I: 4 }], sr: UNITS.lm_bastiladon.sr.filter((r) => r !== 'poisoned') });
+  // v895 C3c (leg_lizardmen.txt:648-649,656-657): el Troglodón (A3, F5, FP −2, Ataques envenenados: garras venenosas) y el Oráculo Skink (HA2 F3 I4, 1 Ataque con arma de mano, sin veneno) atacan cada uno con su perfil (antes faltaba el Ataque del Oráculo y todo el perfil era envenenado)
+  Object.assign(UNITS.lm_troglodon, { A: 4, melee: undefined, slots: [{ n: 3, S: 5, apA: 2, ws: 3, I: 2, poison: true }, { n: 'rest', S: 3, apA: 0, ws: 2, I: 4 }], sr: UNITS.lm_troglodon.sr.filter((r) => r !== 'poisoned') });
   UNITS.lm_bastiladon.opts = [...(UNITS.lm_bastiladon.opts || []), { id: 'c4', label: 'Cuarto Skink de dotación', cost: 5, patch: { dA: 1 } }];
 }
 
@@ -6479,6 +6673,7 @@ UNITS.woc_marauders.opts = [
   ...CULT_OPTS,
   { id: 'amb', label: 'Emboscadores (0-1 por 1.000 pts)', cost: 1, per1000: true, patch: { addSr: ['ambush'] } }];
 UNITS.woc_horsemen.avOpt = { shield: 1 }; // AJ Westerland p.39: equipo base = armas de mano, armadura ligera y escudos
+for (const k of ['woc_horsemen', 'woc_horsemen_amb', 'woc_horsemen_famb']) if (UNITS[k]) { UNITS[k].avOpt = { shield: 1 }; UNITS[k].Sv = av('light', { shield: 1 }); } // v900 C7 (aj_westerland_ocr300.txt:1872 / faq_rh.txt:350 «Hand weapons, light armour and shields»): el escudo de serie no recalculaba el Sv (seguía en 6+): armadura ligera + escudo = 5+
 UNITS.woc_horsemen.opts = [
   { id: 'ts', label: 'Lanzas arrojadizas en vez de lanzas de caballería', cost: 0, group: 'w', patch: { set: { spear: false }, melee: { thrown: true } } },
   { id: 'fl', label: 'Mayales en vez de lanzas de caballería', cost: 1, group: 'w', patch: { set: { spear: false }, melee: { sb: 2, ap: 2, twoHands: true, flailF: true, abCharge: 1 } } },
@@ -6496,7 +6691,7 @@ for (const k of ['we_dryads', 'we_dryads_amb']) if (UNITS[k]) UNITS[k].melee = {
 {
   const RN = 'renegade';
   LISTS.empire[RN] = 'Coronas Renegadas';
-  const PS1r = { range: 12, s: 4, ap: 1, shots: 1, ab: 0, ms: true, sr: ['quickShot'] }, LBr = { range: 30, s: 3, ap: 0, shots: 1, ab: 1, sr: ['volley'] };
+  const PS1r = { range: 12, s: 4, ap: 1, shots: 1, ab: 1, sr: ['quickShot'] }, LBr = { range: 30, s: 3, ap: 0, shots: 1, ab: 1, sr: ['volley'] };
   const MS = { sb: 1, ap: 1, flailF: true, abCharge: 1 } /* v834 lucero del alba (FAQ Core p.214): F y Perforación (1) solo contra los modelos a los que cargó este turno */, HALB = { sb: 1, ap: 1, ab: 1, apCharge: 1, twoHands: true, thrust: true };
   const add = (id, o) => { const b = { id, faction: 'empire', list: RN, ...o }; UNITS[id] = u(b); ARMIES.empire.push(id); return UNITS[id]; };
   // Reglas nuevas (texto del AJ; mecánica en rules.js)
@@ -6569,7 +6764,7 @@ for (const k of ['we_dryads', 'we_dryads_amb']) if (UNITS[k]) UNITS[k].melee = {
   CMD.rc_sellswords = [7, 5, 5]; CMD.rc_vsellswords = [7, 5, 5];
   FIG_ALIAS.rc_sellswords = 'state_troops'; FIG_ALIAS.rc_vsellswords = 'state_vets';
   for (const [b, nid, nm] of [['rc_sellswords', 'rc_sellswords_ph', 'Infantería Mercenaria (Falange)'], ['rc_vsellswords', 'rc_vsellswords_ph', 'Mercenarios Veteranos (Falange)']]) {
-    UNITS[nid] = { ...UNITS[b], id: nid, name: nm, tt: 'heavyInf', extraCost: 10, sr: [...UNITS[b].sr, 'phalanxM'], blurb: UNITS[b].blurb + ' Infantería pesada con Falange (+10 pts por unidad): La Fuerza de Miragliano.' };
+    UNITS[nid] = { ...UNITS[b], id: nid, name: nm, tt: 'heavyInf', minRank: TROOP.heavyInf.minRank /* v875 Core p.104: la infantería pesada exige 4 modelos por fila (la copia del perfil de infantería regular conservaba 5) */, extraCost: 10, sr: [...UNITS[b].sr, 'phalanxM'], blurb: UNITS[b].blurb + ' Infantería pesada con Falange (+10 pts por unidad): La Fuerza de Miragliano.' };
     ARMIES.empire.push(nid); FIG_ALIAS[nid] = FIG_ALIAS[b]; CMD[nid] = CMD[b];
   }
   const KNW = [
@@ -6627,10 +6822,11 @@ export function generalType(type) {
 let HE_L = ['grand', 'garrison'], WOC_L = ['grand', 'wolves'];
 export let SCN_REQ = {
   shores: { limit: 2000, comp: 'open', sides: [{ fac: 'woc', lists: WOC_L }, { fac: 'he', lists: HE_L }], free: true },
-  waystones: { limit: 2000, comp: 'open', sides: [{ fac: 'woc', lists: WOC_L }, { fac: 'he', lists: HE_L }], free: true },
+  waystones: { limit: 2000, limits: [2000, 4000, 6000], comp: 'open', sides: [{ fac: 'woc', lists: WOC_L }, { fac: 'he', lists: HE_L }], free: true },
   seize: { limit: 500, comp: 'st', either: true, sides: [{ fac: 'he', lists: HE_L }, { fac: 'woc', lists: WOC_L }], free: true },
   leonen: { limit: 3000, comp: 'open', sides: [{ fac: 'ct', lists: ['jadefleet'], gen: ['ct_miaoying', 'ct_miaoying_h'] }, { fac: 'woc', lists: WOC_L, gen: ['woc_frydaal'] }], free: true },
   stirhugel: { limit: 2500, comp: 'open', sides: [{ fac: 'bm', lists: ['grand'] }, { fac: 'empire', lists: ['nuln'], gen: ['emp_hans'] }], free: true }, // AJ Imperio (Stirhügel): atacante Hombres Bestia Gran Ejército, defensor Nuln AoI con Hans von Löwenhacke de General; 2.500 pts
+  prophet: { limit: 2500, limitSide: [2500, 3500] /* v906 H: atacante 2.500; defensor 1.500 (fuerza principal) + 2.000 (emboscadora) = 3.500 (aj_wood2.txt:555-560) */, comp: 'open', sides: [{ fac: 'wood', lists: ['owh'], gen: ['we_orion'] }, { fac: 'bm', lists: ['grand'], gen: ['bm_kralmaw'] }], free: true }, // v900 C7 AJ Elfos Silvanos (The Prophet & The Hunter, aj_wood2.txt:540-570): atacante Cacería Salvaje de Orión de 2.500 con Orión de General; defensor Gran Ejército de Hombres Bestia con Kralmaw (1.500 + 2.000 emboscadores: el límite de puntos del defensor es el mismo que el del atacante en la interfaz)
   crossroads: { limit: 2500, comp: 'open', sides: [{ fac: 'bm', lists: ['wild'], gen: ['bm_kralmaw'] }, { fac: 'empire', lists: ['grand'] }], free: true }, // AJ Bestias (Crossroads): atacante Manada Salvaje con Kralmaw de General; defensor Gran Ejército del Imperio; 2.500 pts
   khazid: { limit: 3000, comp: 'open', sides: [{ fac: 'dw', lists: ['expedition'], gen: ['dw_burlok'] }, { fac: 'orcs', lists: ['grand'] }], free: true }, // AJ Enanos (Khazid Vosk): atacante Fuerza Expedicionaria con Burlok de General; defensor Gran Ejército de Orcos y Goblins; 3.000 pts
   zandri: { limit: 2500, comp: 'open', sides: [{ fac: 'orcs', lists: ['grand'], gen: ['orc_warboss', 'orc_warboss_boar', 'orc_warboss_wyvern', 'orc_bigboss_boar'] }, { fac: 'tk', lists: ['mortuary'], gen: ['tk_hpriest'], genOpt: 'w4' }], free: true }, // AJ Reyes Funerarios (Clash on the Zandri Road): atacante Orcos y Goblins Gran Ejército con Jefe de Guerra (o Gran Jefe sobre jabalí) de General; defensor Culto Mortuorio con Sumo Sacerdote nivel 4 de General; 2.500 pts
@@ -6638,6 +6834,7 @@ export let SCN_REQ = {
   shadow: { limit: 500, comp: 'open', sides: [{ fac: 'woc', lists: WOC_L }, { fac: 'woc', lists: WOC_L }], free: true }, // AJ Westerland (War in the Shadowlands): 500 pts, Gran Ejército del Caos o Lobos del Mar
   loot: { limit: 500, limits: [500, 750], comp: 'open', sides: [{ fac: 'woc', lists: WOC_L }, { fac: 'empire', lists: ['grand', 'nuln'] }], free: true }, // AJ Westerland (Looting & Pillaging)
   hallow: { limit: 500, limits: [500, 750, 1000], comp: 'open', sides: [{ fac: 'woc', lists: WOC_L }, { fac: 'empire', lists: ['grand', 'nuln'] }], free: true }, // AJ Westerland (Hallowed Ground)
+  ruins: { limit: 2500, comp: 'open', sides: [{ fac: 'empire', lists: ['grand'] }, { fac: 'woc', lists: ['wolves'], gen: ['woc_frydaal'] }], free: true }, // AJ Caos (The Ruins of Hollum): atacante Gran Ejército del Imperio; defensor Lobos del Mar con Frydaal de General; 2.500 pts
   hollum: { limit: 3500, comp: 'open', sides: [{ fac: 'ct', lists: ['jadefleet'], gen: ['ct_miaoying', 'ct_miaoying_h'] }, { fac: 'woc', lists: WOC_L, gen: ['woc_frydaal'] }], free: true },
 };
 // General de un ejército, igual que en createGame: el marcado o, si no, el personaje con más Liderazgo y coste
@@ -6664,6 +6861,7 @@ export function scnIssues(scn, free, sides, limit) {
         else if (q.genOpt && !(g.opts || []).includes(q.genOpt)) out.push(`${FACTIONS[q.fac].name}: el General debe ser ${UNITS[g.type].name.replace(/ \(nivel \d\)/, '')} de nivel 4 (opción «Mago de nivel 4»)`); }
     }
   });
+  if (scn === 'ruins' && sides[1]) { const da = normArmy(sides[1].army).filter((e) => e.models); if (!da.some((e) => UNITS[e.type]?.sr.includes('ambush') || (e.opts || []).includes('amb'))) out.push('The Ruins of Hollum: al menos una unidad del defensor debe tener Emboscadores (y empezará en reserva)'); } // v897 C5 (aj_chaos2.txt:530-531)
   return out;
 }
 // Adapta un preset a lo que impone el escenario: lista permitida, General obligatorio, puntos y límites de composición
@@ -6767,18 +6965,18 @@ for (const [k, a] of Object.entries(A_CHAR_TOTAL)) if (UNITS[k]) UNITS[k].A = a;
   const NS = (o) => ({ apA: 0, abX: 0, nsf: true, crew: true, ...o });
   const SET = (k, o) => { if (UNITS[k]) Object.assign(UNITS[k], o); };
   // Trono de Sangre de Khorne: Heraldo A3 + 2 Sanguinarios de dotación (HA5 F4 I4 A1, hojas infernales PA−1) + Trono (HA5 F5 I2 A3)
-  SET('dm_herald_khorne_throne', { melee: { ...(UNITS.dm_herald_khorne?.melee || {}) }, slots: [NS({ n: 2, ws: 5, S: 4, I: 4, apA: 1 }), NS({ n: 3, ws: 5, S: 5, I: 2 }), { n: 'rest' }] });
+  SET('dm_herald_khorne_throne', { melee: { ...(UNITS.dm_herald_khorne?.melee || {}) }, slots: [NS({ n: 2, ws: 5, S: 4, I: 4, apA: 1 }), NS({ n: 3, ws: 5, S: 5, I: 2, ncl: true }), { n: 'rest' }] }); // v892 C2b DDm: el Trono (arma de mano) no usa Hellblade: sin Golpe cortante; la dotación y el Heraldo sí (leg_daemons.txt:243-247)
   // Carros Buscadores: garras perforantes (Ataques extra (1)) de Heraldo y dotación; Corceles HA3 F3 I5, Perforante (1) y Veneno solo de los Corceles
   SET('dm_herald_slaanesh_chariot', { A: 7, melee: { ...UNITS.dm_herald_slaanesh_chariot.melee, extra: 3 }, slots: [NS({ n: 4, ws: 4, S: 3, I: 5, apA: 1, abX: 2 }), NS({ n: 2, ws: 3, S: 3, I: 5, abX: 1, poison: true }), { n: 'rest' }] });
   SET('dm_herald_slaanesh_exalted', { A: 10, melee: { ...UNITS.dm_herald_slaanesh_exalted.melee, extra: 4 }, slots: [NS({ n: 6, ws: 4, S: 3, I: 5, apA: 1, abX: 2 }), NS({ n: 4, ws: 3, S: 3, I: 5, abX: 1, poison: true }), { n: 'rest' }] });
   // Palanquín de Nurgle: Heraldo A3 + Palanquín (HA3 F3 I3, A D6+1 aleatorios)
-  SET('dm_herald_nurgle_pal', { A: 3, riderA: 3, mountAtk: { a: 0, S: 3, ap: 0, randX: true }, slots: [NS({ xRand: true, ws: 3, S: 3, I: 3 }), { n: 'rest' }] });
+  SET('dm_herald_nurgle_pal', { A: 3, riderA: 3, melee: { ab: 1, noRegen: true } /* v892 C2b DDm: la Espada de la plaga del Heraldo (Perforante (1), sin Regeneración) no se pierde sobre el Palanquín (leg_daemons.txt:366,1437-1444) */, mountAtk: { a: 0, S: 3, ap: 0, randX: true }, slots: [NS({ xRand: true, ws: 3, S: 3, I: 3, nnr: true }), { n: 'rest' }] });
   // Carro Ardiente de Tzeentch: Lanzallamas Exaltado A2 (HA2 F4 I4) + 3 Horrores Azules (HA2 F3 I3 A1) + 2 Screamers (HA3 F4 I4 A2, mordisco de lamprea PA−1, H. múltiples (D3) solo contra monstruos)
   SET('dm_burningchariot', { slots: [NS({ n: 3, ws: 2, S: 3, I: 3 }), NS({ n: 4, ws: 3, S: 4, I: 4, apA: 1, mwMon: true }), { n: 'rest' }] });
   // Carro de Tzeentch (montura de personaje): 2 Screamers
   SET('dm_herald_tzeentch_chariot', { slots: [NS({ n: 4, ws: 3, S: 4, I: 4, apA: 1, mwMon: true }), { n: 'rest' }] });
   // Cañón de Calaveras: ruedas y cuchillas (HA5 F5 I2 A3) + 2 Sanguinarios de dotación (HA5 F4 I4 A1, PA−1)
-  SET('dm_skullcannon', { A: 5, slots: [NS({ n: 2, ws: 5, S: 4, I: 4, apA: 1 }), { n: 'rest' }] });
+  SET('dm_skullcannon', { A: 5, slots: [NS({ n: 2, ws: 5, S: 4, I: 4, apA: 1 }), { n: 'rest', ncl: true }] }); // v892 C2b: las ruedas y cuchillas son arma de mano (sin Golpe cortante); la dotación lleva Hellblades
   // Santuario Sangriento / Caldero de Sangre: Medusa (HA5 F4 I5 A3) y Bruja Sanguinaria (F4); la dotación (HA4 F3 I5 A1) ya tenía ranura
   SET('de_shrine', { S: 4 }); SET('de_deathhag_cauldron', { S: 4 });
   // Carros de Gélidos de personaje: el Señor/Noble Oscuro usa su F4
@@ -6786,12 +6984,14 @@ for (const [k, a] of Object.entries(A_CHAR_TOTAL)) if (UNITS[k]) UNITS[k].A = a;
   // Campana Aullante: Vidente Gris (HA3 F3 I5 A2) + Ogro Rata (HA3 F5 I4 A3, Perforante (2) solo del Ogro Rata)
   SET('sk_greyseer_bell', { S: 3, I: 5, A: 5, slots: [NS({ n: 3, ws: 3, S: 5, I: 4, abX: 2, nm: true }), { n: 'rest' }] });
   // Horno de la Plaga: Sacerdote de la Plaga (HA5 F4 I5 A3) + 3 Monjes de la Plaga (HA3 F3 I3 A2)
-  SET('sk_plaguepriest_furnace', { slots: [NS({ n: 6, ws: 3, S: 3, I: 3, nm: true }), { n: 'rest' }] });
+  SET('sk_plaguepriest_furnace', { slots: [NS({ n: 6, ws: 3, S: 3, I: 3, nm: true, poison: true }), { n: 'rest' }] });
   // Rueda de la Perdición: Brujo Ingeniero (HA3 F3 I3 A1) + Ratas (HA2 F2 I4, 2D6 Ataques aleatorios)
   SET('sk_doomwheel', { riderA: 1, slots: [NS({ xRand: true, ws: 2, S: 2, I: 4 }), { n: 'rest' }] });
   // Carro de Cadáveres: Corpsemaster (HA3 F3 I3 A1) + Muertos Inquietos (HA1 F3 I1, 2D6 Ataques aleatorios)
   // Grifo / Grifo Imperial (FoF p.76-77): 4 ataques de la montura; cada turno uno debe ser con las Fauces dentadas (Herida Múltiple (2), Perforante (2), sin FP); el resto con Garras (FP −2). FAQ FoF: se elimina «Dos Cabezas».
   SET('emp_general_griffon', { riderA: 3, mountAtk: { a: 4, S: 5, ap: 2, ws: 5, i: 5 }, slots: [NS({ n: 1, maw: true, ws: 5, S: 5, I: 5, apA: 0, abX: 2, mw: 2 }), NS({ n: 3, ws: 5, S: 5, I: 5, apA: 2 }), { n: 'rest' }] });
+  // Dragón Negro (leg_darkelves.txt:747-778): garras (F, FP −2) y fauces dentadas (F, sin FP, Perforante (2), Heridas múltiples (2)); cada turno uno de sus 6 Ataques debe ser con las fauces. Antes las fauces eran garras normales (v892 C2b)
+  for (const [k, rA] of [['de_dreadlord_dragon', 4], ['de_supreme_dragon', 2]]) SET(k, { riderA: rA, mountAtk: { a: 6, S: 7, ap: 2, ws: 6, i: 4 }, slots: [NS({ n: 1, maw: true, ws: 6, S: 7, I: 4, apA: 0, abX: 2, mw: 2 }), NS({ n: 5, ws: 6, S: 7, I: 4, apA: 2 }), { n: 'rest' }] });
   mkVariant('emp_general_griffon', 'emp_general_igriffon', { name: 'General del Imperio en Grifo Imperial', ppm: 250, W: 7, mountAtk: { a: 4, S: 6, ap: 2, ws: 5, i: 4 }, stompN: 'D3+1', tt: 'behemoth', baseW: 60, baseD: 100, slots: [NS({ n: 1, maw: true, ws: 5, S: 6, I: 4, apA: 0, abX: 2, mw: 2 }), NS({ n: 3, ws: 5, S: 6, I: 4, apA: 2 }), { n: 'rest' }], blurb: 'General sobre Grifo Imperial (Behemoth, Vuelo 9, +1 R y +4 H, F6 I4, Pisotón D3+1). Terror.' });
   UNITS.emp_general_igriffon.opts = UNITS.emp_general_griffon.opts; UNITS.emp_general_igriffon.gM = 6;
   SET('vc_corpsecart', { riderA: 1, slots: [NS({ xRand: true, ws: 1, S: 3, I: 1 }), { n: 'rest' }] });
@@ -6862,6 +7062,78 @@ for (const [bid, nid, nm] of [['woc_lord', 'woc_lord_daemon', 'Señor del Caos e
   if (b.opts) UNITS[nid].opts = b.opts;
   if (bid === 'woc_lord') WOC_LORD.push(nid);
 }
+// Corcel del Caos (RH Character Mounts p.58-59, +16 pts; Exaltado, Aspirante, Señor Hechicero y Hechicero Exaltado; el Señor ya tiene woc_lord_steed): M7, Primera carga, Zancada rápida, barda; ataque de la montura A1 F4 HA3 I3; Contracarga (FAQ RH)
+for (const [bid, nid, nm] of [['woc_exalted', 'woc_exalted_steed', 'Campeón Exaltado en corcel'], ['woc_aspiring', 'woc_aspiring_steed', 'Campeón Aspirante en corcel'], ['woc_sorc_lord', 'woc_sorc_steed', 'Señor Hechicero en corcel (nivel 3)'], ['woc_ex_sorc', 'woc_exsorc_steed', 'Hechicero Exaltado en corcel (nivel 1)']]) {
+  const b = UNITS[bid]; if (!b || UNITS[nid]) continue;
+  UNITS[nid] = { ...b, id: nid, name: nm, ppm: b.ppm + 16, mount: true, M: 7, avOpt: { ...(b.avOpt || {}), barding: 1 }, mountAtk: { a: 1, S: 4, ap: 0, ws: 3, i: 3 }, sr: [...new Set([...b.sr, 'counterCharge', 'firstCharge', 'swiftstride'])], baseW: 30, baseD: 60, blurb: `${b.name} sobre corcel del Caos con barda (+16 pts): Primera carga, Zancada rápida, Contracarga (FAQ).` };
+  delete UNITS[nid].lists; delete UNITS[nid].legacy; FIG_ALIAS[nid] = 'woc_lord_steed'; // sin miniatura propia: se usa la del Señor en corcel (jinete aproximado, montura exacta)
+  ARMIES.woc.splice(ARMIES.woc.indexOf(bid) + 1, 0, nid);
+  if (CMD[bid]) CMD[nid] = CMD[bid]; if (typeof MARK_COST !== 'undefined') MARK_COST[nid] = MARK_COST[bid] || 'c10';
+  if (b.opts) UNITS[nid].opts = b.opts;
+}
+// v897 C5 (aj_chaos2.txt:723-743, 912-943): las listas de Lobos del Mar y Heraldos no restringen las monturas de personaje (Hueste Montada las exige): todas las variantes montadas de Señor, Exaltado, Aspirante, Señor Hechicero y Hechicero Exaltado entran en la lista (antes solo la versión a pie y las del Señor)
+mkVariant('woc_aspiring_steed', 'woc_aspiring_steed_amb', { list: 'wolves', name: 'Campeón Aspirante en corcel (Emboscador)', ppm: UNITS.woc_aspiring_steed.ppm + 10, addSr: ['ambush'] }); MARK_COST.woc_aspiring_steed_amb = MARK_COST.woc_aspiring_steed; if (CMD.woc_aspiring_steed) CMD.woc_aspiring_steed_amb = CMD.woc_aspiring_steed; if (UNITS.woc_aspiring_steed.opts) UNITS.woc_aspiring_steed_amb.opts = UNITS.woc_aspiring_steed.opts; FIG_ALIAS.woc_aspiring_steed_amb = 'woc_lord_steed'; INF.wolves.allow.push('woc_aspiring_steed_amb'); // v897 C5 (aj_chaos2.txt:796-799): «Aspiring Champions whose troop type is infantry or cavalry … Ambushers +10 pts per model»: faltaba la versión a caballo
+for (const l of ['wolves', 'heralds', 'hordes']) { const al = INF[l].allow; for (const id of Object.keys(UNITS)) if (/^woc_(lord|exalted|aspiring|sorc|exsorc)_(steed|daemon|manticore|dragon)$/.test(id) && !al.includes(id)) al.push(id); }
+
+// v910 H5 — Arcane Journal: The March of Chaos (fichas de tow.whfb.app, web_v910.txt W10-MAGISTER / W10-CULTISTS / Campeón y Jefe de la Ruina): opciones y monturas de los personajes nuevos
+{
+  // v911 H6 (web_v911.txt W11-CHAMPION/W11-CHIEFTAIN): «May purchase up to 3 additional rolls on the Chaos Rewards table (+25 points per roll)»: tres casillas, cada una +25 pts (tiradas adicionales 1.ª, 2.ª y 3.ª)
+  const RW_OPTS = () => [1, 2, 3].map((k) => ({ id: 'rw' + k, label: `Tabla de Recompensas del Caos: ${k}.ª tirada adicional (+25 pts)`, cost: 25, patch: {} }));
+  const OPW = (mounted) => [
+    { id: 'ahw', label: 'Arma de mano adicional', cost: 3, group: 'w', patch: { melee: { extra: 1 } } },
+    { id: 'gw', label: 'Arma a dos manos', cost: 4, group: 'w', patch: { melee: { sb: 2, ap: 2, ab: 1, twoHands: true, last: true } } },
+    ...(mounted ? [{ id: 'ln', label: 'Lanza de caballería', cost: 4, group: 'w', patch: { set: { lance: true } } }] : []),
+    { id: 'sh', label: 'Escudo', cost: 2, patch: { avOpt: { shield: 1 } } },
+    ...RW_OPTS()];
+  // Magister Cultista: UNA de {arma de mano adicional +3, mangual +3}; Emboscadores +5
+  UNITS.woc_magister.opts = [
+    { id: 'ahw', label: 'Arma de mano adicional', cost: 3, group: 'w', patch: { melee: { extra: 1 } } },
+    { id: 'fl', label: 'Mangual', cost: 3, group: 'w', patch: { melee: { sb: 2, ap: 2, twoHands: true, flailF: true, abCharge: 1 } } },
+    { id: 'amb', label: 'Emboscadores (+5 pts)', cost: 5, patch: { addSr: ['ambush'] } }];
+  // Cultistas del Caos: armas mixtas (dos armas de mano y armas arrojadizas) por omisión; cambio gratuito de toda la unidad a armas de mano y arcos cortos; Apóstol (campeón) +7 por unidad
+  UNITS.woc_cultists.opts = [
+    { id: 'sbw', label: 'Armas de mano y arcos cortos (cambio gratuito de las armas mixtas)', cost: 0, patch: { ranged: W.shortbow, melee: { extra: 0 } } }];
+  CMD.woc_cultists = [7, null, null];
+  UNITS.woc_cultists.melee = { extra: 1 }; // armas mixtas: cuentan como dos armas de mano
+  UNITS.woc_cultists.ranged = { range: 9, s: 3, ap: 0, shots: 2, ab: 0, ms: true, sr: ['moveShoot', 'quickShot'] }; // y armas arrojadizas (Core p.~: 9", F del portador, Disparos múltiples (2), Mover y disparar, Disparo rápido)
+  // Campeón de la Ruina: arma adicional +3 / a dos manos +4 / lanza (montado) +4, escudo +2; monturas Corcel +16, Montura demoníaca +35, Carro del Caos +110, Dragón del Caos +285; Marca +10
+  const CR = UNITS.woc_champion_ruin; CR.opts = OPW(false); MARK_COST.woc_champion_ruin = 'c10'; CMD.woc_champion_ruin = CMD.woc_aspiring;
+  const addMount = (nid, nm, patch, cost, blurb, fig) => { UNITS[nid] = { ...CR, ...patch, id: nid, name: nm, ppm: CR.ppm + cost, mount: true, opts: OPW(true), list: 'hordes', blurb }; delete UNITS[nid].general; FIG_ALIAS[nid] = fig; if (ARMIES.woc.indexOf('woc_champion_ruin') >= 0) ARMIES.woc.splice(ARMIES.woc.indexOf('woc_champion_ruin') + 1, 0, nid); if (CMD.woc_champion_ruin) CMD[nid] = CMD.woc_champion_ruin; MARK_COST[nid] = 'c10'; if (!INF.hordes.allow.includes(nid)) INF.hordes.allow.push(nid); };
+  addMount('woc_champion_ruin_steed', 'Campeón de la Ruina en corcel', { M: 7, avOpt: { ...(CR.avOpt || {}), barding: 1 }, mountAtk: { a: 1, S: 4, ap: 0, ws: 3, i: 3 }, sr: [...new Set([...CR.sr, 'counterCharge', 'firstCharge', 'swiftstride'])], baseW: 30, baseD: 60 }, 16, 'Campeón de la Ruina sobre Corcel del Caos con barda (+16 pts): Primera carga, Zancada rápida, Contracarga (FAQ RH).', 'woc_lord_steed');
+  addMount('woc_champion_ruin_daemon', 'Campeón de la Ruina en Montura Demoníaca', { tt: 'monCav', M: 8, W: CR.W + 1, A: CR.A + 2, mountAtk: { a: 2, S: 5, ap: 0, ab: 1, ws: 4, i: 3 }, stompN: '1', baseW: 40, baseD: 60, sr: [...new Set([...CR.sr, 'fear', 'stomp', 'swiftstride'])] }, 35, 'Campeón de la Ruina sobre Montura Demoníaca (+35 pts): Miedo, Ataques mágicos, Pisotón (1), +1 Herida.', 'woc_lord_daemon');
+  { const lm = UNITS.woc_lord_dragon, L = UNITS.woc_lord; if (lm && L) addMount('woc_champion_ruin_dragon', 'Campeón de la Ruina en Dragón del Caos', { ...lm, WS: CR.WS, BS: CR.BS, S: CR.S, T: lm.T - L.T + CR.T, W: lm.W - L.W + CR.W, I: CR.I, A: lm.A - L.A + CR.A, Ld: CR.Ld, arm: CR.arm, avOpt: { ...(lm.avOpt || {}), ...(CR.avOpt || {}) }, ward: CR.ward, melee: CR.melee, ppm: undefined, general: undefined }, 285, 'Campeón de la Ruina sobre Dragón del Caos (+285 pts).', FIG_ALIAS.woc_lord_dragon || 'woc_lord_dragon'); }
+  { const lc = UNITS.woc_lord_chariot, L = UNITS.woc_lord; if (lc && L) addMount('woc_champion_ruin_chariot', 'Campeón de la Ruina en Carro del Caos', { ...lc, WS: CR.WS, BS: CR.BS, S: CR.S, W: CR.W + 4, I: CR.I, A: CR.A + 2, Ld: CR.Ld, arm: CR.arm, avOpt: CR.avOpt, ward: CR.ward, melee: CR.melee, ppm: undefined, general: undefined }, 110, 'Campeón de la Ruina sobre Carro del Caos (+110 pts).', FIG_ALIAS.woc_lord_chariot || 'woc_lord_chariot'); }
+  for (const id of ['woc_champion_ruin_dragon', 'woc_champion_ruin_chariot']) if (UNITS[id]) UNITS[id].ppm = CR.ppm + (id.endsWith('dragon') ? 285 : 110);
+  // Jefe de la Ruina: arma adicional +3 / a dos manos +4; armadura ligera +2 / pesada +4; escudo +2; Carro de Tuskgors +85
+  const CH = UNITS.bm_chieftain_ruin;
+  CH.opts = [
+    { id: 'ahw', label: 'Arma de mano adicional', cost: 3, group: 'w', patch: { melee: { extra: 1 } } },
+    { id: 'gw', label: 'Arma a dos manos', cost: 4, group: 'w', patch: { melee: { sb: 2, ap: 2, ab: 1, twoHands: true, last: true } } },
+    { id: 'la', label: 'Armadura ligera', cost: 2, group: 'a', patch: { arm: 'light' } },
+    { id: 'ha', label: 'Armadura pesada', cost: 4, group: 'a', patch: { arm: 'heavy' } },
+    { id: 'sh', label: 'Escudo', cost: 2, patch: { avOpt: { shield: 1 } } },
+    ...RW_OPTS()];
+  CMD.bm_chieftain_ruin = CMD.bm_wargor;
+  { const tb = UNITS.bm_beastlord_tusk, bw = UNITS.bm_wargor; if (tb && bw) { const nid = 'bm_chieftain_ruin_tusk'; UNITS[nid] = { ...tb, WS: CH.WS, BS: CH.BS, S: CH.S, T: tb.T - bw.T + CH.T, W: tb.W - bw.W + CH.W, I: CH.I, A: tb.A - bw.A + CH.A, Ld: CH.Ld, arm: CH.arm, avOpt: CH.avOpt, ward: CH.ward, melee: CH.melee, id: nid, name: 'Jefe de la Ruina en Carro de Tuskgors', ppm: CH.ppm + 85, list: 'hordes', sr: [...new Set([...tb.sr, ...CH.sr])], opts: CH.opts, blurb: 'Jefe de la Ruina sobre Carro de Tuskgors (+85 pts).' }; delete UNITS[nid].general; FIG_ALIAS[nid] = FIG_ALIAS.bm_beastlord_tusk || 'bm_beastlord_tusk'; if (ARMIES.bm.indexOf('bm_chieftain_ruin') >= 0) ARMIES.bm.splice(ARMIES.bm.indexOf('bm_chieftain_ruin') + 1, 0, nid); if (CMD.bm_wargor) CMD[nid] = CMD.bm_wargor; INF.hordes.allow.push(nid); } }
+}
+
+// v911 H6 — Tabla de Recompensas del Caos (AJ La Marcha del Caos; web_v911.txt W11-REWARDS, https://tow.whfb.app/special-rules/chaos-rewards): 2D6, tres tiradas por Campeón/Jefe de la Ruina más las adicionales compradas. [resultado, nombre, efecto]
+export let CHAOS_REWARDS = [
+  [2, 'Maldición de la Ambición', 'No todos los dones de los Dioses Oscuros son bienvenidos: el modelo pasa a estar sujeto a Estupidez; si ya lo estaba, sufre −1 a su Liderazgo (mínimo 2).'],
+  [3, 'Arrebato de Ira', 'El modelo gana Impetuoso; si ya lo era, aplica −1 a su Liderazgo (mínimo 2) al comprobar si es Impetuoso.'],
+  [4, 'Precisión Mortal', 'En la fase de Combate, la Penetración de Armadura de cualquier arma del modelo (no la de su montura) mejora en D3. Si ya has sacado este resultado, repite el 2D6 y aplica el nuevo.'],
+  [5, 'Entereza Macabra', 'Mejora en 1 la característica de Heridas del modelo.'],
+  [6, 'Verdugo Oscuro', 'Mejora en 1 la Habilidad de Armas del modelo (máximo 10).'],
+  [7, 'Presteza Demoníaca', 'Mejora en 1 la Iniciativa del modelo (máximo 10).'],
+  [8, 'Furia Desatada', 'El modelo gana Odio (todos los enemigos). Si ya has sacado este resultado, repite el 2D6 y aplica el nuevo.'],
+  [9, 'Entereza de Hierro', 'Mejora en 1 la Resistencia del modelo (máximo 7).'],
+  [10, 'Fuerza del Caos', 'Mejora en 1 la Fuerza del modelo (máximo 10).'],
+  [11, 'Bendiciones Ruinosas', 'El modelo gana Regeneración (5+); si ya ha sacado este resultado, mejora en 1 su valor de Regeneración.'],
+  [12, 'Campeón de los Dioses', 'Mejora en D3 los Ataques del modelo (máximo 7) y en 1 su Liderazgo (máximo 10).'],
+];
+// «You may always choose a Champion of Ruin or a Chieftain of Ruin to be your army's General» (W11-REWARDS): pueden ser el General aunque no tengan el mayor Liderazgo
+for (const id of RUIN_IDS) if (UNITS[id]) UNITS[id].general = true;
+export let rewardRolls = (opts) => 3 + (opts || []).filter((o) => /^rw[123]$/.test(o)).length; // tres tiradas por Campeón + las adicionales compradas
 
 // v825b — discrepancias r0–r3 (rules/verif/auto/out/chunks): correcciones contrastadas con libro/FAQ (ver rules/VERIFICACION.md)
 {
@@ -7073,6 +7345,7 @@ for (const [bid, nid, nm] of [['woc_lord', 'woc_lord_daemon', 'Señor del Caos e
     xAtkW: ['Muchas cabezas', 'Ataques adicionales iguales a sus Heridas restantes (Legends Elfos Oscuros).'],
     chaosArmour: ['Armadura del Caos', 'Salvación especial 4+ contra cualquier herida; un Mago con esta regla puede llevar armadura sin penalización.'],
     daemonic: ['Daemoníaco', 'Modelo Daemoníaco (alineación de su Dios).'],
+    bully: ['Matón', 'Una vez colocado con su máquina de guerra no puede abandonarla. Salvo que huya, las máquinas de guerra amigas en su alcance de mando (su Liderazgo en pulgadas) pueden usar su Liderazgo en lugar del propio (RH p.42).'],
     handler: ['Cuidador', 'Va con su unidad de Perros del Caos y no puede abandonarla; salvo que huya, las unidades de Perros del Caos en su alcance de mando usan su Liderazgo (RH p.71).'],
     sunBlade: ['Hoja Bendita de Ptra', 'Un enemigo que sufre una herida sin salvar de esta arma sufre −1 para impactar el resto de la partida.'],
     crownNeh: ['Corona de Nehekhara', 'Las unidades amigas No muertas a 6" de Settra reciben también su curación (como el Manto).'],
@@ -7143,5 +7416,211 @@ for (const [k, r] of Object.entries(BASE_RANGE)) if (UNITS[k]) UNITS[k].baseRang
 export let baseChoices = (type) => { const d = UNITS[type]; if (!d || !d.baseRange) return []; const out = [{ id: 'std', w: d.baseW, d: d.baseD }]; for (const id of ['min', 'max']) { const [w, dd] = d.baseRange[id]; if (!out.some((o) => o.w === w && o.d === dd)) out.push({ id, w, d: dd }); } return out; };
 // Peana elegida (sel = 'min' | 'max' | 'std' | undefined). Fuera de la horquilla o sin horquilla: la del motor.
 export let baseOf = (type, sel) => { const d = UNITS[type]; if (!d) return [25, 25]; if (d.baseRange && (sel === 'min' || sel === 'max')) return d.baseRange[sel].slice(); return [d.baseW, d.baseD]; };
+
+// ===== v870 — Recuento ciego: opciones de equipo del libro que faltaban o estaban fijadas en el perfil base =====
+// Fuentes: rules/rh.txt (Renegade Crowns) y rules/fof.txt (Forces of Fantasy), «Options» de cada entrada.
+{
+  const OP = (id, label, cost, group, patch, x = {}) => ({ id, label, cost, ...(group ? { group } : {}), patch, ...x });
+  const put = (id, arr, replace = false) => { const u = UNITS[id]; if (u) u.opts = replace ? arr : [...(u.opts || []), ...arr]; };
+  const AHW = { melee: { extra: 1 } };
+  // Orcos Negros (RH p.31): arma de mano adicional +1, arma a dos manos +2 (una de las dos), escudo +1; 0-1 unidad Tozudos / Veteranos +1 por modelo
+  for (const id of ['black_orcs', 'cd_blackorcs']) put(id, [
+    OP('ahw', 'Armas de mano adicionales', 1, 'w', { melee: { extra: 1, twoHands: true } }), OP('gw', 'Armas a dos manos', 2, 'w', { melee: GWP }), OP('sh', 'Escudos', 1, null, SH),
+    OP('stb', 'Tozudos (0-1 unidad)', 1, null, { addSr: ['stubborn'] }, { lim: 1 }), OP('vt', 'Veteranos (0-1 unidad)', 1, null, { addSr: ['veteran'] }, { lim: 1 })], true);
+  // Shaggoth Ogro Dragón (RH p.103): una de arma adicional +3 / a dos manos +4; armadura pesada en vez de ligera +6
+  put('bm_shaggoth', [OP('ahw', 'Arma de mano adicional', 3, 'w', AHW), OP('gw', 'Arma a dos manos', 4, 'w', { melee: { sb: 2, ap: 2, ab: 2, twoHands: true, last: true } }), OP('ha', 'Armadura pesada en vez de ligera', 6, null, { arm: 'heavy' })]);
+  // Toro de la Perdición / Toro Sangriento (RH p.93): equipo base solo arma de mano; una de armadura ligera +3 / pesada +6
+  for (const [id, pp] of [['bm_doombull', 210], ['bm_gorebull', 130]]) { const u = UNITS[id]; if (!u) continue; u.ppm = pp; u.arm = 'none'; u.Sv = av('none', u.avOpt || {});
+    u.opts = [...(u.opts || []).filter((o) => o.id !== 'ha'), OP('la', 'Armadura ligera', 3, 'a', { arm: 'light' }), OP('ha', 'Armadura pesada', 6, 'a', { arm: 'heavy' })]; }
+  // Cazador de Brujas (FoF p.62): equipo base mano + armadura ligera (55); pistola +5 o par de pistolas +10 (opcional, junto a ballesta/arcabuz)
+  { const u = UNITS.emp_witchhunter; if (u) { u.ppm = 55; delete u.ranged; u.opts = [...(u.opts || []).filter((o) => !['xb', 'hg', 'ps', 'bp'].includes(o.id)),
+    OP('xb', 'Ballesta', 6, 'r', { ranged: W.crossbow }), OP('hg', 'Arcabuz', 6, 'r', { ranged: W.handgun }),
+    OP('ps', 'Pistola', 5, 'p', { ranged2: { range: 12, s: 4, ap: 1, shots: 1, ab: 1, sr: ['quickShot'] } }), OP('bp', 'Par de pistolas', 10, 'p', { ranged2: W.pistols })]; } }
+  // Jefe Centigor Warhoof (RH p.94): equipo base solo arma de mano
+  { const u = UNITS.bm_centigor_chief; if (u) { delete u.avOpt; u.Sv = av(u.arm || 'none', {});
+    u.opts = [...(u.opts || []), OP('cs', 'Lanza de caballería', 2, 'w', { set: { spear: true } }), OP('gw', 'Arma a dos manos', 4, 'w', { melee: GWP }),
+      OP('la', 'Armadura ligera', 2, 'a', { arm: 'light' }), OP('ha', 'Armadura pesada', 4, 'a', { arm: 'heavy' }),
+      OP('ta', 'Hachas arrojadizas', 2, 't', { ranged: { range: 9, s: 5, ap: 0, shots: 1, ab: 0, ms: true, sr: ['quickShot'] } }), OP('jv', 'Jabalinas', 2, 't', { ranged: { range: 12, s: 4, ap: 0, shots: 1, ab: 0, ms: true, sr: ['quickShot'] } }),
+      OP('sh', 'Escudo', 2, null, { avOpt: { shield: 1 } })]; } }
+  // Bruja de las Ramas (FoF p.109): arma adicional +3 / a dos manos +4
+  put('we_branchwraith', [OP('ahw', 'Arma de mano adicional', 3, 'w', AHW), OP('gw', 'Arma a dos manos', 4, 'w', { melee: GWP })]);
+  // Doncella de la Reina (FoF p.187): armadura pesada en vez de ligera +3
+  put('he_handmaiden', [OP('ha', 'Armadura pesada en vez de ligera', 3, null, { arm: 'heavy' })]);
+  // Ent Anciano (FoF p.81): Nivel 3 +30 / Nivel 4 +60
+  put('we_ancient', [OP('w3', 'Mago de nivel 3', 30, 'm', { set: { wizard: { level: 3, lore: UNITS.we_ancient?.wizard?.lore || 'battle' } } }), OP('w4', 'Mago de nivel 4', 60, 'm', { set: { wizard: { level: 4, lore: UNITS.we_ancient?.wizard?.lore || 'battle' } } })]);
+  // Sargento de armas (FoF p.45): alabarda +2 / arma adicional +2 / lanza de caballería +2 (si va montado); escudo +2
+  for (const id of ['br_sergeant', 'br_sergeant_mtd']) put(id, [OP('hb', 'Alabarda', 2, 'w', { melee: { sb: 1, ap: 1, ab: 1, apCharge: 1, twoHands: true } }), OP('ahw', 'Arma de mano adicional', 2, 'w', AHW),
+    ...(id === 'br_sergeant_mtd' ? [OP('cs', 'Lanza de caballería', 2, 'w', { set: { spear: true } })] : []), OP('sh', 'Escudo', 2, null, { avOpt: { shield: 1 } })], true);
+  // Escaramuzadores Esqueleto (RH p.66): equipo base solo armas de mano (4); UNA de arcos de guerra +1 / escudos +1
+  for (const id of ['tk_skirmishers', 'tk_skirmishers_amb']) { const u = UNITS[id]; if (!u) continue; u.ppm = 4; const bow = u.ranged; delete u.ranged;
+    u.opts = [...(u.opts || []), OP('wb', 'Arcos de guerra', 1, 'w', { ranged: bow }), OP('sh', 'Escudos', 1, 'w', SH)]; }
+  // Caballeros Elegidos del Caos (RH p.76): armadura completa en vez de pesada +3 por modelo
+  put('woc_chosen_knights', [OP('fp', 'Armadura completa en vez de pesada', 3, null, { arm: 'plate' })]);
+  // Jinetes Salvajes (FoF p.84): escudos +1 por modelo
+  put('we_wild_riders', [OP('sh', 'Escudos', 1, null, SH)]);
+}
+// ===== v870 (cont.) — armas de campeón y opciones de monstruo del libro =====
+{
+  const CW = (id, label, cost, wrg) => ({ id, label, cost, cnt: true, cap: 1, needChamp: true, keepBase: true, wrg });
+  const PIST = { range: 12, s: 4, ap: 1, shots: 1, ab: 1, sr: ['quickShot'] };
+  const addO = (ids, arr) => { for (const id of [].concat(ids)) if (UNITS[id]) UNITS[id].opts = [...(UNITS[id].opts || []), ...arr]; };
+  // Enanos (FoF p.50-51, p.56): el Veterano / Veterano Certero sustituye su ballesta o arcabuz por pistola (gratis) o par de pistolas (+5)
+  addO(['dw_quarrellers', 'dw_thunderers'], [CW('vp', 'Veterano: pistola (sustituye a su ballesta/arcabuz)', 0, { ...PIST, bs: 4 }), CW('vb', 'Veterano: par de pistolas (sustituye a su ballesta/arcabuz)', 5, { ...W.pistols, bs: 4 })]);
+  addO('dw_rangers', [CW('vp', 'Certero: pistola (sustituye a su ballesta)', 0, { ...PIST, bs: 4 }), CW('vb', 'Certero: par de pistolas (sustituye a su ballesta)', 5, { ...W.pistols, bs: 4 })]);
+  // Rompehierros (FoF p.58): el Barbaférrea sustituye su escudo por par de pistolas de drakefuego (+10) o drakogun (+10) y puede llevar bombas de cenizas (+15)
+  addO('dw_ironbreakers', [CW('ibp', 'Barbaférrea: par de pistolas de drakefuego (sustituye al escudo)', 10, { range: 12, s: 5, ap: 1, shots: 2, ab: 2, flaming: true, sr: ['quickShot'] }),
+    CW('ibg', 'Barbaférrea: drakogun (sustituye al escudo)', 10, { range: 18, s: 5, ap: 1, shots: 1, ab: 2, flaming: true, sr: ['quickShot'] }),
+    CW('ibb', 'Barbaférrea: bombas de cenizas', 15, { range: 8, s: 5, ap: 1, shots: 1, ab: 0, bombHits: 'D6+1', flaming: true, sr: ['quickShot'] })]);
+  // Tropas Estatales de proyectiles (FoF p.72): el Sargento sustituye su ballesta/arcabuz por par de pistolas +5, rifle largo de Hochland +8 o arcabuz de repetición +5
+  addO(['crossbowmen', 'handgunners'], [CW('sbp', 'Sargento: par de pistolas', 5, { ...W.pistols, bs: 4 }),
+    CW('shl', 'Sargento: rifle largo de Hochland', 8, { range: 36, s: 4, ap: 1, shots: 1, ab: 1, cumbersome: true, pickModel: true, bs: 4, sr: ['ponderous'] }),
+    CW('srh', 'Sargento: arcabuz de repetición', 5, { range: 24, s: 4, ap: 1, shots: 3, ms: true, ab: 1, bs: 4, sr: ['ponderous'] })]);
+  // Pistoleros (FoF p.78): el Veterano sustituye su par de pistolas por blunderbuss lanzagranadas +5, arcabuz de repetición +5 o pistola de repetición (gratis)
+  addO('pistoliers', [CW('vgb', 'Veterano: arcabuz lanzagranadas', 5, { range: 24, s: 4, ap: 2, shots: 1, ab: 0, bs: 4, bombHits: 'D3+1', cumbersome: true, sr: ['ponderous'] }),
+    CW('vrh', 'Veterano: arcabuz de repetición', 5, { range: 24, s: 4, ap: 1, shots: 3, ms: true, ab: 1, bs: 4, sr: ['ponderous'] }),
+    CW('vrp', 'Veterano: pistola de repetición', 0, { range: 12, s: 4, ap: 1, shots: 3, ms: true, ab: 1, bs: 4, sr: ['quickShot'] })]);
+  // Cocatriz (RH p.100): vómito ácido +20 (Arma de aliento F3, FP −1); Ataques envenenados +10
+  addO('bm_cockatrice', [{ id: 'av', label: 'Vómito ácido (Arma de aliento: F3, FP −1)', cost: 20, per: 'unit', patch: { ranged2: { range: 8, s: 3, ap: 1, shots: 1, breath: true, sr: [] } } },
+    { id: 'pa', label: 'Ataques envenenados', cost: 10, per: 'unit', patch: { addSr: ['poisoned'] } }]);
+}
+// ===== v870 (cont.) — Elfos Silvanos: reglas opcionales de Jinetes del Claro y Vigías (FoF p.84, p.82); 0-1 unidad por 1.000 pts =====
+{
+  const add = (id, arr) => { if (UNITS[id]) UNITS[id].opts = [...(UNITS[id].opts || []), ...arr]; };
+  for (const id of ['we_glade_riders', 'we_glade_riders_sk']) add(id, [{ id: 'amb', label: 'Emboscadores (0-1 por 1.000 pts)', cost: 2, per1000: true, patch: { addSr: ['ambush'] } }, { id: 'dr', label: 'Disciplinados (0-1 por 1.000 pts)', cost: 2, per1000: true, patch: { addSr: ['drilled'] } }, { id: 'rm', label: 'Movimiento de reserva (0-1 por 1.000 pts)', cost: 1, per1000: true, patch: { addSr: ['reserveMove'] } }]);
+  add('we_waywatchers', [{ id: 'amb', label: 'Emboscadores (0-1 por 1.000 pts)', cost: 1, per1000: true, patch: { addSr: ['ambush'] } }, { id: 'vg', label: 'Vanguardia (0-1 por 1.000 pts)', cost: 1, per1000: true, patch: { addSr: ['vanguard'] } }, { id: 'vt', label: 'Veteranos (0-1 por 1.000 pts)', cost: 1, per1000: true, patch: { addSr: ['veteran'] } }]);
+}
+// ===== v870 (cont.) — Chamanes Orcos (RH p.19): Frenesí gratis (0-1 por 1.000 pts) y Pintura de guerra +5 (Salvación especial 6+, sin armadura) =====
+for (const id of ['orc_weirdboy', 'orc_weirdnob']) if (UNITS[id]) UNITS[id].opts = [...(UNITS[id].opts || []), { id: 'fz', label: 'Frenesí (0-1 por 1.000 pts)', cost: 0, per1000: true, patch: { addSr: ['frenzy'] } }, { id: 'wp', label: 'Pintura de guerra (requiere Frenesí)', cost: 5, req: ['fz'], patch: { ward: 6, addSr: ['warpaint'] } }];
+// ===== v870 (cont.) — Gran Chamán Bray (RH p.88): Emboscadores +10 (0-1 por 1.000 pts); Guardia de la Tumba (RH p.62): Disciplinados +1 por modelo (0-1 por 1.000 pts) =====
+if (UNITS.bm_gbs) UNITS.bm_gbs.opts = [...(UNITS.bm_gbs.opts || []), { id: 'amb', label: 'Emboscadores (0-1 por 1.000 pts)', cost: 10, per: 'unit', per1000: true, patch: { addSr: ['ambush'] } }];
+for (const id of ['tk_guard', 'tk_guard_hb', 'tk_guard_ph']) if (UNITS[id]) UNITS[id].opts = [...(UNITS[id].opts || []), { id: 'dr', label: 'Disciplinados (0-1 por 1.000 pts)', cost: 1, per1000: true, patch: { addSr: ['drilled'] } }];
+// ===== v870 (cont.) — Girocóptero / Girobombardero (FoF p.52-53): cañón de vapor de serie y, en su lugar, cañón de azufre +5 / ametralladora +10 por modelo; Necroesfinge (RH p.89): aguijón venenoso opcional +5 =====
+{
+  const STEAM = { range: 8, s: 3, ap: 1, shots: 1, breath: true, sr: [] };
+  if (UNITS.dw_gyrobomber && !UNITS.dw_gyrobomber.ranged) UNITS.dw_gyrobomber.ranged = { ...STEAM };
+  for (const id of ['dw_gyro', 'dw_gyrobomber']) if (UNITS[id]) UNITS[id].opts = [...(UNITS[id].opts || []),
+    { id: 'bg', label: 'Cañón de azufre en vez del cañón de vapor (18", F5, FP −2, D3+1 disparos, flamígero)', cost: 5, group: 'g', patch: { ranged: { range: 18, s: 5, ap: 2, shots: 'D3+1', ms: true, ab: 0, flaming: true, sr: ['quickShot'] } } },
+    { id: 'cg', label: 'Ametralladora en vez del cañón de vapor (24", F4, FP −1, Perforante (1), D6 disparos, Mover y disparar)', cost: 10, group: 'g', patch: { ranged: { range: 24, s: 4, ap: 1, shots: 'D6', ms: true, ab: 1, sr: ['moveShoot', 'quickShot'] } } }];
+  const n = UNITS.tk_necrosphinx; if (n && Array.isArray(n.slots) && n.slots.includes(STING)) { const full = n.slots; n.slots = full.filter((x) => x !== STING); n.opts = [...(n.opts || []), { id: 'es', label: 'Aguijón venenoso', cost: 5, patch: { slots: full } }]; }
+}
+// ===== v870 (cont.) — Guardia Teutogen (AJ Imperio p.38): Guardianes del Templo +1 por modelo (0-1 unidad) =====
+if (UNITS.teutogen && !(UNITS.teutogen.opts || []).some((o) => o.id === 'gt')) UNITS.teutogen.opts = [...(UNITS.teutogen.opts || []), { id: 'gt', label: 'Guardianes del Templo (0-1 unidad)', cost: 1, lim: 1, patch: { addSr: ['guardTemple'] } }];
+
+// ===== v871 — fuentes pendientes del recuento ciego (rules/RECUENTO_CIEGO.md) =====
+// Orco Bruto (RH p.42): personaje de infantería regular que acompaña a una máquina de guerra (+10 por unidad); no puede abandonarla
+UNITS.orc_bully = u({ id: 'orc_bully', faction: 'orcs', name: 'Orco Bruto', cat: 'char', tt: 'regInf', comp: 'char', ppm: 10, min: 1, max: 1, files: 1, hidden: true,
+  M: 4, WS: 3, BS: 3, S: 3, T: 4, W: 1, I: 3, A: 2, Ld: 7, arm: 'none', sr: ['bully', 'choppas'], baseW: 30, baseD: 30, blurb: 'Personaje que acompaña a una máquina de guerra goblin: las máquinas amigas en su alcance de mando usan su Liderazgo.' });
+
+// Taladro de vapor del Prospector (FoF p.51, fof.txt:1031,1046-1049): +20 pts por unidad, solo el Prospector (campeón); F+3, FP −3, Carga furiosa, a dos manos, Golpea último
+// (arma propia del campeón: el Prospector combate aparte con ella, ver champWpn en rules.js) y la unidad de Mineros en reserva con un Prospector con taladro puede repetir el D6 de llegada (drillRR)
+if (UNITS.dw_miners) {
+  UNITS.dw_miners.hidOpts = [...(UNITS.dw_miners.hidOpts || []), { id: 'sd_c', label: 'Taladro de vapor (solo el Prospector)', cost: 0, patch: { melee: { sb: 3, ap: 3, ab: 0, twoHands: true, last: true }, addSr: ['furiousCharge'] } }];
+  UNITS.dw_miners.opts = [...(UNITS.dw_miners.opts || []), { id: 'sd', label: 'Prospector: taladro de vapor (F+3, FP −3, Carga furiosa, a dos manos, Golpea último; repite el D6 de llegada de la reserva)', cost: 20, per: 'unit', needChamp: true, patch: { set: { champWpn: 'sd_c', drillRR: true } } }];
+}
+// Barbaférrea (FoF p.58, fof.txt:924-931): al sustituir su escudo por pistolas de drakefuego o drakogun el Barbaférrea pierde el +1 de salvación del escudo (armadura por modelo: champWpn → vista propia del campeón)
+if (UNITS.dw_ironbreakers) {
+  UNITS.dw_ironbreakers.hidOpts = [...(UNITS.dw_ironbreakers.hidOpts || []), { id: 'ibc', label: 'Barbaférrea sin escudo', cost: 0, patch: { avOpt: { shield: 0 } } }];
+  UNITS.dw_ironbreakers.opts = UNITS.dw_ironbreakers.opts.map((o) => (o.id === 'ibp' || o.id === 'ibg') ? { ...o, patch: { set: { champWpn: 'ibc' } } } : o);
+}
+// Jefe de Guerra / Gran Jefe Goblin Nocturno sobre Calamar... Squig Cavernario Gigante (RH p.16-20, rh.txt:601,707,749-770): +25 pts, +1 Herida, M 3D6 (Movimiento aleatorio), HA4 F5 I3 A3, Piel acorazada (1), Odio (Enanos), Impactos (D3), Solitario;
+// Gran Boca: Combate F, FP −1, Perforante (1), Golpe letal (solo los ataques de la montura)
+for (const [b, id, nm] of [['ng_warboss', 'ng_warboss_squig', 'Jefe de Guerra Goblin Nocturno sobre squig cavernario gigante'], ['ng_bigboss', 'ng_bigboss_squig', 'Gran Jefe Goblin Nocturno sobre squig cavernario gigante']]) if (UNITS[b]) {
+  mkVariant(b, id, { name: nm, ppm: UNITS[b].ppm + 25, W: UNITS[b].W + 1, A: UNITS[b].A + 3 /* A = jinete + montura (convención v512) */, randM: '3D6', mount: true, mountAtk: { a: 3, S: 5, ap: 1, ab: 1, kb: true, ws: 4, i: 3 }, impact: { n: 'D3', S: 5, ap: 0 }, avOpt: { ...(UNITS[b].avOpt || {}), hide: 1 }, baseW: 50, baseD: 50, addSr: ['impact', 'loner', 'randMove'],
+    blurb: 'Sobre squig cavernario gigante (+25): +1 Herida, Movimiento aleatorio 3D6, Piel acorazada (1), Impactos (D3), Solitario; la Gran Boca (F5, FP −1, Perforante 1) tiene Golpe letal solo en los ataques de la montura.' });
+  FIG_ALIAS[id] = 'squig_hoppers'; if (!ARMIES.orcs.includes(id)) ARMIES.orcs.push(id);
+}
+// v900 C7: las restricciones por tipo de Jefe/Chamán de los objetos mágicos Orcos/Goblins (aj_orcs2.txt:1437 Backstabber «Goblin Bosses and Night Goblin Bosses only»; 1444-1446 Dead 'Ard «Black Orc Bosses and Orc Bosses whose troop type is infantry, cavalry or chariot»; 1494 Trophy Rack «Black Orc, Orc, Goblin and Night Goblin Bosses»; 1562-1566 Hag's Brew «Orc, Goblin and Night Goblin Shamans») valen también para sus variantes montadas (jabalí, lobo, araña, squig, carro, wyvern)
+{ const fam = (rx) => Object.keys(UNITS).filter((k) => rx.test(k));
+  const isBoss = /^(orc|black|gob|ng)_(warboss|bigboss)/, isSham = /^(orc_weird|gob_odd|ng_odd)(boy|nob|git)/;
+  if (ITEMS.aj_backstabber) ITEMS.aj_backstabber.onlyT = fam(/^(gob|ng)_(warboss|bigboss)/);
+  if (ITEMS.aj_deadard) ITEMS.aj_deadard.onlyT = fam(/^(orc|black)_(warboss|bigboss)/).filter((k) => UNITS[k].tt !== 'monCreature');
+  if (ITEMS.aj_trophy) ITEMS.aj_trophy.onlyT = fam(isBoss);
+  if (ITEMS.aj_hagbrew) ITEMS.aj_hagbrew.onlyT = fam(isSham); }
+// Cuerno de Isha (FoF p.187, fof.txt:6205-6218): +25 pts, 0-1 Doncella de la Reina; un solo uso, en Mando, chequeo de Liderazgo propio; +1 para impactar y herir a ella y a su unidad (acción 'hornIsha')
+if (UNITS.he_handmaiden) UNITS.he_handmaiden.opts = [...(UNITS.he_handmaiden.opts || []), { id: 'hi', label: 'Cuerno de Isha (0-1 Doncella de la Reina; un solo uso)', cost: 25, per: 'unit', lim: 1, patch: { set: { hornIsha: true } } }];
+// Tatuajes talismánicos (FoF p.138, fof.txt:4710,5803): los Magos Elfos Silvanos pueden tener la regla por +15 pts; Salvación especial 6+ contra cualquier herida
+for (const id of ['we_spellsinger', 'we_spellweaver', 'we_singer_unicorn', 'we_weaver_unicorn']) if (UNITS[id]) UNITS[id].opts = [...(UNITS[id].opts || []), { id: 'tt', label: 'Tatuajes talismánicos (Salvación especial 6+)', cost: 15, per: 'unit', patch: { ward: 6, addSr: ['talTattoos'] } }];
+RULES.talTattoos = ['Tatuajes talismánicos', 'Su portador tiene una Salvación especial 6+ contra cualquier herida sufrida (FoF p.138).'];
+// v873 (Fase B del recuento ciego; Core p.216 Warbow «S = S», p.219-220 Javelin «S», Throwing weapon «S», Throwing axe «S+1»): la Fuerza de estas armas a distancia es la del portador (más el modificador), no un valor fijo. Antes se fijaba en F3 (arco de guerra, jabalina) o en F3/F4 aun con portadores de otra Fuerza (Jefe de Tribu Marauder F4, Capitán/Príncipe Renegado F4, Centigor Jefe F5…). sMod = modificador sobre la F del portador; rangedOf1 lo resuelve al disparar.
+{
+  const fp = (r) => { if (!r || r.range == null || r.ap || r.ab || r.poison || r.breath || r.flaming || r.noPen || r.indirect || r.cannon || r.blast || r.minRange || r.sMod != null) return null; const sr = r.sr || [], one = sr.length === 1 && sr[0] === 'quickShot';
+    if (r.range === 24 && r.s === 3 && r.shots === 1 && !r.ms && sr.length === 1 && sr[0] === 'volley') return 0; // arco de guerra
+    if (r.range === 12 && r.shots === 1 && r.s >= 3 && r.s <= 4 && ((r.ms && one) || (!r.ms && sr.length === 2 && sr.includes('moveShoot') && sr.includes('quickShot')))) { r.sr = ['moveShoot', 'quickShot']; delete r.ms; return 0; } // jabalina: Mover y disparar + Disparo rápido, sin disparos múltiples (Core p.219)
+    if (r.range === 9 && r.shots === 1 && r.ms && one && r.s >= 3 && r.s <= 5) { delete r.ms; return 1; } // hacha arrojadiza: solo Disparo rápido (Core p.220)
+    if (r.range === 9 && r.shots === 2 && r.ms && sr.length === 2 && sr.includes('moveShoot') && sr.includes('quickShot')) return 0; // arma arrojadiza
+    return null; };
+  for (const u of Object.values(UNITS)) for (const r of [u.ranged, ...(u.opts || []).map((o) => o.patch?.ranged)]) { const m = fp(r); if (m != null) r.sMod = m; }
+}
+
+// v907 (Fase H2) — FAQ & Errata 1.5.3 (Warhammer Community, 7-jul-2026): Forces of Fantasy, Ravening Hordes y Arcane Journals. Solo las entradas nuevas o modificadas respecto a la 1.5.2 (resaltadas en el PDF).
+{
+  const ids = (rx) => Object.keys(UNITS).filter((k) => rx.test(k));
+  const each = (list, f) => { for (const k of list) if (UNITS[k]) f(UNITS[k], k); };
+  const addSr = (list, ...a) => each(list, (u) => { u.sr = [...new Set([...(u.sr || []), ...a])]; });
+  const delSr = (list, ...a) => each(list, (u) => { u.sr = (u.sr || []).filter((x) => !a.includes(x)); });
+  const dp = (list, d) => each(list, (u) => { u.ppm += d; });
+  const mn = (list, n) => each(list, (u) => { u.min = n; });
+  // --- Forces of Fantasy 1.5.3 ---
+  addSr(['dw_gyro'], 'dispersedFormation');                                              // p.28 Gyrocopters: Formación dispersa
+  delSr(['dw_scoutgyro'], 'extendedFormation'); addSr(['dw_scoutgyro'], 'dispersedFormation'); // p.44 Scout Gyrocopters: Extendida → Dispersa
+  dp(ids(/^dw_cannon(_|$)/), -5); dp(ids(/^dw_organ(_|$)/), -5); dp(ids(/^dw_flame(_|$)/), -5); // p.31 Cannon 95, Organ Guns 115, Flame Cannon 120
+  each(['dw_miners'], (u) => { for (const o of u.opts || []) if (o.id === 'bc') o.cost = 1; }); // p.26 Miners: cargas de demolición +1 pto por modelo
+  addSr(ids(/^dw_slayers(_|$)/), 'furiousCharge');                                       // p.27 Troll Slayers y Giant Slayers: Carga furiosa
+  each(['helstorm'], (u) => { u.ranged = { ...u.ranged, s: 4, ap: 2 }; });               // p.73 Helstorm: F4, FP -2
+  addSr(['free_company', 'greatswords'], 'furiousCharge');                               // p.59 Free Company Militia, p.60 Greatswords: Carga furiosa
+  dp(['pistoliers'], -1); dp(ids(/^empire_knights(_|$)/), -2); dp(ids(/^inner_circle(_|$)/), -2); // p.62 Pistoliers 15, p.64 Empire Knights 20, p.65 Inner Circle 28
+  each(['we_branchwraith'], (u) => { u.M = 6; u.melee = { ...(u.melee || {}), ab: 1 }; }); addSr(['we_branchwraith'], 'furiousCharge'); // p.125 Branchwraith: M6, Armour Bane (1), Furious Charge
+  each(ids(/^we_dryads(_|$)/), (u) => { u.M = 6; u.melee = { ...(u.melee || {}), ab: 1 }; }); addSr(ids(/^we_dryads(_|$)/), 'furiousCharge'); // p.133 Dryad & Nymph
+  each(ids(/^we_treekin(_|$)/), (u) => { u.T = 6; });                                    // p.133 Tree Kin & Elder: R6
+  mn(['br_errant', 'br_realm'], 3);                                                       // p.95 Knights Errant y Mounted Knights of the Realm: 3+
+  each(['we_wardancers'], (u) => { u.S = 4; u.A = 2; });                                  // p.131 Wardancer F4 A2 (Bladesinger A3 = campeón +1)
+  mn(['we_sisters', 'we_wild_riders'], 4);                                                // p.135 Sisters of the Thorn 4+, p.136 Wild Riders 4+
+  dp(ids(/^we_warhawks(_|$)/), -3);                                                       // p.137 Warhawk Riders 41
+  dp(ids(/^he_spearmen(_|$)/), -1); dp(ids(/^he_archers(_|$)/), -1); dp(ids(/^he_seaguard(_|$)/), -1); // p.44 Spearmen 8, Archers 9; p.162 Sea Guard 10
+  mn(['he_silverhelms'], 4); mn(['he_dragonprinces'], 3);                                 // p.169 Silver Helms 4+, p.170 Dragon Princes 3+
+  dp(['he_boltthrower'], -10);                                                            // Eagle-claw Bolt Thrower 70
+  each(['we_orion'], (u) => { u.T = 6; u.ppm = 405; });                                  // Orion: R6, 405 (Fear ya estaba incluido en Terror)
+  dp(['he_lionguard'], -1); dp(['he_merwyrm'], -25);                                      // Lion Guard 17, Merwyrms 200
+  // --- Ravening Hordes 1.5.3 ---
+  addSr(ids(/^orc_(boyz|twin|arrers|bigs|frenzy)(_|$)/), 'furiousCharge');               // p.22 Orc Mobs
+  each(ids(/^trolls$/), (u) => { u.Ld = 6; u.ppm = 39; }); each(['river_trolls'], (u) => { u.Ld = 6; u.ppm = 47; }); each(['stone_trolls'], (u) => { u.Ld = 7; u.ppm = 43; }); // Common/River/Stone Trolls
+  each(ids(/^goblins(_|$)/), (u) => { u.I = 3; });                                        // p.23 Goblin & Boss: I3
+  each(['orc_giant', 'bm_giant', 'orc_bonegrinder'], (u) => { u.T = 7; });                // Giants / Chaos Giant / Bonegrinder Giants: R7
+  each(ids(/^woc_.*dragon$/), (u) => { u.baseW = 100; u.baseD = 150; });                 // Chaos Dragon: peana 100 x 150 mm
+  addSr(['empire_general_peg', 'empire_captain_peg', 'empire_lord_peg', 'br_duke_peg', 'br_baron_peg', 'br_paladin_peg'], 'arc90'); // p.56 Pegasus y p.90 Barded Pegasus: visión de 90°, sin 360°
+  each(['woc_dprince'], (u) => { u.W = 5; u.tt = 'monCreature'; u.stompN = 'D3+1'; u.sr = [...new Set([...u.sr, 'stomp'])]; }); // p.57 Daemon Prince: H5, Criatura monstruosa (personaje), Pisotón (D3+1)
+  each(['woc_chimera'], (u) => { u.W = 5; u.ppm = 170; u.stompN = 'D3'; });              // p.75 Chimera: H5, 170, Pisotón (D3)
+  addSr(ids(/^woc_(lord|exalted|aspiring|sorc|exsorc)_daemon$/), 'counterCharge');       // Daemonic Mount: Contracarga (y barding)
+  each(ids(/^woc_(lord|exalted|aspiring|sorc|exsorc)_daemon$/), (u) => { u.avOpt = { ...(u.avOpt || {}), barding: 1 }; });
+  each(ids(/^woc_warriors(_|$)/), (u) => { u.ward = 6; }); addSr(ids(/^woc_warriors(_|$)/), 'chaosArmour', 'furiousCharge'); // p.60 Chaos Warriors: Armadura del Caos (6+), Carga furiosa
+  addSr(['woc_chosen'], 'furiousCharge');                                                 // p.61 Chosen Chaos Warriors
+  dp(ids(/^woc_ogres(_|$)/), -2);                                                         // p.64 Chaos Ogres 31
+  each(['woc_trolls'], (u) => { u.Ld = 6; u.ppm = 39; });                                 // p.64 Chaos Trolls: Ld6, 39
+  addSr(ids(/^bm_(bestigor|gor|gor_aw)(_|$)/), 'furiousCharge');                          // p.96-97 Bestigor Herds, Gor Herds
+  each(['woc_knights'], (u) => { u.ward = 6; }); addSr(['woc_knights'], 'chaosArmour', 'counterCharge'); // Chaos Knights: Armadura del Caos (6+), Contracarga
+  mn(['woc_chosen_knights'], 3); mn(ids(/^bm_dragon_ogres(_|$)/), 2);                     // Chosen Chaos Knights 3+, Dragon Ogres 2-9
+  each(ids(/^bm_jabberslythe(_|$)/), (u) => { u.WS = 5; u.ppm = 185 + (u.ppm - 195); });  // p.105 Jabberslythe WS5, 185
+  dp(['bm_cockatrice'], -15); each(['bm_cygor'], (u) => { u.T = 6; u.ppm = 205; }); each(['bm_ghorgon'], (u) => { u.T = 7; }); // Cockatrice 155, Cygor R6 205, Ghorgon R7
+  each(['troll_hag'], (u) => { u.WS = 3; });                                              // p.38 Troll Hag WS3
+  each(ids(/^tk_ushabti(_|$)/), (u) => { u.BS = 2; });                                    // p.135 Ushabti BS2
+  mn(['tk_horsemen'], 4); dp(ids(/^tk_stalkers(_|$)/), -3);                               // p.137 Skeleton Horsemen 4+, p.140 Sepulchral Stalkers 49
+  // --- Arcane Journal: The War of Settra's Fury (errata 1.5.3) ---
+  addSr(['bm_warped'], 'furiousCharge');                                                  // Warped Gors: Carga furiosa
+  addSr(ids(/^bm_warherd/).filter((k) => !/_u$/.test(k)), 'furiousCharge');               // Primal Warherds: Carga furiosa (solo Gors; los Ungors llevan su propia lista en mixRear)
+  each(ids(/^bm_preyton(_|$)/), (u) => { u.W = 5; });                                     // Preyton H5
+}
+// v875 (Fase B3, Core p.105 y p.204-205): Fuerza de Unidad de los personajes con montura monstruosa o de carro tras los ajustes de montura (Heridas, +R, etc.): monstruo y behemot = Heridas iniciales del modelo entero; carro ligero 3 y pesado 5 por modelo (antes se quedaba la FU calculada con el perfil base del personaje: Señor Oscuro en Dragón Negro 3 en vez de 9, Heraldo de Slaanesh en carro 1 en vez de 3, Señor Oscuro en carro 1 en vez de 5)
+for (const d of Object.values(UNITS)) {
+  if (d.cat !== 'char' || !d.mount) continue;
+  if (d.tt === 'monCreature' || d.tt === 'behemoth') d.us = d.W;
+  else if ((d.tt === 'lightChar' || d.tt === 'heavyChar') && d.us === TROOP.char.us) d.us = TROOP[d.tt].us;
+}
+// v890 (Core p.190 «Troop Type Table» + p.204 «Characters & Troop Type»: un personaje sobre montura de caballería es de la subcategoría de la montura —ligera/pesada 2, monstruosa 3—; sobre carro, la del carro): la FU de los personajes montados y de las copias/parches que cambiaron de tipo de tropa sin recalcularla
+for (const [id, d] of Object.entries(UNITS)) {
+  if (d.cat === 'char' && d.mount && d.tt === 'char' && d.us === TROOP.char.us && !/^ng_/.test(id)) d.us = /^(br_(duke|baron|paladin)_peg|lm_skchief_(terra|ripper)|dm_herald_(khorne_jug|nurgle_pal))/.test(id) ? TROOP.monCav.us : /^ct_(magistrate|strategist)_lantern$/.test(id) ? TROOP.heavyChar.us : TROOP.heavyCav.us; // Pegaso con barda/Terradón/Ripperdáctilo/Juggernaut/Palanquín: caballería monstruosa; Linterna Celeste: carro pesado; el resto (corcel, jabalí, lobo, Gélido, unicornio…): caballería ligera o pesada
+  if (d.cat === 'char' && d.mount && d.tt === 'monCav' && d.us === TROOP.char.us) d.us = TROOP.monCav.us;
+  if (['de_shrine', 'tk_settra', 'ok_ironblaster', 'dm_skullcannon'].includes(id)) d.us = TROOP.heavyChar.us; // carro pesado (Bloodwrack Shrine, Settra, Ironblaster)
+  if (/^bm_preyton/.test(id)) d.us = d.W; // criatura monstruosa: FU = Heridas iniciales
+}
 
 export const __ev = (s) => eval(s);

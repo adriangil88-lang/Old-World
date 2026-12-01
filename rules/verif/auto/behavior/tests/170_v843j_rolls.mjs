@@ -42,7 +42,7 @@ T('v843j-inv-static', 'rules/VERIFICACION.md v843j (inventario exhaustivo)', 'In
 T('v843j-inv-rnd', 'rules/VERIFICACION.md v843j (aleatoriedad que no es una tirada del libro)', 'Todo uso directo de rnd(s) está en una función catalogada con motivo (geometría/dirección de dispersión, elecciones al azar, muestreo estadístico interno): no hay dado del libro oculto', () => {
   const body = SRC.slice(0, SRC.indexOf('// <<SITES')).split('\n'); let fn = ''; const c = {};
   body.forEach((l) => { const m = /^(?:export )?(?:async )?function\s+(\w+)|^(?:export )?const\s+(\w+)\s*=\s*(?:\(|async|function|\w+\s*=>)/.exec(l); if (m) fn = m[1] || m[2]; if (/^(export function rnd|  let a = \(s\.rng|  let t = Math\.imul|  t = \(t|  return \(\(t \^)/.test(l) || /^const (d6|d3|r6|r3) /.test(l)) return; const n = (l.match(/\brnd\((s|CUR)\)/g) || []).length; if (n) c[fn] = (c[fn] || 0) + n; });
-  const OK = ['spawnEdge', 'chaosCart', 'axeSetup', 'createGame', 'stirAuto', 'stirEntryPos', 'autoFlank', 'woundAndSave0', 'tplPlan', 'vanguardMoves', 'resolveShot0', 'flyHit', 'applySpell0', 'attackProfile0', 'handAlloc', 'handStrike', 'fightGroup', 'zzzzap', 'resolveCombats', 'beginStrategy', 'nomSetup', 'apply0', 'peekRollOff'];
+  const OK = ['peekDie', 'chaosRewards', 'spawnEdge', 'chaosCart', 'axeSetup', 'createGame', 'stirAuto', 'stirEntryPos', 'autoFlank', 'woundAndSave0', 'tplPlan', 'compulsoryMoves', 'vanguardMoves', 'resolveShot0', 'flyHit', 'applySpell0', 'attackProfile0', 'handAlloc', 'handStrike', 'fightGroup', 'zzzzap', 'resolveCombats', 'beginStrategy', 'nomSetup', 'apply0', 'peekRollOff'];
   eq(Object.keys(c).filter((f) => !OK.includes(f)), [], 'rnd(s) en funciones no catalogadas');
   ok(Object.keys(c).length >= 18, 'inventario rnd demasiado corto');
 });
@@ -84,7 +84,7 @@ T('v843j-effect-hook', 'rules/VERIFICACION.md v843j (efectos solo registrados)',
   const d = structuredClone(s); d.askMode = null; cur(d); const ev = []; R.logE(ev, 'Sin ack', { k: 'hold', owner: 0 }); eq(ev.length, 1);
 });
 T('v843j-breakdown', CORE + ' (To Hit / To Wound / Ranged to hit)', 'Desglose regla por regla: impactar en melé muestra «Miedo +1», herir muestra el modificador a la Resistencia, disparo muestra «largo alcance +1»; el neto coincide con el número final', () => {
-  const r = bout('state_troops', {}, 'orc_boyz', {}, { noFight: true, charge: 4, fa: 'empire', fb: 'orcs' }); const s = r.s; const a0 = U(s, 'state_troops', 0), b0 = U(s, 'orc_boyz', 1); a0.fearFrom = b0.id; (b0.fx ||= []).push({ k: 'whipT', perm: true }); cur(s);
+  const r = bout('state_troops', {}, 'orc_boyz', {}, { noFight: true, charge: 4, fa: 'empire', fb: 'orcs' }); const s = r.s; const a0 = U(s, 'state_troops', 0), b0 = U(s, 'orc_boyz', 1); a0.fearFrom = b0.id; (b0.fx ||= []).push({ k: 'whipT', perm: true, ms: [b0.models] }); // v894 C3b: la marca es por modelo (el último de la reserva) cur(s);
   const a = ackRun(s, (c) => { cur(c); R.resolveCombats(c, []); });
   const h = a.needs.find((n) => n.title === 'Tirada para impactar'); const bk = h.tbls.find((t) => t.k === 'kv' && /Modificadores/.test(t.cap)); ok(bk, 'sin desglose de impactar');
   ok(bk.rows.some((x) => /Miedo/.test(x[0]) && x[1] === '+1'), JSON.stringify(bk.rows)); eq(bk.rows[bk.rows.length - 1][1], h.tbls[0].need, 'el resultado final coincide con el número resaltado');
@@ -116,7 +116,7 @@ T('v843j-game-windows', 'rules/VERIFICACION.md v843j (inventario dinámico en pa
           G.s.askMode = null; const snap = structuredClone(G.s); seen = [];
           try { G.s.askMode = { 0: true, 1: true, ack: { 0: true, 1: true } }; r = R.apply(G.s, act); G.s.askMode = null; break; } catch (e) {
             G.s.askMode = null; if (!e.need) throw e; G.s = snap; titles[e.need.title] = (titles[e.need.title] || 0) + 1;
-            const v = e.need.ack ? 'ok' : e.need.opts[tries % e.need.opts.length][0]; if (e.need.ack) { if (++nAck > 3000) throw new Error('bucle'); } else if (++tries > 30) throw new Error('bucle de preguntas');
+            const v = e.need.ack ? 'ok' : /casEnd/.test(String(e.need.k)) ? 'R' /* v907: sin avisos la elección del extremo de las bajas es siempre la por omisión (casEnd no lee ans fuera del modo de preguntas): se contesta igual para comparar el estado */ : e.need.opts[tries % e.need.opts.length][0]; if (e.need.ack) { if (++nAck > 3000) throw new Error('bucle'); } else if (++tries > 30) throw new Error('bucle de preguntas');
             act = { ...act, ans: { ...(act.ans || {}), [e.need.k]: v } };
           }
         }

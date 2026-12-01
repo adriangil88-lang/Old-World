@@ -1,0 +1,1117 @@
+libro	id	clase	metodo	file:line	nota
+leg_skaven	SK-001	OK	ejecutado	app/js/data.js:1768	Skaven Warlord: perfil M WS BS S T W I A Ld = 5 6 4 4 4 3 7 4 7 (txt:97); el valor sale de R.D de una partida real
+leg_skaven	SK-002	OK	ejecutado	app/js/data.js:1768	Skaven Warlord: coste al mínimo de 1 modelo(s) = 90 pts (txt:97)
+leg_skaven	SK-003	OK	ejecutado	app/js/data.js:1768	Skaven Warlord: tipo de tropa char
+leg_skaven	SK-004	OK	ejecutado	app/js/data.js:1768	Skaven Warlord: peana 25x25 mm
+leg_skaven	SK-005	OK	ejecutado	app/js/data.js:1768	Skaven Warlord: tamaño de unidad 1-1 (txt:97)
+leg_skaven	SK-006	OK	ejecutado	app/js/data.js:1768	Skaven Warlord: armadura efectiva AV 6+ (equipo de txt:97)
+leg_skaven	SK-007	OK	ejecutado	app/js/data.js:1768	Skaven Warlord: regla especial «Scurry Away» (txt:115)
+leg_skaven	SK-008	OK	ejecutado	app/js/data.js:1768	Skaven Warlord: regla especial «Verminous Valour» (txt:115)
+leg_skaven	SK-009	OK	ejecutado	app/js/data.js:1768	Skaven Warlord: regla especial «Warband» (txt:115)
+leg_skaven	SK-010	OK	ejecutado	app/js/data.js:1768	Skaven Warlord: regla especial «Warpstone Weapons» (txt:115)
+leg_skaven	SK-011	OK	ejecutado	app/js/data.js:1771	Skaven Chieftain: perfil M WS BS S T W I A Ld = 5 5 4 4 4 2 6 3 6 (txt:98); el valor sale de R.D de una partida real
+leg_skaven	SK-012	OK	ejecutado	app/js/data.js:1771	Skaven Chieftain: coste al mínimo de 1 modelo(s) = 45 pts (txt:98)
+leg_skaven	SK-013	OK	ejecutado	app/js/data.js:1771	Skaven Chieftain: tipo de tropa char
+leg_skaven	SK-014	OK	ejecutado	app/js/data.js:1771	Skaven Chieftain: peana 25x25 mm
+leg_skaven	SK-015	OK	ejecutado	app/js/data.js:1771	Skaven Chieftain: tamaño de unidad 1-1 (txt:98)
+leg_skaven	SK-016	OK	ejecutado	app/js/data.js:1771	Skaven Chieftain: armadura efectiva AV 6+ (equipo de txt:98)
+leg_skaven	SK-017	OK	ejecutado	app/js/data.js:1771	Skaven Chieftain: regla especial «Scurry Away» (txt:115)
+leg_skaven	SK-018	OK	ejecutado	app/js/data.js:1771	Skaven Chieftain: regla especial «Verminous Valour» (txt:115)
+leg_skaven	SK-019	OK	ejecutado	app/js/data.js:1771	Skaven Chieftain: regla especial «Warband» (txt:115)
+leg_skaven	SK-020	OK	ejecutado	app/js/data.js:1771	Skaven Chieftain: regla especial «Warpstone Weapons» (txt:115)
+leg_skaven	SK-021	OK	ejecutado	app/js/data.js:1774	Grey Seer: perfil M WS BS S T W I A Ld = 5 3 3 3 4 3 5 2 7 (txt:121); el valor sale de R.D de una partida real
+leg_skaven	SK-022	OK	ejecutado	app/js/data.js:1774	Grey Seer: coste al mínimo de 1 modelo(s) = 185 pts (txt:121)
+leg_skaven	SK-023	OK	ejecutado	app/js/data.js:1774	Grey Seer: tipo de tropa char
+leg_skaven	SK-024	OK	ejecutado	app/js/data.js:1774	Grey Seer: peana 25x25 mm
+leg_skaven	SK-025	OK	ejecutado	app/js/data.js:1774	Grey Seer: tamaño de unidad 1-1 (txt:121)
+leg_skaven	SK-026	OK	ejecutado	app/js/data.js:1774	Grey Seer: armadura efectiva AV 7+ (equipo de txt:121)
+leg_skaven	SK-027	OK	ejecutado	app/js/data.js:1774	Grey Seer: regla especial «Lore of the Horned Rat» (txt:142)
+leg_skaven	SK-028	OK	ejecutado	app/js/data.js:1774	Grey Seer: regla especial «Magical Attacks» (txt:142)
+leg_skaven	SK-029	OK	ejecutado	app/js/data.js:1774	Grey Seer: regla especial «Magic Resistance (-1)» (txt:142)
+leg_skaven	SK-030	OK	ejecutado	app/js/data.js:1774	Grey Seer: regla especial «Scurry Away» (txt:142)
+leg_skaven	SK-031	OK	ejecutado	app/js/data.js:1774	Grey Seer: regla especial «Verminous Valour» (txt:142)
+leg_skaven	SK-032	OK	ejecutado	app/js/data.js:1774	Grey Seer: regla especial «Warband» (txt:142)
+leg_skaven	SK-033	OK	ejecutado	app/js/data.js:1774	Grey Seer: regla especial «Warpstone Weapons» (txt:142)
+leg_skaven	SK-034	OK	ejecutado	app/js/data.js:1786	Warlock Engineer: perfil M WS BS S T W I A Ld = 5 3 3 3 3 2 4 2 5 (txt:149); el valor sale de R.D de una partida real
+leg_skaven	SK-035	OK	ejecutado	app/js/data.js:1786	Warlock Engineer: coste al mínimo de 1 modelo(s) = 35 pts (txt:149)
+leg_skaven	SK-036	OK	ejecutado	app/js/data.js:1786	Warlock Engineer: tipo de tropa char
+leg_skaven	SK-037	OK	ejecutado	app/js/data.js:1786	Warlock Engineer: peana 25x25 mm
+leg_skaven	SK-038	OK	ejecutado	app/js/data.js:1786	Warlock Engineer: tamaño de unidad 1-1 (txt:149)
+leg_skaven	SK-039	OK	ejecutado	app/js/data.js:1786	Warlock Engineer: armadura efectiva AV 7+ (equipo de txt:149)
+leg_skaven	SK-040	OK	ejecutado	app/js/data.js:1786	Warlock Engineer: regla especial «Lore of the Horned Rat» (txt:172)
+leg_skaven	SK-041	OK	ejecutado	app/js/data.js:1786	Warlock Engineer: regla especial «Magical Attacks» (txt:172)
+leg_skaven	SK-042	OK	ejecutado	app/js/data.js:1786	Warlock Engineer: regla especial «Scurry Away» (txt:172)
+leg_skaven	SK-043	OK	ejecutado	app/js/data.js:1786	Warlock Engineer: regla especial «Verminous Valour» (txt:172)
+leg_skaven	SK-044	OK	ejecutado	app/js/data.js:1786	Warlock Engineer: regla especial «Warband» (txt:172)
+leg_skaven	SK-045	OK	ejecutado	app/js/data.js:1786	Warlock Engineer: regla especial «Warpstone Weapons» (txt:172)
+leg_skaven	SK-046	OK	ejecutado	app/js/data.js:1783	Master Assassin: perfil M WS BS S T W I A Ld = 6 8 7 4 4 2 8 3 7 (txt:187); el valor sale de R.D de una partida real
+leg_skaven	SK-047	OK	ejecutado	app/js/data.js:1783	Master Assassin: coste al mínimo de 1 modelo(s) = 90 pts (txt:187)
+leg_skaven	SK-048	OK	ejecutado	app/js/data.js:1783	Master Assassin: tipo de tropa char
+leg_skaven	SK-049	OK	ejecutado	app/js/data.js:1783	Master Assassin: peana 25x25 mm
+leg_skaven	SK-050	OK	ejecutado	app/js/data.js:1783	Master Assassin: tamaño de unidad 1-1 (txt:187)
+leg_skaven	SK-051	OK	ejecutado	app/js/data.js:1783	Master Assassin: armadura efectiva AV 7+ (equipo de txt:187)
+leg_skaven	SK-052	OK	ejecutado	app/js/data.js:1783	Master Assassin: regla especial «Ambushers» (txt:197)
+leg_skaven	SK-053	OK	ejecutado	app/js/data.js:1783	Master Assassin: regla especial «Eshin Infiltration» (txt:197)
+leg_skaven	SK-054	OK	ejecutado	app/js/data.js:1783	Master Assassin: regla especial «Evasive» (txt:197)
+leg_skaven	SK-055	OK	ejecutado	app/js/data.js:1783	Master Assassin: regla especial «Feigned Flight» (txt:197)
+leg_skaven	SK-056	OK	ejecutado	app/js/data.js:1783	Master Assassin: regla especial «Fire & Flee» (txt:197)
+leg_skaven	SK-057	OK	ejecutado	app/js/data.js:1783	Master Assassin: regla especial «Hidden» (txt:197)
+leg_skaven	SK-058	OK	ejecutado	app/js/data.js:1783	Master Assassin: regla especial «Move through Cover» (txt:197)
+leg_skaven	SK-059	OK	ejecutado	app/js/data.js:1783	Master Assassin: regla especial «Poisoned Attacks» (txt:197)
+leg_skaven	SK-060	OK	ejecutado	app/js/data.js:1783	Master Assassin: regla especial «Scurry Away» (txt:197)
+leg_skaven	SK-061	OK	ejecutado	app/js/data.js:1783	Master Assassin: regla especial «Verminous Valour» (txt:197)
+leg_skaven	SK-062	OK	ejecutado	app/js/data.js:1780	Plague Priest: perfil M WS BS S T W I A Ld = 5 5 3 4 5 2 5 3 6 (txt:230); el valor sale de R.D de una partida real
+leg_skaven	SK-063	OK	ejecutado	app/js/data.js:1780	Plague Priest: coste al mínimo de 1 modelo(s) = 60 pts (txt:230)
+leg_skaven	SK-064	OK	ejecutado	app/js/data.js:1780	Plague Priest: tipo de tropa char
+leg_skaven	SK-065	OK	ejecutado	app/js/data.js:1780	Plague Priest: peana 25x25 mm
+leg_skaven	SK-066	OK	ejecutado	app/js/data.js:1780	Plague Priest: tamaño de unidad 1-1 (txt:230)
+leg_skaven	SK-067	OK	ejecutado	app/js/data.js:1780	Plague Priest: armadura efectiva AV 7+ (equipo de txt:230)
+leg_skaven	SK-068	OK	ejecutado	app/js/data.js:1780	Plague Priest: regla especial «Cloud of Flies» (txt:253)
+leg_skaven	SK-069	OK	ejecutado	app/js/data.js:1780	Plague Priest: regla especial «Frenzy» (txt:253)
+leg_skaven	SK-070	OK	ejecutado	app/js/data.js:1780	Plague Priest: regla especial «Lore of the Horned Rat» (txt:253)
+leg_skaven	SK-071	OK	ejecutado	app/js/data.js:1780	Plague Priest: regla especial «Magical Attacks» (txt:253)
+leg_skaven	SK-072	OK	ejecutado	app/js/data.js:1780	Plague Priest: regla especial «Scurry Away» (txt:253)
+leg_skaven	SK-073	OK	ejecutado	app/js/data.js:1780	Plague Priest: regla especial «Verminous Valour» (txt:253)
+leg_skaven	SK-074	OK	ejecutado	app/js/data.js:1780	Plague Priest: regla especial «Warband» (txt:253)
+leg_skaven	SK-075	OK	ejecutado	app/js/data.js:1780	Plague Priest: regla especial «Warpstone Weapons» (txt:253)
+leg_skaven	SK-076	OK	ejecutado	app/js/data.js:1810	Stormvermin: perfil M WS BS S T W I A Ld = 5 4 3 3 3 1 5 1 5 (txt:273); el valor sale de R.D de una partida real
+leg_skaven	SK-077	OK	ejecutado	app/js/data.js:1810	Stormvermin: coste al mínimo de 10 modelo(s) = 100 pts (txt:273)
+leg_skaven	SK-078	OK	ejecutado	app/js/data.js:1810	Stormvermin: tipo de tropa regInf
+leg_skaven	SK-079	OK	ejecutado	app/js/data.js:1810	Stormvermin: peana 25x25 mm
+leg_skaven	SK-080	OK	ejecutado	app/js/data.js:1810	Stormvermin: tamaño de unidad 10+ (txt:273)
+leg_skaven	SK-081	OK	ejecutado	app/js/data.js:1810	Stormvermin: armadura efectiva AV 5+ (equipo de txt:273)
+leg_skaven	SK-082	OK	ejecutado	app/js/data.js:1810	Stormvermin: regla especial «Close Order» (txt:291)
+leg_skaven	SK-083	OK	ejecutado	app/js/data.js:1810	Stormvermin: regla especial «Horde» (txt:291)
+leg_skaven	SK-084	OK	ejecutado	app/js/data.js:1810	Stormvermin: regla especial «Scurry Away» (txt:291)
+leg_skaven	SK-085	OK	ejecutado	app/js/data.js:1810	Stormvermin: regla especial «Warband» (txt:291)
+leg_skaven	SK-086	OK	ejecutado	app/js/data.js:1789	Clanrats: perfil M WS BS S T W I A Ld = 5 3 3 3 3 1 4 1 4 (txt:297); el valor sale de R.D de una partida real
+leg_skaven	SK-087	OK	ejecutado	app/js/data.js:1789	Clanrats: coste al mínimo de 20 modelo(s) = 80 pts (txt:297)
+leg_skaven	SK-088	OK	ejecutado	app/js/data.js:1789	Clanrats: tipo de tropa regInf
+leg_skaven	SK-089	OK	ejecutado	app/js/data.js:1789	Clanrats: peana 25x25 mm
+leg_skaven	SK-090	OK	ejecutado	app/js/data.js:1789	Clanrats: tamaño de unidad 20-40 (txt:297)
+leg_skaven	SK-091	OK	ejecutado	app/js/data.js:1789	Clanrats: armadura efectiva AV 6+ (equipo de txt:297)
+leg_skaven	SK-092	OK	ejecutado	app/js/data.js:1789	Clanrats: regla especial «Close Order» (txt:315)
+leg_skaven	SK-093	OK	ejecutado	app/js/data.js:1789	Clanrats: regla especial «Horde» (txt:315)
+leg_skaven	SK-094	OK	ejecutado	app/js/data.js:1789	Clanrats: regla especial «Scurry Away» (txt:315)
+leg_skaven	SK-095	OK	ejecutado	app/js/data.js:1789	Clanrats: regla especial «Warband» (txt:315)
+leg_skaven	SK-096	OK	ejecutado	app/js/data.js:1813	Warplock Jezzails: perfil M WS BS S T W I A Ld = 5 3 3 3 3 2 3 2 5 (txt:402); el valor sale de R.D de una partida real
+leg_skaven	SK-097	OK	ejecutado	app/js/data.js:1813	Warplock Jezzails: coste al mínimo de 3 modelo(s) = 57 pts (txt:402)
+leg_skaven	SK-098	OK	ejecutado	app/js/data.js:1813	Warplock Jezzails: tipo de tropa regInf
+leg_skaven	SK-099	OK	ejecutado	app/js/data.js:1813	Warplock Jezzails: peana 25x50 mm
+leg_skaven	SK-100	OK	ejecutado	app/js/data.js:1813	Warplock Jezzails: tamaño de unidad 3+ (txt:402)
+leg_skaven	SK-101	OK	ejecutado	app/js/data.js:1813	Warplock Jezzails: armadura efectiva AV 7+ (equipo de txt:402)
+leg_skaven	SK-102	OK	ejecutado	app/js/data.js:1813	Warplock Jezzails: regla especial «Open Order» (txt:408)
+leg_skaven	SK-103	OK	ejecutado	app/js/data.js:1813	Warplock Jezzails: regla especial «Scurry Away» (txt:408)
+leg_skaven	SK-104	OK	ejecutado	app/js/data.js:1813	Warplock Jezzails: regla especial «Warband» (txt:408)
+leg_skaven	SK-105	OK	ejecutado	app/js/data.js:1813	Warplock Jezzails: regla especial «Pavise» (txt:408)
+leg_skaven	SK-106	OK	ejecutado	app/js/data.js:1816	Poisoned Wind Globadiers: perfil M WS BS S T W I A Ld = 5 3 3 3 3 1 4 1 5 (txt:428); el valor sale de R.D de una partida real
+leg_skaven	SK-107	OK	ejecutado	app/js/data.js:1816	Poisoned Wind Globadiers: coste al mínimo de 2 modelo(s) = 20 pts (txt:428)
+leg_skaven	SK-108	OK	ejecutado	app/js/data.js:1816	Poisoned Wind Globadiers: tipo de tropa regInf
+leg_skaven	SK-109	OK	ejecutado	app/js/data.js:1816	Poisoned Wind Globadiers: peana 25x25 mm
+leg_skaven	SK-110	OK	ejecutado	app/js/data.js:1816	Poisoned Wind Globadiers: tamaño de unidad 2-10 (txt:428)
+leg_skaven	SK-111	OK	ejecutado	app/js/data.js:1816	Poisoned Wind Globadiers: armadura efectiva AV 6+ (equipo de txt:428)
+leg_skaven	SK-112	OK	ejecutado	app/js/data.js:1816	Poisoned Wind Globadiers: regla especial «Scurry Away» (txt:434)
+leg_skaven	SK-113	OK	ejecutado	app/js/data.js:1816	Poisoned Wind Globadiers: regla especial «Skirmishers» (txt:434)
+leg_skaven	SK-114	OK	ejecutado	app/js/data.js:1816	Poisoned Wind Globadiers: regla especial «Warband» (txt:434)
+leg_skaven	SK-115	OK	ejecutado	app/js/data.js:1795	Rat Swarms: perfil M WS BS S T W I A Ld = 6 2 0 2 2 5 4 5 4 (txt:445); el valor sale de R.D de una partida real
+leg_skaven	SK-116	OK	ejecutado	app/js/data.js:1795	Rat Swarms: coste al mínimo de 3 modelo(s) = 108 pts (txt:445)
+leg_skaven	SK-117	OK	ejecutado	app/js/data.js:1795	Rat Swarms: tipo de tropa swarm
+leg_skaven	SK-118	OK	ejecutado	app/js/data.js:1795	Rat Swarms: peana 40x40 mm
+leg_skaven	SK-119	OK	ejecutado	app/js/data.js:1795	Rat Swarms: tamaño de unidad 3+ (txt:445)
+leg_skaven	SK-120	OK	ejecutado	app/js/data.js:1795	Rat Swarms: armadura efectiva AV 7+ (equipo de txt:445)
+leg_skaven	SK-121	OK	ejecutado	app/js/data.js:1795	Rat Swarms: regla especial «Immune to Psychology» (txt:451)
+leg_skaven	SK-122	OK	ejecutado	app/js/data.js:1795	Rat Swarms: regla especial «Loner» (txt:451)
+leg_skaven	SK-123	OK	ejecutado	app/js/data.js:1795	Rat Swarms: regla especial «Skirmishers» (txt:451)
+leg_skaven	SK-124	OK	ejecutado	app/js/data.js:1795	Rat Swarms: regla especial «Unbreakable» (txt:451)
+leg_skaven	SK-125	OK	ejecutado	app/js/data.js:1795	Rat Swarms: regla especial «Vanguard» (txt:451)
+leg_skaven	SK-126	OK	ejecutado	app/js/data.js:1819	Rat Ogres: perfil M WS BS S T W I A Ld = 6 4 1 5 4 3 4 3 5 (txt:493); el valor sale de R.D de una partida real
+leg_skaven	SK-127	OK	ejecutado	app/js/data.js:1819	Rat Ogres: coste al mínimo de 3 modelo(s) = 144 pts (txt:493)
+leg_skaven	SK-128	OK	ejecutado	app/js/data.js:1819	Rat Ogres: tipo de tropa monInf
+leg_skaven	SK-129	OK	ejecutado	app/js/data.js:1819	Rat Ogres: peana 50x50 mm
+leg_skaven	SK-130	OK	ejecutado	app/js/data.js:1819	Rat Ogres: tamaño de unidad 3+ (txt:493)
+leg_skaven	SK-131	OK	ejecutado	app/js/data.js:1819	Rat Ogres: armadura efectiva AV 5+ (equipo de txt:493)
+leg_skaven	SK-132	OK	ejecutado	app/js/data.js:1819	Rat Ogres: regla especial «Armour Bane (2)» (txt:505)
+leg_skaven	SK-133	OK	ejecutado	app/js/data.js:1819	Rat Ogres: regla especial «Close Order» (txt:505)
+leg_skaven	SK-134	OK	ejecutado	app/js/data.js:1819	Rat Ogres: regla especial «Fear» (txt:505)
+leg_skaven	SK-135	OK	ejecutado	app/js/data.js:1819	Rat Ogres: regla especial «Frenzy» (txt:505)
+leg_skaven	SK-136	OK	ejecutado	app/js/data.js:1819	Rat Ogres: regla especial «Horde» (txt:505)
+leg_skaven	SK-137	OK	ejecutado	app/js/data.js:1819	Rat Ogres: regla especial «Safe from Harm» (txt:505)
+leg_skaven	SK-138	OK	ejecutado	app/js/data.js:1819	Rat Ogres: regla especial «Scurry Away» (txt:505)
+leg_skaven	SK-139	OK	ejecutado	app/js/data.js:1819	Rat Ogres: regla especial «Warband» (txt:505)
+leg_skaven	SK-140	OK	ejecutado	app/js/data.js:1792	Giant Rats: perfil M WS BS S T W I A Ld = 6 2 0 2 3 1 4 1 3 (txt:523); el valor sale de R.D de una partida real
+leg_skaven	SK-141	OK	ejecutado	app/js/data.js:1792	Giant Rats: coste al mínimo de 10 modelo(s) = 30 pts (txt:523)
+leg_skaven	SK-142	OK	ejecutado	app/js/data.js:1792	Giant Rats: tipo de tropa warBeasts
+leg_skaven	SK-143	OK	ejecutado	app/js/data.js:1792	Giant Rats: peana 25x25 mm
+leg_skaven	SK-144	OK	ejecutado	app/js/data.js:1792	Giant Rats: tamaño de unidad 10-30 (txt:523)
+leg_skaven	SK-145	OK	ejecutado	app/js/data.js:1792	Giant Rats: armadura efectiva AV 7+ (equipo de txt:523)
+leg_skaven	SK-146	OK	ejecutado	app/js/data.js:1792	Giant Rats: regla especial «Close Order» (txt:535)
+leg_skaven	SK-147	OK	ejecutado	app/js/data.js:1792	Giant Rats: regla especial «Fight in Extra Rank» (txt:535)
+leg_skaven	SK-148	OK	ejecutado	app/js/data.js:1792	Giant Rats: regla especial «Horde» (txt:535)
+leg_skaven	SK-149	OK	ejecutado	app/js/data.js:1792	Giant Rats: regla especial «Scurry Away» (txt:535)
+leg_skaven	SK-150	OK	ejecutado	app/js/data.js:1792	Giant Rats: regla especial «Warband» (txt:535)
+leg_skaven	SK-151	OK	ejecutado	app/js/data.js:1801	Night Runners: perfil M WS BS S T W I A Ld = 6 3 3 3 3 1 5 1 5 (txt:539); el valor sale de R.D de una partida real
+leg_skaven	SK-152	OK	ejecutado	app/js/data.js:1801	Night Runners: coste al mínimo de 10 modelo(s) = 70 pts (txt:539)
+leg_skaven	SK-153	OK	ejecutado	app/js/data.js:1801	Night Runners: tipo de tropa regInf
+leg_skaven	SK-154	OK	ejecutado	app/js/data.js:1801	Night Runners: peana 25x25 mm
+leg_skaven	SK-155	OK	ejecutado	app/js/data.js:1801	Night Runners: tamaño de unidad 10+ (txt:539)
+leg_skaven	SK-156	OK	ejecutado	app/js/data.js:1801	Night Runners: armadura efectiva AV 7+ (equipo de txt:539)
+leg_skaven	SK-157	OK	ejecutado	app/js/data.js:1801	Night Runners: regla especial «Evasive» (txt:554)
+leg_skaven	SK-158	OK	ejecutado	app/js/data.js:1801	Night Runners: regla especial «Fire & Flee» (txt:554)
+leg_skaven	SK-159	OK	ejecutado	app/js/data.js:1801	Night Runners: regla especial «Scurry Away» (txt:554)
+leg_skaven	SK-160	OK	ejecutado	app/js/data.js:1801	Night Runners: regla especial «Skirmishers» (txt:554)
+leg_skaven	SK-161	OK	ejecutado	app/js/data.js:1798	Gutter Runners: perfil M WS BS S T W I A Ld = 6 4 4 3 3 1 5 1 7 (txt:560); el valor sale de R.D de una partida real
+leg_skaven	SK-162	OK	ejecutado	app/js/data.js:1798	Gutter Runners: coste al mínimo de 5 modelo(s) = 70 pts (txt:560)
+leg_skaven	SK-163	OK	ejecutado	app/js/data.js:1798	Gutter Runners: tipo de tropa regInf
+leg_skaven	SK-164	OK	ejecutado	app/js/data.js:1798	Gutter Runners: peana 25x25 mm
+leg_skaven	SK-165	OK	ejecutado	app/js/data.js:1798	Gutter Runners: tamaño de unidad 5+ (txt:560)
+leg_skaven	SK-166	OK	ejecutado	app/js/data.js:1798	Gutter Runners: armadura efectiva AV 7+ (equipo de txt:560)
+leg_skaven	SK-167	OK	ejecutado	app/js/data.js:1798	Gutter Runners: regla especial «Evasive» (txt:578)
+leg_skaven	SK-168	OK	ejecutado	app/js/data.js:1798	Gutter Runners: regla especial «Feigned Flight» (txt:578)
+leg_skaven	SK-169	OK	ejecutado	app/js/data.js:1798	Gutter Runners: regla especial «Fire & Flee» (txt:578)
+leg_skaven	SK-170	OK	ejecutado	app/js/data.js:1798	Gutter Runners: regla especial «Move through Cover» (txt:578)
+leg_skaven	SK-171	OK	ejecutado	app/js/data.js:1798	Gutter Runners: regla especial «Scouts» (txt:578)
+leg_skaven	SK-172	OK	ejecutado	app/js/data.js:1798	Gutter Runners: regla especial «Scurry Away» (txt:578)
+leg_skaven	SK-173	OK	ejecutado	app/js/data.js:1798	Gutter Runners: regla especial «Skirmishers» (txt:578)
+leg_skaven	SK-174	OK	ejecutado	app/js/data.js:1804	Plague Monks: perfil M WS BS S T W I A Ld = 5 3 3 3 4 1 3 1 5 (txt:583); el valor sale de R.D de una partida real
+leg_skaven	SK-175	OK	ejecutado	app/js/data.js:1804	Plague Monks: coste al mínimo de 10 modelo(s) = 70 pts (txt:583)
+leg_skaven	SK-176	OK	ejecutado	app/js/data.js:1804	Plague Monks: tipo de tropa regInf
+leg_skaven	SK-177	OK	ejecutado	app/js/data.js:1804	Plague Monks: peana 25x25 mm
+leg_skaven	SK-178	OK	ejecutado	app/js/data.js:1804	Plague Monks: tamaño de unidad 10+ (txt:583)
+leg_skaven	SK-179	OK	ejecutado	app/js/data.js:1804	Plague Monks: armadura efectiva AV 7+ (equipo de txt:583)
+leg_skaven	SK-180	OK	ejecutado	app/js/data.js:1804	Plague Monks: regla especial «Close Order» (txt:600)
+leg_skaven	SK-181	OK	ejecutado	app/js/data.js:1804	Plague Monks: regla especial «Frenzy» (txt:600)
+leg_skaven	SK-182	OK	ejecutado	app/js/data.js:1804	Plague Monks: regla especial «Horde» (txt:600)
+leg_skaven	SK-183	OK	ejecutado	app/js/data.js:1804	Plague Monks: regla especial «Scurry Away» (txt:600)
+leg_skaven	SK-184	OK	ejecutado	app/js/data.js:1804	Plague Monks: regla especial «Warband» (txt:600)
+leg_skaven	SK-185	OK	ejecutado	app/js/data.js:1807	Plague Censer Bearers: perfil M WS BS S T W I A Ld = 5 3 3 3 4 1 3 1 5 (txt:606); el valor sale de R.D de una partida real
+leg_skaven	SK-186	OK	ejecutado	app/js/data.js:1807	Plague Censer Bearers: coste al mínimo de 2 modelo(s) = 26 pts (txt:606)
+leg_skaven	SK-187	OK	ejecutado	app/js/data.js:1807	Plague Censer Bearers: tipo de tropa regInf
+leg_skaven	SK-188	OK	ejecutado	app/js/data.js:1807	Plague Censer Bearers: peana 25x25 mm
+leg_skaven	SK-189	OK	ejecutado	app/js/data.js:1807	Plague Censer Bearers: tamaño de unidad 2-10 (txt:606)
+leg_skaven	SK-190	OK	ejecutado	app/js/data.js:1807	Plague Censer Bearers: armadura efectiva AV 7+ (equipo de txt:606)
+leg_skaven	SK-191	OK	ejecutado	app/js/data.js:1807	Plague Censer Bearers: regla especial «Frenzy» (txt:612)
+leg_skaven	SK-192	OK	ejecutado	app/js/data.js:1807	Plague Censer Bearers: regla especial «Scurry Away» (txt:612)
+leg_skaven	SK-193	OK	ejecutado	app/js/data.js:1807	Plague Censer Bearers: regla especial «Skirmishers» (txt:612)
+leg_skaven	SK-194	OK	ejecutado	app/js/data.js:1807	Plague Censer Bearers: regla especial «Stubborn» (txt:612)
+leg_skaven	SK-195	OK	ejecutado	app/js/data.js:1807	Plague Censer Bearers: regla especial «Warband» (txt:612)
+leg_skaven	SK-196	OK	ejecutado	app/js/data.js:1822	Weapon Team: Ratling Gun: perfil M WS BS S T W I A Ld = 5 3 3 3 3 2 3 2 4 (txt:319); el valor sale de R.D de una partida real
+leg_skaven	SK-197	OK	ejecutado	app/js/data.js:1822	Weapon Team: Ratling Gun: coste al mínimo de 1 modelo(s) = 65 pts (txt:319)
+leg_skaven	SK-198	OK	ejecutado	app/js/data.js:1822	Weapon Team: Ratling Gun: tipo de tropa regInf
+leg_skaven	SK-199	OK	ejecutado	app/js/data.js:1822	Weapon Team: Ratling Gun: peana 25x50 mm
+leg_skaven	SK-200	OK	ejecutado	app/js/data.js:1822	Weapon Team: Ratling Gun: tamaño de unidad 1-1 (txt:319)
+leg_skaven	SK-201	OK	ejecutado	app/js/data.js:1822	Weapon Team: Ratling Gun: armadura efectiva AV 6+ (equipo de txt:319)
+leg_skaven	SK-202	OK	ejecutado	app/js/data.js:1822	Weapon Team: Ratling Gun: regla especial «Loner» (txt:334)
+leg_skaven	SK-203	OK	ejecutado	app/js/data.js:1822	Weapon Team: Ratling Gun: regla especial «Open Order» (txt:334)
+leg_skaven	SK-204	OK	ejecutado	app/js/data.js:1822	Weapon Team: Ratling Gun: regla especial «Scurry Away» (txt:334)
+leg_skaven	SK-205	OK	ejecutado	app/js/data.js:1834	Weapon Team: Warpfire Thrower: perfil M WS BS S T W I A Ld = 5 3 3 3 3 2 3 2 4 (txt:319); el valor sale de R.D de una partida real
+leg_skaven	SK-206	OK	ejecutado	app/js/data.js:1834	Weapon Team: Warpfire Thrower: coste al mínimo de 1 modelo(s) = 75 pts (txt:319)
+leg_skaven	SK-207	OK	ejecutado	app/js/data.js:1834	Weapon Team: Warpfire Thrower: tipo de tropa regInf
+leg_skaven	SK-208	OK	ejecutado	app/js/data.js:1834	Weapon Team: Warpfire Thrower: peana 25x50 mm
+leg_skaven	SK-209	OK	ejecutado	app/js/data.js:1834	Weapon Team: Warpfire Thrower: tamaño de unidad 1-1 (txt:319)
+leg_skaven	SK-210	OK	ejecutado	app/js/data.js:1834	Weapon Team: Warpfire Thrower: armadura efectiva AV 6+ (equipo de txt:319)
+leg_skaven	SK-211	OK	ejecutado	app/js/data.js:1834	Weapon Team: Warpfire Thrower: regla especial «Loner» (txt:334)
+leg_skaven	SK-212	OK	ejecutado	app/js/data.js:1834	Weapon Team: Warpfire Thrower: regla especial «Open Order» (txt:334)
+leg_skaven	SK-213	OK	ejecutado	app/js/data.js:1834	Weapon Team: Warpfire Thrower: regla especial «Scurry Away» (txt:334)
+leg_skaven	SK-214	OK	ejecutado	app/js/data.js:1838	Weapon Team: Poisoned Wind Mortar: perfil M WS BS S T W I A Ld = 5 3 3 3 3 2 3 2 4 (txt:319); el valor sale de R.D de una partida real
+leg_skaven	SK-215	OK	ejecutado	app/js/data.js:1838	Weapon Team: Poisoned Wind Mortar: coste al mínimo de 1 modelo(s) = 70 pts (txt:319)
+leg_skaven	SK-216	OK	ejecutado	app/js/data.js:1838	Weapon Team: Poisoned Wind Mortar: tipo de tropa regInf
+leg_skaven	SK-217	OK	ejecutado	app/js/data.js:1838	Weapon Team: Poisoned Wind Mortar: peana 25x50 mm
+leg_skaven	SK-218	OK	ejecutado	app/js/data.js:1838	Weapon Team: Poisoned Wind Mortar: tamaño de unidad 1-1 (txt:319)
+leg_skaven	SK-219	OK	ejecutado	app/js/data.js:1838	Weapon Team: Poisoned Wind Mortar: armadura efectiva AV 6+ (equipo de txt:319)
+leg_skaven	SK-220	OK	ejecutado	app/js/data.js:1838	Weapon Team: Poisoned Wind Mortar: regla especial «Loner» (txt:334)
+leg_skaven	SK-221	OK	ejecutado	app/js/data.js:1838	Weapon Team: Poisoned Wind Mortar: regla especial «Open Order» (txt:334)
+leg_skaven	SK-222	OK	ejecutado	app/js/data.js:1838	Weapon Team: Poisoned Wind Mortar: regla especial «Scurry Away» (txt:334)
+leg_skaven	SK-223	OK	ejecutado	app/js/data.js:1842	Weapon Team: Warp Grinder: perfil M WS BS S T W I A Ld = 5 3 3 5 3 2 3 2 4 (txt:319); el valor sale de R.D de una partida real
+leg_skaven	SK-224	OK	ejecutado	app/js/data.js:1842	Weapon Team: Warp Grinder: coste al mínimo de 1 modelo(s) = 45 pts (txt:319)
+leg_skaven	SK-225	OK	ejecutado	app/js/data.js:1842	Weapon Team: Warp Grinder: tipo de tropa regInf
+leg_skaven	SK-226	OK	ejecutado	app/js/data.js:1842	Weapon Team: Warp Grinder: peana 25x50 mm
+leg_skaven	SK-227	OK	ejecutado	app/js/data.js:1842	Weapon Team: Warp Grinder: tamaño de unidad 1-1 (txt:319)
+leg_skaven	SK-228	OK	ejecutado	app/js/data.js:1842	Weapon Team: Warp Grinder: armadura efectiva AV 6+ (equipo de txt:319)
+leg_skaven	SK-229	OK	ejecutado	app/js/data.js:1842	Weapon Team: Warp Grinder: regla especial «Loner» (txt:334)
+leg_skaven	SK-230	OK	ejecutado	app/js/data.js:1842	Weapon Team: Warp Grinder: regla especial «Open Order» (txt:334)
+leg_skaven	SK-231	OK	ejecutado	app/js/data.js:1842	Weapon Team: Warp Grinder: regla especial «Scurry Away» (txt:334)
+leg_skaven	SK-232	OK	ejecutado	app/js/data.js:1842	Weapon Team: Warp Grinder: regla especial «Ambushers» (txt:334)
+leg_skaven	SK-233	OK	ejecutado	app/js/data.js:1845	Weapon Team: Doom-flayer: perfil M WS BS S T W I A Ld = 5 3 3 4 3 2 3 2 4 (txt:319); el valor sale de R.D de una partida real
+leg_skaven	SK-234	OK	ejecutado	app/js/data.js:1845	Weapon Team: Doom-flayer: coste al mínimo de 1 modelo(s) = 55 pts (txt:319)
+leg_skaven	SK-235	OK	ejecutado	app/js/data.js:1845	Weapon Team: Doom-flayer: tipo de tropa regInf
+leg_skaven	SK-236	OK	ejecutado	app/js/data.js:1845	Weapon Team: Doom-flayer: peana 25x50 mm
+leg_skaven	SK-237	OK	ejecutado	app/js/data.js:1845	Weapon Team: Doom-flayer: tamaño de unidad 1-1 (txt:319)
+leg_skaven	SK-238	OK	ejecutado	app/js/data.js:1845	Weapon Team: Doom-flayer: armadura efectiva AV 6+ (equipo de txt:319)
+leg_skaven	SK-239	OK	ejecutado	app/js/data.js:1845	Weapon Team: Doom-flayer: regla especial «Loner» (txt:334)
+leg_skaven	SK-240	OK	ejecutado	app/js/data.js:1845	Weapon Team: Doom-flayer: regla especial «Open Order» (txt:334)
+leg_skaven	SK-241	OK	ejecutado	app/js/data.js:1845	Weapon Team: Doom-flayer: regla especial «Scurry Away» (txt:334)
+leg_skaven	SK-242	OK	ejecutado	app/js/data.js:1845	Weapon Team: Doom-flayer: regla especial «Counter Charge» (txt:334)
+leg_skaven	SK-243	OK	ejecutado	app/js/data.js:1845	Weapon Team: Doom-flayer: regla especial «Impact Hits» (txt:334)
+leg_skaven	SK-244	OK	ejecutado	app/js/data.js:1851	Doomwheel: perfil M WS BS S T W I A Ld = · 3 3 3 5 4 3 1 7 (txt:716); el valor sale de R.D de una partida real
+leg_skaven	SK-245	OK	ejecutado	app/js/data.js:1851	Doomwheel: coste al mínimo de 1 modelo(s) = 145 pts (txt:716)
+leg_skaven	SK-246	OK	ejecutado	app/js/data.js:1851	Doomwheel: tipo de tropa heavyChar
+leg_skaven	SK-247	OK	ejecutado	app/js/data.js:1851	Doomwheel: peana 50x100 mm
+leg_skaven	SK-248	OK	ejecutado	app/js/data.js:1851	Doomwheel: tamaño de unidad 1-1 (txt:716)
+leg_skaven	SK-249	OK	ejecutado	app/js/data.js:1851	Doomwheel: armadura efectiva AV 5+ (equipo de txt:716)
+leg_skaven	SK-250	OK	ejecutado	app/js/data.js:1851	Doomwheel: regla especial «Close Order» (txt:728)
+leg_skaven	SK-251	OK	ejecutado	app/js/data.js:1851	Doomwheel: regla especial «Crushing Bulk» (txt:728)
+leg_skaven	SK-252	OK	ejecutado	app/js/data.js:1851	Doomwheel: regla especial «Immune to Psychology» (txt:728)
+leg_skaven	SK-253	OK	ejecutado	app/js/data.js:1851	Doomwheel: regla especial «Impact Hits» (txt:728)
+leg_skaven	SK-254	OK	ejecutado	app/js/data.js:1851	Doomwheel: regla especial «Large Target» (txt:728)
+leg_skaven	SK-255	OK	ejecutado	app/js/data.js:1851	Doomwheel: regla especial «Random Attacks» (txt:728)
+leg_skaven	SK-256	OK	ejecutado	app/js/data.js:1851	Doomwheel: regla especial «Random Movement» (txt:728)
+leg_skaven	SK-257	OK	ejecutado	app/js/data.js:1851	Doomwheel: regla especial «Stomp Attacks» (txt:728)
+leg_skaven	SK-258	OK	ejecutado	app/js/data.js:1854	Hell Pit Abomination: perfil M WS BS S T W I A Ld = · 3 1 6 5 6 4 · 8 (txt:757); el valor sale de R.D de una partida real
+leg_skaven	SK-259	OK	ejecutado	app/js/data.js:1854	Hell Pit Abomination: coste al mínimo de 1 modelo(s) = 210 pts (txt:757)
+leg_skaven	SK-260	OK	ejecutado	app/js/data.js:1854	Hell Pit Abomination: tipo de tropa behemoth
+leg_skaven	SK-261	OK	ejecutado	app/js/data.js:1854	Hell Pit Abomination: peana 60x100 mm
+leg_skaven	SK-262	OK	ejecutado	app/js/data.js:1854	Hell Pit Abomination: tamaño de unidad 1-1 (txt:757)
+leg_skaven	SK-263	OK	ejecutado	app/js/data.js:1854	Hell Pit Abomination: armadura efectiva AV 7+ (equipo de txt:757)
+leg_skaven	SK-264	OK	ejecutado	app/js/data.js:1854	Hell Pit Abomination: regla especial «Close Order» (txt:763)
+leg_skaven	SK-265	OK	ejecutado	app/js/data.js:1854	Hell Pit Abomination: regla especial «Immune to Psychology» (txt:763)
+leg_skaven	SK-266	OK	ejecutado	app/js/data.js:1854	Hell Pit Abomination: regla especial «Large Target» (txt:763)
+leg_skaven	SK-267	OK	ejecutado	app/js/data.js:1854	Hell Pit Abomination: regla especial «Magic Resistance (-1)» (txt:763)
+leg_skaven	SK-268	OK	ejecutado	app/js/data.js:1854	Hell Pit Abomination: regla especial «Random Attacks» (txt:763)
+leg_skaven	SK-269	OK	ejecutado	app/js/data.js:1854	Hell Pit Abomination: regla especial «Random Movement» (txt:763)
+leg_skaven	SK-270	OK	ejecutado	app/js/data.js:1854	Hell Pit Abomination: regla especial «Regeneration (5+)» (txt:763)
+leg_skaven	SK-271	OK	ejecutado	app/js/data.js:1854	Hell Pit Abomination: regla especial «Stomp Attacks» (txt:763)
+leg_skaven	SK-272	OK	ejecutado	app/js/data.js:1854	Hell Pit Abomination: regla especial «Terror» (txt:763)
+leg_skaven	SK-273	OK	ejecutado	app/js/data.js:1854	Hell Pit Abomination: regla especial «Timmm-berrr!» (txt:763)
+leg_skaven	SK-274	OK	ejecutado	app/js/data.js:1854	Hell Pit Abomination: regla especial «Too Horrible to Die» (txt:763)
+leg_skaven	SK-275	OK	ejecutado	app/js/data.js:1854	Hell Pit Abomination: regla especial «Unbreakable» (txt:763)
+leg_skaven	SK-276	OK	ejecutado	app/js/data.js:1854	Hell Pit Abomination: regla especial «Abominable Attacks» (txt:763)
+leg_skaven	SK-277	OK	ejecutado	app/js/data.js:1826	Warp Lightning Cannon: perfil M WS BS S T W I A Ld = 5 3 3 3 6 4 3 3 6 (txt:800); el valor sale de R.D de una partida real
+leg_skaven	SK-278	OK	ejecutado	app/js/data.js:1826	Warp Lightning Cannon: coste al mínimo de 1 modelo(s) = 110 pts (txt:800)
+leg_skaven	SK-279	OK	ejecutado	app/js/data.js:1826	Warp Lightning Cannon: tipo de tropa war
+leg_skaven	SK-280	OK	ejecutado	app/js/data.js:1826	Warp Lightning Cannon: peana 50x100 mm
+leg_skaven	SK-281	OK	ejecutado	app/js/data.js:1826	Warp Lightning Cannon: tamaño de unidad 1-1 (txt:800)
+leg_skaven	SK-282	OK	ejecutado	app/js/data.js:1826	Warp Lightning Cannon: armadura efectiva AV 7+ (equipo de txt:800)
+leg_skaven	SK-283	OK	ejecutado	app/js/data.js:1826	Warp Lightning Cannon: regla especial «Skirmishers» (txt:807)
+leg_skaven	SK-284	OK	ejecutado	app/js/data.js:1830	Plagueclaw Catapult: perfil M WS BS S T W I A Ld = 5 3 3 3 6 4 2 · 6 (txt:836); el valor sale de R.D de una partida real
+leg_skaven	SK-285	OK	ejecutado	app/js/data.js:1830	Plagueclaw Catapult: coste al mínimo de 1 modelo(s) = 110 pts (txt:836)
+leg_skaven	SK-286	OK	ejecutado	app/js/data.js:1830	Plagueclaw Catapult: tipo de tropa war
+leg_skaven	SK-287	OK	ejecutado	app/js/data.js:1830	Plagueclaw Catapult: peana 50x100 mm
+leg_skaven	SK-288	OK	ejecutado	app/js/data.js:1830	Plagueclaw Catapult: tamaño de unidad 1-1 (txt:836)
+leg_skaven	SK-289	OK	ejecutado	app/js/data.js:1830	Plagueclaw Catapult: armadura efectiva AV 7+ (equipo de txt:836)
+leg_skaven	SK-290	OK	ejecutado	app/js/data.js:1830	Plagueclaw Catapult: regla especial «Random Attacks» (txt:843)
+leg_skaven	SK-291	OK	ejecutado	app/js/data.js:1830	Plagueclaw Catapult: regla especial «Skirmishers» (txt:843)
+leg_skaven	SK-292	OK	ejecutado	app/js/data.js:1830	Plagueclaw Catapult: regla especial «Stubborn» (txt:843)
+leg_skaven	SK-293	OK	ejecutado	app/js/data.js:1777	Grey Seer on Screaming Bell: perfil M WS BS S T W I A Ld = 2 3 3 3 6 8 5 5 7 (txt:622); el valor sale de R.D de una partida real
+leg_skaven	SK-294	OK	ejecutado	app/js/data.js:1777	Grey Seer on Screaming Bell: coste al mínimo de 1 modelo(s) = 370 pts (txt:622)
+leg_skaven	SK-295	OK	ejecutado	app/js/data.js:1777	Grey Seer on Screaming Bell: tipo de tropa heavyChar
+leg_skaven	SK-296	OK	ejecutado	app/js/data.js:1777	Grey Seer on Screaming Bell: peana 60x100 mm
+leg_skaven	SK-297	OK	ejecutado	app/js/data.js:1777	Grey Seer on Screaming Bell: tamaño de unidad 1-1 (txt:622)
+leg_skaven	SK-298	OK	ejecutado	app/js/data.js:1777	Grey Seer on Screaming Bell: armadura efectiva AV 4+ (equipo de txt:622)
+leg_skaven	SK-299	OK	ejecutado	app/js/data.js:1777	Grey Seer on Screaming Bell: regla especial «Dragged Along» (txt:632)
+leg_skaven	SK-300	OK	ejecutado	app/js/data.js:1777	Grey Seer on Screaming Bell: regla especial «Impact Hits» (txt:632)
+leg_skaven	SK-301	OK	ejecutado	app/js/data.js:1777	Grey Seer on Screaming Bell: regla especial «Large Target» (txt:632)
+leg_skaven	SK-302	OK	ejecutado	app/js/data.js:1777	Grey Seer on Screaming Bell: regla especial «Magic Resistance (-3)» (txt:632)
+leg_skaven	SK-303	OK	ejecutado	app/js/data.js:1777	Grey Seer on Screaming Bell: regla especial «Scurrying Masses» (txt:632)
+leg_skaven	SK-304	OK	ejecutado	app/js/data.js:1777	Grey Seer on Screaming Bell: regla especial «Stubborn» (txt:632)
+leg_skaven	SK-305	OK	ejecutado	app/js/data.js:1777	Grey Seer on Screaming Bell: regla especial «Terror» (txt:632)
+leg_skaven	SK-306	OK	ejecutado	app/js/data.js:1777	Grey Seer on Screaming Bell: regla especial «Blessings of the Horned Rat» (txt:632)
+leg_skaven	SK-307	OK	ejecutado	app/js/data.js:1848	Plague Priest on Plague Furnace: perfil M WS BS S T W I A Ld = 2 5 3 4 6 7 5 9 6 (txt:676); el valor sale de R.D de una partida real
+leg_skaven	SK-308	OK	ejecutado	app/js/data.js:1848	Plague Priest on Plague Furnace: coste al mínimo de 1 modelo(s) = 230 pts (txt:676)
+leg_skaven	SK-309	OK	ejecutado	app/js/data.js:1848	Plague Priest on Plague Furnace: tipo de tropa heavyChar
+leg_skaven	SK-310	OK	ejecutado	app/js/data.js:1848	Plague Priest on Plague Furnace: peana 60x100 mm
+leg_skaven	SK-311	OK	ejecutado	app/js/data.js:1848	Plague Priest on Plague Furnace: tamaño de unidad 1-1 (txt:676)
+leg_skaven	SK-312	OK	ejecutado	app/js/data.js:1848	Plague Priest on Plague Furnace: armadura efectiva AV 4+ (equipo de txt:676)
+leg_skaven	SK-313	OK	ejecutado	app/js/data.js:1848	Plague Priest on Plague Furnace: regla especial «Dragged Along» (txt:687)
+leg_skaven	SK-314	OK	ejecutado	app/js/data.js:1848	Plague Priest on Plague Furnace: regla especial «Fear» (txt:687)
+leg_skaven	SK-315	OK	ejecutado	app/js/data.js:1848	Plague Priest on Plague Furnace: regla especial «Frenzy» (txt:687)
+leg_skaven	SK-316	OK	ejecutado	app/js/data.js:1848	Plague Priest on Plague Furnace: regla especial «Great Censer» (txt:687)
+leg_skaven	SK-317	OK	ejecutado	app/js/data.js:1848	Plague Priest on Plague Furnace: regla especial «Impact Hits» (txt:687)
+leg_skaven	SK-318	OK	ejecutado	app/js/data.js:1848	Plague Priest on Plague Furnace: regla especial «Large Target» (txt:687)
+leg_skaven	SK-319	OK	ejecutado	app/js/data.js:1848	Plague Priest on Plague Furnace: regla especial «Magic Resistance (-1)» (txt:687)
+leg_skaven	SK-320	OK	ejecutado	app/js/data.js:1848	Plague Priest on Plague Furnace: regla especial «Poisoned Attacks» (txt:687)
+leg_skaven	SK-321	OK	ejecutado	app/js/data.js:1848	Plague Priest on Plague Furnace: regla especial «Scurrying Masses» (txt:687)
+leg_skaven	SK-322	OK	ejecutado	app/js/data.js:1848	Plague Priest on Plague Furnace: regla especial «Stomp Attacks» (txt:687)
+leg_skaven	SK-323	OK	ejecutado	app/js/data.js:5186	Personajes: hasta el 50 % de los puntos (txt:62-63)
+leg_skaven	SK-324	OK	ejecutado	app/js/data.js:5323	0-1 Señor de la Guerra o Vidente Gris por 1.000 pts: dos Señores no valen a 1.000 pts, sí a 2.000 (txt:65)
+leg_skaven	SK-325	OK	ejecutado	app/js/data.js:5325	0-1 Ingeniero Brujo, Maestro Asesino o Sacerdote de la Plaga por 1.000 pts (txt:66-68)
+leg_skaven	SK-326	OK	ejecutado	app/js/data.js:1771	Jefes Skaven sin límite (txt:69)
+leg_skaven	SK-327	OK	ejecutado	app/js/data.js:5185	Núcleo: al menos el 25 % de los puntos (txt:71-72)
+leg_skaven	SK-328	OK	ejecutado	app/js/data.js:5327	Núcleo: 0-1 unidad de Vermín de la Tormenta por 1.000 pts (txt:74)
+leg_skaven	SK-329	OK	ejecutado	app/js/data.js:5336	Núcleo: 1+ unidad de Ratas del Clan por 1.000 pts (txt:75)
+leg_skaven	SK-330	OK	ejecutado	app/js/data.js:1801	Núcleo: Corredores Nocturnos, Ratas Gigantes y Enjambres de Ratas (txt:76)
+leg_skaven	SK-331	OK	ejecutado	app/js/data.js:5187	Especial: hasta el 50 % de los puntos (txt:79)
+leg_skaven	SK-332	OK	ejecutado	app/js/data.js:1798	Especial: Corredores de las Cloacas sin límite de unidades (txt:81)
+leg_skaven	SK-333	OK	ejecutado	app/js/data.js:5329	Especial: 0-2 unidades de Ogros Rata por 1.000 pts (txt:82)
+leg_skaven	SK-334	OK	ejecutado	app/js/data.js:5331	Especial: 0-1 unidad de Monjes de la Plaga por Sacerdote de la Plaga (txt:83-84)
+leg_skaven	SK-335	OK	ejecutado	app/js/data.js:5332	Especial: 0-1 unidad de Jezzails por Ingeniero Brujo (txt:85-86)
+leg_skaven	SK-336	OK	ejecutado	app/js/data.js:5333	Especial: 0-1 unidad de Globadiers por Ingeniero Brujo (txt:87-88)
+leg_skaven	SK-337	OK	ejecutado	app/js/data.js:5188	Raras: hasta el 25 % de los puntos (txt:63)
+leg_skaven	SK-338	OK	ejecutado	app/js/data.js:5330	Raras: 0-1 Abominación de la Fosa Infernal por 1.000 pts (txt:65)
+leg_skaven	SK-339	OK	ejecutado	app/js/data.js:5334	Raras: con un Ingeniero Brujo, 0-1 (Rueda de la Perdición o Cañón de Rayo de Disformidad) por 1.000 pts; sin Ingeniero ninguno (txt:66-70)
+leg_skaven	SK-340	OK	ejecutado	app/js/data.js:5335	Raras: con un Sacerdote de la Plaga, 0-1 (Catapulta de Garra de Plaga o Portadores de Incensarios) por 1.000 pts (txt:71-74)
+leg_skaven	SK-341	OK	ejecutado	app/js/data.js:3680	Mercenarios: hasta el 20 % de los puntos (txt:76-78). El libro fija el cupo pero no enumera ninguna unidad mercenaria (mercsFor('sk') = [], ejecutado): RESUELTO v906 Fase H (HP-): la web tow.whfb.app (Legacy Army List, 2024-12-30: «including: Badlands Ogre Bulls») + AJ Orcos y Goblins (Dogs of War) dan la unidad; mercsFor('sk') = [orc_ogre_bulls].
+leg_skaven	SK-342	OK	ejecutado	app/js/data.js:4714	Aliados: hasta el 25 % en un único contingente de Guerreros del Caos (Incómodos) (txt:80-85)
+leg_skaven	SK-343	DEFECTO	ejecutado	app/js/data.js:2497	CORREGIDO v896 (el Portaestandarte de Batalla Skaven podía ser cualquier personaje (el libro solo admite al Jefe Skaven) y no se le fijaba el coste de +25): Portaestandarte de Batalla (+25 pts): solo un Jefe Skaven; Señor, Vidente, Ingeniero, Sacerdote y Asesino no (txt:88-93)
+leg_skaven	SK-344	OK	ejecutado	app/js/data.js:5098	Solo un Portaestandarte de Batalla por ejército (txt:89)
+leg_skaven	SK-345	OK	ejecutado	app/js/data.js:3443	El Portaestandarte puede comprar un único estandarte mágico sin límite de puntos además de su presupuesto (txt:91-93)
+leg_skaven	SK-346	OK	ejecutado	app/js/data.js:5043	Equipos de armas: cada uno debe adjuntarse a una unidad de Ratas del Clan o Vermín de la Tormenta, máximo uno por unidad (txt:313, 321-348)
+leg_skaven	SK-347	OK	ejecutado	app/js/data.js:1768	Skaven Warlord: opción «Arma de mano adicional» cuesta 3 pts por unidad (txt:107)
+leg_skaven	SK-348	OK	ejecutado	app/js/data.js:1768	Skaven Warlord: opción «Arma a dos manos» cuesta 4 pts por unidad (txt:108)
+leg_skaven	SK-349	OK	ejecutado	app/js/data.js:1768	Skaven Warlord: opción «Alabarda» cuesta 3 pts por unidad (txt:109)
+leg_skaven	SK-350	OK	ejecutado	app/js/data.js:1768	Skaven Warlord: opción «Escudo» cuesta 2 pts por unidad (txt:110)
+leg_skaven	SK-351	OK	ejecutado	app/js/data.js:1768	Skaven Warlord: opción «Armadura pesada en vez de ligera» cuesta 3 pts por unidad (txt:111)
+leg_skaven	SK-352	OK	ejecutado	app/js/data.js:1768	Skaven Warlord: arma adicional, arma a dos manos y alabarda son excluyentes («one of the following», txt:106)
+leg_skaven	SK-353	DEFECTO	ejecutado	app/js/rules.js:6813	CORREGIDO v896 (las Armas de Piedra Bruja no existían como regla con efecto: FP −1 y Ataques mágicos solo del arma de mano común (marcador wsW)): Skaven Warlord: «Warpstone Weapons» (txt:1000-1005): su arma de mano común es mágica y con FP −1 (hiere a un Espectro Etéreo y la FP −1 anula la armadura 6+); con arma adicional, a dos manos o alabarda deja de serlo (no hiere al Etéreo)
+leg_skaven	SK-354	OK	ejecutado	app/js/data.js:1771	Skaven Chieftain: opción «Arma de mano adicional» cuesta 3 pts por unidad (txt:107)
+leg_skaven	SK-355	OK	ejecutado	app/js/data.js:1771	Skaven Chieftain: opción «Arma a dos manos» cuesta 4 pts por unidad (txt:108)
+leg_skaven	SK-356	OK	ejecutado	app/js/data.js:1771	Skaven Chieftain: opción «Alabarda» cuesta 3 pts por unidad (txt:109)
+leg_skaven	SK-357	OK	ejecutado	app/js/data.js:1771	Skaven Chieftain: opción «Escudo» cuesta 2 pts por unidad (txt:110)
+leg_skaven	SK-358	OK	ejecutado	app/js/data.js:1771	Skaven Chieftain: opción «Armadura pesada en vez de ligera» cuesta 3 pts por unidad (txt:111)
+leg_skaven	SK-359	OK	ejecutado	app/js/data.js:1771	Skaven Chieftain: arma adicional, arma a dos manos y alabarda son excluyentes («one of the following», txt:106)
+leg_skaven	SK-360	DEFECTO	ejecutado	app/js/rules.js:6813	CORREGIDO v896 (las Armas de Piedra Bruja no existían como regla con efecto: FP −1 y Ataques mágicos solo del arma de mano común (marcador wsW)): Skaven Chieftain: «Warpstone Weapons» (txt:1000-1005): su arma de mano común es mágica y con FP −1 (hiere a un Espectro Etéreo y la FP −1 anula la armadura 6+); con arma adicional, a dos manos o alabarda deja de serlo (no hiere al Etéreo)
+leg_skaven	SK-361	OK	ejecutado	app/js/data.js:1774	Grey Seer: opción «Mago de nivel 4» cuesta 30 pts por unidad (txt:138)
+leg_skaven	SK-362	OK	ejecutado	app/js/data.js:1774	Grey Seer: Mago de nivel 3 de serie con Saber a elegir entre Batalla, Daemonología, Magia Oscura, Elementalismo e Ilusión (txt:129-135)
+leg_skaven	SK-363	OK	ejecutado	app/js/data.js:1777	Grey Seer en Campana Aullante: la montura cuesta 185 pts (370 en total) y el Vidente conserva nivel 3/4 (txt:139, 622)
+leg_skaven	SK-364	OK	ejecutado	app/js/rules.js:1749	Grey Seer: Fichas de piedra bruja D3 antes del despliegue («roll before armies are deployed», txt:127)
+leg_skaven	SK-365	OK	ejecutado	app/js/data.js:1786	Warlock Engineer: opción «Mago de nivel 1» cuesta 40 pts por unidad (txt:165)
+leg_skaven	SK-366	OK	ejecutado	app/js/data.js:1786	Warlock Engineer: opción «Mago de nivel 2» cuesta 70 pts por unidad (txt:166)
+leg_skaven	SK-367	OK	ejecutado	app/js/data.js:1786	Warlock Engineer: opción «Mosquete de disformidad» cuesta 9 pts por unidad (txt:168)
+leg_skaven	SK-368	OK	ejecutado	app/js/data.js:1786	Warlock Engineer: opción «Pistola de disformidad» cuesta 6 pts por unidad (txt:169)
+leg_skaven	SK-369	OK	ejecutado	app/js/data.js:1786	Ingeniero Brujo: mosquete y pistola de disformidad son excluyentes («one of the following», txt:167)
+leg_skaven	SK-370	OK	ejecutado	app/js/data.js:1786	Ingeniero Brujo: Saberes Batalla y Elementalismo (txt:158-161); nivel 1 o 2 opcional
+leg_skaven	SK-371	OK	ejecutado	app/js/data.js:1780	Plague Priest: opción «Mago de nivel 1» cuesta 30 pts por unidad (txt:245)
+leg_skaven	SK-372	OK	ejecutado	app/js/data.js:1780	Plague Priest: opción «Mago de nivel 2» cuesta 60 pts por unidad (txt:246)
+leg_skaven	SK-373	OK	ejecutado	app/js/data.js:1780	Plague Priest: opción «Arma de mano adicional» cuesta 3 pts por unidad (txt:248)
+leg_skaven	SK-374	OK	ejecutado	app/js/data.js:1780	Plague Priest: opción «Incensario de plaga» cuesta 6 pts por unidad (txt:249)
+leg_skaven	SK-375	OK	ejecutado	app/js/data.js:1780	Sacerdote de la Plaga: arma adicional e incensario excluyentes (txt:247)
+leg_skaven	SK-376	OK	ejecutado	app/js/data.js:1780	Sacerdote de la Plaga: Saberes Batalla, Daemonología y Magia Oscura (txt:238-241)
+leg_skaven	SK-377	OK	ejecutado	app/js/data.js:1848	Sacerdote de la Plaga en Horno de la Plaga: la montura cuesta 170 pts (230 en total) (txt:250, 676)
+leg_skaven	SK-378	OK	ejecutado	app/js/data.js:1789	Clanrats: opción «Lanzas de empuje» cuesta 1 pts por modelo (txt:307)
+leg_skaven	SK-379	OK	ejecutado	app/js/data.js:1789	Clanrats: opción «Escudos» cuesta 1 pts por modelo (txt:308)
+leg_skaven	SK-380	OK	ejecutado	app/js/data.js:1810	Stormvermin: opción «Escudos» cuesta 1 pts por modelo (txt:282)
+leg_skaven	SK-381	OK	ejecutado	app/js/data.js:1801	Night Runners: opción «Armas de mano adicionales» cuesta 2 pts por modelo (txt:548)
+leg_skaven	SK-382	OK	ejecutado	app/js/data.js:1801	Night Runners: opción «Hondas» cuesta 2 pts por modelo (txt:550)
+leg_skaven	SK-383	OK	ejecutado	app/js/data.js:1801	Night Runners: opción «Armas arrojadizas» cuesta 1 pts por modelo (txt:551)
+leg_skaven	SK-384	OK	ejecutado	app/js/data.js:1798	Gutter Runners: opción «Hondas» cuesta 2 pts por modelo (txt:570)
+leg_skaven	SK-385	OK	ejecutado	app/js/data.js:1798	Gutter Runners: opción «Armas arrojadizas» cuesta 1 pts por modelo (txt:571)
+leg_skaven	SK-386	OK	ejecutado	app/js/data.js:1798	Gutter Runners: opción «Emboscadores» cuesta 1 pts por modelo (txt:574)
+leg_skaven	SK-387	OK	ejecutado	app/js/data.js:1798	Gutter Runners: opción «Ataques envenenados» cuesta 2 pts por modelo (txt:575)
+leg_skaven	SK-388	OK	ejecutado	app/js/data.js:1798	Corredores de las Cloacas: hondas y armas arrojadizas son excluyentes (txt:569)
+leg_skaven	SK-389	OK	ejecutado	app/js/data.js:1801	Corredores Nocturnos: hondas y armas arrojadizas son excluyentes (txt:549)
+leg_skaven	SK-390	OK	ejecutado	app/js/data.js:1804	Plague Monks: opción «Armas de mano adicionales» cuesta 2 pts por modelo (txt:592)
+leg_skaven	SK-391	OK	ejecutado	app/js/data.js:1819	Ogros Rata: un Maestro de Manada por cada dos Ogros Rata a 5 pts cada uno (txt:502); con 4 Ogros, 2 Maestros cuestan +10 pts y 3 no se admiten
+leg_skaven	SK-392	OK	ejecutado	app/js/data.js:1792	Ratas Gigantes: un Maestro de Manada por cada tres Ratas Gigantes a 5 pts cada uno (txt:532); con 12 ratas, 4 Maestros cuestan +20 pts y 5 no se admiten
+leg_skaven	SK-393	OK	ejecutado	app/js/data.js:1819	Maestro de Manada: látigo gratis o Cazacosas +5 pts por Maestro (txt:466-468): con 2 Maestros y 2 Cazacosas, +10 pts y el motor no admite más Cazacosas que Maestros
+leg_skaven	SK-394	OK	ejecutado	app/js/data.js:3448	Stormvermin (Fangleader): campeón +8 pts por unidad (txt:284)
+leg_skaven	SK-395	OK	ejecutado	app/js/data.js:3448	Stormvermin (Fangleader): portaestandarte +6 pts (txt:284)
+leg_skaven	SK-396	OK	ejecutado	app/js/data.js:3448	Stormvermin (Fangleader): músico +6 pts (txt:284)
+leg_skaven	SK-397	OK	ejecutado	app/js/data.js:3267	Stormvermin (Fangleader): objetos mágicos del campeón hasta 25 pts
+leg_skaven	SK-398	OK	ejecutado	app/js/data.js:3254	Stormvermin (Fangleader): estandarte mágico hasta 50 pts
+leg_skaven	SK-399	OK	ejecutado	app/js/data.js:1810	Stormvermin (Fangleader): el campeón tiene un Ataque más que el resto (A2 contra A1; el motor suma +1 Ataque a la unidad en un combate completo)
+leg_skaven	SK-400	OK	ejecutado	app/js/data.js:3448	Clanrats (Clawleader): campeón +7 pts por unidad (txt:310)
+leg_skaven	SK-401	OK	ejecutado	app/js/data.js:3448	Clanrats (Clawleader): portaestandarte +5 pts (txt:310)
+leg_skaven	SK-402	OK	ejecutado	app/js/data.js:3448	Clanrats (Clawleader): músico +5 pts (txt:310)
+leg_skaven	SK-403	OK	ejecutado	app/js/data.js:3267	Clanrats (Clawleader): objetos mágicos del campeón no ofrecidos
+leg_skaven	SK-404	OK	ejecutado	app/js/data.js:3254	Clanrats (Clawleader): estandarte mágico no ofrecido
+leg_skaven	SK-405	OK	ejecutado	app/js/data.js:1789	Clanrats (Clawleader): el campeón tiene un Ataque más que el resto (A2 contra A1; el motor suma +1 Ataque a la unidad en un combate completo)
+leg_skaven	SK-406	OK	ejecutado	app/js/data.js:3448	Plague Monks (Plague Deacon): campeón +6 pts por unidad (txt:594)
+leg_skaven	SK-407	OK	ejecutado	app/js/data.js:3448	Plague Monks (Plague Deacon): portaestandarte +6 pts (txt:594)
+leg_skaven	SK-408	OK	ejecutado	app/js/data.js:3448	Plague Monks (Plague Deacon): músico +6 pts (txt:594)
+leg_skaven	SK-409	OK	ejecutado	app/js/data.js:3267	Plague Monks (Plague Deacon): objetos mágicos del campeón hasta 25 pts
+leg_skaven	SK-410	OK	ejecutado	app/js/data.js:3254	Plague Monks (Plague Deacon): estandarte mágico hasta 50 pts
+leg_skaven	SK-411	OK	ejecutado	app/js/data.js:1804	Plague Monks (Plague Deacon): el campeón tiene un Ataque más que el resto (A2 contra A1; el motor suma +1 Ataque a la unidad en un combate completo)
+leg_skaven	SK-412	OK	ejecutado	app/js/data.js:3448	Gutter Runners (Assassin): campeón +7 pts por unidad (txt:573)
+leg_skaven	SK-413	OK	ejecutado	app/js/data.js:3448	Gutter Runners (Assassin): portaestandarte no permitido (txt:573)
+leg_skaven	SK-414	OK	ejecutado	app/js/data.js:3448	Gutter Runners (Assassin): músico no permitido (txt:573)
+leg_skaven	SK-415	OK	ejecutado	app/js/data.js:3267	Gutter Runners (Assassin): objetos mágicos del campeón hasta 25 pts
+leg_skaven	SK-416	OK	ejecutado	app/js/data.js:1798	Gutter Runners (Assassin): el campeón tiene un Ataque más que el resto (A2 contra A1; el motor suma +1 Ataque a la unidad en un combate completo)
+leg_skaven	SK-417	OK	ejecutado	app/js/data.js:3448	Night Runners (Nightleader): campeón +6 pts por unidad (txt:552)
+leg_skaven	SK-418	OK	ejecutado	app/js/data.js:3448	Night Runners (Nightleader): portaestandarte no permitido (txt:552)
+leg_skaven	SK-419	OK	ejecutado	app/js/data.js:3448	Night Runners (Nightleader): músico no permitido (txt:552)
+leg_skaven	SK-420	OK	ejecutado	app/js/data.js:3267	Night Runners (Nightleader): objetos mágicos del campeón no ofrecidos
+leg_skaven	SK-421	OK	ejecutado	app/js/data.js:1801	Night Runners (Nightleader): el campeón tiene un Ataque más que el resto (A2 contra A1; el motor suma +1 Ataque a la unidad en un combate completo)
+leg_skaven	SK-422	OK	ejecutado	app/js/data.js:3448	Rat Ogres (Master Moulder): campeón +7 pts por unidad (txt:503)
+leg_skaven	SK-423	OK	ejecutado	app/js/data.js:3448	Rat Ogres (Master Moulder): portaestandarte no permitido (txt:503)
+leg_skaven	SK-424	OK	ejecutado	app/js/data.js:3448	Rat Ogres (Master Moulder): músico no permitido (txt:503)
+leg_skaven	SK-425	DEFECTO	ejecutado	app/js/data.js:3267	CORREGIDO v896 (el Maestro Moldeador no tenía presupuesto de 25 pts de objetos): Rat Ogres (Master Moulder): objetos mágicos del campeón hasta 25 pts
+leg_skaven	SK-426	OK	ejecutado	app/js/data.js:3448	Giant Rats (Master Moulder): campeón +7 pts por unidad (txt:533)
+leg_skaven	SK-427	OK	ejecutado	app/js/data.js:3448	Giant Rats (Master Moulder): portaestandarte no permitido (txt:533)
+leg_skaven	SK-428	OK	ejecutado	app/js/data.js:3448	Giant Rats (Master Moulder): músico no permitido (txt:533)
+leg_skaven	SK-429	DEFECTO	ejecutado	app/js/data.js:3267	CORREGIDO v896 (el Maestro Moldeador no tenía presupuesto de 25 pts de objetos): Giant Rats (Master Moulder): objetos mágicos del campeón hasta 25 pts
+leg_skaven	SK-430	OK	ejecutado	app/js/data.js:3448	Rat Swarms: campeón no permitido (txt:445)
+leg_skaven	SK-431	OK	ejecutado	app/js/data.js:3448	Rat Swarms: portaestandarte no permitido (txt:445)
+leg_skaven	SK-432	OK	ejecutado	app/js/data.js:3448	Rat Swarms: músico no permitido (txt:445)
+leg_skaven	SK-433	OK	ejecutado	app/js/data.js:3448	Warplock Jezzails: campeón no permitido (txt:402)
+leg_skaven	SK-434	OK	ejecutado	app/js/data.js:3448	Warplock Jezzails: portaestandarte no permitido (txt:402)
+leg_skaven	SK-435	OK	ejecutado	app/js/data.js:3448	Warplock Jezzails: músico no permitido (txt:402)
+leg_skaven	SK-436	OK	ejecutado	app/js/data.js:3448	Poisoned Wind Globadiers: campeón no permitido (txt:428)
+leg_skaven	SK-437	OK	ejecutado	app/js/data.js:3448	Poisoned Wind Globadiers: portaestandarte no permitido (txt:428)
+leg_skaven	SK-438	OK	ejecutado	app/js/data.js:3448	Poisoned Wind Globadiers: músico no permitido (txt:428)
+leg_skaven	SK-439	OK	ejecutado	app/js/data.js:3448	Plague Censer Bearers: campeón no permitido (txt:606)
+leg_skaven	SK-440	OK	ejecutado	app/js/data.js:3448	Plague Censer Bearers: portaestandarte no permitido (txt:606)
+leg_skaven	SK-441	OK	ejecutado	app/js/data.js:3448	Plague Censer Bearers: músico no permitido (txt:606)
+leg_skaven	SK-442	OK	ejecutado	app/js/data.js:1819	Ogros Rata y Ratas Gigantes: el Maestro Moldeador (campeón, A2 Ld7) no es del rango de combate pero puede lanzar y aceptar desafíos (txt:484-485): el campeón de la unidad va en la retaguardia y no suma Ataques
+leg_skaven	SK-443	DEFECTO	ejecutado	app/js/rules.js:2326	CORREGIDO v896 (el Liderazgo de los Maestros de Manada (6) y del Maestro Moldeador (7) no se usaba para la unidad): Liderazgo de unidad con modelos de distinto Ld: «a unit that contains models with different Leadership values will always use the highest» (Core p.57): Ogros Rata (Ld5) con Maestros de Manada (Ld6) usan 6 (+rangos de Banda de guerra); con Maestro Moldeador (Ld7), 7
+leg_skaven	SK-444	DEFECTO	ejecutado	app/js/rules.js:2326	CORREGIDO v896 (las Ratas Gigantes con Maestros de Manada usaban Ld3): Liderazgo de unidad con modelos de distinto Ld (Core p.57): Ratas Gigantes (Ld3) con Maestros de Manada (Ld6) usan 6; con Maestro Moldeador, 7
+leg_skaven	SK-445	DEFECTO	ejecutado	app/js/data.js:1810	CORREGIDO v896 (faltaba champLd en Vermín de la Tormenta y Ratas del Clan): Liderazgo del campeón de unidad (Core p.57): Fangleader (Ld6, la tropa 5) y Clawleader (Ld5, la tropa 4) elevan el Ld de la unidad en 1 mientras vivan
+leg_skaven	SK-446	OK	ejecutado	app/js/data.js:1793	Maestro de Manada: perfil M6 WS3 BS3 S3 T3 W1 I4 A1 Ld6, 5 pts, Orden cerrado, Horda, Líder de la manada, Tropa variopinta, Escabullirse, Banda de guerra (txt:457, 471-472)
+leg_skaven	SK-447	OK	ejecutado	app/js/data.js:3922	Cazacosas (Things-catcher): Combate F, FP −1, Luchar en una fila adicional, Golpe mortal, a dos manos (txt:488-489)
+leg_skaven	SK-448	OK	ejecutado	app/js/rules.js:3561	Equipo de armas: no puede ser blanco de disparos a 3" de su unidad matriz de 5+ modelos salvo que sea el blanco más cercano (txt:346-348): protegido con otra unidad más cerca, desprotegido si es el más cercano, sin protección a más de 3" o con matriz de 4
+leg_skaven	SK-449	OK	ejecutado	app/js/rules.js:2311	Equipo de armas: «Weapon Team Leadership» Ld + bonus de filas de la matriz a 3" (máx. 10) (txt:342-344)
+leg_skaven	SK-450	OK	ejecutado	app/js/data.js:1822	Ametralladora Ratling: 18", F4, FP −1, Perforante (1), Multibarril, Disparo rápido (txt:373-377): con dados a 4 dispara más de un tiro por modelo (Multibarril) y los impactos hieren a F4 contra T4
+leg_skaven	SK-451	OK	ejecutado	app/js/data.js:1822	Ametralladora Ratling: su alcance es de 18" (txt:374): no puede disparar a 21,6" y sí a 11,6"
+leg_skaven	SK-452	OK	ejecutado	app/js/data.js:1834	Lanzallamas de Disformidad: 6", F4, FP −1, Columna de fuego, Ataques flamígeros, Pánico a quien sufra heridas no salvadas (txt:383-388): columna de fuego, heridas y chequeo de Pánico
+leg_skaven	SK-453	OK	ejecutado	app/js/data.js:1834	Lanzallamas de Disformidad: «must make a Panic test as if it had taken heavy casualties» (txt:387-388): el rango tiene panicHit y el motor lo aplica (dispara a 5,6" y la unidad enemiga sufre el chequeo)
+leg_skaven	SK-454	OK	ejecutado	app/js/data.js:1838	Mortero de Viento Envenenado: 6–24", F2 (4), Bombardeo, Voluminosa, Mover o disparar, Viento envenenado (txt:364-367): dispara una plantilla de 3" desviada y no puede disparar a menos de 6"
+leg_skaven	SK-455	OK	ejecutado	app/js/data.js:1826	Cañón de Rayo de Disformidad: «Lightning Strike», 8D6", FP −3, Voluminosa (txt:810-813): el rayo impacta a lo largo de su línea y el alcance es 8D6" (hasta 48")
+leg_skaven	SK-456	OK	ejecutado	app/js/data.js:1830	Catapulta de Garra de Plaga: Bombardeo 12–72", plantilla de 5", Heridas siempre con 6 (Viento envenenado) (txt:836-850): dispara una plantilla desviada
+leg_skaven	SK-457	OK	ejecutado	app/js/data.js:1813	Jezzails Warplock: 36", F6 (probablemente), FP −3, mágica, Voluminosa (txt:402-420): el motor dispara 3 tiros con 3 modelos y los impactos hieren con F6
+leg_skaven	SK-458	OK	ejecutado	app/js/data.js:1816	Globadiers de Viento Envenenado: 9", Viento envenenado, Mover y disparar (txt:428-441): impactan y, con un 1 natural en el D6 al impactar, una segunda tirada de 1 causa D3 impactos al propio tirador
+leg_skaven	SK-459	OK	ejecutado	app/js/rules.js:4941	Escabullirse (Scurry Away): +1 al resultado de toda tirada de Huida (txt:998-1002): una unidad de Ratas del Clan huye exactamente 1" más con los mismos dados
+leg_skaven	SK-460	OK	ejecutado	app/js/rules.js:2315	Banda de guerra (Warband): suma su Bonus de filas al Liderazgo (máx. 10); Ratas del Clan (Ld4) en 20 modelos
+leg_skaven	SK-461	OK	ejecutado	app/js/rules.js:2315	Banda de guerra no se aplica huyendo (Core p.172)
+leg_skaven	SK-462	OK	ejecutado	app/js/rules.js:2360	Hordas veloces (Scurrying Masses): a 3" de una unidad amiga suma su Bonus de filas actual al Liderazgo (máx. 10) (txt:1006-1011): la Campana junto a 20 Ratas del Clan gana +filas; a 12" no
+leg_skaven	SK-463	OK	ejecutado	app/js/rules.js:7036	Valor verminoso (Verminous Valour): un personaje unido a una unidad de FU 10+ puede «retirarse» a la retaguardia (se pregunta; deja de combatir y no recibe ataques) (txt:986-993)
+leg_skaven	SK-464	OK	ejecutado	app/js/rules.js:6756	Frenesí (Frenzy): +1 Ataque el turno en que carga (Core) (txt:588 Monjes de la Plaga): con la regla el ataque total de 10 Monjes que cargan es 10 y sin ella 5
+leg_skaven	SK-465	OK	ejecutado	app/js/data.js:1789	Horda (Horde): aumenta en uno el Bonus de filas máximo (txt:315 Ratas del Clan; Core p.171): 25 Ratas del Clan en 5 filas reclaman +3 (la infantería regular sin Horda tiene máximo +2)
+leg_skaven	SK-466	OK	ejecutado	app/js/rules.js:6806	Luchar en una fila adicional (Fight in Extra Rank): Ratas Gigantes atacan con una fila más salvo el turno de la carga (txt:535)
+leg_skaven	SK-467	OK	ejecutado	app/js/data.js:1819	Perforante (2) de los Ogros Rata (txt:505): el perfil de ataque lleva Perforante 2
+leg_skaven	SK-468	OK	ejecutado	app/js/data.js:1798	Ataques envenenados (Poisoned Attacks) de los Corredores de las Cloacas con Veneno (txt:575): el perfil de ataque es envenenado y sin la opción no
+leg_skaven	SK-469	OK	ejecutado	app/js/rules.js:6868	Incensario de plaga (txt:265-269): F+2, FP −1, Ataques envenenados, Requiere dos manos; el modificador de Fuerza solo vale en la primera ronda; repite 1 naturales para herir
+leg_skaven	SK-470	OK	ejecutado	app/js/rules.js:7193	Nube de moscas (Cloud of Flies): los enemigos que dirigen ataques contra el Sacerdote de la Plaga sufren −1 para impactar (txt:262-263)
+leg_skaven	SK-471	OK	ejecutado	app/js/rules.js:6813	Armas de piedra bruja: el Señor de la Guerra con arma mágica (Hoja Llorosa) usa solo la FP del arma (FP −2) y no suma la de Armas de piedra bruja (txt:1003-1005)
+leg_skaven	SK-472	OK	ejecutado	app/js/data.js:1768	Armas de piedra bruja: con dos armas de mano el Señor de la Guerra pierde la FP −1 y la regla Ataques mágicos del arma (txt:1003-1005)
+leg_skaven	SK-473	OK	ejecutado	app/js/data.js:3080	Objeto «La Hoja Funesta»: 100 puntos (txt:864) y categoría arma
+leg_skaven	SK-474	OK	ejecutado	app/js/data.js:3081	Objeto «Hoja Llorosa»: 50 puntos (txt:873) y categoría arma
+leg_skaven	SK-475	OK	ejecutado	app/js/data.js:3082	Objeto «Hoja de Nurglitch»: 35 puntos (txt:881) y categoría arma
+leg_skaven	SK-476	OK	ejecutado	app/js/data.js:3083	Objeto «Globo de la Muerte»: 25 puntos (txt:891) y categoría arma
+leg_skaven	SK-477	OK	ejecutado	app/js/data.js:3084	Objeto «Armadura de Piedra Bruja»: 25 puntos (txt:902) y categoría armadura
+leg_skaven	SK-478	OK	ejecutado	app/js/data.js:3085	Objeto «Escudo Cauteloso»: 20 puntos (txt:911) y categoría armadura
+leg_skaven	SK-479	OK	ejecutado	app/js/data.js:3086	Objeto «Imán de Sombras»: 40 puntos (txt:924) y categoría talismán
+leg_skaven	SK-480	OK	ejecutado	app/js/data.js:3087	Objeto «Amuleto de Piedra Bruja»: 35 puntos (txt:931) y categoría talismán
+leg_skaven	SK-481	OK	ejecutado	app/js/data.js:3088	Objeto «Estandarte de la Tormenta»: 65 puntos (txt:902) y categoría estandarte
+leg_skaven	SK-482	OK	ejecutado	app/js/data.js:3089	Objeto «Gran Estandarte de la Superioridad»: 50 puntos (txt:912) y categoría estandarte
+leg_skaven	SK-483	OK	ejecutado	app/js/data.js:3090	Objeto «Estandarte de Piel de Enano»: 40 puntos (txt:920) y categoría estandarte
+leg_skaven	SK-484	OK	ejecutado	app/js/data.js:3091	Objeto «Estandarte del Escabullirse»: 35 puntos (txt:928) y categoría estandarte
+leg_skaven	SK-485	OK	ejecutado	app/js/data.js:3092	Objeto «Orbe de Latón»: 50 puntos (txt:940) y categoría encantado
+leg_skaven	SK-486	OK	ejecutado	app/js/data.js:3093	Objeto «Skalm»: 35 puntos (txt:952) y categoría encantado
+leg_skaven	SK-487	OK	ejecutado	app/js/data.js:3094	Objeto «Brebaje Skaven»: 20 puntos (txt:961) y categoría encantado
+leg_skaven	SK-488	OK	ejecutado	app/js/data.js:3095	Objeto «Condensador de Disformidad»: 50 puntos (txt:940) y categoría arcano
+leg_skaven	SK-489	OK	ejecutado	app/js/data.js:3096	Objeto «Fichas de Piedra Bruja»: 15 puntos (txt:965) y categoría arcano
+leg_skaven	SK-490	OK	ejecutado	app/js/data.js:5736	Objeto «Demonio de la Tormenta»: 30 puntos (txt:952) y categoría arcano
+leg_skaven	SK-491	OK	ejecutado	app/js/data.js:3080	La Hoja Funesta (txt:864-871): solo personajes de infantería; F+3, mágica, Heridas múltiples (D3), sin armadura/especial/regeneración: el perfil del Señor de la Guerra es F7 (4+3), sin salvaciones, mw D3
+leg_skaven	SK-492	OK	ejecutado	app/js/rules.js:8847	La Hoja Funesta: al empezar la Fase de Mando del portador tira un D3 y con un 1 pierde una Herida (txt:870-871)
+leg_skaven	SK-493	DEFECTO	ejecutado	app/js/data.js:3081	CORREGIDO v896 (la FP −1 de las Armas de Piedra Bruja se sumaba a la de la Hoja Llorosa (FP −3 en vez de −2)): Hoja Llorosa (txt:874-879): FP −2, mágica, Heridas múltiples (D3), Ataques envenenados; no suma la FP de Armas de piedra bruja
+leg_skaven	SK-494	DEFECTO	ejecutado	app/js/rules.js:8006	CORREGIDO v896 (la FP −1 de las Armas de Piedra Bruja se sumaba a la de la Hoja de Nurglitch (FP −1 en vez de 0)): Hoja de Nurglitch (txt:886-889): F+1 mágica; cada enemigo que sufre una herida no salvada hace un chequeo de R y, si falla, pierde 1 R el resto de la partida
+leg_skaven	SK-495	OK	ejecutado	app/js/data.js:3084	Armadura de Piedra Bruja (txt:903-909): armadura pesada que un Mago puede llevar sin penalización: salva 5+ el Ingeniero Brujo y sin ella no tiene salvación
+leg_skaven	SK-496	OK	ejecutado	app/js/data.js:3085	Escudo Cauteloso (txt:912-919): es un escudo (mejora la AV en 1)
+leg_skaven	SK-497	OK	ejecutado	app/js/rules.js:2437	Escudo Cauteloso (txt:915-919): a dos manos mejora la AV en 3 hasta el fin de la fase y reduce sus Ataques a 0
+leg_skaven	SK-498	OK	ejecutado	app/js/data.js:3086	Imán de Sombras (txt:924-930): quien dispare al portador o a su unidad sufre un −1 adicional para impactar
+leg_skaven	SK-499	OK	ejecutado	app/js/data.js:3087	Amuleto de Piedra Bruja (txt:936-938): salvación especial 4+ contra heridas de ataques no mágicos
+leg_skaven	SK-500	OK	ejecutado	app/js/rules.js:10535	Estandarte de la Tormenta (txt:906-910): un solo uso en la Fase de Mando: los enemigos no pueden Volar y todo disparo enemigo sufre −1 adicional para impactar
+leg_skaven	SK-501	OK	ejecutado	app/js/rules.js:8373	Gran Estandarte de la Superioridad (txt:916-918): al calcular el resultado del combate suma +D3 puntos adicionales
+leg_skaven	SK-502	OK	ejecutado	app/js/data.js:3090	Estandarte de Piel de Enano (txt:925-926): la unidad gana Odio (Enanos) y Tozudos
+leg_skaven	SK-503	OK	ejecutado	app/js/data.js:3091	Estandarte del Escabullirse (txt:932-933): la unidad gana Zancada veloz
+leg_skaven	SK-504	OK	ejecutado	app/js/rules.js:10536	Skalm (txt:955-959): un solo uso en la Fase de Mando: recupera una Herida perdida y +1 R hasta tu próximo inicio de turno
+leg_skaven	SK-505	DEFECTO	ejecutado	app/js/rules.js:10537	CORREGIDO v896 (v896: un personaje unido no podía usar objetos de la Fase de Mando (useItem buscaba solo en s.units)): Skavenbrew (txt:966-973): solo Señor/Jefe, no trabado: test de Ld propio; si lo pasa él y la unidad a la que se ha unido ganan Frenesí hasta tu siguiente turno (el personaje unido puede usarlo)
+leg_skaven	SK-506	OK	ejecutado: sonda en tests/160_it_misc4.mjs («skl_orb»)	app/js/rules.js:10572	Orbe de Latón (txt:944-950): un solo uso en vez de atacar: tirada para impactar y test de I; si falla, el modelo se retira como baja
+leg_skaven	SK-507	OK	ejecutado	app/js/data.js:5733	Rayo de Disformidad (txt:1023-1029): Proyectil mágico, Valor de lanzamiento 10+, alcance 18": el Ingeniero Brujo de nivel 1 lo lanza con una tirada de 2D6 de 9 como mínimo (Valor 10 menos el +1 del nivel 1, Core)
+leg_skaven	SK-508	OK	ejecutado	app/js/data.js:5733	Rayo de Disformidad: el objetivo sufre D3+1 impactos de F5 con FP −3 (txt:1028-1029): con todos los dados a 3 son 4 impactos y los cuatro heridos pasan al no existir salvación contra FP −3
+leg_skaven	SK-509	OK	ejecutado	app/js/data.js:5733	Rayo de Disformidad: la FP −3 anula la salvación por armadura (Tropas Estatales con AV 5+ no salvan con un 6 cuando el hechizo tiene FP −3)
+leg_skaven	SK-510	OK	ejecutado	app/js/data.js:5732	Salto Escurridizo (txt:1021-1035): Traslado, Valor de lanzamiento 8+, alcance 18", solo personajes amigos de infantería, incluso trabados; reaparece a 24" como máximo y a más de 6" de enemigos; no puede volver a mover
+leg_skaven	SK-511	OK	ejecutado	app/js/rules.js:5719	Salto Escurridizo se lanza en Movimientos restantes: cualquier otra fase se rechaza (el motor lo exige) y el destino queda a ≤24" y ≥6" del enemigo
+leg_skaven	SK-512	OK	ejecutado	app/js/data.js:5731	Nube de Corrupción (txt:1036-1044): Vórtice mágico, Valor de lanzamiento 10+, alcance 9", plantilla pequeña (3"), terreno peligroso sin línea de visión
+leg_skaven	SK-513	OK	ejecutado	app/js/rules.js:6405	Nube de Corrupción: a 3" o menos de la plantilla, las unidades enemigas sufren −1 a su Resistencia (mín. 1): F3 contra R3 hiere con 4+, con la nube y R2 hiere con 3+; a 12" no
+leg_skaven	SK-514	OK	ejecutado	app/js/data.js:5753	Saber de la Rata Cornuda (txt:1017-1018): un Mago puede descartar un hechizo generado al azar y cambiarlo por el hechizo de firma del Saber elegido o por uno de los tres de la Rata Cornuda: el Saber contiene la firma y los otros dos
+leg_skaven	SK-515	OK	ejecutado	app/js/data.js:5736	Demonio de la Tormenta (txt:956-963): Hechizo ligado de Nivel de Poder 1, Proyectil mágico, 8+, 18": D3+1 impactos F5 FP −2
+leg_skaven	SK-516	OK	ejecutado	app/js/rules.js:2678	Demasiado horrible para morir (txt:786-793): la primera vez que pierde su última Herida tira un D6: 1–3 se retira del juego
+leg_skaven	SK-517	OK	ejecutado	app/js/rules.js:2682	Demasiado horrible para morir: con 4–5 se retira y brota un Enjambre de Ratas a 3"
+leg_skaven	SK-518	OK	ejecutado	app/js/rules.js:2680	Demasiado horrible para morir: con un 6 se alza y recupera D3 Heridas (con D3 = 3, 3 Heridas)
+leg_skaven	SK-519	OK	ejecutado	app/js/rules.js:2678	Demasiado horrible para morir solo funciona la primera vez: la segunda vez que cae a 0 Heridas muere sin tirada
+leg_skaven	SK-520	OK	ejecutado	app/js/rules.js:8262	Zzzzap! (txt:745-753): al final de la Fase de Disparo la Rueda de la Perdición lanza hasta tres plantillas de 3" a 6" del modelo; cada impacto usa el dado de Artillería y FP −2
+leg_skaven	SK-521	OK	ejecutado	app/js/rules.js:8262	Zzzzap!: con un «Fallo» (Misfire) del dado de Artillería la plantilla se retira y la Rueda pierde 1 Herida
+leg_skaven	SK-522	OK	ejecutado	app/js/rules.js:5322	Mole aplastante (Crushing Bulk, txt:733-739): una unidad que sufre Impactos de la Rueda de la Perdición hace un chequeo de Ld y, si falla, queda Desorganizada hasta el final del combate; los Ataques de Pisotón tienen FP −1
+leg_skaven	SK-523	OK	ejecutado	app/js/data.js:1851	Doomwheel: Impactos de carga (D3+1) — el motor tira D3+1 impactos
+leg_skaven	SK-524	OK	ejecutado	app/js/data.js:1777	Campana Aullante (txt:632-640): Impactos de carga (D6+1) y la Campana no puede mover más que su movimiento arrastrado: «Dragged Along», M2
+leg_skaven	SK-525	OK	ejecutado	app/js/data.js:1777	Bendiciones de la Rata Cornuda (txt:636-641): la Campana tiene salvación especial 5+ contra heridas causadas por ataques no mágicos
+leg_skaven	SK-526	OK	ejecutado	app/js/rules.js:10306	Tañido de la Campana (txt:646-668): solo en la Fase de Mando y una vez por turno; 2D6 en la tabla (2 Retroceso mágico, 3–4 Tañido disonante, 5–6 Muro de sonido, 7 Poder resonante, 8–9 Clamor, 10–11 Repiqueteo, 12 Doblar sonoro)
+leg_skaven	SK-527	OK	ejecutado	app/js/rules.js:2900	Gran Incensario (txt:695-701): los Pisotones del Horno de la Plaga tienen FP −2 y las unidades enemigas a 3" sufren −1 a su Resistencia (Core: mínimo 1)
+leg_skaven	SK-528	DEFECTO	ejecutado	app/js/data.js:6817	CORREGIDO v896 (el veneno se aplicaba también al Sacerdote jinete (el libro lo lista entre las reglas del Horno, no del Sacerdote)): Ataques envenenados del Horno de la Plaga (txt:688): el veneno es del Horno y su dotación de Monjes de la Plaga, no del Sacerdote jinete: ranura de la dotación envenenada y la del jinete no (el motor salta los ataques del jinete al resolver el veneno)
+leg_skaven	SK-529	OK	ejecutado	app/js/rules.js:7367	Plaga del Horno: la dotación (6 ataques F3) hiere automáticamente con 6 natural al impactar contra una R imposible (con R10 el Horno envenena a la dotación: sus 6 impactos hieren)
+leg_skaven	SK-530	OK	ejecutado	app/js/rules.js:2825	A salvo del daño (Safe from Harm, txt:512-517): cuando se dispara a Ogros Rata con Maestros de Manada, por cada impacto un D6: 1–4 el impacto va a un Ogro Rata y 5–6 a un Maestro de Manada: con todos los dados a 6 los 6 impactos caen sobre los Maestros (2 muertos) y con dados a 4 sobre los Ogros (0 muertos)
+leg_skaven	SK-531	DEFECTO	ejecutado	app/js/rules.js:2826	CORREGIDO v896 (el reparto de impactos entre ratas y Maestros de Manada se hacía con la regla A salvo del daño (D6 de 5+), que solo tienen los Ogros Rata): Ratas Gigantes con Maestros de Manada (Tropa variopinta, Core p.174 «Casualty Removal»; no tienen A salvo del daño, txt:520-535): contra el disparo las bajas se reparten lo más equitativamente posible entre ratas y Maestros: 6 impactos matan 3 Maestros sin tirar dados
+leg_skaven	SK-532	OK	ejecutado	app/js/data.js:1819	Líder de la manada (txt:474-485): los Maestros de Manada ocupan las filas traseras de la unidad y las bestias siempre las delanteras; el Maestro Moldeador puede lanzar y aceptar desafíos aunque no esté en la fila de combate
+leg_vampires	VP-001	OK	ejecutado	app/js/data.js:1858	Vampire Count: perfil M WS BS S T W I A Ld = 6 7 5 5 5 3 6 4 8 (txt:98); el valor sale de R.D de una partida real
+leg_vampires	VP-002	OK	ejecutado	app/js/data.js:1858	Vampire Count: coste al mínimo de 1 modelo(s) = 160 pts (txt:98)
+leg_vampires	VP-003	OK	ejecutado	app/js/data.js:1858	Vampire Count: tipo de tropa Regular infantry (character)
+leg_vampires	VP-004	OK	ejecutado	app/js/data.js:1858	Vampire Count: peana 25x25 mm
+leg_vampires	VP-005	OK	ejecutado	app/js/data.js:1858	Vampire Count: tamaño de unidad 1 (txt:103)
+leg_vampires	VP-006	OK	ejecutado	app/js/data.js:1858	Vampire Count: armadura efectiva AV 7+
+leg_vampires	VP-007	OK	ejecutado	app/js/data.js:1858	Vampire Count: regla especial «Dark Vitality» (txt:132)
+leg_vampires	VP-008	OK	ejecutado	app/js/data.js:1858	Vampire Count: regla especial «Flammable» (txt:132)
+leg_vampires	VP-009	OK	ejecutado	app/js/data.js:1858	Vampire Count: regla especial «Indomitable (2)» (txt:132)
+leg_vampires	VP-010	OK	ejecutado	app/js/data.js:1858	Vampire Count: regla especial «Lore of Undeath» (txt:132)
+leg_vampires	VP-011	OK	ejecutado	app/js/data.js:1858	Vampire Count: regla especial «Necromantic Undead» (txt:132)
+leg_vampires	VP-012	OK	ejecutado	app/js/data.js:1858	Vampire Count: regla especial «Regeneration (5+)» (txt:132)
+leg_vampires	VP-013	OK	ejecutado	app/js/data.js:1877	Vampire Thrall: perfil M WS BS S T W I A Ld = 6 6 4 5 4 2 5 3 7 (txt:99); el valor sale de R.D de una partida real
+leg_vampires	VP-014	OK	ejecutado	app/js/data.js:1877	Vampire Thrall: coste al mínimo de 1 modelo(s) = 75 pts (txt:99)
+leg_vampires	VP-015	OK	ejecutado	app/js/data.js:1877	Vampire Thrall: tipo de tropa Regular infantry (character)
+leg_vampires	VP-016	OK	ejecutado	app/js/data.js:1877	Vampire Thrall: peana 25x25 mm
+leg_vampires	VP-017	OK	ejecutado	app/js/data.js:1877	Vampire Thrall: tamaño de unidad 1 (txt:103)
+leg_vampires	VP-018	OK	ejecutado	app/js/data.js:1877	Vampire Thrall: armadura efectiva AV 7+
+leg_vampires	VP-019	OK	ejecutado	app/js/data.js:1877	Vampire Thrall: regla especial «Banner of the Count» (txt:132)
+leg_vampires	VP-020	OK	ejecutado	app/js/data.js:1877	Vampire Thrall: regla especial «Dark Vitality» (txt:132)
+leg_vampires	VP-021	OK	ejecutado	app/js/data.js:1877	Vampire Thrall: regla especial «Flammable» (txt:132)
+leg_vampires	VP-022	OK	ejecutado	app/js/data.js:1877	Vampire Thrall: regla especial «Indomitable (1)» (txt:132)
+leg_vampires	VP-023	OK	ejecutado	app/js/data.js:1877	Vampire Thrall: regla especial «Lore of Undeath» (txt:132)
+leg_vampires	VP-024	OK	ejecutado	app/js/data.js:1877	Vampire Thrall: regla especial «Necromantic Undead» (txt:132)
+leg_vampires	VP-025	OK	ejecutado	app/js/data.js:1877	Vampire Thrall: regla especial «Regeneration (5+)» (txt:132)
+leg_vampires	VP-026	OK	ejecutado	app/js/data.js:1883	Master Necromancer: perfil M WS BS S T W I A Ld = 4 3 3 3 4 3 3 2 8 (txt:184); el valor sale de R.D de una partida real
+leg_vampires	VP-027	OK	ejecutado	app/js/data.js:1883	Master Necromancer: coste al mínimo de 1 modelo(s) = 130 pts (txt:184)
+leg_vampires	VP-028	OK	ejecutado	app/js/data.js:1883	Master Necromancer: tipo de tropa Regular infantry (character)
+leg_vampires	VP-029	OK	ejecutado	app/js/data.js:1883	Master Necromancer: peana 25x25 mm
+leg_vampires	VP-030	OK	ejecutado	app/js/data.js:1883	Master Necromancer: tamaño de unidad 1 (txt:189)
+leg_vampires	VP-031	OK	ejecutado	app/js/data.js:1883	Master Necromancer: armadura efectiva AV 7+
+leg_vampires	VP-032	OK	ejecutado	app/js/data.js:1883	Master Necromancer: regla especial «Dark Vitality» (txt:207)
+leg_vampires	VP-033	OK	ejecutado	app/js/data.js:1883	Master Necromancer: regla especial «Indomitable (1)» (txt:207)
+leg_vampires	VP-034	OK	ejecutado	app/js/data.js:1883	Master Necromancer: regla especial «Invocation of Nehek» (txt:207)
+leg_vampires	VP-035	OK	ejecutado	app/js/data.js:1883	Master Necromancer: regla especial «Lore of Undeath» (txt:207)
+leg_vampires	VP-036	OK	ejecutado	app/js/data.js:1883	Master Necromancer: regla especial «Necromantic Undead» (txt:207)
+leg_vampires	VP-037	OK	ejecutado	app/js/data.js:1883	Master Necromancer: regla especial «Regeneration (5+)» (txt:207)
+leg_vampires	VP-038	OK	ejecutado	app/js/data.js:1887	Necromantic Acolyte: perfil M WS BS S T W I A Ld = 4 3 3 3 3 2 3 1 7 (txt:185); el valor sale de R.D de una partida real
+leg_vampires	VP-039	OK	ejecutado	app/js/data.js:1887	Necromantic Acolyte: coste al mínimo de 1 modelo(s) = 60 pts (txt:185)
+leg_vampires	VP-040	OK	ejecutado	app/js/data.js:1887	Necromantic Acolyte: tipo de tropa Regular infantry (character)
+leg_vampires	VP-041	OK	ejecutado	app/js/data.js:1887	Necromantic Acolyte: peana 25x25 mm
+leg_vampires	VP-042	OK	ejecutado	app/js/data.js:1887	Necromantic Acolyte: tamaño de unidad 1 (txt:189)
+leg_vampires	VP-043	OK	ejecutado	app/js/data.js:1887	Necromantic Acolyte: armadura efectiva AV 7+
+leg_vampires	VP-044	OK	ejecutado	app/js/data.js:1887	Necromantic Acolyte: regla especial «Dark Vitality» (txt:207)
+leg_vampires	VP-045	OK	ejecutado	app/js/data.js:1887	Necromantic Acolyte: regla especial «Indomitable (1)» (txt:207)
+leg_vampires	VP-046	OK	ejecutado	app/js/data.js:1887	Necromantic Acolyte: regla especial «Invocation of Nehek» (txt:207)
+leg_vampires	VP-047	OK	ejecutado	app/js/data.js:1887	Necromantic Acolyte: regla especial «Lore of Undeath» (txt:207)
+leg_vampires	VP-048	OK	ejecutado	app/js/data.js:1887	Necromantic Acolyte: regla especial «Necromantic Undead» (txt:207)
+leg_vampires	VP-049	OK	ejecutado	app/js/data.js:1887	Necromantic Acolyte: regla especial «Regeneration (5+)» (txt:207)
+leg_vampires	VP-050	OK	ejecutado	app/js/data.js:1861	Strigoi Ghoul King: perfil M WS BS S T W I A Ld = 6 6 3 5 5 3 7 5 8 (txt:234); el valor sale de R.D de una partida real
+leg_vampires	VP-051	OK	ejecutado	app/js/data.js:1861	Strigoi Ghoul King: coste al mínimo de 1 modelo(s) = 145 pts (txt:234)
+leg_vampires	VP-052	OK	ejecutado	app/js/data.js:1861	Strigoi Ghoul King: tipo de tropa Regular infantry (character)
+leg_vampires	VP-053	OK	ejecutado	app/js/data.js:1861	Strigoi Ghoul King: peana 25x25 mm
+leg_vampires	VP-054	OK	ejecutado	app/js/data.js:1861	Strigoi Ghoul King: tamaño de unidad 1 (txt:238)
+leg_vampires	VP-055	OK	ejecutado	app/js/data.js:1861	Strigoi Ghoul King: armadura efectiva AV 7+
+leg_vampires	VP-056	OK	ejecutado	app/js/data.js:1861	Strigoi Ghoul King: regla especial «Dark Vitality» (txt:255)
+leg_vampires	VP-057	OK	ejecutado	app/js/data.js:1861	Strigoi Ghoul King: regla especial «Flammable» (txt:255)
+leg_vampires	VP-058	OK	ejecutado	app/js/data.js:1861	Strigoi Ghoul King: regla especial «Hatred (all enemies)» (txt:255)
+leg_vampires	VP-059	OK	ejecutado	app/js/data.js:1861	Strigoi Ghoul King: regla especial «Indomitable (1)» (txt:255)
+leg_vampires	VP-060	OK	ejecutado	app/js/data.js:1861	Strigoi Ghoul King: regla especial «Lore of Undeath» (txt:255)
+leg_vampires	VP-061	OK	ejecutado	app/js/data.js:1861	Strigoi Ghoul King: regla especial «Necromantic Undead» (txt:255)
+leg_vampires	VP-062	OK	ejecutado	app/js/data.js:1861	Strigoi Ghoul King: regla especial «Poisoned Attacks» (txt:255)
+leg_vampires	VP-063	OK	ejecutado	app/js/data.js:1861	Strigoi Ghoul King: regla especial «Regeneration (5+)» (txt:255)
+leg_vampires	VP-064	OK	ejecutado	app/js/data.js:1861	Strigoi Ghoul King: regla especial «the Hunger» (txt:255)
+leg_vampires	VP-065	OK	ejecutado	app/js/data.js:1926	Cairn Wraith: perfil M WS BS S T W I A Ld = 6 4 0 3 3 3 2 2 6 (txt:272); el valor sale de R.D de una partida real
+leg_vampires	VP-066	OK	ejecutado	app/js/data.js:1926	Cairn Wraith: coste al mínimo de 1 modelo(s) = 50 pts (txt:272)
+leg_vampires	VP-067	OK	ejecutado	app/js/data.js:1926	Cairn Wraith: tipo de tropa Regular infantry (character)
+leg_vampires	VP-068	OK	ejecutado	app/js/data.js:1926	Cairn Wraith: peana 25x25 mm
+leg_vampires	VP-069	OK	ejecutado	app/js/data.js:1926	Cairn Wraith: tamaño de unidad 1 (txt:276)
+leg_vampires	VP-070	OK	ejecutado	app/js/data.js:1926	Cairn Wraith: armadura efectiva AV 7+
+leg_vampires	VP-071	OK	ejecutado	app/js/data.js:1926	Cairn Wraith: regla especial «Ethereal» (txt:278)
+leg_vampires	VP-072	OK	ejecutado	app/js/data.js:1926	Cairn Wraith: regla especial «Indomitable (1)» (txt:278)
+leg_vampires	VP-073	OK	ejecutado	app/js/data.js:1926	Cairn Wraith: regla especial «Necromantic Undead» (txt:278)
+leg_vampires	VP-074	OK	ejecutado	app/js/data.js:1926	Cairn Wraith: regla especial «Regeneration (6+)» (txt:278)
+leg_vampires	VP-075	OK	ejecutado	app/js/data.js:1926	Cairn Wraith: regla especial «Terror» (txt:278)
+leg_vampires	VP-076	OK	ejecutado	app/js/data.js:1890	Wight King: perfil M WS BS S T W I A Ld = 4 5 0 5 5 3 4 3 9 (txt:288); el valor sale de R.D de una partida real
+leg_vampires	VP-077	OK	ejecutado	app/js/data.js:1890	Wight King: coste al mínimo de 1 modelo(s) = 85 pts (txt:288)
+leg_vampires	VP-078	OK	ejecutado	app/js/data.js:1890	Wight King: tipo de tropa Regular infantry (character)
+leg_vampires	VP-079	OK	ejecutado	app/js/data.js:1890	Wight King: peana 25x25 mm
+leg_vampires	VP-080	OK	ejecutado	app/js/data.js:1890	Wight King: tamaño de unidad 1 (txt:293)
+leg_vampires	VP-081	OK	ejecutado	app/js/data.js:1890	Wight King: armadura efectiva AV 5+
+leg_vampires	VP-082	OK	ejecutado	app/js/data.js:1890	Wight King: regla especial «Indomitable (1)» (txt:306)
+leg_vampires	VP-083	OK	ejecutado	app/js/data.js:1890	Wight King: regla especial «Killing Blow» (txt:306)
+leg_vampires	VP-084	OK	ejecutado	app/js/data.js:1890	Wight King: regla especial «Necromantic Undead» (txt:306)
+leg_vampires	VP-085	OK	ejecutado	app/js/data.js:1890	Wight King: regla especial «Regeneration (5+)» (txt:306)
+leg_vampires	VP-086	OK	ejecutado	app/js/data.js:1893	Wight Lord: perfil M WS BS S T W I A Ld = 4 4 0 4 5 2 4 2 8 (txt:289); el valor sale de R.D de una partida real
+leg_vampires	VP-087	OK	ejecutado	app/js/data.js:1893	Wight Lord: coste al mínimo de 1 modelo(s) = 40 pts (txt:289)
+leg_vampires	VP-088	OK	ejecutado	app/js/data.js:1893	Wight Lord: tipo de tropa Regular infantry (character)
+leg_vampires	VP-089	OK	ejecutado	app/js/data.js:1893	Wight Lord: peana 25x25 mm
+leg_vampires	VP-090	OK	ejecutado	app/js/data.js:1893	Wight Lord: tamaño de unidad 1 (txt:293)
+leg_vampires	VP-091	OK	ejecutado	app/js/data.js:1893	Wight Lord: armadura efectiva AV 5+
+leg_vampires	VP-092	OK	ejecutado	app/js/data.js:1893	Wight Lord: regla especial «Killing Blow» (txt:306)
+leg_vampires	VP-093	OK	ejecutado	app/js/data.js:1893	Wight Lord: regla especial «Necromantic Undead» (txt:306)
+leg_vampires	VP-094	OK	ejecutado	app/js/data.js:1893	Wight Lord: regla especial «Regeneration (6+)» (txt:306)
+leg_vampires	VP-095	OK	ejecutado	app/js/data.js:1893	Wight Lord: regla especial «Wight Banner» (txt:306)
+leg_vampires	VP-096	OK	ejecutado	app/js/data.js:1924	Tomb Banshee: perfil M WS BS S T W I A Ld = 6 3 0 3 3 2 3 1 6 (txt:330); el valor sale de R.D de una partida real
+leg_vampires	VP-097	OK	ejecutado	app/js/data.js:1924	Tomb Banshee: coste al mínimo de 1 modelo(s) = 90 pts (txt:330)
+leg_vampires	VP-098	OK	ejecutado	app/js/data.js:1924	Tomb Banshee: tipo de tropa Regular infantry (character)
+leg_vampires	VP-099	OK	ejecutado	app/js/data.js:1924	Tomb Banshee: peana 25x25 mm
+leg_vampires	VP-100	OK	ejecutado	app/js/data.js:1924	Tomb Banshee: tamaño de unidad 1 (txt:334)
+leg_vampires	VP-101	OK	ejecutado	app/js/data.js:1924	Tomb Banshee: armadura efectiva AV 7+
+leg_vampires	VP-102	OK	ejecutado	app/js/data.js:1924	Tomb Banshee: regla especial «Ethereal» (txt:336)
+leg_vampires	VP-103	OK	ejecutado	app/js/data.js:1924	Tomb Banshee: regla especial «Indomitable (1)» (txt:336)
+leg_vampires	VP-104	OK	ejecutado	app/js/data.js:1924	Tomb Banshee: regla especial «Magical Attacks» (txt:336)
+leg_vampires	VP-105	OK	ejecutado	app/js/data.js:1924	Tomb Banshee: regla especial «Necromantic Undead» (txt:336)
+leg_vampires	VP-106	OK	ejecutado	app/js/data.js:1924	Tomb Banshee: regla especial «Regeneration (6+)» (txt:336)
+leg_vampires	VP-107	OK	ejecutado	app/js/data.js:1924	Tomb Banshee: regla especial «Terror» (txt:336)
+leg_vampires	VP-108	OK	ejecutado	app/js/data.js:1924	Tomb Banshee: regla especial «Wailing Dirge» (txt:336)
+leg_vampires	VP-109	OK	ejecutado	app/js/data.js:1918	Grave Guard: perfil M WS BS S T W I A Ld = 4 3 3 4 4 1 3 1 7 (txt:386); el valor sale de R.D de una partida real
+leg_vampires	VP-110	OK	ejecutado	app/js/data.js:1918	Grave Guard: coste al mínimo de 10 modelo(s) = 11 pts (txt:386)
+leg_vampires	VP-111	OK	ejecutado	app/js/data.js:1918	Grave Guard: tipo de tropa Heavy infantry
+leg_vampires	VP-112	OK	ejecutado	app/js/data.js:1918	Grave Guard: peana 25x25 mm
+leg_vampires	VP-113	OK	ejecutado	app/js/data.js:1918	Grave Guard: tamaño de unidad 10+ (txt:391)
+leg_vampires	VP-114	OK	ejecutado	app/js/data.js:1918	Grave Guard: armadura efectiva AV 4+
+leg_vampires	VP-115	OK	ejecutado	app/js/data.js:1918	Grave Guard: regla especial «Cleaving Blow» (txt:406)
+leg_vampires	VP-116	OK	ejecutado	app/js/data.js:1918	Grave Guard: regla especial «Close Order» (txt:406)
+leg_vampires	VP-117	OK	ejecutado	app/js/data.js:1918	Grave Guard: regla especial «Indomitable (1)» (txt:406)
+leg_vampires	VP-118	OK	ejecutado	app/js/data.js:1918	Grave Guard: regla especial «Necromantic Undead» (txt:406)
+leg_vampires	VP-119	OK	ejecutado	app/js/data.js:1918	Grave Guard: regla especial «Regeneration (6+)» (txt:406)
+leg_vampires	VP-120	OK	ejecutado	app/js/data.js:1910	Skeleton Warrior: perfil M WS BS S T W I A Ld = 4 2 2 3 3 1 2 1 5 (txt:424); el valor sale de R.D de una partida real
+leg_vampires	VP-121	OK	ejecutado	app/js/data.js:1910	Skeleton Warrior: coste al mínimo de 10 modelo(s) = 5 pts (txt:424)
+leg_vampires	VP-122	OK	ejecutado	app/js/data.js:1910	Skeleton Warrior: tipo de tropa Regular infantry
+leg_vampires	VP-123	OK	ejecutado	app/js/data.js:1910	Skeleton Warrior: peana 25x25 mm
+leg_vampires	VP-124	OK	ejecutado	app/js/data.js:1910	Skeleton Warrior: tamaño de unidad 10+ (txt:429)
+leg_vampires	VP-125	OK	ejecutado	app/js/data.js:1910	Skeleton Warrior: armadura efectiva AV 5+
+leg_vampires	VP-126	OK	ejecutado	app/js/data.js:1910	Skeleton Warrior: regla especial «Close Order» (txt:440)
+leg_vampires	VP-127	OK	ejecutado	app/js/data.js:1910	Skeleton Warrior: regla especial «Horde» (txt:440)
+leg_vampires	VP-128	OK	ejecutado	app/js/data.js:1910	Skeleton Warrior: regla especial «Necromantic Undead» (txt:440)
+leg_vampires	VP-129	OK	ejecutado	app/js/data.js:1910	Skeleton Warrior: regla especial «Regeneration (6+)» (txt:440)
+leg_vampires	VP-130	OK	ejecutado	app/js/data.js:1908	Zombie: perfil M WS BS S T W I A Ld = 4 2 0 3 3 1 1 1 2 (txt:446); el valor sale de R.D de una partida real
+leg_vampires	VP-131	OK	ejecutado	app/js/data.js:1908	Zombie: coste al mínimo de 20 modelo(s) = 3 pts (txt:446)
+leg_vampires	VP-132	OK	ejecutado	app/js/data.js:1908	Zombie: tipo de tropa Regular infantry
+leg_vampires	VP-133	OK	ejecutado	app/js/data.js:1908	Zombie: peana 25x25 mm
+leg_vampires	VP-134	OK	ejecutado	app/js/data.js:1908	Zombie: tamaño de unidad 20-40 (txt:450)
+leg_vampires	VP-135	OK	ejecutado	app/js/data.js:1908	Zombie: armadura efectiva AV 7+
+leg_vampires	VP-136	OK	ejecutado	app/js/data.js:1908	Zombie: regla especial «Close Order» (txt:458)
+leg_vampires	VP-137	OK	ejecutado	app/js/data.js:1908	Zombie: regla especial «Horde» (txt:458)
+leg_vampires	VP-138	OK	ejecutado	app/js/data.js:1908	Zombie: regla especial «Necromantic Undead» (txt:458)
+leg_vampires	VP-139	OK	ejecutado	app/js/data.js:1908	Zombie: regla especial «Regeneration (6+)» (txt:458)
+leg_vampires	VP-140	OK	ejecutado	app/js/data.js:1908	Zombie: regla especial «the Newly Dead» (txt:458)
+leg_vampires	VP-141	OK	ejecutado	app/js/data.js:1912	Crypt Ghoul: perfil M WS BS S T W I A Ld = 5 3 3 3 4 1 3 2 5 (txt:463); el valor sale de R.D de una partida real
+leg_vampires	VP-142	OK	ejecutado	app/js/data.js:1912	Crypt Ghoul: coste al mínimo de 10 modelo(s) = 9 pts (txt:463)
+leg_vampires	VP-143	OK	ejecutado	app/js/data.js:1912	Crypt Ghoul: tipo de tropa Regular infantry
+leg_vampires	VP-144	OK	ejecutado	app/js/data.js:1912	Crypt Ghoul: peana 25x25 mm
+leg_vampires	VP-145	OK	ejecutado	app/js/data.js:1912	Crypt Ghoul: tamaño de unidad 10+ (txt:468)
+leg_vampires	VP-146	OK	ejecutado	app/js/data.js:1912	Crypt Ghoul: armadura efectiva AV 7+
+leg_vampires	VP-147	OK	ejecutado	app/js/data.js:1912	Crypt Ghoul: regla especial «Move through Cover» (txt:474)
+leg_vampires	VP-148	OK	ejecutado	app/js/data.js:1912	Crypt Ghoul: regla especial «Necromantic Undead» (txt:474)
+leg_vampires	VP-149	OK	ejecutado	app/js/data.js:1912	Crypt Ghoul: regla especial «Open Order» (txt:474)
+leg_vampires	VP-150	OK	ejecutado	app/js/data.js:1912	Crypt Ghoul: regla especial «Poisoned Attacks» (txt:474)
+leg_vampires	VP-151	OK	ejecutado	app/js/data.js:1912	Crypt Ghoul: regla especial «Regeneration (6+)» (txt:474)
+leg_vampires	VP-152	OK	ejecutado	app/js/data.js:1912	Crypt Ghoul: regla especial «Reserve Move» (txt:474)
+leg_vampires	VP-153	OK	ejecutado	app/js/data.js:1912	Crypt Ghoul: regla especial «Skirmishers» (txt:474)
+leg_vampires	VP-154	OK	ejecutado	app/js/data.js:1941	Crypt Horror: perfil M WS BS S T W I A Ld = 6 3 0 4 5 3 2 3 5 (txt:481); el valor sale de R.D de una partida real
+leg_vampires	VP-155	OK	ejecutado	app/js/data.js:1941	Crypt Horror: coste al mínimo de 3 modelo(s) = 46 pts (txt:481)
+leg_vampires	VP-156	OK	ejecutado	app/js/data.js:1941	Crypt Horror: tipo de tropa Monstrous infantry
+leg_vampires	VP-157	OK	ejecutado	app/js/data.js:1941	Crypt Horror: peana 40x40 mm
+leg_vampires	VP-158	OK	ejecutado	app/js/data.js:1941	Crypt Horror: tamaño de unidad 3+ (txt:486)
+leg_vampires	VP-159	OK	ejecutado	app/js/data.js:1941	Crypt Horror: armadura efectiva AV 7+
+leg_vampires	VP-160	OK	ejecutado	app/js/data.js:1941	Crypt Horror: regla especial «Indomitable (1)» (txt:492)
+leg_vampires	VP-161	OK	ejecutado	app/js/data.js:1941	Crypt Horror: regla especial «Move through Cover» (txt:492)
+leg_vampires	VP-162	OK	ejecutado	app/js/data.js:1941	Crypt Horror: regla especial «Necromantic Undead» (txt:492)
+leg_vampires	VP-163	OK	ejecutado	app/js/data.js:1941	Crypt Horror: regla especial «Open Order» (txt:492)
+leg_vampires	VP-164	OK	ejecutado	app/js/data.js:1941	Crypt Horror: regla especial «Regeneration (6+)» (txt:492)
+leg_vampires	VP-165	OK	ejecutado	app/js/data.js:1941	Crypt Horror: regla especial «Stomp Attacks (1)» (txt:492)
+leg_vampires	VP-166	OK	ejecutado	app/js/data.js:1939	Bat Swarm: perfil M WS BS S T W I A Ld = 7 3 0 2 2 5 4 5 3 (txt:503) [M = Volar (X)]; el valor sale de R.D de una partida real
+leg_vampires	VP-167	OK	ejecutado	app/js/data.js:1939	Bat Swarm: coste al mínimo de 3 modelo(s) = 39 pts (txt:503)
+leg_vampires	VP-168	OK	ejecutado	app/js/data.js:1939	Bat Swarm: tipo de tropa Swarms
+leg_vampires	VP-169	OK	ejecutado	app/js/data.js:1939	Bat Swarm: peana 40x40 mm
+leg_vampires	VP-170	OK	ejecutado	app/js/data.js:1939	Bat Swarm: tamaño de unidad 3+ (txt:507)
+leg_vampires	VP-171	OK	ejecutado	app/js/data.js:1939	Bat Swarm: armadura efectiva AV 7+
+leg_vampires	VP-172	OK	ejecutado	app/js/data.js:1939	Bat Swarm: regla especial «Fly (7)» (txt:509)
+leg_vampires	VP-173	OK	ejecutado	app/js/data.js:1939	Bat Swarm: regla especial «Necromantic Undead» (txt:509)
+leg_vampires	VP-174	OK	ejecutado	app/js/data.js:1939	Bat Swarm: regla especial «Regeneration (6+)» (txt:509)
+leg_vampires	VP-175	OK	ejecutado	app/js/data.js:1939	Bat Swarm: regla especial «Skirmishers» (txt:509)
+leg_vampires	VP-176	OK	ejecutado	app/js/data.js:1932	Vargheist: perfil M WS BS S T W I A Ld = 9 4 0 5 4 3 4 3 7 (txt:513) [M = Volar (X)]; el valor sale de R.D de una partida real
+leg_vampires	VP-177	OK	ejecutado	app/js/data.js:1932	Vargheist: coste al mínimo de 3 modelo(s) = 61 pts (txt:513)
+leg_vampires	VP-178	OK	ejecutado	app/js/data.js:1932	Vargheist: tipo de tropa Monstrous infantry
+leg_vampires	VP-179	OK	ejecutado	app/js/data.js:1932	Vargheist: peana 40x40 mm
+leg_vampires	VP-180	OK	ejecutado	app/js/data.js:1932	Vargheist: tamaño de unidad 3+ (txt:518)
+leg_vampires	VP-181	OK	ejecutado	app/js/data.js:1932	Vargheist: armadura efectiva AV 7+
+leg_vampires	VP-182	OK	ejecutado	app/js/data.js:1932	Vargheist: regla especial «Armour Bane (2)» (txt:524)
+leg_vampires	VP-183	OK	ejecutado	app/js/data.js:1932	Vargheist: regla especial «Dark Vitality» (txt:524)
+leg_vampires	VP-184	OK	ejecutado	app/js/data.js:1932	Vargheist: regla especial «Flammable» (txt:524)
+leg_vampires	VP-185	OK	ejecutado	app/js/data.js:1932	Vargheist: regla especial «Fly (9)» (txt:524)
+leg_vampires	VP-186	OK	ejecutado	app/js/data.js:1932	Vargheist: regla especial «Frenzy» (txt:524)
+leg_vampires	VP-187	OK	ejecutado	app/js/data.js:1932	Vargheist: regla especial «Indomitable (1)» (txt:524)
+leg_vampires	VP-188	OK	ejecutado	app/js/data.js:1932	Vargheist: regla especial «Necromantic Undead» (txt:524)
+leg_vampires	VP-189	OK	ejecutado	app/js/data.js:1932	Vargheist: regla especial «Regeneration (6+)» (txt:524)
+leg_vampires	VP-190	OK	ejecutado	app/js/data.js:1932	Vargheist: regla especial «Skirmishers» (txt:524)
+leg_vampires	VP-191	OK	ejecutado	app/js/data.js:1916	Fell Bat: perfil M WS BS S T W I A Ld = 10 3 0 3 3 2 3 2 3 (txt:534) [M = Volar (X)]; el valor sale de R.D de una partida real
+leg_vampires	VP-192	OK	ejecutado	app/js/data.js:1916	Fell Bat: coste al mínimo de 3 modelo(s) = 15 pts (txt:534)
+leg_vampires	VP-193	OK	ejecutado	app/js/data.js:1916	Fell Bat: tipo de tropa Monstrous infantry
+leg_vampires	VP-194	OK	ejecutado	app/js/data.js:1916	Fell Bat: peana 40x40 mm
+leg_vampires	VP-195	OK	ejecutado	app/js/data.js:1916	Fell Bat: tamaño de unidad 3+ (txt:538)
+leg_vampires	VP-196	OK	ejecutado	app/js/data.js:1916	Fell Bat: armadura efectiva AV 7+
+leg_vampires	VP-197	OK	ejecutado	app/js/data.js:1916	Fell Bat: regla especial «Fly (10)» (txt:540)
+leg_vampires	VP-198	OK	ejecutado	app/js/data.js:1916	Fell Bat: regla especial «Necromantic Undead» (txt:540)
+leg_vampires	VP-199	OK	ejecutado	app/js/data.js:1916	Fell Bat: regla especial «Regeneration (6+)» (txt:540)
+leg_vampires	VP-200	OK	ejecutado	app/js/data.js:1916	Fell Bat: regla especial «Skirmishers» (txt:540)
+leg_vampires	VP-201	OK	ejecutado	app/js/data.js:1916	Fell Bat: regla especial «Swiftstride» (txt:540)
+leg_vampires	VP-202	OK	ejecutado	app/js/data.js:1922	Spirit Host: perfil M WS BS S T W I A Ld = 6 3 0 3 3 4 1 4 4 (txt:546); el valor sale de R.D de una partida real
+leg_vampires	VP-203	OK	ejecutado	app/js/data.js:1922	Spirit Host: coste al mínimo de 3 modelo(s) = 49 pts (txt:546)
+leg_vampires	VP-204	OK	ejecutado	app/js/data.js:1922	Spirit Host: tipo de tropa Swarms
+leg_vampires	VP-205	OK	ejecutado	app/js/data.js:1922	Spirit Host: peana 40x40 mm
+leg_vampires	VP-206	OK	ejecutado	app/js/data.js:1922	Spirit Host: tamaño de unidad 3-6 (txt:550)
+leg_vampires	VP-207	OK	ejecutado	app/js/data.js:1922	Spirit Host: armadura efectiva AV 7+
+leg_vampires	VP-208	OK	ejecutado	app/js/data.js:1922	Spirit Host: regla especial «Bound Spirits» (txt:552)
+leg_vampires	VP-209	OK	ejecutado	app/js/data.js:1922	Spirit Host: regla especial «Ethereal» (txt:552)
+leg_vampires	VP-210	OK	ejecutado	app/js/data.js:1922	Spirit Host: regla especial «Magical Attacks» (txt:552)
+leg_vampires	VP-211	OK	ejecutado	app/js/data.js:1922	Spirit Host: regla especial «Necromantic Undead» (txt:552)
+leg_vampires	VP-212	OK	ejecutado	app/js/data.js:1922	Spirit Host: regla especial «Open Order» (txt:552)
+leg_vampires	VP-213	OK	ejecutado	app/js/data.js:1922	Spirit Host: regla especial «Regeneration (6+)» (txt:552)
+leg_vampires	VP-214	OK	ejecutado	app/js/data.js:1922	Spirit Host: regla especial «Reserve Move» (txt:552)
+leg_vampires	VP-215	OK	ejecutado	app/js/data.js:1930	Blood Knight: perfil M WS BS S T W I A Ld = · 5 3 4 4 1 4 3 7 (txt:565); el valor sale de R.D de una partida real
+leg_vampires	VP-216	OK	ejecutado	app/js/data.js:1930	Blood Knight: coste al mínimo de 5 modelo(s) = 39 pts (txt:565)
+leg_vampires	VP-217	OK	ejecutado	app/js/data.js:1930	Blood Knight: tipo de tropa Heavy cavalry
+leg_vampires	VP-218	OK	ejecutado	app/js/data.js:1930	Blood Knight: peana 30x60 mm
+leg_vampires	VP-219	OK	ejecutado	app/js/data.js:1930	Blood Knight: tamaño de unidad 5+ (txt:571)
+leg_vampires	VP-220	OK	ejecutado	app/js/data.js:1930	Blood Knight: armadura efectiva AV 3+
+leg_vampires	VP-221	OK	ejecutado	app/js/data.js:1930	Blood Knight: regla especial «Accursed Weapons» (txt:588)
+leg_vampires	VP-222	OK	ejecutado	app/js/data.js:1930	Blood Knight: regla especial «Close Order» (txt:588)
+leg_vampires	VP-223	OK	ejecutado	app/js/data.js:1930	Blood Knight: regla especial «Counter Charge» (txt:588)
+leg_vampires	VP-224	OK	ejecutado	app/js/data.js:1930	Blood Knight: regla especial «Dark Vitality» (txt:588)
+leg_vampires	VP-225	OK	ejecutado	app/js/data.js:1930	Blood Knight: regla especial «First Charge» (txt:588)
+leg_vampires	VP-226	OK	ejecutado	app/js/data.js:1930	Blood Knight: regla especial «Flammable» (txt:588)
+leg_vampires	VP-227	OK	ejecutado	app/js/data.js:1930	Blood Knight: regla especial «Indomitable (1)» (txt:588)
+leg_vampires	VP-228	OK	ejecutado	app/js/data.js:1930	Blood Knight: regla especial «Martial Pride» (txt:588)
+leg_vampires	VP-229	OK	ejecutado	app/js/data.js:1930	Blood Knight: regla especial «Necromantic Undead» (txt:588)
+leg_vampires	VP-230	OK	ejecutado	app/js/data.js:1930	Blood Knight: regla especial «Regeneration (6+)» (txt:588)
+leg_vampires	VP-231	OK	ejecutado	app/js/data.js:1930	Blood Knight: regla especial «Swiftstride» (txt:588)
+leg_vampires	VP-232	OK	ejecutado	app/js/data.js:1920	Black Knight: perfil M WS BS S T W I A Ld = · 3 0 4 4 1 3 2 6 (txt:610); el valor sale de R.D de una partida real
+leg_vampires	VP-233	OK	ejecutado	app/js/data.js:1920	Black Knight: coste al mínimo de 5 modelo(s) = 24 pts (txt:610)
+leg_vampires	VP-234	OK	ejecutado	app/js/data.js:1920	Black Knight: tipo de tropa Heavy cavalry
+leg_vampires	VP-235	OK	ejecutado	app/js/data.js:1920	Black Knight: peana 30x60 mm
+leg_vampires	VP-236	OK	ejecutado	app/js/data.js:1920	Black Knight: tamaño de unidad 5+ (txt:616)
+leg_vampires	VP-237	OK	ejecutado	app/js/data.js:1920	Black Knight: armadura efectiva AV 4+
+leg_vampires	VP-238	OK	ejecutado	app/js/data.js:1920	Black Knight: regla especial «Cleaving Blow» (txt:632)
+leg_vampires	VP-239	OK	ejecutado	app/js/data.js:1920	Black Knight: regla especial «Close Order» (txt:632)
+leg_vampires	VP-240	OK	ejecutado	app/js/data.js:1920	Black Knight: regla especial «First Charge» (txt:632)
+leg_vampires	VP-241	OK	ejecutado	app/js/data.js:1920	Black Knight: regla especial «Necromantic Undead» (txt:632)
+leg_vampires	VP-242	OK	ejecutado	app/js/data.js:1920	Black Knight: regla especial «Regeneration (6+)» (txt:632)
+leg_vampires	VP-243	OK	ejecutado	app/js/data.js:1920	Black Knight: regla especial «Swiftstride» (txt:632)
+leg_vampires	VP-244	OK	ejecutado	app/js/data.js:1914	Dire Wolf: perfil M WS BS S T W I A Ld = 9 3 0 3 3 1 3 1 3 (txt:638); el valor sale de R.D de una partida real
+leg_vampires	VP-245	OK	ejecutado	app/js/data.js:1914	Dire Wolf: coste al mínimo de 5 modelo(s) = 8 pts (txt:638)
+leg_vampires	VP-246	OK	ejecutado	app/js/data.js:1914	Dire Wolf: tipo de tropa War beasts
+leg_vampires	VP-247	OK	ejecutado	app/js/data.js:1914	Dire Wolf: peana 25x50 mm
+leg_vampires	VP-248	OK	ejecutado	app/js/data.js:1914	Dire Wolf: tamaño de unidad 5-20 (txt:643)
+leg_vampires	VP-249	OK	ejecutado	app/js/data.js:1914	Dire Wolf: armadura efectiva AV 7+
+leg_vampires	VP-250	OK	ejecutado	app/js/data.js:1914	Dire Wolf: regla especial «Necromantic Undead» (txt:649)
+leg_vampires	VP-251	OK	ejecutado	app/js/data.js:1914	Dire Wolf: regla especial «Open Order» (txt:649)
+leg_vampires	VP-252	OK	ejecutado	app/js/data.js:1914	Dire Wolf: regla especial «Regeneration (6+)» (txt:649)
+leg_vampires	VP-253	OK	ejecutado	app/js/data.js:1914	Dire Wolf: regla especial «Reserve Move» (txt:649)
+leg_vampires	VP-254	OK	ejecutado	app/js/data.js:1914	Dire Wolf: regla especial «Slavering Charge» (txt:649)
+leg_vampires	VP-255	OK	ejecutado	app/js/data.js:1914	Dire Wolf: regla especial «Swiftstride» (txt:649)
+leg_vampires	VP-256	OK	ejecutado	app/js/data.js:1914	Dire Wolf: regla especial «Vanguard» (txt:649)
+leg_vampires	VP-257	OK	ejecutado	app/js/data.js:1928	Hexwraith: perfil M WS BS S T W I A Ld = 8 3 0 3 3 1 2 2 5 (txt:660) [M = Volar (X)]; el valor sale de R.D de una partida real
+leg_vampires	VP-258	OK	ejecutado	app/js/data.js:1928	Hexwraith: coste al mínimo de 5 modelo(s) = 31 pts (txt:660)
+leg_vampires	VP-259	OK	ejecutado	app/js/data.js:1928	Hexwraith: tipo de tropa Light cavalry
+leg_vampires	VP-260	OK	ejecutado	app/js/data.js:1928	Hexwraith: peana 30x60 mm
+leg_vampires	VP-261	OK	ejecutado	app/js/data.js:1928	Hexwraith: tamaño de unidad 5-10 (txt:666)
+leg_vampires	VP-262	OK	ejecutado	app/js/data.js:1928	Hexwraith: armadura efectiva AV 7+
+leg_vampires	VP-263	OK	ejecutado	app/js/data.js:1928	Hexwraith: regla especial «Ethereal» (txt:674)
+leg_vampires	VP-264	OK	ejecutado	app/js/data.js:1928	Hexwraith: regla especial «Flaming Attacks» (txt:674)
+leg_vampires	VP-265	OK	ejecutado	app/js/data.js:1928	Hexwraith: regla especial «Fly (8)» (txt:674)
+leg_vampires	VP-266	OK	ejecutado	app/js/data.js:1928	Hexwraith: regla especial «Magical Attacks» (txt:674)
+leg_vampires	VP-267	OK	ejecutado	app/js/data.js:1928	Hexwraith: regla especial «Necromantic Undead» (txt:674)
+leg_vampires	VP-268	OK	ejecutado	app/js/data.js:1928	Hexwraith: regla especial «Open Order» (txt:674)
+leg_vampires	VP-269	OK	ejecutado	app/js/data.js:1928	Hexwraith: regla especial «Regeneration (6+)» (txt:674)
+leg_vampires	VP-270	OK	ejecutado	app/js/data.js:1928	Hexwraith: regla especial «Spectral Reapers» (txt:674)
+leg_vampires	VP-271	OK	ejecutado	app/js/data.js:1928	Hexwraith: regla especial «Swiftstride» (txt:674)
+leg_vampires	VP-272	OK	ejecutado	app/js/data.js:1928	Hexwraith: regla especial «Terror» (txt:674)
+leg_vampires	VP-273	OK	ejecutado	app/js/data.js:1934	Terrorgheist: perfil M WS BS S T W I A Ld = 9 3 0 5 6 6 3 4 4 (txt:887) [M = Volar (X)]; el valor sale de R.D de una partida real
+leg_vampires	VP-274	OK	ejecutado	app/js/data.js:1934	Terrorgheist: coste al mínimo de 1 modelo(s) = 205 pts (txt:887)
+leg_vampires	VP-275	OK	ejecutado	app/js/data.js:1934	Terrorgheist: tipo de tropa Behemoth
+leg_vampires	VP-276	OK	ejecutado	app/js/data.js:1934	Terrorgheist: peana 100x150 mm
+leg_vampires	VP-277	OK	ejecutado	app/js/data.js:1934	Terrorgheist: tamaño de unidad 1 (txt:891)
+leg_vampires	VP-278	OK	ejecutado	app/js/data.js:1934	Terrorgheist: armadura efectiva AV 6+
+leg_vampires	VP-279	OK	ejecutado	app/js/data.js:1934	Terrorgheist: regla especial «Close Order» (txt:894)
+leg_vampires	VP-280	OK	ejecutado	app/js/data.js:1934	Terrorgheist: regla especial «Fly (9)» (txt:894)
+leg_vampires	VP-281	OK	ejecutado	app/js/data.js:1934	Terrorgheist: regla especial «Indomitable (1)» (txt:894)
+leg_vampires	VP-282	OK	ejecutado	app/js/data.js:1934	Terrorgheist: regla especial «Infested» (txt:894)
+leg_vampires	VP-283	OK	ejecutado	app/js/data.js:1934	Terrorgheist: regla especial «Large Target» (txt:894)
+leg_vampires	VP-284	OK	ejecutado	app/js/data.js:1934	Terrorgheist: regla especial «Necromantic Undead» (txt:894)
+leg_vampires	VP-285	OK	ejecutado	app/js/data.js:1934	Terrorgheist: regla especial «Regeneration (5+)» (txt:894)
+leg_vampires	VP-286	OK	ejecutado	app/js/data.js:1934	Terrorgheist: regla especial «Stomp Attacks (D6)» (txt:894)
+leg_vampires	VP-287	OK	ejecutado	app/js/data.js:1934	Terrorgheist: regla especial «Swiftstride» (txt:894)
+leg_vampires	VP-288	OK	ejecutado	app/js/data.js:1934	Terrorgheist: regla especial «Terror» (txt:894)
+leg_vampires	VP-289	OK	ejecutado	app/js/data.js:1934	Terrorgheist: regla especial «Wailing Dirge» (txt:894)
+leg_vampires	VP-290	OK	ejecutado	app/js/data.js:1944	Varghulf: perfil M WS BS S T W I A Ld = 8 5 0 5 5 4 4 4 4 (txt:953); el valor sale de R.D de una partida real
+leg_vampires	VP-291	OK	ejecutado	app/js/data.js:1944	Varghulf: coste al mínimo de 1 modelo(s) = 140 pts (txt:953)
+leg_vampires	VP-292	OK	ejecutado	app/js/data.js:1944	Varghulf: tipo de tropa Monstrous creature
+leg_vampires	VP-293	OK	ejecutado	app/js/data.js:1944	Varghulf: peana 50x50 mm
+leg_vampires	VP-294	OK	ejecutado	app/js/data.js:1944	Varghulf: tamaño de unidad 1 (txt:957)
+leg_vampires	VP-295	OK	ejecutado	app/js/data.js:1944	Varghulf: armadura efectiva AV 6+
+leg_vampires	VP-296	OK	ejecutado	app/js/data.js:1944	Varghulf: regla especial «Bestial Fury» (txt:959)
+leg_vampires	VP-297	OK	ejecutado	app/js/data.js:1944	Varghulf: regla especial «Close Order» (txt:959)
+leg_vampires	VP-298	OK	ejecutado	app/js/data.js:1944	Varghulf: regla especial «Counter Charge» (txt:959)
+leg_vampires	VP-299	OK	ejecutado	app/js/data.js:1944	Varghulf: regla especial «Dark Vitality» (txt:959)
+leg_vampires	VP-300	OK	ejecutado	app/js/data.js:1944	Varghulf: regla especial «Flammable» (txt:959)
+leg_vampires	VP-301	OK	ejecutado	app/js/data.js:1944	Varghulf: regla especial «Frenzy» (txt:959)
+leg_vampires	VP-302	OK	ejecutado	app/js/data.js:1944	Varghulf: regla especial «Indomitable (1)» (txt:959)
+leg_vampires	VP-303	OK	ejecutado	app/js/data.js:1944	Varghulf: regla especial «Necromantic Undead» (txt:959)
+leg_vampires	VP-304	OK	ejecutado	app/js/data.js:1944	Varghulf: regla especial «Regeneration (5+)» (txt:959)
+leg_vampires	VP-305	OK	ejecutado	app/js/data.js:1944	Varghulf: regla especial «Swiftstride» (txt:959)
+leg_vampires	VP-306	OK	ejecutado	app/js/data.js:1944	Varghulf: regla especial «Terror» (txt:959)
+leg_vampires	VP-307	OK	ejecutado	app/js/data.js:1950	Mortis Engine: perfil del carro T5 H5 y F de impactos 5 (txt:737); el valor sale de R.D de una partida real
+leg_vampires	VP-308	OK	ejecutado	app/js/data.js:1950	Mortis Engine: tipo de tropa Heavy chariot (solo montura de personaje, txt:770: el tipo efectivo es el de vc_necro_mortis)
+leg_vampires	VP-309	OK	ejecutado	app/js/data.js:1950	Mortis Engine: peana 50x100 mm
+leg_vampires	VP-310	OK	ejecutado	app/js/data.js:1950	Mortis Engine: tamaño de unidad 1 (txt:743)
+leg_vampires	VP-311	OK	ejecutado	app/js/data.js:1950	Mortis Engine: armadura efectiva AV 4+
+leg_vampires	VP-312	OK	ejecutado	app/js/data.js:1950	Mortis Engine: regla especial «Accursed Reliquary» (txt:749)
+leg_vampires	VP-313	OK	ejecutado	app/js/data.js:1950	Mortis Engine: regla especial «Blasphemous Tome» (txt:749)
+leg_vampires	VP-314	OK	ejecutado	app/js/data.js:1950	Mortis Engine: regla especial «Close Order» (txt:749)
+leg_vampires	VP-315	OK	ejecutado	app/js/data.js:1950	Mortis Engine: regla especial «Dark Vitality» (txt:749)
+leg_vampires	VP-316	OK	ejecutado	app/js/data.js:1950	Mortis Engine: regla especial «First Charge» (txt:749)
+leg_vampires	VP-317	OK	ejecutado	app/js/data.js:1950	Mortis Engine: regla especial «Fly (8)» (txt:749)
+leg_vampires	VP-318	OK	ejecutado	app/js/data.js:1950	Mortis Engine: regla especial «Impact Hits (D6+1)» (txt:749)
+leg_vampires	VP-319	OK	ejecutado	app/js/data.js:1950	Mortis Engine: regla especial «Large Target» (txt:749)
+leg_vampires	VP-320	OK	ejecutado	app/js/data.js:1950	Mortis Engine: regla especial «Necromantic Undead» (txt:749)
+leg_vampires	VP-321	OK	ejecutado	app/js/data.js:1950	Mortis Engine: regla especial «Random Attacks (Spirit Horde only)» (txt:749)
+leg_vampires	VP-322	OK	ejecutado	app/js/data.js:1950	Mortis Engine: regla especial «Regeneration (6+)» (txt:749)
+leg_vampires	VP-323	OK	ejecutado	app/js/data.js:1950	Mortis Engine: regla especial «Wailing Dirge» (txt:749)
+leg_vampires	VP-324	OK	ejecutado	app/js/data.js:1947	Corpse Cart: perfil del carro T4 H4 y F de impactos 4 (txt:775); el valor sale de R.D de una partida real
+leg_vampires	VP-325	OK	ejecutado	app/js/data.js:1947	Corpse Cart: coste al mínimo de 1 modelo(s) = 115 pts (txt:775)
+leg_vampires	VP-326	OK	ejecutado	app/js/data.js:1947	Corpse Cart: tipo de tropa Heavy chariot
+leg_vampires	VP-327	OK	ejecutado	app/js/data.js:1947	Corpse Cart: peana 50x100 mm
+leg_vampires	VP-328	OK	ejecutado	app/js/data.js:1947	Corpse Cart: tamaño de unidad 1 (txt:781)
+leg_vampires	VP-329	OK	ejecutado	app/js/data.js:1947	Corpse Cart: armadura efectiva AV 4+
+leg_vampires	VP-330	OK	ejecutado	app/js/data.js:1947	Corpse Cart: regla especial «Close Order» (txt:798)
+leg_vampires	VP-331	OK	ejecutado	app/js/data.js:1947	Corpse Cart: regla especial «Dark Vitality» (txt:798)
+leg_vampires	VP-332	OK	ejecutado	app/js/data.js:1947	Corpse Cart: regla especial «First Charge» (txt:798)
+leg_vampires	VP-333	OK	ejecutado	app/js/data.js:1947	Corpse Cart: regla especial «Impact Hits (D3+1)» (txt:798)
+leg_vampires	VP-334	OK	ejecutado	app/js/data.js:1947	Corpse Cart: regla especial «Indomitable (1)» (txt:798)
+leg_vampires	VP-335	OK	ejecutado	app/js/data.js:1947	Corpse Cart: regla especial «Lore of Undeath» (txt:798)
+leg_vampires	VP-336	OK	ejecutado	app/js/data.js:1947	Corpse Cart: regla especial «Necromantic Undead» (txt:798)
+leg_vampires	VP-337	OK	ejecutado	app/js/data.js:1947	Corpse Cart: regla especial «Random Attacks (The Restless Dead only)» (txt:798)
+leg_vampires	VP-338	OK	ejecutado	app/js/data.js:1947	Corpse Cart: regla especial «Regeneration (6+)» (txt:798)
+leg_vampires	VP-339	OK	ejecutado	app/js/data.js:1936	Black Coach: perfil del carro T6 H4 y F de impactos 5 (txt:820); el valor sale de R.D de una partida real
+leg_vampires	VP-340	OK	ejecutado	app/js/data.js:1936	Black Coach: coste al mínimo de 1 modelo(s) = 205 pts (txt:820)
+leg_vampires	VP-341	OK	ejecutado	app/js/data.js:1936	Black Coach: tipo de tropa Heavy Chariot
+leg_vampires	VP-342	OK	ejecutado	app/js/data.js:1936	Black Coach: peana 50x100 mm
+leg_vampires	VP-343	OK	ejecutado	app/js/data.js:1936	Black Coach: tamaño de unidad 1 (txt:826)
+leg_vampires	VP-344	OK	ejecutado	app/js/data.js:1936	Black Coach: armadura efectiva AV 3+
+leg_vampires	VP-345	OK	ejecutado	app/js/data.js:1936	Black Coach: regla especial «Close Order» (txt:832)
+leg_vampires	VP-346	OK	ejecutado	app/js/data.js:1936	Black Coach: regla especial «First Charge» (txt:832)
+leg_vampires	VP-347	OK	ejecutado	app/js/data.js:1936	Black Coach: regla especial «Impact Hits (D6+2)» (txt:832)
+leg_vampires	VP-348	OK	ejecutado	app/js/data.js:1936	Black Coach: regla especial «Indomitable (1)» (txt:832)
+leg_vampires	VP-349	OK	ejecutado	app/js/data.js:1936	Black Coach: regla especial «Magical Attacks» (txt:832)
+leg_vampires	VP-350	OK	ejecutado	app/js/data.js:1936	Black Coach: regla especial «Necromantic Undead» (txt:832)
+leg_vampires	VP-351	OK	ejecutado	app/js/data.js:1936	Black Coach: regla especial «Regeneration (6+)» (txt:832)
+leg_vampires	VP-352	OK	ejecutado	app/js/data.js:1936	Black Coach: regla especial «Spectral Coach» (txt:832)
+leg_vampires	VP-353	OK	ejecutado	app/js/data.js:1936	Black Coach: regla especial «Terror» (txt:832)
+leg_vampires	VP-354	OK	ejecutado	app/js/data.js:3104	Objeto/poder «Hoja Gélida (Frostblade)»: 60 puntos (txt:1020); el motor lo cobra al construir la lista
+leg_vampires	VP-355	OK	ejecutado	app/js/data.js:3105	Objeto/poder «Espada de Reyes (Sword of Kings)»: 55 puntos (txt:1030); el motor lo cobra al construir la lista
+leg_vampires	VP-356	OK	ejecutado	app/js/data.js:3106	Objeto/poder «Bebedor de Sangre (Blood Drinker)»: 45 puntos (txt:1039); el motor lo cobra al construir la lista
+leg_vampires	VP-357	OK	ejecutado	app/js/data.js:3107	Objeto/poder «Lanza del Terror (Dreadlance)»: 40 puntos (txt:1048); el motor lo cobra al construir la lista
+leg_vampires	VP-358	OK	ejecutado	app/js/data.js:3108	Objeto/poder «Cota Desollada (Flayed Hauberk)»: 35 puntos (txt:1059); el motor lo cobra al construir la lista
+leg_vampires	VP-359	OK	ejecutado	app/js/data.js:3109	Objeto/poder «Armadura Maldita (Accursed Armour)»: 30 puntos (txt:1067); el motor lo cobra al construir la lista
+leg_vampires	VP-360	OK	ejecutado	app/js/data.js:3110	Objeto/poder «Anillo von Carstein»: 40 puntos (txt:1079); el motor lo cobra al construir la lista
+leg_vampires	VP-361	OK	ejecutado	app/js/data.js:3111	Objeto/poder «Corona de los Condenados»: 35 puntos (txt:1087); el motor lo cobra al construir la lista
+leg_vampires	VP-362	OK	ejecutado	app/js/data.js:3112	Objeto/poder «Estandarte de los Túmulos (Banner of the Barrows)»: 65 puntos (txt:1059); el motor lo cobra al construir la lista
+leg_vampires	VP-363	OK	ejecutado	app/js/data.js:3113	Objeto/poder «Estandarte de Drakenhof»: 50 puntos (txt:1068); el motor lo cobra al construir la lista
+leg_vampires	VP-364	OK	ejecutado	app/js/data.js:3114	Objeto/poder «Estandarte Gemebundo (Screaming Banner)»: 45 puntos (txt:1076); el motor lo cobra al construir la lista
+leg_vampires	VP-365	OK	ejecutado	app/js/data.js:3115	Objeto/poder «Estandarte de Vigor Infernal»: 40 puntos (txt:1084); el motor lo cobra al construir la lista
+leg_vampires	VP-366	OK	ejecutado	app/js/data.js:3116	Objeto/poder «Yelmo de Mando (Helm of Commandment)»: 40 puntos (txt:1097); el motor lo cobra al construir la lista
+leg_vampires	VP-367	OK	ejecutado	app/js/data.js:3117	Objeto/poder «Capa de Niebla y Sombras»: 30 puntos (txt:1126); el motor lo cobra al construir la lista
+leg_vampires	VP-368	OK	ejecutado	app/js/data.js:3118	Objeto/poder «Bastón Calavera (Skull Staff)»: 50 puntos (txt:1097); el motor lo cobra al construir la lista
+leg_vampires	VP-369	OK	ejecutado	app/js/data.js:3119	Objeto/poder «Cetro de de Noirot»: 35 puntos (txt:1109); el motor lo cobra al construir la lista
+leg_vampires	VP-370	OK	ejecutado	app/js/data.js:5739	Objeto/poder «Mano de Polvo (Hand of Dust)»: 35 puntos (txt:1110); el motor lo cobra al construir la lista
+leg_vampires	VP-371	OK	ejecutado	app/js/data.js:3120	Objeto/poder «Familiar de Hechizos»: 15 puntos (txt:1120); el motor lo cobra al construir la lista
+leg_vampires	VP-372	OK	ejecutado	app/js/data.js:3098	Objeto/poder «Poder: Maldición del Revenant»: 50 puntos (txt:980); el motor lo cobra al construir la lista
+leg_vampires	VP-373	OK	ejecutado	app/js/data.js:3099	Objeto/poder «Poder: Embaucar (Beguile)»: 40 puntos (txt:986); el motor lo cobra al construir la lista
+leg_vampires	VP-374	OK	ejecutado	app/js/data.js:3100	Objeto/poder «Poder: Horror Volador»: 35 puntos (txt:994); el motor lo cobra al construir la lista
+leg_vampires	VP-375	OK	ejecutado	app/js/data.js:3101	Objeto/poder «Poder: Maestro de las Artes Negras»: 30 puntos (txt:980); el motor lo cobra al construir la lista
+leg_vampires	VP-376	OK	ejecutado	app/js/data.js:3102	Objeto/poder «Poder: Horror Sobrenatural»: 20 puntos (txt:989); el motor lo cobra al construir la lista
+leg_vampires	VP-377	OK	ejecutado	app/js/data.js:3103	Objeto/poder «Poder: Señor de la Noche»: 15 puntos (txt:995); el motor lo cobra al construir la lista
+leg_vampires	VP-378	OK	ejecutado	app/js/rules.js:6673	Hoja Gélida (txt:1025-1028): Golpe letal, mágica; el enemigo con una herida no salvada hace un test de R y si falla gana Atacar el último e I1
+leg_vampires	VP-379	OK	ejecutado	app/js/data.js:3105	Espada de Reyes (txt:1035-1037): F+1, FP −1, Golpe letal con 5+ al herir, mágica
+leg_vampires	VP-380	OK	ejecutado	app/js/data.js:3106	Bebedor de Sangre (txt:1044-1046): FP −1; si causa heridas no salvadas en el Combate recupera una Herida perdida
+leg_vampires	VP-381	OK	ejecutado	app/js/data.js:3107	Lanza del Terror (txt:1053-1057): solo si carga: F+2, FP −2, Perforante (1) y repetir impactos fallidos; sin cargar usa el arma de mano
+leg_vampires	VP-382	OK	ejecutado	app/js/data.js:3108	Cota Desollada (txt:1060-1065): armadura pesada que un Mago lleva sin penalización y salvación especial 6+
+leg_vampires	VP-383	OK	ejecutado	app/js/data.js:3109	Armadura Maldita (txt:1071-1075): coraza completa (4+), +1 R, −1 HA y −1 I
+leg_vampires	VP-384	OK	ejecutado	app/js/rules.js:2686	Anillo von Carstein (txt:1083-1085): un solo uso; al perder la última Herida, D6: con 2+ no la pierde
+leg_vampires	VP-385	OK	ejecutado	app/js/data.js:3111	Corona de los Condenados (txt:1092-1095): salvación especial 4+ pero Estupidez
+leg_vampires	VP-386	OK	ejecutado	app/js/data.js:3112	Estandarte de los Túmulos (txt:1063-1066): solo Portaestandarte Tumulario; al impactar en el Combate, un 3+ siempre impacta
+leg_vampires	VP-387	OK	ejecutado	app/js/data.js:3113	Estandarte de Drakenhof (txt:1072-1074): con Regeneración (X+) mejora en 1 la salvación de Regeneración
+leg_vampires	VP-388	OK	ejecutado	app/js/data.js:3115	Estandarte de Vigor Infernal (txt:1088-1089): la unidad gana Movimiento de reserva
+leg_vampires	VP-389	OK	ejecutado	app/js/rules.js:4844	Estandarte Gemebundo (txt:1080-1082): el enemigo que hace un test de Liderazgo por el Miedo de la unidad tira un D6 extra y descarta el menor
+leg_vampires	VP-390	OK	ejecutado	app/js/data.js:3117	Capa de Niebla y Sombras (txt:1130-1131): solo Nigromantes de infantería; el portador gana Etéreo
+leg_vampires	VP-391	OK	ejecutado	app/js/data.js:3118	Bastón Calavera (txt:1098-1104): +3" al alcance de dispersión y +1 a la tirada de dispersión
+leg_vampires	VP-392	OK	ejecutado	app/js/data.js:3116	Yelmo de Mando (txt:1102-1108): solo Nigromantes y Tumularios, Fase de Mando: test de Ld propio; si lo pasa él y su unidad ganan +D3 a HA (máx. 10)
+leg_vampires	VP-393	OK	ejecutado	app/js/rules.js:10394	Cetro de de Noirot (txt:1114-1118): usa Invocación de Nehek dos veces en la Fase de Mando; con 1 en el D6 pierde una Herida
+leg_vampires	VP-394	OK	ejecutado	app/js/data.js:5739	Mano de Polvo (txt:1110-1124): hechizo ligado (Nivel de Poder 2), Asalto 9+: 2D6 impactos F5 FP −1; con 1 en D6 se deshace
+leg_vampires	VP-395	OK	ejecutado	app/js/data.js:3120	Familiar de hechizos (txt:1125-1129): 0-1 por Mago; conoce un hechizo más sin subir el Nivel
+leg_vampires	VP-396	OK	ejecutado	app/js/data.js:3098	Maldición del Revenant (txt:984): +1 al característica Heridas
+leg_vampires	VP-397	OK	ejecutado	app/js/data.js:3102	Horror Sobrenatural (txt:993): el Vampiro gana Terror
+leg_vampires	VP-398	OK	ejecutado	app/js/data.js:2707	Cada Poder vampírico solo puede elegirse una vez por ejército (txt:978)
+leg_vampires	VP-399	DEFECTO	ejecutado	app/js/data.js:1890	CORREGIDO v896 (los Tumularios llevaban la regla inventada «rally» (Grito de reagrupamiento)): Sin rally en los Tumularios: el Rey/Señor Tumulario no tienen «Grito de reagrupamiento» (no figura en txt:307-309, el libro solo les da Indomable, Golpe letal, No-muerto necromántico, Regeneración y Estandarte de Tumularios)
+leg_vampires	VP-400	DEFECTO	ejecutado	app/js/data.js:1950	CORREGIDO v896 (sr sin «regen»): Motor Mortis (txt:749): Regeneración (6+) activa en el perfil efectivo
+leg_vampires	VP-401	DEFECTO	ejecutado	app/js/data.js:1928	CORREGIDO v896 (A1 → A2): Espectro Maldito (txt:660-662): Ataques 1 del jinete + 1 del corcel espectral = 2 por peana
+leg_vampires	VP-402	OK	ejecutado	app/js/rules.js:1110	Muerte del General (txt:160-174): al caer el General los No-muertos necrománticos (salvo Vitalidad Oscura) hacen un test de Ld y pierden Heridas igual al fallo
+leg_vampires	VP-403	OK	ejecutado	app/js/rules.js:8463	Invocación de Nehek (txt:215-232): en la Fase de Mando un Nigromante hace un test de Ld y cura heridas a una unidad No-muerta a 12"; el motor lo ofrece al Nigromante
+leg_vampires	VP-404	OK	ejecutado	app/js/rules.js:4494	Treno quejumbroso (txt:1183-1199): en el disparo, sin haber marchado, objetivo a 8" (incluso trabado): test de Ld −2 y sufre tantas heridas como falle, sin armadura ni regeneración
+leg_vampires	VP-405	OK	ejecutado	app/js/rules.js:1136	Los Recién Muertos (txt:1171-1173): una unidad con la regla puede superar su tamaño inicial al resucitar (no el máximo)
+leg_vampires	VP-406	OK	ejecutado	app/js/data.js:5186	Personajes: hasta el 50 % de los puntos (txt:64-65)
+leg_vampires	VP-407	OK	ejecutado	app/js/data.js:5311	1+ Mago en el ejército y el General debe ser Mago (txt:66, 160-163)
+leg_vampires	VP-408	OK	ejecutado	app/js/data.js:5313	Con un único Mago, ese Mago es el General aunque no tenga el mayor Liderazgo (txt:163-164): el General elegido debe ser un Mago
+leg_vampires	VP-409	OK	ejecutado	app/js/data.js:5296	0-1 Conde Vampiro, Nigromante Maestro o Rey Ghoul Strigoi por 1.000 pts (txt:67): con 2 unidades se rechaza a 1.000 pts y se admite a 2.000 pts
+leg_vampires	VP-410	OK	ejecutado	app/js/data.js:5296	0-1 Rey Tumulario o Banshee por 1.000 pts (txt:68): con 2 unidades se rechaza a 1.000 pts y se admite a 2.000 pts
+leg_vampires	VP-411	OK	ejecutado	app/js/data.js:1877	Thralls, Acólitos Necromantes, Señores Tumularios y Cairn Wraiths sin límite (txt:69-70)
+leg_vampires	VP-412	OK	ejecutado	app/js/data.js:5185	Núcleo: al menos el 25 % de los puntos (txt:73-74)
+leg_vampires	VP-413	OK	ejecutado	app/js/data.js:1908	Núcleo: Esqueletos, Zombis, Necrófagos, Enjambres de murciélagos y Lobos Siniestros (txt:75-76)
+leg_vampires	VP-414	OK	ejecutado	app/js/data.js:5298	Núcleo: con uno o más Tumularios, 0-1 unidad de Guardia Sepulcral o Caballeros Negros cuenta como Básica (txt:77-78)
+leg_vampires	VP-415	OK	ejecutado	app/js/data.js:5296	Especial: 0-1 unidad de Guardia Sepulcral o Caballeros Negros por 1.000 pts (txt:81): con 2 unidades se rechaza a 1.000 pts y se admite a 2.000 pts
+leg_vampires	VP-416	OK	ejecutado	app/js/data.js:5296	Especial: 0-1 unidad de Horrores de la Cripta o Murciélagos Viles por 1.000 pts (txt:82): con 2 unidades se rechaza a 1.000 pts y se admite a 2.000 pts
+leg_vampires	VP-417	OK	ejecutado	app/js/data.js:5300	Especial: 0-3 Carros de Cadáveres (txt:83)
+leg_vampires	VP-418	OK	ejecutado	app/js/data.js:1922	Especial: 0-1 unidad de Huestes Espectrales por Cairn Wraith o Banshee (txt:84-85)
+leg_vampires	VP-419	OK	ejecutado	app/js/data.js:1861	Especial: si el General es un Rey Ghoul Strigoi, 0-1 Vargheists o 0-1 Terrorgheist cuentan como Especiales (txt:86-88)
+leg_vampires	VP-420	OK	ejecutado	app/js/data.js:5188	Raras: hasta el 25 % de los puntos (txt:70)
+leg_vampires	VP-421	OK	ejecutado	app/js/data.js:5296	Raras: 0-1 unidad de Vargheists por 1.000 pts (txt:71): con 2 unidades se rechaza a 1.000 pts y se admite a 2.000 pts
+leg_vampires	VP-422	OK	ejecutado	app/js/data.js:164	Raras: 0-2 Carruajes Negros (txt:72)
+leg_vampires	VP-423	OK	ejecutado	app/js/data.js:5296	Raras: 0-1 Terrorgheist o Varghulf por 1.000 pts (txt:73): con 2 unidades se rechaza a 1.000 pts y se admite a 2.000 pts
+leg_vampires	VP-424	OK	ejecutado	app/js/data.js:5296	Raras: 0-1 unidad de Caballeros de Sangre por 1.000 pts (txt:74): con 2 unidades se rechaza a 1.000 pts y se admite a 2.000 pts
+leg_vampires	VP-425	OK	ejecutado	app/js/data.js:5306	Raras: 0-1 unidad de Hexwraiths por Cairn Wraith o Banshee (txt:75-76)
+leg_vampires	VP-426	OK	ejecutado	app/js/data.js:4924	Aliados: hasta el 25 % en un único contingente de Reyes Funerarios de Khemri (txt:79-81)
+leg_vampires	VP-427	DEFECTO	ejecutado	app/js/data.js:2496	CORREGIDO v896 (el Portaestandarte de Batalla de los Condes Vampiro costaba +10 (STD_COST genérico) en vez de +25): Portaestandarte de Batalla (+25 pts): solo un Esbirro Vampiro o un Señor Tumulario (txt:90-95)
+leg_vampires	VP-428	OK	ejecutado	app/js/data.js:5098	Solo un Portaestandarte de Batalla por ejército (txt:92)
+leg_vampires	VP-429	OK	ejecutado	app/js/data.js:3368	El Portaestandarte puede comprar un único estandarte mágico sin límite de puntos (txt:93-95)
+leg_vampires	VP-430	OK	ejecutado	app/js/data.js:5724	Saber de la No-muerte (txt:1203-1207): el Mago descarta un hechizo aleatorio por la firma del Saber o por uno de los demás; el Saber contiene Alzar a los Muertos (firma), Vigor Infernal y Danza Macabra
+leg_vampires	VP-431	OK	ejecutado	app/js/data.js:5726	Danza Macabra de Vanhal (txt:1209-1229): Encantamiento, Valor de lanzamiento 8+/12+, alcance 12"
+leg_vampires	VP-432	OK	ejecutado	app/js/data.js:5726	Danza Macabra con resultado 8-11: la unidad gana +D3 a UNA característica (M, HA o I) hasta el siguiente Inicio de turno; con dados 6 y 3 (9) y D3=3 el fx lleva una sola característica
+leg_vampires	VP-433	OK	ejecutado	app/js/data.js:5726	Danza Macabra con resultado 12+: la unidad gana +D3 a DOS características
+leg_vampires	VP-434	OK	ejecutado	app/js/data.js:5726	Danza Macabra: el bonificador no pasa de 10 (Movimiento) (txt:1215-1216)
+leg_vampires	VP-435	OK	ejecutado	app/js/data.js:5724	Vigor Infernal (txt:1230-1240): Encantamiento, 7+/10+, una unidad No-muerta necromántica en el alcance de Mando gana Movimiento de reserva hasta fin de turno
+leg_vampires	VP-436	OK	ejecutado	app/js/data.js:5724	Vigor Infernal con 10+: todas las unidades No-muertas necrománticas en el alcance de Mando lo ganan
+leg_vampires	VP-437	OK	ejecutado	app/js/data.js:5725	Alzar a los Muertos (txt:1241-1260): Encantamiento, Valor 10+; coloca una unidad de 2D3 Zombis Resucitados a 12" del lanzador, que no puede cargar ese turno
+leg_vampires	VP-438	OK	ejecutado	app/js/data.js:5912	Zombi Resucitado (txt:1243-1253): M4 HA2 HP0 F3 R3 H1 I1 A1 Ld2, tropa regular, base 25x25, 2D3, armas de mano, Regeneración (6+), Escaramuzadores, los Recién Muertos, No-muerto necromántico; no vale Puntos de Victoria
+leg_vampires	VP-439	OK	ejecutado	app/js/rules.js:6023	Zombi Resucitado: las unidades resucitadas no valen Puntos de Victoria (txt:1255)
+leg_vampires	VP-440	OK	ejecutado	app/js/data.js:3448	Grave Guard (Seneschal): campeón +6 pts por unidad (txt:397)
+leg_vampires	VP-441	OK	ejecutado	app/js/data.js:3448	Grave Guard (Seneschal): portaestandarte +6 pts (txt:397)
+leg_vampires	VP-442	OK	ejecutado	app/js/data.js:3448	Grave Guard (Seneschal): músico +6 pts (txt:397)
+leg_vampires	VP-443	OK	ejecutado	app/js/data.js:3267	Grave Guard (Seneschal): objetos mágicos del campeón hasta 25 pts
+leg_vampires	VP-444	OK	ejecutado	app/js/data.js:1918	Grave Guard (Seneschal): estandarte mágico hasta 50 pts
+leg_vampires	VP-445	OK	ejecutado	app/js/data.js:1918	Grave Guard (Seneschal): el campeón tiene un Ataque más que el resto (el motor suma +1 Ataque a la unidad en un combate completo)
+leg_vampires	VP-446	OK	ejecutado	app/js/data.js:3448	Skeleton Warriors (Skeleton Champion): campeón +5 pts por unidad (txt:435)
+leg_vampires	VP-447	OK	ejecutado	app/js/data.js:3448	Skeleton Warriors (Skeleton Champion): portaestandarte +5 pts (txt:435)
+leg_vampires	VP-448	OK	ejecutado	app/js/data.js:3448	Skeleton Warriors (Skeleton Champion): músico +5 pts (txt:435)
+leg_vampires	VP-449	OK	ejecutado	app/js/data.js:3267	Skeleton Warriors (Skeleton Champion): objetos mágicos del campeón no ofrecidos
+leg_vampires	VP-450	OK	ejecutado	app/js/data.js:1910	Skeleton Warriors (Skeleton Champion): estandarte mágico hasta 50 pts
+leg_vampires	VP-451	OK	ejecutado	app/js/data.js:1910	Skeleton Warriors (Skeleton Champion): el campeón tiene un Ataque más que el resto (el motor suma +1 Ataque a la unidad en un combate completo)
+leg_vampires	VP-452	OK	ejecutado	app/js/data.js:3448	Zombies: campeón no permitido (txt:455)
+leg_vampires	VP-453	OK	ejecutado	app/js/data.js:3448	Zombies: portaestandarte +5 pts (txt:455)
+leg_vampires	VP-454	OK	ejecutado	app/js/data.js:3448	Zombies: músico +5 pts (txt:455)
+leg_vampires	VP-455	DEFECTO	ejecutado	app/js/data.js:1908	CORREGIDO v896 (los Zombis aceptaban estandarte mágico de 50 pts (bnMax por defecto)): Zombies: estandarte mágico no ofrecido
+leg_vampires	VP-456	OK	ejecutado	app/js/data.js:3448	Crypt Ghouls (Crypt Ghast): campeón +6 pts por unidad (txt:472)
+leg_vampires	VP-457	OK	ejecutado	app/js/data.js:3448	Crypt Ghouls (Crypt Ghast): portaestandarte no permitido (txt:472)
+leg_vampires	VP-458	OK	ejecutado	app/js/data.js:3448	Crypt Ghouls (Crypt Ghast): músico no permitido (txt:472)
+leg_vampires	VP-459	OK	ejecutado	app/js/data.js:3267	Crypt Ghouls (Crypt Ghast): objetos mágicos del campeón no ofrecidos
+leg_vampires	VP-460	OK	ejecutado	app/js/data.js:1912	Crypt Ghouls (Crypt Ghast): el campeón tiene un Ataque más que el resto (el motor suma +1 Ataque a la unidad en un combate completo)
+leg_vampires	VP-461	OK	ejecutado	app/js/data.js:3448	Black Knights (Hell Knight): campeón +6 pts por unidad (txt:626)
+leg_vampires	VP-462	OK	ejecutado	app/js/data.js:3448	Black Knights (Hell Knight): portaestandarte +6 pts (txt:626)
+leg_vampires	VP-463	OK	ejecutado	app/js/data.js:3448	Black Knights (Hell Knight): músico +6 pts (txt:626)
+leg_vampires	VP-464	OK	ejecutado	app/js/data.js:3267	Black Knights (Hell Knight): objetos mágicos del campeón hasta 25 pts
+leg_vampires	VP-465	OK	ejecutado	app/js/data.js:1920	Black Knights (Hell Knight): estandarte mágico hasta 50 pts
+leg_vampires	VP-466	OK	ejecutado	app/js/data.js:1920	Black Knights (Hell Knight): el campeón tiene un Ataque más que el resto (el motor suma +1 Ataque a la unidad en un combate completo)
+leg_vampires	VP-467	OK	ejecutado	app/js/data.js:3448	Blood Knights (Kastellan): campeón +7 pts por unidad (txt:578)
+leg_vampires	VP-468	OK	ejecutado	app/js/data.js:3448	Blood Knights (Kastellan): portaestandarte +7 pts (txt:578)
+leg_vampires	VP-469	OK	ejecutado	app/js/data.js:3448	Blood Knights (Kastellan): músico +7 pts (txt:578)
+leg_vampires	VP-470	OK	ejecutado	app/js/data.js:3267	Blood Knights (Kastellan): objetos mágicos del campeón hasta 25 pts
+leg_vampires	VP-471	OK	ejecutado	app/js/data.js:1930	Blood Knights (Kastellan): estandarte mágico hasta 50 pts
+leg_vampires	VP-472	OK	ejecutado	app/js/data.js:1930	Blood Knights (Kastellan): el campeón tiene un Ataque más que el resto (el motor suma +1 Ataque a la unidad en un combate completo)
+leg_vampires	VP-473	OK	ejecutado	app/js/data.js:3448	Dire Wolves (Doom Wolf): campeón +6 pts por unidad (txt:647)
+leg_vampires	VP-474	OK	ejecutado	app/js/data.js:3448	Dire Wolves (Doom Wolf): portaestandarte no permitido (txt:647)
+leg_vampires	VP-475	OK	ejecutado	app/js/data.js:3448	Dire Wolves (Doom Wolf): músico no permitido (txt:647)
+leg_vampires	VP-476	OK	ejecutado	app/js/data.js:3267	Dire Wolves (Doom Wolf): objetos mágicos del campeón no ofrecidos
+leg_vampires	VP-477	OK	ejecutado	app/js/data.js:1914	Dire Wolves (Doom Wolf): el campeón tiene un Ataque más que el resto (el motor suma +1 Ataque a la unidad en un combate completo)
+leg_vampires	VP-478	OK	ejecutado	app/js/data.js:3448	Hexwraiths (Hellwraith): campeón +6 pts por unidad (txt:672)
+leg_vampires	VP-479	OK	ejecutado	app/js/data.js:3448	Hexwraiths (Hellwraith): portaestandarte no permitido (txt:672)
+leg_vampires	VP-480	OK	ejecutado	app/js/data.js:3448	Hexwraiths (Hellwraith): músico no permitido (txt:672)
+leg_vampires	VP-481	OK	ejecutado	app/js/data.js:3267	Hexwraiths (Hellwraith): objetos mágicos del campeón no ofrecidos
+leg_vampires	VP-482	OK	ejecutado	app/js/data.js:1928	Hexwraiths (Hellwraith): el campeón tiene un Ataque más que el resto (el motor suma +1 Ataque a la unidad en un combate completo)
+leg_vampires	VP-483	OK	ejecutado	app/js/data.js:3448	Crypt Horrors (Crypt Haunter): campeón +7 pts por unidad (txt:490)
+leg_vampires	VP-484	OK	ejecutado	app/js/data.js:3448	Crypt Horrors (Crypt Haunter): portaestandarte no permitido (txt:490)
+leg_vampires	VP-485	OK	ejecutado	app/js/data.js:3448	Crypt Horrors (Crypt Haunter): músico no permitido (txt:490)
+leg_vampires	VP-486	OK	ejecutado	app/js/data.js:3267	Crypt Horrors (Crypt Haunter): objetos mágicos del campeón no ofrecidos
+leg_vampires	VP-487	OK	ejecutado	app/js/data.js:1941	Crypt Horrors (Crypt Haunter): el campeón tiene un Ataque más que el resto (el motor suma +1 Ataque a la unidad en un combate completo)
+leg_vampires	VP-488	OK	ejecutado	app/js/data.js:3448	Vargheists (Vargoyle): campeón +7 pts por unidad (txt:522)
+leg_vampires	VP-489	OK	ejecutado	app/js/data.js:3448	Vargheists (Vargoyle): portaestandarte no permitido (txt:522)
+leg_vampires	VP-490	OK	ejecutado	app/js/data.js:3448	Vargheists (Vargoyle): músico no permitido (txt:522)
+leg_vampires	VP-491	OK	ejecutado	app/js/data.js:3267	Vargheists (Vargoyle): objetos mágicos del campeón no ofrecidos
+leg_vampires	VP-492	OK	ejecutado	app/js/data.js:1932	Vargheists (Vargoyle): el campeón tiene un Ataque más que el resto (el motor suma +1 Ataque a la unidad en un combate completo)
+leg_vampires	VP-493	OK	ejecutado	app/js/data.js:3448	Bat Swarms: campeón no permitido (txt:505)
+leg_vampires	VP-494	OK	ejecutado	app/js/data.js:3448	Bat Swarms: portaestandarte no permitido (txt:505)
+leg_vampires	VP-495	OK	ejecutado	app/js/data.js:3448	Bat Swarms: músico no permitido (txt:505)
+leg_vampires	VP-496	OK	ejecutado	app/js/data.js:3448	Fell Bats: campeón no permitido (txt:538)
+leg_vampires	VP-497	OK	ejecutado	app/js/data.js:3448	Fell Bats: portaestandarte no permitido (txt:538)
+leg_vampires	VP-498	OK	ejecutado	app/js/data.js:3448	Fell Bats: músico no permitido (txt:538)
+leg_vampires	VP-499	OK	ejecutado	app/js/data.js:3448	Spirit Hosts: campeón no permitido (txt:700)
+leg_vampires	VP-500	OK	ejecutado	app/js/data.js:3448	Spirit Hosts: portaestandarte no permitido (txt:700)
+leg_vampires	VP-501	OK	ejecutado	app/js/data.js:3448	Spirit Hosts: músico no permitido (txt:700)
+leg_vampires	VP-502	OK	ejecutado	app/js/data.js:3267	Kastellan (txt:584-586): puede tomar Poderes vampíricos hasta 25 pts y objetos mágicos hasta 25 pts
+leg_vampires	VP-503	OK	ejecutado	app/js/data.js:3260	Presupuesto de objetos mágicos (txt:125,129,203,205,252,303,304): Conde 100, Esbirro 50, Nigromante Maestro 100, Acólito 50, Rey Ghoul 75, Rey Tumulario 100, Señor Tumulario 50
+leg_vampires	VP-504	OK	ejecutado	app/js/data.js:3256	Presupuesto de Poderes vampíricos (txt:126,130,253): Conde 100, Esbirro 50, Rey Ghoul 75; el resto 0
+leg_vampires	VP-505	OK	ejecutado	app/js/data.js:3256	Los presupuestos de objetos y de Poderes son independientes: un Conde con 100 pts de objetos y 100 pts de Poderes no incumple (txt:125-126)
+leg_vampires	VP-506	OK	ejecutado	app/js/data.js:1858	Vampire Count: opción «Arma de mano adicional» cuesta 3 pts por unidad (txt:114)
+leg_vampires	VP-507	OK	ejecutado	app/js/data.js:1858	Vampire Count: opción «Arma a dos manos» cuesta 4 pts por unidad (txt:115)
+leg_vampires	VP-508	OK	ejecutado	app/js/data.js:1858	Vampire Count: opción «Escudo» cuesta 2 pts por unidad (txt:117)
+leg_vampires	VP-509	OK	ejecutado	app/js/data.js:1858	Vampire Count: arma adicional y arma a dos manos son excluyentes («one of the following», txt:113)
+leg_vampires	VP-510	OK	ejecutado	app/js/data.js:1877	Vampire Thrall: opción «Arma de mano adicional» cuesta 3 pts por unidad (txt:114)
+leg_vampires	VP-511	OK	ejecutado	app/js/data.js:1877	Vampire Thrall: opción «Arma a dos manos» cuesta 4 pts por unidad (txt:115)
+leg_vampires	VP-512	OK	ejecutado	app/js/data.js:1877	Vampire Thrall: opción «Escudo» cuesta 2 pts por unidad (txt:117)
+leg_vampires	VP-513	OK	ejecutado	app/js/data.js:1877	Vampire Thrall: arma adicional y arma a dos manos son excluyentes («one of the following», txt:113)
+leg_vampires	VP-514	OK	ejecutado	app/js/data.js:1890	Wight King: opción «Arma de mano adicional» cuesta 3 pts por unidad (txt:298)
+leg_vampires	VP-515	OK	ejecutado	app/js/data.js:1890	Wight King: opción «Arma a dos manos» cuesta 4 pts por unidad (txt:299)
+leg_vampires	VP-516	OK	ejecutado	app/js/data.js:1890	Wight King: opción «Escudo» cuesta 2 pts por unidad (txt:301)
+leg_vampires	VP-517	OK	ejecutado	app/js/data.js:1890	Wight King: arma adicional y arma a dos manos son excluyentes («one of the following», txt:297)
+leg_vampires	VP-518	OK	ejecutado	app/js/data.js:1893	Wight Lord: opción «Arma de mano adicional» cuesta 3 pts por unidad (txt:298)
+leg_vampires	VP-519	OK	ejecutado	app/js/data.js:1893	Wight Lord: opción «Arma a dos manos» cuesta 4 pts por unidad (txt:299)
+leg_vampires	VP-520	OK	ejecutado	app/js/data.js:1893	Wight Lord: opción «Escudo» cuesta 2 pts por unidad (txt:301)
+leg_vampires	VP-521	OK	ejecutado	app/js/data.js:1893	Wight Lord: arma adicional y arma a dos manos son excluyentes («one of the following», txt:297)
+leg_vampires	VP-522	OK	ejecutado	app/js/data.js:1858	Vampire Count: opción «Armadura ligera» cuesta 3 pts por unidad (txt:119)
+leg_vampires	VP-523	OK	ejecutado	app/js/data.js:1858	Vampire Count: opción «Armadura pesada» cuesta 6 pts por unidad (txt:120)
+leg_vampires	VP-524	OK	ejecutado	app/js/data.js:1858	Vampire Count: armadura ligera y pesada son excluyentes (txt:118)
+leg_vampires	VP-525	OK	ejecutado	app/js/data.js:1858	Vampire Count: opción «Mago de nivel 1» cuesta 30 pts por unidad (txt:123)
+leg_vampires	VP-526	OK	ejecutado	app/js/data.js:1877	Vampire Thrall: opción «Armadura ligera» cuesta 3 pts por unidad (txt:119)
+leg_vampires	VP-527	OK	ejecutado	app/js/data.js:1877	Vampire Thrall: opción «Armadura pesada» cuesta 6 pts por unidad (txt:120)
+leg_vampires	VP-528	OK	ejecutado	app/js/data.js:1877	Vampire Thrall: armadura ligera y pesada son excluyentes (txt:118)
+leg_vampires	VP-529	OK	ejecutado	app/js/data.js:1877	Vampire Thrall: opción «Mago de nivel 1» cuesta 30 pts por unidad (txt:128)
+leg_vampires	VP-530	OK	ejecutado	app/js/data.js:1858	Vampire Count: opción «Mago de nivel 2» cuesta 60 pts por unidad (txt:124)
+leg_vampires	VP-531	OK	ejecutado	app/js/data.js:1864	Vampire Count y Thrall: lanza solo si va montado en una montura apropiada (Nightmare) (txt:116)
+leg_vampires	VP-532	OK	ejecutado	app/js/data.js:1896	Rey/Señor Tumulario: lanza solo con Corcel Esquelético (txt:300)
+leg_vampires	VP-533	OK	ejecutado	app/js/data.js:1883	Master Necromancer: opción «Mago de nivel 4» cuesta 30 pts por unidad (txt:201)
+leg_vampires	VP-534	OK	ejecutado	app/js/data.js:1887	Necromantic Acolyte: opción «Mago de nivel 2» cuesta 30 pts por unidad (txt:204)
+leg_vampires	VP-535	DEFECTO	ejecutado	app/js/data.js:6384	CORREGIDO v896 (los Nigromantes en Terror Abisal / Dragón Zombi heredaban las opciones del Conde (armas, armadura, nivel 1-2)): Nigromante Maestro en Terror Abisal/Dragón Zombi: solo Nivel 4 como opción (no hereda las armas ni niveles del Conde) (txt:200-202)
+leg_vampires	VP-536	OK	ejecutado	app/js/data.js:1861	Strigoi Ghoul King: opción «Mago de nivel 1» cuesta 30 pts por unidad (txt:250)
+leg_vampires	VP-537	OK	ejecutado	app/js/data.js:1861	Strigoi Ghoul King: opción «Mago de nivel 2» cuesta 60 pts por unidad (txt:251)
+leg_vampires	VP-538	OK	ejecutado	app/js/data.js:1918	Grave Guard: opción «Armas a dos manos en vez de escudos» cuesta 1 pts por modelo (txt:395)
+leg_vampires	VP-539	OK	ejecutado	app/js/data.js:1918	Grave Guard: opción «Disciplinados (0-1 por 1.000 pts)» cuesta 2 pts por modelo (txt:403)
+leg_vampires	VP-540	OK	ejecutado	app/js/data.js:1918	Grave Guard: opción «Defensa implacable (0-1 por 1.000 pts)» cuesta 1 pts por modelo (txt:404)
+leg_vampires	VP-541	OK	ejecutado	app/js/data.js:3795	Guardia Sepulcral: Instruidos y Defensa Implacable solo para 0-1 unidad por 1.000 pts (txt:402)
+leg_vampires	VP-542	OK	ejecutado	app/js/data.js:1910	Skeleton Warriors: opción «Lanzas de empuje» cuesta 1 pts por modelo (txt:433)
+leg_vampires	VP-543	OK	ejecutado	app/js/data.js:1920	Black Knights: opción «Lanzas» cuesta 2 pts por modelo (txt:623)
+leg_vampires	VP-544	OK	ejecutado	app/js/data.js:1920	Black Knights: opción «Barda» cuesta 2 pts por modelo (txt:624)
+leg_vampires	VP-545	OK	ejecutado	app/js/data.js:1930	Blood Knights: opción «Armadura completa en vez de pesada» cuesta 5 pts por modelo (txt:582)
+leg_vampires	VP-546	OK	ejecutado	app/js/data.js:1930	Blood Knights: opción «Disciplinados» cuesta 3 pts por modelo (txt:583)
+leg_vampires	VP-547	OK	ejecutado	app/js/data.js:1947	Corpse Cart: opción «Látigo (Corpsemaster)» cuesta 3 pts por unidad (txt:792)
+leg_vampires	VP-548	OK	ejecutado	app/js/data.js:1947	Corpse Cart: opción «Lanza de caballería (Corpsemaster)» cuesta 3 pts por unidad (txt:793)
+leg_vampires	VP-549	OK	ejecutado	app/js/data.js:1947	Corpse Cart: opción «Brasero de fuego maligno (+1 al valor de lanzamiento de magos enemigos a 15")» cuesta 10 pts por unidad (txt:795)
+leg_vampires	VP-550	OK	ejecutado	app/js/data.js:1947	Corpse Cart: opción «Tintinabulación deformada (Nehek +1 Herida con 4+ a 15"; Inestable −1 a 15")» cuesta 15 pts por unidad (txt:796)
+leg_vampires	VP-551	OK	ejecutado	app/js/data.js:422	Carro de Cadáveres: debe tomar un Brasero de Fuego Maligno o una Tintinabulación Deformada (txt:794-796)
+leg_vampires	VP-552	OK	ejecutado	app/js/data.js:1947	Carro de Cadáveres: Brasero y Tintinabulación son excluyentes (txt:794)
+leg_vampires	VP-553	OK	ejecutado	app/js/rules.js:8440	Inestable (txt:1146-1167, núcleo): la unidad No-muerta que pierde el combate no se rompe: pierde tantas Heridas como la diferencia de resultado
+leg_vampires	VP-554	OK	ejecutado	app/js/rules.js:8440	Indomitable (1) del Rey Tumulario unido (txt:1146-1153): reduce en 1 las Heridas por Inestable
+leg_vampires	VP-555	OK	ejecutado	app/js/rules.js:8440	Indomitable (2) del Conde unido: reduce en 2; Indomitable (X) no es acumulativo, se usa el mayor (txt:1151-1153)
+leg_vampires	VP-556	OK	ejecutado	app/js/rules.js:8440	Estandarte del Conde (txt:139-149): un Esbirro Vampiro Portaestandarte de Batalla en el rango de Mando reduce D3 las Heridas por Inestable (dado 3 → −3); sin ser Portaestandarte no hay reducción
+leg_vampires	VP-557	OK	ejecutado	app/js/rules.js:8440	Estandarte del Señor Tumulario (Wight Banner, txt:311-322): idéntico, para el Señor Tumulario Portaestandarte
+leg_vampires	VP-558	OK	ejecutado	app/js/rules.js:8440	Tintinabulación Deformada (txt:811-821): las unidades amigas a 15" reducen en 1 las Heridas por Inestable, acumulativo con Indomitable
+leg_vampires	VP-559	OK	ejecutado	app/js/rules.js:6494	Brasero de Fuego Maligno (txt:806-808): los Magos enemigos a 15" aumentan en 1 el valor de lanzamiento: con un Carro con Brasero a 15" del lanzador el umbral de lanzamiento sube en 1
+leg_vampires	VP-560	OK	ejecutado	app/js/rules.js:5789	Tomo Blasfemo (txt:761-764): todos los Magos (amigos o enemigos) en el rango de Mando suman +1 a la tirada de lanzamiento
+leg_vampires	VP-561	OK	ejecutado	app/js/rules.js:2450	Reliquia Maldita (txt:754-757): una unidad No-muerta necromántica en el rango de Mando de un Motor Mortis gana +1 al Movimiento y +1 a la Iniciativa; fuera de su rango no
+leg_vampires	VP-562	DEFECTO	ejecutado	app/js/rules.js:2450	CORREGIDO v896 (la Reliquia Maldita daba +1 M/I a cualquier No-muerto (también Nehekharanos), no solo a los Muertos Vivientes necrománticos): Reliquia Maldita no afecta a quien no es No-muerto necromántico (un aliado Nehekharano de Reyes Funerarios no)
+leg_vampires	VP-563	OK	ejecutado	app/js/rules.js:7986	La Sed (txt:259-264): al final de la fase de Combate en la que el personaje causó heridas sin salvar, con un 6 en D6 recupera una Herida perdida; sin la regla no se cura
+leg_vampires	VP-564	OK	ejecutado	app/js/rules.js:8547	La Sed (txt:264-266): en cada tirada de persecución el personaje tira un solo D6 en vez de 2D6 (con dados a 4: 4 no alcanza al enemigo en fuga que huye 8", sin la regla 4+4 sí)
+leg_vampires	VP-565	OK	ejecutado	app/js/rules.js:1139	Segadores Espectrales (txt:678-686): al sobrevolar una unidad enemiga no trabada, un impacto de F4 por modelo que pasó sobre ella, sin salvación de armadura, flamígero y mágico
+leg_vampires	VP-566	OK	ejecutado	app/js/rules.js:7022	Orgullo Marcial (txt:599-603): cada modelo de los Caballeros de Sangre puede lanzar y aceptar desafíos como un personaje y no puede rechazar un desafío que pueda aceptar
+leg_vampires	VP-567	OK	ejecutado	app/js/rules.js:7884	Armas Malditas (txt:592-597): el arma de mano de los Caballeros de Sangre tiene Ataques Mágicos (hiere a un Etéreo) y FP −1
+leg_vampires	VP-568	OK	ejecutado	app/js/rules.js:6879	Carga Babeante (txt:652-654): en el turno en que carga el modelo tiene +1 a la Fuerza (Lobos Siniestros S4 → 5 al cargar)
+leg_vampires	VP-569	OK	ejecutado	app/js/rules.js:10381	Carruaje Negro, Espectral (txt:836-846): en el Mando puede volverse Incorpóreo hasta tu siguiente Inicio de turno: gana Etéreo y Volar (10) y pierde Impactos (D6+2)
+leg_vampires	VP-570	OK	ejecutado	app/js/rules.js:4744	Infestado (txt:898-901): al perder su última Herida, toda unidad en contacto de peana (amiga o enemiga) sufre D6 impactos de F2 con FP −1
+leg_vampires	VP-571	OK	ejecutado	app/js/rules.js:8127	Furia Bestial (txt:963-966): las unidades enemigas no reclaman puntos de resultado de combate por trabar el flanco del Varghulf: el enemigo que lo traba de flanco no suma el +1
+leg_vampires	VP-572	OK	ejecutado	app/js/rules.js:7830	Embaucar (txt:986-989): los enemigos hacen un test de Liderazgo antes de impactar al Vampiro en el Combate; si lo fallan solo impactan con un 6 natural (con dados a 5: el Ld7 de los Orcos se supera con 2D6 = 10? no, falla: 0 impactos; sin el Poder impactan con 5+)
+leg_vampires	VP-573	OK	ejecutado	app/js/data.js:3100	Horror Volador (txt:994-996): solo infantería; gana Volar (10) y no puede unirse a una unidad
+leg_vampires	VP-574	OK	ejecutado	app/js/data.js:2823	Horror Volador: solo para modelos de infantería (no montados) (txt:994)
+leg_vampires	VP-575	OK	ejecutado	app/js/data.js:3101	Maestro de las Artes Negras (txt:1000-1002): solo un Conde de Nivel 2 o un Esbirro de Nivel 1 de Mago; sube el Nivel de Magia en 1
+leg_vampires	VP-576	OK	ejecutado	app/js/rules.js:10403	Acólito Oscuro (txt:1004-1008): el Vampiro gana Invocación de Nehek y cuenta como Mago de Nivel 1 aunque sea de Nivel 2 (cura 1 + D3, no 2 + D3)
+leg_vampires	VP-577	DEFECTO	ejecutado	app/js/rules.js:10496	CORREGIDO v896 (el Señor de la Noche elegía solo la unidad que curar y curaba sin pasar por Resurrección de los caídos: ahora popup de elección y necroHeal): Señor de la Noche (txt:998-1004): en el Mando, test de Ld propio; si lo supera, una única unidad amiga de Murciélagos Viles, Enjambres de Murciélagos o Lobos Siniestros a 12" recupera D6 Heridas; la elige el jugador (popup)
+leg_vampires	VP-578	OK	ejecutado	app/js/rules.js:10391	Invocación de Nehek (txt:218-232): Mago de nivel 3 (Nigromante Maestro) recupera Nivel + D3 en infantería regular o pesada (dado 1 → 3+1 = 4)
+leg_vampires	VP-579	OK	ejecutado	app/js/rules.js:10391	Invocación de Nehek: enjambres, caballería ligera o bestias de guerra recuperan Nivel + 1 (3+1 = 4)
+leg_vampires	VP-580	OK	ejecutado	app/js/rules.js:10391	Invocación de Nehek: infantería monstruosa, caballería pesada, caballería monstruosa o carro ligero recuperan solo el Nivel (3)
+leg_vampires	VP-581	OK	ejecutado	app/js/rules.js:10391	Invocación de Nehek: carro pesado, criatura monstruosa, behemoth o máquina recuperan una única Herida
+leg_vampires	VP-582	OK	ejecutado	app/js/rules.js:10395	Invocación de Nehek: solo en el Mando, sin estar trabado, una vez por turno, sobre una unidad No-muerta necromántica a 12" (a 13" se rechaza)
+leg_vampires	VP-583	OK	ejecutado	app/js/rules.js:1133	Los Recién Muertos (txt:1171-1173): al resucitar, una unidad con la regla puede superar su tamaño inicial (sin pasar del máximo): Zombis de 20 modelos con Nehek vuelven a 25; Esqueletos no pasan de su tamaño inicial
+leg_vampires	VP-584	OK	ejecutado	app/js/rules.js:604	Golpe Cortante (txt:1140-1145): con un 6 natural al herir, el enemigo de infantería regular/pesada, caballería ligera/pesada o bestias de guerra no tiene salvación de armadura ni de Regeneración

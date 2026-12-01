@@ -245,7 +245,7 @@ he_dragonmage	60x100	60x100	fof.txt:6150 ; fof.txt:6151 ; fof.txt:6909	coincide
 he_flamespyre	50x100	50x100	Flamespyre Phoenix@fof.txt:6949	coincide
 he_frostheart	50x100	50x100	Frostheart Phoenix@fof.txt:6996	coincide
 woc_lord_manticore	60x100	60x100	rh.txt:3103 ; leg_darkelves.txt:786	coincide
-woc_lord_dragon	60x100	60x100	rh.txt:3152	coincide
+woc_lord_dragon	100x150	100x150	rh.txt:3152 (60x100) superado por FAQ 1.5.3 Ravening Hordes «Chaos Dragon base 100 x 150 mm» (7-jul-2026)	coincide (FAQ 1.5.3)
 woc_sorc_manticore	60x100	60x100	rh.txt:3103 ; leg_darkelves.txt:786	coincide
 woc_spawn	50x50	50x50	Chaos Spawn@rh.txt:2750	coincide
 woc_hellcannon	100x150	100x150	FAQ RH 100x150 (Hellcannon) ; Hellcannon@rh.txt:3249	FAQ manda sobre el libro (motor = FAQ)
@@ -822,7 +822,7 @@ br_outcast2_h	25x50	25x50	fof.txt:3540 ; fof.txt:3986 ; fof.txt:3541	coincide
 br_outcast3_h	25x50	25x50	fof.txt:3540 ; fof.txt:3986 ; fof.txt:3541	coincide
 emp_general_igriffon	60x100	60x100	fof.txt:2845 (Imperial Griffon: 60 x 100 mm)	coincide
 woc_exalted_manticore	60x100	60x100	rh.txt:3103 ; leg_darkelves.txt:786	coincide
-woc_exalted_dragon	60x100	60x100	rh.txt:3152	coincide
+woc_exalted_dragon	100x150	100x150	rh.txt:3152 (60x100) superado por FAQ 1.5.3 Ravening Hordes «Chaos Dragon base 100 x 150 mm» (7-jul-2026)	coincide (FAQ 1.5.3)
 woc_lord_daemon	40x60	40x60 / 50x75	—	HORQUILLA (v843m): Core «Base Size»: con rango, la peana con la que viene la miniatura es la correcta → el jugador elige min / estándar del motor / max (botón «Peana» en la lista; u.base); por defecto la estándar, dentro de la horquilla
 woc_exalted_daemon	40x60	40x60 / 50x75	—	HORQUILLA (v843m): Core «Base Size»: con rango, la peana con la que viene la miniatura es la correcta → el jugador elige min / estándar del motor / max (botón «Peana» en la lista; u.base); por defecto la estándar, dentro de la horquilla
 woc_aspiring_daemon	40x60	40x60 / 50x75	—	HORQUILLA (v843m): Core «Base Size»: con rango, la peana con la que viene la miniatura es la correcta → el jugador elige min / estándar del motor / max (botón «Peana» en la lista; u.base); por defecto la estándar, dentro de la horquilla
@@ -833,3 +833,36 @@ dm_herald_slaanesh_chariot_w2	50x100	50x100 / 100x150	leg_daemons.txt:653 ; leg_
 dm_herald_slaanesh_exalted_w1	100x150	100x150	leg_daemons.txt:678 ; leg_daemons.txt:679	coincide
 dm_herald_slaanesh_exalted_w2	100x150	100x150	leg_daemons.txt:678 ; leg_daemons.txt:679	coincide
 he_noble_tiranoc	50x100	50x100	fof.txt:6762 ; fof.txt:6763	coincide
+ng_warboss_squig	50x50	50x50	rh.txt:755 (Giant Cave Squig «Base Size: 50 x 50 mm»; rh.txt:707 «A Night Goblin Warboss or Bigboss may be mounted on a Giant Cave Squig»)	coincide (v871)
+ng_bigboss_squig	50x50	50x50	rh.txt:755 (Giant Cave Squig «Base Size: 50 x 50 mm»; rh.txt:707 «A Night Goblin Warboss or Bigboss may be mounted on a Giant Cave Squig»)	coincide (v871)
+woc_exalted_steed	30x60	30x60 / 60x100	rh.txt:2424 ; rh.txt:2802 ; rh.txt:2850	coincide
+woc_aspiring_steed	30x60	30x60 / 60x100	rh.txt:2424 ; rh.txt:2802 ; rh.txt:2850	coincide
+woc_sorc_steed	30x60	30x60 / 60x100	rh.txt:2424 ; rh.txt:2802 ; rh.txt:2850	coincide
+woc_exsorc_steed	30x60	30x60 / 60x100	rh.txt:2424 ; rh.txt:2802 ; rh.txt:2850	coincide
+woc_aspiring_steed_amb	30x60	30x60 / 60x100	rh.txt:2424 ; rh.txt:2802 ; rh.txt:2850	coincide
+bm_razorgors	50x75	50x75	rh.txt:4333	coincide
+woc_cultists	25x25	25x25	AJ The March of Chaos p.45 (tow.whfb.app)	coincide
+woc_magister	25x25	25x25	AJ The March of Chaos p.44 (tow.whfb.app)	coincide
+woc_champion_ruin	30x30	30x30	AJ The March of Chaos p.36 (tow.whfb.app)	coincide
+bm_chieftain_ruin	30x30	25x25 / 30x30	AJ The March of Chaos p.37 (tow.whfb.app)	HORQUILLA (v843m): ficha 25x25 a 30x30; el jugador elige min / estándar del motor / max (botón «Peana»); por defecto la estándar, dentro de la horquilla
+tk_king_steed	25x50	25x50	RH p.131 (Skeletal Steed; web_v910.txt W10-BARDED)	coincide
+tk_king_barded	30x60	30x60	AJ Tomb Kings: La Guerra de la Furia de Settra p.30 (tow.whfb.app, web_v910.txt)	coincide
+tk_prince_steed	25x50	25x50	RH p.131 (Skeletal Steed; web_v910.txt W10-BARDED)	coincide
+tk_prince_barded	30x60	30x60	AJ Tomb Kings: La Guerra de la Furia de Settra p.30 (tow.whfb.app, web_v910.txt)	coincide
+tk_herald_steed	25x50	25x50	RH p.131 (Skeletal Steed; web_v910.txt W10-BARDED)	coincide
+tk_herald_barded	30x60	30x60	AJ Tomb Kings: La Guerra de la Furia de Settra p.30 (tow.whfb.app, web_v910.txt)	coincide
+tk_hpriest_steed	25x50	25x50	RH p.131 (Skeletal Steed; web_v910.txt W10-BARDED)	coincide
+tk_hpriest_barded	30x60	30x60	AJ Tomb Kings: La Guerra de la Furia de Settra p.30 (tow.whfb.app, web_v910.txt)	coincide
+woc_champion_ruin_steed	30x60	30x60	AJ The March of Chaos (tow.whfb.app, web_v910.txt)	coincide
+woc_champion_ruin_daemon	40x60	40x60	AJ The March of Chaos (tow.whfb.app, web_v910.txt)	coincide
+woc_champion_ruin_dragon	100x150	100x150	AJ The March of Chaos (tow.whfb.app, web_v910.txt)	coincide
+woc_champion_ruin_chariot	60x100	60x100	AJ The March of Chaos (tow.whfb.app, web_v910.txt)	coincide
+bm_chieftain_ruin_tusk	50x100	50x100	AJ The March of Chaos (tow.whfb.app, web_v910.txt)	coincide
+ct_levy	25x25	25x25	web_v911.txt W11-LEVY	coincide
+ct_levy_bow	25x25	25x25	web_v911.txt W11-LEVY	coincide
+ct_crane	25x50	25x50	web_v911.txt W11-CRANE	coincide
+ct_ironhail	25x25	25x25	web_v911.txt W11-HAIL	coincide
+ct_astromancer	25x25	25x25	web_v911.txt W11-ASTRO	coincide
+ct_supreme	25x25	25x25	web_v911.txt W11-ASTRO	coincide
+ct_astromancer_horse	30x60	30x60	web_v911.txt W11-ASTRO (Cathayan Horse)	coincide
+ct_supreme_horse	30x60	30x60	web_v911.txt W11-ASTRO (Cathayan Horse)	coincide

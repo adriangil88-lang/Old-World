@@ -1,0 +1,161 @@
+# v907 (Fase H2) — extractos mínimos de las actualizaciones oficiales más recientes (Warhammer Community). Solo las entradas resaltadas (magenta = nueva/modificada en la revisión; azul = revisión anterior) leídas del PDF con pdftotext -bbox + clasificación de color.
+# Formato de línea: <página PDF> <M|B> <texto>
+
+## [FAQ-CORE-1.5.3] Rulebook FAQ & Errata 1.5.3, 7-jul-2026 — https://assets.warhammer-community.com/eng_07-07_whtow_rulebook_faq-ps72tgv2up-unc14cpzwf.pdf
+1 M 1.5.3
+5 M Page 289 Historical Recreation: Change the last sentence of the third paragraph as follows: ‘In addition, any unit with the Impetuous special rule suffers a -1 modifier to its Leadership when testing to see if it must declare a charge.’
+6 M Page 13
+6 M Grand Melee: Add the following to the list of bullet points: • ‘No single unit may contain more than half (50%) of the total number of models in the army.’
+7 M Q: Players have choices to make throughout the game. If both players have the same choice to make at the same time, who chooses first? A: The active player always chooses first. Sometimes this will be advantageous, sometimes not, but choosing first is the active player’s prerogative.
+7 M Q: Can models choose not to make Armour, Ward or Regeneration saves if it has them? A: No. If a model can attempt to make a save, it must.
+7 B Q: Does a unit count as being obscured when some of the models within it are behind others? A: No. A unit cannot be obscured from the enemy by itself. What’s more, models within a unit do not obscure the enemy from other models within the same unit. They either completely block line of sight, or present no obstruction.
+8 M Q: Do magic missiles that require the caster to draw a line from their base require a target? A: No. As stated in the spell’s description, simply draw a line from the caster’s base. Any model the line hits is hit by the spell. Q: If a Wizard has joined a unit, can they cast spells from any rank, or must they be in the front rank? A: Unless they have a special rule that states otherwise, a Wizard must be in the front rank (or the first fighting rank) of their unit to cast spells. Like all characters, Wizards bring no benefit to their unit by skulking in the rear ranks. Q: If a Wizard has a special rule that applies when they attack an enemy, such as Killing Blow or Armour Bane, is that special rule applied to any spells they may cast? A: Absolutely not.
+8 B Q: Does a Wizard that has joined a unit need to be in base contact with an enemy model to cast an Assailment spell, or do they only need to be within the fighting rank? A: They do not need to be in base contact, but they must be in the first fighting rank.
+9 M Q: When a unit redresses the ranks, must the width of its front rank be increased or decreased as equally as possible on either side? A: Yes. The exception to this is when the width of the front rank is increased or decreased by an odd number of models. In such cases, one side of the unit will gain or lose one more model than the other side.
+9 M Q: When a unit wheels, do you have to measure the curvature of its movement? A: No, simply measure the unit’s movement in a straight line from the end of the front rank furthest from the corner around which the unit pivots.
+10 M Q: Whilst running down the foe, is a charging unit considered to be pursuing a fleeing enemy for the purposes of crossing the edge of the battlefield, etc.? A: Yes, a unit that runs down the foe is very much pursuing a fleeing enemy whilst doing so.
+10 B Q: Some chariots are equipped with large scale missile weapons such as bolt throwers. Who shoots such weapons; the crew, the beasts that draw the chariot, the chariot itself, or a character mounted upon the chariot? A: Missile weapons mounted on chariots (or howdahs) are shot by the crew, using their Ballistic Skill.
+10 M Q: A unit cannot Stand &amp; Shoot if the distance between it and the charging unit is less than the Movement characteristic of the charging unit. But if a unit is charged by two (or more) enemy units and only one is too close, can it Stand &amp; Shoot at the other? A: No. If any of the charging units are too close to the charged unit for it to make a Stand &amp; Shoot charge reaction, it cannot Stand &amp; Shoot.
+10 M Q: When are line of sight and cover determined for a unit that declares a Stand &amp; Shoot charge reaction? A: When the charge reaction is declared.
+11 M Q: If a unit with the Press of Battle rule has not yet fought, models from the end of the first fighting rank will ‘close in’ as described on page 150, into base contact with the enemy. But can models from the second fighting rank ‘step forward’ into base contact and fight immediately? A: Yes. As stated on page 150, models cannot fight during a phase in which they stepped forward into a fighting rank. However, models already in a fighting rank can step forward and close in as described, maximising their number of Attacks. Q: A pursuing unit must move directly towards the fleeing enemy, but must it move forwards whilst doing so, or can it move sideways? A: As stated on page 123, units must move forwards unless performing a manoeuvre (or when Giving Ground). This includes whilst pursuing. Q: Does Press of Battle apply to a unit’s flank and rear arcs, or just to its front arc? A: If a unit has and is able to use the Press of Battle rule, it can do so regardless of which of its arcs the enemy is engaged with. Q: If a unit has to pivot before fleeing from an enemy it is engaged in combat with, must it make Peril tests? A: No. As stated on page 125, units ignore other units whilst pivoting.
+11 M Q: If two units are engaged across a low linear obstacle, are they limited to making just a single attack because they aren’t in base contact? A: No. Whilst a charging unit will become disordered, and whilst Impact Hits and Stomp Attacks cannot be made due to the presence of the obstacle (as stated above), units are otherwise able to fight normally across a low linear obstacle, as if they were in base contact.
+12 M Q: Does placing a unit of Ambushers into reserve count as deploying a unit? A: No.
+12 M Q: When are Ambushers placed into reserve and when is this declared? A: If your army includes any Ambushers that you wish to hold in reserve, set those units aside before deployment begins, making it clear to your opponent that they are Ambushers and will be held in reserve, rather than be deployed with the rest of your army.
+12 M Q: If a character is within one fighting rank they cannot move through the ranks to join another. Might this prevent them from accepting a challenge? A: No. If a character is eligible to accept a challenge they can do so wherever they are in a unit and will move through the ranks into base contact with their opponent. However, if it is awkward to move a model, it is quite acceptable for the players to agree it has moved and fight the challenge as if the combatants were in base contact, thus avoiding too much disruption.
+13 M Q: Can a Drilled unit redress the ranks before making a Counter Charge charge reaction? A: Yes.
+13 B Q: Can an Evasive unit use that special rule whilst engaged in combat or whilst fleeing? A: No.
+13 M Q: If a model has Killing Blow or Monster Slayer, does a roll To Wound of a natural 6 cause an enemy to lose all of its remaining Wounds even if that enemy would normally be too tough to wound? A: No. If a model cannot wound an enemy, it cannot kill it.
+14 M Q: If a unit of Scouts is deployed completely within my deployment zone, can they be deployed within 12&quot; of the enemy, and can they charge in the first turn? A: No. Regardless of where they are deployed, a unit deployed as Scouts must abide by the rules for deploying as Scouts.
+14 M Q: If a Stubborn character joins a unit that is not Stubborn and that unit loses its first combat of the game, does the character remain Stubborn until they have an opportunity to make use of the rule later on? A: No. Stubborn is used the first time a unit loses combat. If a character is unable to use the rule due to being part of a unit that is not Stubborn, the opportunity is lost.
+14 M Q: Does a unit with Move through Cover discard the highest dice when making a charge roll if charging through terrain? A: No.
+14 M Q: Can a model make more Regeneration saves than it has Wounds remaining on its profile? A: No. When a model makes Regeneration saves, it makes one save for each Wound lost.
+15 B Q: Do Skirmishers have flank or rear arcs whilst engaged in combat? A: Whilst Skirmishers do form up when engaged in combat, they are not considered to have flank or rear arcs for the purposes of calculating combat result points.
+15 M Q: When a unit of Skirmishers becomes engaged in combat and forms up, must any command group models it contains be placed in the fighting rank? A: Yes.
+16 M Q: A fighting rank cannot contain more characters than it does rank and file models. In the case of a unit with the Press of Battle rule, does this include rank and file models in a second fighting rank? A: No. No single fighting rank can contain more characters than it does rank and file models. It doesn’t matter how many fighting ranks a unit might have.
+16 B Q: If a character is in any rank of a unit other than the front rank (or the first fighting rank, in the case of units engaged in combat), for any reason, do they confer any bonuses onto the unit? A: No, not unless they have a special rule stating otherwise. Characters must lead from the front or retire to the rear.
+16 M Q: Can my unit shoot at an enemy character that is within 3&quot; of an enemy unit if that unit is not itself an eligible target? A: No. If the requirements given on page 206 are met, the character cannot be targeted.
+17 M Q: Can a character that has joined a unit be the target of a spell that would give them a special rule that prevents them from joining a unit (Ethereal, for example)? A: No. If casting a spell would cause a situation the rules specifically prohibit, the spell cannot be cast.
+17 M Q: Some characters have special abilities that require a Leadership test. If the character is slain, do these abilities cease to apply immediately, like a spell? A: Yes.
+17 M Q: When shooting a cannon, a line of sight is required to the target point, but what about the strike point? A: A cannon does not require a line of sight to the strike point. However, if anything that would stop a cannonball from bouncing (see 5. Crunch, on page 227) lies between the target point and the strike point, the cannonball will hit it and stop. In other words, you cannot use a high result on the Artillery dice to ‘glitch’ a cannonball through an impregnable obstacle.
+18 B Q: Can a cannon that is on a hill target a point on the ground if woods, a building or a hill lies between it and that point? A: No, a cannon cannot shoot over such obstacles, even if it is on a hill. However, a stone thrower can if it chooses to fire indirectly.
+18 M Q: When does a detachment determine which arc of an enemy unit it will charge into when making a supporting charge? A: When it is moved, at the end of the Charge Moves sub-phase.
+18 B Q: To defend a low linear obstacle, a unit must move its front rank into base contact with it. Are Skirmishers able to do this, or does their lack of ranks prevent it? A: Skirmishers can defend a low linear obstacle. To do so, simply move as many Skirmishers as possible into base contact with one side of the feature.
+19 M Q: Can a character replace the armour with which they come equipped with a lighter, magical armour in order to bypass restrictions imposed on other upgrades? A: A character can replace one type of armour with another. However, for the purposes of any available upgrades that are restricted based on the type of armour worn, the character is still considered to be wearing the armour they come equipped with.
+19 M Q: For the purposes of other upgrades, what types of armour are the Armour of Silvered Steel and the Armour of Meteoric Iron? A: If a suit of magic armour gives an armour value of 6+, it should be considered light armour. If it gives an armour value of 5+, it should be considered heavy armour, and if it gives an armour value of 4+ or better, it should be considered full plate armour. Q: Does a weapon’s AP reduce the armour value of the Armour of Meteoric Iron? A: No.
+19 M Q: Whilst Drain Magic is in play, does it increase the Casting Value of Bound spells? A: Yes.
+20 B Note, however, that 1+ is not a restriction, it’s a minimum requirement.
+20 M Q: When using Domination as a secondary objective, do you get the Victory Points for having more than double the enemy’s Unit Strength in a table quarter if there are no enemy models in that quarter? A: No. To be more than double the enemy’s Unit Strength, the enemy has to have some models in the quarter. If they have none and you do, you gain the VP bonus for that achievement instead.
+
+## [FAQ-FOF-1.5.3] Forces of Fantasy FAQ & Errata 1.5.3, 7-jul-2026 — https://assets.warhammer-community.com/eng_07-07_whtow_forces_of_fantasy_faq-idctrtry3f-yyudmj4v8d.pdf
+1 M 1.5.3
+1 M Page 28
+1 M Gyrocopters: Add Dispersed Formation to the list of special rules: ‘Units that fly high above the battlefield adopt dispersed formations to prevent calamity.
+1 M To maintain Skirmish formation, every model in this unit must be within 3&quot; of another model belonging to the same unit, rather than the usual 1&quot;. However, unlike most Skirmishers, models with this special rule do not have a 360° vision arc; they instead have a 90° vision arc, corresponding to their front arc.’
+1 M Page 31
+1 M Cannon: Change the points to ‘95’.
+1 M Organ Guns: Change the points to ‘115’.
+1 M Flame Cannon: Change the points to ‘120’.
+1 M Page 26 Miners: Reduce the cost of blasting charges to ‘+1 point per model’. Page 27 Slayers: Add ‘Furious Charge’ to the Troll Slayers and Giant Slayers lists of special rules.
+2 M Page 73
+2 M Helstorm Rocket Batteries: Change the weapon’s Strength characteristic to ‘4’ and its Armour Piercing characteristic to ‘-2’.
+2 M Page 56 Pegasus: Add the following note after the list of special rules: ‘Note that, unlike most Skirmishers, this model does not have a 360° vision arc; they instead have a 90° vision arc, corresponding to their front arc.’
+2 M Barded Pegasus: Add the following note after the list of special rules: ‘Note that, unlike most Skirmishers, this model does not have a 360° vision arc; they instead have a 90° vision arc, corresponding to their front arc.’
+2 M Page 59 Free Company Militia: Add ‘Furious Charge’ to the list of special rules.
+2 B Greatsword &amp; Count’s Champion: Change the Strength characteristics to ‘4’, then add ‘Furious Charge’ to the list of special rules.
+2 M Blessed Triptych: Change the rule as follows: ‘A unit that contains a Blessed Triptych gains the Stubborn special rule.’
+2 M Page 62 Pistoliers: Change the points to ‘15’. Page 64 Empire Knights: Change the points to ‘20’. Page 65 Inner Circle Knights: Change the points to ‘28’.
+3 M Page 125
+3 M Branchwraith: Change the Movement characteristics to ‘6’, then add ‘Armour Bane (1)’ and ‘Furious Charge’ to the list of special rules. Page 95
+3 M Knights Errant: Change the Unit Size to ‘3+’. Mounted Knights of the Realm: Change the Unit Size to ‘3+’.
+3 M Martial Prowess: Change the rule as follows: ‘During the first round of combat, a unit with this special rule gains a +1 modifier to its Weapon Skill characteristic. In addition, a unit with this special rule can make supporting attacks to its flank or rear, as well as to its front.’
+3 M Dispersed Formation: Change the rule as follows: ‘Units that fly high above the battlefield adopt dispersed formations to prevent calamity. Page 131 Wardancer &amp; Bladesinger: Change the Strength characteristic to ‘4’, then change the Wardancer Attacks characteristic to ‘2’ and the Bladesinger Attacks characteristic to ‘3’. To maintain Skirmish formation, every model in this unit must be within 3&quot; of another model belonging to the same unit, rather than the usual 1&quot;. However, unlike most Skirmishers, models with this special rule do not have a 360° vision arc; they instead have a 90° vision arc, corresponding to their front arc.’
+3 B Dryad &amp; Nymph: Change the Movement characteristics to ‘6’, then add ‘Armour Bane (1)’ and ‘Furious Charge’ to the list of special rules.
+3 M Tree Kin &amp; Elder: Change the Toughness characteristic to ‘6’.
+3 B Sisters of the Thorn: Change the Points to ‘22’, then change the Unit Size to ‘4+’.
+3 B Wild Riders: Change the Points to ‘26’, then change the Unit Size to ‘4+’.
+4 M Warhawk Riders: Change the points to ‘41’.
+4 M Page 137
+4 M Page 161 Page 44 Elven Spearmen: Change the points to ‘8’. Scout Gyrocopters: Replace the Extended Formation special rule with Dispersed Formation: ‘Units that fly high above the battlefield adopt dispersed formations to prevent calamity. Elven Archers: Change the points to ‘9’. Page 162 Sea Guard: Change the points to ‘10’. To maintain Skirmish formation, every model in this unit must be within 3&quot; of another model belonging to the same unit, rather than the usual 1&quot;. However, unlike most Skirmishers, models with this special rule do not have a 360° vision arc; they instead have a 90° vision arc, corresponding to their front arc.’
+4 M Page 169 Silver Helms: Change the Unit Size to ‘4+’.
+4 M Page 170 Dragon Princes: Change the Unit Size to ‘3+’.
+4 M Page 178
+4 M Eagle-claw Bolt Thrower: Change the points to ‘70’. Page 29
+4 M Veteran Outriders: Change the rule as follows:
+4 M ‘0-1 unit of Outriders in a City-state of Nuln army may be designated ‘Veteran Outriders’. Missile weapons wielded by Veteran Outriders are not subject to the Ponderous special rule.’ Page 183
+4 M Seed of Rebirth: Delete the asterisk (*).
+4 M Page 185
+4 M Martial Prowess: Change the rule as follows: ‘During the first round of combat, a unit with this special rule gains a +1 modifier to its Weapon Skill characteristic. In addition, a unit with this special rule can make supporting attacks to its flank or rear, as well as to its front.’
+4 M Page 40 Imperial Ogres: Change the points to ‘29’.
+5 B Orion: Change the Toughness characteristic to ‘6’ and the points to ‘405’, then delete ‘Fear’ from the list of special rules.
+5 M Page 48 Squintsoffen’s Marvellous Magnifier: Delete the asterisk (*).
+5 M Page 36
+5 M Aura of the Fay: Change the note at the end of the rule as follows: ‘Note that the enemy player only wins Victory Points for destroying the Green Knight the first time he loses his last Wound and is removed from play.’
+5 B Guardian Of The Sacred Sites: Change the second paragraph of the rule as follows: ‘During the Compulsory Moves sub-phase of the turn in which he was awakened, the Green Knight may be placed completely within any ‘natural’ terrain feature, anywhere on the battlefield. For the purposes of this rule, a ‘natural’ terrain feature includes any woods, or any difficult or dangerous terrain (as described on page 269 of the Warhammer: the Old World rulebook). It does not include magical vortexes, open ground or hills, or any constructions, such as walls or buildings. Before the game starts, the players should agree upon which terrain features are natural and which are not.’
+5 B Warriors of the Wilderness: Change the first sentence of the rule as follows: ‘Once players have finished placing terrain, a Chracian Warhost player may place one additional area of difficult terrain measuring no less than 3&quot; at its narrowest and no more than 9&quot; at its widest point.’
+5 M Page 42
+5 M Lion Guard: Change the points to ‘17’.
+5 M Page 45
+5 M Merwyrms: Change the points to ‘200’.
+6 M Q: How does Master Rune of Adamant work on an Anvil of Doom? A: It increases the Toughness of the crew, but not of the anvil itself.
+6 M Q: Is an ‘Entrenched’ unit protected on all four sides, or just its front? A: Just its front, as stated on page 270 of the Warhammer: the Old World rulebook.
+6 B Q: When a model hits an enemy unit using the Deathblow special rule, does that hit benefit from that model’s special rules? A: Yes.
+6 B Q: When a Goblin Hewer shoots using the Whirling Death special rule, does it add a D3 modifier to the number of shots rolled for each rank or file, or just a single D3 modifier? A: Roll an Artillery dice, plus an extra D3 per rank or file of the unit, depending upon which arc the weapon is shooting into.
+6 M Q: Can a Steam Tank fire both its steam cannon and steam gun during the same Shooting phase? A: Yes.
+7 M Q: Does a unit that includes a Grail Monk with a Blessed Triptych lose Stubborn if the Grail Monk is killed before the rule can be used? A: No. As per the errata, a unit that includes a Blessed Triptych becomes Stubborn, regardless of whether or not the model that purchased that upgrade has been killed or not.
+7 M Q: Does a unit of Battle Pilgrims that includes a Grail Reliquae benefit from Blessings of the Lady, or just the Grail Reliquae itself ? A: If the unit includes a Grail Reliquae, the entire unit gains Blessings of the Lady.
+8 B Wood Elf Realms
+8 M Q: Must a unit be in a Phalanx in order to not become Disrupted when charged by a unit with First Charge? A: Yes. Units do not gain the benefit of being in a particular formation if they are not in that formation.
+8 B Q: Does the Waystalker’s Hawk-eyed Archer rule apply to magic items that allow the bearer to cast a Magic Missile? A: No, it applies only to the Waystalker’s Asrai longbow, or to ranged magic weapons.
+
+## [FAQ-RH-1.5.3] Ravening Hordes FAQ & Errata 1.5.3, 7-jul-2026 — https://assets.warhammer-community.com/eng_07-07_whtow_ravening_hordes_faq-gnovl32nnu-vqyzrqk2p1.pdf
+1 M 1.5.3
+1 M Page 22 Orc Mobs: Add ‘Furious Charge’ to the list of special rules. Common Trolls: Change the Leadership to ‘6’ and the points to ‘39’. Page 23 Goblin &amp; Boss: Change the Initiative characteristics to ‘3’. River Trolls: Change the Leadership to ‘6’ and the points to ‘47’.
+1 M Stone Trolls: Change the Leadership to ‘7’ and the points to ‘43’.
+1 M Page 38
+1 M Giants: Change the Toughness characteristic to ‘7’.
+1 M Death of a Fanatic: Change the rule as follows: ‘Enemy units cannot charge a Fanatic, or otherwise attempt to engage a Fanatic in combat. However, a Fanatic can be targeted by enemy shooting as if it were a lone character. If a Fanatic finds itself lying fully or partially underneath a template, it risks being hit as normal. Should a Fanatic move into another Fanatic, they become entangled in one another’s chains and both are removed as casualties. If any natural double is rolled for a Fanatic’s movement, or if it moves into contact with any difficult, dangerous or impassable terrain, or any type of linear obstacle, it comes to a terminal stop, and is removed as a casualty. Finally, if a concealing unit is destroyed or flees the battlefield before its Fanatics have been released, they are also removed as casualties.’ Page 43 Trollhide Trousers: Delete the asterisk (*).
+2 B Chaos Dragon: Change the Base Size as follows: • ‘Base Size: 100 x 150 mm’
+2 B Add ‘Impetuous’ to the list of special rules.
+2 M Page 57 Page 75 Daemon Prince: Change the Wounds characteristic to ‘5’ and the Troop Type to ‘Monstrous creature (character)’, then add ‘Stomp Attacks (D3+1)’ to the list of special rules. Chimera: Change the Wounds characteristic to ‘5’ and the points to ‘170’, then replace the ‘Stomp Attacks (1) special rule with ‘Stomp Attacks (D3)’.
+2 M Daemonic Mount: Add ‘barding’ to the equipment and ‘Counter Charge’ to the list of special rules.
+2 M Page 60 Chaos Warriors: Add ‘Chaos Armour (6+)’ and ‘Furious Charge’ to the list of special rules. Page 61
+2 M Chosen Chaos Warriors: Add ‘Furious Charge’ to the list of special rules.
+2 M Page 64 Chaos Ogres: Change the points to ‘31’.
+2 B Chaos Trolls: Change the Leadership to ‘6’ and the points to ‘39’, then change the option to ‘take one of the following’ as follows: ‘Any model in the unit may take one of the following:’
+2 M Page 96 Bestigor Herds: Add ‘Furious Charge’ to the list of special rules. Page 97
+2 M Gor Herds: Add ‘Furious Charge’ to the list of special rules.
+2 B Chaos Knights: Add ‘Chaos Armour (6+)’ and ‘Counter Charge’ to the list of special rules.
+2 M Page 68
+2 M Chosen Chaos Knights: Change the Unit Size to ‘3+’.
+2 B Dragon Ogres: Change the Points to ‘59’ and the unit size to ‘2-9’.
+3 M Page 105
+3 M Jabberslythe: Change the Weapon Skill characteristic to ‘5’ and the points to ‘185’.
+3 M Page 106 Cockatrice: Change the points to ‘155’.
+3 M Page 107
+3 M Cygor: Change the Toughness characteristic to ‘6’ and the points to ‘205’. Chaos Giant: Change the Toughness characteristic to ‘7’. Icon of Rakaph: Change the rule as follows: ‘Unless it made a charge move, a unit carrying the Icon of Rakaph may perform a single free reform after moving during the Remaining Moves sub-phase.’ Page 110
+3 M Ghorgon: Change the Toughness characteristic to ‘7’.
+3 M Page 108
+3 M Page 114 Hagtree Fetish: Change the rule as follows: ‘Whenever the bearer of the Hagtree Fetish successfully casts a Magic Missile, they may re-roll any rolls To Wound of a natural 1.’ Page 38
+3 M Troll Hag: Change the Weapon Skill characteristic to ‘3’.
+3 B Viletide: Change the spell’s Casting Value to ‘9+’ and change its effect as follows:
+3 M Page 42
+3 B ‘The target enemy unit suffers 5D6 Strength 1 hits, each with an AP of -2.’
+3 M Bonegrinder Giants: Change the Toughness characteristic to ‘7’. Page 135
+3 M Ushabti: Change the Ballistic Skill characteristic to ‘2’. Page 137 Skeleton Horsemen: Change the Unit Size to ‘4+’. Page 140 Sepulchral Stalkers: Change the points to ‘49’.
+4 M Arcane Journal – The War Of Settra’s Fury Errata Page 30 Barded Skeletal Steed: Add ‘Counter Charge’ to the list of special rules. Page 38 Page 33 Warped Gors: Add ‘Furious Charge’ to the list of special rules. Scroll of Summoning: Change the spell’s effect as follows: ‘The target friendly unit regains D3 lost Wounds and, until your next Start of Turn sub-phase, improves its Regeneration value by 1.’ Page 40 Primal Warherds: Add ‘Furious Charge (Gors only)’ to the list of special rules. Page 41 Preyton: Change the Wounds characteristic to ‘5’.
+6 M Arcane Journal – The Razing Of Westerland Q: If a single character or unit takes two or more of the same Chaotic Trait, are its effects cumulative? A: No.
+7 M Q: When raising dead, can they be raised within an inch of an enemy model? A: Unless the unit is engaged in combat, no.
+7 M Q: Can a Royal Herald take hits on behalf of a Monarch that is engaged in a challenge? A: No. Q: Are the effects of ‘Eternal Taskmaster’ cumulative? A: No.
+7 B Q: Can a Casket of Souls move at the end of the Shooting phase of its turn using the Reserve Move special rule (should it have it)? A: No.
+
+## [FAQ-CT-1.5.2] Armies of Grand Cathay FAQ & Errata 1.5.2, 18-mar-2026 — https://assets.warhammer-community.com/eng_18-03_warhammer_the_old_world_faq_and_errata_armies_of_grand_cathay-6quu5ow3zn-ifffabcydt.pdf
+1 M 1.5.2
+1 M Page 27
+1 M Supreme Matriarch of Nan-Gau: Change the second sentence of the rule as follows: ‘In addition, 0-1 unit of Jade Warriors or 0-1 unit of Jade Lancers in her army may be upgraded to Celestial Dragon Guard for +2 points per model.’
+1 M Magistrates of Grand Cathay Options: Change the option that reads ‘May be mounted on a Sky Lantern’ as follows: • ‘A Lord Magistrate may be mounted on a Sky Lantern.............................................................see page 34’
+1 M Page 31
+2 M Page 45 The Elemental Winds: Change the first list of bullet points as follows: • ‘On a roll of 1-2, the Winds grow still and nothing happens. • On a roll of 3-4, the Winds of Yang blow strongest. • On a roll of 5-6, the Winds of Yin blow strongest.’
+4 M Updated Grand Army Composition List F irst published in Arcane Journal – the Breaching of the Great Bastion, this page updates the Grand Army composition list for Grand Cathay, found in Arcane Journal – Armies of Grand Cathay. This is the new, default army composition list for this faction. Using this army composition list to write your muster list will give you the widest variety of units to choose from and create a broad and balanced force. This updated Grand Army composition list is intended for use alongside the ‘Forming Units’ and ‘Warhammer Armies’ sections of the Warhammer: the Old World rulebook. This page gives you all of the information you need to include these new models in your army, turning your collection into a force ready for battle. Grand Army Composition List Characters Mercenaries Up to 50% of your army’s points value may be spent on: Up to 20% of your army’s points value may be spent on mercenaries. • 0-1 Cathayan Dragon per 1,000 points • 0-1 Shugengan Lord, Gate Master, Lord Magistrate or Supreme Astromancer per 1,000 points • Shugengan, Gate Keepers, Strategists and Astromancers Allies Up to 25% of your army’s points value may be spent on a single allied contingent drawn from one of the following Grand Army composition lists: Core At least 25% of your army’s points value must be spent on: • Any Armies of Grand Cathay Army of Infamy composition list • One of the following Grand Army composition lists: - Dwarfen Mountain Holds - Empire of Man - Kingdom of Bretonnia (Uneasy) - Wood Elf Realms (Uneasy) - High Elf Realms (Uneasy) • Jade Warriors and Peasant Levy • If your General is a Gate Master or Gate Keeper, 0-1 unit of Jade Lancers may be taken as a Core choice Special Up to 50% of your army’s points value may be spent on: • Jade Lancers, Crane Gunner Teams and Iron Hail Gunners • 0-2 war machines chosen from the following list per 1,000 points: - Fire Rain Rocket Batteries - Cathayan Grand Cannon • If your General is a Shugengan Lord or Shugengan, 0-1 Cathayan Sentinel may be taken as a Special choice • If your General is a Lord Magistrate or Strategist, 0-1 Sky Lantern may be taken as a Special choice Battle Standard Bearer A single Gate Keeper in your army may be upgraded to be your Battle Standard Bearer for +25 points. In addition to their usual allowance of points to spend on magic items, a Battle Standard Bearer can purchase a single magic standard with no points limit. Cathayan Allies In addition to the Allies listed in Forces of Fantasy, armies made using the Dwarfen Mountain Holds, Empire of Man or Kingdom of Bretonnia Grand Army composition lists may include an Allied Contingent drawn from the Grand Cathay Grand Army composition list. Rare Up to 25% of your army’s points value may be spent on: • Sky Lanterns and Cathayan Sentinels Armies made using the Wood Elf Realms or High Elf Realms Grand Army composition lists may include an Allied Contingent drawn from the Grand Cathay Grand Army composition list as ‘Uneasy’ allies.
+
+## [SEIZE-TOWER] Seize the Tower (anniversary scenario, feb-2025) — https://assets.warhammer-community.com/eng_tow_seize_the_tower_anniversary_scenario_feb25-wzoisw1jzg-kp9mlw8kwu.pdf
+(mapa leído visualmente: mesa 44x30, torre en el centro 22,15; ver rules/recuento/i_veredictos.tsv)

@@ -1,7 +1,7 @@
 // Dibujo de la mesa en canvas (coordenadas del mundo en pulgadas).
 import { dims } from './geom.js';
 import { LOOKS as DLOOKS } from './dawn.js';
-import { D, alive, byId, rangedOf, shortName, labelName, unitTag, moveLimits } from './rules.js';
+import { D, alive, byId, rangedOf, shortName, labelName, unitTag, moveLimits, modelPts, charGeom } from './rules.js';
 import { FACTIONS, FIG_ALIAS, SPELLS, UNITS } from './data.js';
 const CAST_COL = { missile: '#ff7ad9', hex: '#9b6bff', assail: '#ff9b4a', vortex: '#5ac8ff', enchant: '#7be38a', conveyance: '#ffd75a' }; // color del proyectil de magia según el tipo de hechizo
 const fxCol = (e) => (e.k === 'cast' ? CAST_COL[SPELLS[e.spell]?.type] || '#c79bff' : '#ff8a5a');
@@ -12,10 +12,9 @@ import { XMODELS } from './hdmap.js';
 export let TW = 72, TH = 48;
 // Tamaño de mesa de la partida en curso (normal 72"x48" o reducida)
 export function syncTable(s) { const w = (s && s.tw) || 72, h = (s && s.th) || 48; if (w === TW && h === TH) return; TW = w; TH = h; C0.x = w / 2; C0.y = h / 2; }
-export const view = { k: 0, scale: 10, px: 0, py: 0, w: 0, h: 0, dpr: 1, m3: (typeof window !== 'undefined' && window.__TOW_2D) ? 0 : 1, yaw: (typeof window !== 'undefined' && window.__TOW_2D) ? 0 : 0.42, pitch: (typeof window !== 'undefined' && window.__TOW_2D) ? 0.85 : 0.62 }; // v843s: la vista de juego es SIEMPRE 3D; window.__TOW_2D (solo pruebas internas) conserva el dibujo plano
+export const view = { k: 0, scale: 10, px: 0, py: 0, w: 0, h: 0, dpr: 1, yaw: 0.42, pitch: 0.62, noGL: false }; // la vista de juego es SIEMPRE 3D (v872: sin otra vista alternativa)
 const dcam = () => view.dcam || 110; // distancia de la cámara (menor = más perspectiva)
 const C0 = { x: 36, y: 24 };
-const cs = () => [Math.cos(view.k * Math.PI / 2), Math.sin(view.k * Math.PI / 2)];
 
 function fxIcons(u) {
   const m = { storm: '⛈', rust: '🔩', ramparts: '⛰', robe: '✨', mirage: '🌫', attract: '☠', badmoon: '☠' };
@@ -24,7 +23,7 @@ function fxIcons(u) {
   return [...out].slice(0, 3).join('');
 }
 function t3cam() {
-  const a = view.k * Math.PI / 2 + (view.m3 ? view.yaw : 0), th = view.pitch;
+  const a = view.k * Math.PI / 2 + view.yaw, th = view.pitch;
   return { c: Math.cos(a), s: Math.sin(a), sp: Math.sin(th), cp: Math.cos(th) };
 }
 // proyección 3D: punto del mundo (x,y) a altura z → pantalla; d = profundidad (mayor = más lejos)
@@ -45,25 +44,15 @@ function t3inv(p) {
   const k = dcam() / (dcam() - ry * cp), rx = X / k;
   return { x: c * rx + s * ry + C0.x, y: -s * rx + c * ry + C0.y };
 }
-export function w2s(p) {
-  if (view.m3) return t3p(p.x, p.y, 0);
-  const [c, s] = cs();
-  const x = p.x - C0.x, y = p.y - C0.y;
-  return { x: view.scale * (c * x - s * y) + view.w / 2 + view.px, y: view.scale * (s * x + c * y) + view.h / 2 + view.py };
-}
-export function s2w(p) {
-  if (view.m3) return t3inv(p);
-  const [c, s] = cs();
-  const x = (p.x - view.w / 2 - view.px) / view.scale, y = (p.y - view.h / 2 - view.py) / view.scale;
-  return { x: c * x + s * y + C0.x, y: -s * x + c * y + C0.y };
-}
+export function w2s(p) { return t3p(p.x, p.y, 0); }
+export function s2w(p) { return t3inv(p); }
 export function fit() {
   view.dcam = 110;
   const odd = view.k % 2 === 1;
   const tw = odd ? TH : TW, th = odd ? TW : TH;
   view.scale = Math.max(2, Math.min((view.w - 16) / tw, (view.h - 16) / th));
   view.px = 0; view.py = 0;
-  if (view.m3) {
+  {
     view.scale = Math.max(2, Math.min((view.w - 16) / (tw * 1.2), (view.h - 16) / (th * Math.sin(view.pitch) + 9)));
     view.py = 2.5 * view.scale;
     // móvil en vertical: la mesa entera deja las miniaturas diminutas; se acerca la cámara a tu lado del tablero (como al sentarse a la mesa en Tabletop)
@@ -84,7 +73,7 @@ export function fit() {
 }
 // v843s: lupa: encuadra la unidad ENTERA y DE FRENTE (la cámara se sitúa delante de ella según su orientación) con el zoom justo para que quepa en pantalla
 export function camUnit(pts, face, h = 2.6) {
-  if (!view.m3 || !view.w || !pts.length) return false;
+  if (!view.w || !pts.length) return false;
   const TAU = Math.PI * 2; let y = Math.PI / 2 - face - view.k * Math.PI / 2; y = ((y + Math.PI) % TAU + TAU) % TAU - Math.PI;
   view.yaw = y; view.pitch = 0.5; view.dcam = view.w < 760 ? 60 : 85;
   const cx = pts.reduce((t, p) => t + p[0], 0) / pts.length, cy = pts.reduce((t, p) => t + p[1], 0) / pts.length;
@@ -97,7 +86,7 @@ export function camUnit(pts, face, h = 2.6) {
 }
 // v843s: cámara de despliegue: encuadra la zona de despliegue de quien coloca, mirando desde su lado de la mesa (yaw 0 = su borde abajo; view.k lo fija orient())
 export function camZone(z) {
-  if (!view.m3 || !z || !view.w) return false;
+  if (!z || !view.w) return false;
   const pts = z.poly ? z.poly.map((p) => [p.x, p.y]) : [[z.x0, z.y0], [z.x1, z.y0], [z.x1, z.y1], [z.x0, z.y1]];
   view.yaw = 0; view.pitch = 0.62; view.close = false; fit();
   const narrow = view.w < 760, mT = 30, mB = narrow ? 54 : 10;
@@ -152,101 +141,6 @@ function rr(ctx, x, y, w, h, r) {
   ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
 }
 
-function drawTable(ctx, s, UI) {
-  const g = ctx.createLinearGradient(0, 0, 0, TH); g.addColorStop(0, '#34452a'); g.addColorStop(1, '#2a3a22');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, TW, TH);
-  ctx.strokeStyle = 'rgba(255,255,255,.045)'; ctx.lineWidth = 0.06;
-  ctx.beginPath();
-  for (let x = 6; x < TW; x += 6) { ctx.moveTo(x, 0); ctx.lineTo(x, TH); }
-  for (let y = 6; y < TH; y += 6) { ctx.moveTo(0, y); ctx.lineTo(TW, y); }
-  ctx.stroke();
-  // zonas de despliegue
-  const zone = (owner) => {
-    const c = col(s, owner), z = s.zones[owner];
-    ctx.fillStyle = c.color + (s.phase === 'deploy' ? '33' : '14'); ctx.strokeStyle = c.color + '99'; ctx.setLineDash([0.8, 0.8]); ctx.lineWidth = 0.1;
-    if (z.poly || z.excl) {
-      ctx.save(); ctx.beginPath();
-      if (z.poly) z.poly.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y))), ctx.closePath(); else ctx.rect(z.x0, z.y0, z.x1 - z.x0, z.y1 - z.y0);
-      if (z.excl) { ctx.moveTo(z.excl.x + z.excl.r, z.excl.y); ctx.arc(z.excl.x, z.excl.y, z.excl.r, 0, Math.PI * 2, true); }
-      ctx.fill('evenodd'); ctx.stroke(); ctx.restore();
-    } else { ctx.fillRect(z.x0, z.y0, z.x1 - z.x0, z.y1 - z.y0); ctx.strokeRect(z.x0, z.y0, z.x1 - z.x0, z.y1 - z.y0); }
-    ctx.setLineDash([]);
-  };
-  if (s.winter) { ctx.fillStyle = 'rgba(160,135,95,0.3)'; ctx.fillRect(0, TH / 2 - 3, TW, 6); }
-  zone(0); zone(1);
-  if (s.flankZ && s.phase === 'deploy') for (const o of [0, 1]) for (const z of Object.values(s.flankZ[o])) { const c = col(s, o); ctx.fillStyle = c.color + '22'; ctx.fillRect(z.x0, z.y0, z.x1 - z.x0, z.y1 - z.y0); ctx.strokeStyle = c.color + '99'; ctx.setLineDash([0.4, 0.6]); ctx.lineWidth = 0.1; ctx.strokeRect(z.x0, z.y0, z.x1 - z.x0, z.y1 - z.y0); ctx.setLineDash([]); }
-  for (const V of s.vortex || []) { ctx.strokeStyle = '#c79bff'; ctx.lineWidth = 0.2; ctx.fillStyle = 'rgba(199,155,255,.28)'; ctx.beginPath(); ctx.arc(V.x, V.y, 1.5, 0, 7); ctx.fill(); ctx.stroke(); }
-  for (const F of s.fanatics || []) { ctx.fillStyle = '#5a4b2a'; ctx.strokeStyle = '#d9c26a'; ctx.lineWidth = 0.15; ctx.beginPath(); ctx.arc(F.x, F.y, 0.5, 0, 7); ctx.fill(); ctx.stroke(); }
-  if (s.dust) { ctx.fillStyle = 'rgba(190,160,110,.45)'; ctx.strokeStyle = '#b8955a'; ctx.lineWidth = 0.15; ctx.beginPath(); ctx.arc(s.dust.x, s.dust.y, s.dust.r, 0, 7); ctx.fill(); ctx.stroke(); }
-  for (const L of s.locs || []) { ctx.strokeStyle = '#ffd76a'; ctx.lineWidth = 0.2; ctx.fillStyle = 'rgba(255,215,106,.18)'; ctx.beginPath(); ctx.arc(L.x, L.y, 1.6, 0, 7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(L.x, L.y, 0.4, 0, 7); ctx.fillStyle = '#ffd76a'; ctx.fill(); }
-  for (const b of s.bags || []) if (!b.dead) { ctx.save(); ctx.translate(b.x, b.y); ctx.fillStyle = col(s, b.owner).color; ctx.globalAlpha = 0.85; ctx.fillRect(-2, -1, 4, 2); ctx.globalAlpha = 1; ctx.strokeStyle = '#2a1a0a'; ctx.lineWidth = 0.15; ctx.strokeRect(-2, -1, 4, 2); ctx.fillStyle = '#2a1a0a'; ctx.beginPath(); ctx.arc(-1, 1.1, 0.4, 0, 7); ctx.arc(1, 1.1, 0.4, 0, 7); ctx.fill(); ctx.restore(); }
-  if (s.sec === 'dom') { ctx.strokeStyle = 'rgba(255,215,106,.4)'; ctx.setLineDash([1, 1]); ctx.lineWidth = 0.12; ctx.beginPath(); ctx.moveTo(TW / 2, 0); ctx.lineTo(TW / 2, TH); ctx.moveTo(0, TH / 2); ctx.lineTo(TW, TH / 2); ctx.stroke(); ctx.setLineDash([]); }
-  ctx.strokeStyle = '#cfa94a'; ctx.lineWidth = 0.22; ctx.strokeRect(0, 0, TW, TH);
-}
-
-function drawTerrain(ctx, t) {
-  if (t.kind === 'vortex') return;
-  if (t.kind === 'deco' && t.piece === 'road') { ctx.fillStyle = 'rgba(160,128,86,.45)'; ctx.fillRect(t.x - t.w / 2, t.y - t.h / 2, t.w, t.h); return; }
-  ctx.save(); ctx.translate(t.x, t.y); if (t.rot) ctx.rotate(t.rot);
-  if (t.kind === 'forest') {
-    ctx.fillStyle = 'rgba(20,46,22,.78)'; rr(ctx, -t.w / 2, -t.h / 2, t.w, t.h, 1.6); ctx.fill();
-    ctx.strokeStyle = 'rgba(120,180,90,.55)'; ctx.lineWidth = 0.12; ctx.setLineDash([0.5, 0.4]); ctx.stroke(); ctx.setLineDash([]);
-    const n = Math.round(t.w * t.h / 4.2);
-    for (let i = 0; i < n; i++) {
-      const x = (hash(i * 3 + t.x) - 0.5) * (t.w - 1.2), y = (hash(i * 7 + t.y) - 0.5) * (t.h - 1.2), r = 0.45 + hash(i) * 0.4;
-      ctx.fillStyle = `rgba(${40 + hash(i + 2) * 30 | 0},${96 + hash(i + 5) * 40 | 0},${40 + hash(i + 9) * 20 | 0},.95)`;
-      ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
-    }
-  } else if (t.look && DLOOKS[t.look]) {
-    const lk = DLOOKS[t.look]; ctx.fillStyle = lk[0]; rr(ctx, -t.w / 2, -t.h / 2, t.w, t.h, 0.6); ctx.fill();
-    ctx.strokeStyle = lk[1]; ctx.lineWidth = 0.12; ctx.setLineDash([0.5, 0.4]); ctx.stroke(); ctx.setLineDash([]);
-  } else if (t.kind === 'hill' || t.kind === 'swamp') {
-    const hl = t.kind === 'hill';
-    ctx.fillStyle = hl ? 'rgba(122,98,62,.85)' : 'rgba(48,86,84,.85)'; rr(ctx, -t.w / 2, -t.h / 2, t.w, t.h, 2); ctx.fill();
-    ctx.strokeStyle = hl ? 'rgba(200,170,110,.6)' : 'rgba(120,200,190,.55)'; ctx.lineWidth = 0.12; ctx.setLineDash([0.5, 0.4]); ctx.stroke(); ctx.setLineDash([]);
-    ctx.strokeStyle = hl ? 'rgba(60,45,25,.6)' : 'rgba(150,220,210,.45)'; ctx.lineWidth = 0.1;
-    for (let k = 1; k <= 3; k++) { ctx.beginPath(); if (hl) ctx.ellipse(0, 0, t.w / 2 - k * 0.7, t.h / 2 - k * 0.55, 0, 0, 7); else { ctx.moveTo(-t.w / 2 + 0.8, -t.h / 2 + k * 1.1); ctx.quadraticCurveTo(0, -t.h / 2 + k * 1.1 + 0.7, t.w / 2 - 0.8, -t.h / 2 + k * 1.1); } ctx.stroke(); }
-  } else {
-    ctx.fillStyle = '#6d6a60'; ctx.fillRect(-t.w / 2, -t.h / 2, t.w, t.h);
-    ctx.fillStyle = '#85816f'; ctx.fillRect(-t.w / 2 + .25, -t.h / 2 + .25, t.w - .5, t.h - .5);
-    ctx.strokeStyle = '#4b483f'; ctx.lineWidth = 0.1;
-    for (let x = -t.w / 2; x < t.w / 2; x += 1.2) { ctx.beginPath(); ctx.moveTo(x, -t.h / 2); ctx.lineTo(x, t.h / 2); ctx.stroke(); }
-    ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(-t.w / 2, t.h / 2 - .35, t.w, .35);
-  }
-  ctx.restore();
-}
-
-function unitRectPath(ctx, u) { const { w, d } = dims(u); ctx.rect(-d / 2, -w / 2, d, w); }
-
-function drawUnitBody(ctx, s, u, { alpha = 1, ghost = false, ok = true, bad = false } = {}) {
-  const f = col(s, u.owner), { w, d, ranks, files, sp: sp2 } = dims(u), data = D(u), spc = sp2 || 0;
-  ctx.save(); ctx.translate(u.x, u.y); ctx.rotate(u.face); ctx.globalAlpha = alpha;
-  // sombra
-  if (!ghost) { ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.fillRect(-d / 2 + .15, -w / 2 + .2, d, w); }
-  const base = ghost ? (ok ? '#6cbf5a' : '#c24a3f') : f.color;
-  ctx.fillStyle = ghost ? base + '55' : base + (u.fleeing ? '88' : 'cc');
-  ctx.beginPath(); unitRectPath(ctx, u); ctx.fill();
-  // modelos
-  const bw = u.baseW / 25.4, bd = u.baseD / 25.4, r = Math.min(bw, bd) * 0.38;
-  ctx.fillStyle = ghost ? 'rgba(255,255,255,.5)' : data.cat === 'cav' ? '#f2ead0' : data.cat === 'mach' ? '#d9c08a' : 'rgba(10,12,6,.55)';
-  let placed = 0;
-  for (let rk = 0; rk < ranks && placed < u.models; rk++) {
-    const inRank = Math.min(files, u.models - placed);
-    for (let i = 0; i < inRank; i++) {
-      const x = d / 2 - (rk + 0.5) * bd - rk * spc, y = (i - (inRank - 1) / 2) * (bw + spc);
-      if (data.cat === 'cav') { ctx.beginPath(); ctx.ellipse(x, y, bd * .36, bw * .3, 0, 0, 7); ctx.fill(); }
-      else if (data.cat === 'mach') { ctx.fillRect(x - bd * .3, y - bw * .3, bd * .6, bw * .6); }
-      else { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
-      placed++;
-    }
-  }
-  // borde y frente
-  ctx.lineWidth = 0.16; ctx.strokeStyle = ghost ? base : f.accent; ctx.beginPath(); unitRectPath(ctx, u); ctx.stroke();
-  ctx.lineWidth = 0.42; ctx.strokeStyle = ghost ? base : f.accent; ctx.beginPath(); ctx.moveTo(d / 2, -w / 2); ctx.lineTo(d / 2, w / 2); ctx.stroke();
-  // flecha
-  ctx.fillStyle = f.accent; ctx.beginPath(); ctx.moveTo(d / 2 + 0.9, 0); ctx.lineTo(d / 2 + 0.1, -0.55); ctx.lineTo(d / 2 + 0.1, 0.55); ctx.closePath(); ctx.globalAlpha = alpha * 0.9; ctx.fill();
-  ctx.restore();
-}
 
 // v843q (punto 5): etiquetas de papel «Atacante» / «Objetivo» (selección y resolución de disparo, hechizo, carga)
 function roleTag(ctx, x, y, txt, fill, fs) {
@@ -260,56 +154,10 @@ function atkInfo(UI) { // atacante y objetivos a resaltar: modo de selección o 
   if (UI.atkHi && UI.atkHi.atk != null) return { id: UI.atkHi.atk, role: UI.atkHi.role || 'Atacante', tg: UI.atkHi.tgt != null ? [UI.atkHi.tgt] : [], res: true, tgRole: UI.atkHi.tgRole };
   return null;
 }
-function drawRing(ctx, u, color, width = 0.28, pad = 0.5, dash = null) {
-  const { w, d } = dims(u);
-  ctx.save(); ctx.translate(u.x, u.y); ctx.rotate(u.face); ctx.lineWidth = width; ctx.strokeStyle = color;
-  if (dash) ctx.setLineDash(dash);
-  rr(ctx, -d / 2 - pad, -w / 2 - pad, d + pad * 2, w + pad * 2, 0.7); ctx.stroke(); ctx.restore();
-}
 
 // Puntos intermedios del recorrido del fantasma (giros de ala: la línea sigue el arco del pivote)
 const viaOf = (g, b) => { const v = (g && g.path) || []; return v.length && Math.hypot(v[v.length - 1].x - b.x, v[v.length - 1].y - b.y) < 0.02 ? v.slice(0, -1) : v; };
-function arrow(ctx, a, b, color, width = 0.28, dash = null, head = 1.1, via = []) {
-  ctx.save(); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width; if (dash) ctx.setLineDash(dash);
-  ctx.beginPath(); ctx.moveTo(a.x, a.y); for (const q of via) ctx.lineTo(q.x, q.y); ctx.lineTo(b.x, b.y); ctx.stroke(); ctx.setLineDash([]);
-  if (via.length) a = via[via.length - 1];
-  const ang = Math.atan2(b.y - a.y, b.x - a.x);
-  ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.lineTo(b.x - Math.cos(ang - .4) * head, b.y - Math.sin(ang - .4) * head); ctx.lineTo(b.x - Math.cos(ang + .4) * head, b.y - Math.sin(ang + .4) * head); ctx.closePath(); ctx.fill();
-  ctx.restore();
-}
 
-function drawRival(ctx, s, UI, t) {
-  if (!UI.showRival || !UI.rival) return;
-  const pulse = 0.55 + 0.25 * Math.sin(t / 350);
-  const amber = '#ffcf5a', rc = col(s, UI.rival.owner).color;
-  const touched = new Set();
-  UI.rival.events.forEach((e, idx) => {
-    const hot = UI.focusEv === idx;
-    const lw = hot ? 0.5 : 0.3;
-    if (e.k === 'move' || e.k === 'charge') {
-      const u = byId(s, e.id); if (!u) return;
-      touched.add(u.id);
-      ctx.save(); ctx.globalAlpha = 0.35; ctx.setLineDash([0.6, 0.5]);
-      ctx.translate(e.from.x, e.from.y); ctx.rotate(e.from.face ?? u.face); const { w, d } = dims(u);
-      ctx.strokeStyle = rc; ctx.lineWidth = 0.2; ctx.fillStyle = rc + '33'; ctx.beginPath(); ctx.rect(-d / 2, -w / 2, d, w); ctx.fill(); ctx.stroke(); ctx.restore();
-      arrow(ctx, e.from, e.to, e.k === 'charge' ? (e.ok ? '#ff6a5a' : '#ff9a8f') : amber, lw, e.k === 'charge' && !e.ok ? [0.5, 0.5] : null);
-    } else if (e.k === 'shoot' || (e.k === 'cast')) {
-      if (!e.from) return;
-      const c = fxCol(e);
-      arrow(ctx, e.from, e.to, c, lw, [0.7, 0.5]);
-      const tu = byId(s, e.target); if (tu) touched.add(tu.id);
-      ctx.fillStyle = c; ctx.globalAlpha = pulse; ctx.beginPath(); ctx.arc(e.to.x, e.to.y, 1.1, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
-    } else if (e.k === 'combat') {
-      ctx.strokeStyle = '#ff6a5a'; ctx.lineWidth = lw; ctx.globalAlpha = pulse + 0.2; ctx.beginPath(); ctx.arc(e.at.x, e.at.y, 2.4, 0, 7); ctx.stroke(); ctx.globalAlpha = 1;
-    } else if (e.k === 'flee') {
-      const u = byId(s, e.id); if (u && e.from) { arrow(ctx, e.from, { x: u.x, y: u.y }, '#9fb4ff', lw, [0.4, 0.4]); touched.add(u.id); }
-    } else if (e.k === 'destroy') {
-      ctx.strokeStyle = '#ff6a5a'; ctx.lineWidth = 0.45; const p = { x: e.x, y: e.y };
-      ctx.beginPath(); ctx.moveTo(p.x - 1.4, p.y - 1.4); ctx.lineTo(p.x + 1.4, p.y + 1.4); ctx.moveTo(p.x + 1.4, p.y - 1.4); ctx.lineTo(p.x - 1.4, p.y + 1.4); ctx.stroke();
-    }
-  });
-  for (const id of touched) { const u = byId(s, id); if (u && u.models > 0) drawRing(ctx, u, amber, 0.3, 0.45, [0.9, 0.5]); }
-}
 
 const hex3 = (h) => { const n = parseInt(h.slice(1, 7), 16); return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; };
 function t3gl(s, UI, t) {
@@ -335,7 +183,7 @@ function t3gl(s, UI, t) {
   for (const F of s.fanatics || []) addA('boxteam', F.x, F.y, 0.5, 0, 1, 1.0, 1, 0.35, 0.3, 0.2, 1, 2);
   for (const L of s.locs || []) addA('boxteam', L.x, L.y, 0.06, 0, 2.6, 0.25, 2.6, 0.85, 1, 0.84, 0.4, 2);
   for (const b of s.bags || []) if (!b.dead) { const c = hex3(col(s, b.owner).color); solid0.push(['boxteam', b.x, b.y, 0.05, 0, 2, 0.9, 4, 1, c[0], c[1], c[2], 2]); }
-  if (s.sec === 'dom') { addA('boxteam', TW / 2, TH / 2, 0.06, 0, TH, 0.02, 0.15, 0.5, 1, 0.84, 0.4, 2); addA('boxteam', TW / 2, TH / 2, 0.06, 0, 0.15, 0.02, TW, 0.5, 1, 0.84, 0.4, 2); }
+  if (/(^|\+)g?dom(\+|$)/.test(s.sec || '')) { addA('boxteam', TW / 2, TH / 2, 0.06, 0, TH, 0.02, 0.15, 0.5, 1, 0.84, 0.4, 2); addA('boxteam', TW / 2, TH / 2, 0.06, 0, 0.15, 0.02, TW, 0.5, 1, 0.84, 0.4, 2); }
   const solid = solid0;
   // escenografía real del mod (paquetes Unity): encaja el modelo en una caja alto x ancho (pulgadas)
   const scn = (id, x, y, hh, ww, yaw) => { const r = gl3.reg['m:s_' + id]; if (!r) return false; const k = Math.min(hh / Math.max(r.h, 1e-6), ww / Math.max(r.w, 1e-6)); solid.push(['m:s_' + id, x, y, 0.02, yaw, k, k, k, 1, 1, 1, 1, 0]); return true; };
@@ -411,15 +259,20 @@ function t3gl(s, UI, t) {
     const bw = u.baseW / 25.4, bd = u.baseD / 25.4, c = Math.cos(u.face), sn = Math.sin(u.face);
     if (u.garrison) continue; // dentro del edificio: sólo se ve su estandarte en el tejado
     const fid0 = glFig(data), rtype = u.mix > 0 ? UNITS[u.type].mixRear.type : null, dataR = rtype ? D({ ...u, view: 'rear' }) : null, fidR = dataR ? glFig(dataR) : null;
-    let placed = 0;
-    for (let rk = 0; rk < ranks && placed < u.models; rk++) {
-      const inRank = Math.min(files, u.models - placed);
-      for (let i = 0; i < inRank; i++) {
-        const lx = d / 2 - (rk + 0.5) * bd - rk * sp, ly = (i - (inRank - 1) / 2) * (bw + sp);
-        const x = u.x + c * lx - sn * ly, y = u.y + sn * lx + c * ly, j = hash(placed * 5 + u.id.length * 17 + u.x);
+    // v866a: las peanas se dibujan donde el motor las tiene (rejilla real con los huecos de los personajes); los personajes unidos, con su propia peana y figura
+    const stdI = (() => { const q = modelPts(u).filter((p) => p.rk === 0); return q.length ? Math.floor(q.length / 2) : -1; })();
+    const slots = []; { const pts = u.models <= 120 ? modelPts(u) : null;
+      if (pts && pts.length) pts.forEach((q, idx) => slots.push({ x: q.x, y: q.y, rk: q.rk ?? Math.floor(idx / Math.max(1, files)), i: q.fi ?? idx % Math.max(1, files), inRank: Math.min(files, u.models), idx, bwM: bw, bdM: bd, ch: null }));
+      else { let placed = 0; for (let rk = 0; rk < ranks && placed < u.models; rk++) { const inRank = Math.min(files, u.models - placed); for (let i = 0; i < inRank; i++) { const lx = d / 2 - (rk + 0.5) * bd - rk * sp, ly = (i - (inRank - 1) / 2) * (bw + sp); slots.push({ x: u.x + c * lx - sn * ly, y: u.y + sn * lx + c * ly, rk, i, inRank, idx: placed, bwM: bw, bdM: bd, ch: null }); placed++; } } }
+      const G = (u.joined || []).length && u.models <= 120 ? charGeom(u) : null;
+      if (G) for (const j of (u.joined || [])) { const g = j.models > 0 && G.get(j.id); if (g) slots.push({ x: g.x, y: g.y, rk: g.rank, i: g.file, inRank: 1, idx: 100000 + slots.length, bwM: j.baseW / 25.4, bdM: j.baseD / 25.4, ch: j }); }
+    }
+    for (const sl of slots) {
+      { const placed = sl.idx, rk = sl.rk, i = sl.i, inRank = sl.inRank, x = sl.x, y = sl.y, bw = sl.bwM, bd = sl.bdM, CH = sl.ch;
+        const j = hash(placed * 5 + u.id.length * 17 + u.x);
         solid.push(['base_sq', x, y, 0, u.face, bw * 0.98, 1, bd * 0.98, 1, tint[0], tint[1], tint[2], 1]);
         addA('shadow', x, y, 0.13, u.face, bw * 0.9, 1, bd * 0.9, 0.35, 0, 0, 0, 0);
-        const rearM = !!rtype && placed >= u.models - u.mix, ut = rearM ? rtype : u.type, data = rearM ? dataR : data0, fid = rearM ? fidR : fid0;
+        const rearM = !CH && !!rtype && placed >= u.models - u.mix, ut = CH ? CH.type : rearM ? rtype : u.type, data = CH ? D(CH) : rearM ? dataR : data0, fid = CH ? glFig(data) : rearM ? fidR : fid0;
         const k = (0.97 + j * 0.08) * 1.3 * (FIG_SCALE[ut] || 1);
         const XID = XMODELS[ut] ? ut : XMODELS[FIG_ALIAS[ut]] ? FIG_ALIAS[ut] : null;
         let RM = rmOf(ut) || (XMODELS[ut] ? xRealm(ut, data) : null);
@@ -439,12 +292,11 @@ function t3gl(s, UI, t) {
         putF(fid, x, y, 0.13, u.face + figYaw(ut, null) + (data.cat === 'mach' ? 0 : (j - 0.5) * 0.25), k, k, k, 1, tint[0], tint[1], tint[2], 1);
         if (eth) addA('shadow', x, y, 0.15, u.face, bw * 1.6, 1, bd * 1.6, 0.3, 0.3, 1, 0.4, 2); // halo verde
         // portaestandarte: bandera en el centro de la primera fila
-        if (rk === 0 && i === Math.floor(inRank / 2) && data.cat !== 'mach' && data.cat !== 'char' && u.startModels >= 8 && glHas(flagFor(u).slice(2))) {
+        if (!CH && placed === stdI && data.cat !== 'mach' && data.cat !== 'char' && u.startModels >= 8 && glHas(flagFor(u).slice(2))) {
           const emp = !/orc|gob|wolf|boar|night/.test(flagFor(u));
           const fk = Math.max(0.7, Math.min(1.8, figH / 1.15)); // v843h: el asta guarda la proporción con la figura (enanos/goblins no llevan un estandarte el doble de alto que ellos; ogros/caballería, uno acorde)
           solid.push([flagFor(u), x - sn * bw * 0.3, y + c * bw * 0.3, 0.13, u.face - Math.PI / 2, fk, 1.1 * fk, fk, 1, tint[0], tint[1], tint[2], emp ? 0 : 2]);
         }
-        placed++;
       }
     }
   }
@@ -499,7 +351,7 @@ export const YAWFIX = { x_dm_bloodcrushers: Math.PI / 2, x_br_elisse: Math.PI / 
 //   id -> [yaw, fuente, medida, nota]. yaw = giro (rad) que se aplica a la figura sobre u.face para que su frente (cabeza/jinete, bestias de tiro, boca del arma, cara del modelo)
 //   coincida con el frente de la peana/unidad (u.face: el eje que usan arcos frontal/flanco/retaguardia, carga y línea de visión; geom.sideOf, inFrontArc).
 //   fuente: 'M' medido en captura WebGL (shots/v843n, flecha de frente) · 'G' la misma malla ya medida en otra unidad (medida = id de la unidad medida) · 'C' convención (figura procedural construida mirando a +x,
-//   o malla sin rasgo de frente inequívoco: frente de diseño = frente de la peana). La unidad 2D (drawUnitBody) dibuja su frente en +x local de u.face por construcción.
+//   o malla sin rasgo de frente inequívoco: frente de diseño = frente de la peana). La peana de la unidad se orienta en +x local de u.face por construcción (t3box/t3rect).
 // <FRONT_TABLE>
 export const FRONT_TABLE = {
   empire_general: [0, 'M', 'empire_general', 'cara del modelo hacia el frente'],
@@ -691,6 +543,12 @@ export const FRONT_TABLE = {
   bm_ghorgon: [0, 'M', 'bm_ghorgon', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
   woc_lord: [0, 'M', 'woc_lord', 'cara del modelo hacia el frente'],
   woc_lord_steed: [0, 'M', 'woc_lord_steed', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
+  woc_exalted_steed: [0, 'G', 'woc_lord_steed', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
+  woc_aspiring_steed: [0, 'G', 'woc_lord_steed', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
+  woc_aspiring_steed_amb: [0, 'G', 'woc_lord_steed', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
+  bm_razorgors: [0, 'C', 'proc', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
+  woc_sorc_steed: [0, 'G', 'woc_lord_steed', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
+  woc_exsorc_steed: [0, 'G', 'woc_lord_steed', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
   woc_exalted: [3.1416, 'M', 'woc_exalted', 'Exaltado del Caos: con la flecha alejándose se ve el escudo y el rostro; con la flecha hacia la cámara se ven las espaldas -> giro 180°'],
   woc_aspiring: [0, 'M', 'woc_aspiring', 'cara del modelo hacia el frente'],
   woc_sorc_lord: [0, 'M', 'woc_sorc_lord', 'cara del modelo hacia el frente'],
@@ -1069,6 +927,14 @@ export const FRONT_TABLE = {
   ct_miaoying_h: [0, 'M', 'ct_miaoying_h', 'cara del modelo hacia el frente'],
   ct_jade: [0, 'M', 'ct_jade', 'cara del modelo hacia el frente'],
   ct_jade_spear: [0, 'M', 'ct_jade_spear', 'cara del modelo hacia el frente'],
+  ct_levy: [0, 'G', 'ct_jade_spear', 'cara del modelo hacia el frente'],
+  ct_levy_bow: [0, 'G', 'ct_jade', 'cara del modelo hacia el frente'],
+  ct_crane: [0, 'G', 'ct_jade_spear', 'cara del modelo hacia el frente'],
+  ct_ironhail: [0, 'G', 'ct_jade', 'cara del modelo hacia el frente'],
+  ct_astromancer: [0, 'G', 'ct_strategist', 'cara del modelo hacia el frente'],
+  ct_astromancer_horse: [0, 'G', 'ct_gatemaster_horse', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
+  ct_supreme: [0, 'G', 'ct_strategist', 'cara del modelo hacia el frente'],
+  ct_supreme_horse: [0, 'G', 'ct_gatemaster_horse', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
   ct_lancers: [0, 'M', 'ct_lancers', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
   ct_cannon: [0, 'M', 'ct_cannon', 'boca del arma/máquina hacia el frente'],
   ct_rockets: [0, 'M', 'ct_rockets', 'boca del arma/máquina hacia el frente'],
@@ -1160,6 +1026,23 @@ export const FRONT_TABLE = {
   dw_thunderers_em: [0, 'G', 'dw_thunderers', 'cara del modelo hacia el frente'],
   woc_chieftain: [0, 'G', 'woc_aspiring', 'cara del modelo hacia el frente'],
   woc_berserkers: [0, 'G', 'woc_marauders', 'cara del modelo hacia el frente'],
+  woc_cultists: [0, 'G', 'woc_marauders', 'cara del modelo hacia el frente'],
+  woc_magister: [0, 'G', 'woc_ex_sorc', 'cara del modelo hacia el frente'],
+  tk_king_steed: [0, 'G', 'vc_wightlord_steed', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
+  tk_king_barded: [0, 'G', 'vc_wightlord_steed', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
+  tk_prince_steed: [0, 'G', 'vc_wightlord_steed', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
+  tk_prince_barded: [0, 'G', 'vc_wightlord_steed', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
+  tk_herald_steed: [0, 'G', 'vc_wightlord_steed', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
+  tk_herald_barded: [0, 'G', 'vc_wightlord_steed', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
+  tk_hpriest_steed: [0, 'G', 'vc_wightlord_steed', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
+  tk_hpriest_barded: [0, 'G', 'vc_wightlord_steed', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
+  woc_champion_ruin_steed: [0, 'G', 'woc_lord_steed', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
+  woc_champion_ruin_daemon: [0, 'G', 'woc_aspiring_daemon', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
+  woc_champion_ruin_dragon: [0, 'G', 'woc_galrauch', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
+  woc_champion_ruin_chariot: [3.1416, 'G', 'woc_aspiring_cchariot', 'carro (Chosen): bestias a la izquierda -> giro 180°'],
+  bm_chieftain_ruin_tusk: [0, 'G', 'bm_beastlord_tusk', 'bestias de tiro delante, tripulación detrás'],
+  woc_champion_ruin: [0, 'G', 'woc_aspiring', 'cara del modelo hacia el frente'],
+  bm_chieftain_ruin: [3.1416, 'G', 'bm_wargor', 'Wargor: con la flecha alejándose se ve el pecho y el rostro cornudo; con la flecha hacia la cámara se ve la espalda -> giro 180°'],
   woc_chieftain_horse: [0, 'M', 'woc_chieftain_horse', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
   woc_huscarls: [0, 'G', 'woc_horsemen', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
   bm_centigors_sons: [0, 'G', 'bm_centigors', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
@@ -1178,6 +1061,9 @@ export const FRONT_TABLE = {
   tk_necroserpent: [0, 'C', 'convención', 'convención: serpiente: perfil ambiguo'],
   bm_primalhounds: [0, 'G', 'bm_hounds', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
   woc_hhandler: [0, 'M', 'woc_hhandler', 'cara del modelo hacia el frente'],
+  orc_bully: [0, 'G', 'orc_boyz', 'cara del modelo hacia el frente'],
+  ng_warboss_squig: [0, 'G', 'squig_hoppers', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
+  ng_bigboss_squig: [0, 'G', 'squig_hoppers', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
   bm_ravager: [0, 'G', 'bm_ungor', 'cara del modelo hacia el frente'],
   lm_skinkhandler: [0, 'M', 'lm_skinkhandler', 'cara del modelo hacia el frente'],
   we_beastkeeper: [0, 'C', 'proc', 'cara del modelo hacia el frente'],
@@ -1393,95 +1279,11 @@ function animate(s) {
 // Flank Attack: mientras cada bando decide en secreto su fuerza de flanqueo, el rival no ve sus unidades de flanco
 const hideFl = (s) => (s.hideFlank != null && s.alt && s.alt.phase === 'fsel' ? { ...s, units: s.units.filter((u) => !(u.flank && u.owner !== s.hideFlank)) } : s);
 export function draw(canvas, s00, UI, G) {
+  if (view.noGL) { const c0 = canvas.getContext('2d'); c0.setTransform(1, 0, 0, 1, 0, 0); c0.clearRect(0, 0, canvas.width, canvas.height); return; } // sin WebGL no se dibuja nada: solo el mensaje #glNote
   const s0 = hideFl(s00);
   syncTable(s0);
   const s = animate(s0);
-  if (view.m3) return t3draw(canvas, s, UI);
-  const ctx = canvas.getContext('2d'); const t = performance.now();
-  const [c, sn] = cs(); const sc = view.scale * view.dpr;
-  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.setTransform(sc * c, sc * sn, -sc * sn, sc * c,
-    view.dpr * (view.w / 2 + view.px) - sc * (c * C0.x - sn * C0.y), view.dpr * (view.h / 2 + view.py) - sc * (sn * C0.x + c * C0.y));
-  drawTable(ctx, s, UI);
-  for (const tr of s.terrain) drawTerrain(ctx, tr);
-  drawRival(ctx, s, UI, t);
-  const act = alive(s);
-  // alcance de movimiento / disparo
-  const sel = UI.sel ? byId(s, UI.sel) : null; let RING = null;
-  if (sel && sel.models > 0) {
-    if (UI.mode?.k === 'place' || (!UI.mode && UI.prev === 'move')) {
-      RING = { x: sel.x, y: sel.y, ...moveLimits(s, sel) }; // v843w: se dibuja DESPUÉS de las unidades y con el alcance real del motor
-    }
-    if ((UI.mode?.k === 'shoot' || (!UI.mode && UI.prev === 'shoot')) && rangedOf(sel)) {
-      const r = rangedOf(sel).range;
-      ctx.lineWidth = 0.14; ctx.strokeStyle = 'rgba(255,138,90,.7)'; ctx.setLineDash([0.6, 0.5]); ctx.beginPath(); ctx.arc(sel.x, sel.y, r, 0, 7); ctx.stroke();
-      ctx.strokeStyle = 'rgba(255,138,90,.35)'; ctx.beginPath(); ctx.arc(sel.x, sel.y, r / 2, 0, 7); ctx.stroke(); ctx.setLineDash([]);
-    }
-  }
-  for (const u of act) drawUnitBody(ctx, s, u);
-  if (RING) { // círculos completos (sin tramos tapados por unidades o terreno): trazo oscuro de apoyo + trazo de color; mover (blanco) y marchar (dorado) con los valores exactos de previewMove
-    const lw = Math.max(0.12, 1.6 / (view.scale || 10)); ctx.save(); ctx.setLineDash([]);
-    for (const [rad, col] of [[RING.move, 'rgba(255,255,255,.9)'], [RING.march, 'rgba(235,190,70,.95)']]) { if (!(rad > 0)) continue; ctx.lineWidth = lw * 2.2; ctx.strokeStyle = 'rgba(0,0,0,.45)'; ctx.beginPath(); ctx.arc(RING.x, RING.y, rad, 0, Math.PI * 2); ctx.stroke(); ctx.lineWidth = lw; ctx.strokeStyle = col; ctx.beginPath(); ctx.arc(RING.x, RING.y, rad, 0, Math.PI * 2); ctx.stroke(); }
-    ctx.restore(); RING = null; }
-  // anillos de estado
-  for (const u of act) {
-    if (u.fleeing) drawRing(ctx, u, '#9fb4ff', 0.2, 0.3, [0.3, 0.3]);
-    if (u.id === UI.sel) drawRing(ctx, u, '#fff3c4', 0.34, 0.5);
-    else if (UI.hover === u.id) drawRing(ctx, u, 'rgba(255,255,255,.5)', 0.2, 0.4);
-    if (UI.targets && UI.targets.includes(u.id)) drawRing(ctx, u, UI.mode.k === 'cast' && UI.mode.friend ? '#8be28b' : '#ff5a4a', 0.4 + 0.12 * Math.sin(t / 220), 0.6);
-    { const ai = atkInfo(UI); if (ai) { if (ai.id === u.id) { drawRing(ctx, u, '#ffb347', 0.5, 0.75); drawRing(ctx, u, '#fff6d6', 0.12, 1.05, [0.5, 0.4]); } else if (ai.res && ai.tg.includes(u.id)) drawRing(ctx, u, '#ff5a4a', 0.4 + 0.12 * Math.sin(t / 220), 0.6); } }
-    if (s.phase !== 'deploy' && s.phase !== 'over' && u.owner === s.active && UI.canActIds?.has(u.id) && u.id !== UI.sel && UI.hints) drawRing(ctx, u, 'rgba(207,169,74,.75)', 0.16, 0.35, [0.5, 0.4]);
-  }
-  // fantasma de movimiento
-  if (UI.aimMark && UI.mode?.k === 'shoot') { // punto de puntería del cañón
-    const p = w2s(UI.aimMark), q = Math.max(8, view.scale * 0.8);
-    ctx.save(); ctx.strokeStyle = '#ff5a3c'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(p.x, p.y, q, 0, 6.2832); ctx.moveTo(p.x - q * 1.4, p.y); ctx.lineTo(p.x + q * 1.4, p.y); ctx.moveTo(p.x, p.y - q * 1.4); ctx.lineTo(p.x, p.y + q * 1.4); ctx.stroke(); ctx.restore();
-  }
-  if (UI.mode?.k === 'place' && UI.ghost && sel) {
-    const gu = { ...sel, x: UI.ghost.x, y: UI.ghost.y, face: UI.ghost.face, files: UI.ghost.files ?? sel.files };
-    arrow(ctx, { x: sel.x, y: sel.y }, { x: gu.x, y: gu.y }, 'rgba(255,255,255,.55)', 0.14, [0.4, 0.4], 0.8, viaOf(UI.ghost, gu));
-    drawUnitBody(ctx, s, gu, { alpha: 0.9, ghost: true, ok: UI.ghostOk });
-  }
-  if (UI.chPrev) { // v843x: trayectoria de carga elegida (antes de confirmar): camino (giro + recta) y posición final
-    const cu = s.units.find((x) => x.id === UI.chPrev.uid);
-    if (cu) { const gu = { ...cu, x: UI.chPrev.to.x, y: UI.chPrev.to.y, face: UI.chPrev.to.face };
-      arrow(ctx, { x: cu.x, y: cu.y }, { x: gu.x, y: gu.y }, 'rgba(255,220,120,.9)', 0.2, [0.5, 0.35], 0.9, undefined);
-      drawUnitBody(ctx, s, gu, { alpha: 0.9, ghost: true, ok: true }); }
-  }
-  if (UI.mode?.k === 'deploy' && UI.ghost && sel) {
-    drawUnitBody(ctx, s, { ...sel, x: UI.ghost.x, y: UI.ghost.y, face: UI.ghost.face }, { alpha: 0.85, ghost: true, ok: UI.ghostOk });
-  }
-  // efectos
-  UI.fx = (UI.fx || []).filter((f) => t - f.t0 < f.ttl);
-  for (const f of UI.fx) {
-    const a = 1 - (t - f.t0) / f.ttl; ctx.globalAlpha = Math.max(0, a);
-    if (f.a && f.b) arrow(ctx, f.a, f.b, f.color, 0.4, null, 1.3);
-    if (f.at) { ctx.fillStyle = f.color; ctx.beginPath(); ctx.arc(f.at.x, f.at.y, 0.8 + (1 - a) * 2.2, 0, 7); ctx.fill(); }
-    ctx.globalAlpha = 1;
-  }
-  // etiquetas (espacio pantalla)
-  ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
-  const fs = Math.max(9.5, Math.min(13, view.scale * 0.95));
-  ctx.font = `700 ${fs}px "Alegreya Sans", system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  {
-    const selU = UI.sel != null ? byId(s, UI.sel) : null;
-    const lab = act.map((u) => { const { w, d } = dims(u), p = w2s({ x: u.x, y: u.y }); return { u, ax: p.x, ay: p.y, px: p.x, py: p.y - (Math.hypot(w, d) / 2 * view.scale + fs * 1.0), d: -p.y }; });
-    drawLabels(ctx, s, selU, lab, fs, view.scale >= 6.5);
-    ctx.font = `700 ${fs}px "Alegreya Sans", system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  }
-  floatTxt(ctx, UI, t, (p) => w2s(p));
-  // distancias a objetivos
-  if (sel && UI.targets) {
-    ctx.font = `700 ${fs}px "Alegreya Sans", sans-serif`;
-    for (const id of UI.targets) {
-      const tu = byId(s, id); if (!tu) continue; const dist = unitDist(sel, tu);
-      const p = w2s({ x: tu.x, y: tu.y }); ctx.fillStyle = 'rgba(194,74,63,.92)'; const txt = dist.toFixed(1) + '"'; const tw = ctx.measureText(txt).width + 8;
-      rr(ctx, p.x - tw / 2, p.y + fs * 0.9, tw, fs * 1.35, 5); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(txt, p.x, p.y + fs * 1.6);
-    }
-  }
-  { const ai = atkInfo(UI); if (ai) { const au = byId(s, ai.id); if (au && au.models > 0) { const { w, d } = dims(au), p = w2s({ x: au.x, y: au.y }); roleTag(ctx, p.x, p.y - (Math.hypot(w, d) / 2 * view.scale + fs * 2.9), ai.role, '#ffb347', fs); }
-    for (const id of ai.tg) { if (!ai.res && UI.mode?.k === 'shoot' && ai.tg.length > 3) break; const tu = byId(s, id); if (tu && tu.models > 0) { const { w, d } = dims(tu), p = w2s({ x: tu.x, y: tu.y }); roleTag(ctx, p.x, p.y - (Math.hypot(w, d) / 2 * view.scale + fs * 2.9), 'Objetivo', '#ff7b6b', fs); } } } }
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  return t3draw(canvas, s, UI);
 }
 export { shortName, labelName, unitTag };
 // tipo de tropa para el icono de la etiqueta
@@ -1695,7 +1497,7 @@ function t3draw(canvas, s, UI) {
   if (s.dust) { const d = s.dust, P = []; for (let k = 0; k < 16; k++) P.push([d.x + Math.cos(k / 16 * 6.2832) * d.r, d.y + Math.sin(k / 16 * 6.2832) * d.r, 0.05]); t3poly(ctx, P, 'rgba(190,160,110,.5)', '#b8955a', 1.5); }
   for (const L of s.locs || []) t3poly(ctx, [[L.x - 1.4, L.y - 1.4, 0.04], [L.x + 1.4, L.y - 1.4, 0.04], [L.x + 1.4, L.y + 1.4, 0.04], [L.x - 1.4, L.y + 1.4, 0.04]], 'rgba(255,215,106,.35)', '#ffd76a', 1.5);
   for (const b of s.bags || []) if (!b.dead) t3poly(ctx, [[b.x - 2, b.y - 1, 0.05], [b.x + 2, b.y - 1, 0.05], [b.x + 2, b.y + 1, 0.05], [b.x - 2, b.y + 1, 0.05]], col(s, b.owner).color, '#2a1a0a', 1.5);
-  if (s.sec === 'dom') { t3line(ctx, [[TW / 2, 0, 0.04], [TW / 2, TH, 0.04]], 'rgba(255,215,106,.5)', 1.2, [5, 5]); t3line(ctx, [[0, TH / 2, 0.04], [TW, TH / 2, 0.04]], 'rgba(255,215,106,.5)', 1.2, [5, 5]); }
+  if (/(^|\+)g?dom(\+|$)/.test(s.sec || '')) { t3line(ctx, [[TW / 2, 0, 0.04], [TW / 2, TH, 0.04]], 'rgba(255,215,106,.5)', 1.2, [5, 5]); t3line(ctx, [[0, TH / 2, 0.04], [TW, TH / 2, 0.04]], 'rgba(255,215,106,.5)', 1.2, [5, 5]); }
   t3poly(ctx, tp, null, '#cfa94a', 2.5);
   }
   const items = [];
@@ -1745,6 +1547,27 @@ function t3draw(canvas, s, UI) {
   }
   // fantasmas de colocación
   const ghostBlock = (gu, ok) => { const c = ok ? '#6cbf5a' : '#c24a3f'; t3poly(ctx, t3rect(gu), c + '66', c, 2.2); const r = t3rect(gu); t3line(ctx, [r[0], r[1]], c, 4); };
+  if (UI.mode?.k === 'skedit' && UI.sk && sel) { // v908: editor modelo a modelo: posiciones de origen, destino de cada modelo, cadena de coherencia y alcance del modelo elegido
+    const sk = UI.sk, c = Math.cos(sel.face), sn = Math.sin(sel.face), hf = sel.baseD / 50.8, hl = sel.baseW / 50.8, bad = new Set(sk.res?.bad || []), rect = (p) => [[hf, -hl], [hf, hl], [-hf, hl], [-hf, -hl]].map(([a, b]) => [p.x + c * a - sn * b, p.y + sn * a + c * b, 0.04]);
+    if (sk.sel != null && sk.limit) t3circle(ctx, sk.from[sk.sel].x, sk.from[sk.sel].y, sk.limit, 'rgba(255,243,196,.85)', 2, [6, 5]);
+    for (const [i, j] of sk.links || []) t3line(ctx, [[sk.pts[i].x, sk.pts[i].y, 0.06], [sk.pts[j].x, sk.pts[j].y, 0.06]], 'rgba(120,220,120,.9)', 2);
+    sk.pts.forEach((p, i) => {
+      const f = sk.from[i], moved = Math.hypot(p.x - f.x, p.y - f.y) > 0.02;
+      if (moved) { t3poly(ctx, rect(f), null, 'rgba(255,255,255,.35)', 1, [3, 3]); t3line(ctx, [[f.x, f.y, 0.05], [p.x, p.y, 0.05]], 'rgba(255,255,255,.55)', 1.4, [4, 3]); }
+      const col = bad.has(i) ? '#c24a3f' : '#6cbf5a'; t3poly(ctx, rect(p), col + '88', i === sk.sel ? '#fff3c4' : col, i === sk.sel ? 3.4 : 2);
+      const q = t3p(p.x, p.y, 0.3); ctx.save(); ctx.fillStyle = '#fff'; ctx.strokeStyle = 'rgba(0,0,0,.7)'; ctx.lineWidth = 3; ctx.font = 'bold ' + Math.max(10, Math.round(view.scale * 0.9)) + 'px system-ui'; ctx.textAlign = 'center'; ctx.strokeText(String(i + 1), q.x, q.y); ctx.fillText(String(i + 1), q.x, q.y); if (i === sk.ch) { ctx.fillStyle = '#e6c14a'; ctx.strokeText('C', q.x, q.y - Math.max(12, view.scale * 1.1)); ctx.fillText('C', q.x, q.y - Math.max(12, view.scale * 1.1)); } ctx.restore(); // v909 H4: «C» = el campeón (ataques dirigidos, FAQ Core p.13)
+    });
+  }
+  if (UI.skPv) { // v909 H4: vista previa de la opción elegida en la ventana (campeón sustituido, hueco del modelo recuperado, separación tras el combate)
+    const pv = UI.skPv, pu = s.units.find((x) => x.id === pv.uid);
+    if (pu) {
+      const c = Math.cos(pu.face), sn = Math.sin(pu.face), hf = pu.baseD / 50.8, hl = pu.baseW / 50.8, rect = (p) => [[hf, -hl], [hf, hl], [-hf, hl], [-hf, -hl]].map(([a, b]) => [p.x + c * a - sn * b, p.y + sn * a + c * b, 0.05]);
+      const lab = (p, txt, col) => { const q = t3p(p.x, p.y, 0.3); ctx.save(); ctx.fillStyle = col; ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.lineWidth = 3; ctx.font = 'bold ' + Math.max(10, Math.round(view.scale * 0.9)) + 'px system-ui'; ctx.textAlign = 'center'; ctx.strokeText(txt, q.x, q.y); ctx.fillText(txt, q.x, q.y); ctx.restore(); };
+      const alt = pv.alt, gone = (p) => alt && alt.pts.length < pv.base.length && !alt.pts.some((q) => Math.hypot(q.x - p.x, q.y - p.y) < 0.06);
+      pv.base.forEach((p, i) => { const g = gone(p); t3poly(ctx, rect(p), g ? 'rgba(194,74,63,.5)' : null, g ? '#ff6a58' : 'rgba(255,255,255,.7)', g ? 3 : 1.3, g ? null : [3, 3]); lab(p, String(i + 1), g ? '#ff9a8a' : '#fff'); if (pv.mark.includes(i)) lab({ x: p.x, y: p.y - 0.01 }, 'C', '#e6c14a'); });
+      if (alt) alt.pts.forEach((p, i) => { const nw = alt.pts.length > pv.base.length && i >= pv.base.length, col = nw ? '#e6c14a' : '#6cbf5a'; t3poly(ctx, rect(p), col + '88', col, nw ? 3.4 : 2); if (nw) lab(p, '+', '#fff3c4'); else if (alt.pts.length === pv.base.length && pv.base[i] && Math.hypot(pv.base[i].x - p.x, pv.base[i].y - p.y) > 0.02) t3line(ctx, [[pv.base[i].x, pv.base[i].y, 0.06], [p.x, p.y, 0.06]], 'rgba(255,255,255,.8)', 1.6); });
+    }
+  }
   if (UI.mode?.k === 'place' && UI.ghost && sel) ghostBlock({ ...sel, x: UI.ghost.x, y: UI.ghost.y, face: UI.ghost.face, files: UI.ghost.files ?? sel.files }, UI.ghostOk);
   if (UI.mode?.k === 'deploy' && UI.ghost && sel) ghostBlock({ ...sel, x: UI.ghost.x, y: UI.ghost.y, face: UI.ghost.face }, UI.ghostOk);
   if (UI.chPrev) { const cu = s.units.find((x) => x.id === UI.chPrev.uid); if (cu) { ghostBlock({ ...cu, x: UI.chPrev.to.x, y: UI.chPrev.to.y, face: UI.chPrev.to.face }, true); t3arrow(ctx, { x: cu.x, y: cu.y }, { x: UI.chPrev.to.x, y: UI.chPrev.to.y }, 'rgba(255,220,120,.95)', 0.2, [0.5, 0.35], 0.5, undefined); } } // v843x: trayectoria de carga elegida

@@ -1,0 +1,378 @@
+id	mi_veredicto	evidencia	discrepancia
+faq_core_2:F2-003	OK	data.js:2305 vx.diff; rules.js:3571 terreno difícil de plantilla	N
+faq_core_2:F2-004	OK	rules.js:8805-8815 dispersión D6 por subfase de Inicio de turno (ambos jugadores)	N
+faq_core_2:F2-005	OK	rules.js:9547 vortexMoveHits0 + 8826 (impactos D3+3 a enemigos)	N
+faq_core_2:F2-006	OK	data.js:2305 S3 ap2 (flamígero)	N
+faq_core_2:F2-007	OK	data.js:2307 cv 9	N
+faq_core_2:F2-008	OK	data.js:2308 cv 8	N
+faq_core_2:F2-009	OK	data.js shield_saph cv 8	N
+faq_core_2:F2-010	OK	data.js confound cv 8	N
+faq_core_2:F2-011	OK	data.js miasmic_mirage cv 10	N
+faq_core_2:F2-012	OK	data.js deathly_cabal cv 8	N
+faq_core_2:F2-013	OK	data.js:2386 cv 10	N
+faq_core_2:F2-014	OK	rules.js:2305 -1 Ld mín 2 a 8" (vxNear)	N
+faq_core_2:F2-015	OK	rules.js:2319 vxNear spiritV 8 anula Presencia Inspiradora	N
+faq_core_2:F2-016	OK	data.js:2387 cv 9	N
+faq_core_2:F2-017	OK	data.js:2310 cv 8	N
+faq_core_2:F2-018	OK	data.js ere_we_go cv 8	N
+faq_core_2:F2-019	OK	data.js:2316 diff:true	N
+faq_core_2:F2-020	OK	data.js:2316 dist 2D6; rules.js:8812	N
+faq_core_2:F2-021	OK	data.js:2316 all:true D3+3 S5 ap1; rules.js:9553	N
+faq_core_2:F2-022	OK	data.js ogre_blade cost 75	N
+faq_core_2:F2-023	OK	data.js berserker S+1 A+1 sin FP, cat w mágica	N
+faq_core_2:F2-024	OK	data.js berserker grant impetuous	N
+faq_core_2:F2-026	OK	data.js:2598 infCavOnly; data.js:3304,3401	N
+faq_core_2:F2-027	OK	data.js ring_ruin cost 35	N
+faq_core_2:F2-028	OK	data.js:2300 ring_fireball bound 1; rules.js:5572	N
+faq_core_2:F2-032	OK	rules.js:2223 hitsRuin incluye s.bags (impasable)	N
+faq_core_2:F2-033	OK	s.bags no está en s.terrain: no entra en losBlockers/losTerrainSeg	N
+faq_core_2:F2-034	OK	rules.js:727 bm_close zona 22x15 (borde corto 15")	N
+faq_core_2:F2-035	OK	rules.js:745 bm_opposed 18" entre zonas	N
+faq_core_2:F2-063	OK	rules.js:9571 terrainEffects: vórtice peligroso también afecta a voladores	N
+faq_core_2:F2-064	OK	rules.js:10657 mover = cambiar de posición; máquina que solo pivota no cuenta	S
+faq_core_2:F2-065	OK	rules.js:3268 máximo 2xM por modelo; carga/huida por dado	N
+faq_core_2:F2-066	OK	geom.js:216 wheelPath mide solo el modelo exterior del frente	N
+faq_core_2:F2-067	OK	rules.js:3265-3268 límite 2xM dentro de la maniobra libre	N
+faq_core_2:F2-068	OK	rules.js:3150 freeRef permite mover tras reagrupar y reformar	N
+faq_core_2:F2-069	OK	rules.js:3153 isEngaged → no mueve	N
+faq_core_2:F2-070	OK	rules.js:4968 chargeTargets: unitDist <= chargeReach (declarar)	N
+faq_core_2:F2-071	OK	rules.js:3238 el borde delantero no atraviesa unidades al maniobrar	N
+faq_core_2:F2-072	OK	rules.js:3237 esquina trasera puede cruzar sin acabar encima ni a <1"	N
+faq_core_2:F2-073	OK	rules.js:5410 el viraje de la carga es parte del recorrido (chargeSpan)	N
+faq_core_2:F2-074	OK	rules.js:4975 skObstructs en cargas obligatorias	N
+faq_core_2:F2-075	OK	rules.js:4968 chargeTargets no excluye la Columna	N
+faq_core_2:F2-076	OK	rules.js:5399-5403 Drilled reforma tras fijar el alcance	N
+faq_core_2:F2-077	OK	rules.js:5404 colFail: no mueve y la carga fracasa	N
+faq_core_2:F2-078	OK	rules.js:5399-5403 reforma obligatoria si hay espacio	N
+faq_core_2:F2-079	OK	rules.js:placeCharge arco por posición de la unidad que carga	N
+faq_core_2:F2-080	OK	rules.js:3649 sideOfC mayoría de la fila delantera (también un modelo)	N
+faq_core_2:F2-081	OK	rules.js:5507 chargeObsK: contacto con el obstáculo	N
+faq_core_2:F2-082	OK	rules.js:5321 redirección limitada a reach	N
+faq_core_2:F2-083	AUSENTE	rules.js:10320 enter: ningún chequeo de 2xM al borde (sondeo: Merodeadores 40 con 9,4" de fondo, M4)	S
+faq_core_2:F2-084	OK	rules.js:5640 Conveyance prohibido tras cargar	N
+faq_core_2:F2-085	OK	rules.js:5629 proyectiles/vórtices solo en la fase de Disparo propia	N
+faq_core_2:F2-087	OK	rules.js:5639 marchó/cargó prohíbe proyectil/vórtice (también ligados)	N
+faq_core_2:F2-089	OK	rules.js:3404 la unidad más alta de la colina ve por encima	N
+faq_core_2:F2-090	OK	data.js BS de carros = tripulación; rules.js:4341	N
+faq_core_2:F2-091	OK	rules.js:6621 bajas reducen fila de combate y luego apoyo	N
+faq_core_2:F2-092	OK	rules.js:6785 un ataque por modelo del perfil dividido	N
+faq_core_2:F2-093	OK	rules.js:5177 chargeObsK: sin impactos ni Pisotón	N
+faq_core_2:F2-094	OK	rules.js:7952 Orden cerrado de un modelo con US suficiente	N
+faq_core_3:1	OK	rules.js:5639 castCheck missile/vortex tras marchar/cargar, incluye ligados	N
+faq_core_3:2	OK	rules.js hillRank exige corners(u).every(inRect)	N
+faq_core_3:3	OK	rules.js:3404 losBlockers: más cerca de la cima ve por encima	N
+faq_core_3:4	OK	data.js BS de carros = tripulación; rules.js:4341	N
+faq_core_3:5	OK	rules.js:7258 attackAlloc: popup «Reparto de los ataques» en el momento de pelear	N
+faq_core_3:6	OK	rules.js:7575-7577 duelLoneX: los ataques pasan a la otra unidad	N
+faq_core_3:7	OK	rules.js fightGroup: el modelo hace todos sus ataques (sin opción de menos)	N
+faq_core_3:8	OK	rules.js:6785 un ataque por modelo del perfil dividido	N
+faq_core_3:9	OK	rules.js:5177 chargeObsK sin impactos/pisotones	N
+faq_core_3:10	OK	rules.js:7952 un modelo en Orden cerrado con US suficiente	N
+faq_core_3:11	OK	rules.js:8290-8292 cede fuera de la mesa → destruida	N
+faq_core_3:12	OK	rules.js pushAwayStep: se detiene como rodeada	N
+faq_core_3:13	OK	rules.js movePursuer: no mueve pero cuenta como hecha	N
+faq_core_3:14	OK	rules.js:8211-8221 reforma tras arrollar salvo contra enemigo nuevo	N
+faq_core_3:15	OK	rules.js:8365 alcanza al que retrocedió: cuenta como carga	N
+faq_core_3:16	OK	rules.js:6870 assailDuel, 5963: solo el rival del desafío	N
+faq_core_3:17	OK	rules.js:5175 chargeImpacts antes de los desafíos	N
+faq_core_3:18	OK	rules.js:7008 stompDuel (popup)	N
+faq_core_3:19	OK	rules.js:6872 duelKeep hasta el final de la fase	N
+faq_core_3:20	OK	rules.js:7803 overkill también en campeones	N
+faq_core_3:21	OK	rules.js:6872 duelKeep: el desafío continúa tras ceder/caer	N
+faq_core_3:22	OK	rules.js:5705 hitUnit → friendsPanicDestroyed/panicFromLosses	N
+faq_core_3:23	OK	rules.js:4783 gone.phaseStart	N
+faq_core_3:24	OK	rules.js:8583-8595 tirada de llegada automática desde la ronda 2	N
+faq_core_3:25	OK	hechizos usan woundAndSave con ab propio, no el del modelo	N
+faq_core_3:26	OK	rules.js:5173 natAb: Perforante propia también en Impactos/Pisotones	N
+faq_core_3:29	OK	rules.js:5228 doChargeG recalcula arco al resolver cada carga	N
+faq_core_3:32	OK	rules.js:8290 Disciplinada reforma antes de ceder terreno	N
+faq_core_3:34	OK	rules.js:410 M de vuelo es la M de la unidad: los efectos modifican ambos	N
+faq_core_3:35	OK	rules.js:410 Math.max de las versiones de Volar	N
+faq_core_3:36	OK	rules.js:6625 gM (M terrestre) en la fila de combate	S
+faq_core_3:38	OK	rules.js:9015 randomMoves: recta, cargas solo si chargeTargets	N
+faq_core_3:39	OK	rules.js:8296 ceder terreno = 2" siempre	N
+faq_core_3:40	OK	rules.js:3947 vanguardMoves excluye u.scouted	N
+faq_core_3:41	OK	rules.js:1154 dep/altLast incluye la fase de Exploradores	N
+faq_core_3:42	OK	rules.js:5190 riderPass: pisotones de la montura	N
+faq_core_3:43	OK	rules.js has() de Estupidez dinámico por personaje unido	N
+faq_core_3:44	OK	rules.js:5395 el alcance de carga no se limita al máximo declarable	S
+faq_core_3:45	OK	rules.js:5241 causesFear sin inmunidad al Terror	N
+faq_core_3:46	OK	rules.js:8249 pierde −1 Ld salvo que cause Miedo o Terror	N
+faq_core_3:47	OK	rules.js:5195 riderPass: impactos del jinete aparte	N
+faq_core_3:48	OK	rules.js:2732 menos de cinco modelos de tropa	N
+faq_core_3:49	OK	rules.js:2748 campeones como personajes	N
+faq_core_3:50	OK	data M de vuelo único; chargeTargets usa M mayor	N
+faq_core_3:51	OK	rules.js:6800 frenesí booleano, no acumulable	N
+faq_core_3:54	OK	rules.js:2377 empate → mejor armadura (nX*2 >= tot)	N
+faq_core_3:56	OK	rules.js:4666 assailWounds por Timmm-berrr	N
+faq_core_3:57	OK	rules.js:3947-3955 vanguardia con personaje sin la regla	N
+faq_core_3:58	OK	rules.js:8936 rallyTest de la unidad nominada (Core p.175); sin Veterano del anfitrión	N
+faq_core_3:59	OK	rejilla de escaramuza: las bajas salen por los extremos, no rompe coherencia	N
+faq_core_3:60	OK	rules.js:3852 plantilla sobre el modelo más cercano al centro	N
+faq_core_3:61	OK	rules.js:5509-5511 pierde la coherencia y retira bajas	N
+faq_core_3:62	OK	rules.js:5158-5165 forma contra la primera carga	N
+faq_core_3:63	OK	rules.js:5 escaramuzadores sin arcos de flanco/retaguardia	N
+faq_core_3:64	OK	data.js:5146-5152 maxLd incluye al Portaestandarte	N
+faq_core_3:65	OK	data.js:5147 solitario exento	S
+faq_core_3:66	OK	data.js:5146 canGen exige personaje de la lista	N
+faq_core_3:67	OK	rules.js:2387 armPick propia o montura; escudo no mejora la montura	N
+faq_core_3:68	OK	rules.js:2387-2388 armadura mágica por completo o nada	N
+faq_core_3:69	OK	rules.js:2715 popup de elección (puede ser la peor)	N
+faq_core_3:70	OK	explicación de diseño: sin perfil de tripulación del carro	S
+faq_core_4:FC4-01	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-02	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-03	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-04	NA	decisión física/construcción de ejército, sin mecánica de motor	N
+faq_core_4:FC4-05	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-06	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-07	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-08	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-09	NA	decisión física/construcción de ejército, sin mecánica de motor	N
+faq_core_4:FC4-10	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-11	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-12	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-13	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-14	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-15	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-16	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-17	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-18	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-18b	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-18c	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-19	AUSENTE	rules.js:4472 rama hawkEye/pickModel ignoraba ¡Cuidado, señor! (corregido v879)	S
+faq_core_4:FC4-20	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-21	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-22	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-23	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-24	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-25	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-26	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-27	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-28	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-29	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-30	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-31	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-32	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-33	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-34	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-35	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-36	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-37	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-38	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-39	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-40	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-41	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-42	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-43	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-44	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-45	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-46	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-47	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-48	NA	decisión física/construcción de ejército, sin mecánica de motor	N
+faq_core_4:FC4-49	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-50	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-51	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-52	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-53	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-54	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-55	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-56	OK	lectura de código ciega (rules.js/data.js)	N
+faq_core_4:FC4-57	OK	lectura de código ciega (rules.js/data.js)	N
+faq_libros:C01	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:C02	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:C03	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:C04	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:C05	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:C06	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:C07	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:C08	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:C09	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:C10	SIN_VERIFICAR	no revisada en esta pasada	-
+faq_libros:C11	SIN_VERIFICAR	no revisada en esta pasada	-
+faq_libros:C12	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:C13	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:C14	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:C15	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:C16	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:C17	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:C18	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:C19	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:C20	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:C21	SIN_VERIFICAR	no revisada en esta pasada	-
+faq_libros:C22	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:C23	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:C24	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:C25	SIN_VERIFICAR	no revisada en esta pasada	-
+faq_libros:C26	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:C27	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:F01	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F02	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F03	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F04	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F05	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F06	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F07	OK_GREP	rules.js: grep /runesProt/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:F08	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F09	OK_GREP	rules.js: grep /runeLore/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:F10	OK_GREP	rules.js: grep /runeLore.*\+3|anvil.*dispel|dispelAnvil/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:F11	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F12	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F13	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F14	OK_GREP	rules.js: grep /Nubes de hollín|sootSmoke|clouds|hollin/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:F15	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F16	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F17	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F18	OK_GREP	rules.js: grep /frente del Tanque|steam_tank.*front|arco frontal/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:F19	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F20	OK_GREP	rules.js: grep /laurels/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:F21	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:F22	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F23	OK_GREP	rules.js: grep /polearm|alabarda/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:F24	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F25	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F26	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F27	OK_GREP	data.js: grep /una vez por ejército|oncePerArmy|virtudes? solo/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:F28	OK_GREP	data.js: grep /grant|prof/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:F29	OK_GREP	rules.js: grep /falconUse/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:F30	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F31	OK_GREP	rules.js: grep /co_lance/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:F32	OK_GREP	rules.js: grep /lores/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:F33	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F34	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F35	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F36	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F37	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F38	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F39	OK_GREP	rules.js: grep /covenAlt/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:F40	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F41	OK_GREP	rules.js: grep /forestPlace/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:F42	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F43	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F44	OK_GREP	data.js: grep /honor/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:F45	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F46	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F47	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F48	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F49	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:F50	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F51	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F52	OK_GREP	rules.js: grep /ARQUEBUS/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:F53	OK_GREP	rules.js: grep /vortex|vórtice.*colina|hills?/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:F54	OK	datos: dump de data.js (consulta masiva)	S
+faq_libros:F55	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F56	OK_GREP	rules.js: grep /we_orion_hounds/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:F57	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F58	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:F59	AUSENTE	rules.js:9548 vortexMoveHits0 saltaba vórtices sin vx (corregido v879)	S
+faq_libros:F60	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:F61	OK_GREP	data.js: grep /hammerhand/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:F62	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:F63	OK_GREP	rules.js: grep /feintUsed/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:Q01	OK_GREP	data.js: grep /runas/ (existencia de la mecánica; comportamiento no sondeado)	S
+faq_libros:Q02	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:Q03	OK_GREP	rules.js: grep /deathblow/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:Q04	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:Q05	OK_GREP	rules.js: grep /hesit/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:Q06	OK_GREP	rules.js: grep /hesitNow/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:Q07	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:Q08	OK_GREP	rules.js: grep /dugIn/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:Q09	SIN_VERIFICAR	no revisada en esta pasada	-
+faq_libros:Q10	OK_GREP	rules.js: grep /whirlDeath/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:Q11	OK_GREP	rules.js: grep /joinCheck/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:Q12	OK_GREP	rules.js: grep /whirlDeath/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:Q13	OK_GREP	data.js: grep /grape/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:Q14	OK_GREP	rules.js: grep /crewWpn/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:Q15	OK_GREP	rules.js: grep /mvC/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:Q16	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:Q17	OK_GREP	rules.js: grep /laurels/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:Q18	OK_GREP	rules.js: grep /griffon|grifo/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:Q19	OK_GREP	rules.js: grep /harald/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:Q20	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:Q21	NA	decisión física/ejército/aliados, sin mecánica de motor	N
+faq_libros:Q22	NA	decisión física/ejército/aliados, sin mecánica de motor	S
+faq_libros:Q23	OK_GREP	rules.js: grep /stakes|estacas/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:Q24	OK_GREP	rules.js: grep /accHalt/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:Q25	OK_GREP	rules.js: grep /lanceRows/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:Q26	NA	decisión física/ejército/aliados, sin mecánica de motor	N
+faq_libros:Q27	OK_GREP	rules.js: grep /lance/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:Q28	OK_GREP	rules.js: grep /ccKey/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:Q29	OK_GREP	rules.js: grep /finestHorses/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:Q30	OK_GREP	rules.js: grep /hawkEye/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:Q31	NA	decisión física/ejército/aliados, sin mecánica de motor	N
+faq_libros:Q32	OK_GREP	rules.js: grep /bowEnch/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:Q33	NA	decisión física/ejército/aliados, sin mecánica de motor	N
+faq_libros:Q34	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:Q35	OK_GREP	rules.js: grep /martial/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:Q36	OK_GREP	data.js: grep /general:\s*true/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:Q37	NA	decisión física/ejército/aliados, sin mecánica de motor	N
+faq_libros:R01	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:R02	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:R03	OK_GREP	rules.js: grep /fanRel/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:R04	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:R05	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:R06	OK_GREP	rules.js: grep /furiousCharge|impetuoso/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:R07	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:R08	OK_GREP	rules.js: grep /impetuous/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:R09	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:R10	SIN_VERIFICAR	no revisada en esta pasada	-
+faq_libros:R11	SIN_VERIFICAR	no revisada en esta pasada	-
+faq_libros:R12	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:R13	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:R14	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:R15	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:R16	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:R17	OK_GREP	rules.js: grep /infernalPuppet|puppet/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:R18	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:R19	OK_GREP	rules.js: grep /smasha/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:R20	SIN_VERIFICAR	no revisada en esta pasada	-
+faq_libros:R21	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:R22	OK	datos: SPELLS torrent_filth cv7, rapid_regen cv8	N
+faq_libros:R23	OK_GREP	rules.js: grep /chargedIds/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:R24	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:R25	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:R26	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:R27	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:R28	OK_GREP	rules.js: grep /covenMates/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:R29	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:R30	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:R31	OK_GREP	rules.js: grep /motherly|nominad/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:R32	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:R33	OK_GREP	rules.js: grep /regen/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:R34	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:R35	SIN_VERIFICAR	no revisada en esta pasada	-
+faq_libros:R36	OK	datos: dump de data.js (consulta masiva)	N
+faq_libros:R37	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:R38	SIN_VERIFICAR	no revisada en esta pasada	-
+faq_libros:R39	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:R40	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:R41	SIN_VERIFICAR	no revisada en esta pasada	-
+faq_libros:RQ01	OK_GREP	rules.js: grep /fanRel|fanatic/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:RQ02	OK_GREP	rules.js: grep /fanaticMove/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:RQ03	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:RQ04	OK_GREP	rules.js: grep /stakeU/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:RQ05	OK_GREP	rules.js: grep /hostileTerrain/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:RQ06	OK_GREP	rules.js: grep /bigUns/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:RQ07	OK_GREP	rules.js: grep /diverPref/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:RQ08	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:RQ09	OK_GREP	rules.js: grep /glowyBoom/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:RQ10	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:RQ11	SIN_VERIFICAR	no revisada en esta pasada	-
+faq_libros:RQ12	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:RQ13	OK_GREP	rules.js: grep /motherlyAttack/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:RQ14	OK_GREP	rules.js: grep /buzgob/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:RQ15	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:RQ16	SIN_VERIFICAR	no revisada en esta pasada	-
+faq_libros:RQ17	OK_GREP	rules.js: grep /clashDuel|duel/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:RQ18	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:RQ19	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:RQ20	OK_GREP	rules.js: grep /hagtree|fetish/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:RQ21	OK_GREP	rules.js: grep /bloodGreed|bloodgreed/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:RQ22	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:RQ23	OK_GREP	rules.js: grep /plagueChalice|chalice|Cáliz/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:RQ24	OK_GREP	rules.js: grep /dHeart/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:RQ25	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:RQ26	OK_GREP	rules.js: grep /lightProt|Light of Protection|lightOfProt/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:RQ27	OK_GREP	rules.js: grep /reserveMove|Reserve Move/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:RQ28	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N
+faq_libros:RQ29	OK_GREP	rules.js: grep /usOf\(res\)/ (existencia de la mecánica; comportamiento no sondeado)	N
+faq_libros:RQ30	OK_GREP	existencia de la mecánica/dato por búsqueda en rules.js/data.js; comportamiento no sondeado	N

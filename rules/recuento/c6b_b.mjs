@@ -1,0 +1,17 @@
+// v899 — Fase C6b, tarea (b): primer turno y duración de Châlons (aj_highelves p.18) ejecutados como partida: ready de ambos → fase de Mando del atacante en la ronda 1; endPlayerTurn hasta 'over'.
+// Lo que C6 comprobó de verdad en AH-415 era `s.maxTurns === 6 || sc?.turns === 6 || s.turns === 6`, y como s.maxTurns/s.turns no existen (el motor usa s.maxT) pasaba por la lectura del dato del escenario (SCENARIOS.chalons.turns): lectura de datos, no ejecución.
+import { c5, setBook5, srcRef, R, rl } from './c6b_lib.mjs';
+import { chZones } from './c6b_a.mjs';
+const F = 'rules/new/aj_highelves.txt';
+const start = () => { const s = chZones(); s.noDecide = true; R.apply(s, { t: 'ready', player: 0 }); const r = R.apply(s, { t: 'ready', player: 1 }); return { s, r }; };
+const playAll = (s) => { const seq = []; for (let i = 0; i < 30 && s.phase !== 'over'; i++) { seq.push(`${s.turn}:${s.active}`); R.endPlayerTurn(s, []); } return seq; };
+export function turns() {
+  setBook5('aj_highelves', 'CB', F);
+  const rf = srcRef(/the attacker will automatically take the/), rg = srcRef(/The battle will last for six rounds or until one side concedes/);
+  c5('Châlons: el atacante juega automáticamente el primer turno, sin tirada (ejecutado: tras «listo» de ambos, ronda 1, jugador activo = atacante y no hay tirada enfrentada)', rf, () => { const { s } = start(); return (s.phase === 'strategy' && s.turn === 1 && s.active === 0 && s.first === 0 && !s.rolloff && !s.firstAsked) || `fase ${s.phase} ronda ${s.turn} activo ${s.active} first ${s.first} rolloff ${s.rolloff}`; }, rl(/^  chalons: \{ name/));
+  c5('Châlons: el atacante es el jugador que actúa primero también en cada ronda (ejecutado: secuencia ronda:jugador 1:0 1:1 2:0 … 6:1)', rf, () => { const { s } = start(); const seq = playAll(s); const want = []; for (let t = 1; t <= 6; t++) want.push(`${t}:0`, `${t}:1`); return seq.join(' ') === want.join(' ') || seq.join(' '); }, rl(/^  chalons: \{ name/));
+  c5('Châlons: la batalla dura seis rondas (ejecutado: tras jugar los 12 turnos de jugador la partida pasa a «over» y no antes; la ronda 6 del defensor aún se juega)', rg, () => { const { s } = start(); const seq = []; let overAt = null; for (let i = 0; i < 30 && s.phase !== 'over'; i++) { seq.push(`${s.turn}:${s.active}`); R.endPlayerTurn(s, []); } return (s.phase === 'over' && seq.length === 12 && seq[11] === '6:1') || `fase ${s.phase} turnos ${seq.length} último ${seq[seq.length - 1]}`; }, rl(/maxT = SC\.turns|s\.maxT = SC\.turns/));
+  c5('Châlons: la duración es del escenario y no el valor por defecto del juego (ejecutado: s.maxT = 6 y no 5/7 tras crear la partida)', rg, () => { const s = chZones(); return s.maxT === 6 || `maxT ${s.maxT}`; }, rl(/s\.maxT = SC\.turns/));
+  c5('Châlons: «o hasta que un bando se rinda» — el defensor puede rendirse en la ronda 3 y la partida termina con victoria del atacante (ejecutado: acción concede)', rg, () => { const { s } = start(); for (let i = 0; i < 4; i++) R.endPlayerTurn(s, []); const t = s.turn; const r = R.apply(s, { t: 'concede', p: 1 }); return (!r.error && s.phase === 'over' && s.winner === 0 && t === 3) || `error ${r.error} fase ${s.phase} ganador ${s.winner} ronda ${t}`; }, rl(/a\.t === 'concede'/));
+  c5('Châlons: rendirse el atacante da la victoria al defensor (ejecutado)', rg, () => { const { s } = start(); const r = R.apply(s, { t: 'concede', p: 0 }); return (!r.error && s.phase === 'over' && s.winner === 1) || `error ${r.error} fase ${s.phase} ganador ${s.winner}`; }, rl(/a\.t === 'concede'/));
+}

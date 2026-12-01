@@ -1,0 +1,14 @@
+id	fuente	resumen	estado	codigo	nota
+b2-001	Core p.113-114,163-164,182	Páginas de ilustración a toda página (Reino/Guardia de Plata, Carro de Tumbas, jinete oscuro): sin texto de reglas (vistas como imagen: 113,163,182)	NA		Sin cláusulas
+b2-002	Core pp.317-336	56 hechizos de los Saberes: CV, alcance y tipo comparados con data.js tras la FAQ 1.5.2	OK	data.js SPELLS; test 229 v874-saberes	comparación automática completa, 0 diferencias
+b2-003	Core pp.337-344	48 objetos mágicos: coste en puntos comparado con data.js ITEMS	OK	data.js ITEMS	0 diferencias
+b2-004	FAQ Core (249 entradas)	Cada entrada de la FAQ Core tiene prueba de comportamiento (inventario qa_inventory.json)	OK	tests/*.mjs	459/459 con prueba (incluye libros)
+b2-005	Core p.270 / p.273	Batallas enlazadas: umbral >25 % de la Fuerza de Unidad perdida (mismo cociente con US uniforme por modelo)	OK	rules.js linkedArmy; test 229	US por modelo constante en la unidad: modelos y US dan el mismo porcentaje
+b2-006	Core p.270	Unidad destruida: D6 1-2 dispersa, 3+ la mitad (2ª); 1 / 2+ (3ª)	OK	rules.js linkedArmy; test 229	
+b2-007	Core p.273	Heroic Last Stand: bajas 1-2 quitan modelos, 3+ Ld −1	OK	rules.js linkedArmy; test 229	
+b2-008	FAQ p.21	Ningún modelo mueve más de 2×M; la maniobra libre no cuenta pero se limita a 2×M	OK	rules.js:3254	
+b2-009	FAQ	Giro de la unidad: filas traseras no se miden / virar en carga es parte del movimiento	OK	rules.js:3033-3035	
+b2-010	Core p.219-220	Armas que ocupan dos manos no se combinan con escudo ni arma adicional	OK	rules.js:5202	
+b2-011	Core p.268	Colocación alterna de terreno por los jugadores, ≥12" de elementos rivales y del centro	PARCIAL	rules.js genTerrain (12" al centro y 3" entre elementos; modo manual)	La alternancia entre jugadores es de mesa física; el generador cumple las distancias y el recuento 1 por 12", sin alternar turnos de colocación | v879: la alternancia es de mesa física (NA para el motor); el generador cumple distancias y recuento (dato verificado)
+b2-012	Core pp.231-268 narrativa	Reconstrucciones históricas Gisoreux/Torre Solitaria: «should/might/may» (sugerencias de composición, no reglas)	NA		Redacción opcional/narrativa; sin efecto mecánico exigible
+b2-013	Core pp.345-353	Referencia rápida (duplica reglas ya inventariadas) e índice	NA		Sin cláusulas nuevas

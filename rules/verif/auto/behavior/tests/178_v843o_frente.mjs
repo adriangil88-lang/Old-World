@@ -14,7 +14,7 @@ T('v843o-front-giros', 'shots/v843o/susp, flip, sc2_* (capturas con flecha de fr
   ok(Math.abs(FT.lm_scar_carno[0] - 3 * PI / 4) < 1e-3, 'scar carno 3π/4'); eq(FT.lm_scar_carno[1], 'M', 'scar medido');
   ok(Math.abs(FT.lm_oldblood_carno[0]) < 1e-9, 'oldblood sin giro');
   for (const id of ['he_frostheart', 'emp_general_igriffon']) { eq(FT[id][1], 'M', id + ' promovida a medida'); ok(Math.abs(FT[id][0]) < 1e-9, id + ' yaw 0'); }
-  const n = { M: 0, G: 0, C: 0 }; for (const k in FT) n[FT[k][1]]++; eq(n.M + n.G + n.C, 840, 'cobertura'); eq(n.C, 77, 'convención residual (v843p: br_prophetess_uni -> M y br_damsel_uni -> G; antes 79)');
+  const n = { M: 0, G: 0, C: 0 }; for (const k in FT) n[FT[k][1]]++; eq(n.M + n.G + n.C, 874, 'cobertura'); eq(n.C, 78, 'convención residual (v897: +bm_razorgors; v843p: br_prophetess_uni -> M y br_damsel_uni -> G; antes 79)');
 });
 T('v843o-front-regla', 'render.js figYaw + geom.sideOf', 'El giro de figura no altera el frente de reglas: u.face sigue siendo el frente de peana, arcos y colisión', () => {
   const d = DATA.UNITS ? DATA.UNITS.dw_irondrakes : null; ok(/const ya = u\.face \+ figYaw\(ut, RM\)/.test(RSRC), 'la malla usa figYaw');

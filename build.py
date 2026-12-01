@@ -1,6 +1,6 @@
 import re, json, os, zipfile, sys
 A='/home/claude/tow/app'
-order=['geom','data','rulesrc','rules','ai','models','terrain','scenery','hdmap','gl3d','audio','render','main']
+order=['geom','data','rulesrc','rules','ai','team','models','terrain','scenery','hdmap','gl3d','audio','render','main']
 seen={}
 bundle=[]
 for m in order:
@@ -27,6 +27,9 @@ css=open(f'{A}/css/app.css',encoding='utf8').read()
 html=open(f'{A}/index.html',encoding='utf8').read()
 body=re.search(r'<body>(.*)</body>',html,re.S).group(1)
 body=re.sub(r'<script type="module" src="js/main.js"></script>','',body)
+OFFRX=r'<script>window\.OFFLINE_CFG=.*?</script>\s*<script src="offline\.js"></script>\s*'  # modo sin conexión: solo PWA, no en las versiones de un solo archivo
+body=re.sub(OFFRX,'',body,flags=re.S)
+html_single=re.sub(OFFRX,'',html,flags=re.S)
 frag=f'''<title>El Viejo Mundo</title>
 <meta name="description" content="Batalla de regimientos para dos jugadores, con IA que aprende.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,7 +45,7 @@ frag=f'''<title>El Viejo Mundo</title>
 '''
 open('/home/claude/tow/dist/artifact.html','w',encoding='utf8').write(frag)
 # versión autónoma (un solo archivo con doctype) para abrir en local
-full=html
+full=html_single
 full=full.replace('<link rel="stylesheet" href="css/app.css">',f'<style>\n{css}\n</style>')
 full=full.replace('<script type="module" src="js/main.js"></script>',f'<script type="module">\n{js}\n</script>')
 open('/home/claude/tow/dist/viejo-mundo-single.html','w',encoding='utf8').write(full)

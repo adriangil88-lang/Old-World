@@ -1,7 +1,7 @@
 // Interfaz y flujo de partida. Modos: contra la IA, dos jugadores (mismo dispositivo) y por turnos con código.
-import { rankBonus, maxMoveToward, deployFace, canReslot, phaseInfo, nearWall, frontLayout, usOf, ctlObjects, pnInfo, linkedArmy, setTerrMax, frydGen, FRYD_RE, gsFor, ripPairs, commandRange, duelists, animusSources, gkCanJump, spMaxOf, clampSp, tableFor, setTable, scaledScn, garrisonOpts, SECRETS, SECRET_IDS, aiSecret, reinforcePos, rangedOf, SCENARIOS, SCN_IDS, BM_SCN_IDS, NORMAL_SCN_IDS, GAME_MODES, modeOf, genTerrain, objectiveOwner, createGame, apply, applyVets, vetReport, alive, spellKeys, fxList, RES_NAME, byId, D, previewMove, chargeTargets, legalShootTargets, shootBlocked, spellTargets, castCheck, canAct, canReserve, isColumn, isEngaged, PHASE_NAME, MAX_TURNS, curPts, unitPts, scoreVP, engagedWith, joinCheck, joinedLive, armyPoints, edgeOk, nomCands , anyById, loresForWiz } from './rules.js';
+import { modelPts, skChampPos, inZone, skShape, skMoveCheck, skReach, skLinks, skLayout, skAssign, skLegalize, SK_LAYOUTS, skSpanOf, aiTerrainPick, aiPickDeployWM, tpPair, MATCHED_COMP, secList, SEC_GROUPS, pickScenario, markPlayed, scnPool, domQuarters, TERRAIN_ALT, rankBonus, maxMoveToward, deployFace, canReslot, phaseInfo, nearWall, frontLayout, usOf, ctlObjects, pnInfo, linkedArmy, linkedTables, setTerrMax, frydGen, FRYD_RE, gsFor, ripPairs, commandRange, duelists, animusSources, gkCanJump, spMaxOf, clampSp, tableFor, setTable, scaledScn, garrisonOpts, SECRETS, SECRET_IDS, aiSecret, reinforcePos, rangedOf, SCENARIOS, SCN_IDS, BM_SCN_IDS, NORMAL_SCN_IDS, GAME_MODES, modeOf, genTerrain, objectiveOwner, createGame, apply, applyVets, vetReport, alive, spellKeys, fxList, RES_NAME, byId, D, previewMove, chargeTargets, legalShootTargets, shootBlocked, spellTargets, castCheck, canAct, canReserve, isColumn, isEngaged, PHASE_NAME, MAX_TURNS, curPts, unitPts, scoreVP, engagedWith, joinCheck, joinedLive, armyPoints, edgeOk, nomCands , anyById, loresForWiz } from './rules.js';
 import { XMODELS, HDMESH, SPELLCARDS } from './hdmap.js';
-import { TROOP, mixMinOf, champBudgetSpec, champEligible, champIssues, champItemsOf, SCN_REQ, scnIssues, scnFit, setItemCut, itemFacOk, bmFit, optList, normArmy, handN, FIG_PROC, FIG_GENERIC, FIG_BORROW, FIG_ALIAS, catsOf, compOf, MARKS, marksFor, cmdAllowed, WIZ_LORES, LORE_NAME, UNITS, SPELLS, LORES, yyOptions, FACTIONS, ARMIES, PRESETS, EXAMPLES, unitCost, armyIssues, LISTS, listAllows, mercsFor, RULES, ITEMS, ARROWS, hasBow, arrowCost, itemBudget, bannerBudget, itemsCost, spiteBudget } from './data.js';
+import { savedListNotes, TROOP, mixMinOf, champBudgetSpec, champEligible, champIssues, champItemsOf, SCN_REQ, scnIssues, scnFit, setItemCut, itemFacOk, bmFit, optList, normArmy, handN, FIG_PROC, FIG_GENERIC, FIG_BORROW, FIG_ALIAS, catsOf, compOf, MARKS, marksFor, cmdAllowed, WIZ_LORES, LORE_NAME, UNITS, SPELLS, LORES, yyOptions, FACTIONS, ARMIES, PRESETS, EXAMPLES, unitCost, armyIssues, LISTS, listAllows, mercsFor, RULES, ITEMS, ARROWS, hasBow, arrowCost, itemBudget, bannerBudget, itemsCost, spiteBudget } from './data.js';
 import { RULE_SRC } from './rulesrc.js';
 import { unitTag, assignVariantNames, has, moveLimits, phaseWhy, unitScore, chargePreview, chargeOdds, chargeWhy } from './rules.js';
 import { unitChip, unitChipURL, labelName } from './render.js';
@@ -11,6 +11,7 @@ import { fxInfo, baseChoices, allyOptions, doublesOptions, allyXo, allyName, aut
 import { unitDist, dims, angDiff, corners, wheelPivot } from './geom.js';
 import { nextAction, mkRng, LEVELS, DEFAULT_WEIGHTS, features, learn, outcomeFor, FEATURE_NAMES, setWeightsGetter } from './ai.js';
 import { glInit, gl3, prefetchPack, gfxMode, glMat, glSetMat, MAT_NAMES } from './gl3d.js';
+import { TEAM_SIZE, teamIssues, aiVanguard, aiBattleline, aiPickOpponent, teamPairing, gameTP, teamScore, simulateGame, gensSlain } from './team.js';
 import { sndPlay, sndToggle, sndEnabled } from './audio.js';
 import { syncTable, TW, TH, view, fit, resize, adaptRes, draw, w2s, s2w, zoomAt, focus, unitAt, shortName, animActive, camZone, camUnit } from './render.js';
 
@@ -49,9 +50,19 @@ function withAutoAlly(side, limit, base) {
   if (!al.length || armyIssues([...main, ...al], limit, setup.comp, lst, allyXo(setup.scn, 1, side, lst, key, !!setup.doubles)).some((z) => !/^Necesitas|^Mínimo [23]|Unidades básicas|: al menos|requieren|exigen/.test(z.replace(/^Dobles \([^)]*\): /, '')))) return base;
   return (AUTO_AL[ck] = [...main, ...al]).map((e) => ({ ...e }));
 }
-const armyFor = (side, limit = setup.limit) => setup.armies[side] || withAutoAlly(side, limit, scnArmy(side, limit));
+const armyFor = (side, limit = limFor(side === setup.side ? 0 : 1)) => setup.armies[side] || withAutoAlly(side, limit, scnArmy(side, limit));
 // Escenarios con listas, puntos y composición impuestos por su texto (Infamy / Dawn of the Storm Dragon)
+const SEC_NOTE = {
+  loc2: '2 marcadores, a medio camino entre el centro y cada borde largo. Al final de cada turno de jugador, +30 PV por marcador controlado por una unidad Básica de US 10+ a 6".',
+  loc: '3 marcadores (centro y a 18" a cada lado). Al final de cada turno de jugador, +30 PV por marcador controlado por una unidad Básica de US 10+ a 6".',
+  loc4: '4 marcadores, a medio camino entre el centro y cada borde. Al final de cada turno de jugador, +30 PV por marcador controlado por una unidad Básica de US 10+ a 6".',
+  riches: 'Riquezas perdidas (Core p.287): 3 objetivos; al final gana la batalla quien controle más.',
+  feat: 'Monolito arcano en el centro (Core p.273): lo controla por proximidad la unidad más cercana a 6" con FU 5+ que no huya; gana Resistencia a la Magia (-1) y su Mago repite un 1 natural al lanzar. Al final, +50 PV a quien lo controle. No se combina con escenarios que ya tienen un elemento central.', featm: 'Monumento de gloria en el centro (Core p.273): lo controla por proximidad la unidad más cercana a 6" con FU 5+ que no huya; repite los chequeos de Pánico fallados, todo el ejército repite los de Reagrupar y gana Odio (todos). Al final, +50 PV a quien lo controle.', featd: 'Ruinas oscuras en el centro (Core p.274): edificio que ocupa (sin cargar) una unidad de infantería de FU 20 o menos o un personaje de cualquier tropa; quien las ocupa las controla. Aura oscura (-1 Ld al Miedo/Terror que causa; si no causa ninguno, es inmune), no cede ni se retira, si rompe es destruida. Al final, +100 PV a quien las ocupe.', featt: 'Torre en el centro (Core p.275): edificio que ocupa una unidad de infantería de FU 10 o menos o un personaje de infantería; solo la cargan infantería o unidades con Volar; el combate es en Escaramuza con 5 modelos como máximo; vistas panorámicas. Al final, +100 PV a quien la ocupe.', bag: 'Cada bando tiene un convoy inmóvil al fondo de su zona. Al final, +100 PV por convoy controlado (unidad de US 10+ a 6"). Una unidad de US 5+ pegada al convoy enemigo que siga allí un turno completo, sin huir ni estar trabada, lo destruye: +250 PV.',
+  dom: 'Conquistar nuevas tierras (Core p.287): mesa dividida en 4 cuartos; controla un cuarto quien tiene más unidades completamente dentro; gana la batalla quien controle más cuartos.', gdom: 'Dominio (Guía de juego igualado, p.29): mesa dividida en 4 cuartos. Al final, +100 PV por cuarto en el que la Fuerza de Unidad de tus modelos completamente dentro (sin los que huyen) sea mayor; +50 PV si es más del doble que la del rival y +100 PV más si el rival tiene FU cero.', sfeat: 'Elemento especial (Guía de juego igualado, p.29): rasgo de 6" como máximo, impasable y sin línea de visión, en el centro de la mesa. Lo controla la unidad Básica de FU 10+ más cercana a 6" (a igual distancia, la de mayor FU; si hay empate también de FU entre enemigas, nadie). Al empezar cada turno su dueño tira D6 en la tabla de propiedades; +200 PV al final a quien lo controle.',
+};
 const scnReq = () => (SCN_REQ[setup.scn] && !setup.scnFree ? SCN_REQ[setup.scn] : null);
+// v906 H: límite de puntos por bando (AJ Elfos Silvanos, El Profeta y el Cazador: atacante 2.500, defensor 1.500 + 2.000 = 3.500): R.limitSide[jugador]
+const limFor = (owner) => { const R = scnReq(); return R && R.limitSide && R.limitSide[owner] != null ? R.limitSide[owner] : setup.limit; };
 function scnApply() {
   const R = scnReq();
   if (!R) { if (setup.comp === 'st') setup.comp = 'open'; const FR = SCN_REQ[setup.scn]; if (FR && setup.scnFree) { setup.limit = FR.limit; setup.armies = Object.fromEntries(Object.keys(FACTIONS).map((k) => [k, null])); return; } /* «cualquier par de ejércitos»: cada bando escribe una lista de los puntos que fija el escenario (p. ej. 3.000) */ if (!/^bm_/.test(setup.scn) && ![500, 1000, 1500, 2000].includes(setup.limit)) setup.limit = 2000; return; }
@@ -142,7 +153,7 @@ function banner(html) { const b = $('banner'); if (!html) { b.hidden = true; ret
 function newGame(opts) {
   const { mode, level, side, limit, seed = (Date.now() % 2147483647) | 0, myOwner = 0, armiesBy } = opts;
   const other = opts.opp || setup.opp;
-  const tcfg = opts.tcfg || { tsize: setup.tsize, scn: setup.scn, tmode: setup.tmode, tdd: setup.tdd === 'danger' ? 'danger' : 'diff', terrain: setup.terrain, sec: setup.sec, hap: setup.hap || 'none', raid: !!setup.raid, herdRepl: !!setup.herdRepl, bagc: +setup.bagc || 0, rev: +setup.rev || 0, zsw: +setup.zsw || 0, alt: (mode === 'ai' || mode === 'hot' || mode === 'code') && setup.alt !== false, game: modeOf(setup.scn), lists: [(setup.lists || {})[side] || 'grand', (setup.lists || {})[other] || 'grand'] };
+  const tcfg = opts.tcfg || { tsize: setup.tsize, scn: setup.scn, tmode: setup.tmode, tdd: setup.tdd === 'danger' ? 'danger' : 'diff', terrain: setup.terrain, sec: setup.sec, hap: setup.hap || 'none', raid: !!setup.raid, herdRepl: !!setup.herdRepl, bagc: +setup.bagc || 0, rev: +setup.rev || 0, zsw: +setup.zsw || 0, boon: setup.boon || null, fastW: !!setup.fastW, comp: setup.comp || 'open', alt: (mode === 'ai' || mode === 'hot' || mode === 'code') && setup.alt !== false, game: modeOf(setup.scn), lists: [(setup.lists || {})[side] || 'grand', (setup.lists || {})[other] || 'grand'] };
   const factions = [side, other];
   const armies = armiesBy || [armyFor(side, limit), armyFor(other, limit)];
   const pick = opts.tcfg ? tcfg.secretPick : setup.secret;
@@ -167,6 +178,11 @@ function newGame(opts) {
   if (mode === 'ai' && !s.stir && !s.alt) { const a1 = { t: 'ready', player: 1 }; apply(G.s, a1); G.actions.push(a1); } // v830: la misma acción (lleva las decisiones de la IA, a.aip)
   orient(); afterChange();
   if (mode !== 'code' && s.units.flatMap((h) => [h, ...(h.joined || [])]).concat(s.reserves || [], (s.pend || []).flatMap((h) => [h, ...(h.joined || [])])).some((c) => c.owner === 0 && c.staffAlt?.pend)) setTimeout(() => dispatch({ t: 'staffPick', player: 0 }), 0); else setTimeout(() => spellGenFlow(mode === 'code' ? myOwner : 0).catch(() => {}), 0); // v843r: generación de hechizos con tabla previa (el Báculo de Élisse tiene su propio popup) // v829: Báculo de los Elementos: popup al generar los hechizos, antes de desplegar
+  { // v906 H (MPG p.38, Double Envelopment): «a player may instead deploy their Secondary force war machines with the Primary force» → popup al jugador humano por cada máquina; la IA decide con su decisor aprendido (por defecto: reserva, como dicta la regla)
+    const humans = mode === 'ai' ? [0] : mode === 'hot' ? [0, 1] : mode === 'code' ? [myOwner] : [];
+    const ms = (s.reserves || []).filter((x) => x.dblRes && D(x).cat === 'mach');
+    (async () => { for (const m of ms) { let v = 'reserve'; if (humans.includes(m.owner)) v = await pickChoice({ k: 'dblWM' + m.id, p: m.owner, title: `${m.name}: máquina de guerra de la fuerza secundaria`, msg: 'Escenario Double Envelopment (Guía de juego igualado, p.38): las fuerzas secundarias empiezan en reserva, pero puedes desplegar sus máquinas de guerra con la fuerza primaria. ¿Qué haces con esta máquina?', opts: [['reserve', 'Dejarla en reserva'], ['deploy', 'Desplegarla con la fuerza primaria']] }); else v = aiPickDeployWM(G.s, m); if (v === 'deploy') dispatch({ t: 'pref', id: m.id, k: 'dblWM' }); } renderAll(); })();
+  }
   if (mode === 'code' && myOwner === 1 && !(s.alt && altWho(s.alt) === 1)) { G.waiting = true; showCodeModal('wait'); } // con despliegue alterno, el jugador 2 puede empezar si le toca
   save();
   }
@@ -185,6 +201,7 @@ function resume(sv0) {
     for (const a of sv.actions) { const r = apply(s, a); if (r.ok) { G.actions.push(a); handleEvents(r.events, true); } }
     UI.sel = null; UI.mode = null; UI.rival = null; G.newTurn = false;
     orient(); afterChange();
+    try { const nt = savedListNotes(sv.armies, sv.limit, G.s.cmp || 'open', G.s.lists || [], sv.factions || []); if (nt.length) toast('Partida guardada: ' + nt.map((z) => `${FNAME[z.fac] || 'Ejército ' + (z.owner + 1)}: ${z.issues[0]}${z.issues.length > 1 ? ` (+${z.issues.length - 1} más)` : ''}`).join(' · ') + '. La lista se conserva tal cual; las reglas de composición actuales no la admitirían.', 'bad'); } catch { /* sin aviso */ }
     if (G.mode === 'hot' && G.s.phase !== 'over') { G.curtain = true; showCurtain(); }
     return true;
   } catch (e) { console.error(e); return false; }
@@ -265,8 +282,26 @@ function pickNum(need) {
     paint();
   });
 }
+// v909 H4: elección con vista previa sobre el mapa (campeón sustituido para mantener la coherencia, hueco del modelo recuperado, separación tras el combate): cada opción dibuja las posiciones resultantes y se confirma con «Elegir»
+function pickSkPv(need) {
+  return new Promise((res) => {
+    let el = $('reactPop'); if (!el) { el = document.createElement('div'); el.id = 'reactPop'; document.body.appendChild(el); }
+    const pv = need.skPv, vals = need.opts.map((o) => o[0]); let sel = 0;
+    el.className = 'sheet'; el.hidden = false;
+    for (const ev of ['pointerdown', 'touchstart', 'mousedown']) el.addEventListener(ev, (e) => { if (e.target === el) return; e.stopPropagation(); });
+    try { const u0 = byId(G.s, pv.uid); if (u0) { focus({ x: u0.x, y: u0.y }, 16); view.py -= view.h * 0.2; } } catch { /* sin cámara */ }
+    const paint = () => {
+      UI.skPv = { uid: pv.uid, base: pv.base, mark: pv.mark || [], alt: pv.alts[vals[sel]] || null, sel }; dirty = true;
+      el.innerHTML = `<div class="card ncard" role="dialog" aria-modal="true" data-skpv="1"><p class="nmsg"><b>${esc(need.title)}</b><br>${esc(need.msg).replace(/\n/g, '<br>')}</p><div class="nrow" style="flex-wrap:wrap;gap:6px;justify-content:flex-start">${need.opts.map(([v, l], i) => `<button class="btn small${i === sel ? ' primary' : ''}" data-i="${i}" aria-pressed="${i === sel}">${esc(l)}</button>`).join('')}</div><div class="npunit">Verde: posiciones tras elegir · gris discontinuo: posiciones actuales · rojo: modelo que se retira · dorado: modelo nuevo.</div><div class="nrow"><button class="btn primary" id="spOk">Elegir</button></div></div>`;
+      el.querySelectorAll('[data-i]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); sel = +b.dataset.i; paint(); }));
+      el.querySelector('#spOk').addEventListener('click', (e) => { e.stopPropagation(); el.hidden = true; el.innerHTML = ''; el.className = ''; UI.skPv = null; dirty = true; res(vals[sel]); });
+    };
+    paint();
+  });
+}
 function pickChoice(need) {
   if (need.ack) return pickAck(need);
+  if (need.skPv) return pickSkPv(need);
   if (need.num) return pickNum(need);
   { const e0 = $('reactPop'); if (e0) e0.className = ''; }
   if (need.grid) return pickGrid(need);
@@ -492,10 +527,10 @@ function afterChange() {
   UI.canActIds = new Set();
   if (interactive()) for (const u of alive(s, viewer())) if (s.phase !== 'deploy' && canAct(s, u)) UI.canActIds.add(u.id);
   if (UI.sel) { const u = byId(s, UI.sel); if (!u || u.models <= 0) { UI.sel = null; UI.mode = null; UI.targets = null; } }
-  if (s.nomPick != null && interactive() && (viewer() === s.nomPick || G.mode === 'hot') && !UI.nomOpen) {
+  if (s.nomPick != null && s.phase !== 'over' && !G.aiBusy && !G.curtain && !G.waiting && (viewer() === s.nomPick || G.mode === 'hot') && !UI.nomOpen) { // v881: las decisiones previas a la batalla (nominaciones) se piden DESPUÉS de pulsar «Listo»: interactive() es falso en el despliegue con el jugador ya listo, así que no se puede usar aquí
     UI.nomOpen = true; const k = s.secret?.[s.nomPick], cl = s.nomKind === 'clash', pk = s.nomKind === 'pn' ? pnInfo(s) : ({ wchal: ['Duelo del Guerrero', 'Lobos del Mar: puedes desafiar al rival a un Duelo del Guerrero en lugar de tirar para el primer turno.'], wacc: ['Duelo del Guerrero', 'El rival (Lobos del Mar) te desafía a un Duelo del Guerrero. Si lo rechazas, cuenta como ganador de la tirada.'], wnom: ['Duelo del Guerrero', 'Elige al campeón (1 Herida, infantería o caballería) que combatirá.'], gzd: ['Mirada de los Dioses', 'Has vencido en el Duelo del Guerrero: puedes tirar una vez en la tabla de la Mirada de los Dioses antes de volver a tu unidad (el resultado 1 es perjudicial).'], mists: ['Desde las Brumas', 'Tras el despliegue puedes retirar una unidad desplegada y recolocarla en cualquier punto de tu zona de despliegue (cerca o lejos del enemigo), o no usar la regla.'], reap: ['Segador de Usirian', 'Tras el despliegue, nomina a un personaje de la lista de ejército rival: Apophas repite los impactos y heridas fallados contra él y sus impactos son Mágicos.'], prey: ['Digno de Kurnous', 'Tras el despliegue, nomina a un personaje o monstruo enemigo como presa de la Cacería Salvaje: tus modelos repiten los 1 para impactar contra él y ganas 100 PV si muere, huye o está huyendo al final.'], first: ['Primer turno', 'Has ganado la tirada: elige quién juega el primer turno.'], hans: ['Maestría estratégica', 'Puedes sumar +1, restar 1 o no aplicar modificador a tu tirada para decidir el primer turno.'], bless: ['Bendiciones de la Dama', 'Tras el despliegue puedes arrodillarte y rezar: tus modelos con la regla ganan salvación especial 6+ (5+ contra F5 o más), pero el rival cuenta como ganador de la tirada del primer turno. Se pierde al huir o al rechazar un desafío.'] })[s.nomKind];
-    openModal(`<h3>${pk ? pk[0] : cl ? 'Clash of Steel' : esc(SECRETS[k][0])}</h3><p class="muted">${pk ? pk[1] : cl ? 'Elige al modelo (1 Herida, infantería o caballería) que se batirá en duelo en el puente.' : k === 'bm_scout' ? 'Nomina en secreto un elemento de terreno.' : 'Nomina en secreto una unidad propia.'}</p><div class="col">${nomCands(s, s.nomPick).map((c) => `<button class="btn" data-nom="${c.id}">${esc(c.label)}</button>`).join('')}</div>`);
-    document.querySelectorAll('[data-nom]').forEach((b) => { b.onclick = () => { const r = dispatch({ t: 'secNom', id: b.dataset.nom }); if (r.ok) { UI.nomOpen = false; closeModal(); } }; });
+    openModal(`<div class="card" style="padding:16px;max-height:92vh;overflow:auto"><h3 style="margin-top:0">${pk ? pk[0] : cl ? 'Clash of Steel' : esc(SECRETS[k][0])}</h3><p class="muted">${pk ? pk[1] : cl ? 'Elige al modelo (1 Herida, infantería o caballería) que se batirá en duelo en el puente.' : k === 'bm_scout' ? 'Nomina en secreto un elemento de terreno.' : 'Nomina en secreto una unidad propia.'}</p><div class="col" style="display:flex;flex-direction:column;gap:8px">${nomCands(s, s.nomPick).map((c) => `<button class="btn" data-nom="${c.id}">${esc(c.label)}</button>`).join('')}</div></div>`); // v881: tarjeta con márgenes y botones apilados (antes el contenido salía sin tarjeta, pegado arriba a la izquierda en el móvil)
+    document.querySelectorAll('[data-nom]').forEach((b) => { b.onclick = () => { const r = dispatch({ t: 'secNom', id: b.dataset.nom }); if (r.ok || r.wait) { UI.nomOpen = false; closeModal(); } }; }); // v881: si la acción pide un aviso (popup + OK) devuelve {wait}: la ventana de nominación se cierra igualmente y, al terminar, afterChange la reabre si queda otra decisión pendiente
   }
   if (s.reloc && interactive() && viewer() === s.reloc.owner && !(UI.mode && UI.mode.reloc)) {
     const ru = byId(s, s.reloc.id);
@@ -564,7 +599,7 @@ function pbTween(to, dur) {
   if (!dur) { view.scale = to.scale; view.px = to.px; view.py = to.py; dirty = true; return Promise.resolve(); }
   return new Promise((res) => { const t0 = performance.now(); const step = (now) => { if (tok !== PB.tok) return res(); const k = Math.min(1, (now - t0) / dur), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; view.scale = from.scale * Math.pow(to.scale / from.scale, e); view.px = from.px + (to.px - from.px) * e; view.py = from.py + (to.py - from.py) * e; dirty = true; if (k < 1) requestAnimationFrame(step); else res(); }; requestAnimationFrame(step); });
 }
-function pbCamTo(pts) { // cámara suave hacia los puntos (zoom que los encuadra); respeta el modo 2D/3D (solo mueve px/py/escala)
+function pbCamTo(pts) { // cámara suave hacia los puntos (zoom que los encuadra); (solo mueve px/py/escala)
   if (!PB.camOn || !pts.length || !G) return Promise.resolve();
   const cx = pts.reduce((q, p) => q + p.x, 0) / pts.length, cy = pts.reduce((q, p) => q + p.y, 0) / pts.length;
   let span = 0; for (const p of pts) for (const q of pts) span = Math.max(span, Math.hypot(p.x - q.x, p.y - q.y));
@@ -671,6 +706,7 @@ function onGameOver() {
     note = `<div class="note">La IA ha aprendido de esta partida (${AI.games} partidas aprendidas en este dispositivo).</div>`;
   }
   if (!G.tutorial) store.del('tow_save');
+  if (MATCHED_COMP.has(s.cmp) && !G.tutorial) store.set('tow_scn_played', markPlayed(store.get('tow_scn_played', []) || [], s.scn, !!s.doubles)); // Guía p.17: un escenario jugado no se repite hasta agotar la lista
   note += achNote(recordGame());
   note += campaignResult();
   const vp = s.vp;
@@ -682,19 +718,30 @@ function onGameOver() {
     <header class="hero gohero"><div class="emblem" style="background:${wc}">${draw_ ? IC.combat : IC.k_char}</div><div><h1>${title}</h1><p class="lead">${draw_ ? '' : esc(RES_NAME[s.result] || 'Victoria') + (me === null ? '' : ' de ' + esc(fname(s.winner))) + ' · '}${why}</p></div></header>
     <div class="hbody">
       <div class="goscore">${side(0)}<i>—</i>${side(1)}</div>
+      ${MATCHED_COMP.has(s.cmp) && tpPair(s.result) ? `<div class="note" id="goTP">Puntos de Torneo (Guía de juego igualado, p.6): ${fname(0)} ${tpPair(s.result)[s.winner === 'draw' || s.winner === 0 ? 0 : 1]} — ${fname(1)} ${tpPair(s.result)[s.winner === 'draw' || s.winner === 1 ? 0 : 1]}</div>` : ''}
+      ${s.domVP ? `<div class="note" id="goDom">Dominio (Guía de juego igualado, p.29): ${fname(0)} +${s.domVP[0]} PV · ${fname(1)} +${s.domVP[1]} PV</div>` : ''}
       <div class="gobar"><i style="width:${Math.round(100 * vp[0] / tv)}%;background:${FACTIONS[s.factions[0]].color}"></i><i style="width:${100 - Math.round(100 * vp[0] / tv)}%;background:${FACTIONS[s.factions[1]].color}"></i></div>
       <div class="gostats"><span><b>${Math.max(1, s.turn - (s.endWhy === 'turns' ? 1 : 0))}</b><small>rondas</small></span><span><b>${s.stats?.combats || 0}</b><small>combates</small></span><span><b>${s.stats?.charges || 0}</b><small>cargas</small></span><span><b>${s.stats?.shots || 0}</b><small>disparos</small></span><span><b>${s.stats?.spells || 0}</b><small>hechizos</small></span></div>
       ${note}
       <details class="adv" style="margin-top:12px"><summary><span>Supervivientes<small>Modelos que quedan de cada unidad</small></span>${IC.next}</summary><div class="grid2" style="margin-top:8px"><div><div class="lbl" style="margin-top:0">${fname(0)}</div>${survivors(0)}</div><div><div class="lbl" style="margin-top:0">${fname(1)}</div>${survivors(1)}</div></div></details>
     </div>
-    <footer class="mfoot"><button class="btn primary cta" id="mNew">${IC.play}<span>Nueva partida</span></button><div class="mrow">${AXE_ORDER.indexOf(s.scn) >= 0 && AXE_ORDER.indexOf(s.scn) < AXE_ORDER.length - 1 ? `<button class="btn" id="mLink" title="Battle March, Escenarios enlazados: se juegan en orden y cada jugador mantiene su papel de atacante o defensor">Siguiente escenario enlazado</button>` : ''}${(s.scn === 'surprise' || s.scn === 'monolith') && G.mode === 'ai' && G.linkBase ? `<button class="btn" id="mLinked" title="Batallas enlazadas (Core p.269-273): las bajas de esta batalla afectan a los ejércitos de la siguiente">Siguiente batalla enlazada: ${s.scn === 'surprise' ? 'El Monolito Oscuro' : 'Última resistencia heroica'}</button>` : ''}<button class="btn" id="mAgain">Revancha</button><button class="btn" id="mView">Ver el campo</button></div></footer></div>`);
-  if ($('mLinked')) $('mLinked').onclick = () => { // Batallas enlazadas: aplica las tablas de bajas / unidades destruidas a los ejércitos de la siguiente batalla
+    <footer class="mfoot"><button class="btn primary cta" id="mNew">${IC.play}<span>Nueva partida</span></button><div class="mrow">${AXE_ORDER.indexOf(s.scn) >= 0 && AXE_ORDER.indexOf(s.scn) < AXE_ORDER.length - 1 ? `<button class="btn" id="mLink" title="Battle March, Escenarios enlazados: se juegan en orden y cada jugador mantiene su papel de atacante o defensor">Siguiente escenario enlazado</button>` : ''}${DAWN_ORDER.indexOf(s.scn) >= 0 && DAWN_ORDER.indexOf(s.scn) < DAWN_ORDER.length - 1 ? `<button class="btn" id="mLinkD" title="Dawn of the Storm Dragon: batallas enlazadas. Escribe las listas de la siguiente batalla; el ganador de esta recibe su recompensa de victoria">Siguiente batalla de Dawn of the Storm Dragon</button>` : ''}${(s.scn === 'surprise' || s.scn === 'monolith') && G.mode === 'ai' && G.linkBase ? `<button class="btn" id="mLinked" title="Batallas enlazadas (Core p.269-273): las bajas de esta batalla afectan a los ejércitos de la siguiente">Siguiente batalla enlazada: ${s.scn === 'surprise' ? 'El Monolito Oscuro' : 'Última resistencia heroica'}</button>` : ''}<button class="btn" id="mAgain">Revancha</button><button class="btn" id="mView">Ver el campo</button></div></footer></div>`);
+  if ($('mLinked')) $('mLinked').onclick = async () => { // Batallas enlazadas: aplica las tablas de bajas / unidades destruidas a los ejércitos de la siguiente batalla
+    { // las tablas se muestran ANTES de tirar los dados (con las unidades que deben tirar)
+      const B0 = G.linkBase, st = s.scn === 'surprise' ? 2 : 3, w0 = s.winner === 'draw' ? null : s.winner, nd = [];
+      for (const o of [0, 1]) { if (st === 3 && w0 !== null && o !== w0) continue; const r = linkedArmy(s, o, B0.armies[o], st, () => 1); for (const n of r.need) nd.push(`${fname(o)}: ${n.name} (${n.kind === 'dead' ? 'tabla de unidades retiradas del juego' : 'tabla de bajas'})`); }
+      if (nd.length) await pickAck({ title: 'Batallas enlazadas: persistencia de bajas', msg: `Se tirará 1D6 por cada unidad afectada:\n${nd.join('\n')}`, tbls: linkedTables(st), okLabel: 'Tirar los dados' });
+    }
     const B = G.linkBase, d6f = () => 1 + Math.floor(Math.random() * 6), logs = [], cl = (a) => a.filter((e) => e.models > 0);
     let armies, nxt, zsw = 0;
     if (s.scn === 'surprise') { armies = [0, 1].map((o) => { const r = linkedArmy(s, o, B.armies[o], 2, d6f); logs.push(...r.log.map((t) => `${fname(o)}: ${t}`)); return cl(r.army); }); nxt = 'monolith'; }
     else { const w = s.winner === 'draw' ? (Math.random() < 0.5 ? 0 : 1) : s.winner; armies = [0, 1].map((o) => { if (o !== w) return B.orig[o].map((e) => ({ ...e })); const r = linkedArmy(s, o, B.armies[o], 3, d6f); logs.push(...r.log.map((t) => `${fname(o)}: ${t}`)); return cl(r.army); }); nxt = 'laststand'; zsw = w === 0 ? 1 : 0; }
     setup.scn = nxt; setup.zsw = zsw; setup.linked = { armies, orig: B.orig, stage: nxt === 'monolith' ? 2 : 3 };
     closeModal(); if (logs.length) toast(logs.slice(0, 6).join(' · '), 'ok'); startFromMenu();
+  };
+  if ($('mLinkD')) $('mLinkD').onclick = () => { // v901 C8 (cathay_dawn.txt «Boons of Victory»): Un Arribo Oportuno → Asalto a Leonen → Reconquista de Hollum; el ganador de la batalla anterior recibe su recompensa
+    const nx = DAWN_ORDER[DAWN_ORDER.indexOf(s.scn) + 1], atkWon = s.winner === 0; setup.scn = nx; setup.boon = nx === 'leonen' ? (s.winner === 'draw' ? null : atkWon ? 'gaze' : 'art') : nx === 'hollum' ? (s.winner === 'draw' ? null : atkWon ? 'vst' : 'hdef') : null;
+    closeModal(); toast(setup.boon === 'vst' ? 'Recompensa de victoria: hasta 3 unidades del atacante ganan Vanguardia y hasta 3 ganan Tozudo sin coste (las eliges al empezar la batalla)' : setup.boon === 'hdef' ? 'Recompensa de victoria: el defensor añade una lista de 500 puntos de Guerreros del Caos; todas sus unidades tienen Emboscadores y empiezan en reserva' : setup.boon === 'gaze' ? 'Recompensa de victoria: una vez por partida, cada personaje del defensor puede repetir el D6 de la Mirada de los Dioses' : setup.boon === 'art' ? 'Recompensa de victoria: una vez por partida, cada máquina de guerra atacante puede repetir un dado de Artillería' : 'Siguiente batalla de Dawn of the Storm Dragon: escribe las listas', 'ok'); showMenu();
   };
   if ($('mLink')) $('mLink').onclick = () => { setup.scn = AXE_ORDER[AXE_ORDER.indexOf(s.scn) + 1]; setup.zsw = s.atk === 1 ? 1 : 0; closeModal(); startFromMenu(); };
   if ($('mAgain')) $('mAgain').onclick = () => { closeModal(); startFromMenu(); };
@@ -703,6 +750,7 @@ function onGameOver() {
   if ($('mCamp')) $('mCamp').onclick = campaignMenu;
   if ($('mPaint')) $('mPaint').onclick = () => { const c = store.get('tow_camp', null); if (c && c.kind === 'glory' && c.painted == null) { c.painted = true; if (c.g <= 2) c.cp += 1; store.set('tow_camp', c); toast(c.g <= 2 ? '+1 PC por jugar con el ejército pintado' : 'Sin PC: solo cuentan las dos primeras partidas de la fase', 'ok'); } $('mPaint').hidden = true; };
 }
+const DAWN_ORDER = ['timely', 'leonen', 'hollum']; // Dawn of the Storm Dragon p.28-33: tres batallas enlazadas
 const AXE_ORDER = ['bm_weisnicht', 'bm_belcedas', 'bm_raiders', 'bm_karak', 'bm_sturdham', 'bm_gemelwald']; // Battle March p.22: escenarios enlazados de Axe Bite Pass, en el orden del libro
 // ---------- campaña (Core Rulebook p.300: árbol de campaña y liga) ----------
 const TREE = { meet: ['meet', 'flank', 'glory'], flank: ['flank', 'tower', 'gisoreux'], glory: ['glory', 'gisoreux', 'odo'], tower: ['tower', 'AM', 'Am'], gisoreux: ['gisoreux', 'Am', 'Bm'], odo: ['odo', 'Bm', 'BM'] };
@@ -717,6 +765,7 @@ function campaignMenu() {
     sub = `${FNAME[setup.side]} · ${setup.limit} pts · contra la IA`;
     body = `<button class="ctile" id="cTree"><span class="ubadge big" style="--c:var(--brass)">${IC.move}</span><span><b>Árbol de campaña</b><small>Empieza en Encuentro. Cada resultado decide la siguiente batalla (Ataque de flanco, Batalla abierta, Mando y control, Paso de montaña, Punto de ruptura) hasta una victoria mayor o menor. Un empate repite la batalla.</small></span>${IC.next}</button>
     <button class="ctile" id="cLeague"><span class="ubadge big" style="--c:var(--brass)">${IC.army}</span><span><b>Liga</b><small>Una batalla contra cada uno de los demás ejércitos, con escenario por la tabla de Batalla Campal. Victoria aplastante 3 PC, victoria 2, empate 1, derrota 0; desempata el total de PV.</small></span>${IC.next}</button>
+    <button class="ctile" id="cTeam"><span class="ubadge big" style="--c:var(--brass)">${IC.army}</span><span><b>Torneo por equipos</b><small>Matched Play, Eventos por equipos: 4 contra 4, cada lista de composición y cada personaje con nombre solo una vez por equipo, emparejamiento Vanguardia / Línea de batalla / Retaguardia, Puntos de Torneo y desempates. Tú juegas una partida; la IA decide con su aprendizaje.</small></span>${IC.next}</button>
     <button class="ctile" id="cGlory"><span class="ubadge big" style="--c:var(--brass)">${IC.k_char}</span><span><b>Camino a la Gloria</b><small>Arcane Journal Westerland p.18-21: empiezas con 500 puntos y creces por fases; ganas Puntos de Campaña, Experiencia y Habilidades de veterano; las unidades y personajes pueden perderlas o morir.</small></span>${IC.next}</button>
     <div class="seg" id="cRounds" style="margin-top:10px">${[[1, 'Una vez contra cada ejército'], [2, 'Dos veces'], [3, 'Tres veces']].map(([v, t]) => `<button data-v="${v}" class="${(store.get('tow_lr', 1) || 1) === v ? 'on' : ''}">${t}</button>`).join('')}</div>
     <p class="muted" style="font-size:13px;margin:12px 2px 0">Las dos formas de enlazar batallas que propone el libro de reglas. Se juega con tu ejército actual.</p>`;
@@ -734,6 +783,12 @@ function campaignMenu() {
       ${pend.length ? `<p class="muted" style="margin:10px 2px"><b>Tras la batalla</b>: gasta la Experiencia y resuelve las pérdidas.</p>${pend.map((q, i) => `<div class="crow"><span><b>${esc(q.name)}</b><small>${q.t === 'xp' ? `${q.xp} PX · ${q.isChar ? 'Comandante curtido' : 'Habilidades de veterano'}` : q.isChar ? 'Muerte y deshonra' : 'Pérdidas de batalla'}</small></span><button class="btn small" data-gl="${i}">${q.t === 'xp' ? 'Tirar' : 'Tirar D6'}</button></div>`).join('')}` : ''}
       ${vs.length ? `<p class="muted" style="margin:12px 2px 4px"><b>Veteranos</b></p>${vs.map(([k, r]) => `<div class="crow"><span><b>${esc(r.name)}</b><small>${esc(gloryTxt(r))}</small></span><em>${r.xp} PX</em></div>`).join('')}` : '<p class="muted" style="margin:12px 2px">Todavía no hay unidades con experiencia.</p>'}`;
     foot = `<button class="btn primary cta" id="cPlay">${IC.play}<span>Jugar (${lim} pts)</span></button><div class="mrow"><button class="btn" id="cBack">Volver</button><button class="btn" id="cPhase">${c.phase < c.phases ? 'Terminar fase' : 'Terminar campaña'}</button><button class="btn" id="cReset">Abandonar</button></div>`;
+  } else if (c.kind === 'team') {
+    const sc = teamTotals(c); sub = `Torneo por equipos · ${c.limit} pts · ${esc(scnName(c.scn))}`;
+    body = `<div class="goscore"><div class="gos" style="--c:var(--brass)"><small>Tu equipo</small><b>${sc[0].tp}</b><em>TP</em><span>diferencia de PV ${sc[0].vpDiff}</span></div><div class="gos" style="--c:var(--ink2)"><small>Equipo de la IA</small><b>${sc[1].tp}</b><em>TP</em><span>diferencia de PV ${sc[1].vpDiff}</span></div></div>
+      ${c.pairs.map((m, i) => `<div class="crow ${m.mine && !m.res ? 'cur' : ''}"><i style="background:${FACTIONS[c.A[m.a].fac].color}"></i><span><b>${esc(FNAME[c.A[m.a].fac])} (${m.a === 0 ? 'tú' : 'compañero ' + (m.a + 1)}) contra ${esc(FNAME[c.B[m.b].fac])}</b><small>${esc(m.tipo)}${m.res ? ` · ${m.res.vpA} - ${m.res.vpB} PV · ${m.res.tpA} - ${m.res.tpB} TP (${esc(TEAM_RES[m.res.cat] || m.res.cat)})` : ''}</small></span></div>`).join('')}
+      <p class="muted" style="font-size:13px;margin:10px 2px 0">Desempates: 1) diferencia de PV, 2) PV a favor, 3) Generales muertos (acumulativos). Los tres compañeros juegan contra la IA cuando acabas tu partida.</p>`;
+    foot = `${c.pairs.every((m) => m.res) ? '' : `<button class="btn primary cta" id="cPlay">${IC.play}<span>Jugar mi partida</span></button>`}<div class="mrow"><button class="btn" id="cBack">Volver</button><button class="btn" id="cReset">Abandonar torneo</button></div>`;
   } else {
     const done = c.i >= c.opps.length, tot = c.res.reduce((t, r) => t + r.cp, 0), vps = c.res.reduce((t, r) => t + r.vp, 0);
     sub = `Liga · ${FNAME[c.side]} · ${c.i}/${c.opps.length} batallas`;
@@ -752,6 +807,7 @@ function campaignMenu() {
     { const n = store.get('tow_lr', 1) || 1, base = opps.slice(); opps = []; for (let r = 0; r < n; r++) opps.push(...base); } // Core p.300: cada participante juega contra cada otro una vez (o dos, o tres)
     store.set('tow_camp', { kind: 'league', side: setup.side, limit: setup.limit, opps, scns: opps.map(() => PITCHED[Math.floor(Math.random() * 6)]), i: 0, res: [] }); campaignMenu();
   });
+  on('cTeam', teamSetup);
   on('cGlory', () => { store.set('tow_camp', { kind: 'glory', side: setup.side, opp: setup.opp, phases: 4, inc: 500, phase: 1, g: 0, cp: 0, vet: {}, pend: [] }); campaignMenu(); });
   on('cPhase', async () => { const k = store.get('tow_camp', null); if (!k) return; if (k.phase >= k.phases) { openModal(`<div class="card"><h2>Camino a la Gloria terminado</h2><p>Puntos de campaña: <b>${k.cp}</b>. «Campeón de campeones» al participante con más PC.</p><div class="mrow"><button class="btn" id="gDone">Cerrar</button></div></div>`); $('gDone').onclick = () => { store.del('tow_camp'); campaignMenu(); }; return; } k.phase++; k.g = 0; store.set('tow_camp', k); toast(`Fase ${k.phase}: actualiza tu lista de muster (${500 + (k.phase - 1) * k.inc} pts)`, 'ok'); campaignMenu(); });
   document.querySelectorAll('[data-gl]').forEach((b) => (b.onclick = () => gloryRoll(+b.dataset.gl)));
@@ -759,7 +815,8 @@ function campaignMenu() {
   on('cPlay', async () => {
     const k = store.get('tow_camp', null); if (!k) return;
     setup.mode = 'ai'; setup.side = k.side; setup.limit = k.limit;
-    if (k.kind === 'glory') { setup.limit = 500 + (k.phase - 1) * k.inc; setup.comp = 'bm'; setup.opp = Object.keys(FACTIONS).filter((f) => f !== k.side)[Math.floor(Math.random() * (Object.keys(FACTIONS).length - 1))]; setup.scn = PITCHED[Math.floor(Math.random() * 6)]; }
+    if (k.kind === 'team') { const m = k.pairs.find((q) => q.mine && !q.res); setup.side = k.A[m.a].fac; setup.opp = k.B[m.b].fac; setup.limit = k.limit; setup.scn = k.scn; setup.lists = { ...(setup.lists || {}), [setup.side]: k.A[m.a].list, [setup.opp]: k.B[m.b].list }; }
+    else if (k.kind === 'glory') { setup.limit = 500 + (k.phase - 1) * k.inc; setup.comp = 'bm'; setup.opp = Object.keys(FACTIONS).filter((f) => f !== k.side)[Math.floor(Math.random() * (Object.keys(FACTIONS).length - 1))]; setup.scn = PITCHED[Math.floor(Math.random() * 6)]; }
     else if (k.kind === 'tree') { setup.opp = k.opp; setup.scn = TREE[k.node][0]; } else { setup.opp = k.opps[k.i]; setup.scn = k.scns[k.i]; }
     await startFromMenu(); if (G) { k.seed = G.s.seed; if (k.kind === 'glory') gloryStart(k, G.s); store.set('tow_camp', k); }
   });
@@ -823,6 +880,56 @@ async function gloryRoll(i) {
   c.pend.splice(i, 1); store.set('tow_camp', c);
   openModal(`<div class="card"><h2>${esc(q.name)}</h2><p>${esc(msg)}</p><div class="mrow"><button class="btn primary" id="gOk">OK</button></div></div>`); $('gOk').onclick = campaignMenu;
 }
+// ---- v910 Fase H5: Torneo por equipos (Matched Play Guide, Eventos por equipos; js/team.js) ----
+const TEAM_RES = { CD: 'Derrota aplastante', RD: 'Derrota clara', MD: 'Derrota ajustada', D: 'Empate', MV: 'Victoria ajustada', RV: 'Victoria clara', CV: 'Victoria aplastante' };
+const TEAM_LISTS = Object.keys(FACTIONS).flatMap((f) => Object.entries(LISTS[f] || { grand: 'Gran Ejército' }).map(([l, n]) => ({ v: f + '|' + l, fac: f, list: l, t: `${FNAME[f]} · ${n}` })));
+const teamMine = (c, i) => c.pairs[i].mine;
+function teamTotals(c) {
+  const g = (side) => c.pairs.filter((m) => m.res).map((m) => (side === 0 ? { tp: m.res.tpA, vp: m.res.vpA, vpOpp: m.res.vpB, gen: m.res.gensA } : { tp: m.res.tpB, vp: m.res.vpB, vpOpp: m.res.vpA, gen: m.res.gensB }));
+  return [teamScore(g(0)), teamScore(g(1))];
+}
+const teamOk = (title, html) => new Promise((res) => { openModal(`<div class="card"><h2>${esc(title)}</h2><div style="margin:8px 0 14px">${html}</div><div class="mrow"><button class="btn primary" id="tOk">OK</button></div></div>`); $('tOk').onclick = () => res(true); });
+function teamSetup() {
+  if (!PRESETS.empire[setup.limit]) setup.limit = 1000; // los equipos usan los ejércitos preparados de 500/1000/… pts
+  const pick = UI.teamPick || (UI.teamPick = [0, 1, 2, 3].map((i) => TEAM_LISTS.find((q) => q.fac === Object.keys(FACTIONS)[i % Object.keys(FACTIONS).length] && q.list === 'grand')?.v || TEAM_LISTS[i].v));
+  const mem = (v) => { const q = TEAM_LISTS.find((x) => x.v === v); return { fac: q.fac, list: q.list }; };
+  const A = pick.map(mem), B0 = (() => { const used = new Set(), out = []; for (const q of TEAM_LISTS.slice().sort(() => Math.random() - 0.5)) { if (out.length < TEAM_SIZE && !used.has(q.v)) { used.add(q.v); out.push({ fac: q.fac, list: q.list }); } } return out; })();
+  const iss = teamIssues(A.map((m) => ({ ...m, army: PRESETS[m.fac][setup.limit] })));
+  openModal(`<div class="card home camp"><header class="hero"><div class="emblem">${IC.army}</div><div><h1>Torneo por equipos</h1><p class="lead">4 contra 4 · ${setup.limit} pts</p></div></header><div class="hbody">
+    <p class="muted" style="margin:2px 2px 10px">Cada lista de composición (Ejército Grande o de Infamia) solo puede usarse una vez por equipo y cada personaje con nombre solo una vez por equipo. Eres el jugador 1; la IA maneja a tus compañeros y al equipo rival, y decide con su valoración aprendida.</p>
+    ${A.map((m, i) => `<div class="lbl">${i === 0 ? 'Tú (jugador 1)' : 'Compañero ' + (i + 1)}</div><select class="sel" data-tm="${i}">${TEAM_LISTS.map((q) => `<option value="${q.v}" ${q.v === pick[i] ? 'selected' : ''}>${esc(q.t)}</option>`).join('')}</select>`).join('')}
+    ${iss.length ? `<div class="note" style="margin-top:10px">${iss.map(esc).join('<br>')}</div>` : ''}</div>
+    <footer class="hfoot"><button class="btn primary cta" id="tGo" ${iss.length ? 'disabled' : ''}>${IC.play}<span>Emparejar equipos</span></button><div class="mrow"><button class="btn" id="tBack">Volver</button></div></footer></div>`);
+  document.querySelectorAll('[data-tm]').forEach((e) => (e.onchange = () => { pick[+e.dataset.tm] = e.value; teamSetup(); }));
+  $('tBack').onclick = campaignMenu; $('tGo').onclick = () => teamStart(A, B0);
+}
+async function teamStart(A, B) {
+  const limit = setup.limit, w = AI.weights, scn = PITCHED[Math.floor(Math.random() * 6)], nm = (T, i) => FNAME[T[i].fac];
+  const A2 = A.map((m) => ({ ...m, army: PRESETS[m.fac][limit] })), B2 = B.map((m) => ({ ...m, army: PRESETS[m.fac][limit] }));
+  await teamOk('Escenario de la ronda', `Todos los miembros de un equipo juegan el mismo escenario: <b>${esc(scnName(scn))}</b>. Dispones de quince minutos para estudiar las listas rivales: ${B.map((m, i) => esc(FNAME[m.fac] + ' (' + (LISTS[m.fac] || {})[m.list] + ')')).join(', ')}.`);
+  // Paso 1: Vanguardia (los dos equipos eligen en secreto y revelan a la vez)
+  const vA = await gloryChoose('Paso 1: elige tu jugador de Vanguardia', A.map((m, i) => (i === 0 ? 'Tú · ' : 'Compañero ' + (i + 1) + ' · ') + FNAME[m.fac]));
+  const vB = aiVanguard(B2, A2, limit, w); await teamOk('Paso 1: Vanguardias reveladas', `Tu equipo: <b>${esc(nm(A, vA))}</b>. Equipo rival (decisión de la IA): <b>${esc(nm(B, vB))}</b>.`);
+  // Paso 2: dos Línea de batalla; el que queda es la Retaguardia
+  const left = [0, 1, 2, 3].filter((i) => i !== vA), rIdx = await gloryChoose('Paso 2: ¿quién será tu Retaguardia? (los otros dos son tu Línea de batalla)', left.map((i) => (i === 0 ? 'Tú · ' : 'Compañero ' + (i + 1) + ' · ') + FNAME[A[i].fac]));
+  const bA = left.filter((_, k) => k !== rIdx), bB = aiBattleline(B2, A2, limit, w, vB);
+  await teamOk('Paso 2: Líneas de batalla reveladas', `Tu Línea de batalla: <b>${bA.map((i) => esc(nm(A, i))).join(' y ')}</b>. Línea de batalla rival (IA): <b>${bB.map((i) => esc(nm(B, i))).join(' y ')}</b>.`);
+  // Paso 3: cada Vanguardia elige a qué Línea de batalla rival se enfrenta
+  const kk = await gloryChoose(`Paso 3: tu Vanguardia (${nm(A, vA)}) elige a qué Línea de batalla rival se enfrenta`, bB.map((i) => FNAME[B[i].fac] + ' (' + (LISTS[B[i].fac] || {})[B[i].list] + ')')), pickA = bB[kk];
+  const pickB = aiPickOpponent(B2[vB], bA, A2, limit, w);
+  // Paso 4: automático
+  const pairs = teamPairing({ vA, vB, bA, bB, pickA, pickB });
+  await teamOk('Paso 4: emparejamiento automático', `Cada Retaguardia se enfrenta a la Línea de batalla rival sin emparejar. Partidas: ${pairs.map((m) => esc(FNAME[A[m.a].fac] + ' contra ' + FNAME[B[m.b].fac])).join('; ')}.`);
+  store.set('tow_camp', { kind: 'team', A, B, limit, scn, pairs: pairs.map((m) => ({ ...m, mine: m.a === 0, res: null })), seed: null, round: 1 }); campaignMenu();
+}
+function teamEnd(c, s) {
+  const k = c.pairs.findIndex((m) => m.mine && !m.res), w = AI.weights;
+  const put = (m, vpA, vpB, gA, gB) => { const t = gameTP(vpA, vpB, c.limit, 'melee'); m.res = { vpA, vpB, tpA: t.tpA, tpB: t.tpB, cat: t.cat, gensA: gA, gensB: gB }; };
+  put(c.pairs[k], s.vp[0], s.vp[1], gensSlain(s, 1), gensSlain(s, 0));
+  c.pairs.forEach((m, i) => { if (m.res) return; const r = simulateGame(c.A[m.a], c.B[m.b], c.limit, c.scn, w, (s.seed || 1) + i); put(m, r.vpA, r.vpB, r.gensA, r.gensB); });
+  const [ta, tb] = teamTotals(c);
+  return `Torneo por equipos: tu equipo ${ta.tp} TP contra ${tb.tp} TP (diferencia de PV ${ta.vpDiff}). ${ta.tp > tb.tp ? '¡Victoria del equipo!' : ta.tp < tb.tp ? 'Derrota del equipo.' : 'Empate en TP: desempate por diferencia de PV' + (ta.vpDiff === tb.vpDiff ? ', PV a favor y Generales muertos' : '') + '.'}`;
+}
 function campaignResult() {
   const c = store.get('tow_camp', null), s = G.s;
   if (!c || c.seed !== s.seed) return '';
@@ -834,7 +941,8 @@ function campaignResult() {
     c.hist.push({ node: c.node, r });
     if (r !== 'D') { const nx = TREE[c.node][r === 'A' ? 1 : 2]; if (TREE_END[nx]) c.end = nx; else c.node = nx; }
     txt = c.end ? `Campaña terminada: ${TREE_END[c.end]}.` : r === 'D' ? 'Empate: la batalla se repite.' : `Siguiente batalla: ${scnName(c.node)}.`;
-  } else {
+  } else if (c.kind === 'team') txt = teamEnd(c, s);
+  else {
     const diff = s.vp[0] - s.vp[1], cp = r === 'A' ? (s.result === 'CV' ? 3 : 2) : r === 'D' ? 1 : 0;
     c.res.push({ opp: c.opps[c.i], scn: c.scns[c.i], cp, vp: diff, pv: s.vp[0] }); c.i++;
     txt = `+${cp} Puntos de Campaña (total ${c.res.reduce((t, x) => t + x.cp, 0)}).${c.i >= c.opps.length ? ' ¡Liga terminada!' : ''}`;
@@ -976,8 +1084,8 @@ async function spDecide(cid) {
   G.sg = G.sg || {}; if (!c.spellAlt) G.sg['x' + c.id] = 1; // decisión tomada: la ficha ya no la ofrece
   if (c.legAlt?.orig) { const A = c.legAlt, ks = A.orig.filter((k) => k !== A.repl), r = await sgPop({ title: `Lore Legacy: ${c.name}`, msg: `Hechizos tirados: ${A.orig.filter((k) => k !== A.repl || A.last === A.repl).map(nm).join(', ')}. Puedes descartar uno y tomar ${nm(A.repl)} (hechizo del Saber de tu facción), o conservar los tirados.`, tbls: [], btns: [...ks.map((k) => [`Cambiar ${nm(k)} por ${nm(A.repl)}`, false]), ['Conservar los hechizos tirados', true]] }); dispatch({ t: 'legPick', id: c.id, drop: r < ks.length ? ks[r] : 'none' }); renderAll(); return; }
   if (c.covenAlt) { const A = c.covenAlt, r = await sgPop({ title: `Aquelarre: ${c.name}`, msg: `Hechizo aleatorio: ${nm(A.rolled)}. FAQ de Fuego y Fe: tras verlo, puedes descartarlo y tomar el hechizo de firma de uno de los dos Saberes.`, tbls: [], btns: [[`Quedarme con ${nm(A.rolled)}`, true], ...A.sigs.map((k) => [`Cambiarlo por el hechizo de firma ${nm(k)}`, false])] }); dispatch({ t: 'covenPick', id: c.id, pick: r === 0 ? 'rolled' : A.sigs[r - 1] }); renderAll(); return; }
-  if (c.tomeAlt) { const sig = LORES[c.lore]?.sig, opts = []; for (const k of c.spells.filter((x) => x !== sig)) for (const n of c.tomeAlt.pool.filter((x) => !c.spells.includes(x))) opts.push([k, n]);
-    const r = await sgPop({ title: `Tomo de los Dioses Oscuros: ${c.name}`, msg: `Conoce: ${c.spells.map(nm).join(', ')}. Por cada hechizo que descartes, puedes tomar uno del Saber del Caos.`, tbls: [], btns: [...opts.map(([k, n]) => [`Cambiar ${nm(k)} por ${nm(n)}`, false]), ['No cambiar nada', true]] }); if (r < opts.length) dispatch({ t: 'tomePick', id: c.id, drop: opts[r][0], take: opts[r][1] }); renderAll(); }
+  if (c.tomeAlt) { const sig = c.tomeAlt.free ? null : LORES[c.lore]?.sig, opts = []; for (const k of c.spells.filter((x) => x !== sig)) for (const n of c.tomeAlt.pool.filter((x) => !c.spells.includes(x))) opts.push([k, n]);
+    const r = await sgPop({ title: `${c.tomeAlt.free ? 'Familiar de Saber' : 'Tomo de los Dioses Oscuros'}: ${c.name}`, msg: `Conoce: ${c.spells.map(nm).join(', ')}. ${c.tomeAlt.free ? 'Puedes elegir qué hechizos conoce, incluida la firma, de su Saber.' : 'Por cada hechizo que descartes, puedes tomar uno del Saber del Caos.'}`, tbls: [], btns: [...opts.map(([k, n]) => [`Cambiar ${nm(k)} por ${nm(n)}`, false]), ['No cambiar nada', true]] }); if (r < opts.length) { dispatch({ t: 'tomePick', id: c.id, drop: opts[r][0], take: opts[r][1] }); if (c.tomeAlt.free) { renderAll(); return; } } renderAll(); }
 }
 async function spellGenFlow(owner) {
   if (!G || window.__TOW_NOACK || (window.__TOW_AUTOACK && !window.__TOW_SG)) return;
@@ -1065,7 +1173,7 @@ function showMenu() {
     <div class="lbl">Puntos por ejército</div><select id="sLimit" class="sel">${[...(/^bm_/.test(setup.scn) ? [400, 450, 500, 550, 600, 650, 700, 750] : scnReq() ? (scnReq().limits || [scnReq().limit]) : [...new Set([500, 1000, 1500, 2000, ...(SCN_REQ[setup.scn] && setup.scnFree ? [SCN_REQ[setup.scn].limit] : [])])].sort((a, b) => a - b))].map((v) => `<option value="${v}" ${setup.limit === v ? 'selected' : ''}>${v} puntos</option>`).join('')}</select>
     <div class="lbl">Tamaño de mesa</div><div class="seg" id="sTbl">${['std', 'min'].map((v) => { const tb = tableFor(v, setup.limit); return `<button data-v="${v}" class="${(setup.tsize || 'std') === v ? 'on' : ''}">${v === 'std' ? 'Normal' : 'Reducida'}<small>${tb.h}"×${tb.w}"</small></button>`; }).join('')}</div>${setup.tsize === 'min' ? '<div class="note" style="margin:4px 0 6px">Mesa reducida (mínimo recomendado del reglamento): las zonas de despliegue conservan su fondo y la tierra de nadie se acorta.</div>' : ''}
     <div class="lbl">Tipo de partida</div><div class="seg" id="sGame">${Object.entries(GAME_MODES).map(([v, t]) => `<button data-v="${v}" class="${modeOf(setup.scn) === v ? 'on' : ''}">${t}<small>${v === 'bm' ? 'mesa reducida, 400-750 pts' : 'reglamento base, 500-2.000 pts'}</small></button>`).join('')}</div>
-    <div class="lbl">Escenario</div><select id="sScn" class="sel">${(modeOf(setup.scn) === 'bm' ? BM_SCN_IDS : NORMAL_SCN_IDS).map((k) => `<option value="${k}" ${setup.scn === k ? 'selected' : ''}>${esc(SCENARIOS[k].name)}</option>`).join('')}</select>${modeOf(setup.scn) === 'bm' ? '<div class="row" style="margin:4px 0"><button class="btn small" id="sScnD6">🎲 Escenario narrativo al azar (D6)</button></div>' : ''}<div class="note" style="margin:4px 0 10px">${esc(SCENARIOS[setup.scn].desc)}</div>
+    <div class="lbl">Escenario</div><select id="sScn" class="sel">${(modeOf(setup.scn) === 'bm' ? BM_SCN_IDS : NORMAL_SCN_IDS).map((k) => `<option value="${k}" ${setup.scn === k ? 'selected' : ''}>${esc(SCENARIOS[k].name)}</option>`).join('')}</select>${modeOf(setup.scn) === 'bm' ? '<div class="row" style="margin:4px 0"><button class="btn small" id="sScnD6">🎲 Escenario narrativo al azar (D6)</button></div>' : '<div class="row" style="margin:4px 0"><button class="btn small" id="sScnP">🎲 Batalla campal al azar (D6, Core p.287)</button> <button class="btn small" id="sScnU">🎲 Al azar entre los no jugados (Guía p.17)</button></div>'}<div class="note" style="margin:4px 0 10px">${esc(SCENARIOS[setup.scn].desc)}</div>
     <details class="adv" id="mAdv" ${UI.advOpen ? 'open' : ''}><summary><span>Opciones avanzadas<small>Terreno, composición, duración y objetivos</small></span>${IC.next}</summary>
     <div class="lbl">Terreno</div><div class="seg" id="sTer">${[['classic', 'Clásico'], ['random', 'Según reglas'], ['waste', 'Wasteland 2D6'], ['shadow', 'Shadowlands 2D6'], ['custom', 'Personalizado']].map(([v, t]) => `<button data-v="${v}" class="${setup.tmode === v ? 'on' : ''}">${t}</button>`).join('')}</div>${setup.tmode === 'waste' || setup.tmode === 'shadow' ? `<div class="row" style="margin:-4px 0 12px"><label class="muted" style="font-size:12.5px">Rasgos de maleza/rocosos/pendientes <select id="sTdd"><option value="diff" ${setup.tdd !== 'danger' ? 'selected' : ''}>difíciles</option><option value="dang" ${setup.tdd === 'danger' ? 'selected' : ''}>peligrosos</option></select></label></div>` : ''}
     ${setup.tmode === 'custom' ? `<div class="row" style="margin:-4px 0 12px"><button class="btn small" id="edT">Editar terreno (${(setup.terrain || []).length} elementos)</button></div>` : setup.tmode === 'random' || setup.scn !== 'glory' ? '<div class="note" style="margin:-6px 0 10px">Se genera al empezar: 6 elementos, a 12" o más del centro y 3" o más entre sí, en parejas simétricas.</div>' : ''}
@@ -1076,12 +1184,13 @@ function showMenu() {
     ${(setItemCut(/^bm_/.test(setup.scn) ? +setup.itemCut || 0 : 0), '')}${/^bm_/.test(setup.scn) ? `<div class="lbl">Evento (Battle March, juego organizado)</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><label class="muted" style="font-size:12.5px">Reducir objetos y runas <select id="sItemCut">${[0, 10, 20, 30, 40, 50].map((v) => `<option value="${v}" ${(+setup.itemCut || 0) === v ? 'selected' : ''}>${v ? '−' + v + ' %' : 'sin reducción'}</option>`).join('')}</select></label><label class="muted" style="font-size:12.5px">Terreno máximo <select id="sTerrMax">${[12, 8].map((v) => `<option value="${v}" ${(+setup.terrMax || 12) === v ? 'selected' : ''}>${v}"</option>`).join('')}</select></label></div>` : ''}
     <div class="lbl">Objetivo secreto (Matched Play Guide)</div><select id="sSecret" style="width:100%;margin-bottom:6px">${[["none", "Sin objetivos secretos"], ...(setup.secretPool || SECRET_IDS).map((k) => [k, SECRETS[k][0] + " · " + SECRETS[k][2] + " PV"])].map(([v, t]) => `<option value="${v}" ${setup.secret === v ? "selected" : ""}>${t}</option>`).join("")}</select><div style="margin:0 0 6px"><button class="btn small" id="sSecPool" title="Partidas informales (Battle March p.44): se genera al azar una reserva de tres objetivos secretos y se elige uno; si ninguno es posible, se sortea otra">${setup.secretPool ? 'Sortear otra reserva de 3' : 'Partida informal: sortear reserva de 3'}</button>${setup.secretPool ? ` <button class="btn small" id="sSecAll">Ver todos</button>` : ''}</div>${setup.secret && setup.secret !== "none" ? `<div class="note" style="margin:0 0 10px">${SECRETS[setup.secret][1]} El rival también elige uno en secreto; ambos se revelan al final.</div>` : ""}
     ${/^bm_/.test(setup.scn) ? `<div class="lbl">Objetivo secundario de Battle March</div><div class="seg" id="sRaid">${[[0, 'Ninguno'], [1, 'Raid & Burn']].map(([v, tt]) => `<button data-v="${v}" class="${(setup.raid ? 1 : 0) === v ? 'on' : ''}">${tt}</button>`).join('')}</div>` : ''}
+    ${setup.scn === 'bm_weisnicht' ? `<div class="lbl">Río de agua rápida (Dawn of the Storm Dragon p.24)</div><div class="seg" id="sFastW">${[[0, 'Río normal'], [1, 'Agua rápida']].map(([v, tt]) => `<button data-v="${v}" class="${(setup.fastW ? 1 : 0) === v ? 'on' : ''}">${tt}</button>`).join('')}</div>` : ''}
     ${SCENARIOS[setup.scn]?.feat ? `<div class="lbl">Rasgo especial del escenario (AJ Bestias: Piedra de las Manadas)</div><div class="seg" id="sHerd">${[[0, 'El del escenario'], [1, 'Sustituir por la Piedra']].map(([v, tt]) => `<button data-v="${v}" class="${(setup.herdRepl ? 1 : 0) === v ? 'on' : ''}">${tt}</button>`).join('')}</div>` : ''}
     ${/^bm_/.test(setup.scn) ? `<div class="lbl">Despliegue invertido (Cercano / Flancos / Encuentro / Flanqueo)</div><div class="seg" id="sRev">${[[0, 'Normal'], [1, 'Invertido'], [2, 'D6']].map(([v, tt]) => `<button data-v="${v}" class="${(+setup.rev || 0) === v ? 'on' : ''}">${tt}</button>`).join('')}</div><div class="lbl">${SCENARIOS[setup.scn]?.axe ? 'Tu papel (atacante / defensor)' : 'Zona de despliegue del 2.º jugador'}</div><div class="seg" id="sZsw">${(SCENARIOS[setup.scn]?.axe ? [[0, 'Atacante'], [1, 'Defensor'], [2, 'D6']] : [[0, 'Primera'], [1, 'Segunda'], [2, 'Al azar']]).map(([v, tt]) => `<button data-v="${v}" class="${(+setup.zsw || 0) === v ? 'on' : ''}">${tt}</button>`).join('')}</div>` : ''}
     ${/^bm_/.test(setup.scn) ? `<div class="lbl">Carros de equipaje (Battle March)</div><div class="seg" id="sBag">${[[0, 'Ninguno'], [1, 'Jugador 1'], [2, 'Jugador 2'], [3, 'Ambos']].map(([v, tt]) => `<button data-v="${v}" class="${(+setup.bagc || 0) === v ? 'on' : ''}">${tt}</button>`).join('')}</div>` : ''}
     ${/^bm_/.test(setup.scn) ? `<div class="lbl">Sucesos aleatorios (Battle March)</div><div class="seg" id="sHap">${[['none', 'Ninguno'], ['weather', 'Clima'], ['wild', 'Terreno salvaje'], ['chaos', 'Caos de guerra'], ['all', 'Todos']].map(([v, tt]) => `<button data-v="${v}" class="${(setup.hap || 'none') === v ? 'on' : ''}">${tt}</button>`).join('')}</div>` : ''}
-    <div class="lbl">Objetivo secundario</div><div class="seg" id="sSec">${[['none', 'Según escenario'], ['loc2', 'Puntos (2)'], ['loc', 'Puntos (3)'], ['loc4', 'Puntos (4)'], ['riches', 'Riquezas perdidas (3)'], ['dom', 'Dominio'], ['bag', 'Convoyes'], ['feat', 'Monolito arcano'], ['featm', 'Monumento de gloria'], ['featd', 'Ruinas oscuras'], ['featt', 'Torre']].map(([v, t]) => `<button data-v="${v}" class="${setup.sec === v ? 'on' : ''}">${t}</button>`).join('')}</div>
-    ${['loc', 'loc2', 'loc4'].includes(setup.sec) ? `<div class="note" style="margin:-6px 0 10px">${setup.sec === 'loc2' ? '2 marcadores, a medio camino entre el centro y cada borde largo' : setup.sec === 'loc4' ? '4 marcadores, a medio camino entre el centro y cada borde' : '3 marcadores (centro y a 18" a cada lado)'}. Al final de cada turno de jugador, +30 PV por marcador controlado por una unidad Básica de US 10+ a 6".</div>` : setup.sec === 'feat' ? '<div class="note" style="margin:-6px 0 10px">Monolito arcano en el centro (Core p.273): lo controla por proximidad la unidad más cercana a 6" con FU 5+ que no huya; gana Resistencia a la Magia (-1) y su Mago repite un 1 natural al lanzar. Al final, +50 PV a quien lo controle. No se combina con escenarios que ya tienen un elemento central.</div>' : setup.sec === 'featm' ? '<div class="note" style="margin:-6px 0 10px">Monumento de gloria en el centro (Core p.273): lo controla por proximidad la unidad más cercana a 6" con FU 5+ que no huya; repite los chequeos de Pánico fallados, todo el ejército repite los de Reagrupar y gana Odio (todos). Al final, +50 PV a quien lo controle.</div>' : setup.sec === 'featd' ? '<div class="note" style="margin:-6px 0 10px">Ruinas oscuras en el centro (Core p.274): edificio que ocupa (sin cargar) una unidad de infantería de FU 20 o menos o un personaje de cualquier tropa; quien las ocupa las controla. Aura oscura (-1 Ld al Miedo/Terror que causa; si no causa ninguno, es inmune), no cede ni se retira, si rompe es destruida. Al final, +100 PV a quien las ocupe.</div>' : setup.sec === 'featt' ? '<div class="note" style="margin:-6px 0 10px">Torre en el centro (Core p.275): edificio que ocupa una unidad de infantería de FU 10 o menos o un personaje de infantería; solo la cargan infantería o unidades con Volar; el combate es en Escaramuza con 5 modelos como máximo; vistas panorámicas. Al final, +100 PV a quien la ocupe.</div>' : setup.sec === 'none' ? '<div class="note" style="margin:-6px 0 10px">Usa el objetivo que exige el escenario (Close Quarters: Puntos (2); Drawn Battlelines: Puntos (3); Encirclement: Puntos (4); A Chance Encounter: Elemento especial).</div>' : setup.sec === 'bag' ? '<div class="note" style="margin:-6px 0 10px">Cada bando tiene un convoy inmóvil al fondo de su zona. Al final, +100 PV por convoy controlado (unidad de US 10+ a 6"). Una unidad de US 5+ pegada al convoy enemigo que siga allí un turno completo, sin huir ni estar trabada, lo destruye: +250 PV.</div>' : setup.sec === 'dom' ? '<div class="note" style="margin:-6px 0 10px">Mesa dividida en 4 cuartos. Al final, +100 PV por cuarto con más US dentro (+50 si doble, +100 más si el rival no tiene nada).</div>' : ''}
+    <div class="lbl">Objetivos secundarios (puedes combinar varios)</div><div class="seg" id="sSec">${[['none', 'Según escenario'], ['loc2', 'Puntos (2)'], ['loc', 'Puntos (3)'], ['loc4', 'Puntos (4)'], ['riches', 'Riquezas perdidas (3)'], ['gdom', 'Dominio (Guía)'], ['dom', 'Conquistar nuevas tierras (Core)'], ['sfeat', 'Elemento especial (Guía)'], ['bag', 'Convoyes'], ['feat', 'Monolito arcano'], ['featm', 'Monumento de gloria'], ['featp', 'Monumento en posición defendida'], ['featd', 'Ruinas oscuras'], ['featt', 'Torre']].map(([v, t]) => `<button data-v="${v}" class="${v === 'none' ? (secList(setup.sec).length ? '' : 'on') : secList(setup.sec).includes(v) ? 'on' : ''}">${t}</button>`).join('')}</div>
+    ${(() => { const SK = secList(setup.sec); return SK.length ? SK.map((k) => SEC_NOTE[k]).filter(Boolean).map((n) => `<div class="note" style="margin:-6px 0 10px">${n}</div>`).join('') + (SK.length > 1 ? '<div class="note" style="margin:-6px 0 10px">Varios objetivos secundarios a la vez (Guía p.28): se suman los PV de cada uno.</div>' : '') : '<div class="note" style="margin:-6px 0 10px">Usa el objetivo que exige el escenario (Close Quarters: Puntos (2); Drawn Battlelines: Puntos (3); Encirclement: Puntos (4); A Chance Encounter: Elemento especial).</div>'; })()}
     </details>
     <div class="grid2"><div><div class="lbl">${FNAME[setup.side]} · ${pts(e)} pts</div><button class="btn small" id="edA">Editar ejército</button></div>
     <div><div class="lbl">${FNAME[setup.opp]} · ${pts(o)} pts</div><button class="btn small" id="edB">${setup.mode === 'ai' ? 'Editar el de la IA' : 'Editar ejército'}</button></div></div>`}
@@ -1104,12 +1213,28 @@ function showMenu() {
   if (document.getElementById('sFree')) bind('sFree', (v) => { setup.scnFree = +v === 1; scnApply(); showMenu(); });
   const sp = $('sOpp'); if (sp) sp.onchange = () => { setup.opp = sp.value; showMenu(); };
   document.querySelectorAll('#sGame button').forEach((b) => (b.onclick = () => { const m = b.dataset.v; if (modeOf(setup.scn) === m) return; setup.scn = m === 'bm' ? 'bm_pitched' : 'glory'; if (m === 'bm') { if (setup.limit > 750) setup.limit = 500; setup.comp = 'bm'; } else { if (setup.limit < 500) setup.limit = 500; if (setup.comp === 'bm') setup.comp = 'open'; } setup.armies = Object.fromEntries(Object.keys(FACTIONS).map((k) => [k, null])); scnApply(); showMenu(); }));
-  const sd6 = $('sScnD6'); if (sd6) sd6.onclick = () => { const r = 1 + Math.floor(Math.random() * 6); setup.scn = ['bm_weisnicht', 'bm_belcedas', 'bm_raiders', 'bm_karak', 'bm_sturdham', 'bm_gemelwald'][r - 1]; if (setup.limit > 750) setup.limit = 500; if (setup.comp !== 'bm') setup.comp = 'bm'; toast(`D6: ${r} → ${SCENARIOS[setup.scn].name}`); showMenu(); };
+  const sd6 = $('sScnD6'); if (sd6) sd6.onclick = () => { // Battle March: tabla D6 → escenario; popup con la tabla y tu número antes de aplicar
+    const r = 1 + Math.floor(Math.random() * 6), IDS = ['bm_weisnicht', 'bm_belcedas', 'bm_raiders', 'bm_karak', 'bm_sturdham', 'bm_gemelwald'];
+    openModal(`<div class="card home"><header class="hero"><div><h1>Tabla de escenarios (Battle March)</h1><p class="lead">D6</p></div></header><div class="hbody"><table class="tbl">${IDS.map((k, i) => `<tr${i + 1 === r ? ' style="background:rgba(255,215,106,.25);font-weight:700"' : ''}><td>${i + 1}</td><td>${esc(SCENARIOS[k].name)}</td></tr>`).join('')}</table><p class="muted">Tu tirada: <b>${r}</b> → ${esc(SCENARIOS[IDS[r - 1]].name)}</p></div><footer class="mfoot"><button class="btn primary cta" id="pOk6">OK</button></footer></div>`);
+    $('pOk6').onclick = () => { setup.scn = IDS[r - 1]; if (setup.limit > 750) setup.limit = 500; if (setup.comp !== 'bm') setup.comp = 'bm'; closeModal(); showMenu(); };
+  };
+  const sdp = $('sScnP'); if (sdp) sdp.onclick = () => { // Core p.287 «Pitched Battle Table»: tabla D6 → escenario; popup con la tabla y tu número antes de aplicar
+    const r = 1 + Math.floor(Math.random() * 6), NM = ["La llanura de L'Anguille (Batalla abierta)", 'La perdición de Odo Todmeyer III (Punto de ruptura)', 'La batalla de Pine Crags (Ataque de flanco)', 'El incidente del bosque de Drakwald (Encuentro)', 'La batalla del paso de Gisoreux (Paso de montaña)', 'La torre solitaria (Mando y control)'];
+    openModal(`<div class="card home"><header class="hero"><div><h1>Tabla de batallas campales</h1><p class="lead">Core p.287 · D6</p></div></header><div class="hbody"><table class="tbl">${NM.map((n, i) => `<tr${i + 1 === r ? ' style="background:rgba(255,215,106,.25);font-weight:700"' : ''}><td>${i + 1}</td><td>${esc(n)}</td></tr>`).join('')}</table><p class="muted">Tu tirada: <b>${r}</b> → ${esc(NM[r - 1])}</p></div><footer class="mfoot"><button class="btn primary cta" id="pOk">OK</button></footer></div>`);
+    $('pOk').onclick = () => { setup.scn = PITCHED[r - 1]; closeModal(); showMenu(); };
+  };
+  const scu = $('sScnU'); if (scu) scu.onclick = () => { // Guía de juego igualado p.17: escenario al azar entre los no jugados; popup con la lista y el sorteo ANTES de aplicarlo
+    const played = store.get('tow_scn_played', []) || [], pk = pickScenario(played, !!setup.doubles, Math.random()), pl = new Set(pk.reset ? [] : played);
+    openModal(`<div class="card home"><header class="hero"><div><h1>Escenario al azar</h1><p class="lead">Guía de juego igualado · p.17 «Choosing Scenarios»</p></div></header><div class="hbody"><table class="tbl" id="scnUT">${pk.all.map((k) => `<tr${k === pk.scn ? ' style="background:rgba(255,215,106,.25);font-weight:700"' : ''}><td>${esc(SCENARIOS[k].name)}</td><td>${pl.has(k) ? 'ya jugado' : k === pk.scn ? 'sorteado' : 'disponible'}</td></tr>`).join('')}</table><p class="muted">${pk.reset ? 'Ya se han jugado todos: el proceso empieza de nuevo. ' : ''}Un escenario jugado no se repite hasta que se hayan jugado todos los demás.${setup.doubles && pk.cand.length === 1 ? ' En dobles se usa por omisión el escenario de dobles.' : ''}</p><div class="row"><button class="btn" id="pOkU">Aceptar: ${esc(SCENARIOS[pk.scn].name)}</button> <button class="btn small" id="pRstU">Olvidar los jugados</button></div></div></div>`);
+    $('pOkU').onclick = () => { setup.scn = pk.scn; setup.armies = Object.fromEntries(Object.keys(FACTIONS).map((k) => [k, null])); closeModal(); scnApply(); showMenu(); };
+    $('pRstU').onclick = () => { store.set('tow_scn_played', []); closeModal(); showMenu(); };
+  };
   const sc = $('sScn'); if (sc) sc.onchange = () => { setup.scn = sc.value; if (/^bm_/.test(sc.value)) { if (setup.limit > 750) setup.limit = 500; if (setup.comp !== 'bm') setup.comp = 'bm'; } else { if (setup.limit < 500) setup.limit = 500; if (setup.comp === 'bm') setup.comp = 'open'; } setup.armies = Object.fromEntries(Object.keys(FACTIONS).map((k) => [k, null])); scnApply(); showMenu(); };
-  bind('sSec', (v) => { setup.sec = v; });
+  bind('sSec', (v) => { let l = secList(setup.sec); if (v === 'none') l = []; else if (l.includes(v)) l = l.filter((x) => x !== v); else { l = l.filter((x) => !SEC_GROUPS.some((g) => g.includes(v) && g.includes(x))); l.push(v); } setup.sec = l.join('+') || 'none'; }); // Guía p.28: uno o varios objetivos secundarios; de cada familia (marcadores, rasgo especial, dominio) solo uno
   if (document.getElementById('sAlt')) bind('sAlt', (v) => { setup.alt = +v === 1; });
   if (document.getElementById('sRaid')) bind('sRaid', (v) => { setup.raid = +v === 1; });
   if (document.getElementById('sHerd')) bind('sHerd', (v) => { setup.herdRepl = +v === 1; });
+  if (document.getElementById('sFastW')) bind('sFastW', (v) => { setup.fastW = +v === 1; });
   if (document.getElementById('sRev')) bind('sRev', (v) => { setup.rev = +v; });
   if (document.getElementById('sZsw')) bind('sZsw', (v) => { setup.zsw = +v; });
   if (document.getElementById('sBag')) bind('sBag', (v) => { setup.bagc = +v; });
@@ -1163,12 +1288,12 @@ async function startFromMenu() {
     return;
   }
   const other = setup.opp;
-  const a0 = armyFor(side, limit), a1 = armyFor(other, limit);
+  const a0 = armyFor(side, limFor(0)), a1 = armyFor(other, limFor(1));
   if (!a0.some((u) => u.models > 0) || !a1.some((u) => u.models > 0)) { toast('Cada ejército necesita al menos una unidad', 'bad'); return; }
   closeModal();
   const clean = (a) => a.filter((u) => u.models > 0);
-  const lk = setup.linked; setup.linked = null; const arm0 = lk ? lk.armies : [clean(a0), clean(a1)]; // batallas enlazadas: ejércitos ya ajustados por las tablas de bajas
-  newGame({ mode, level, side, opp: other, limit, myOwner: 0, armiesBy: arm0, tcfg: { tsize: setup.tsize, scn: setup.scn, tmode: setup.tmode, tdd: setup.tdd === 'danger' ? 'danger' : 'diff', sec: setup.sec, secretPick: setup.secret, gend: setup.gend === 'auto' ? null : setup.gend, terrain: setup.tmode === 'custom' ? setup.terrain : null, hap: setup.hap || 'none', raid: !!setup.raid, herdRepl: !!setup.herdRepl, bagc: +setup.bagc || 0, rev: +setup.rev || 0, zsw: +setup.zsw || 0, alt: (mode === 'ai' || mode === 'hot' || mode === 'code') && setup.alt !== false, game: modeOf(setup.scn), lists: [(setup.lists || {})[side] || 'grand', (setup.lists || {})[other] || 'grand'], doubles: !!setup.doubles } });
+  const lk = setup.linked; setup.linked = null; const arm0 = lk ? lk.armies : [clean(a0), clean(a1)]; if (setup.boon === 'hdef' && setup.scn === 'hollum') { const ex = ((PRESETS[other] && (PRESETS[other][500] || PRESETS[other][1000])) || []).filter((e) => e.models > 0 && UNITS[e.type]?.cat !== 'char').map((e) => { const r = { ...e, boonAmb: true }; delete r.gen; delete r.ally; return r; }); arm0[1] = [...arm0[1], ...ex]; } // v901 C8 (cathay_dawn.txt L922-928): lista adicional de 500 puntos del defensor (Emboscadores gratis, empieza en reserva) // batallas enlazadas: ejércitos ya ajustados por las tablas de bajas
+  newGame({ mode, level, side, opp: other, limit, myOwner: 0, armiesBy: arm0, tcfg: { tsize: setup.tsize, scn: setup.scn, tmode: setup.tmode, tdd: setup.tdd === 'danger' ? 'danger' : 'diff', sec: setup.sec, secretPick: setup.secret, gend: setup.gend === 'auto' ? null : setup.gend, terrain: setup.tmode === 'custom' ? setup.terrain : null, hap: setup.hap || 'none', raid: !!setup.raid, herdRepl: !!setup.herdRepl, bagc: +setup.bagc || 0, rev: +setup.rev || 0, zsw: +setup.zsw || 0, boon: setup.boon || null, fastW: !!setup.fastW, comp: setup.comp || 'open', alt: (mode === 'ai' || mode === 'hot' || mode === 'code') && setup.alt !== false, game: modeOf(setup.scn), lists: [(setup.lists || {})[side] || 'grand', (setup.lists || {})[other] || 'grand'], doubles: !!setup.doubles } });
   if (G) G.linkBase = { armies: arm0.map((a) => a.map((e) => ({ ...e }))), orig: lk ? lk.orig : arm0.map((a) => a.map((e) => ({ ...e }))), stage: lk ? lk.stage : 1 };
   if (mode === 'hot') { G.curtain = true; showCurtain(); }
   if (mode === 'code') showCodeModal('setup');
@@ -1182,7 +1307,7 @@ function defaultTerrain() {
 }
 function terrainEditor() {
   const T = (setup.terrain || defaultTerrain()).map((t) => ({ ...t }));
-  let sel = -1, drag = null, nid = 1;
+  let sel = -1, drag = null, nid = 1, alt = null; // alt: colocación alterna de terreno (Core p.268)
   const KIND = { forest: ['Bosque', '#2d5a2d', 8, 6], hill: ['Colina', '#8a6f45', 7, 5], swamp: ['Pantano', '#2f6663', 6, 5], ruin: ['Ruina', '#85816f', 5, 3], building: ['Edificio', '#7a5a40', 4, 3], wall: ['Muro bajo', '#9a927a', 6, 0.6], deco: ['Decorado', '#6a5acd', 4, 4] };
   const DECO_N = { bazaar1: 'Puesto de mercado', bazaar2: 'Carpa de mercado', bazaar3: 'Puesto pequeño', loonshrine: 'Santuario de la Luna Loca', crystal: 'Columna de cristal', dais: 'Estrado sigmarita', dragondais: 'Estrado del dragón', stormvault: 'Bóveda de tormenta', cairn: 'Túmulo', wyldwood: 'Bosque despertado', rubble: 'Escombros', venom: 'Matorral venenoso' };
   const Z = scaledScn(setup.scn, setup.tsize, setup.limit).z, TB = tableFor(setup.tsize, setup.limit), TWe = TB.w, THe = TB.h;
@@ -1197,7 +1322,7 @@ function terrainEditor() {
       <div class="tpal" id="tDeco">${Object.entries(DECO_N).map(([k, v]) => `<button data-p="${k}"><i style="background:${KIND.deco[1]}"></i>${v}</button>`).join('')}</div>
       <details class="adv" style="margin-top:12px"><summary><span>Qué hace cada elemento</span>${IC.next}</summary><p class="muted" style="margin:10px 0 2px">Bosque y pantano son terreno difícil. La colina bloquea la visión. La ruina bloquea el paso. El muro bajo es difícil de cruzar, da cobertura y hace desordenada la carga contra quien lo defiende. Toca un elemento para seleccionarlo y arrástralo para moverlo; el círculo punteado marca 12" desde el centro.</p></details>
     </div>
-    <footer class="mfoot"><button class="btn primary cta" id="tOk">Guardar terreno</button><div class="mrow"><button class="btn" id="tRnd">Aleatorio según reglas</button><button class="btn" id="tClr">Vaciar</button></div></footer></div>`);
+    <footer class="mfoot"><button class="btn primary cta" id="tOk">Guardar terreno</button><div class="mrow"><button class="btn" id="tAlt">Colocación alterna (Core p.268)</button><button class="btn" id="tRnd">Aleatorio según reglas</button><button class="btn" id="tClr">Vaciar</button></div></footer></div>`);
   const cv = $('tCv'), x = cv.getContext('2d'); cv.height = Math.round(cv.width * THe / TWe); const K = cv.width / TWe;
   const draw = () => {
     x.clearRect(0, 0, cv.width, cv.height); x.fillStyle = '#3a4d2e'; x.fillRect(0, 0, cv.width, cv.height);
@@ -1212,14 +1337,16 @@ function terrainEditor() {
     });
     x.strokeStyle = '#cfa94a'; x.lineWidth = 4; x.strokeRect(0, 0, cv.width, cv.height);
     const sp = $('tSel');
-    sp.innerHTML = sel < 0 ? `<span class="muted">${T.length} elementos · toca uno para editarlo</span>` : `<b>${T[sel].piece ? DECO_N[T[sel].piece] : KIND[T[sel].kind][0]} ${T[sel].w}×${T[sel].h}"</b><span class="tgrp"><button data-a="w-" aria-label="Menos ancho">−</button><em>Ancho</em><button data-a="w+" aria-label="Más ancho">+</button></span><span class="tgrp"><button data-a="h-" aria-label="Menos alto">−</button><em>Alto</em><button data-a="h+" aria-label="Más alto">+</button></span><button data-a="rot">Girar</button><button data-a="mir">Espejo</button><button data-a="del" class="dng">Borrar</button>`;
+    if (alt) sp.innerHTML = altPanel(); else sp.innerHTML = sel < 0 ? `<span class="muted">${T.length} elementos · toca uno para editarlo</span>` : `<b>${T[sel].piece ? DECO_N[T[sel].piece] : KIND[T[sel].kind][0]} ${T[sel].w}×${T[sel].h}"</b><span class="tgrp"><button data-a="w-" aria-label="Menos ancho">−</button><em>Ancho</em><button data-a="w+" aria-label="Más ancho">+</button></span><span class="tgrp"><button data-a="h-" aria-label="Menos alto">−</button><em>Alto</em><button data-a="h+" aria-label="Más alto">+</button></span><button data-a="rot">Girar</button><button data-a="mir">Espejo</button><button data-a="del" class="dng">Borrar</button>`;
     sp.querySelectorAll('button').forEach((b) => (b.onclick = () => {
+      if (b.dataset.alt) { altAct(b.dataset.alt); return; }
+      if (alt && alt.cur !== T[sel] && b.dataset.a) return; // en la colocación alterna solo se edita el elemento que se está colocando
       const t = T[sel], a = b.dataset.a;
       if (a === 'w-') t.w = Math.max(2, t.w - 1); if (a === 'w+') t.w = Math.min(18, t.w + 1);
       if (a === 'h-') t.h = Math.max(2, t.h - 1); if (a === 'h+') t.h = Math.min(18, t.h + 1);
       if (a === 'rot') { const w = t.w; t.w = t.h; t.h = w; }
-      if (a === 'mir') { T.push({ ...t, id: 'e' + nid++, x: TWe - t.x, y: THe - t.y }); sel = T.length - 1; }
-      if (a === 'del') { T.splice(sel, 1); sel = -1; }
+      if (a === 'mir' && !alt) { T.push({ ...t, id: 'e' + nid++, x: TWe - t.x, y: THe - t.y }); sel = T.length - 1; }
+      if (a === 'del') { if (alt) alt.cur = null; T.splice(sel, 1); sel = -1; }
       draw();
     }));
   };
@@ -1227,6 +1354,7 @@ function terrainEditor() {
   cv.onpointerdown = (e) => {
     const p = pos(e); let hit = -1;
     for (let i = T.length - 1; i >= 0; i--) if (Math.abs(p.x - T[i].x) <= T[i].w / 2 && Math.abs(p.y - T[i].y) <= T[i].h / 2) { hit = i; break; }
+    if (alt && (hit < 0 || T[hit] !== alt.cur)) hit = -1;
     sel = hit; drag = hit >= 0 ? { dx: p.x - T[hit].x, dy: p.y - T[hit].y } : null;
     if (drag) cv.setPointerCapture(e.pointerId); draw();
   };
@@ -1236,9 +1364,85 @@ function terrainEditor() {
   };
   cv.onpointerup = () => { drag = null; };
   $('tDeco').querySelectorAll('button').forEach((b) => (b.onclick = () => { T.push({ id: 'e' + nid++, kind: 'deco', piece: b.dataset.p, x: TWe / 2, y: THe / 2, w: 4, h: 4 }); sel = T.length - 1; draw(); }));
-  $('tAdd').querySelectorAll('button').forEach((b) => (b.onclick = () => { const k = KIND[b.dataset.k]; T.push({ id: 'e' + nid++, kind: b.dataset.k, x: 36, y: 24, w: k[2], h: k[3] }); sel = T.length - 1; draw(); }));
-  $('tRnd').onclick = () => { T.length = 0; T.push(...defaultTerrain()); sel = -1; draw(); };
-  $('tClr').onclick = () => { T.length = 0; sel = -1; draw(); };
+  $('tAdd').querySelectorAll('button').forEach((b) => (b.onclick = () => {
+    const k = KIND[b.dataset.k];
+    if (alt) { // Core p.268: en la colocación alterna el elemento se elige en el popup de tu turno
+      toast(alt.cur ? 'Confirma o descarta el elemento que estás colocando.' : alt.phase === 'me' ? 'Pulsa «Elegir elemento» en el panel.' : 'No es tu turno de colocar terreno.'); return;
+    }
+    T.push({ id: 'e' + nid++, kind: b.dataset.k, x: 36, y: 24, w: k[2], h: k[3] }); sel = T.length - 1; draw();
+  }));
+  // v907 H2 (Core p.268, «Terrain»): colocación alterna. Ventanas (popup) en cada momento: tirada enfrentada, turno propio (elegir pieza), turno del rival (antes y después), con validación TERRAIN_ALT.check, deshacer y decisión de la IA por el decisor aprendido (aiTerrainPick).
+  const terrPop = (title, body, btns) => new Promise((res) => {
+    const o = document.createElement('div'); o.className = 'tpop'; o.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;padding:16px';
+    o.innerHTML = `<div style="background:#1b2014;border:1px solid #cfa94a;border-radius:16px;max-width:380px;width:100%;max-height:86vh;overflow:auto;padding:16px 16px 12px;box-shadow:0 10px 40px #000"><div style="font-weight:800;font-size:17px;margin-bottom:8px">${title}</div><div style="font-size:14px;line-height:1.45">${body}</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">${btns.map(([v, l, pr]) => `<button class="btn ${pr ? 'primary' : ''}" data-v="${v}" style="flex:1 1 40%;min-height:44px">${l}</button>`).join('')}</div></div>`;
+    (document.querySelector('.card.ted') || document.body).appendChild(o);
+    o.querySelectorAll('button').forEach((b) => (b.onclick = () => { o.remove(); res(b.dataset.v); }));
+  });
+  const kindsAll = () => Object.entries(KIND).filter(([k]) => k !== 'deco').map(([k, v]) => ({ k, kind: k, name: v[0], w: v[2], h: v[3] }));
+  let dstate; // partida de apoyo para el decisor aprendido de la IA (se crea una vez con los ejércitos elegidos)
+  const decState = () => {
+    if (dstate !== undefined) return dstate;
+    try { const lim = setup.limit; dstate = createGame({ seed: 7, armies: [armyFor(setup.side, lim), armyFor(setup.opp, lim)], factions: [setup.side, setup.opp], limit: lim, tsize: setup.tsize, scn: setup.scn, tmode: 'custom', tdd: setup.tdd === 'danger' ? 'danger' : 'diff', terrain: [], sec: setup.sec, hap: 'none', raid: false }); dstate.noDecide = false; } catch (e) { dstate = null; }
+    return dstate;
+  };
+  const snap = () => ({ T: JSON.parse(JSON.stringify(T)), alt: { n: alt.n, used: alt.used, turn: alt.turn, roll: alt.roll, phase: 'me' }, nid });
+  const aiTurn = async () => { // el rival coloca una pieza: ventana antes, decisión del decisor aprendido, ventana después
+    await terrPop('Turno del rival', 'El rival (IA) va a colocar un elemento de terreno. Elige entre las posiciones legales con su valoración aprendida (no al azar).', [['ok', 'OK', 1]]);
+    let q = (Date.now() >>> 0) || 7; const rg = () => { q = (Math.imul(q, 1664525) + 1013904223) >>> 0; return q / 4294967296; };
+    const cands = TERRAIN_ALT.cands(T, 1, kindsAll().filter((x) => x.k !== 'wall'), rg, TWe, THe, 12), ds = decState();
+    const p = ds ? aiTerrainPick(ds, 1, T, cands) : cands[0];
+    if (!p) { alt.used = alt.n; alt.phase = 'done'; await terrPop('Colocación terminada', 'El rival no encuentra hueco legal: se da por terminada la colocación.', [['ok', 'OK', 1]]); draw(); return; }
+    p.id = 'e' + nid++; T.push(p); alt.used += TERRAIN_ALT.weight(p); alt.last = p; draw();
+    await terrPop('El rival coloca un elemento', `<b>${esc(KIND[p.kind][0])}</b> de ${p.w}×${p.h}" en (${p.x}, ${p.y}). Quedan ${Math.max(0, alt.n - alt.used)} por colocar.`, [['ok', 'OK', 1]]);
+  };
+  const myTurn = async () => { // te toca: eliges el elemento en un popup (decisión opcional en el momento); luego lo arrastras y confirmas
+    alt.cur = null; sel = -1;
+    while (alt.used < alt.n && alt.turn === 0) {
+      alt.phase = 'me'; if (!alt.hist.length || alt.hist[alt.hist.length - 1].used !== alt.used || alt.hist[alt.hist.length - 1].T.length !== T.length) alt.hist.push({ ...snap(), used: alt.used }); draw();
+      const left = alt.n - alt.used;
+      const v = await terrPop('Te toca colocar terreno', `Quedan <b>${left}</b> por colocar (un elemento de 8"–12" cuenta como dos y de más de 12" como tres). No a menos de 12" del centro de la mesa ni de un elemento del rival. Elige el elemento:`, [...kindsAll().filter((x) => x.k !== 'wall').map((x) => [x.k, `${x.name} ${x.w}×${x.h}"`, 0]), ['wall', `Muro bajo 6×0,6"`, 0], ['undo', 'Deshacer', 0]]);
+      if (v === 'undo') { if (undo()) return; continue; }
+      const k = KIND[v], p = { id: 'e' + nid++, kind: v, w: k[2], h: k[3], x: 36, y: 24, by: 0 }; let ok = false;
+      for (let yy = p.h / 2; yy <= THe - p.h / 2 && !ok; yy += 1) for (let xx = p.w / 2; xx <= TWe - p.w / 2 && !ok; xx += 1) { p.x = xx; p.y = yy; if (!TERRAIN_ALT.check(T, p, 0, TWe, THe)) ok = true; }
+      if (!ok) { toast('No queda hueco legal para ese elemento.'); continue; }
+      T.push(p); alt.cur = p; sel = T.length - 1; draw(); return; // espera: arrastrar y «Confirmar colocación»
+    }
+    altNext();
+  };
+  const undo = () => { // deshacer: vuelve al inicio de tu turno anterior (quita tu última pieza y la respuesta del rival)
+    if (!alt || alt.hist.length < 1) return false;
+    let h = alt.hist.pop(); if (!alt.cur && h.T.length === T.length && h.used === alt.used && alt.hist.length) h = alt.hist.pop();
+    T.length = 0; T.push(...h.T.map((x) => ({ ...x }))); alt.used = h.alt.used; alt.turn = 0; alt.cur = null; sel = -1; nid = h.nid; alt.phase = 'me'; alt.hist.push({ ...h }); draw(); return true;
+  };
+  const altPanel = () => {
+    const left = Math.max(0, alt.n - alt.used);
+    const ub = alt.hist && alt.hist.length ? '<button data-alt="undo">Deshacer</button>' : '';
+    if (alt.phase === 'me') return alt.cur ? `<div class="note">Arrastra el elemento a su sitio (no a menos de 12" de un elemento del rival ni del centro) y confírmalo.</div><span class="tgx"><button data-a="w-">Ancho −</button><button data-a="w+">Ancho +</button><button data-a="h-">Fondo −</button><button data-a="h+">Fondo +</button><button data-a="del">Descartar</button>${ub}</span><button class="btn primary" data-alt="conf">Confirmar colocación</button>` : `<div class="note"><b>Te toca colocar</b> (${left} por colocar).</div><button class="btn primary" data-alt="pick">Elegir elemento</button>${ub}`;
+    if (alt.phase === 'ai') return `<div class="note">Turno del rival…</div>`;
+    return `<div class="note">Terreno completo (${alt.used} elementos). Pulsa «Guardar terreno».</div>${ub}`;
+  };
+  const altNext = async () => { // tras una colocación: ¿quedan elementos? turno del otro jugador
+    alt.cur = null; sel = -1;
+    if (alt.used >= alt.n) { alt.phase = 'done'; draw(); return; }
+    alt.turn = 1 - alt.turn;
+    if (alt.turn === 1) { alt.phase = 'ai'; draw(); await aiTurn(); if (alt.phase === 'done') return; if (alt.used >= alt.n) { alt.phase = 'done'; draw(); return; } alt.turn = 0; }
+    await myTurn();
+  };
+  const altAct = async (a) => {
+    if (a === 'undo') { undo(); if (alt.phase === 'me' && !alt.cur) myTurn(); return; }
+    if (a === 'pick') { await myTurn(); return; }
+    if (a === 'conf') { const why = TERRAIN_ALT.check(T, alt.cur, 0, TWe, THe); if (why) { toast(why); return; } alt.used += TERRAIN_ALT.weight(alt.cur); await altNext(); }
+  };
+  $('tAlt').onclick = async () => {
+    T.length = 0; sel = -1;
+    await terrPop('Tirada enfrentada (Core p.268)', 'Cada jugador tira un D6; el más alto coloca primero el terreno (los empates se repiten). Después se alternan, un elemento por turno, hasta colocar uno por cada 12" del lado largo de la mesa (un elemento de 8"–12" cuenta como dos, y de más de 12" como tres).<table style="width:100%;margin-top:8px;text-align:center;border-collapse:collapse"><tr>' + [1, 2, 3, 4, 5, 6].map((n) => `<td style="border:1px solid #3a4230;padding:6px">${n}</td>`).join('') + '</tr></table>', [['ok', 'Tirar', 1]]);
+    let r0, r1; do { r0 = 1 + Math.floor(Math.random() * 6); r1 = 1 + Math.floor(Math.random() * 6); } while (r0 === r1);
+    alt = { n: TERRAIN_ALT.count(TWe), used: 0, turn: r0 > r1 ? 0 : 1, roll: [r0, r1], phase: 'info', cur: null, hist: [] }; draw();
+    await terrPop('Resultado de la tirada', `Tú: <b>${r0}</b> · Rival: <b>${r1}</b>. ${r0 > r1 ? 'Colocas tú el primer elemento.' : 'El rival coloca el primer elemento.'} Se colocarán ${alt.n} elementos.`, [['ok', 'OK', 1]]);
+    if (alt.turn === 1) { alt.turn = 0; await altNext(); } else await myTurn();
+  };
+  $('tRnd').onclick = () => { alt = null; T.length = 0; T.push(...defaultTerrain()); sel = -1; draw(); };
+  $('tClr').onclick = () => { alt = null; T.length = 0; sel = -1; draw(); };
   $('tOk').onclick = () => { setup.terrain = T; setup.tmode = 'custom'; showMenu(); };
   $('tCancel').onclick = () => showMenu();
   draw();
@@ -1260,7 +1464,7 @@ function spitePanel(e, d) {
 }
 // Objetos mágicos / runas del campeón de unidad (presupuesto del libro): se guardan en e.opts como 'ci:<objeto>'; solo los lleva el campeón
 function champPanel(e, d, key) {
-  const sp = champBudgetSpec(e.type); if (!sp || !e.champ) return '';
+  const sp = champBudgetSpec(e.type, e.opts); if (!sp || !e.champ) return '';
   const ids = champItemsOf(e.opts), cnt = (k) => ids.filter((x) => x === k).length, spent = (f) => ids.reduce((t, k) => t + (ITEMS[k] && f(ITEMS[k]) ? ITEMS[k].cost : 0), 0);
   const head = d.faction === 'dw' ? ['w', 't'].filter((c) => sp[c] !== undefined).map((c) => `${c === 'w' ? 'runas de arma' : 'runas talismánicas'} ${spent((i) => i.cat === c)}/${sp[c]}`).join(' · ') : `objetos ${spent((i) => !i.vpow)}/${sp.n}${sp.vp ? ` · poderes vampíricos ${spent((i) => i.vpow)}/${sp.vp}` : ''}`;
   const pool = Object.keys(ITEMS).filter((k) => champEligible(e.type, k, setup.comp));
@@ -1296,7 +1500,7 @@ const edFilter = () => `<div class="seg fil" id="edFil">${[['all', 'Todo'], ['se
 function unitPreview(t) {
   const d = UNITS[t], f = FACTIONS[d.faction] || {}, has = !FIG_PROC.has(t) && !FIG_GENERIC.has(t);
   const sr = d.sr.filter((r) => RULES[r] && RULES[r][1] && !(r === 'undead' && d.sr.includes('necroUndead'))).map((r) => `<div class="pvr"><b>${RULES[r][0]}.</b> ${esc(RULES[r][1])}</div>`).join('');
-  const rg = d.ranged ? `<div class="pvr"><b>Disparo</b> ${d.ranged.range}" F${d.ranged.s}${d.ranged.ap ? ' −' + d.ranged.ap : ''}</div>` : '';
+  const rg = d.ranged ? `<div class="pvr"><b>Disparo</b> ${d.ranged.range}" F${d.ranged.sMod != null && d.S ? Math.min(10, d.S + d.ranged.sMod) : d.ranged.s}${d.ranged.ap ? ' −' + d.ranged.ap : ''}</div>` : '';
   const wz = d.wizard ? `<div class="pvr"><b>Mago nivel ${d.wizard.level}</b>${d.wizard.lore ? ' · ' + esc(LORE_NAME[d.wizard.lore] || d.wizard.lore) : ''}</div>` : '';
   const ov = document.createElement('div'); ov.className = 'pvov';
   ov.innerHTML = `<div class="card"><h1 style="color:${f.color || 'inherit'}">${esc(d.name)}</h1><p class="lead">${esc(f.name || '')} · ${d.ppm} pts${d.max === 1 ? '' : '/mod'} · ${d.min === d.max ? d.min : d.min + '–' + d.max} mod. · peana ${d.baseW}×${d.baseD} mm</p>
@@ -1332,7 +1536,7 @@ function armyEditor(side, flow) {
   const ownerOf = () => (side === setup.opp && side !== setup.side ? 1 : 0), AK = () => UI.allyPick[side] || null, XO = () => { const k = AK(); return k || setup.doubles ? allyXo(setup.scn, ownerOf(), side, (setup.lists || {})[side] || 'grand', k, !!setup.doubles) : null; }; // Dobles: las reglas de la Guía (cada lista como mucho la mitad) valen también sin lista secundaria elegida
   // Solo se impide lo que rompe un máximo de la lista; los mínimos (Básicas, tropas, General…) se exigen al empezar la batalla
   const isMin = (x) => /^Necesitas|^Mínimo [23]|Unidades básicas|: al menos|requieren|exigen|^Aliados \([^)]*\): (el contingente necesita|Mínimo [23])/.test(x.replace(/^Dobles \([^)]*\): /, '')); // en dobles los avisos de la lista secundaria llevan el prefijo «Dobles (secundaria …): »
-  const hardOf = () => armyIssues(cur, setup.limit, setup.comp, (setup.lists || {})[side] || 'grand', XO()).filter((x) => !isMin(x));
+  const hardOf = () => armyIssues(cur, limFor(ownerOf()), setup.comp, (setup.lists || {})[side] || 'grand', XO()).filter((x) => !isMin(x));
   let good = JSON.stringify(cur), goodIss = hardOf();
   const render = () => {
     { const now = hardOf(), bad = now.filter((x) => !goodIss.includes(x));
@@ -1355,29 +1559,29 @@ function armyEditor(side, flow) {
       if ((EDF === 'all' || EDF === 'sel' || EDF === 'ally') && cat !== lastCat) { lastCat = cat; sec = `<div class="edsec"><span>${CATN[cat] || cat}</span><small>${catPts[cat] || 0} pts · ${Math.round(100 * (catPts[cat] || 0) / (setup.doubles ? Math.floor(setup.limit / 2) : setup.limit))}%</small></div>`; }
       return `${sec}<div class="edrow ${m > 0 ? 'on' : ''}" style="--c:${FACTIONS[side].color}"><span class="ubadge" style="--c:${m > 0 ? FACTIONS[side].color : '#4a5238'}">${IC['k_' + kindOfD(d)]}</span><div class="edmain"><b>${esc(d.name)}</b>${k.includes('#') && !BK?.ally && EDF !== 'ally' ? ' <span class="muted">(copia)</span>' : ''}${RECON.has(d.faction) ? ' <span class="chip arc" title="Sin libro oficial: reglas reconstruidas según la filosofía del juego">reconstruida</span>' : ''}<div class="muted edmeta">${d.ppm} pts${d.max === 1 ? '' : '/mod'}${d.min === d.max ? '' : ` · ${d.min}–${d.max} mod.`}</div>${m > 0 ? '' : `<div class="muted edblurb">${esc(d.blurb || '')}</div>`}</div>
       <div class="edside">${m > 0 ? `<b class="edcost">${costOf(BK)}<small> pts</small></b>` : ''}<div class="stp"><button data-t="${k}" data-d="-1" aria-label="Quitar">−</button><span>${m}</span><button data-t="${k}" data-d="1" aria-label="Añadir">+</button></div></div>
-      <div class="edacts"><button data-t="${k}" data-d="pv" title="Ficha de la unidad">ⓘ Ficha</button>${m > 0 && d.baseRange ? (() => { const bc = baseChoices(t), cur = bc.find((o) => o.id === (BK.base || 'std')) || bc[0]; return `<button data-t="${k}" data-d="bz" title="Peana con horquilla (Core, Base Size): se usa la peana con la que viene tu miniatura, entre ${d.baseRange.min.join('x')} (mín.) y ${d.baseRange.max.join('x')} (máx.) mm. Toca para cambiar.">Peana: ${cur.w}x${cur.d}</button>`; })() : ''}${(BK.items || []).some((x) => ITEMS[x]?.arcfam) && d.wizard && d.wizard.level >= 2 ? `<button data-t="${k}" data-d="famN" title="Familiar Arcano (FAQ Core p.17): no aumenta el número de hechizos; eliges cuántos se tiran en cada Saber">Familiar: ${BK.famN1 ?? Math.ceil(d.wizard.level / 2)}+${d.wizard.level - (BK.famN1 ?? Math.ceil(d.wizard.level / 2))}</button>` : ''}${t0Jade(k) ? `<button data-t="${k}" data-d="jsp" title="Centinela de jade: un hechizo de Magia de batalla o Elementalismo (elegido antes del despliegue), lanzado como hechizo ligado de Nivel de Poder 3">Hechizo: ${SPELLS[BK.jsp]?.name || 'Bola de Fuego'}</button>` : ''}${d.sr.includes('coven') && d.faction === 'wood' ? `<button data-t="${k}" data-d="cvsw" title="Aquelarre del Bosque Profundo: hechizo aleatorio de Batalla/Elementalismo, o la firma de uno de los dos Saberes">Hechizo: ${SPELLS[BK.cvSp]?.name || 'aleatorio'}</button>` : ''}${(BK.items || []).includes('lml_d_wander') ? wanderBtns(BK, k) : ''}${d.sr.includes('covenCursed') ? `<button data-t="${k}" data-d="cvsp" title="Aquelarre maldito: el jugador elige el hechizo (Magia Oscura o Demonología) antes del despliegue">Hechizo: ${SPELLS[BK.cvSp]?.name || 'elegir'}</button>` : ''}${m > 0 && (d.sr.includes('detachment') || d.sr.includes('wteam')) && Object.keys(byType).some((kk) => kk !== k && byType[kk].models > 0 && UNITS[byType[kk].type].sr.includes(d.sr.includes('wteam') ? 'wtParent' : 'regimental') && !byType[kk].reg) || BK?.reg ? `<button data-t="${k}" data-d="reg" title="Asignar como destacamento de una unidad regimental">Destacamento: ${BK?.reg && byType[BK.reg] ? esc(UNITS[byType[BK.reg].type].name) + (BK.reg.includes('#') ? ' ' + BK.reg.split('#')[1] : '') : '—'}</button>` : ''}${m > 0 && (d.mixRear || d.handR) ? `<span class="muted" style="display:inline-flex;gap:4px;align-items:center">${esc((d.mixRear || d.handR).label)}: <button data-t="${k}" data-d="mxm" aria-label="Menos">−</button><b>${d.handR ? handN(d, m, BK.mix) : BK.mix || 0}</b><button data-t="${k}" data-d="mxp" aria-label="Más">+</button></span>` : ''}${m > 0 && d.wizard && (d.sr.includes('masteryStorm') || ['ct_shugengan', 'ct_shugengan_gen'].includes(d.id) || (BK.items || []).some((x) => x === 'ct_cloak' || x === 'ct_seal')) ? `${d.sr.includes('masteryStorm') ? '' : `<button data-t="${k}" data-d="yy" title="Elegir Saber de Yang o de Yin">Saber: ${BK.yy === 'yin' ? 'Yin' : 'Yang'}</button>`}${[0, 1].slice(0, d.sr.includes('masteryStorm') || (BK.items || []).includes('ct_seal') ? 2 : (BK.items || []).includes('ct_cloak') && !['ct_shugengan', 'ct_shugengan_gen'].includes(d.id) ? 0 : 1).map((i) => `<button data-t="${k}" data-d="yysp${i}" title="Hechizo de Yang/Yin que sustituye a uno aleatorio">${esc(SPELLS[BK.yySp?.[i]]?.name || 'Hechizo ' + (i + 1) + ': aleatorio')}</button>`).join('')}` : ''}${m > 0 && d.legacyLore && d.wizard ? `<button data-t="${k}" data-d="legsp" title="Lore of Hashut (y lores Legacy): descarta un hechizo aleatorio y elige la firma de tu Saber o un hechizo del lore de la facción">Cambiar hechizo: ${SPELLS[BK.legSp]?.name || 'al azar'}</button>` : ''}${m > 0 ? `<button data-t="${k}" data-d="dup" title="Duplicar unidad">⧉ Duplicar</button>` : ''}${m > 0 && (d.cat === 'char' || d.runeE || hasBow(t) || spiteBudget(t) || (BK.std && ['inf', 'cav'].includes(d.cat)) || (BK.champ && champBudgetSpec(t))) ? `<button data-t="${k}" data-d="i" class="${(BK.items?.length || BK.arrows || (BK.std && BK.banner) || champItemsOf(BK.opts).length) ? 'on' : ''}" title="Objetos mágicos (según el libro)">✦ Objetos</button>` : ''}${m > 0 && marksFor(t).length ? `<button data-t="${k}" data-d="mark" title="Marca del Caos">${MARKS[BK.mark || 'undivided']}</button>` : ''}${m > 0 && (d.wizard || (BK.items || []).some((k) => k === 'wiz_hat' || k === 'h_loremaster')) && WIZ_LORES[d.faction] ? `<button data-t="${k}" data-d="lore" title="Lore de magia">${esc(LORE_NAME[(() => { const o = loresForWiz({ lists: setup.lists || {} }, side, d, BK.items || []); return o.includes(BK.lore) ? BK.lore : o.includes(d.wizard?.lore) ? d.wizard.lore : o[0]; })()])}</button>${(BK.items || []).some((x) => ITEMS[x]?.arcfam) ? `<button data-t="${k}" data-d="lore2" title="Familiar Arcano (Core p.341): segundo Lore de Magia">2.º Lore: ${esc(LORE_NAME[BK.lore2] || '(por defecto)')}</button>` : ''}` : ''}${m > 0 && d.cat === 'char' && cmdAllowed(t).std ? `<button data-t="${k}" data-d="s" class="${BK.std ? 'on' : ''}" title="Portaestandarte de Batalla: +1 resolución de combate, repetir Pánico/Reagrupar/Ruptura en alcance de mando; estandarte mágico sin límite de puntos">⚑ Estandarte</button>` : ''}${m > 0 && d.bullyOk ? `<button data-t="${k}" data-d="c" class="${BK.champ ? 'on' : ''}" title="Matón orco (+10): las máquinas amigas a 7\" usan su Liderazgo 7">Matón</button>` : ''}${m > 0 && ['inf', 'cav'].includes(d.cat) && d.max > 1 ? `<button data-t="${k}" data-d="s" class="${BK.std ? 'on' : ''}" title="Portaestandarte: +1 a la resolución de combate (coste según el libro)">⚑ Estandarte</button><button data-t="${k}" data-d="m" class="${BK.mus ? 'on' : ''}" title="Músico: desempata combates igualados, +1 Ld al marchar cerca del enemigo y al reagruparse (coste según el libro)">♪ Músico</button><button data-t="${k}" data-d="c" class="${BK.champ ? 'on' : ''}" title="Campeón: +1 Ataque en el frente de la unidad (coste según el libro)">⚔ Campeón</button>` : ''}</div>${OPEN.has(t) && m > 0 ? `<div class="edopen">${itemPanel(BK, d, k)}</div>` : ''}${m > 0 && optList(d.id).length ? `<div class="edopen">${optPanel(BK, d)}</div>` : ''}</div>`;
+      <div class="edacts"><button data-t="${k}" data-d="pv" title="Ficha de la unidad">ⓘ Ficha</button>${m > 0 && d.baseRange ? (() => { const bc = baseChoices(t), cur = bc.find((o) => o.id === (BK.base || 'std')) || bc[0]; return `<button data-t="${k}" data-d="bz" title="Peana con horquilla (Core, Base Size): se usa la peana con la que viene tu miniatura, entre ${d.baseRange.min.join('x')} (mín.) y ${d.baseRange.max.join('x')} (máx.) mm. Toca para cambiar.">Peana: ${cur.w}x${cur.d}</button>`; })() : ''}${(BK.items || []).some((x) => ITEMS[x]?.arcfam) && d.wizard && d.wizard.level >= 2 ? `<button data-t="${k}" data-d="famN" title="Familiar Arcano (FAQ Core p.17): no aumenta el número de hechizos; eliges cuántos se tiran en cada Saber">Familiar: ${BK.famN1 ?? Math.ceil(d.wizard.level / 2)}+${d.wizard.level - (BK.famN1 ?? Math.ceil(d.wizard.level / 2))}</button>` : ''}${t0Jade(k) ? `<button data-t="${k}" data-d="jsp" title="Centinela de jade: un hechizo de Magia de batalla o Elementalismo (elegido antes del despliegue), lanzado como hechizo ligado de Nivel de Poder 3">Hechizo: ${SPELLS[BK.jsp]?.name || 'Bola de Fuego'}</button>` : ''}${d.sr.includes('coven') && d.faction === 'wood' ? `<button data-t="${k}" data-d="cvsw" title="Aquelarre del Bosque Profundo: hechizo aleatorio de Batalla/Elementalismo, o la firma de uno de los dos Saberes">Hechizo: ${SPELLS[BK.cvSp]?.name || 'aleatorio'}</button>` : ''}${(BK.items || []).includes('lml_d_wander') ? wanderBtns(BK, k) : ''}${d.sr.includes('covenCursed') ? `<button data-t="${k}" data-d="cvsp" title="Aquelarre maldito: el jugador elige el hechizo (Magia Oscura o Demonología) antes del despliegue">Hechizo: ${SPELLS[BK.cvSp]?.name || 'elegir'}</button>` : ''}${m > 0 && (d.sr.includes('detachment') || d.sr.includes('wteam')) && Object.keys(byType).some((kk) => kk !== k && byType[kk].models > 0 && UNITS[byType[kk].type].sr.includes(d.sr.includes('wteam') ? 'wtParent' : 'regimental') && !byType[kk].reg) || BK?.reg ? `<button data-t="${k}" data-d="reg" title="Asignar como destacamento de una unidad regimental">Destacamento: ${BK?.reg && byType[BK.reg] ? esc(UNITS[byType[BK.reg].type].name) + (BK.reg.includes('#') ? ' ' + BK.reg.split('#')[1] : '') : '—'}</button>` : ''}${m > 0 && (d.mixRear || d.handR) ? `<span class="muted" style="display:inline-flex;gap:4px;align-items:center">${esc((d.mixRear || d.handR).label)}: <button data-t="${k}" data-d="mxm" aria-label="Menos">−</button><b>${d.handR ? handN(d, m, BK.mix) : BK.mix || 0}</b><button data-t="${k}" data-d="mxp" aria-label="Más">+</button></span>` : ''}${m > 0 && d.wizard && (d.sr.includes('masteryStorm') || !!d.ctYY || (BK.items || []).some((x) => x === 'ct_cloak' || x === 'ct_seal')) ? `${d.sr.includes('masteryStorm') ? '' : `<button data-t="${k}" data-d="yy" title="Elegir Saber de Yang o de Yin">Saber: ${BK.yy === 'yin' ? 'Yin' : 'Yang'}</button>`}${[0, 1].slice(0, d.sr.includes('masteryStorm') || (BK.items || []).includes('ct_seal') ? 2 : (BK.items || []).includes('ct_cloak') && !!!d.ctYY ? 0 : 1).map((i) => `<button data-t="${k}" data-d="yysp${i}" title="Hechizo de Yang/Yin que sustituye a uno aleatorio">${esc(SPELLS[BK.yySp?.[i]]?.name || 'Hechizo ' + (i + 1) + ': aleatorio')}</button>`).join('')}` : ''}${m > 0 && d.legacyLore && d.wizard ? `<button data-t="${k}" data-d="legsp" title="Lore of Hashut (y lores Legacy): descarta un hechizo aleatorio y elige la firma de tu Saber o un hechizo del lore de la facción">Cambiar hechizo: ${SPELLS[BK.legSp]?.name || 'al azar'}</button>` : ''}${m > 0 ? `<button data-t="${k}" data-d="dup" title="Duplicar unidad">⧉ Duplicar</button>` : ''}${m > 0 && (d.cat === 'char' || d.runeE || hasBow(t) || spiteBudget(t) || (BK.std && ['inf', 'cav'].includes(d.cat)) || (BK.champ && champBudgetSpec(t))) ? `<button data-t="${k}" data-d="i" class="${(BK.items?.length || BK.arrows || (BK.std && BK.banner) || champItemsOf(BK.opts).length) ? 'on' : ''}" title="Objetos mágicos (según el libro)">✦ Objetos</button>` : ''}${m > 0 && marksFor(t).length ? `<button data-t="${k}" data-d="mark" title="Marca del Caos">${MARKS[BK.mark || 'undivided']}</button>` : ''}${m > 0 && (d.wizard || (BK.items || []).some((k) => k === 'wiz_hat' || k === 'h_loremaster')) && WIZ_LORES[d.faction] ? `<button data-t="${k}" data-d="lore" title="Lore de magia">${esc(LORE_NAME[(() => { const o = loresForWiz({ lists: setup.lists || {} }, side, d, BK.items || []); return o.includes(BK.lore) ? BK.lore : o.includes(d.wizard?.lore) ? d.wizard.lore : o[0]; })()])}</button>${(BK.items || []).some((x) => ITEMS[x]?.arcfam) ? `<button data-t="${k}" data-d="lore2" title="Familiar Arcano (Core p.341): segundo Lore de Magia">2.º Lore: ${esc(LORE_NAME[BK.lore2] || '(por defecto)')}</button>` : ''}` : ''}${m > 0 && d.cat === 'char' && cmdAllowed(t).std ? `<button data-t="${k}" data-d="s" class="${BK.std ? 'on' : ''}" title="Portaestandarte de Batalla: +1 resolución de combate, repetir Pánico/Reagrupar/Ruptura en alcance de mando; estandarte mágico sin límite de puntos">⚑ Estandarte</button>` : ''}${m > 0 && d.bullyOk ? `<button data-t="${k}" data-d="c" class="${BK.champ ? 'on' : ''}" title="Orco Bruto (+10 por unidad): modelo adicional (HA3 F3 R4 H1 I3 A2 Ld7) unido a la máquina; las máquinas amigas en su alcance de mando usan su Liderazgo">Orco Bruto</button>` : ''}${m > 0 && ['inf', 'cav'].includes(d.cat) && d.max > 1 ? `<button data-t="${k}" data-d="s" class="${BK.std ? 'on' : ''}" title="Portaestandarte: +1 a la resolución de combate (coste según el libro)">⚑ Estandarte</button><button data-t="${k}" data-d="m" class="${BK.mus ? 'on' : ''}" title="Músico: desempata combates igualados, +1 Ld al marchar cerca del enemigo y al reagruparse (coste según el libro)">♪ Músico</button><button data-t="${k}" data-d="c" class="${BK.champ ? 'on' : ''}" title="Campeón: +1 Ataque en el frente de la unidad (coste según el libro)">⚔ Campeón</button>` : ''}</div>${OPEN.has(t) && m > 0 ? `<div class="edopen">${itemPanel(BK, d, k)}</div>` : ''}${m > 0 && optList(d.id).length ? `<div class="edopen">${optPanel(BK, d)}</div>` : ''}</div>`;
     }).join('');
     const catCnt = {}; cur.forEach((e, i) => { if (e.models > 0) { const c = CATS[i]; catCnt[c] = (catCnt[c] || 0) + 1; } }); const nSel = cur.filter((e) => e.models > 0).length;
     const tot = cur.reduce((t, e) => t + costOf(e), 0);
-    const issues = armyIssues(cur, setup.limit, setup.comp, lst, XO()), LIM = setup.doubles ? Math.floor(setup.limit / 2) : setup.limit, pPts = cur.filter((e) => !e.ally).reduce((t, e) => t + costOf(e), 0), sPts = tot - pPts, over = setup.doubles ? pPts > LIM || sPts > LIM : tot > setup.limit, nU = cur.filter((e) => e.models > 0).length; // Dobles (matched.txt:1551-1556): cada lista se construye al mismo límite, como mucho la mitad del total
+    const issues = armyIssues(cur, limFor(ownerOf()), setup.comp, lst, XO()), LIM = setup.doubles ? Math.floor(setup.limit / 2) : limFor(ownerOf()), pPts = cur.filter((e) => !e.ally).reduce((t, e) => t + costOf(e), 0), sPts = tot - pPts, over = setup.doubles ? pPts > LIM || sPts > LIM : tot > limFor(ownerOf()), nU = cur.filter((e) => e.models > 0).length; // Dobles (matched.txt:1551-1556): cada lista se construye al mismo límite, como mucho la mitad del total
     const keepScroll = document.querySelector('#modal .ed .hbody')?.scrollTop || 0;
     const aOpts = allyOptsFor(side, lst, ownerOf()), allyOn = aOpts.length > 0 || !!ak, xo = XO(), amax = xo?.max ?? ALLY_MAX, aPts = catPts.ally || 0, aKind = aOpts.find((o) => o.key === ak)?.kind || 'trusted';
-    const allyBox = allyOn ? `<div class="lbl">${setup.doubles ? 'Lista del compañero (fuerza secundaria: como mucho la mitad de los puntos)' : `Contingente aliado (hasta ${Math.round(amax * 100)} %${xo?.min ? ', al menos ' + Math.round(xo.min * 100) + ' %' : ''} de los puntos)`}</div><select id="edAlly" class="sel" style="margin:0 0 6px"><option value="">Sin aliados</option>${aOpts.map((o) => `<option value="${o.key}" ${ak === o.key ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select>${ak && setup.doubles ? `<div class="muted" style="font-size:12.5px;margin:0 0 8px">Fuerza secundaria ${esc(allyName(ak))}: <b>${aPts} / ${LIM} pts</b>. Cada lista tiene su propio General y sus porcentajes, los personajes con nombre son únicos entre las dos y los puntos sin gastar de una no pasan a la otra.${aKind !== 'trusted' ? ' Alianza ' + ALLY_KIND[aKind] + '.' : ''} <button class="btn small" id="edAllyAuto">Rellenar automáticamente</button></div>` : ak ? `<div class="muted" style="font-size:12.5px;margin:0 0 8px">Contingente ${esc(allyName(ak))}: <b>${aPts} pts · ${Math.round(100 * aPts / setup.limit)} %</b> (máx. ${Math.floor(setup.limit * amax)} pts). Es un ejército en miniatura: necesita su propio General y una unidad que no sea personaje, cumple los porcentajes de su lista con sus puntos y no puede incluir unidades «0-X por 1.000 pts» si es pequeño. Sus personajes solo se unen a sus unidades; no usa la Presencia inspiradora ni «Mantened la posición» del ejército principal (ni al revés).${aKind !== 'trusted' ? ' Alianza ' + ALLY_KIND[aKind] + ': sus unidades son Levas para el ejército principal y no son «amigas» para los hechizos' + (aKind === 'suspicious' ? '; si huyen a través de la otra fuerza hacen tests de Peligro y sufren −1 Ld a 6" de ella.' : '.') : ''} <button class="btn small" id="edAllyAuto">Rellenar automáticamente</button></div>` : ''}` : '';
+    const allyBox = allyOn ? `<div class="lbl">${setup.doubles ? 'Lista del compañero (fuerza secundaria: como mucho la mitad de los puntos)' : `Contingente aliado (hasta ${Math.round(amax * 100)} %${xo?.min ? ', al menos ' + Math.round(xo.min * 100) + ' %' : ''} de los puntos)`}</div><select id="edAlly" class="sel" style="margin:0 0 6px"><option value="">Sin aliados</option>${aOpts.map((o) => `<option value="${o.key}" ${ak === o.key ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select>${ak && setup.doubles ? `<div class="muted" style="font-size:12.5px;margin:0 0 8px">Fuerza secundaria ${esc(allyName(ak))}: <b>${aPts} / ${LIM} pts</b>. Cada lista tiene su propio General y sus porcentajes, los personajes con nombre son únicos entre las dos y los puntos sin gastar de una no pasan a la otra.${aKind !== 'trusted' ? ' Alianza ' + ALLY_KIND[aKind] + '.' : ''} <button class="btn small" id="edAllyAuto">Rellenar automáticamente</button></div>` : ak ? `<div class="muted" style="font-size:12.5px;margin:0 0 8px">Contingente ${esc(allyName(ak))}: <b>${aPts} pts · ${Math.round(100 * aPts / limFor(ownerOf()))} %</b> (máx. ${Math.floor(limFor(ownerOf()) * amax)} pts). Es un ejército en miniatura: necesita su propio General y una unidad que no sea personaje, cumple los porcentajes de su lista con sus puntos y no puede incluir unidades «0-X por 1.000 pts» si es pequeño. Sus personajes solo se unen a sus unidades; no usa la Presencia inspiradora ni «Mantened la posición» del ejército principal (ni al revés).${aKind !== 'trusted' ? ' Alianza ' + ALLY_KIND[aKind] + ': sus unidades son Levas para el ejército principal y no son «amigas» para los hechizos' + (aKind === 'suspicious' ? '; si huyen a través de la otra fuerza hacen tests de Peligro y sufren −1 Ld a 6" de ella.' : '.') : ''} <button class="btn small" id="edAllyAuto">Rellenar automáticamente</button></div>` : ''}` : '';
     openModal(`<div class="card home ed ab" style="--c:${FACTIONS[side].color}">
       <header class="hero"><div class="emblem" style="background:${FACTIONS[side].color}">${IC.army}</div><div><h1>${flow ? (flow.n > 1 ? `Jugador ${flow.i + 1}: ` : '') + 'Tu ejército' : FNAME[side]}</h1><p class="lead">${flow ? FNAME[side] + ' · ' : ''}${nU} unidad${nU === 1 ? '' : 'es'} · ${setup.comp === 'melee' ? 'Gran Refriega' : setup.comp === 'combined' ? 'Armas Combinadas' : 'Guerra abierta'}</p></div><button class="hclose" id="edX" aria-label="Cerrar sin guardar">✕</button></header>
-      <div class="edsum"><div class="edtot">${setup.doubles ? `<b class="${pPts > LIM ? 'bad' : ''}">${pPts}</b><small>/ ${LIM} primaria</small><b class="${sPts > LIM ? 'bad' : ''}" style="margin-left:10px">${sPts}</b><small>/ ${LIM} secundaria</small>` : `<b class="${over ? 'bad' : ''}">${tot}</b><small>/ ${setup.limit} pts</small><span class="${over ? 'bad' : tot === setup.limit ? 'good' : ''}">${over ? '+' + (tot - setup.limit) + ' de más' : (setup.limit - tot) + ' libres'}</span>`}</div>
+      <div class="edsum"><div class="edtot">${setup.doubles ? `<b class="${pPts > LIM ? 'bad' : ''}">${pPts}</b><small>/ ${LIM} primaria</small><b class="${sPts > LIM ? 'bad' : ''}" style="margin-left:10px">${sPts}</b><small>/ ${LIM} secundaria</small>` : `<b class="${over ? 'bad' : ''}">${tot}</b><small>/ ${limFor(ownerOf())} pts</small><span class="${over ? 'bad' : tot === limFor(ownerOf()) ? 'good' : ''}">${over ? '+' + (tot - limFor(ownerOf())) + ' de más' : (limFor(ownerOf()) - tot) + ' libres'}</span>`}</div>
         <div class="bar"><i style="width:${Math.min(100, Math.round(100 * (setup.doubles ? Math.max(pPts, sPts) : tot) / LIM))}%;background:${over ? 'var(--blood)' : 'var(--brass)'}"></i></div>
         <div class="edcats">${CORD.filter((c) => catPts[c] || c !== 'merc').map((c) => `<span><small>${CATN[c]}</small><b>${Math.round(100 * (catPts[c] || 0) / LIM)}%</b></span>`).join('')}${catPts.ally ? `<span><small>${setup.doubles ? 'Secundaria' : 'Aliados'}</small><b>${Math.round(100 * catPts.ally / LIM)}%</b></span>` : ''}</div>
         <details class="edval ${issues.length ? 'bad' : 'good'}" ${issues.length && UI.edValOpen !== false ? 'open' : ''} id="edVal"><summary>${issues.length ? `⚠ ${issues.length} ${issues.length === 1 ? 'aviso' : 'avisos'} en la lista` : '✓ Lista válida'}</summary>${issues.map((i) => `<div>${esc(i)}</div>`).join('')}</details>
       </div>
       <div class="hbody">${LISTS[side] ? `<div class="lbl" style="margin-top:0">Lista de ejército</div><div class="seg" id="edList" style="margin:0 0 10px">${Object.entries(LISTS[side]).map(([k, n]) => `<button data-v="${k}" class="${lst === k ? 'on' : ''}">${esc(n)}</button>`).join('')}</div>` : ''}${allyBox}<input id="edQ" class="edq" type="search" placeholder="Buscar unidad…" value="${esc(EDQ)}" autocomplete="off"><div class="seg fil" id="edFil">${[['sel', 'Mi lista', nSel], ...CORD.map((c) => [c, CATN[c], catCnt[c] || 0]), ...(allyOn ? [['ally', 'Aliados', catCnt.ally || 0]] : []), ['all', 'Todo', null]].map(([k, n, c]) => `<button data-v="${k}" class="${EDF === k ? 'on' : ''}">${n}${c ? ` <b>${c}</b>` : ''}</button>`).join('')}</div>${rows || (EDF === 'sel' && !EDQ ? `<div class="edempty"><b>Tu lista está vacía</b><p class="muted">Añade unidades por categoría:</p><div class="row">${CORD.map((c) => `<button class="btn small" data-go="${c}">+ ${CATN[c]}</button>`).join('')}</div></div>` : '')} ${rows ? '' : EDF === 'sel' && !EDQ ? '' :  '<p class="muted" style="text-align:center;margin:30px 0">Nada en este filtro.</p>'}</div>
       <footer class="mfoot"><button class="btn primary cta" id="edOk">${flow ? (flow.i + 1 < flow.n ? `Siguiente: ${esc(FNAME[setup.opp])} ▸` : IC.play + ' Empezar batalla') : 'Guardar ejército'}</button><div class="mrow">${flow ? '<button class="btn" id="edSave">Guardar y volver</button>' : ''}<button class="btn" id="edReset">Lista recomendada</button>${EXAMPLES[side] ? `<button class="btn" id="edEx" title="Muster List del Battle March General's Companion">Ejemplo: ${esc(EXAMPLES[side].name)}</button>` : ''}<button class="btn" id="edCopy">Copiar lista</button><button class="btn" id="edClear">Vaciar</button></div></footer></div>`);
-    if (PEND) { const e2 = byType[PEND.k], nb = costOf(e2), dl = nb - PEND.b0; if (dl) toast(`${PEND.name}: ${dl > 0 ? '+' : ''}${dl} pts → unidad ${nb} pts · ejército ${tot}/${setup.limit}`, dl > 0 && tot > setup.limit ? 'bad' : undefined); PEND = null; }
+    if (PEND) { const e2 = byType[PEND.k], nb = costOf(e2), dl = nb - PEND.b0; if (dl) toast(`${PEND.name}: ${dl > 0 ? '+' : ''}${dl} pts → unidad ${nb} pts · ejército ${tot}/${limFor(ownerOf())}`, dl > 0 && tot > limFor(ownerOf()) ? 'bad' : undefined); PEND = null; }
     { const hb = document.querySelector('#modal .ed .hbody'); if (hb) hb.scrollTop = keepScroll; const dv = $('edVal'); if (dv) dv.addEventListener('toggle', () => { UI.edValOpen = dv.open; }); }
     $('edX').onclick = () => showMenu();
     if ($('edAlly')) $('edAlly').onchange = (ev2) => { const v = ev2.target.value || null; UI.allyPick[side] = v; for (let i = cur.length - 1; i >= 0; i--) if (cur[i].ally && cur[i].ally !== v) cur.splice(i, 1); index(); good = JSON.stringify(cur); goodIss = hardOf(); EDF = v ? 'ally' : 'sel'; render(); };
     if ($('edAllyAuto')) $('edAllyAuto').onclick = () => {
-      const key = AK(), xo2 = XO(), mx = xo2?.max ?? ALLY_MAX, tgt = xo2 && xo2.min > 0 ? (xo2.min + mx) / 2 : mx, free = setup.limit - cur.filter((e) => !e.ally).reduce((t, e) => t + costOf(e), 0), budget = Math.min(Math.floor(setup.limit * tgt), free);
+      const key = AK(), xo2 = XO(), mx = xo2?.max ?? ALLY_MAX, tgt = xo2 && xo2.min > 0 ? (xo2.min + mx) / 2 : mx, free = limFor(ownerOf()) - cur.filter((e) => !e.ally).reduce((t, e) => t + costOf(e), 0), budget = Math.min(Math.floor(limFor(ownerOf()) * tgt), free);
       const r = key ? autoAlly(key, budget, !!setup.doubles) : [];
       if (!r.length) { toast(`No cabe un contingente aliado con los ${Math.max(0, budget)} pts disponibles`, 'bad'); return; }
       for (let i = cur.length - 1; i >= 0; i--) if (cur[i].ally) cur.splice(i, 1);
@@ -1768,9 +1972,9 @@ function unitTab() {
     if (s.alt && s.alt.phase !== 'done' && s.phase === 'deploy') return altPanel(s, my);
     if (s.stirDep && s.stirDep.phase !== 'done' && s.phase === 'deploy') return stirPanel(s, my);
     const rsv = (s.reserves || []).filter((x) => x.owner === my && !x.detRes);
-    const rsvHtml = rsv.length ? `<h3>Reservas</h3><p class="muted">${s.phase === 'move' && s.active === my && (s.turn >= 2 || s.stir) ? (s.stir ? 'Entran por una de tus zonas (la elige un D3); el botón fija la posición dentro de ella.' : 'Elige por dónde entra cada unidad (borde largo de tu zona).') : 'Entran en tu fase de movimiento a partir del turno 2.'}</p>` + rsv.map((x) => x.hiddenIn ? `<div class="row"><b>${esc(x.name)}</b> (oculto en ${esc((s.units.find((h) => h.id === x.hiddenIn) || {}).name || '?')})${s.phase === 'deploy' && !s.ready[x.owner] && x.owner === my ? `<button class="btn small" data-hide="${x.id}" title="Elige la unidad élfica oscura de infantería (Fuerza de Unidad 10+) en la que se oculta">Cambiar anfitrión</button>` : ''}${(s.phase === 'strategy' || s.phase === 'combat') && s.active === my ? `<button class="btn small" data-reveal="${x.id}">Revelar</button>` : ''}</div>` : `<div class="row"><b>${esc(x.name)}</b> (${x.models})${s.phase === 'move' && s.active === my && (s.turn >= 2 || s.stir) ? [['Izq.', 12], ['Centro', 36], ['Der.', 60]].map(([n, xx]) => `<button class="btn small" data-rsv="${x.id}:${xx}">${n}</button>`).join('') + (x.mineAmb ? (s.mines?.[x.owner] || []).map((mk, i) => `<button class="btn small" data-mine="${x.id}:${i}" title="Emboscada subterránea: a 6 pulgadas del marcador de Mina (${mk.x}, ${mk.y})">Mina ${i + 1}</button>`).join('') : '') : ''}</div>`).join('') : '';
+    const rsvHtml = rsv.length ? `<h3>Reservas</h3><p class="muted">${s.phase === 'move' && s.active === my && (s.turn >= 2 || s.stir) ? (s.stir ? 'Entran por una de tus zonas (la elige un D3); el botón fija la posición dentro de ella.' : 'Elige por dónde entra cada unidad (borde largo de tu zona).') : (rsv.some((x) => x.dblRes) ? 'Fuerza secundaria (Double Envelopment): entra en tu fase de movimiento de cualquier turno, también el primero, por el borde corto que marca el mapa.' : 'Entran en tu fase de movimiento a partir del turno 2.')}</p>` + rsv.map((x) => x.hiddenIn ? `<div class="row"><b>${esc(x.name)}</b> (oculto en ${esc((s.units.find((h) => h.id === x.hiddenIn) || {}).name || '?')})${s.phase === 'deploy' && !s.ready[x.owner] && x.owner === my ? `<button class="btn small" data-hide="${x.id}" title="Elige la unidad élfica oscura de infantería (Fuerza de Unidad 10+) en la que se oculta">Cambiar anfitrión</button>` : ''}${(s.phase === 'strategy' || s.phase === 'combat') && s.active === my ? `<button class="btn small" data-reveal="${x.id}">Revelar</button>` : ''}</div>` : `<div class="row"><b>${esc(x.name)}</b> (${x.models})${s.phase === 'move' && s.active === my && x.dblRes ? [['Norte', 8], ['Centro', 24], ['Sur', 40]].map(([n, yy]) => `<button class="btn small" data-rsv="${x.id}:${yy}:e">${n}</button>`).join('') : s.phase === 'move' && s.active === my && (s.turn >= 2 || s.stir) ? [['Izq.', 12], ['Centro', 36], ['Der.', 60]].map(([n, xx]) => `<button class="btn small" data-rsv="${x.id}:${xx}">${n}</button>`).join('') + (x.mineAmb ? (s.mines?.[x.owner] || []).map((mk, i) => `<button class="btn small" data-mine="${x.id}:${i}" title="Emboscada subterránea: a 6 pulgadas del marcador de Mina (${mk.x}, ${mk.y})">Mina ${i + 1}</button>`).join('') : '') : ''}</div>`).join('') : '';
     const windUi = s.phase === 'strategy' && s.active === my && s.winds?.[my] && s.units.some((x) => x.owner === my && x.models > 0 && [x, ...(x.joined || [])].some((c) => c.models > 0 && D(c).sr.includes('willDragons'))) ? `<h3>Voluntad de los Dragones</h3><div class="row"><span class="muted">Soplan los vientos de ${s.winds[my] === 'yang' ? 'Yang' : 'Yin'}:</span>${(s.winds[my] === 'yang' ? [['M', '+1 Movimiento'], ['I', '+1 Iniciativa']] : [['WS', '+1 Habilidad de armas'], ['Ld', '+1 Liderazgo']]).map(([k, n]) => `<button class="btn small ${s.windMod?.[my] === k ? 'primary' : ''}" data-wind="${k}">${n}</button>`).join('')}</div>` : '';
-    const cmdUse = s.phase === 'strategy' && s.active === my ? s.units.filter((x) => x.owner === my && x.models > 0).flatMap((x) => [...(x.items || []), ...(x.banner ? [x.banner] : [])].filter((k2) => ITEMS[k2]?.cmdUse && !x.used?.['cu_' + k2]).map((k2) => `<div class="row"><b>${esc(x.name)}</b> ${esc(ITEMS[k2].name)}<button class="btn small" data-cuse="${x.id}|${k2}">Usar</button></div>`)).join('') : '';
+    const cmdUse = s.phase === 'strategy' && s.active === my ? s.units.filter((x) => x.owner === my && x.models > 0).flatMap((x) => [x, ...(x.joined || []).filter((j) => j.models > 0)]).flatMap((x) => [...(x.items || []), ...(x.banner ? [x.banner] : [])].filter((k2) => ITEMS[k2]?.cmdUse && !x.used?.['cu_' + k2]).map((k2) => `<div class="row"><b>${esc(x.name)}</b> ${esc(ITEMS[k2].name)}<button class="btn small" data-cuse="${x.id}|${k2}">Usar</button></div>`)).join('') : '';
     const orbUse = s.phase === 'combat' && s.active === my ? s.units.filter((x) => x.owner === my && x.models > 0).flatMap((h) => (h.joined || []).filter((j) => j.models > 0 && (j.items || []).includes('skl_orb')).flatMap((j) => engagedWith(s, h).flatMap((e) => [...joinedLive(e).map((c) => [c.id, c.name]), ...(e.champ && !D(e).champNoA ? [['champ', 'campeón']] : []), ['troop', 'modelo de tropa']].map(([mid, mn]) => `<div class="row"><b>${esc(j.name)}</b> Orbe de Latón → ${esc(e.name)} (${esc(mn)})<button class="btn small" data-orb="${j.id}|${e.id}|${mid}">Usar</button></div>`)))).join('') : '';
     const frUi = frydGen(s, my) ? (s.reserves || []).filter((x) => x.owner === my && x.ambusher && !x.ambushOK && x.models > 0 && FRYD_RE.test(x.type)).map((x) => `<div class="row"><b>${esc(x.name)}</b> Incursora sin igual (llegada): ${[[-1, '−1'], [0, 'Sin modificar'], [1, '+1']].map(([v, l]) => `<button class="btn small${(x.frydMod || 0) === v ? ' on' : ''}" data-frm="${x.id}|${v}">${l}</button>`).join('')}</div>`).join('') : '';
     const rsvHtml2 = rsvHtml + (frUi ? `<h3>Frydaal, General</h3>${frUi}` : '') + windUi + (cmdUse || orbUse ? `<h3>Objetos</h3>${cmdUse}${orbUse}` : '');
@@ -1853,6 +2057,8 @@ function unitActions(u) {
     if (gb.length) h += `<div class="row">${gb.map((b) => `<button class="btn small" data-act="garrison" data-v="${b.id}">Ocupar edificio</button>`).join('')}</div>`;
     if (u.garrison) h += `<div class="row"><button class="btn small" data-act="ungarrison" ${u.moved ? 'disabled' : ''}>Salir del edificio</button></div>`;
   }
+  if (u.owner === viewer() && u.models > 1 && D(u).sr.includes('skirmish') && u.skirm !== false && !u.garrison && !u.fleeing && ((s.phase === 'deploy' && !s.ready[u.owner] && !s.alt) || (s.phase === 'move' && u.owner === s.active && !u.moved && !u.charged && !isEngaged(s, u)))) // v908 (Core p.184): Escaramuzadores modelo a modelo
+    h += `<div class="row" style="flex-wrap:wrap;gap:4px"><button class="btn small primary" data-act="skedit" data-v="${s.phase === 'deploy' ? 'deploy' : 'move'}" title="Coloca o mueve cada modelo por separado: cada uno a ${skSpanOf(u)}" o menos de otro y todos en un solo grupo">${s.phase === 'deploy' ? 'Colocar modelos uno a uno' : 'Mover modelos uno a uno'}</button>${s.phase === 'move' && !has(u, 'noMarch') ? '<button class="btn small" data-act="skedit" data-v="march" title="Marcha: cada modelo hasta 2×M">Marchar modelos uno a uno</button>' : ''}</div>`;
   if ((s.phase === 'deploy' || s.phase === 'move')) {
     const live = joinedLive(u);
     if (live.length) h += `<div class="row">${live.map((j) => `<button class="btn small" data-act="leave" data-v="${j.id}">Separar a ${esc(j.name)}</button>`).join('')}</div>`;
@@ -1916,6 +2122,7 @@ function unitActions(u) {
   }
   if (u.owner === viewer() && u.models > 0) { // Hombres Lagarto: Rugido Primigenio, Furia del sapo, Alma de Piedra y Guardianes (decisiones del jugador)
     if (D(u).cult && !u.cultUsed && s.phase === 'strategy' && s.active === u.owner && !u.fleeing) h += `<div class="row"><button class="btn small" data-act="cult" data-v="${u.id}" title="Cultos Caóticos (AJ Westerland): una vez por partida, en la subfase de Mando; chequeo de Liderazgo">Alabar a los dioses</button></div>`;
+    if (D(u).sr.includes('swallowWhole') && s.phase === 'strategy' && s.active === u.owner && !u.fleeing && u.swallowK !== s.turn + ':' + u.owner) for (const e of engagedWith(s, u).filter((x) => ['regInf', 'heavyInf'].includes(D(x).tt))) h += `<div class="row"><button class="btn small" data-act="swallow" data-v="${u.id}|${e.id}" title="Tragar entero: ${esc(e.name)} hace un test de Iniciativa; si falla, un modelo es baja y el Ghorgon recupera 1 Herida">Tragar entero: ${esc(e.name)}</button></div>`;
     if (D(u).sr.includes('primRoar') && !u.roarUsed && s.phase === 'strategy' && s.active === u.owner && !u.fleeing && !isEngaged(s, u)) h += `<div class="row"><button class="btn small" data-act="roar" data-v="${u.id}" title="Una vez por partida, en Mando: test de Liderazgo; si lo supera, los Hombres Lagarto a 7\" ganan Carga Furiosa este turno">Rugido Primigenio</button></div>`;
     for (const c of [u, ...(u.joined || [])].filter((c) => c.models > 0 && (c.items || []).some((k) => ITEMS[k]?.soulStone))) { const cur = c.soulDir ?? 1, nxt = cur === 1 ? -1 : cur === -1 ? 0 : 1; h += `<div class="row"><button class="btn small" data-act="soulDir" data-v="${c.id}|${nxt}" title="Alma de Piedra: modifica el resultado de la tabla de percances en +1 (máx. 12), −1 (mín. 2) o nada">Alma de Piedra: ${cur === 1 ? '+1' : cur === -1 ? '−1' : 'sin modificar'} (cambiar)</button></div>`; }
     if (u.type === 'lm_temple') h += `<div class="row"><button class="btn small" data-act="pref" data-v="noGuard" title="Guardianes: si un Slann a 3\" sufre un impacto de disparo, con 2+ puedes transferirlo a esta unidad">Guardianes: ${u.noGuard ? 'NO transferir impactos' : 'transferir impactos al Slann'} (cambiar)</button></div>`;
@@ -1959,6 +2166,7 @@ function unitActions(u) {
   if (u.owner === viewer() && u.models > 0 && s.lists?.[u.owner] === 'chracia' && !(s.trailsUsed || {})[u.owner]) { const tp = (s.trailsPref || {})[u.owner] || 0; h += `<div class="row">${[1, -1, 0].filter((x) => x !== tp).map((x) => `<button class="btn small" data-act="prefv" data-v="trailsPref|${x}" title="Sendas ocultas: una vez por partida, +1 (a tus Emboscadores) o −1 (a los del rival) a la tirada de llegada; se aplica en la primera tirada en que cambia el resultado">Sendas ocultas: ${x > 0 ? '+1 a tus Emboscadores' : x < 0 ? '−1 a los Emboscadores rivales' : 'no usar'}</button>`).join('')}<span class="muted"> (ahora ${tp > 0 ? '+1 propio' : tp < 0 ? '−1 rival' : 'sin usar'})</span></div>`; }
   if (u.owner === viewer() && u.models > 0 && [u, ...(u.joined || [])].some((m) => m.type === 'gob_kiknik' && m.models > 0)) { const sm = u.sneakyMod ?? 1; h += `<div class="row">${[1, 0, -1].filter((x) => x !== sm).map((x) => `<button class="btn small" data-act="prefv" data-v="sneakyMod|${x}" title="Todos sigilosos: modificador a la tirada de llegada del mob de Jinetes de Lobo Emboscadores">Todos sigilosos: ${x > 0 ? '+1' : x < 0 ? '−1' : 'sin modificador'} a la llegada${x === 1 ? '' : ''}</button>`).join('')}<span class="muted"> (ahora ${sm > 0 ? '+1' : sm < 0 ? '−1' : '0'})</span></div>`; }
   if (u.owner === viewer() && G.s.phase === 'strategy' && G.s.active === u.owner && !u.fleeing) for (const c of [u, ...(u.joined || [])].filter((m) => m.models > 0)) {
+    if (D(c).hornIsha && !c.hornIshaUsed) h += `<div class="row"><button class="btn small" data-act="hornIsha" data-v="${c.id}" title="Cuerno de Isha (un solo uso): en Mando, chequeo de Liderazgo; si lo superas, ella y su unidad ganan +1 para impactar y para herir hasta tu siguiente Inicio de turno">Hacer sonar el Cuerno de Isha</button></div>`;
     if (D(c).sr.includes('hornHunt') && !(c.used && c.used.horn)) h += `<div class="row"><button class="btn small" data-act="horn" data-v="${c.id}" title="Una vez por partida, en Mando: las unidades amigas en su alcance de mando ganan Frenesí hasta el final del turno">Sonar el Cuerno de la Cacería Salvaje</button></div>`;
     if (D(c).sr.includes('skaryn') && c.skK !== G.s.turn + ':' + G.s.active) for (const e of alive(G.s, 1 - u.owner).filter((x) => unitDist(u, x) <= 18)) h += `<div class="row"><button class="btn small" data-act="skaryn" data-v="${c.id}|${e.id}" title="Skaryn: D6, con 3+ un impacto F4 FP-1 al enemigo elegido a 18\"">Skaryn ataca a ${esc(e.name)}</button></div>`;
   }
@@ -1984,7 +2192,9 @@ function unitActions(u) {
     else if (G.mode === 'code' && u.models > 0 && u.owner === viewer() && !u.fleeing) h += `<div class="row"><span class="muted">Pánico simultáneo: orden automático</span> <button class="btn small" data-act="panicRank" data-v="10">Elegir prioridad</button></div>`;
     if (u.models > 0 && dims(u).files > 1 && u.owner === viewer() && canReslot(s, u) /* v835: solo al desplegar, reformar o girar */ && (u.std || u.mus || joinedLive(u).length)) { // Ranuras de la fila delantera (FAQ Core p.14-15)
       const L = frontLayout(u), rows = [[u.std ? 'std' : null, 'Portaestandarte', L.std], [u.mus ? 'mus' : null, 'Músico', L.mus], ...joinedLive(u).map((j) => [L.chars[j.id] != null ? j.id : null, j.name, L.chars[j.id]])].filter((r) => r[0] && r[2] >= 0);
-      for (const [who, nm, f] of rows) h += `<div class="row"><span class="muted">${nm}: ranura ${f + 1}/${L.nF}</span> <button class="btn small" data-act="slotFile" data-c="${who}" data-v="${Math.max(0, f - 1)}">◀</button><button class="btn small" data-act="slotFile" data-c="${who}" data-v="${Math.min(L.nF - 1, f + 1)}">▶</button></div>`;
+      for (const [who, nm, f] of rows) { const fk = L.flank?.[who], sp = L.span?.[who]; // v866a: personajes con peana que no encaja van al flanco (Core p.207); los de varias casillas ocupan un tramo de la fila
+        if (fk) h += `<div class="row"><span class="muted">${nm}: flanco ${fk === 'L' ? 'izquierdo' : 'derecho'} (su peana no encaja en las filas)</span> <button class="btn small" data-act="slotFile" data-c="${who}" data-v="${fk === 'L' ? 'R' : 'L'}">⇄</button></div>`;
+        else h += `<div class="row"><span class="muted">${nm}: ${sp && sp.kw > 1 ? 'casillas ' + (f + 1) + '-' + (f + sp.kw) : 'ranura ' + (f + 1)}/${L.nF}</span> <button class="btn small" data-act="slotFile" data-c="${who}" data-v="${Math.max(0, f - 1)}">◀</button><button class="btn small" data-act="slotFile" data-c="${who}" data-v="${Math.min(L.nF - 1, f + 1)}">▶</button></div>`; }
     }
     if (u.champ && u.models > 1 && dims(u).files > 1 && u.owner === viewer() && canReslot(s, u)) { const nF = Math.min(dims(u).files, u.models), cf = Math.max(0, Math.min(nF - 1, u.champFile ?? Math.floor((nF - 1) / 2))); h += `<div class="row"><span class="muted">Posición del campeón: ${cf + 1}/${nF}</span> <button class="btn small" data-act="champFile" data-v="${Math.max(0, cf - 1)}">◀</button><button class="btn small" data-act="champFile" data-v="${Math.min(nF - 1, cf + 1)}">▶</button></div>`; }
     { const en = engagedWith(s, u); if (G.mode === 'code' && en.length > 1) { const ids = [null, ...en.map((e) => e.id)], ix = ids.indexOf(u.pursuitPick ?? null), nx = ids[(ix + 1) % ids.length]; h += `<div class="row"><button class="btn small" data-act="pursuitPick" data-v="${u.id}|${nx ?? ''}" title="Core p.155: si hay varias unidades perdedoras, declaras a cuál persigues">Perseguir a: ${u.pursuitPick ? (en.find((e) => e.id === u.pursuitPick) ? unitTag(G.s, en.find((e) => e.id === u.pursuitPick)) : 'auto') : 'automático'}</button></div>`; } }
@@ -2050,6 +2260,7 @@ function ruleGroups(u) {
   if (tt) gen.push({ n: `Tipo de tropa: ${tt.name}`, t: `Filas mínimas para beneficiarse del orden: ${tt.minRank >= 99 ? 'no aplica' : tt.minRank}; bonificación máxima por filas: ${tt.maxRank}. Valor de unidad (US) por modelo: ${tt.us}. Tabla de tipos de tropa.`, f: 'Core p.105' });
   for (const k of d.sr) { const r = rr(k); if (!r) continue; (GEN_KEYS.includes(k) ? gen : ARMY_KEYS.includes(k) ? army : own).push(r); }
   const li = s.lists?.[u.owner], fac = s.factions[u.owner];
+  if (li === 'hordes') for (const k of ['unholyUnion', 'forDarkGods', 'untrustingAllies', 'shadowGrows']) { const r = RULES[k]; if (r) army.push({ n: r[0], t: r[1], f: 'AJ La Marcha del Caos p.43 · tow.whfb.app (v910)' }); } // v910 H5: reglas de ejército de Hordas del Caos
   if (li && LISTS[fac]?.[li]) army.unshift({ n: `Lista de ejército: ${LISTS[fac][li]}`, t: 'Lista elegida al crear el ejército: determina qué unidades, objetos y reglas de lista se pueden usar.', f: 'Libro de ejército' });
   for (const f of fxList(u)) { const fi = fxInfo(f.k); eq.push({ n: `${fi.name} (efecto activo)`, t: fi.text || fi.name, f: 'Efecto de hechizo, objeto o escenario en curso' }); }
   for (const k of u.items || []) if (ITEMS[k]) eq.push({ n: ITEMS[k].name, t: ITEMS[k].text || '', f: 'Objeto mágico / equipo (lista de ejército)' });
@@ -2099,7 +2310,7 @@ function bindPanel() {
   document.querySelectorAll('[data-altp]').forEach((b) => (b.onclick = () => { const r = dispatch({ t: 'altPick', player: viewer(), id: b.dataset.altp }); if (r && r.ok) { const sel = G.s.alt.cur[0]; if (sel) UI.sel = sel; } renderPanel(); dirty = true; }));
   document.querySelectorAll('[data-stirp]').forEach((b) => (b.onclick = () => { const [id, z] = b.dataset.stirp.split(':'); dispatch({ t: 'stirPick', player: viewer(), id, zone: +z }); renderPanel(); dirty = true; }));
   document.querySelectorAll('[data-stirc]').forEach((b) => (b.onclick = () => { const v = b.dataset.stirc; const [id, host] = v === 'none' ? [null, null] : v.split(':'); dispatch({ t: 'stirChar', player: viewer(), id, host }); renderPanel(); dirty = true; }));
-  document.querySelectorAll('[data-rsv]').forEach((b) => (b.onclick = () => { const [id, x] = b.dataset.rsv.split(':'); dispatch({ t: 'enter', id, x: +x }); renderPanel(); dirty = true; }));
+  document.querySelectorAll('[data-rsv]').forEach((b) => (b.onclick = () => { const [id, x, ed] = b.dataset.rsv.split(':'); dispatch(ed ? { t: 'enter', id, y: +x } : { t: 'enter', id, x: +x }); renderPanel(); dirty = true; }));
   document.querySelectorAll('[data-act]').forEach((b) => (b.onclick = () => unitAct(b.dataset.act, b.dataset.v, b.dataset.c)));
   document.querySelectorAll('[data-log]').forEach((b) => (b.onclick = () => {
     const l = G.log[+b.dataset.log]; const e = l?.ev; if (!e) return;
@@ -2192,7 +2403,7 @@ function diceFor(events) {
 
 // ---------- selección y modos ----------
 const t0Jade = (k) => k === 'ct_sentinel_jade';
-function cancelMode() { UI.mode = null; UI.targets = null; UI.ghost = null; UI.aimMark = null; if (UI.atkHi && UI.atkHi.tgRole === 'Bloquea') UI.atkHi = null; renderPlacebar(); dirty = true; }
+function cancelMode() { UI.mode = null; UI.sk = null; UI.targets = null; UI.ghost = null; UI.aimMark = null; if (UI.atkHi && UI.atkHi.tgRole === 'Bloquea') UI.atkHi = null; renderPlacebar(); dirty = true; }
 function selectUnit(id) { UI.sel = id; cancelMode(); renderPanel(); keepInView(id); }
 // v843w: la unidad elegida siempre queda a la vista (solo se desplaza el encuadre; nunca se gira la cámara contra el jugador)
 function keepInView(id) { try { const u = G && byId(G.s, id); if (!u || !view.w || u.owner !== viewer()) return; const p = w2s({ x: u.x, y: u.y }); if (p.x < view.w * 0.1 || p.x > view.w * 0.9 || p.y < view.h * 0.1 || p.y > view.h * 0.75) { focus({ x: u.x, y: u.y }, view.scale); dirty = true; } } catch { /* sin vista aún */ } }
@@ -2213,7 +2424,9 @@ function unitAct(act, v, c2) {
   if (act === 'dispelRip' || act === 'endRip') { const [src, sp] = v.split('|'); const r = dispatch({ t: act, src: G.s.units.some((x) => String(x.id) === src) || isNaN(+src) ? (G.s.units.find((x) => String(x.id) === src)?.id ?? src) : +src, spell: sp }); if (r && r.ok === false) toast(r.reason); renderPanel(); dirty = true; return; }
   if (act === 'toll') { dispatch({ t: 'toll', id: v }); renderPanel(); return; }
   if (act === 'cauldron') { dispatch({ t: 'cauldron', id: v }); renderPanel(); return; }
+  if (act === 'hornIsha') { dispatch({ t: 'hornIsha', id: v }); renderPanel(); return; }
   if (act === 'cult') { dispatch({ t: 'cult', id: v }); renderPanel(); return; }
+  if (act === 'swallow') { const [i, tg] = String(v).split('|'); dispatch({ t: 'swallow', id: i, target: tg }); renderPanel(); return; }
   if (act === 'roar') { dispatch({ t: 'roar', id: v }); renderPanel(); return; }
   if (act === 'toadPick') { const [cid, nv] = String(v).split('|'); dispatch({ t: 'pref', id: cid, k: 'toadPick', v: nv ? Number(nv) : null }); renderPanel(); return; }
   if (act === 'soulDir') { const [cid, nv] = String(v).split('|'); dispatch({ t: 'pref', id: cid, k: 'soulDir', v: Number(nv) }); renderPanel(); return; }
@@ -2236,6 +2449,7 @@ function unitAct(act, v, c2) {
   if (act === 'bsMode') { const c = [u, ...(u.joined || [])].find((x) => x.id === v); dispatch({ t: 'bsMode', id: v, v: !(c && c.bsDef) }); renderPanel(); return; }
   if (act === 'gkjump') { dispatch({ t: 'gkjump', id: u.id }); renderPanel(); return; }
   if (act === 'chalPol') { dispatch({ t: 'chalPol', id: u.id, v }); renderPanel(); return; }
+  if (act === 'skedit') { startSkEdit(u, v); return; }
   if (act === 'rot') { const r = dispatchDeploy(u, { face: u.face + +v }); return r; }
   if (act === 'filesinfo') { showRowsInfo(u, 0, null); return; }
   if (act === 'files') { dispatchDeploy(u, { files: Math.max(1, Math.min(u.models, dims(u).files + +v)), lance: false }); return; }
@@ -2283,7 +2497,7 @@ function unitAct(act, v, c2) {
   } else if (act === 'chalPick') { dispatch({ t: 'pref', id: u.id, k: 'chalPick', v: v || null }); renderPanel(); return;
   } else if (act === 'prefv') { const [pk, pv] = String(v).split('|'); dispatch({ t: 'pref', id: c2 || u.id, k: pk, v: pv }); renderPanel(); return;
   } else if (act === 'panicRank') { dispatch({ t: 'pref', id: u.id, k: 'panicRank', v: +v }); renderPanel(); return;
-  } else if (act === 'slotFile') { dispatch({ t: 'pref', id: u.id, k: 'slotFile', who: c2, v: +v }); renderPanel(); return;
+  } else if (act === 'slotFile') { dispatch({ t: 'pref', id: u.id, k: 'slotFile', who: c2, v: v === 'L' || v === 'R' ? v : +v }); renderPanel(); return;
   } else if (act === 'champFile') { dispatch({ t: 'pref', id: u.id, k: 'champFile', v: +v }); renderPanel(); return;
   } else if (act === 'pref') { dispatch({ t: 'pref', id: u.id, k: v, v: !u[v] }); renderPanel(); return;
   } else if (act === 'herdsel') { UI.herdSel = true; toast('Toca el mapa para colocar la Piedra de las Manadas'); renderPanel(); return;
@@ -2363,8 +2577,17 @@ function renderPlacebar() {
   const pb = $('placebar'); const m = UI.mode;
   renderFab();
   if (!m && renderChargeQueue(pb)) return;
-  if (!m || (m.k !== 'place' && m.k !== 'charge' && m.k !== 'shoot' && m.k !== 'cast')) { pb.hidden = true; return; }
+  if (!m || (m.k !== 'place' && m.k !== 'charge' && m.k !== 'shoot' && m.k !== 'cast' && m.k !== 'skedit')) { pb.hidden = true; return; }
   pb.hidden = false;
+  if (m.k === 'skedit') { // v908: editor modelo a modelo (Core p.184)
+    const sk = UI.sk, u = byId(G.s, m.id); if (!sk || !u) { pb.hidden = true; return; }
+    pb.innerHTML = `<div class="msg ${sk.res?.ok ? 'good' : 'bad'}" id="pbMsg">${esc(sk.res?.reason || '')}</div><div class="pbrow" style="flex-wrap:wrap">${SK_LAYOUTS.map(([k, n]) => `<button class="btn small" data-skl="${k}" title="Reparte los modelos en esta disposición, centrada en el grupo">${n}</button>`).join('')}</div>
+    <div class="pbrow">${u.champ ? `<button class="btn small${sk.chPick ? ' on' : ''}" id="pbSkC" title="Marca qué modelo es el campeón: si un ataque dirigido lo mata, se retira ese modelo (FAQ Core p.13)">${sk.chPick ? 'Toca el campeón' : 'Campeón: modelo ' + (sk.ch + 1)}</button>` : ''}<button class="btn ic" id="pbSkR" title="Restablecer las posiciones iniciales">↺</button><button class="btn primary ic" id="pbOk" title="Confirmar">✓</button><button class="btn ic" id="pbCancel" title="Cancelar">✕</button></div>`;
+    pb.querySelectorAll('[data-skl]').forEach((b) => (b.onclick = () => skApplyLayout(b.dataset.skl)));
+    $('pbSkR').onclick = () => { sk.pts = sk.from.map((p) => ({ ...p })); sk.sel = null; skCheckUI(); renderPlacebar(); dirty = true; };
+    { const cb = $('pbSkC'); if (cb) cb.onclick = () => { sk.chPick = !sk.chPick; renderPlacebar(); dirty = true; }; }
+    $('pbOk').onclick = confirmSkEdit; $('pbCancel').onclick = cancelMode; return;
+  }
   if (m.k !== 'place') {
     const src = byId(G.s, m.id) || anyById(G.s, m.id), tg = (UI.targets || []).map((id) => byId(G.s, id) || anyById(G.s, id)).filter(Boolean); // v831: también personajes unidos (Mano de Gork, Puerta Infernal)
     const odds = (t) => {
@@ -2374,7 +2597,7 @@ function renderPlacebar() {
       if (m.k === 'shoot') { const rg = rangedOf(src); return ` · ${dist.toFixed(1)}"${rg ? ' / alcance ' + rg.range + '"' + (dist <= rg.range / 2 ? ' (corto)' : '') : ''}`; }
       return ` · ${dist.toFixed(1)}"`;
     };
-    const r2 = m.k === 'shoot' && D(src).ranged2 ? [D(src).ranged, D(src).ranged2] : null; pb.innerHTML = `<div class="msg">${src ? `<b class="rolechip">${m.k === 'charge' ? 'Cargador' : m.k === 'cast' ? 'Lanzador' : 'Atacante'}: ${UC(src)}</b> · ` : ''}${m.k === 'charge' ? 'Elige el objetivo de la carga' : m.k === 'shoot' ? 'Elige el objetivo del disparo' : 'Elige el objetivo del hechizo'}</div>${m.k === 'shoot' && D(src).ranged?.rapid ? [['a', 'Ráfaga: auto', undefined], ['y', 'Ráfaga: sí', true], ['n', 'Ráfaga: no', false]].map(([k, lb, v]) => `<button class="btn small${m.rapid === v ? ' on' : ''}" data-rp="${k}">${lb}</button>`).join('') : ''}${r2 ? [0, 1].map((w) => `<button class="btn small${m.wpn === w ? ' on' : ''}" data-wp="${w}">${w ? 'Arma 2' : 'Arma 1'} (${r2[w].range}")</button>`).join('') + `<button class="btn small${m.wpn === undefined ? ' on' : ''}" data-wp="a">Auto</button>` : ''}${tg.slice(0, 5).map((t, i) => `<button class="btn small" data-tg="${i}">${UC(t, tg)}${odds(t)}</button>`).join('')}<button class="btn" id="pbCancel">Cancelar</button>`;
+    const r2 = m.k === 'shoot' && D(src).ranged2 ? [D(src).ranged, D(src).ranged2] : null; pb.innerHTML = `<div class="msg">${src ? `<b class="rolechip">${m.k === 'charge' ? 'Cargador' : m.k === 'cast' ? 'Lanzador' : 'Atacante'}: ${UC(src)}</b> · ` : ''}${m.k === 'charge' ? 'Elige el objetivo de la carga' : m.k === 'shoot' ? 'Elige el objetivo del disparo' : 'Elige el objetivo del hechizo'}</div>${m.k === 'shoot' && D(src).ranged?.rapid ? [['a', 'Ráfaga: auto', undefined], ['y', 'Ráfaga: sí', true], ['n', 'Ráfaga: no', false]].map(([k, lb, v]) => `<button class="btn small${m.rapid === v ? ' on' : ''}" data-rp="${k}">${lb}</button>`).join('') : ''}${r2 ? [0, 1].map((w) => `<button class="btn small${m.wpn === w ? ' on' : ''}" data-wp="${w}">${w ? 'Arma 2' : 'Arma 1'} (${r2[w].range}")</button>`).join('') + `<button class="btn small${m.wpn === undefined ? ' on' : ''}" data-wp="a">Elegir al disparar</button>` : ''}${tg.slice(0, 5).map((t, i) => `<button class="btn small" data-tg="${i}">${UC(t, tg)}${odds(t)}</button>`).join('')}<button class="btn" id="pbCancel">Cancelar</button>`;
     if (m.k === 'cast' && SPELLS[m.spell]?.type === 'vortex') { // Vórtice: el jugador coloca la plantilla en un punto (centro dentro del alcance, sin tocar peanas)
       const ab = document.createElement('button'); ab.className = 'btn small' + (m.aimPick ? ' on' : ''); ab.textContent = m.aimPick ? (m.aim ? `Punto del Vórtice ✓ (${m.aim.x.toFixed(0)}, ${m.aim.y.toFixed(0)})` : 'Toca el mapa para colocar el Vórtice') : 'Colocar el Vórtice en un punto';
       ab.onclick = () => { m.aimPick = !m.aimPick; if (!m.aimPick) { m.aim = null; UI.aimMark = null; } renderPlacebar(); dirty = true; }; pb.appendChild(ab);
@@ -2427,6 +2650,41 @@ function renderPlacebar() {
   if ($('pbS1')) { $('pbS1').onclick = () => spf(-0.5); $('pbS2').onclick = () => spf(0.5); }
   $('pbOk').onclick = confirmPlace; $('pbCancel').onclick = m.reloc ? () => { if (dispatch({ t: 'relocSkip', id: m.id }).ok) cancelMode(); } : cancelMode;
 }
+// ---------- v908 (Core p.184-187): editor táctil modelo a modelo de Escaramuzadores ----------
+function startSkEdit(u, kind) {
+  const march = kind === 'march', ph = kind === 'deploy' ? 'deploy' : 'move', from = modelPts(u).map((p) => ({ x: p.x, y: p.y }));
+  UI.maxDist = false; UI.ghost = null; UI.mode = { k: 'skedit', id: u.id, kind: ph, march };
+  UI.sk = { from, pts: from.map((p) => ({ ...p })), sel: null, res: null, links: [], limit: ph === 'deploy' ? 0 : skReach(G.s, u.id, march), off: { x: 0, y: 0 }, ch: u.champ && u.models > 1 ? skChampPos(u, from) : -1, chPick: false };
+  skCheckUI(); toast(ph === 'deploy' ? 'Arrastra cada modelo a su sitio (a ' + skSpanOf(u) + '" o menos de otro)' : 'Arrastra cada modelo (hasta ' + UI.sk.limit + '"); todos acaban en un solo grupo'); renderPlacebar(); dirty = true;
+}
+function skCheckUI() {
+  const s = G.s, m = UI.mode, sk = UI.sk, u = byId(s, m.id); if (!u) return;
+  sk.links = skLinks(u, sk.pts);
+  if (m.kind === 'deploy') {
+    const sh = skShape(s, m.id, sk.pts, { enemyGap: 0 }); let reason = sh ? sh.reason : null, bad = sh ? sh.bad : [];
+    if (!reason) { const polys = sk.pts.flatMap((p) => { const c = Math.cos(u.face), sn = Math.sin(u.face), hf = u.baseD / 50.8, hl = u.baseW / 50.8; return [[hf, -hl], [hf, hl], [-hf, hl], [-hf, -hl]].map(([a, b]) => ({ x: p.x + c * a - sn * b, y: p.y + sn * a + c * b })); }); if (!inZone(s, u.owner, polys, u) && !has(u, 'scouts')) reason = 'Fuera de tu zona de despliegue'; }
+    sk.res = { ok: !reason, reason: reason || 'Colocación válida: todos los modelos en coherencia', bad, cost: 0, limit: 0 };
+  } else { const r = skMoveCheck(s, m.id, sk.pts, m.march, false); sk.res = { ok: !!r.ok, reason: r.ok ? `Válido: el modelo que más recorre mueve ${r.cost.toFixed(1)}" de ${r.limit}"` : r.reason, bad: r.bad || [], cost: r.cost || 0, limit: r.limit || sk.limit }; }
+}
+function skSetModel(i, w) {
+  const sk = UI.sk, m = UI.mode; let p = { x: w.x + sk.off.x, y: w.y + sk.off.y };
+  if (m.kind === 'move') { const f = sk.from[i], L = sk.res?.limit || sk.limit, d = Math.hypot(p.x - f.x, p.y - f.y); if (d > L) p = { x: f.x + (p.x - f.x) * L / d, y: f.y + (p.y - f.y) * L / d }; }
+  sk.pts[i] = p; skCheckUI(); const mm = $('pbMsg'); if (mm) { mm.textContent = sk.res.reason; mm.className = 'msg ' + (sk.res.ok ? 'good' : 'bad'); } dirty = true;
+}
+function skPick(p) { const sk = UI.sk; let best = -1, bd = 30; sk.pts.forEach((q, i) => { const sp = w2s(q), d = Math.hypot(sp.x - p.x, sp.y - p.y); if (d < bd) { bd = d; best = i; } }); return best; }
+function skApplyLayout(name) {
+  const m = UI.mode, sk = UI.sk, u = byId(G.s, m.id); if (!u) return;
+  const cx = sk.pts.reduce((t, q) => t + q.x, 0) / sk.pts.length, cy = sk.pts.reduce((t, q) => t + q.y, 0) / sk.pts.length, tg = skAssign(sk.pts, skLayout(u, name, cx, cy, u.face), u.face);
+  if (m.kind === 'deploy') sk.pts = tg; else { const lim = sk.limit; sk.pts = tg.map((q, i) => { const f = sk.from[i], d = Math.hypot(q.x - f.x, q.y - f.y); return d > lim ? { x: f.x + (q.x - f.x) * lim / d, y: f.y + (q.y - f.y) * lim / d } : q; }); }
+  sk.sel = null; skCheckUI(); renderPlacebar(); dirty = true;
+}
+function confirmSkEdit() {
+  const m = UI.mode, sk = UI.sk; if (!m || m.k !== 'skedit') return;
+  if (!sk.res?.ok) { toast(sk.res?.reason || 'Colocación no válida', 'bad'); return; }
+  const chx = sk.ch >= 0 ? { ch: sk.ch } : {}; // v909 H4: qué modelo es el campeón (ataques dirigidos, FAQ Core p.13)
+  const r = m.kind === 'deploy' ? dispatchDeploy(byId(G.s, m.id), { mp: sk.pts.map((p) => ({ x: p.x, y: p.y })), ...chx }) : dispatch({ t: 'move', id: m.id, x: 0, y: 0, face: byId(G.s, m.id).face, mp: sk.pts.map((p) => ({ x: p.x, y: p.y })), ...chx, march: !!m.march });
+  if (r && r.ok) { UI.sk = null; cancelMode(); renderPanel(); }
+}
 function confirmPlace() {
   const m = UI.mode; if (!m || m.k !== 'place') return;
   if (!UI.ghostOk) { toast(UI.ghostMsg || 'Movimiento no válido', 'bad'); return; }
@@ -2451,7 +2709,9 @@ cv.addEventListener('pointerdown', (e) => {
   drag = { pan: panBtn, kind: 'tap' };
   if (!G || panBtn) return;
   { const rec = pts.get(e.pointerId); rec.lp = setTimeout(() => { if (!rec.moved && pts.size === 1 && drag && drag.kind === 'tap' && G && !UI.mode) { const u = unitAt(G.s, w); if (u) { rec.long = true; selectUnit(u.id); UI.tab = 'unit'; renderPanel(); if (UI.sheetTo) UI.sheetTo(2); try { navigator.vibrate && navigator.vibrate(15); } catch { /* */ } dirty = true; } } }, 450); }
-  if (UI.mode?.k === 'place') { drag.kind = 'place'; moveGhost(w, true); }
+  if (UI.mode?.k === 'skedit' && UI.sk && UI.sk.chPick) { const i = skPick(p); if (i >= 0) { UI.sk.ch = i; UI.sk.chPick = false; UI.sk.sel = i; renderPlacebar(); } dirty = true; }
+  else if (UI.mode?.k === 'skedit' && UI.sk) { const i = skPick(p); UI.sk.sel = i >= 0 ? i : null; if (i >= 0) { const q = UI.sk.pts[i]; UI.sk.off = { x: q.x - w.x, y: q.y - w.y }; drag.kind = 'skedit'; } dirty = true; }
+  else if (UI.mode?.k === 'place') { drag.kind = 'place'; moveGhost(w, true); }
   else if (G.s.phase === 'deploy' && interactive()) {
     const u = unitAt(G.s, w, (x) => x.owner === viewer());
     if (u) { UI.lastTap = u.id; UI.sel = u.id; UI.mode = { k: 'deploy', id: u.id }; UI.ghost = { x: u.x, y: u.y, face: u.dpl ? u.face : deployFace(G.s, u) }; drag.kind = 'deploy'; drag.off = { x: u.x - w.x, y: u.y - w.y }; checkGhost(); renderPanel(); dirty = true; }
@@ -2465,13 +2725,14 @@ cv.addEventListener('pointermove', (e) => {
   if (pts.size === 2 && pinch) {
     const [a, b] = [...pts.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y), cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
     UI.userZoom = true; zoomAt(cx, cy, d / pinch.d); view.px += cx - pinch.cx; view.py += cy - pinch.cy;
-    const an = Math.atan2(b.y - a.y, b.x - a.x); if (view.m3) { let da = an - pinch.a; if (da > Math.PI) da -= 2 * Math.PI; if (da < -Math.PI) da += 2 * Math.PI; view.yaw += da; }
+    const an = Math.atan2(b.y - a.y, b.x - a.x); { let da = an - pinch.a; if (da > Math.PI) da -= 2 * Math.PI; if (da < -Math.PI) da += 2 * Math.PI; view.yaw += da; }
     pinch = { d, cx, cy, a: an }; dirty = true; return;
   }
   if (!drag) return;
-  if (drag.kind === 'place') moveGhost(s2w(p), false);
+  if (drag.kind === 'skedit') { if (UI.sk && UI.sk.sel != null && rec.moved) skSetModel(UI.sk.sel, s2w(p)); }
+  else if (drag.kind === 'place') moveGhost(s2w(p), false);
   else if (drag.kind === 'deploy' && rec.moved) { const w = s2w(p); UI.ghost.x = w.x + drag.off.x; UI.ghost.y = w.y + drag.off.y; checkGhost(); dirty = true; }
-  else if (view.m3 && !drag.pan && rec.moved && drag.kind === 'tap' && UI.cam === 'tilt') { view.pitch = Math.max(0.32, Math.min(1.35, view.pitch - dy * 0.005)); dirty = true; } // 3D: solo con «Inclinar» activo el arrastre inclina
+  else if (!drag.pan && rec.moved && drag.kind === 'tap' && UI.cam === 'tilt') { view.pitch = Math.max(0.32, Math.min(1.35, view.pitch - dy * 0.005)); dirty = true; } // 3D: solo con «Inclinar» activo el arrastre inclina
   else if (rec.moved || drag.pan) { view.px += dx; view.py += dy; dirty = true; } // en cualquier otro caso arrastrar mueve siempre el mapa
 });
 function endPointer(e) {
@@ -2487,6 +2748,7 @@ function endPointer(e) {
     UI.mode = null; UI.ghost = null; dirty = true; renderPanel(); return;
   }
   if (d.kind === 'place') { renderPlacebar(); return; }
+  if (d.kind === 'skedit') { renderPlacebar(); return; }
   if (!rec.moved && !d.pan && G) handleTap(s2w({ x: rec.x, y: rec.y }));
 }
 cv.addEventListener('pointerup', endPointer); cv.addEventListener('pointercancel', endPointer);
@@ -2511,6 +2773,7 @@ function moveGhost(w, first) {
 }
 
 function handleTap(w) {
+  if (UI.mode?.k === 'skedit') return;
   if (PB.viewS) { toast('Estás viendo un paso anterior del turno de la IA: pulsa ⏭ para volver a la partida'); return; }
   const s = G.s;
   if (UI.herdSel && s.phase === 'deploy') { UI.herdSel = false; dispatch({ t: 'herdPlace', player: viewer(), x: w.x, y: w.y }); dirty = true; renderPanel(); return; } // Piedra de las Manadas
@@ -2545,14 +2808,14 @@ function bindTools() {
   $('zIn').onclick = () => { zoomAt(view.w / 2, view.h / 2, 1.3); dirty = true; };
   $('zOut').onclick = () => { zoomAt(view.w / 2, view.h / 2, 1 / 1.3); dirty = true; };
   $('zUndo').onclick = undoLast;
-  $('zFit').onclick = () => { UI.userZoom = false; if (view.m3) { view.close = !view.close; if (view.close) view.yaw = 0; else view.yaw = 0.42; } fit(); dirty = true; }; // en 3D alterna mesa entera ↔ acercarse a tu lado
+  $('zFit').onclick = () => { UI.userZoom = false; { view.close = !view.close; if (view.close) view.yaw = 0; else view.yaw = 0.42; } fit(); dirty = true; }; // en 3D alterna mesa entera ↔ acercarse a tu lado
   // acercar a la unidad seleccionada: centra la cámara y hace zoom hasta que la unidad ocupa casi todo el ancho; al pulsar otra vez vuelve a la vista anterior
   $('zUnit').onclick = () => {
     if (UI.zoomBack) { const z = UI.zoomBack; UI.zoomBack = null; view.scale = z.scale; view.px = z.px; view.py = z.py; if (z.yaw != null) { view.yaw = z.yaw; view.pitch = z.pitch; view.dcam = z.dcam; } $('zUnit').classList.remove('on'); dirty = true; return; }
     const u = G.s && (UI.sel || UI.lastTap) ? byId(G.s, UI.sel || UI.lastTap) : null;
     if (!u || u.models <= 0) { toast('Toca primero una unidad'); return; }
     const dm = dims(u); UI.zoomBack = { scale: view.scale, px: view.px, py: view.py, yaw: view.yaw, pitch: view.pitch, dcam: view.dcam }; UI.userZoom = true;
-    if (view.m3 && camUnit(corners(u).map((p) => [p.x, p.y]), u.face)) { $('zUnit').classList.add('on'); dirty = true; return; } // v843s: 3D: unidad entera y de frente
+    if (camUnit(corners(u).map((p) => [p.x, p.y]), u.face)) { $('zUnit').classList.add('on'); dirty = true; return; } // v843s: 3D: unidad entera y de frente
     view.scale = Math.max(view.scale * 1.35, Math.min(170, view.w * 0.92 / Math.max(dm.w, dm.d * 0.8, 1.6))); // llena el ancho con la unidad; si ya estabas cerca, acerca un 35 % más
     focus({ x: u.x, y: u.y }, view.scale); $('zUnit').classList.add('on'); dirty = true;
   };
@@ -2561,11 +2824,10 @@ function bindTools() {
   $('zRot').onclick = () => { UI.userRot = true; view.k = (view.k + 1) % 4; fit(); dirty = true; };
   const setCam = (m) => { UI.cam = UI.cam === m ? null : m; $('zTilt').classList.toggle('on', UI.cam === 'tilt'); };
   $('zTilt').onclick = () => setCam('tilt'); // el desplazamiento del mapa ya no tiene botón: arrastrar siempre mueve
-  const set3 = () => { // v843s: solo vista 3D (WebGL); sin WebGL se dibuja la mesa 3D simplificada y se avisa en castellano
-    $('zTilt').hidden = !view.m3; if (!view.m3) { UI.cam = null; $('zTilt').classList.remove('on'); }
-    const noGL = typeof navigator !== 'undefined' && navigator.webdriver && !window.__TOW_GL; // v843s: bajo automatización (pruebas) no se arranca WebGL (swiftshader tarda decenas de segundos): mesa 3D simplificada; window.__TOW_GL = true lo fuerza
-    if (view.m3 && !gl3.tried) { gl3.tried = true; if (!noGL) glInit($('gl')); if (!gl3.ok && !noGL) setTimeout(() => toast('Tu navegador no admite WebGL: se muestra la mesa en 3D simplificado (sin miniaturas ni terreno detallados). Prueba con otro navegador o activa la aceleración por hardware.', 'bad'), 800); }
-    view.glOn = !!(view.m3 && gl3.ok); $('gl').style.display = view.glOn ? 'block' : 'none';
+  const set3 = () => { // v872: solo vista 3D (WebGL). Sin WebGL NO hay vista alternativa de ningún tipo: solo un mensaje claro en castellano que cubre la mesa
+    const noGL = typeof navigator !== 'undefined' && navigator.webdriver && !window.__TOW_GL; // solo bajo automatización (pruebas) no se arranca WebGL (swiftshader tarda decenas de segundos); window.__TOW_GL = true lo fuerza. Nunca ocurre para el jugador
+    if (!gl3.tried) { gl3.tried = true; if (!noGL) glInit($('gl')); if (!gl3.ok && !noGL) { view.noGL = true; if ($('glNote')) $('glNote').hidden = false; } }
+    view.glOn = !!gl3.ok; $('gl').style.display = view.glOn ? 'block' : 'none';
   };
   set3();
   const sb = $('zSnd'); sb.innerHTML = sndEnabled() ? IC.snd : IC.mute; sb.onclick = () => { sb.innerHTML = sndToggle() ? IC.snd : IC.mute; sndPlay('turn'); };
@@ -2851,6 +3113,6 @@ async function init() {
   orient(); renderAll(); G.curtain = false;
   loop();
   titleProg(1, 'Listo'); await sleep(450); titleReady();
-  window.__TOW = { get G() { return G; }, undoLast, undoWhy, dispatchDeploy, newGame, UI, AI, dispatch, setup, handleEvents, onGameOver, selectUnit, showSpellHand, spellGenFlow, pickAck };
+  window.__TOW = { get G() { return G; }, startSkEdit, skCheckUI, skSetModel, undoLast, undoWhy, dispatchDeploy, newGame, UI, AI, dispatch, setup, handleEvents, onGameOver, selectUnit, showSpellHand, spellGenFlow, pickAck };
 }
 init();

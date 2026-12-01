@@ -7,15 +7,25 @@ export let angDiff = (a, b) => normAng(a - b);
 export let lanceK = (n) => { let k = 1; while (k * (k + 1) / 2 < n) k++; return k; }; // nº de rangos de una Lanza de n modelos
 // Modelos por rango de una Lanza de n modelos (FoF p.110): 1, 2, 3… y el último rango con los que quedan
 export let lanceRanks = (n) => { const k = lanceK(n), out = []; for (let j = 1; j < k; j++) out.push(j); out.push(n - (k - 1) * k / 2); return out; };
+// v908 Fase H3 (Core p.184-187): Escaramuzadores modelo a modelo. u.mp = [{f,l}] posición local (adelante, lateral) de cada modelo respecto al centro de la unidad (centrado en su caja); activa solo con u.sp > 0 (formación suelta) y un desplazamiento por modelo
+export let skActive = (u) => !!(u && u.mp && u.sp > 0 && u.models > 1 && !u.gW && u.mp.length >= u.models);
+function mpBox(u) {
+  const bw = u.baseW / 25.4, bd = u.baseD / 25.4, P = u.mp.slice(0, u.models);
+  let f0 = 1e9, f1 = -1e9, l0 = 1e9, l1 = -1e9; for (const p of P) { if (p.f < f0) f0 = p.f; if (p.f > f1) f1 = p.f; if (p.l < l0) l0 = p.l; if (p.l > l1) l1 = p.l; }
+  return { w: l1 - l0 + bw, d: f1 - f0 + bd, cf: (f0 + f1) / 2, cl: (l0 + l1) / 2 };
+}
 export function dims(u) {
+  if (skActive(u)) { const b = mpBox(u); return { w: b.w, d: b.d, ranks: 1, files: Math.min(u.models, Math.max(1, u.files || u.models)), sp: u.sp, mp: true }; }
   if (u.gW) return { w: u.gW, d: u.gD, ranks: 1, files: Math.min(u.files, u.models) }; // guarnición de edificio (Core p.273)
   if (u.lance && u.models >= 3) { // Formación en Lanza (FoF p.110): rangos de 1, 2, 3… modelos; el bloque abarca el rango más ancho
     const k = lanceK(u.models), wide = Math.max(k - 1, u.models - (k - 1) * k / 2);
     return { w: wide * u.baseW / 25.4, d: k * u.baseD / 25.4, ranks: k, files: wide, lance: true };
   }
   const files = u.files;
-  const ranks = Math.max(1, Math.ceil(u.models / files));
-  const perRank = Math.min(files, u.models);
+  // v866a (Core p.207 «Positioning Characters»): los personajes unidos ocupan casillas de la rejilla y desplazan a la tropa a la última fila; u.dsp = casillas ocupadas por personajes (derivado por syncJoined)
+  const N = u.models + (u.dsp > 0 && !(u.sp > 0) ? u.dsp : 0);
+  const ranks = Math.max(1, Math.ceil(N / files));
+  const perRank = Math.min(files, N);
   // Escaramuzadores (Core p.184): los modelos no están en contacto de peana; cada uno a ≤1" de otro (≤3" con Formación Extendida). u.sp = separación entre modelos contiguos.
   const sp = u.sp > 0 ? u.sp : 0;
   const w = Math.max(perRank, 1) * u.baseW / 25.4 + (perRank > 1 ? (perRank - 1) * sp : 0);
@@ -23,9 +33,21 @@ export function dims(u) {
   return { w, d, ranks, files: perRank, sp };
 }
 
+// peanas reales (rectángulos orientados) de los modelos de una unidad con posiciones propias; marco de la unidad: adelante (c,s), lateral (-s,c)
+export function mpRects(u) {
+  const c = Math.cos(u.face), s = Math.sin(u.face), hf = u.baseD / 25.4 / 2, hl = u.baseW / 25.4 / 2;
+  return u.mp.slice(0, u.models).map((p) => { const x = u.x + c * p.f - s * p.l, y = u.y + s * p.f + c * p.l; return [[hf, -hl], [hf, hl], [-hf, hl], [-hf, -hl]].map(([a, b]) => ({ x: x + c * a - s * b, y: y + s * a + c * b })); });
+}
+function mpHull(u) {
+  const P = mpRects(u).flat().sort((a, b) => a.x - b.x || a.y - b.y), cr = (o, a, b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x), H = [];
+  for (const q of P) { while (H.length >= 2 && cr(H[H.length - 2], H[H.length - 1], q) <= 1e-9) H.pop(); H.push(q); }
+  const nL = H.length; for (let i = P.length - 2; i >= 0; i--) { const q = P[i]; while (H.length > nL && cr(H[H.length - 2], H[H.length - 1], q) <= 1e-9) H.pop(); H.push(q); }
+  H.pop(); return H;
+}
 export function corners(u) {
   const { w, d, lance } = dims(u);
   const c = Math.cos(u.face), s = Math.sin(u.face);
+  if (skActive(u)) return mpHull(u); // v908: la huella de Escaramuzadores sueltos es el casco convexo de las peanas reales
   // eje "adelante" = (c,s); eje "lateral" = (-s,c)
   if (lance) { // FoF p.110 (Fig. 110.1): la Lanza es un triángulo escalonado (1, 2, 3… modelos por rango): su huella es el casco convexo de los rangos, no el bloque que abarca el rango más ancho
     const bw = u.baseW / 25.4, bd = u.baseD / 25.4, k = dims(u).ranks, rk = lanceRanks(u.models), loc = [];
@@ -87,7 +109,36 @@ export function polyDist(A, B) {
   }
   return m;
 }
-export let unitDist = (a, b) => polyDist(corners(a), corners(b));
+// v866a (Core p.207 «Measurement»): las distancias a/desde una unidad con personajes se miden desde la unidad entera, incluidos los personajes colocados en su flanco
+export function flankRects(u) {
+  const js = u.joined; if (!js || !js.length || u.models <= 0) return [];
+  let out = null;
+  for (const j of js) {
+    if (!(j.fl && j.models > 0)) continue;
+    const dm = dims(u), cw = j.baseW / 25.4, cd = j.baseD / 25.4, c = Math.cos(u.face), s = Math.sin(u.face);
+    const f = dm.d / 2 - cd / 2, l = (j.fl === 'L' ? -1 : 1) * (dm.w / 2 + cw / 2);
+    const x = u.x + c * f - s * l, y = u.y + s * f + c * l, hf = cd / 2, hl = cw / 2;
+    (out ||= []).push([[hf, -hl], [hf, hl], [-hf, hl], [-hf, -hl]].map(([a, b]) => ({ x: x + c * a - s * b, y: y + s * a + c * b })));
+  }
+  return out || [];
+}
+export let unitDist = (a, b) => {
+  let m = polyDist(corners(a), corners(b));
+  if (m <= 0 || !((a.joined && a.joined.length) || (b.joined && b.joined.length))) return m;
+  const fa = flankRects(a), fb = flankRects(b); if (!fa.length && !fb.length) return m;
+  const PA = [corners(a), ...fa], PB = [corners(b), ...fb];
+  for (const A of PA) for (const B of PB) { if (A === PA[0] && B === PB[0]) continue; m = Math.min(m, polyDist(A, B)); if (m <= 0) return 0; }
+  return m;
+};
+// ¿solapan las huellas de dos unidades (cuerpo + personajes de flanco)?
+export function footOverlap(a, b, eps = 0) {
+  if (polysOverlap(corners(a), corners(b), eps)) return true;
+  if (!((a.joined && a.joined.length) || (b.joined && b.joined.length))) return false;
+  const fa = flankRects(a), fb = flankRects(b); if (!fa.length && !fb.length) return false;
+  const PA = [corners(a), ...fa], PB = [corners(b), ...fb];
+  for (const A of PA) for (const B of PB) { if (A === PA[0] && B === PB[0]) continue; if (polysOverlap(A, B, eps)) return true; }
+  return false;
+}
 
 // Terreno rectangular con giro opcional t.rot (radianes, sobre su centro): el eje local x es el lado w
 let rotP = (t, p) => { const c = Math.cos(t.rot), s = Math.sin(t.rot), dx = p.x - t.x, dy = p.y - t.y; return { x: t.x + dx * c + dy * s, y: t.y - dx * s + dy * c }; }; // al marco local (giro -rot)
@@ -139,13 +190,23 @@ export function sideOf(target, from) {
   return 'flank';
 }
 // Posiciones locales (adelante f, lateral l) de los modelos en el orden de fila delantera → trasera, de izquierda a derecha (Lanza: 1, 2, 3… por rango)
-export function modelLocal(u) {
+// v866a: casillas de la rejilla de la unidad (rango × columna). Con personajes dentro (u.dsp > 0) hay N = modelos + casillas ocupadas; u.occ = índices ocupados por personajes (derivado por syncJoined)
+export function cellsLocal(u, n) {
   const dm = dims(u), bw = u.baseW / 25.4, bd = u.baseD / 25.4, out = [];
-  if (dm.lance) { const rk = lanceRanks(u.models); rk.forEach((n, j) => { for (let i = 0; i < n; i++) out.push({ f: dm.d / 2 - (j + 0.5) * bd, l: (i - (n - 1) / 2) * bw }); }); return out.slice(0, u.models); }
-  const sp = dm.sp || 0;
+  const sp = dm.sp || 0, F = dm.files;
   // Core p.102: las bajas se retiran de la última fila por uno de sus extremos; u.rrOff = huecos libres a la izquierda de la última fila incompleta (los modelos restantes quedan contiguos)
-  const lastRk = Math.ceil(u.models / dm.files) - 1, cL = u.models - lastRk * dm.files, rO = u.rrOff > 0 && cL < dm.files && u.rrOff + cL <= dm.files && lastRk > 0 ? u.rrOff : 0;
-  for (let i = 0; i < u.models; i++) { const rk = Math.floor(i / dm.files), fi = (i % dm.files) + (rk === lastRk ? rO : 0); out.push({ f: dm.d / 2 - (rk + 0.5) * bd - rk * sp, l: -dm.w / 2 + (fi + 0.5) * bw + fi * sp }); }
+  const lastRk = Math.ceil(n / F) - 1, cL = n - lastRk * F, rO = u.rrOff > 0 && cL < F && u.rrOff + cL <= F && lastRk > 0 ? u.rrOff : 0;
+  for (let i = 0; i < n; i++) { const rk = Math.floor(i / F), fi = (i % F) + (rk === lastRk ? rO : 0); out.push({ f: dm.d / 2 - (rk + 0.5) * bd - rk * sp, l: -dm.w / 2 + (fi + 0.5) * bw + fi * sp, rk, fi }); }
+  return out;
+}
+export function modelLocal(u) {
+  if (skActive(u)) return u.mp.slice(0, u.models).map((p, i) => ({ f: p.f, l: p.l, rk: 0, fi: i }));
+  const dm = dims(u);
+  if (dm.lance) { const bd = u.baseD / 25.4, bw = u.baseW / 25.4, rk = lanceRanks(u.models), out = []; rk.forEach((n, j) => { for (let i = 0; i < n; i++) out.push({ f: dm.d / 2 - (j + 0.5) * bd, l: (i - (n - 1) / 2) * bw }); }); return out.slice(0, u.models); }
+  const dsp = u.sp > 0 ? 0 : (u.dsp || 0), N = u.models + dsp;
+  if (!dsp) return cellsLocal(u, u.models);
+  const occ = new Set((u.occ || []).filter((i) => i < N)), all = cellsLocal(u, N), out = [];
+  for (let i = 0; i < N && out.length < u.models; i++) if (!occ.has(i)) out.push(all[i]);
   return out;
 }
 

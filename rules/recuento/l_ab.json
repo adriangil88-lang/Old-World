@@ -1,0 +1,12 @@
+{
+  "descripcion": "A/B v910 (Fase H5): IA con cobertura por modelo en todo terreno (ruina, edificio, torre, muro, pantano, abrigo junto a edificio) y candidatas de objetivo, contra la IA v909, mismos pesos (app/weights.json sin cambios), partidas de entrenamiento mixtas (MIX de app/train.mjs), colores alternados, 8 combinaciones de facciones, 500 y 1000 pts.",
+  "variantes_descartadas": [{ "descripcion": "con término de objetivo en la cobertura f[17] (+0,6 por modelo sobre marcador)", "partidas": 48, "puntuacion_media": 0.417, "nota": "empeoraba: se retiró el término" }, { "descripcion": "sin proximidad a edificio", "partidas": 48, "puntuacion_media": 0.594 }],
+  "series": [
+    { "partidas": 24, "semilla": 9000, "puntuacion_candidata": 0.604, "dif_PV": 63.9 },
+    { "partidas": 24, "semilla": 9100, "puntuacion_candidata": 0.625, "dif_PV": 52.3 }
+  ],
+  "total_partidas": 48,
+  "puntuacion_media": 0.615,
+  "criterio": "puntuación media >= 0,5 (no empeora)",
+  "sondeo_jugadas_por_modelo": { "escenarios_por_tipo": 16, "antes_v909": { "campo_abierto": 1, "bosque": 16, "colina": 15, "edificio": 0, "ruina": 14, "objetivo": 14 }, "despues_v910": { "campo_abierto": 1, "bosque": 16, "colina": 15, "edificio": 4, "ruina": 14, "objetivo": 14 }, "nota": "a campo abierto no se elige (no compensa según el decisor aprendido; no se fuerza). Reentrenar los pesos no fue necesario: el A/B con los pesos actuales no empeora." }
+}

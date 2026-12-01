@@ -84,7 +84,7 @@ F55	FoF AJ Wood Elf p.34 Orion	Borrar Fear	OK	data.js we_orion (sr sin fear; ter
 F56	FoF AJ Wood Elf p.34 Spectral Hounds	Mientras queden Sabuesos Orion no puede ser blanco de disparos enemigos	OK	rules.js:2023	
 F57	FoF AJ Wood Elf p.37 Araloth	Puntos 150	OK	data.js we_araloth	
 F58	FoF AJ Wood Elf p.45 Fury of Athel Loren / Durthu's Wrath	Valor de lanzamiento 9+	OK	data.js SPELLS.durthu_wrath cv9, durthu_rage cv9	
-F59	FoF AJ Wood Elf p.45 Spiteful Torrent	"Terreno difícil; se desplaza D6"" en cada Inicio de turno; 3D6 impactos F2 FP-1"	OK	rules.js:5352-5385, data.js:2305	
+F59	FoF AJ Wood Elf p.45 Spiteful Torrent	"Terreno difícil; se desplaza D6"" en cada Inicio de turno; 3D6 impactos F2 FP-1"	OK	rules.js vortexMoveHits0 (Torrente de Duendes 3D6 F2 FP-1)	v879: defecto hallado y corregido (test v879-torrente-duendes-atraviesa-3D6-F2-FP1)
 F60	FoF AJ High Elf p.29 Warriors of the Wilderness	"Bosque adicional 3""-9"""	OK	rules.js:656, 6427	
 F61	FoF AJ High Elf p.48 Ring of Fury	Hechizo ligado Hammerhand NP1	OK	data.js:2867	
 F62	FoF AJ Renegade Crowns p.38,41 Warhorse	Tipo de tropa caballería ligera/pesada; Resistencia '-'	OK	data.js br_*_war12 / br_sergeant_mtd (v811)	v811: Corcel de la AJ (M8 HA3 F3 I3 A1, caballería ligera, Caballería rápida, Zancada veloz; R/H del jinete) como perfil propio de montura (mountAtk) en Doncella/Profetisa/Sargento a caballo; el jinete conserva su A.

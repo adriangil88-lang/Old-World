@@ -1,0 +1,146 @@
+id	mi_veredicto	evidencia	discrepancia	nota
+P1-a	OK	navegador: shots/v881/a_cazador_00.png; rules.js:4316-4328; popup pm con 2 opciones, elegido personaje, flujo completo	N	Cazador certero: popup se muestra, se elige y la tirada sigue
+P1-b	OK	navegador: shots/v881/b_baliza_r3_2.png y b_baliza_r4_1.png; rules.js:8613-8616; +1 con r=3 y -1 con r=4, aviso previo OK	N	Baliza celestial
+P1-c	DEFECTO	js/main.js:495 (interactive() falso en despliegue con jugador listo: la ventana de nominación nunca salía) y :498 (r.wait no cerraba la ventana)	S	Atrincheramiento: corregido en v881 (ya sale, se cierra y atrincheran); tarjeta con estilo; etiquetas duplicadas con ordinal (rules.js pnOpts)
+P1-d	OK	navegador: shots/v881/d_linked_0.png; js/main.js:695 (popup con tablas y 'Tirar los dados' antes de linkedArmy)	N	Batallas enlazadas: ya mostraba las tablas antes de tirar; verificado
+core_7-063	OK	rules.js:1595-1597 (lore elegido en lista o por defecto del mago; loresForWiz); main.js:957-965 elección de Saber si hay varios	N	
+core_7-064	OK	main.js:987-995 spellGenFlow (popup de orden de generación, antes de desplegar); rules.js:1598	N	
+core_7-065	OK	data.js:2449 LORES.battle {sig, pool de 6}; rules.js:1598 pool=lore.pool.slice()	N	
+core_7-066	OK	rules.js:1601,1603 muestreo sin repetición de pool (equivale a repetir duplicados) N=Nivel tiradas; main.js:969 muestra las caras	N	
+core_7-067	OK	rules.js:1636 spellAlt{sig,rolls}; main.js:969-975 popup: descartar uno de los tirados y tomar la firma (opcional); acción spellPick	N	
+core_7-068	OK	rules.js:1598 cada mago copia el pool (los magos pueden repetir hechizo); splice evita repetir dentro del mismo mago	N	
+core_7-069	OK	data.js:2297-2307 type assail/missile/hex/vortex/enchant/conveyance; rules.js:5656 asalto solo en combate, 5646 etc.; fases de lanzamiento por tipo en castCheck	N	tipos leídos; fase por tipo comprobada en castCheck 5650-5670 solo por lectura parcial
+core_7-070	OK	rules.js:5641 rama por defecto de spellTargets: alive(s,1-u.owner) (solo enemigos) para missile	N	
+core_7-072	OK	data.js:2297 hits 2D3 S4 ap2 cv7; rules.js:5629 objetivos=engagedWith; 6516-6537 lanzamiento en combate con popup de objetivo; 5979-6002 resolución	N	
+core_7-073	OK	data.js:2303 2D6 S4 ap0 flaming cv8 r24; rules.js:5979-5997 woundAndSave flaming	N	
+core_7-074	OK	data.js:2304 cv7 r21; rules.js:6103 add fx attract; 4390 repite 1 naturales al disparar; 8645-8647 expira al inicio de turno del lanzador	N	
+core_7-075	OK	data.js:2305 cv9 r12 vortex; rules.js:6159-6166 plantilla pequeña 3" permanece en juego, terreno difícil (diff:true), 8828 desaparece si muere el lanzador	N	FAQ p.321: difícil, no peligroso: diff:true
+core_7-076	OK	rules.js:8834-8870 dispersión D6" cada Inicio de turno (de ambos jugadores), solo enemigos (alive(s,1-v.owner)); 9578-9596 impactos al atravesarla en movimiento; data D3+3 S3 ap2 flaming	N	
+core_7-077	OK	data.js:2307 cv9 (FAQ) r15; rules.js:5621 objetivo: amiga, no huye, ya movió; 6171 t.moved=false noCharge; FAQ movimiento aleatorio: noCharge impide contacto (rules.js:4998)	N	
+core_7-078	OK	data.js:2306; rules.js:6236 ward5 al lanzador y a la unidad anfitriona; 8645 expira al Inicio de turno	N	
+core_7-079	OK	data.js:2308 cv8 (FAQ) r15; rules.js:6009-6023 chequeo de Pánico; inmune -> chequeo igualmente y cede terreno si falla	N	comprobado además: trabada/huyendo no tira (Core p.169)
+faq_libros:Q05	DEFECTO	rules.js:6598,8412 (el perseguidor llega por la retaguardia: chargeSide!=front y la Runa no se aplicaba; la prueba fof-qa-005 forzaba chargeSide='front')	S	corregido v881: w.pursuitCatch
+faq_libros:Q06	OK	rules.js:6684 (!u.chargeOK && !u.hesitNow: con Hesitation no hay Presión del combate)	N	
+faq_libros:Q07	OK	rules.js:6566-6567 la Iniciativa de carga usa chargeOK/chargeDist fuera de attackProfile: la Runa no la quita	N	
+faq_libros:Q08	OK	rules.js:4831,10706 entrenched solo se pierde al mover; no al ser cargada ni al combatir/desafiar	N	el nombre 'dugIn' no existe: es entrenched
+faq_libros:Q10	OK	rules.js:5216 Torbellino de muerte: los Impactos usan attackProfile (runas/objetos del arma)	N	
+faq_libros:Q12	OK	rules.js:4401-4405 un solo D3 (rzD3) sumado al dado de artillería	N	
+faq_libros:Q13	OK	data.js:6119 todo cañón (ranged.cannon) tiene ranged2 grape; rules.js:4145 metralla	N	
+faq_libros:Q14	OK	rules.js:4034 tras la metralla el Ingeniero Comandante dispara su arma (crewWpnSel 3992)	N	
+faq_libros:Q15	OK	rules.js:2407 mvC resta steamP: la Potencia de vapor no suma al alcance de carga	N	
+faq_libros:F20	OK	data.js:2636; rules.js:7874 (solo heridas del portador; sh=reparto jinete/montura)	N	
+faq_libros:Q16	OK	rules.js:7874 sh = parte de ataques del jinete (A - mountAtk.a)/A: heridas de la montura valen 1	N	
+faq_libros:Q17	OK	rules.js:7874 solo en la resolución de combate (wounds.set); Aguantar y disparar no pasa por ahí	N	
+faq_libros:F31	OK	rules.js:7978 co_lance: u.lance && models>=3 && usOf>=5 -> +1 al resultado	N	
+faq_libros:Q25	OK	rules.js:4491 lanceRows (filas totales) y per en flanco por fila más ancha	N	leído solo la rama de cálculo
+faq_libros:Q29	OK	rules.js:5403-5405 finestHorses repite solo 1 naturales de 2D6 (a,b); la Zancada veloz es otro D6 aparte	N	
+faq_libros:Q24	OK	rules.js:5498-5516 contacto accidental: rodea si puede; si no, popup Seguir adelante/Detener	N	FAQ: seguir = carga redirigida; se confirma con el popup 'ah'
+core_8-001	OK	data.js:2447 (cv9 r18 2D6 F4 AP-1); rules.js:5979-5997; sonda real: 10 impactos/10 heridas con dados 5	N	
+core_8-002	OK	data.js dm_steed cv8 (FAQ) r15; rules.js:5636 objetivo infantería no huye ni movida; sonda: fx daemfly (Volar 12 hasta próximo turno)	N	
+core_8-003	OK	data.js dm_gathering cv9 r12; rules.js:6247,2328 (Ld-2 mín 2),6586 (I-2 mín 1),2324 (sin Presencia Inspiradora)	N	
+core_8-004	OK	sonda real: Familiares F2 sin salvación de armadura, 2D6 impactos, 0 heridas contra T4 con 5 (F2 vs T4 = 6+)	N	
+core_8-005	OK	rules.js:6248 (lanzador, montura y unidad), 6646 A+1, 6697 F+1, 6719 FP+1, endTurn	N	
+core_8-006	OK	data.js:2447 vx{all,diff,D6+1,S3}; rules.js:8834-8870 se mueve D6" cada Inicio de turno de ambos y golpea a cualquier unidad; 9578 al atravesarla	N	
+core_8-007	OK	rules.js:6249 dvig endTurn; M:2407, R:2834, I:6587 (máx 10)	N	
+core_8-008	OK_GREP	data.js dk_doombolt blast3 cv8 r24; rules.js:5979-5981 tplPlan; sonda: 8 impactos; plantilla/modelos bajo ella no releídos	N	
+core_8-009	OK	rules.js:6246 wop; F:6697, R:2834; engagedOk	N	
+core_8-010	OK	sonda real: plantilla de llama 8 impactos F3 FP-1 sobre unidad trabada	N	
+core_8-014	OK	sonda real: 1 impacto F3 Heridas múltiples 3 sin armadura (1 baja); data dk_soul_eater	N	
+core_8-027	OK	sonda real: D3 impactos F5 sin armadura ni Regeneración (3 heridas con dados 5)	N	
+core_8-028	OK	rules.js:6259 furyK endTurn; 6773 atk += rankModels (+1 ataque por modelo)	N	
+core_8-030	OK	rules.js:6103 robe (cancela otros Encantamientos de lanzador y anfitrión), 4383 (disparo), 7678 (melee) -1 a impactar	N	
+core_8-037	OK	sonda real: plantilla 3" sobre unidad trabada, 3 impactos F3; data blast3s	N	
+core_8-040	OK	data.js unquiet 3D6 F2 noArmour cv8 r15; rules.js:5979 genérico	N	
+core_8-044	OK	rules.js:6255 leech endTurn; 2321 Ld-2 mín 2; 2324 sin Presencia Inspiradora; engagedOk	N	
+core_8-046	OK	data.js glare 1 impacto F7 D3 heridas sin armadura engagedOk cv8 r21; rules.js:5979	N	
+core_8-048	OK	rules.js:9150 badmoon expira; sonda: fx badmoon:3 (D3)	N	
+core_8-011	OK_GREP	existe en data.js SPELLS y rama de efecto en rules.js (sin releer a fondo; algunos con pruebas del arnés)	N	
+core_8-012	OK_GREP	existe en data.js SPELLS y rama de efecto en rules.js (sin releer a fondo; algunos con pruebas del arnés)	N	
+core_8-013	OK_GREP	existe en data.js SPELLS y rama de efecto en rules.js (sin releer a fondo; algunos con pruebas del arnés)	N	
+core_8-015	OK_GREP	existe en data.js SPELLS y rama de efecto en rules.js (sin releer a fondo; algunos con pruebas del arnés)	N	
+core_8-016	OK_GREP	existe en data.js SPELLS y rama de efecto en rules.js (sin releer a fondo; algunos con pruebas del arnés)	N	
+core_8-017	OK_GREP	existe en data.js SPELLS y rama de efecto en rules.js (sin releer a fondo; algunos con pruebas del arnés)	N	
+core_8-018	OK_GREP	existe en data.js SPELLS y rama de efecto en rules.js (sin releer a fondo; algunos con pruebas del arnés)	N	
+core_8-019	OK_GREP	existe en data.js SPELLS y rama de efecto en rules.js (sin releer a fondo; algunos con pruebas del arnés)	N	
+core_8-020	OK_GREP	existe en data.js SPELLS y rama de efecto en rules.js (sin releer a fondo; algunos con pruebas del arnés)	N	
+core_8-021	OK_GREP	existe en data.js SPELLS y rama de efecto en rules.js (sin releer a fondo; algunos con pruebas del arnés)	N	
+core_8-022	OK_GREP	existe en data.js SPELLS y rama de efecto en rules.js (sin releer a fondo; algunos con pruebas del arnés)	N	
+core_8-023	OK_GREP	existe en data.js SPELLS y rama de efecto en rules.js (sin releer a fondo; algunos con pruebas del arnés)	N	
+core_8-024	OK_GREP	existe en data.js SPELLS y rama de efecto en rules.js (sin releer a fondo; algunos con pruebas del arnés)	N	
+core_8-025	OK_GREP	existe en data.js SPELLS y rama de efecto en rules.js (sin releer a fondo; algunos con pruebas del arnés)	N	
+core_8-026	OK_GREP	existe en data.js SPELLS y rama de efecto en rules.js (sin releer a fondo; algunos con pruebas del arnés)	N	
+core_8-029	OK_GREP	existe en data.js SPELLS y rama de efecto en rules.js (sin releer a fondo; algunos con pruebas del arnés)	N	
+core_8-031	OK_GREP	existe en data.js SPELLS y rama de efecto en rules.js (sin releer a fondo; algunos con pruebas del arnés)	N	
+core_8-032	OK_GREP	existe en data.js SPELLS y rama de efecto en rules.js (sin releer a fondo; algunos con pruebas del arnés)	N	
+core_8-033	OK_GREP	existe en data.js SPELLS y rama de efecto en rules.js (sin releer a fondo; algunos con pruebas del arnés)	N	
+core_8-034	OK_GREP	existe en data.js SPELLS y rama de efecto en rules.js (sin releer a fondo; algunos con pruebas del arnés)	N	
+core_8-035	OK_GREP	existe en data.js SPELLS y rama de efecto en rules.js (sin releer a fondo; algunos con pruebas del arnés)	N	
+core_8-036	OK_GREP	existe en data.js SPELLS y rama de efecto en rules.js (sin releer a fondo; algunos con pruebas del arnés)	N	
+core_8-038	OK_GREP	existe en data.js SPELLS y rama de efecto en rules.js (sin releer a fondo; algunos con pruebas del arnés)	N	
+core_8-039	OK_GREP	existe en data.js SPELLS y rama de efecto en rules.js (sin releer a fondo; algunos con pruebas del arnés)	N	
+core_8-041	OK_GREP	existe en data.js SPELLS y rama de efecto en rules.js (sin releer a fondo; algunos con pruebas del arnés)	N	
+core_8-042	OK_GREP	existe en data.js SPELLS y rama de efecto en rules.js (sin releer a fondo; algunos con pruebas del arnés)	N	
+core_8-043	OK_GREP	existe en data.js SPELLS y rama de efecto en rules.js (sin releer a fondo; algunos con pruebas del arnés)	N	
+core_8-045	OK_GREP	existe en data.js SPELLS y rama de efecto en rules.js (sin releer a fondo; algunos con pruebas del arnés)	N	
+core_8-047	OK_GREP	existe en data.js SPELLS y rama de efecto en rules.js (sin releer a fondo; algunos con pruebas del arnés)	N	
+core_8-049	OK_GREP	existe en data.js SPELLS y rama de efecto en rules.js (sin releer a fondo; algunos con pruebas del arnés)	N	
+core_8-050	OK_GREP	existe en data.js SPELLS y rama de efecto en rules.js (sin releer a fondo; algunos con pruebas del arnés)	N	
+core_8-051	OK_GREP	existe en data.js SPELLS y rama de efecto en rules.js (sin releer a fondo; algunos con pruebas del arnés)	N	
+C4-070	OK_GREP	has()/has_ unen reglas por unidad; la prevalencia de reglas únicas sobre universales no tiene código propio (se resuelve por datos)	N	no releído a fondo
+C4-094	OK	rules.js:6641 (Carga furiosa +1 A con chargeOK && chargeDist>=3), 6823-6827 montura/jinete; Hesitation: attackProfile con chargeOK=false	N	
+C4-095	OK	rules.js:6840 hatred (todos / Orcos / Enanos / Altos Elfos / Caos...); 7711 y 7218: repite fallos solo si !u.fought (primera ronda), también en desafíos	N	
+C4-097	OK	rules.js:3398,3548 howdah = Plataforma de tiro (360°, dispara desde el modelo); perfil dividido por datos (mountAtk)	N	leído solo visión/plataforma
+C4-098	OK	rules.js:4377 !has(u,'ignoresCover') && !r.ignoresCover omite el modificador de cobertura parcial/total	N	
+C4-099	OK	rules.js:5270 (Miedo), 5283 (Terror), 4724 immuneToPanic, 5317 noFlee (no huye como reacción a carga)	N	mayoría simplificada a unidad (nota ya conocida)
+C4-147	OK	rules.js:8413 reSpreadSk y 2463: los escaramuzadores se recolocan tras bajas manteniendo la coherencia (posiciones procedurales)	N	coherente por construcción
+C4-148	OK	rules.js:2243 rankBonus=0 con skirmish; 7429 has(e,'skirmish') no desorganiza por flanco/retaguardia; 7430 umbral US 5 (10 infantería pesada, Core p.206)	N	
+core_7-058	OK	rules.js:1459,1746 (zonas 18x18 centro / resto mesa, defensor ganador de la 2ª), data SCENARIOS.laststand z con gap 8	N	
+core_7-059	OK	rules.js:1753 SC.laststand ? 1-atk : ...; defensor juega primero	N	
+core_7-061	OK	rules.js:9479-9482 R>=6 defensor mayor; R<=2 atacante mayor; 3-5 atacante menor (el Core deja un hueco en R5: aguanta hasta fin de 4)	N	interpretación: ronda 5 = menor del atacante
+C2-083	OK	rules.js:5656-5658 castCheck exige d.wizard o hechizo ligado; data wizard level	N	
+C2-084	OK	data.js wizard.level 1-4 en perfiles; rules.js:5660-5661 intentos = Nivel	N	
+C2-085	OK	rules.js:1595-1597; main.js:957-965	N	
+C2-086	OK	main.js:987-995; rules.js:1598	N	
+C2-087	OK	rules.js:1601,1603 (sin repetidos)	N	
+C2-088	OK	main.js:969-975; rules.js:1636	N	
+C2-089	OK	data.js:2449 LORES (sig + pool de 6)	N	
+C2-090	OK	data.js SPELLS type assail/missile/hex/vortex/enchant/conveyance; sonda: mensajes de fase por tipo	N	
+C2-091	OK	rules.js:5622 enchant: alive(s,u.owner) (solo amigas)	N	
+C2-092	OK	rules.js:6008 add(): filtra el fx del mismo tipo antes de añadir (no acumula)	N	
+C2-093	OK	rules.js:5641 por defecto alive(s,1-u.owner) (solo enemigas)	N	
+C2-094	OK	rules.js:6249,6587 Math.min(10,..); 2328 Math.max(2,..); 6586 Math.max(1,..)	N	
+C2-095	OK	rules.js:5621-5634 conveyance: alive(s,u.owner); 5661 u.casted.includes(key) = una vez por turno	N	
+C2-096	OK	rules.js:5641 + inFrontArc; 5979-5997 impactos automáticos (sin tirada para impactar)	N	visión: filtro inFrontArc + LDV en castCheck
+C2-097	OK	rules.js:6159-6166 vórtice sin objetivo, hueco central a alcance, 'no puede tocar peanas' (6165)	N	
+C2-098	OK	rules.js:8834-8870 dispersión al inicio de cada turno (vx.still para los inmóviles)	N	
+C2-099	OK	rules.js:5864 vortexClear + 8845 q=vortexClear: se desplaza lo mínimo para no tocar peanas	N	
+C2-100	OK	rules.js:5629 assail: engagedWith; 6516-6537 resolución en combate; sonda: asalto automático	N	
+C2-101	OK	rules.js:5655 phase='strategy' para enchant/hex; sonda: ok en strategy	N	
+C2-102	OK	rules.js:5655 conveyance -> move; sonda dm_steed ok en move	N	
+C2-103	OK	rules.js:5655 missile/vortex -> shoot; sonda dm_summoning ok en shoot	N	
+C2-104	OK	rules.js:5656,6516-6537	N	
+C2-105	OK	rules.js:5660-5661 (Nivel + xspell), 5659 ya lanzado este turno	N	
+C2-106	OK	rules.js:5647 hst.fleeing -> 'En huida'; 6516 h.fleeing	N	
+C2-126	OK	rules.js:5759 (sin riesgo de Superado en el Arte al dispersar ligado), 8711 tryDispel hechizo atado	N	
+C2-127	OK	rules.js:5655 u.boundPh === turnKey+fase -> 'Solo un hechizo ligado por fase'	N	
+C2-128	OK	rules.js:5657 !d.wizard permitido con boundIts; no tiene d.wizard	N	
+C5-088	OK	rules.js:2392-2395 (mountSv, armPick; magica entera o nada)	N	
+C5-091	OK	rules.js:2392-2395	N	
+C5-095	OK	rules.js:3530 loneProtected	N	
+C5-113	OK	rules.js:4499,4526-4529	N	
+C5-118	OK	rules.js:6903-6966	N	
+C5-122	OK	rules.js:6962-6965 retiredFrom	N	
+C5-123	OK	rules.js:4738 retiredFrom/engagedWith	N	
+C5-124	OK	rules.js:6945 canRefuse (models<=1, engaged4)	N	
+C5-127	OK	rules.js:7843,7998 overkill max 5	N	
+C5-136	OK	rules.js:6749,6753 flailF/abCharge	N	
+C5-140	OK	rules.js:7339 latigo	N	
+C5-147	OK	data.js:412	N	
+C5-148	OK	data.js:411	N	
+C5-149	OK	data.js:410	N	
+C5-150	OK	data.js:413	N	
+C5-152	OK	data.js:409	N	
+C5-146	OK_GREP	data.js:934,4241 LB	N	
+C5-158	OK	data.js:47 ARM	N	
+C5-159	OK	rules.js:2399	N	
+C5-164	OK	rules.js:5651,5754	N	

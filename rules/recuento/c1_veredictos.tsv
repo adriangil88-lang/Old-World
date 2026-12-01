@@ -1,0 +1,142 @@
+id	libro	pagina_seccion	clausula	clase	evidencia	nota
+CD-001	Enanos del Caos	L61-89 Composición	Personajes hasta 50%	OK	app/js/data.js:5251-5262 + compOf (comp char)	armyIssues genérico por categoría
+CD-002	Enanos del Caos	L61-89 Composición	0-1 Sorcerer-Prophet o Infernal Castellan por 1.000 pts	OK	app/js/data.js:5251	cuenta Prof. (todas las monturas) + Castellán juntos
+CD-003	Enanos del Caos	L61-89 Composición	0-1 Taur'ruk por unidad de Destripadores	OK	app/js/data.js:5253	
+CD-004	Enanos del Caos	L61-89 Composición	Forjademonios, Senescales y Khans sin límite	OK	app/js/data.js:2136,2139,2151	sin regla de límite en armyIssues
+CD-005	Enanos del Caos	L61-89 Composición	0-1 Jefe Orco Negro (lista Orcos y Goblins)	OK	app/js/data.js:5258,5852	cd_blackboss copia del perfil de O&G; el perfil lo cubre el libro O&G (no C1)
+CD-006	Enanos del Caos	L61-89 Composición	Básicas ≥25%: 1+ Guardia Infernal, Cutthroats, 0-1 Mob de Orcos Negros	OK	app/js/data.js:5262,5259	
+CD-007	Enanos del Caos	L61-89 Composición	Especiales ≤50%: Ironsworn, Sneaky Gits, K'daai, Renders; 0-1 Demonio de Hierro/1.000; 0-1 Deathshrieker o Magma/1.000; 0-2 lanzavirotes/1.000	OK	app/js/data.js:5255,5256,5260; comp special en 2172,2178,2184,2193-2205	
+CD-008	Enanos del Caos	L61-89 Composición	Raras ≤25%: 0-1 Jinetes de lobo por Khan; 0-1 Dreadquake o Hellcannon por 1.000	OK	app/js/data.js:5254,5257	
+CD-009	Enanos del Caos	L61-89 Composición	Mercenarios 20%	OK	app/js/data.js:4721 (ALLY) / armyIssues genérico	genérico de Core
+CD-010	Enanos del Caos	L61-89 Composición	Aliados 25%: un contingente de Guerreros del Caos	OK	app/js/data.js:4721 (cd: [AA('woc')])	
+CD-011	Enanos del Caos	L84-89 Composición	Portaestandarte de batalla: un Senescal +25 y estandarte mágico sin límite	OK	app/js/data.js:5252,3364; unitCost(cd_seneschal,std)=85 (verificado ejecutando)	solo el Senescal admite std (cmdAllowed: castellan/prophet/... std=false)
+CD-012	Enanos del Caos	L90-125 Sorcerer-Prophet	Perfil y puntos: Perfil M3 HA5 HP4 F4 R5 H3 I2 A3 Ld10, 195 pts	OK	app/js/data.js:2142 (comparado por script con el libro)	
+CD-013	Enanos del Caos	L90-125 Daemonsmith Sorcerer	Perfil y puntos: Perfil M3 HA4 HP4 F4 R4 H2 I2 A2 Ld9, 85 pts	OK	app/js/data.js:2139 (comparado por script con el libro)	
+CD-014	Enanos del Caos	L90-125 Hechiceros	Equipo: arma de mano y armadura pesada	OK	app/js/data.js:2139,2142 (arm heavy, Sv 5)	
+CD-015	Enanos del Caos	L100-107 Hechiceros	Magia: Profeta nivel 3, Forjademonios nivel 1; Saberes Daemonología, Magia Oscura, Elementalismo	OK	app/js/data.js:5474 (SET lores [daemonology,dark,elementalism]); wizard en 2139/2142	el WIZ_LORES.cd (5658) tiene Batalla en vez de Daemonología pero lo sustituye lores de la unidad (5474)
+CD-016	Enanos del Caos	L109-112 Hechiceros	Opciones: Darkforged +10, Naptha +15, Sangre de Hashut +20 por vial	OK	app/js/data.js:5526,5536-5541 (cost 10/15/20 verificado con unitCost)	
+CD-017	Enanos del Caos	L113-117 Profeta	Nivel 4 +30; objetos mágicos hasta 100	OK	app/js/data.js:5000s opts w4 (dump) ; ib:100 en 2142	unitCost verificado: nivel 4 +30
+CD-018	Enanos del Caos	L118-120 Forjademonios	Nivel 2 +30; objetos mágicos hasta 50	OK	app/js/data.js:2139 ib 50, opt w2 +30	
+CD-019	Enanos del Caos	L116,121-122 Monturas	Profeta: Taurus Funesto o Gran Taurus; Forjademonios: Gran Taurus; ambos: Lammasu	OK	app/js/data.js:2145,2148,3935-3938	
+CD-020	Enanos del Caos	L124 Hechiceros	Reglas: Blackshard, Ensorcelled, Resolute, Stubborn	OK	app/js/data.js:2139,2142	sr verificado ejecutando
+CD-021	Enanos del Caos	L124 Hechiceros	Blackshard: salvación 5+ contra Heridas de ataques flamígeros; el mago lleva armadura sin penalizador	OK	app/js/rules.js:2904 (ward 5+ flaming), app/js/rules.js:5802 wizArmOK	leído en el motor
+CD-022	Enanos del Caos	L124 Hechiceros	Ensorcelled Weapons: arma de mano mágica y FP -1; solo una arma de mano no mágica; no a la montura; no con dos armas	OK	app/js/rules.js:2399 ensorcOn	leído: twoHands/extra/arma mágica la anulan
+CD-023	Enanos del Caos	L127-132 Hechiceros	Infernal Engineer: una vez por turno una máquina amiga en Alcance de mando repite un dado de dispersión o de Artillería (si no huye ni está trabado)	OK	app/js/rules.js:3640-3643, 4335-4336 (popup, decisor)	
+CD-024	Enanos del Caos	L134-140 Hechiceros	Sorcerer's Curse: al miscast, chequeo de R; si falla pierde 1 Herida y +1 R en lugar de la tabla; si supera tira en la tabla	OK	app/js/rules.js:5745-5752	leído; 6 natural falla, 1 supera
+CD-025	Enanos del Caos	L124 Hechiceros	Resolute: -1 al resultado de Huida/Persecución (mín. 1), no a personajes montados	OK	app/js/rules.js:4893, 8470	
+CD-026	Enanos del Caos	L850-851 Lore of Hashut	Descartar un hechizo aleatorio por la firma del Saber o uno de los tres hechizos de Hashut	OK	app/js/data.js:5733,5748 (legacyLore)	
+CD-027	Enanos del Caos	L141-167 Infernal Castellan	Perfil y puntos M3 HA6 HP4 F5 R5 H3 I3 A4 Ld10, 125	OK	app/js/data.js:2133	script
+CD-028	Enanos del Caos	L141-167 Infernal Seneschal	Perfil y puntos M3 HA5 HP4 F4 R5 H2 I2 A3 Ld9, 60	OK	app/js/data.js:2136	script
+CD-029	Enanos del Caos	L150 Mandos	Equipo: arma de mano y armadura pesada	OK	app/js/data.js:2133,2136	
+CD-030	Enanos del Caos	L153-155 Mandos	Una de: Darkforged +10 / Gran arma +4	OK	app/js/data.js:5524,5536; group w	
+CD-031	Enanos del Caos	L156-158 Mandos	Una de: Fireglaive +10 / Trabuco de granizo +10	OK	app/js/data.js:5512-5519 (group r)	
+CD-032	Enanos del Caos	L159-161 Mandos	Una de: Pistola +5 / Bombas de nafta +10	OK	app/js/data.js:5520-5522 (group p)	
+CD-033	Enanos del Caos	L162 Mandos	Escudo +2	OK	app/js/data.js:5523	
+CD-034	Enanos del Caos	L163-164 Mandos	Objetos mágicos Castellán 100, Senescal 50	OK	app/js/data.js:2133 ib 100, 2136 ib 50	
+CD-035	Enanos del Caos	L166 Mandos	Reglas: Blackshard, Ensorcelled, Rallying Cry, Resolute, Stubborn	OK	app/js/data.js:2133,2136	
+CD-036	Enanos del Caos	L170-190 Taur'ruk	Perfil M7 HA5 HP2 F5 R5 H4 I4 A4 Ld9, 145 pts; peana 50x75	OK	app/js/data.js:2157	script
+CD-037	Enanos del Caos	L175-178 Taur'ruk	Tipo de tropa Caballería monstruosa (personaje); equipo arma de mano y armadura pesada	DEFECTO	app/js/data.js:2157 (corregido: tt monCav)	estaba como tt char; ahora Caballería monstruosa (personaje) como los demás personajes montados en monstruo. tests/242 v887-cd-taruk
+CD-038	Enanos del Caos	L181-185 Taur'ruk	Una de: Darkforged +10 / mano adicional +3 / Gran arma +4; escudo +3	OK	app/js/data.js:5527	
+CD-039	Enanos del Caos	L186 Taur'ruk	Objetos mágicos hasta 75	OK	app/js/data.js:2157 ib 75	
+CD-040	Enanos del Caos	L188-190 Taur'ruk	Armour Bane (1), Armoured Hide (1), Blackshard, Ensorcelled, Fear, First Charge, Impact Hits (D3+1), Loner, Stampede, Stubborn, Swiftstride	OK	app/js/data.js:2157 (melee ab:1, avOpt hide, impact D3+1)	sr verificado
+CD-041	Enanos del Caos	L827-832 Stampede	Los Impactos de un modelo con Estampida tienen FP -2	OK	app/js/rules.js:5261	leído
+CD-042	Enanos del Caos	L191-216 Khan	Perfil M4 HA5 HP4 F4 R4 H2 I5 A3 Ld7, 45 pts	OK	app/js/data.js:2151	script
+CD-043	Enanos del Caos	L199 Khan	"Equipo: arma de mano y armas arrojadizas (9"", F propia, Disparos múltiples (2), Mover y disparar)"	OK	app/js/data.js:5970-5972; Core:7463	
+CD-044	Enanos del Caos	L202-205 Khan	Una de: mano adicional +3 / Gran arma +4 / Lanza de caballería +2 (montado)	DEFECTO	app/js/data.js:5976 (corregido: spear en vez de lance)	la opción daba la Lanza de justa (F+2, FP -2); ahora Cavalry spear (F+1, FP -1 al cargar). tests/242 v887-cd-khan-lanza. Sin cambio de coste.
+CD-045	Enanos del Caos	L206-211 Khan	Arco corto en vez de arrojadizas +2; escudo +2; armadura ligera +3; Lobo Gigante +10; objetos 50	OK	app/js/data.js:5973,5978-5979,2154 (55 pts), 2151 ib 50	unitCost verificado
+CD-046	Enanos del Caos	L213 Khan	Reglas: Backstab, Evasive, Levies, Warband	OK	app/js/data.js:2151	
+CD-047	Enanos del Caos	L805-810 Backstab	Si está trabada por el flanco o la retaguardia del enemigo, repite los impactos fallidos	OK	app/js/rules.js:6891 (rrHit con sideOfS !== front)	leído
+CD-048	Enanos del Caos	L216-225 Lobo Gigante	M9 HA3 F3 I3 A1; ligera; garras y colmillos; Fast Cavalry, Fire & Flee, Swiftstride	OK	app/js/data.js:2154 (mountAtk a1 S3 ws3 i3; sr fastCav, fireFlee, swiftstride)	
+CD-049	Enanos del Caos	L226-260 Ironsworn	Perfil M3 HA5 HP3 F4 R4 H1 I2 A2 Ld9, 19 pts; Overseer +7 (A3)	OK	app/js/data.js:2172; CMD ironsworn [7,7,7] app/js/data.js:2492	script; champion +1 A genérico
+CD-050	Enanos del Caos	L232-235 Ironsworn	Pesada; 10+; armas de mano y armadura completa	OK	app/js/data.js:2172 (arm plate, Sv 4)	
+CD-051	Enanos del Caos	L238-241 Ironsworn	Una de: gran arma +2 / alabarda +1 por modelo; escudos +1	OK	app/js/data.js:5500-5506	
+CD-052	Enanos del Caos	L242-246 Ironsworn	Overseer/estandarte/músico +7; estandarte mágico hasta 100	OK	app/js/data.js:2492 (7,7,7); bnMax 100	unitCost verificado
+CD-053	Enanos del Caos	L247-250 Ironsworn	Overseer: pistola +3 o nafta +6; objetos hasta 25	OK	app/js/data.js:5507-5510, 3277	
+CD-054	Enanos del Caos	L252-253 Ironsworn	Reglas: Blackshard, Close Order, Drilled, Ensorcelled, Quell Panic, Regimental Unit, Resolute, Shieldwall, Stubborn, Veteran (sin Destacamento)	DEFECTO	app/js/data.js:5860 (corregido)	tenía Destacamento por la lista genérica Dt; el libro no se lo da. tests/242 v887-cd-juramentados
+CD-055	Enanos del Caos	L255-260 Quell Panic	"Si no huye, las unidades amigas con Levas a 6"" repiten un Pánico fallido"	OK	"app/js/rules.js:4830 (cuenta como repetición para unidades con levies a ≤6"" de un quellPanic no huyendo)"	leído
+CD-056	Enanos del Caos	L261-289 Guard	Perfil M3 HA4 HP3 F4 R4 H1 I2 A1 Ld9, 11 pts; Deathmask +6 (A2)	OK	app/js/data.js:2160	script
+CD-057	Enanos del Caos	L267-270 Guard	Pesada; 10+; armas de mano y armadura pesada	OK	app/js/data.js:2160	
+CD-058	Enanos del Caos	L273-277 Guard	Una de: gran arma +2 / Fireglaive +4 / Trabuco de granizo +5; escudos +1	OK	app/js/data.js:5492-5496	unitCost verificado (fg+sh+dr+bs)
+CD-059	Enanos del Caos	L279-282 Guard	Deathmask/estandarte/músico +6; estandarte mágico hasta 50	OK	app/js/data.js:2492; bnMax 50	
+CD-060	Enanos del Caos	L283-286 Guard	Deathmask: pistola +3 o nafta +6; objetos hasta 25	OK	app/js/data.js:5497-5498, 3277	
+CD-061	Enanos del Caos	L287-289 Guard	0-1 unidad por 1.000 pts: Drilled +1 y Blackshard +1 por modelo (cupo único)	DEFECTO	app/js/data.js:5497-5498 (corregido: lg compartido)	cada mejora tenía su propio cupo; ahora uno solo. Listas guardadas con dos unidades (una con cada mejora) a 1.000 pts avisarán. tests/242 v887-cd-limite
+CD-062	Enanos del Caos	L291-292 Guard	Reglas: Close Order, Detachment, Regimental Unit, Resolute, Shieldwall, Stubborn	OK	app/js/data.js:2160	
+CD-063	Enanos del Caos	L890-895 Fireglaive	"Disparo 18"" F4 FP-1 Perforante (1); combate F+1 FP-1 Perforante (1), a dos manos"	OK	app/js/data.js:5490 (FG)	
+CD-064	Enanos del Caos	L897-911 Hailshot	"12"" F3 FP-1 Disparos múltiples (D3), Volley Fire; sin penalizador por largo alcance/disparos múltiples/Stand & Shoot; 20+ modelos repiten 1 al herir"	OK	app/js/data.js:5495 (noPen, hail20), app/js/rules.js:4421,4430,4458,4482	leído
+CD-065	Enanos del Caos	L913-924 Naptha	"6"" F3 FP- Flamígero, Ponderous, Quick Shot; si impacta D3+1 impactos"	OK	app/js/data.js:5522 (shots D3+1, flaming, ponderous, quickShot)	
+CD-066	Enanos del Caos	L295-312 K'daai	Perfil M6 HA4 HP2 F5 R4 H2 I4 A3 Ld7, 41 pts; Manburner +7 (A4 Ld8); 40x40; 3+	OK	app/js/data.js:2184; CMD [7,null,null]	Ld 8 del Quemahombres: ver siguiente
+CD-067	Enanos del Caos	L299 K'daai	Manburner Ld8 (el campeón tiene Ld+1)	DEFECTO	app/js/data.js:6180 (champLd 8, corregido)	faltaba champLd; tests/242 v887-cd-campeones-perfil
+CD-068	Enanos del Caos	L307-308 K'daai	Manburner objetos hasta 25	OK	app/js/data.js:3278	
+CD-069	Enanos del Caos	L310-312 K'daai	Blazing Body, Close Order, Ensorcelled, Fear, Flaming, Immune Psy, Regeneration (5+), Unbreakable, Unstable, Warp-spawned	OK	app/js/data.js:2184 (regen 5)	
+CD-070	Enanos del Caos	L821-831 Blazing Body	Al inicio de cada Combate, cada modelo (amigo o enemigo) en contacto de peana sin la regla sufre un impacto F3 flamígero; las Heridas no cuentan al resultado	DEFECTO	app/js/rules.js:8254-8262 (corregido)	aplicaba 1 impacto por unidad; ahora uno por modelo en contacto (contactModels), incluidas unidades amigas en contacto, con aviso previo (announce). tests/242 + 84_rules_b
+CD-071	Enanos del Caos	L313-332 Cutthroats	Perfil M4 HA3 HP3 F3 R3 H1 I3 A1 Ld4, 3 pts; Boss +7 (A2 Ld5)	OK	app/js/data.js:2163	script
+CD-072	Enanos del Caos	L317 Cutthroats	Boss Ld5	DEFECTO	app/js/data.js:6179 (champLd 5, corregido)	faltaba champLd; tests/242
+CD-073	Enanos del Caos	L322 Cutthroats	Equipo: armas de mano y escudos (6+); arcos cortos en vez de escudos gratis; armadura ligera +1	OK	app/js/data.js:6173-6175	
+CD-074	Enanos del Caos	L328-330 Cutthroats	Boss +7, estandarte +5, músico +5; SIN estandarte mágico	DEFECTO	app/js/data.js:6179 (bnMax 0, corregido)	permitía 50 pts de estandarte mágico. Listas guardadas con estandarte mágico en Hobgoblins avisarán. tests/242
+CD-075	Enanos del Caos	L332 Cutthroats	Backstab, Close Order, Horde, Levies, Warband	OK	app/js/data.js:2163	
+CD-076	Enanos del Caos	L335-353 Sneaky Gits	Perfil M4 HA4 HP4 F3 R3 H1 I4 A1 Ld5, 6 pts; Murder Boss +6 (A2 Ld5)	OK	app/js/data.js:6162; CMD [6,null,6]	script
+CD-077	Enanos del Caos	L344 Sneaky Gits	Equipo: dos armas de mano y armas arrojadizas	OK	"app/js/data.js:6162 (melee extra 1, ranged 9"" F3 x2)"	
+CD-078	Enanos del Caos	L347-350 Sneaky Gits	Armadura ligera +1; Murder Boss +6; músico +6; sin estandarte	OK	app/js/data.js:6166, 2492	
+CD-079	Enanos del Caos	L352-353 Sneaky Gits	Ambushers, Backstab, Evasive, Levies, Move through Cover, Skirmishers	OK	app/js/data.js:6162	
+CD-080	Enanos del Caos	L354-380 Wolf Riders	Perfil jinete HA3 HP3 F3 R3 H1 I3 A1 Ld6, 12 pts; Boss +8 (HP4 A2); lobo M9	OK	app/js/data.js:2166 + 2154 mountAtk	script
+CD-081	Enanos del Caos	L358 Wolf Riders	Boss HP4	DEFECTO	app/js/data.js:6178 (champBS, corregido)	tests/242
+CD-082	Enanos del Caos	L365 Wolf Riders	Equipo: armas de mano, armadura ligera y escudos	OK	app/js/data.js:6177 (avOpt shield; Sv 6 por base: ver nota)	Sv mostrado 6 es la armadura sin montura; la bonificación de caballería se aplica en el motor (genérico Core)
+CD-083	Enanos del Caos	L369-375 Wolf Riders	Lanzas de caballería gratis; arcos cortos +1; Boss +8, estandarte +6, músico +6; sin estandarte mágico	DEFECTO	app/js/data.js:6178-6182 (bnMax 0, corregido)	permitía estandarte mágico de 50; tests/242
+CD-084	Enanos del Caos	L376-378 Wolf Riders	0-1 unidad por 1.000 pts: Feigned Flight +2 y Reserve Move +1 (cupo único)	DEFECTO	app/js/data.js:6183-6184 (corregido: lg compartido)	cada regla tenía su cupo; ahora uno. tests/242 v887-cd-limite
+CD-085	Enanos del Caos	L380-381 Wolf Riders	Backstab, Evasive, Fast Cavalry, Fire & Flee, Levies, Open Order, Skirmishers, Swiftstride	OK	app/js/data.js:2166	
+CD-086	Enanos del Caos	L384-408 Renders	Perfil M7 HA4 HP2 F4 R5 H3 I3 A2 Ld8, 56 pts; Ba'hal +6 (A3)	OK	app/js/data.js:2178	script
+CD-087	Enanos del Caos	L393 Renders	Equipo: armas de mano y armadura ligera (Armoured Hide (1) → 5+)	OK	app/js/data.js:2178 (arm light, avOpt hide, Sv 5)	
+CD-088	Enanos del Caos	L396-398 Renders	Una de: gran arma +4 / escudos +3	OK	app/js/data.js:2178 opts (group w)	
+CD-089	Enanos del Caos	L399-404 Renders	Ba'hal/estandarte/músico +6; estandarte mágico hasta 50; Ba'hal objetos 25	OK	app/js/data.js:2492; 3278; bannerBudget=50 (verificado)	
+CD-090	Enanos del Caos	L406-408 Renders	Armoured Hide (1), Blackshard, Close Order, Ensorcelled, Fear, First Charge, Impact Hits (D3), Loner, Stampede, Stubborn, Swiftstride	OK	app/js/data.js:2178	
+CD-091	Enanos del Caos	L409-429 Iron Daemon	Perfil M5 F8 R7 H7, 275 pts; AV 3+; tripulación x3 HA4 HP4 F3 I2 A1 Ld9; 60x100	OK	app/js/data.js:2205	
+CD-092	Enanos del Caos	L424-425 Iron Daemon	Opciones: Hellbound +35; Skullcracker +10	OK	app/js/data.js:5487,6190 (unitCost verificado: 310, 285)	
+CD-093	Enanos del Caos	L427-429 Iron Daemon	Carriage Hauler, Close Order, Fear, Grinding Wheels, Imm. Psychology, Impact Hits (D6+1), Large Target, Lumbering Destruction, Stomp (D3+1), Unbreakable	OK	app/js/data.js:2205; Carriage Hauler por tipo en app/js/rules.js:10812	
+CD-094	Enanos del Caos	L431-438 Carriage Hauler	"Hasta dos máquinas con Carro de Vapor completamente en su arco trasero y a 8"" se mueven con él y acaban igual"	OK	app/js/rules.js:10809-10820	leído; las dos primeras elegibles (sin elección del jugador cuando hay más de dos: caso marginal)
+CD-095	Enanos del Caos	L439-440 Carriage Hauler	Las máquinas remolcadas no cuentan como movidas, salvo que el Demonio de Hierro use Destrucción desmedida o cargue	DEFECTO	app/js/rules.js:10821 (corregido)	con Destrucción desmedida las remolcadas seguían sin contar como movidas. tests/242 v887-cd-carro-vapor
+CD-096	Enanos del Caos	L443-451 Grinding Wheels	Pisadas FP -2 salvo contra Behemoth; trata los obstáculos lineales bajos como terreno abierto	OK	app/js/rules.js:7712,3272	
+CD-097	Enanos del Caos	L456-459 Lumbering Destruction	No marcha; suma un D6 al M; con un 1 natural se detiene y no puede moverse más este turno	OK	app/js/rules.js:10266,10778	
+CD-098	Enanos del Caos	L466-479 Steam Cannonade	"18"" F5 FP-1 Perforante (1), Cumbersome; solo arco frontal; 2 dados de Artillería = disparos; una Avería: -1 a impactar todos; dos: sin disparos y pierde 1 Herida"	OK	app/js/rules.js:4472-4478; app/js/data.js:2205	leído
+CD-099	Enanos del Caos	L489-490 Skullcracker	Sustituye Impactos (D6+1) por (2D6+2) y gana Perforante (1)	DEFECTO	app/js/data.js:5487 (corregido)	los Impactos llevaban además FP -2 inventada. tests/242 v887-cd-rompecraneos
+CD-100	Enanos del Caos	L492-499 Gran Taurus	Bale Taurus M6 HA5 F6 (R+1, H+4) I3 A4, +160; Great Taurus M6 HA5 F5 (H+4) I3 A3, +120	OK	app/js/data.js:2145,2148,3936 (355=195+160)	
+CD-101	Enanos del Caos	L501-510 Tauruses	Behemoth 60x100; reglas Blazing Body, Born of Fire, Close Order, Fly (9), Furious Charge, Large, Stomp (D3+1 / D3), Swiftstride, Terror	OK	app/js/data.js:2145,2148,3936	
+CD-102	Enanos del Caos	L506-509 Montura del hechicero	El jinete conserva sus reglas (Tozudo, Armas encantadas) y no gana Grito de reagrupamiento	DEFECTO	app/js/data.js:2146,2149 (corregido)	las dos variantes Gran Taurus perdían Tozudo y Armas encantadas, y el Profeta tenía Grito de reagrupamiento sin tenerlo. tests/242
+CD-103	Enanos del Caos	L515-516 Born of Fire	Salvación especial 3+ contra Heridas de ataques flamígeros	OK	app/js/rules.js:2903	
+CD-104	Enanos del Caos	L519-523 Taurus armas	Pezuñas F FP-1 flamígeras; cuernos F+1 FP-3 flamígeros, golpea primero, uno de los ataques por turno	OK	app/js/data.js:2146,2149 (mountAtk flame, horn)	
+CD-105	Enanos del Caos	L526-527 Taurus	Solo como montura de un personaje, el coste se suma	OK	app/js/data.js:2145,2148	
+CD-106	Enanos del Caos	L528-545 Lammasu	M6 HA4 F5 H+3 I2 A2, +95; 50x75; Monstrous creature; Armour Bane (2), Close Order, Fly (9), Furious Charge, Large, Magic Resistance (-3), Sorcerous Miasma, Stomp (D3), Swiftstride, Terror	OK	app/js/data.js:3935,3938 (290=195+95; 180=85+95)	
+CD-107	Enanos del Caos	L548-553 Sorcerous Miasma	Los enemigos que atacan con arma mágica al personaje montado cuentan como arma de mano sencilla	OK	app/js/rules.js:6656, 7816	leído
+CD-108	Enanos del Caos	L540-541,556-561 Lammasu	Cola de maza +10 (ataque adicional F+1 FP-2); Exhalación hechicera +15 (F4 FP-2, Aliento, Ataques mágicos)	OK	app/js/data.js:5545-5551	unitCost verificado: +25
+CD-109	Enanos del Caos	L566-583 Deathshrieker	T6 H3, 120 pts; dotación HA3 HP3 F3 R4 H3 I2 A3 Ld9; Hellbound +30, Steam Carriage +10; Blackshard, Skirmishers	DEFECTO	app/js/data.js:6190 (corregido: sc en _hb)	la variante Ligada al infierno no ofrecía Carro de Vapor. tests/242
+CD-110	Enanos del Caos	L585-602 Deathshrieker	"Demolition rockets 12-48"" F3(6) FP-(-3), Perforante (1), Bombardment, Heridas múltiples (D6) solo al modelo central, plantilla 3""; Incendiaries 12-48"" F3(3), 5"", flamígero, Pánico"	OK	app/js/data.js:2196 (cs 6, cap 3, dsRockets), app/js/rules.js:4324	
+CD-111	Enanos del Caos	L604-641 Dreadquake	T7 H4, 165; Hellbound +30; Steam Carriage +10; coste Ogre Loader +20	OK	app/js/data.js:6187 (unitCost verificado: 225 con ol+hb+sc)	
+CD-112	Enanos del Caos	L608-609 Dreadquake	Ogre Loader: la dotación gana +2 Heridas y +2 Ataques (HA3 F4 I2)	DEFECTO	app/js/data.js:6187 (corregido: crewW 5, A 5, mountAtk a2 F4)	subía la H de la MÁQUINA a 6 y dejaba la dotación en H3; los ataques extra iban con F3. tests/242 v887-cd-cargador-ogro
+CD-113	Enanos del Caos	L624-630 Dreadquake	"12-72"" F3(6) FP-(-3), plantilla 5"", Bombardment, Heridas múltiples (D6), Quake, Slow Reload"	OK	app/js/data.js:2193	
+CD-114	Enanos del Caos	L633-635 Quake	"Hasta tu siguiente Inicio de turno, toda unidad a 2D6"" del agujero central (tras desviarse) sufre -1 M y no usa Swiftstride"	DEFECTO	app/js/rules.js:4353 (corregido: distancia hasta la peana)	medía hasta el centro de la unidad. Sin test propio de borde (cubierto por la suite). 
+CD-115	Enanos del Caos	L637-641 Slow Reload	Si disparó el turno anterior, D6 antes de disparar: 1-2 no dispara (+1 con Cargador ogro)	DEFECTO	app/js/rules.js:4118 (corregido: tabla previa)	no mostraba la tabla antes de tirar. tests/242 v887-cd-recarga-lenta
+CD-116	Enanos del Caos	L643-659 Magma Cannon	T6 H3, 125; Hellbound +30; Carro de Vapor +10; Blackshard, Skirmishers; lanzallamas	OK	"app/js/data.js:2199, 3940-3942; Core:7850-7860 (fire thrower 12"" F5 FP-1)"	
+CD-117	Enanos del Caos	L661-674 Bolt Thrower	T4 H3, 45; dotación hobgoblin M4 HA3 HP3 F3 R3 H2 I3 A2 Ld6; armadura ligera; Levies, Skirmishers; lanzavirotes de Core	OK	app/js/data.js:2202; Core:7615	
+CD-118	Enanos del Caos	L580-581,654-655 Hellbound	+30 pts; Carro de Vapor +10	OK	app/js/data.js:3940-3942,6190	
+CD-119	Enanos del Caos	L809-816 Hellbound	Salvación 6+ contra heridas no mágicas, Miedo y Ataques mágicos (Terror si ya tiene Miedo); una vez por partida repite un dado de dispersión/Artillería; -1 en Avería	OK	app/js/rules.js:2902,3611-3612,3622-3627; app/js/data.js:3941 (hb), 6190	leído; popup
+CD-120	Enanos del Caos	Objetos mágicos Black Hammer of Hashut	60 pts; F+2 FP-1 Heridas múltiples (D3), flamígero, mágico; Golpe letal contra Inflamable	OK	app/js/rules.js:6792 kbFlam; coste en app/js/data.js:2955-2972	
+CD-121	Enanos del Caos	Objetos mágicos Dark Maul	50 pts; F FP-2 Golpe letal, mágico; cada herida no salvada: chequeo de F o una Herida más	OK	app/js/rules.js:7938; coste en app/js/data.js:2955-2972	
+CD-122	Enanos del Caos	Objetos mágicos Dagger of Malice	35 pts; Frenesí (no se pierde), Odio (todos), mágico	OK	app/js/rules.js:600; coste en app/js/data.js:2955-2972	
+CD-123	Enanos del Caos	Objetos mágicos The Graven Sceptre	30 pts; F+1 mágico; hiere siempre con 4+	OK	app/js/rules.js:2809; coste en app/js/data.js:2955-2972	
+CD-124	Enanos del Caos	Objetos mágicos Armour of Bazherak the Cruel	50 pts; armadura completa, Inmune a Psicología, Resistencia a la magia (-2)	OK	app/js/rules.js:2441; coste en app/js/data.js:2955-2972	
+CD-125	Enanos del Caos	Objetos mágicos Mask of the Furnace	40 pts; +1 armadura (máx. 2+) con otra armadura; salvación 3+ contra flamígeros	OK	app/js/rules.js:2409,2882; coste en app/js/data.js:2955-2972	
+CD-126	Enanos del Caos	Objetos mágicos Mantle of Stone*	30 pts; +1 R, -1 I; extremadamente común	OK	app/js/data.js:2961; coste en app/js/data.js:2955-2972	
+CD-127	Enanos del Caos	Objetos mágicos Hellshard	20 pts; si pierde su última Herida en combate, la unidad atacante sufre D6 impactos F5 FP-1	OK	app/js/rules.js:7926; coste en app/js/data.js:2955-2972	
+CD-128	Enanos del Caos	Objetos mágicos The Lammasu's Beard	"65 pts; unidad: salvación 6+ y RM (-2); amigos a 6"": 5+ contra disparos y RM (-1)"	OK	app/js/rules.js:2915, 2439; coste en app/js/data.js:2955-2972	
+CD-129	Enanos del Caos	Objetos mágicos Ashen Banner	30 pts; -1 adicional a impactar a los disparos contra la unidad	OK	app/js/rules.js:4435; coste en app/js/data.js:2955-2972	
+CD-130	Enanos del Caos	Objetos mágicos Overseer's Sigil	"25 pts; amigos a 9"" pierden Levies"	OK	app/js/rules.js:602; coste en app/js/data.js:2955-2972	
+CD-131	Enanos del Caos	Objetos mágicos Shroud of the Ancestor	10 pts; la unidad gana Odio (Enanos)	OK	app/js/rules.js:6892; coste en app/js/data.js:2955-2972	
+CD-132	Enanos del Caos	Objetos mágicos Daemonic Familiar	30 pts; enemigos trabados con el portador: salvaciones especiales y de regeneración -1 (mín. 6+)	OK	app/js/rules.js:2921-2923; coste en app/js/data.js:2955-2972	
+CD-133	Enanos del Caos	Objetos mágicos Breath of Hashut	25 pts; un uso; aliento F4 FP-2, flamígero, mágico	OK	app/js/rules.js:2375, 4145; coste en app/js/data.js:2955-2972	
+CD-134	Enanos del Caos	Objetos mágicos Obsidian Vambraces	15 pts; +1 F y RM (-1); un 1 natural para impactar en combate los rompe	OK	app/js/rules.js:7293,7625; coste en app/js/data.js:2955-2972	
+CD-135	Enanos del Caos	Objetos mágicos Daemon Flask	50 pts; un uso en Mando: los enemigos en Alcance de mando hacen Pánico	OK	app/js/rules.js:10378; coste en app/js/data.js:2955-2972	
+CD-136	Enanos del Caos	Objetos mágicos Vial of Lammasu Blood	40 pts; un uso en lugar de disipar: disipa automáticamente (no la invocación perfecta)	OK	app/js/rules.js:5820-5831; coste en app/js/data.js:2955-2972	
+CD-137	Enanos del Caos	Objetos mágicos Scroll of Binding*	30 pts; un uso; lanza con 3D6; dobles 1 en cualquier pareja = percance	DEFECTO	app/js/rules.js:6427 (corregido: popup opcional); coste app/js/data.js:2972	el motor aplicaba el pergamino siempre en el primer lanzamiento; ahora el jugador decide con popup (decisor aprendido para la IA). tests/242 v887-cd-pergamino
+CD-138	Enanos del Caos	L906-931 Darkforged	Arma de mano compatible con Ensorcelled; tras el despliegue tirada D6: 1 Flamígera, 2 Odio (todos), 3 Heridas múltiples (D3), 4 RM (-1), 5 F+1, 6 +1 al lanzar (Mago) o FP mejorada en 1	OK	app/js/data.js:5531-5542; app/js/rules.js:1600,6491,6748; probado ejecutando (tests/242 v887-cd-darkforged)	
+CD-139	Enanos del Caos	L906-912 Darkforged	La tirada D6 se muestra con su tabla antes de tirar (regla del usuario)	DEFECTO	app/js/rules.js:1600, SITE/SITETBL createGame:dk (corregido)	usaba rnd() sin aviso; ahora rzD6 con ventana previa y tabla de los 6 atributos. Se hace al crear la partida (antes del despliegue, no después: el motor no tiene hueco entre despliegue y turno 1). tests/242 v887-cd-darkforged-tirada
+CD-140	Enanos del Caos	L885-903 Blood of Hashut	Un solo uso por vial; en lugar de atacar, 1 impacto; D6 impactos que hieren con el valor de la armadura, sin armadura, flamígeros y mágicos; unidad o un solo modelo	OK	app/js/rules.js:7554-7563	leído; popup
+CD-141	Enanos del Caos	L850-877 Spells	"Curse of Hashut (9+, 18"", solo personajes), Storm of Ash (10+, auto, -1 impactar a 9""), Flames of Hashut (9+, combate D3+1 F4 FP-1 flamígero)"	OK	app/js/data.js:5699-5701	

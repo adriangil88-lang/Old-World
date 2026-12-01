@@ -1,0 +1,1038 @@
+libro	id	clase	file:line	nota
+leg_daemons	DDm-001	OK	app/js/data.js:5179	Composición (leg_daemons.txt:54-56): Personajes hasta el 50 % de los puntos; el motor emite «Personajes: máximo 50 %» si by.char > limit*0.5
+leg_daemons	DDm-002	OK	app/js/data.js:5280	0-1 Gran Demonio (Sanguinario, Gran Inmundo, Guardián de Secretos, Señor del Cambio) txt:57; contador conjunto de los cuatro tipos
+leg_daemons	DDm-003	OK	app/js/data.js:5284	0-1 Heraldo por unidad de la misma Alineación Demoníaca (txt:58-59); cuenta heraldos montados por regex /herald/ y las Furias/Moledor alineados (corregido en C2)
+leg_daemons	DDm-004	OK	app/js/data.js:5281	0-1 Príncipe Demonio por cada 1.000 pts (txt:60); per1k=max(1,floor(l/1000)) (data.js:4706)
+leg_daemons	DDm-005	OK	app/js/data.js:5178	Básicas: al menos el 25 % de los puntos (txt:62-63)
+leg_daemons	DDm-006	OK	app/js/data.js:4973-4977	General Daemon de Khorne: Sanguinarios y Sabuesos pasan a Básicas (txt:64-65); alineación del General por dmAlign y tabla T.k (4976)
+leg_daemons	DDm-007	OK	app/js/data.js:4976-4977	General Daemon de Nurgle: Portadores de la Plaga y Nurglings Básicos (txt:66-67)
+leg_daemons	DDm-008	OK	app/js/data.js:4976-4977	General Daemon de Slaanesh: Demonetas y Buscadores Básicos (txt:68-69)
+leg_daemons	DDm-009	OK	app/js/data.js:4976-4977	General Daemon de Tzeentch: Horrores Rosas, Azules y de Azufre Básicos (txt:70-71)
+leg_daemons	DDm-010	OK	app/js/data.js:2031	Furias del Caos siempre Básicas (comp:'core'; txt:72)
+leg_daemons	DDm-011	OK	app/js/data.js:5180	Especiales: máximo 50 % (txt:75)
+leg_daemons	DDm-012	OK	app/js/data.js:1996	Especiales por defecto: Sanguinarios, Sabuesos, Portadores, Nurglings, Demonetas, Buscadores, Horrores Rosas/Azules y de Azufre con comp:'special' (txt:76-78; líneas 1996-2013, 2046)
+leg_daemons	DDm-013	OK	app/js/data.js:4976-4977	General de Khorne: Machacasangre Especial (txt:79-80)
+leg_daemons	DDm-014	OK	app/js/data.js:4976-4977	General de Nurgle: Bestias de Nurgle y Zánganos Especiales (txt:81-82)
+leg_daemons	DDm-015	OK	app/js/data.js:4976-4977	General de Slaanesh: Engendros, Hellflayers y Carros Buscadores Especiales (txt:83-84); el Carro Ardiente no figura y queda Raro
+leg_daemons	DDm-016	OK	app/js/data.js:4976-4977	General de Tzeentch: Lanzallamas y Chillones Especiales (txt:85-86)
+leg_daemons	DDm-017	OK	app/js/data.js:5181	Raras: máximo 25 % (txt:89)
+leg_daemons	DDm-018	OK	app/js/data.js:2016	Raras por defecto: Machacasangre, Bestias, Zánganos, Engendros, Hellflayers, Carros Buscadores, Lanzallamas, Chillones, Carro Ardiente y Moledores de Almas con comp:'rare' (txt:91-93; líneas 2016-2052)
+leg_daemons	DDm-019	OK	app/js/data.js:5282	0-1 Cañón de Calaveras por cada 1.000 pts (txt:94)
+leg_daemons	DDm-020	OK	app/js/data.js:6245	Foco Demoníaco: +25 puntos a un solo Heraldo, que ha de ser Portaestandarte de Batalla (txt:97-103); un solo Foco y exige portaestandarte en data.js:5285
+leg_daemons	DDm-021	OK	app/js/rules.js:652	Regla Foco Demoníaco (txt:1320-1332): unidades de la misma Alineación a 12" restan 1 Herida de Inestabilidad y no desaparecen con doble 6 natural (daemonicInstability rules.js:675-692)
+leg_daemons	DDm-022	OK	app/js/data.js:3439	El Foco puede llevar un Icono Demoníaco sin límite de puntos y es el único personaje que puede (txt:101-103,1060-1063)
+leg_daemons	DDm-023	OK	app/js/rules.js:2909	Demoníaco (txt:1320-1323): salvación especial 5+ contra heridas de ataques no mágicos (wardNMu en woundAndSave0); data.js:6285 lo fija en todos los Demonios
+leg_daemons	DDm-024	OK	app/js/rules.js:675	Inestabilidad Demoníaca (txt:1300-1318): chequeo de Ld con +1 por punto de derrota antes de ceder terreno; pierde Heridas = fallo; doble 6 natural elimina la unidad; reparto entre personajes y unidad en unstableWounds (rules.js:654)
+leg_daemons	DDm-025	OK	app/js/rules.js:8420	La Inestabilidad se aplica cuando la unidad pierde un asalto (resolución de combate), antes de Ceder terreno
+leg_daemons	DDm-026	OK	app/js/rules.js:5228	Demoníaco concede Miedo (causesFear) e Inmune a Psicología (has(u,'immunePsy') en rules.js:5357); sr de cada Demonio data.js:1954-2052
+leg_daemons	DDm-027	OK	app/js/rules.js:8410	Demoníaco concede Inquebrantable (has(l,'unbreakable') evita el chequeo de Pánico/Ruptura)
+leg_daemons	DDm-028	OK	app/js/rules.js:604	Demoníaco concede Ataques mágicos (sr magical en todos los perfiles; has0 'magical')
+leg_daemons	DDm-029	OK	app/js/rules.js:9708	Engendro de la disformidad: un personaje con la regla solo se une a unidades con ella y viceversa (txt:1332-1333)
+leg_daemons	DDm-030	OK	app/js/rules.js:3005	Engendro de la disformidad: la Regeneración no actúa contra heridas mágicas
+leg_daemons	DDm-031	OK	app/js/rules.js:681	Favor Infernal (X) (txt:1334-1344): reduce las Heridas de Inestabilidad en X; no acumulable, vale el mayor de la unidad (Math.max sobre indom1/2/3)
+leg_daemons	DDm-032	OK	app/js/rules.js:9709	Alineación Demoníaca (txt:1353-1357): un personaje alineado solo se une a unidades de la misma Alineación; el sin alineación se une a cualquiera
+leg_daemons	DDm-033	OK	app/js/rules.js:627	Una sola Alineación por modelo (alignOf devuelve una); la de Príncipe/Furias/Moledor sale de la opción elegida (D(u).align)
+leg_daemons	DDm-034	OK	app/js/rules.js:6796	Daemons de Khorne: +1 a la Fuerza en el turno en que cargaron, no su montura (txt:1365-1368); la sonda con Heraldo en Juggernaut da F6 jinete y F5 montura
+leg_daemons	DDm-035	OK	app/js/rules.js:6940	Odio contra la Alineación rival: Khorne odia a Slaanesh, Nurgle a Tzeentch, Slaanesh a Khorne, Tzeentch a Nurgle (txt:1365,1375,1366,1376; ALIGN_FOE)
+leg_daemons	DDm-036	OK	app/js/rules.js:7846	Daemons de Nurgle: el enemigo que les ataca repite los 6 naturales para impactar (txt:1375-1378)
+leg_daemons	DDm-037	OK	app/js/rules.js:5508	Daemons de Slaanesh: +1" al alcance máximo de carga y +1 a las tiradas de Carga (txt:1365-1369); persecución en rules.js:8380 y 5207
+leg_daemons	DDm-038	OK	app/js/rules.js:6535	Daemons de Tzeentch: +1 a lanzar si son Magos, sin anular el doble 1 (txt:1376-1382)
+leg_daemons	DDm-039	OK	app/js/rules.js:1660	Lore of Daemons (txt:1384-1390): el Mago descarta un hechizo tirado y elige la firma de su Saber o el hechizo de su Alineación (legacyLore + acción legPick)
+leg_daemons	DDm-040	OK	app/js/data.js:1954	Heraldo de Khorne: perfil M5 HA7 HP4 F5 R4 H2 I6 A3 Ld8, salvación 6+ (comparado con la tabla del libro)
+leg_daemons	DDm-041	OK	app/js/data.js:1954	Heraldo de Khorne: 80 pts, tamaño 1-1, tipo char, peana 30x30 (unitCost y límites sondeados)
+leg_daemons	DDm-042	OK	app/js/rules.js:599	Heraldo de Khorne: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-043	OK	app/js/rules.js:598	Heraldo de Khorne: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-044	OK	app/js/rules.js:599	Heraldo de Khorne: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-045	OK	app/js/rules.js:681	Heraldo de Khorne: Indomable (1) (efecto en el gancho de reglas)
+leg_daemons	DDm-046	OK	app/js/rules.js:655	Heraldo de Khorne: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-047	OK	app/js/rules.js:389	Heraldo de Khorne: Impetuoso (efecto en el gancho de reglas)
+leg_daemons	DDm-048	OK	app/js/rules.js:599	Heraldo de Khorne: Carga furiosa (efecto en el gancho de reglas)
+leg_daemons	DDm-049	OK	app/js/rules.js:593	Heraldo de Khorne: Resistencia mágica (-1) (efecto en el gancho de reglas)
+leg_daemons	DDm-050	OK	app/js/rules.js:604	Heraldo de Khorne: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-051	OK	app/js/rules.js:604	Heraldo de Khorne: Hoja infernal / Hendedura (efecto en el gancho de reglas)
+leg_daemons	DDm-052	OK	app/js/rules.js:3005	Heraldo de Khorne: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-053	OK	app/js/data.js:1954	Heraldo de Khorne: opción «Foco Demoníaco (0-1 en el ejército; Portaestandarte de Batalla)» 25 pts
+leg_daemons	DDm-054	OK	app/js/data.js:1957	Heraldo de Khorne en Juggernaut: perfil M7 HA7 HP4 F5 R5 H3 I6 A5 Ld8, salvación 4+ (comparado con la tabla del libro)
+leg_daemons	DDm-055	OK	app/js/data.js:1957	Heraldo de Khorne en Juggernaut: 130 pts, tamaño 1-1, tipo char, peana 50x75 (unitCost y límites sondeados)
+leg_daemons	DDm-056	OK	app/js/rules.js:599	Heraldo de Khorne en Juggernaut: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-057	OK	app/js/rules.js:598	Heraldo de Khorne en Juggernaut: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-058	OK	app/js/rules.js:599	Heraldo de Khorne en Juggernaut: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-059	OK	app/js/rules.js:681	Heraldo de Khorne en Juggernaut: Indomable (1) (efecto en el gancho de reglas)
+leg_daemons	DDm-060	OK	app/js/rules.js:655	Heraldo de Khorne en Juggernaut: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-061	OK	app/js/rules.js:389	Heraldo de Khorne en Juggernaut: Impetuoso (efecto en el gancho de reglas)
+leg_daemons	DDm-062	OK	app/js/rules.js:5641	Heraldo de Khorne en Juggernaut: Primera carga (efecto en el gancho de reglas)
+leg_daemons	DDm-063	OK	app/js/rules.js:599	Heraldo de Khorne en Juggernaut: Carga furiosa (efecto en el gancho de reglas)
+leg_daemons	DDm-064	OK	app/js/rules.js:593	Heraldo de Khorne en Juggernaut: Resistencia mágica (-1) (efecto en el gancho de reglas)
+leg_daemons	DDm-065	OK	app/js/rules.js:604	Heraldo de Khorne en Juggernaut: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-066	OK	app/js/rules.js:8243	Heraldo de Khorne en Juggernaut: Impacto (efecto en el gancho de reglas)
+leg_daemons	DDm-067	OK	app/js/rules.js:409	Heraldo de Khorne en Juggernaut: Zancada rápida (efecto en el gancho de reglas)
+leg_daemons	DDm-068	OK	app/js/rules.js:604	Heraldo de Khorne en Juggernaut: Hoja infernal / Hendedura (efecto en el gancho de reglas)
+leg_daemons	DDm-069	OK	app/js/rules.js:3005	Heraldo de Khorne en Juggernaut: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-070	OK	app/js/data.js:1957	Heraldo de Khorne en Juggernaut: opción «Foco Demoníaco (0-1 en el ejército; Portaestandarte de Batalla)» 25 pts
+leg_daemons	DDm-071	OK	app/js/data.js:1960	Heraldo de Nurgle: perfil M4 HA5 HP5 F5 R5 H2 I4 A3 Ld8, salvación 7+ (comparado con la tabla del libro)
+leg_daemons	DDm-072	OK	app/js/data.js:1960	Heraldo de Nurgle: 95 pts, tamaño 1-1, tipo char, peana 30x30 (unitCost y límites sondeados)
+leg_daemons	DDm-073	OK	app/js/rules.js:599	Heraldo de Nurgle: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-074	OK	app/js/rules.js:598	Heraldo de Nurgle: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-075	OK	app/js/rules.js:599	Heraldo de Nurgle: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-076	OK	app/js/rules.js:681	Heraldo de Nurgle: Indomable (1) (efecto en el gancho de reglas)
+leg_daemons	DDm-077	OK	app/js/rules.js:655	Heraldo de Nurgle: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-078	OK	app/js/rules.js:318	Heraldo de Nurgle: Ataques envenenados (efecto en el gancho de reglas)
+leg_daemons	DDm-079	OK	app/js/rules.js:604	Heraldo de Nurgle: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-080	OK	app/js/rules.js:3005	Heraldo de Nurgle: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-081	OK	app/js/data.js:1960	Heraldo de Nurgle: opción «Mago de nivel 1» 30 pts
+leg_daemons	DDm-082	OK	app/js/data.js:1960	Heraldo de Nurgle: opción «Mago de nivel 2» 60 pts
+leg_daemons	DDm-083	OK	app/js/data.js:1960	Heraldo de Nurgle: opción «Cabezas de la muerte (12", F+1, FP −1, Mover y disparar, Heridas múlti» 10 pts
+leg_daemons	DDm-084	OK	app/js/data.js:1960	Heraldo de Nurgle: opción «Foco Demoníaco (0-1 en el ejército; Portaestandarte de Batalla)» 25 pts
+leg_daemons	DDm-085	OK	app/js/data.js:1963	Heraldo de Nurgle en Palanquín: perfil M4 HA5 HP5 F5 R5 H6 I4 A3 Ld8, salvación 7+ (comparado con la tabla del libro)
+leg_daemons	DDm-086	OK	app/js/data.js:1963	Heraldo de Nurgle en Palanquín: 135 pts, tamaño 1-1, tipo char, peana 50x50 (unitCost y límites sondeados)
+leg_daemons	DDm-087	OK	app/js/rules.js:599	Heraldo de Nurgle en Palanquín: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-088	OK	app/js/rules.js:598	Heraldo de Nurgle en Palanquín: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-089	OK	app/js/rules.js:599	Heraldo de Nurgle en Palanquín: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-090	OK	app/js/rules.js:681	Heraldo de Nurgle en Palanquín: Indomable (1) (efecto en el gancho de reglas)
+leg_daemons	DDm-091	OK	app/js/rules.js:655	Heraldo de Nurgle en Palanquín: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-092	OK	app/js/rules.js:318	Heraldo de Nurgle en Palanquín: Ataques envenenados (efecto en el gancho de reglas)
+leg_daemons	DDm-093	OK	app/js/rules.js:604	Heraldo de Nurgle en Palanquín: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-094	OK	app/js/rules.js:3005	Heraldo de Nurgle en Palanquín: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-095	OK	app/js/data.js:1963	Heraldo de Nurgle en Palanquín: opción «Mago de nivel 1» 30 pts
+leg_daemons	DDm-096	OK	app/js/data.js:1963	Heraldo de Nurgle en Palanquín: opción «Mago de nivel 2» 60 pts
+leg_daemons	DDm-097	OK	app/js/data.js:1963	Heraldo de Nurgle en Palanquín: opción «Cabezas de la muerte (12", F+1, FP −1, Mover y disparar, Heridas múlti» 10 pts
+leg_daemons	DDm-098	OK	app/js/data.js:1963	Heraldo de Nurgle en Palanquín: opción «Foco Demoníaco (0-1 en el ejército; Portaestandarte de Batalla)» 25 pts
+leg_daemons	DDm-099	DEFECTO	app/js/data.js:1963	Heraldo de Nurgle en Palanquín: Perdía la Espada de la Plaga (noRegen) y las garras del palanquín: corregido v892
+leg_daemons	DDm-100	OK	app/js/data.js:1966	Heraldo de Slaanesh: perfil M6 HA6 HP4 F4 R3 H2 I6 A3 Ld8, salvación 7+ (comparado con la tabla del libro)
+leg_daemons	DDm-101	OK	app/js/data.js:1966	Heraldo de Slaanesh: 85 pts, tamaño 1-1, tipo char, peana 25x25 (unitCost y límites sondeados)
+leg_daemons	DDm-102	OK	app/js/rules.js:599	Heraldo de Slaanesh: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-103	OK	app/js/rules.js:598	Heraldo de Slaanesh: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-104	OK	app/js/rules.js:599	Heraldo de Slaanesh: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-105	OK	app/js/rules.js:681	Heraldo de Slaanesh: Indomable (1) (efecto en el gancho de reglas)
+leg_daemons	DDm-106	OK	app/js/rules.js:655	Heraldo de Slaanesh: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-107	OK	app/js/rules.js:604	Heraldo de Slaanesh: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-108	OK	app/js/rules.js:3005	Heraldo de Slaanesh: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-109	OK	app/js/data.js:1966	Heraldo de Slaanesh: opción «Foco Demoníaco (0-1 en el ejército; Portaestandarte de Batalla)» 25 pts
+leg_daemons	DDm-110	OK	app/js/data.js:1969	Heraldo de Slaanesh en Corcel: perfil M9 HA6 HP4 F4 R3 H2 I6 A4 Ld8, salvación 7+ (comparado con la tabla del libro)
+leg_daemons	DDm-111	OK	app/js/data.js:1969	Heraldo de Slaanesh en Corcel: 101 pts, tamaño 1-1, tipo char, peana 30x60 (unitCost y límites sondeados)
+leg_daemons	DDm-112	OK	app/js/rules.js:599	Heraldo de Slaanesh en Corcel: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-113	OK	app/js/rules.js:598	Heraldo de Slaanesh en Corcel: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-114	OK	app/js/rules.js:599	Heraldo de Slaanesh en Corcel: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-115	OK	app/js/rules.js:681	Heraldo de Slaanesh en Corcel: Indomable (1) (efecto en el gancho de reglas)
+leg_daemons	DDm-116	OK	app/js/rules.js:655	Heraldo de Slaanesh en Corcel: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-117	OK	app/js/rules.js:409	Heraldo de Slaanesh en Corcel: Zancada rápida (efecto en el gancho de reglas)
+leg_daemons	DDm-118	OK	app/js/rules.js:409	Heraldo de Slaanesh en Corcel: Contracarga (efecto en el gancho de reglas)
+leg_daemons	DDm-119	OK	app/js/rules.js:2572	Heraldo de Slaanesh en Corcel: Caballería rápida (efecto en el gancho de reglas)
+leg_daemons	DDm-120	OK	app/js/rules.js:318	Heraldo de Slaanesh en Corcel: Ataques envenenados (efecto en el gancho de reglas)
+leg_daemons	DDm-121	OK	app/js/rules.js:604	Heraldo de Slaanesh en Corcel: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-122	OK	app/js/rules.js:3005	Heraldo de Slaanesh en Corcel: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-123	OK	app/js/data.js:1969	Heraldo de Slaanesh en Corcel: opción «Foco Demoníaco (0-1 en el ejército; Portaestandarte de Batalla)» 25 pts
+leg_daemons	DDm-124	OK	app/js/data.js:1972	Heraldo de Tzeentch: perfil M4 HA3 HP4 F3 R3 H2 I3 A2 Ld8, salvación 7+ (comparado con la tabla del libro)
+leg_daemons	DDm-125	OK	app/js/data.js:1972	Heraldo de Tzeentch: 90 pts, tamaño 1-1, tipo char, peana 30x30 (unitCost y límites sondeados)
+leg_daemons	DDm-126	OK	app/js/rules.js:599	Heraldo de Tzeentch: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-127	OK	app/js/rules.js:598	Heraldo de Tzeentch: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-128	OK	app/js/rules.js:599	Heraldo de Tzeentch: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-129	OK	app/js/rules.js:681	Heraldo de Tzeentch: Indomable (1) (efecto en el gancho de reglas)
+leg_daemons	DDm-130	OK	app/js/rules.js:655	Heraldo de Tzeentch: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-131	OK	app/js/rules.js:604	Heraldo de Tzeentch: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-132	OK	app/js/rules.js:3005	Heraldo de Tzeentch: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-133	OK	app/js/data.js:1972	Heraldo de Tzeentch: opción «Mago de nivel 2» 30 pts
+leg_daemons	DDm-134	OK	app/js/data.js:1972	Heraldo de Tzeentch: opción «Mago de nivel 3» 60 pts
+leg_daemons	DDm-135	OK	app/js/data.js:1972	Heraldo de Tzeentch: opción «Foco Demoníaco (0-1 en el ejército; Portaestandarte de Batalla)» 25 pts
+leg_daemons	DDm-136	OK	app/js/data.js:1975	Heraldo de Tzeentch en Disco: perfil M10 HA3 HP4 F3 R3 H2 I4 A5 Ld8, salvación 7+ (comparado con la tabla del libro)
+leg_daemons	DDm-137	OK	app/js/data.js:1975	Heraldo de Tzeentch en Disco: 110 pts, tamaño 1-1, tipo char, peana 50x50 (unitCost y límites sondeados)
+leg_daemons	DDm-138	OK	app/js/rules.js:599	Heraldo de Tzeentch en Disco: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-139	OK	app/js/rules.js:598	Heraldo de Tzeentch en Disco: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-140	OK	app/js/rules.js:599	Heraldo de Tzeentch en Disco: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-141	OK	app/js/rules.js:681	Heraldo de Tzeentch en Disco: Indomable (1) (efecto en el gancho de reglas)
+leg_daemons	DDm-142	OK	app/js/rules.js:655	Heraldo de Tzeentch en Disco: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-143	OK	app/js/rules.js:409	Heraldo de Tzeentch en Disco: Volar (efecto en el gancho de reglas)
+leg_daemons	DDm-144	OK	app/js/rules.js:409	Heraldo de Tzeentch en Disco: Zancada rápida (efecto en el gancho de reglas)
+leg_daemons	DDm-145	OK	app/js/rules.js:604	Heraldo de Tzeentch en Disco: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-146	OK	app/js/rules.js:3005	Heraldo de Tzeentch en Disco: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-147	OK	app/js/data.js:1975	Heraldo de Tzeentch en Disco: opción «Mago de nivel 2» 30 pts
+leg_daemons	DDm-148	OK	app/js/data.js:1975	Heraldo de Tzeentch en Disco: opción «Mago de nivel 3» 60 pts
+leg_daemons	DDm-149	OK	app/js/data.js:1975	Heraldo de Tzeentch en Disco: opción «Foco Demoníaco (0-1 en el ejército; Portaestandarte de Batalla)» 25 pts
+leg_daemons	DDm-150	DEFECTO	app/js/data.js:1975	Heraldo de Tzeentch en Disco: Perdía las Llamas de Tzeentch: corregido v892
+leg_daemons	DDm-151	OK	app/js/data.js:1978	Heraldo de Tzeentch en Carro de Tzeentch: perfil M9 HA3 HP4 F3 R4 H6 I3 A6 Ld8, salvación 7+ (comparado con la tabla del libro)
+leg_daemons	DDm-152	OK	app/js/data.js:1978	Heraldo de Tzeentch en Carro de Tzeentch: 180 pts, tamaño 1-1, tipo heavyChar, peana 50x100 (unitCost y límites sondeados)
+leg_daemons	DDm-153	OK	app/js/rules.js:599	Heraldo de Tzeentch en Carro de Tzeentch: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-154	OK	app/js/rules.js:598	Heraldo de Tzeentch en Carro de Tzeentch: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-155	OK	app/js/rules.js:599	Heraldo de Tzeentch en Carro de Tzeentch: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-156	OK	app/js/rules.js:681	Heraldo de Tzeentch en Carro de Tzeentch: Indomable (1) (efecto en el gancho de reglas)
+leg_daemons	DDm-157	OK	app/js/rules.js:655	Heraldo de Tzeentch en Carro de Tzeentch: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-158	OK	app/js/rules.js:604	Heraldo de Tzeentch en Carro de Tzeentch: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-159	OK	app/js/rules.js:2890	Heraldo de Tzeentch en Carro de Tzeentch: Carro (efecto en el gancho de reglas)
+leg_daemons	DDm-160	OK	app/js/rules.js:409	Heraldo de Tzeentch en Carro de Tzeentch: Volar (efecto en el gancho de reglas)
+leg_daemons	DDm-161	OK	app/js/rules.js:8243	Heraldo de Tzeentch en Carro de Tzeentch: Impacto (efecto en el gancho de reglas)
+leg_daemons	DDm-162	OK	app/js/rules.js:604	Heraldo de Tzeentch en Carro de Tzeentch: Orden cerrado (efecto en el gancho de reglas)
+leg_daemons	DDm-163	OK	app/js/rules.js:4662	Heraldo de Tzeentch en Carro de Tzeentch: Ataque de tajo (efecto en el gancho de reglas)
+leg_daemons	DDm-164	OK	app/js/rules.js:3005	Heraldo de Tzeentch en Carro de Tzeentch: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-165	OK	app/js/data.js:1978	Heraldo de Tzeentch en Carro de Tzeentch: opción «Mago de nivel 2» 30 pts
+leg_daemons	DDm-166	OK	app/js/data.js:1978	Heraldo de Tzeentch en Carro de Tzeentch: opción «Mago de nivel 3» 60 pts
+leg_daemons	DDm-167	OK	app/js/data.js:1978	Heraldo de Tzeentch en Carro de Tzeentch: opción «Foco Demoníaco (0-1 en el ejército; Portaestandarte de Batalla)» 25 pts
+leg_daemons	DDm-168	DEFECTO	app/js/data.js:1978	Heraldo de Tzeentch en Carro de Tzeentch: Perdía las Llamas de Tzeentch: corregido v892
+leg_daemons	DDm-169	OK	app/js/data.js:1981	Sanguinario: perfil M10 HA10 HP5 F6 R6 H6 I7 A6 Ld9, salvación 5+ (comparado con la tabla del libro)
+leg_daemons	DDm-170	OK	app/js/data.js:1981	Sanguinario: 370 pts, tamaño 1-1, tipo behemoth, peana 60x100 (unitCost y límites sondeados)
+leg_daemons	DDm-171	OK	app/js/rules.js:389	Sanguinario: Impetuoso (efecto en el gancho de reglas)
+leg_daemons	DDm-172	OK	app/js/rules.js:599	Sanguinario: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-173	OK	app/js/rules.js:598	Sanguinario: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-174	OK	app/js/rules.js:599	Sanguinario: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-175	OK	app/js/rules.js:681	Sanguinario: Indomable (2) (efecto en el gancho de reglas)
+leg_daemons	DDm-176	OK	app/js/rules.js:655	Sanguinario: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-177	OK	app/js/rules.js:409	Sanguinario: Volar (efecto en el gancho de reglas)
+leg_daemons	DDm-178	OK	app/js/rules.js:597	Sanguinario: Objetivo grande (efecto en el gancho de reglas)
+leg_daemons	DDm-179	OK	app/js/rules.js:599	Sanguinario: Terror (efecto en el gancho de reglas)
+leg_daemons	DDm-180	OK	app/js/data.js:1982	Sanguinario: Carga demoníaca (efecto en el gancho de reglas)
+leg_daemons	DDm-181	OK	app/js/rules.js:599	Sanguinario: Carga furiosa (efecto en el gancho de reglas)
+leg_daemons	DDm-182	OK	app/js/rules.js:8243	Sanguinario: Impacto (efecto en el gancho de reglas)
+leg_daemons	DDm-183	OK	app/js/rules.js:593	Sanguinario: Resistencia mágica (-2) (efecto en el gancho de reglas)
+leg_daemons	DDm-184	OK	app/js/rules.js:604	Sanguinario: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-185	OK	app/js/rules.js:6657	Sanguinario: Golpear primero (efecto en el gancho de reglas)
+leg_daemons	DDm-186	OK	app/js/rules.js:3005	Sanguinario: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-187	OK	app/js/data.js:1981	Sanguinario: opción «Azote de sangre en vez de Látigo (+25 en total; el Látigo +15 ya inclu» 10 pts
+leg_daemons	DDm-188	OK	app/js/data.js:1981	Sanguinario: opción «Gran hacha en vez de Látigo (+35 en total; el Látigo +15 ya incluido)» 20 pts
+leg_daemons	DDm-189	OK	app/js/data.js:1984	Gran Inmundo: perfil M5 HA6 HP3 F6 R7 H7 I4 A5 Ld9, salvación 7+ (comparado con la tabla del libro)
+leg_daemons	DDm-190	OK	app/js/data.js:1984	Gran Inmundo: 330 pts, tamaño 1-1, tipo behemoth, peana 60x100 (unitCost y límites sondeados)
+leg_daemons	DDm-191	OK	app/js/rules.js:599	Gran Inmundo: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-192	OK	app/js/rules.js:598	Gran Inmundo: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-193	OK	app/js/rules.js:599	Gran Inmundo: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-194	OK	app/js/rules.js:681	Gran Inmundo: Indomable (2) (efecto en el gancho de reglas)
+leg_daemons	DDm-195	OK	app/js/rules.js:655	Gran Inmundo: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-196	OK	app/js/rules.js:597	Gran Inmundo: Objetivo grande (efecto en el gancho de reglas)
+leg_daemons	DDm-197	OK	app/js/rules.js:318	Gran Inmundo: Ataques envenenados (efecto en el gancho de reglas)
+leg_daemons	DDm-198	OK	app/js/rules.js:2233	Gran Inmundo: Regeneración (efecto en el gancho de reglas)
+leg_daemons	DDm-199	OK	app/js/rules.js:7756	Gran Inmundo: Pisotón (efecto en el gancho de reglas)
+leg_daemons	DDm-200	OK	app/js/rules.js:599	Gran Inmundo: Terror (efecto en el gancho de reglas)
+leg_daemons	DDm-201	OK	app/js/rules.js:604	Gran Inmundo: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-202	OK	app/js/rules.js:3005	Gran Inmundo: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-203	OK	app/js/data.js:1984	Gran Inmundo: opción «Mago de nivel 2» 30 pts
+leg_daemons	DDm-204	OK	app/js/data.js:1984	Gran Inmundo: opción «Mago de nivel 3» 60 pts
+leg_daemons	DDm-205	OK	app/js/data.js:1984	Gran Inmundo: opción «Mago de nivel 4» 90 pts
+leg_daemons	DDm-206	OK	app/js/data.js:1984	Gran Inmundo: opción «Arma de mano adicional» 6 pts
+leg_daemons	DDm-207	OK	app/js/data.js:1984	Gran Inmundo: opción «Espada de bilis» 10 pts
+leg_daemons	DDm-208	OK	app/js/data.js:1984	Gran Inmundo: opción «Mayal de la peste» 25 pts
+leg_daemons	DDm-209	OK	app/js/data.js:1987	Guardián de Secretos: perfil M8 HA7 HP6 F6 R6 H6 I7 A6 Ld9, salvación 7+ (comparado con la tabla del libro)
+leg_daemons	DDm-210	OK	app/js/data.js:1987	Guardián de Secretos: 330 pts, tamaño 1-1, tipo behemoth, peana 60x100 (unitCost y límites sondeados)
+leg_daemons	DDm-211	OK	app/js/rules.js:599	Guardián de Secretos: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-212	OK	app/js/rules.js:598	Guardián de Secretos: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-213	OK	app/js/rules.js:599	Guardián de Secretos: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-214	OK	app/js/rules.js:681	Guardián de Secretos: Indomable (2) (efecto en el gancho de reglas)
+leg_daemons	DDm-215	OK	app/js/rules.js:655	Guardián de Secretos: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-216	OK	app/js/rules.js:597	Guardián de Secretos: Objetivo grande (efecto en el gancho de reglas)
+leg_daemons	DDm-217	OK	app/js/rules.js:7756	Guardián de Secretos: Pisotón (efecto en el gancho de reglas)
+leg_daemons	DDm-218	OK	app/js/rules.js:599	Guardián de Secretos: Terror (efecto en el gancho de reglas)
+leg_daemons	DDm-219	OK	app/js/rules.js:409	Guardián de Secretos: Zancada rápida (efecto en el gancho de reglas)
+leg_daemons	DDm-220	OK	app/js/rules.js:604	Guardián de Secretos: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-221	OK	app/js/rules.js:6657	Guardián de Secretos: Golpear primero (efecto en el gancho de reglas)
+leg_daemons	DDm-222	OK	app/js/rules.js:6825	Guardián de Secretos: killingBlow (efecto en el gancho de reglas)
+leg_daemons	DDm-223	OK	app/js/rules.js:3005	Guardián de Secretos: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-224	OK	app/js/data.js:1987	Guardián de Secretos: opción «Mago de nivel 2» 30 pts
+leg_daemons	DDm-225	OK	app/js/data.js:1987	Guardián de Secretos: opción «Mago de nivel 3» 60 pts
+leg_daemons	DDm-226	OK	app/js/data.js:1987	Guardián de Secretos: opción «Mago de nivel 4» 90 pts
+leg_daemons	DDm-227	DEFECTO	app/js/data.js:1987	Guardián de Secretos: Canto de Sirena se aplicaba automáticamente sin decisión del dueño: ahora popup de uso y de objetivo + anuncio de Ld (v892)
+leg_daemons	DDm-228	OK	app/js/data.js:1990	Señor del Cambio: perfil M9 HA6 HP6 F6 R6 H6 I6 A4 Ld9, salvación 7+ (comparado con la tabla del libro)
+leg_daemons	DDm-229	OK	app/js/data.js:1990	Señor del Cambio: 310 pts, tamaño 1-1, tipo behemoth, peana 60x100 (unitCost y límites sondeados)
+leg_daemons	DDm-230	OK	app/js/rules.js:599	Señor del Cambio: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-231	OK	app/js/rules.js:598	Señor del Cambio: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-232	OK	app/js/rules.js:599	Señor del Cambio: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-233	OK	app/js/rules.js:681	Señor del Cambio: Indomable (2) (efecto en el gancho de reglas)
+leg_daemons	DDm-234	OK	app/js/rules.js:655	Señor del Cambio: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-235	OK	app/js/rules.js:409	Señor del Cambio: Volar (efecto en el gancho de reglas)
+leg_daemons	DDm-236	OK	app/js/rules.js:597	Señor del Cambio: Objetivo grande (efecto en el gancho de reglas)
+leg_daemons	DDm-237	OK	app/js/rules.js:7756	Señor del Cambio: Pisotón (efecto en el gancho de reglas)
+leg_daemons	DDm-238	OK	app/js/rules.js:599	Señor del Cambio: Terror (efecto en el gancho de reglas)
+leg_daemons	DDm-239	OK	app/js/rules.js:3151	Señor del Cambio: flaming (efecto en el gancho de reglas)
+leg_daemons	DDm-240	OK	app/js/rules.js:409	Señor del Cambio: Zancada rápida (efecto en el gancho de reglas)
+leg_daemons	DDm-241	OK	app/js/rules.js:604	Señor del Cambio: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-242	OK	app/js/rules.js:3005	Señor del Cambio: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-243	OK	app/js/data.js:1990	Señor del Cambio: opción «Mago de nivel 3» 30 pts
+leg_daemons	DDm-244	OK	app/js/data.js:1990	Señor del Cambio: opción «Mago de nivel 4» 60 pts
+leg_daemons	DDm-245	OK	app/js/data.js:1990	Señor del Cambio: opción «Varita tzeentchiana (18", F4, FP −1, Disparos múltiples (D3+1), Dispar» 20 pts
+leg_daemons	DDm-246	OK	app/js/data.js:1993	Príncipe Demonio: perfil M9 HA7 HP5 F6 R5 H4 I7 A5 Ld9, salvación 6+ (comparado con la tabla del libro)
+leg_daemons	DDm-247	OK	app/js/data.js:1993	Príncipe Demonio: 210 pts, tamaño 1-1, tipo monInf, peana 50x50 (unitCost y límites sondeados)
+leg_daemons	DDm-248	OK	app/js/rules.js:599	Príncipe Demonio: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-249	OK	app/js/rules.js:598	Príncipe Demonio: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-250	OK	app/js/rules.js:599	Príncipe Demonio: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-251	OK	app/js/rules.js:681	Príncipe Demonio: Indomable (2) (efecto en el gancho de reglas)
+leg_daemons	DDm-252	OK	app/js/rules.js:655	Príncipe Demonio: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-253	OK	app/js/rules.js:604	Príncipe Demonio: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-254	OK	app/js/rules.js:5840	Príncipe Demonio: chaosArmour (efecto en el gancho de reglas)
+leg_daemons	DDm-255	OK	app/js/rules.js:3005	Príncipe Demonio: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-256	OK	app/js/data.js:1993	Príncipe Demonio: opción «Armadura pesada» 6 pts
+leg_daemons	DDm-257	OK	app/js/data.js:1993	Príncipe Demonio: opción «Volar (9)» 30 pts
+leg_daemons	DDm-258	OK	app/js/data.js:1993	Príncipe Demonio: opción «Mago de nivel 1» 25 pts
+leg_daemons	DDm-259	OK	app/js/data.js:1993	Príncipe Demonio: opción «Mago de nivel 2» 50 pts
+leg_daemons	DDm-260	OK	app/js/data.js:1993	Príncipe Demonio: opción «Mago de nivel 3» 75 pts
+leg_daemons	DDm-261	OK	app/js/data.js:1993	Príncipe Demonio: opción «Mago de nivel 4» 100 pts
+leg_daemons	DDm-262	OK	app/js/data.js:1993	Príncipe Demonio: opción «Daemon de Khorne» 10 pts
+leg_daemons	DDm-263	OK	app/js/data.js:1993	Príncipe Demonio: opción «Daemon de Nurgle» 10 pts
+leg_daemons	DDm-264	OK	app/js/data.js:1993	Príncipe Demonio: opción «Daemon de Slaanesh» 10 pts
+leg_daemons	DDm-265	OK	app/js/data.js:1993	Príncipe Demonio: opción «Daemon de Tzeentch» 10 pts
+leg_daemons	DDm-266	OK	app/js/data.js:1996	Sanguinarios de Khorne: perfil M5 HA5 HP3 F4 R3 H1 I4 A1 Ld7, salvación 6+ (comparado con la tabla del libro)
+leg_daemons	DDm-267	OK	app/js/data.js:1996	Sanguinarios de Khorne: 14 pts, tamaño 8-99, tipo heavyInf, peana 30x30 (unitCost y límites sondeados)
+leg_daemons	DDm-268	OK	app/js/rules.js:599	Sanguinarios de Khorne: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-269	OK	app/js/rules.js:598	Sanguinarios de Khorne: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-270	OK	app/js/rules.js:599	Sanguinarios de Khorne: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-271	OK	app/js/rules.js:655	Sanguinarios de Khorne: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-272	OK	app/js/rules.js:604	Sanguinarios de Khorne: Orden cerrado (efecto en el gancho de reglas)
+leg_daemons	DDm-273	OK	app/js/rules.js:389	Sanguinarios de Khorne: Impetuoso (efecto en el gancho de reglas)
+leg_daemons	DDm-274	OK	app/js/rules.js:593	Sanguinarios de Khorne: Resistencia mágica (-1) (efecto en el gancho de reglas)
+leg_daemons	DDm-275	OK	app/js/rules.js:604	Sanguinarios de Khorne: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-276	OK	app/js/rules.js:604	Sanguinarios de Khorne: Hoja infernal / Hendedura (efecto en el gancho de reglas)
+leg_daemons	DDm-277	OK	app/js/rules.js:3005	Sanguinarios de Khorne: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-278	OK	app/js/data.js:1999	Portadores de la Plaga de Nurgle: perfil M4 HA3 HP3 F4 R4 H1 I2 A1 Ld7, salvación 7+ (comparado con la tabla del libro)
+leg_daemons	DDm-279	OK	app/js/data.js:1999	Portadores de la Plaga de Nurgle: 13 pts, tamaño 7-99, tipo regInf, peana 30x30 (unitCost y límites sondeados)
+leg_daemons	DDm-280	OK	app/js/rules.js:599	Portadores de la Plaga de Nurgle: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-281	OK	app/js/rules.js:598	Portadores de la Plaga de Nurgle: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-282	OK	app/js/rules.js:599	Portadores de la Plaga de Nurgle: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-283	OK	app/js/rules.js:655	Portadores de la Plaga de Nurgle: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-284	OK	app/js/rules.js:604	Portadores de la Plaga de Nurgle: Orden cerrado (efecto en el gancho de reglas)
+leg_daemons	DDm-285	OK	app/js/rules.js:318	Portadores de la Plaga de Nurgle: Ataques envenenados (efecto en el gancho de reglas)
+leg_daemons	DDm-286	OK	app/js/rules.js:604	Portadores de la Plaga de Nurgle: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-287	OK	app/js/rules.js:3005	Portadores de la Plaga de Nurgle: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-288	OK	app/js/data.js:2002	Demonetas de Slaanesh: perfil M5 HA4 HP3 F3 R3 H1 I5 A1 Ld7, salvación 7+ (comparado con la tabla del libro)
+leg_daemons	DDm-289	OK	app/js/data.js:2002	Demonetas de Slaanesh: 11 pts, tamaño 6-99, tipo regInf, peana 25x25 (unitCost y límites sondeados)
+leg_daemons	DDm-290	OK	app/js/rules.js:599	Demonetas de Slaanesh: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-291	OK	app/js/rules.js:598	Demonetas de Slaanesh: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-292	OK	app/js/rules.js:599	Demonetas de Slaanesh: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-293	OK	app/js/rules.js:655	Demonetas de Slaanesh: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-294	OK	app/js/rules.js:604	Demonetas de Slaanesh: Orden cerrado (efecto en el gancho de reglas)
+leg_daemons	DDm-295	OK	app/js/rules.js:604	Demonetas de Slaanesh: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-296	OK	app/js/rules.js:3005	Demonetas de Slaanesh: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-297	OK	app/js/data.js:2005	Horrores Rosados de Tzeentch: perfil M4 HA3 HP3 F3 R3 H1 I3 A1 Ld7, salvación 7+ (comparado con la tabla del libro)
+leg_daemons	DDm-298	OK	app/js/data.js:2005	Horrores Rosados de Tzeentch: 12 pts, tamaño 9-99, tipo regInf, peana 30x30 (unitCost y límites sondeados)
+leg_daemons	DDm-299	OK	app/js/rules.js:599	Horrores Rosados de Tzeentch: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-300	OK	app/js/rules.js:598	Horrores Rosados de Tzeentch: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-301	OK	app/js/rules.js:599	Horrores Rosados de Tzeentch: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-302	OK	app/js/rules.js:655	Horrores Rosados de Tzeentch: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-303	OK	app/js/rules.js:604	Horrores Rosados de Tzeentch: Orden cerrado (efecto en el gancho de reglas)
+leg_daemons	DDm-304	OK	app/js/rules.js:1631	Horrores Rosados de Tzeentch: scintSorcery (efecto en el gancho de reglas)
+leg_daemons	DDm-305	OK	app/js/rules.js:604	Horrores Rosados de Tzeentch: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-306	OK	app/js/rules.js:3005	Horrores Rosados de Tzeentch: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-307	OK	app/js/data.js:2008	Nurglings: perfil M4 HA2 HP0 F2 R3 H7 I2 A1 Ld5, salvación 7+ (comparado con la tabla del libro)
+leg_daemons	DDm-308	OK	app/js/data.js:2008	Nurglings: 45 pts, tamaño 3-99, tipo swarm, peana 40x40 (unitCost y límites sondeados)
+leg_daemons	DDm-309	OK	app/js/rules.js:599	Nurglings: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-310	OK	app/js/rules.js:598	Nurglings: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-311	OK	app/js/rules.js:599	Nurglings: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-312	OK	app/js/rules.js:655	Nurglings: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-313	OK	app/js/rules.js:318	Nurglings: Ataques envenenados (efecto en el gancho de reglas)
+leg_daemons	DDm-314	OK	app/js/rules.js:6	Nurglings: skirmish (efecto en el gancho de reglas)
+leg_daemons	DDm-315	OK	app/js/rules.js:1492	Nurglings: loner (efecto en el gancho de reglas)
+leg_daemons	DDm-316	OK	app/js/rules.js:6736	Nurglings: randomAtk (efecto en el gancho de reglas)
+leg_daemons	DDm-317	OK	app/js/rules.js:2233	Nurglings: Regeneración (efecto en el gancho de reglas)
+leg_daemons	DDm-318	OK	app/js/rules.js:604	Nurglings: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-319	OK	app/js/rules.js:3005	Nurglings: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-320	OK	app/js/data.js:2010	Horrores Azules: perfil M4 HA2 HP3 F3 R3 H1 I3 A1 Ld7, salvación 7+ (comparado con la tabla del libro)
+leg_daemons	DDm-321	OK	app/js/data.js:2010	Horrores Azules: 9 pts, tamaño 9-99, tipo regInf, peana 25x25 (unitCost y límites sondeados)
+leg_daemons	DDm-322	OK	app/js/rules.js:599	Horrores Azules: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-323	OK	app/js/rules.js:598	Horrores Azules: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-324	OK	app/js/rules.js:599	Horrores Azules: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-325	OK	app/js/rules.js:655	Horrores Azules: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-326	OK	app/js/rules.js:599	Horrores Azules: mtCover (efecto en el gancho de reglas)
+leg_daemons	DDm-327	OK	app/js/rules.js:604	Horrores Azules: openOrder (efecto en el gancho de reglas)
+leg_daemons	DDm-328	OK	app/js/rules.js:604	Horrores Azules: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-329	OK	app/js/rules.js:3005	Horrores Azules: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-330	OK	app/js/data.js:2013	Sabuesos de Carne de Khorne: perfil M8 HA5 HP0 F4 R4 H2 I4 A2 Ld7, salvación 6+ (comparado con la tabla del libro)
+leg_daemons	DDm-331	OK	app/js/data.js:2013	Sabuesos de Carne de Khorne: 32 pts, tamaño 5-99, tipo heavyCav, peana 30x60 (unitCost y límites sondeados)
+leg_daemons	DDm-332	OK	app/js/rules.js:599	Sabuesos de Carne de Khorne: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-333	OK	app/js/rules.js:598	Sabuesos de Carne de Khorne: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-334	OK	app/js/rules.js:599	Sabuesos de Carne de Khorne: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-335	OK	app/js/rules.js:655	Sabuesos de Carne de Khorne: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-336	OK	app/js/rules.js:604	Sabuesos de Carne de Khorne: Orden cerrado (efecto en el gancho de reglas)
+leg_daemons	DDm-337	OK	app/js/rules.js:409	Sabuesos de Carne de Khorne: Contracarga (efecto en el gancho de reglas)
+leg_daemons	DDm-338	OK	app/js/rules.js:389	Sabuesos de Carne de Khorne: Impetuoso (efecto en el gancho de reglas)
+leg_daemons	DDm-339	OK	app/js/rules.js:593	Sabuesos de Carne de Khorne: Resistencia mágica (-2) (efecto en el gancho de reglas)
+leg_daemons	DDm-340	OK	app/js/rules.js:604	Sabuesos de Carne de Khorne: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-341	OK	app/js/rules.js:3005	Sabuesos de Carne de Khorne: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-342	OK	app/js/data.js:2013	Sabuesos de Carne de Khorne: opción «Emboscadores (0-1 por 1.000 pts)» 3 pts
+leg_daemons	DDm-343	OK	app/js/data.js:2013	Sabuesos de Carne de Khorne: opción «Vanguardia (0-1 por 1.000 pts)» 2 pts
+leg_daemons	DDm-344	OK	app/js/data.js:2016	Machacasangre de Khorne: perfil M7 HA5 HP3 F4 R4 H3 I4 A3 Ld7, salvación 4+ (comparado con la tabla del libro)
+leg_daemons	DDm-345	OK	app/js/data.js:2016	Machacasangre de Khorne: 65 pts, tamaño 3-99, tipo monCav, peana 50x75 (unitCost y límites sondeados)
+leg_daemons	DDm-346	OK	app/js/rules.js:599	Machacasangre de Khorne: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-347	OK	app/js/rules.js:598	Machacasangre de Khorne: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-348	OK	app/js/rules.js:599	Machacasangre de Khorne: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-349	OK	app/js/rules.js:655	Machacasangre de Khorne: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-350	OK	app/js/rules.js:604	Machacasangre de Khorne: Orden cerrado (efecto en el gancho de reglas)
+leg_daemons	DDm-351	OK	app/js/rules.js:389	Machacasangre de Khorne: Impetuoso (efecto en el gancho de reglas)
+leg_daemons	DDm-352	OK	app/js/rules.js:8243	Machacasangre de Khorne: Impacto (efecto en el gancho de reglas)
+leg_daemons	DDm-353	OK	app/js/rules.js:593	Machacasangre de Khorne: Resistencia mágica (-1) (efecto en el gancho de reglas)
+leg_daemons	DDm-354	OK	app/js/rules.js:409	Machacasangre de Khorne: Zancada rápida (efecto en el gancho de reglas)
+leg_daemons	DDm-355	OK	app/js/rules.js:604	Machacasangre de Khorne: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-356	OK	app/js/rules.js:604	Machacasangre de Khorne: Hoja infernal / Hendedura (efecto en el gancho de reglas)
+leg_daemons	DDm-357	OK	app/js/rules.js:3005	Machacasangre de Khorne: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-358	DEFECTO	app/js/data.js:2016	Machacasangre de Khorne: Hoja infernal (Hellblades) ausente en el jinete: corregido v892 (ap1 + hendedura)
+leg_daemons	DDm-359	OK	app/js/data.js:2019	Zánganos de la Plaga de Nurgle: perfil M9 HA3 HP3 F4 R5 H3 I2 A4 Ld7, salvación 7+ (comparado con la tabla del libro)
+leg_daemons	DDm-360	OK	app/js/data.js:2019	Zánganos de la Plaga de Nurgle: 63 pts, tamaño 3-99, tipo monCav, peana 50x75 (unitCost y límites sondeados)
+leg_daemons	DDm-361	OK	app/js/rules.js:599	Zánganos de la Plaga de Nurgle: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-362	OK	app/js/rules.js:598	Zánganos de la Plaga de Nurgle: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-363	OK	app/js/rules.js:599	Zánganos de la Plaga de Nurgle: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-364	OK	app/js/rules.js:655	Zánganos de la Plaga de Nurgle: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-365	OK	app/js/rules.js:409	Zánganos de la Plaga de Nurgle: Volar (efecto en el gancho de reglas)
+leg_daemons	DDm-366	OK	app/js/rules.js:318	Zánganos de la Plaga de Nurgle: Ataques envenenados (efecto en el gancho de reglas)
+leg_daemons	DDm-367	OK	app/js/rules.js:409	Zánganos de la Plaga de Nurgle: Zancada rápida (efecto en el gancho de reglas)
+leg_daemons	DDm-368	OK	app/js/rules.js:6	Zánganos de la Plaga de Nurgle: skirmish (efecto en el gancho de reglas)
+leg_daemons	DDm-369	OK	app/js/rules.js:604	Zánganos de la Plaga de Nurgle: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-370	OK	app/js/rules.js:3005	Zánganos de la Plaga de Nurgle: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-371	OK	app/js/data.js:2019	Zánganos de la Plaga de Nurgle: opción «Probóscide de plaga (+1 Iniciativa solo de la Mosca; leg_daemons.txt:4» 2 pts
+leg_daemons	DDm-372	OK	app/js/data.js:2019	Zánganos de la Plaga de Nurgle: opción «Aguijón venenoso» 2 pts
+leg_daemons	DDm-373	DEFECTO	app/js/data.js:2019	Zánganos de la Plaga de Nurgle: Probóscide modificaba la I del jinete en vez de la del Mosca de la Podredumbre: corregido v892 (dMountI)
+leg_daemons	DDm-374	OK	app/js/data.js:2022	Buscadores de Slaanesh: perfil M9 HA4 HP3 F3 R3 H1 I5 A2 Ld7, salvación 7+ (comparado con la tabla del libro)
+leg_daemons	DDm-375	OK	app/js/data.js:2022	Buscadores de Slaanesh: 21 pts, tamaño 5-99, tipo lightCav, peana 30x60 (unitCost y límites sondeados)
+leg_daemons	DDm-376	OK	app/js/rules.js:599	Buscadores de Slaanesh: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-377	OK	app/js/rules.js:598	Buscadores de Slaanesh: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-378	OK	app/js/rules.js:599	Buscadores de Slaanesh: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-379	OK	app/js/rules.js:655	Buscadores de Slaanesh: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-380	OK	app/js/rules.js:2572	Buscadores de Slaanesh: Caballería rápida (efecto en el gancho de reglas)
+leg_daemons	DDm-381	OK	app/js/rules.js:409	Buscadores de Slaanesh: Contracarga (efecto en el gancho de reglas)
+leg_daemons	DDm-382	OK	app/js/rules.js:409	Buscadores de Slaanesh: Zancada rápida (efecto en el gancho de reglas)
+leg_daemons	DDm-383	OK	app/js/rules.js:604	Buscadores de Slaanesh: openOrder (efecto en el gancho de reglas)
+leg_daemons	DDm-384	OK	app/js/rules.js:6	Buscadores de Slaanesh: skirmish (efecto en el gancho de reglas)
+leg_daemons	DDm-385	OK	app/js/rules.js:318	Buscadores de Slaanesh: Ataques envenenados (efecto en el gancho de reglas)
+leg_daemons	DDm-386	OK	app/js/rules.js:604	Buscadores de Slaanesh: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-387	OK	app/js/rules.js:3005	Buscadores de Slaanesh: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-388	OK	app/js/data.js:2025	Chillones de Tzeentch: perfil M9 HA3 HP0 F4 R4 H2 I4 A2 Ld7, salvación 7+ (comparado con la tabla del libro)
+leg_daemons	DDm-389	OK	app/js/data.js:2025	Chillones de Tzeentch: 44 pts, tamaño 3-99, tipo warBeasts, peana 40x60 (unitCost y límites sondeados)
+leg_daemons	DDm-390	OK	app/js/rules.js:599	Chillones de Tzeentch: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-391	OK	app/js/rules.js:598	Chillones de Tzeentch: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-392	OK	app/js/rules.js:599	Chillones de Tzeentch: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-393	OK	app/js/rules.js:655	Chillones de Tzeentch: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-394	OK	app/js/rules.js:409	Chillones de Tzeentch: Volar (efecto en el gancho de reglas)
+leg_daemons	DDm-395	OK	app/js/rules.js:6	Chillones de Tzeentch: skirmish (efecto en el gancho de reglas)
+leg_daemons	DDm-396	OK	app/js/rules.js:409	Chillones de Tzeentch: Zancada rápida (efecto en el gancho de reglas)
+leg_daemons	DDm-397	OK	app/js/rules.js:1492	Chillones de Tzeentch: loner (efecto en el gancho de reglas)
+leg_daemons	DDm-398	OK	app/js/rules.js:4662	Chillones de Tzeentch: Ataque de tajo (efecto en el gancho de reglas)
+leg_daemons	DDm-399	OK	app/js/rules.js:604	Chillones de Tzeentch: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-400	OK	app/js/rules.js:3005	Chillones de Tzeentch: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-401	OK	app/js/data.js:2028	Lanzallamas de Tzeentch: perfil M6 HA2 HP4 F4 R4 H2 I4 A2 Ld7, salvación 7+ (comparado con la tabla del libro)
+leg_daemons	DDm-402	OK	app/js/data.js:2028	Lanzallamas de Tzeentch: 40 pts, tamaño 3-6, tipo regInf, peana 30x30 (unitCost y límites sondeados)
+leg_daemons	DDm-403	OK	app/js/rules.js:599	Lanzallamas de Tzeentch: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-404	OK	app/js/rules.js:598	Lanzallamas de Tzeentch: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-405	OK	app/js/rules.js:599	Lanzallamas de Tzeentch: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-406	OK	app/js/rules.js:655	Lanzallamas de Tzeentch: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-407	OK	app/js/rules.js:6	Lanzallamas de Tzeentch: skirmish (efecto en el gancho de reglas)
+leg_daemons	DDm-408	OK	app/js/rules.js:3151	Lanzallamas de Tzeentch: flaming (efecto en el gancho de reglas)
+leg_daemons	DDm-409	OK	app/js/rules.js:599	Lanzallamas de Tzeentch: mtCover (efecto en el gancho de reglas)
+leg_daemons	DDm-410	OK	app/js/rules.js:604	Lanzallamas de Tzeentch: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-411	OK	app/js/rules.js:3005	Lanzallamas de Tzeentch: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-412	OK	app/js/data.js:2028	Lanzallamas de Tzeentch: opción «Lanzallamas Exaltado (campeón mejorado; Mago nivel 1, Favor infernal (» 40 pts
+leg_daemons	DDm-413	OK	app/js/data.js:2028	Lanzallamas de Tzeentch: opción «Lanzallamas Exaltado nivel 2» 70 pts
+leg_daemons	DDm-414	OK	app/js/data.js:2028	Lanzallamas de Tzeentch: opción «Lanzallamas Exaltado nivel 3» 100 pts
+leg_daemons	DDm-415	DEFECTO	app/js/data.js:2028	Lanzallamas de Tzeentch: Lanzallamas Exaltado: sin Dones, sin HP5 de campeón ni sin A extra: corregido v892 (CHAMP_IB 50)
+leg_daemons	DDm-416	PARCIAL	app/js/data.js:2028	Lanzallamas de Tzeentch: Campeón con H3 (unit.models=ceil(H/W)): no modelado como modelo aparte
+leg_daemons	DDm-417	OK	app/js/data.js:2031	Furias: perfil M8 HA3 HP0 F4 R3 H1 I4 A1 Ld5, salvación 7+ (comparado con la tabla del libro)
+leg_daemons	DDm-418	OK	app/js/data.js:2031	Furias: 12 pts, tamaño 5-99, tipo regInf, peana 30x30 (unitCost y límites sondeados)
+leg_daemons	DDm-419	OK	app/js/rules.js:598	Furias: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-420	OK	app/js/rules.js:599	Furias: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-421	OK	app/js/rules.js:655	Furias: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-422	OK	app/js/rules.js:599	Furias: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-423	OK	app/js/rules.js:409	Furias: Volar (efecto en el gancho de reglas)
+leg_daemons	DDm-424	OK	app/js/rules.js:599	Furias: Carga furiosa (efecto en el gancho de reglas)
+leg_daemons	DDm-425	OK	app/js/rules.js:6	Furias: skirmish (efecto en el gancho de reglas)
+leg_daemons	DDm-426	OK	app/js/rules.js:409	Furias: Zancada rápida (efecto en el gancho de reglas)
+leg_daemons	DDm-427	OK	app/js/rules.js:2572	Furias: vanguard (efecto en el gancho de reglas)
+leg_daemons	DDm-428	OK	app/js/rules.js:604	Furias: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-429	OK	app/js/rules.js:3005	Furias: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-430	OK	app/js/data.js:2031	Furias: opción «Daemons de Khorne» 2 pts
+leg_daemons	DDm-431	OK	app/js/data.js:2031	Furias: opción «Daemons de Nurgle» 2 pts
+leg_daemons	DDm-432	OK	app/js/data.js:2031	Furias: opción «Daemons de Slaanesh» 2 pts
+leg_daemons	DDm-433	OK	app/js/data.js:2031	Furias: opción «Daemons de Tzeentch» 2 pts
+leg_daemons	DDm-434	OK	app/js/data.js:2034	Bestia de Nurgle: perfil M5 HA3 HP0 F4 R5 H4 I2 A1 Ld7, salvación 7+ (comparado con la tabla del libro)
+leg_daemons	DDm-435	OK	app/js/data.js:2034	Bestia de Nurgle: 62 pts, tamaño 2-99, tipo monInf, peana 50x75 (unitCost y límites sondeados)
+leg_daemons	DDm-436	OK	app/js/rules.js:599	Bestia de Nurgle: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-437	OK	app/js/rules.js:598	Bestia de Nurgle: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-438	OK	app/js/rules.js:599	Bestia de Nurgle: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-439	OK	app/js/rules.js:655	Bestia de Nurgle: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-440	OK	app/js/rules.js:681	Bestia de Nurgle: Indomable (1) (efecto en el gancho de reglas)
+leg_daemons	DDm-441	OK	app/js/rules.js:318	Bestia de Nurgle: Ataques envenenados (efecto en el gancho de reglas)
+leg_daemons	DDm-442	OK	app/js/rules.js:2233	Bestia de Nurgle: Regeneración (efecto en el gancho de reglas)
+leg_daemons	DDm-443	OK	app/js/rules.js:389	Bestia de Nurgle: Impetuoso (efecto en el gancho de reglas)
+leg_daemons	DDm-444	OK	app/js/rules.js:1492	Bestia de Nurgle: loner (efecto en el gancho de reglas)
+leg_daemons	DDm-445	OK	app/js/rules.js:8107	Bestia de Nurgle: slimeTrail (efecto en el gancho de reglas)
+leg_daemons	DDm-446	OK	app/js/rules.js:6991	Bestia de Nurgle: attentionSeeker (efecto en el gancho de reglas)
+leg_daemons	DDm-447	OK	app/js/rules.js:604	Bestia de Nurgle: Orden cerrado (efecto en el gancho de reglas)
+leg_daemons	DDm-448	OK	app/js/rules.js:6736	Bestia de Nurgle: randomAtk (efecto en el gancho de reglas)
+leg_daemons	DDm-449	OK	app/js/rules.js:604	Bestia de Nurgle: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-450	OK	app/js/rules.js:3005	Bestia de Nurgle: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-451	OK	app/js/data.js:2037	Engendros de Slaanesh: perfil M8 HA4 HP0 F4 R4 H3 I6 A3 Ld7, salvación 7+ (comparado con la tabla del libro)
+leg_daemons	DDm-452	OK	app/js/data.js:2037	Engendros de Slaanesh: 66 pts, tamaño 3-99, tipo monCav, peana 50x75 (unitCost y límites sondeados)
+leg_daemons	DDm-453	OK	app/js/rules.js:599	Engendros de Slaanesh: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-454	OK	app/js/rules.js:598	Engendros de Slaanesh: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-455	OK	app/js/rules.js:599	Engendros de Slaanesh: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-456	OK	app/js/rules.js:655	Engendros de Slaanesh: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-457	OK	app/js/rules.js:604	Engendros de Slaanesh: Orden cerrado (efecto en el gancho de reglas)
+leg_daemons	DDm-458	OK	app/js/rules.js:409	Engendros de Slaanesh: Zancada rápida (efecto en el gancho de reglas)
+leg_daemons	DDm-459	OK	app/js/rules.js:6655	Engendros de Slaanesh: soporific (efecto en el gancho de reglas)
+leg_daemons	DDm-460	OK	app/js/rules.js:604	Engendros de Slaanesh: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-461	OK	app/js/rules.js:3005	Engendros de Slaanesh: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-462	DEFECTO	app/js/data.js:2037	Engendros de Slaanesh: Ataques/cola venenosa de los Engendros: A+extra, ap1 y cola veneno (sf): corregido v892
+leg_daemons	DDm-463	OK	app/js/data.js:2040	Cañón de Calaveras de Khorne: perfil M7 HA5 HP3 F5 R5 H4 I2 A5 Ld7, salvación 4+ (comparado con la tabla del libro)
+leg_daemons	DDm-464	OK	app/js/data.js:2040	Cañón de Calaveras de Khorne: 185 pts, tamaño 1-1, tipo war, peana 50x100 (unitCost y límites sondeados)
+leg_daemons	DDm-465	OK	app/js/rules.js:7761	Cañón de Calaveras de Khorne: brazenWheels (efecto en el gancho de reglas)
+leg_daemons	DDm-466	OK	app/js/rules.js:604	Cañón de Calaveras de Khorne: Orden cerrado (efecto en el gancho de reglas)
+leg_daemons	DDm-467	OK	app/js/rules.js:599	Cañón de Calaveras de Khorne: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-468	OK	app/js/rules.js:598	Cañón de Calaveras de Khorne: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-469	OK	app/js/rules.js:599	Cañón de Calaveras de Khorne: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-470	OK	app/js/rules.js:655	Cañón de Calaveras de Khorne: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-471	OK	app/js/rules.js:604	Cañón de Calaveras de Khorne: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-472	OK	app/js/rules.js:8243	Cañón de Calaveras de Khorne: Impacto (efecto en el gancho de reglas)
+leg_daemons	DDm-473	OK	app/js/rules.js:7756	Cañón de Calaveras de Khorne: Pisotón (efecto en el gancho de reglas)
+leg_daemons	DDm-474	OK	app/js/rules.js:5641	Cañón de Calaveras de Khorne: Primera carga (efecto en el gancho de reglas)
+leg_daemons	DDm-475	OK	app/js/rules.js:389	Cañón de Calaveras de Khorne: Impetuoso (efecto en el gancho de reglas)
+leg_daemons	DDm-476	OK	app/js/rules.js:604	Cañón de Calaveras de Khorne: Hoja infernal / Hendedura (efecto en el gancho de reglas)
+leg_daemons	DDm-477	OK	app/js/rules.js:3005	Cañón de Calaveras de Khorne: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-478	DEFECTO	app/js/data.js:2040	Cañón de Calaveras de Khorne: Hoja infernal en la tripulación del Cañón de Calaveras (no en las ruedas): corregido v892 con ncl en la ranura de ruedas
+leg_daemons	DDm-479	OK	app/js/data.js:2043	Hellflayer de Slaanesh: perfil M9 HA5 HP3 F3 R4 H4 I5 A6 Ld7, salvación 5+ (comparado con la tabla del libro)
+leg_daemons	DDm-480	OK	app/js/data.js:2043	Hellflayer de Slaanesh: 145 pts, tamaño 1-1, tipo lightChar, peana 100x60 (unitCost y límites sondeados)
+leg_daemons	DDm-481	OK	app/js/rules.js:599	Hellflayer de Slaanesh: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-482	OK	app/js/rules.js:598	Hellflayer de Slaanesh: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-483	OK	app/js/rules.js:599	Hellflayer de Slaanesh: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-484	OK	app/js/rules.js:655	Hellflayer de Slaanesh: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-485	OK	app/js/rules.js:604	Hellflayer de Slaanesh: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-486	OK	app/js/rules.js:2890	Hellflayer de Slaanesh: Carro (efecto en el gancho de reglas)
+leg_daemons	DDm-487	OK	app/js/rules.js:8243	Hellflayer de Slaanesh: Impacto (efecto en el gancho de reglas)
+leg_daemons	DDm-488	OK	app/js/rules.js:604	Hellflayer de Slaanesh: Orden cerrado (efecto en el gancho de reglas)
+leg_daemons	DDm-489	OK	app/js/rules.js:409	Hellflayer de Slaanesh: Contracarga (efecto en el gancho de reglas)
+leg_daemons	DDm-490	OK	app/js/rules.js:5641	Hellflayer de Slaanesh: Primera carga (efecto en el gancho de reglas)
+leg_daemons	DDm-491	OK	app/js/rules.js:409	Hellflayer de Slaanesh: Zancada rápida (efecto en el gancho de reglas)
+leg_daemons	DDm-492	OK	app/js/rules.js:3005	Hellflayer de Slaanesh: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-493	OK	app/js/data.js:2046	Horrores de Azufre de Tzeentch: perfil M5 HA2 HP2 F2 R3 H6 I2 A4 Ld5, salvación 7+ (comparado con la tabla del libro)
+leg_daemons	DDm-494	OK	app/js/data.js:2046	Horrores de Azufre de Tzeentch: 38 pts, tamaño 2-99, tipo swarm, peana 40x40 (unitCost y límites sondeados)
+leg_daemons	DDm-495	OK	app/js/rules.js:599	Horrores de Azufre de Tzeentch: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-496	OK	app/js/rules.js:598	Horrores de Azufre de Tzeentch: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-497	OK	app/js/rules.js:599	Horrores de Azufre de Tzeentch: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-498	OK	app/js/rules.js:655	Horrores de Azufre de Tzeentch: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-499	OK	app/js/rules.js:3151	Horrores de Azufre de Tzeentch: flaming (efecto en el gancho de reglas)
+leg_daemons	DDm-500	OK	app/js/rules.js:6	Horrores de Azufre de Tzeentch: skirmish (efecto en el gancho de reglas)
+leg_daemons	DDm-501	OK	app/js/rules.js:1492	Horrores de Azufre de Tzeentch: loner (efecto en el gancho de reglas)
+leg_daemons	DDm-502	OK	app/js/rules.js:604	Horrores de Azufre de Tzeentch: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-503	OK	app/js/rules.js:3005	Horrores de Azufre de Tzeentch: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-504	OK	app/js/data.js:2049	Carro de Buscadores de Slaanesh: perfil M9 HA4 HP0 F3 R4 H4 I5 A4 Ld7, salvación 5+ (comparado con la tabla del libro)
+leg_daemons	DDm-505	OK	app/js/data.js:2049	Carro de Buscadores de Slaanesh: 100 pts, tamaño 1-3, tipo lightChar, peana 50x100 (unitCost y límites sondeados)
+leg_daemons	DDm-506	OK	app/js/rules.js:2890	Carro de Buscadores de Slaanesh: Carro (efecto en el gancho de reglas)
+leg_daemons	DDm-507	OK	app/js/rules.js:409	Carro de Buscadores de Slaanesh: Contracarga (efecto en el gancho de reglas)
+leg_daemons	DDm-508	OK	app/js/rules.js:599	Carro de Buscadores de Slaanesh: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-509	OK	app/js/rules.js:5641	Carro de Buscadores de Slaanesh: Primera carga (efecto en el gancho de reglas)
+leg_daemons	DDm-510	OK	app/js/rules.js:598	Carro de Buscadores de Slaanesh: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-511	OK	app/js/rules.js:8243	Carro de Buscadores de Slaanesh: Impacto (efecto en el gancho de reglas)
+leg_daemons	DDm-512	OK	app/js/rules.js:604	Carro de Buscadores de Slaanesh: openOrder (efecto en el gancho de reglas)
+leg_daemons	DDm-513	OK	app/js/rules.js:409	Carro de Buscadores de Slaanesh: Zancada rápida (efecto en el gancho de reglas)
+leg_daemons	DDm-514	OK	app/js/rules.js:599	Carro de Buscadores de Slaanesh: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-515	OK	app/js/rules.js:655	Carro de Buscadores de Slaanesh: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-516	OK	app/js/rules.js:604	Carro de Buscadores de Slaanesh: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-517	OK	app/js/rules.js:3005	Carro de Buscadores de Slaanesh: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-518	OK	app/js/data.js:2052	Moledor de Almas: perfil M8 HA3 HP3 F6 R6 H6 I3 A4 Ld7, salvación 5+ (comparado con la tabla del libro)
+leg_daemons	DDm-519	OK	app/js/data.js:2052	Moledor de Almas: 255 pts, tamaño 1-1, tipo behemoth, peana 150x100 (unitCost y límites sondeados)
+leg_daemons	DDm-520	OK	app/js/rules.js:599	Moledor de Almas: Miedo (efecto en el gancho de reglas)
+leg_daemons	DDm-521	OK	app/js/rules.js:598	Moledor de Almas: Inmune a la psicología (efecto en el gancho de reglas)
+leg_daemons	DDm-522	OK	app/js/rules.js:599	Moledor de Almas: Inquebrantable (efecto en el gancho de reglas)
+leg_daemons	DDm-523	OK	app/js/rules.js:655	Moledor de Almas: Inestabilidad (efecto en el gancho de reglas)
+leg_daemons	DDm-524	OK	app/js/rules.js:6825	Moledor de Almas: killingBlow (efecto en el gancho de reglas)
+leg_daemons	DDm-525	OK	app/js/rules.js:597	Moledor de Almas: Objetivo grande (efecto en el gancho de reglas)
+leg_daemons	DDm-526	OK	app/js/rules.js:7756	Moledor de Almas: Pisotón (efecto en el gancho de reglas)
+leg_daemons	DDm-527	OK	app/js/rules.js:599	Moledor de Almas: Terror (efecto en el gancho de reglas)
+leg_daemons	DDm-528	OK	app/js/rules.js:604	Moledor de Almas: Orden cerrado (efecto en el gancho de reglas)
+leg_daemons	DDm-529	OK	app/js/rules.js:599	Moledor de Almas: Carga furiosa (efecto en el gancho de reglas)
+leg_daemons	DDm-530	OK	app/js/rules.js:3146	Moledor de Almas: reserveMove (efecto en el gancho de reglas)
+leg_daemons	DDm-531	OK	app/js/rules.js:604	Moledor de Almas: Ataques mágicos (efecto en el gancho de reglas)
+leg_daemons	DDm-532	OK	app/js/rules.js:3005	Moledor de Almas: Engendro del Warp (efecto en el gancho de reglas)
+leg_daemons	DDm-533	OK	app/js/data.js:2052	Moledor de Almas: opción «Torrente maligno (12", F5 FP −1, columna de fuego)» 25 pts
+leg_daemons	DDm-534	OK	app/js/data.js:2052	Moledor de Almas: opción «Mirada de disformidad (48", F6 FP −3, Heridas múltiples (2), Through &» 30 pts
+leg_daemons	DDm-535	OK	app/js/data.js:2052	Moledor de Almas: opción «Daemons de Khorne» 10 pts
+leg_daemons	DDm-536	OK	app/js/data.js:2052	Moledor de Almas: opción «Daemons de Nurgle» 10 pts
+leg_daemons	DDm-537	OK	app/js/data.js:2052	Moledor de Almas: opción «Daemons de Slaanesh» 10 pts
+leg_daemons	DDm-538	OK	app/js/data.js:2052	Moledor de Almas: opción «Daemons de Tzeentch» 10 pts
+leg_daemons	DDm-539	NA	app/js/data.js:1	Heraldo de Khorne en Trono de Sangre: variante generada por mkVariant (perfil heredado de la base)
+leg_daemons	DDm-540	NA	app/js/data.js:1	Heraldo de Slaanesh en Carro Buscador: variante generada por mkVariant (perfil heredado de la base)
+leg_daemons	DDm-541	NA	app/js/data.js:1	Heraldo de Slaanesh en Carro Buscador Exaltado: variante generada por mkVariant (perfil heredado de la base)
+leg_daemons	DDm-542	NA	app/js/data.js:1	Carro Ardiente de Tzeentch: variante generada por mkVariant (perfil heredado de la base)
+leg_daemons	DDm-543	OK	app/js/data.js:2975	Hoja Etérea (55 pts, cat w): Sin salvación de armadura contra sus heridas.
+leg_daemons	DDm-544	OK	app/js/data.js:2976	Estandarte de la Victoria Impía (60 pts, cat s, estandarte): Resolución de combate: +D3 puntos adicionales.
+leg_daemons	DDm-545	OK	app/js/data.js:2977	Tótem de la Guerra Eterna (45 pts, cat s, estandarte): Solo Foco Demoníaco: las unidades demoníacas amigas en su alcance de mando reducen D3 heridas adicionales por Inestabilidad.
+leg_daemons	DDm-546	OK	app/js/data.js:2978	Estandarte de Gloria Caótica (30 pts, cat s, estandarte): Solo Foco Demoníaco: +1 Ld (máx. 10) a Demonios amigos en su alcance de mando.
+leg_daemons	DDm-547	OK	app/js/data.js:2979	Muchos Brazos* (55 pts, cat e): +1 Ataque.
+leg_daemons	DDm-548	OK	app/js/data.js:2980	Horror Alado (45 pts, cat e): Solo Heraldos de infantería regular: Volar (8) y Zancada veloz.
+leg_daemons	DDm-549	OK	app/js/data.js:2981	Túnicas Demoníacas (35 pts, cat a): No puede ser herido con un 2 natural para herir.
+leg_daemons	DDm-550	OK	app/js/data.js:2982	Devorador de Hechizos (50 pts, cat x): Solo Khorne: puede intentar disipar como Mago de nivel 2.
+leg_daemons	DDm-551	OK	app/js/data.js:2983	Armadura de Khorne (40 pts, cat a): Armadura pesada y salvación especial 5+.
+leg_daemons	DDm-552	OK	app/js/data.js:2984	Hacha de Khorne* (35 pts, cat w): F+1, FP −1, Golpe letal, mágica, dos manos.
+leg_daemons	DDm-553	OK	app/js/data.js:2985	Poder de Khorne (25 pts, cat e): +1 Fuerza.
+leg_daemons	DDm-554	OK	app/js/data.js:2986	Collar de Khorne* (25 pts, cat t): Mejora en 1 su Resistencia a la magia.
+leg_daemons	DDm-555	OK	app/js/data.js:2987	Tótem de Calaveras (50 pts, cat s, estandarte): Solo Khorne: la unidad gana Carga furiosa.
+leg_daemons	DDm-556	OK	app/js/data.js:2988	Gran Estandarte de la Fragmentación (45 pts, cat s, estandarte): Solo Khorne: los Magos enemigos que lo ven sufren −1 a lanzar.
+leg_daemons	DDm-557	OK	app/js/data.js:2989	Icono de la Guerra Sin Fin (30 pts, cat s, estandarte): Solo Khorne: repite la tirada de carga.
+leg_daemons	DDm-558	OK	app/js/data.js:2990	Infestación de Nurglings (45 pts, cat e): Solo Gran Inmundo: D6 ataques adicionales (I2, HA 2, F2, sin FP) y al perder su última Herida coloca un enjambre de D3 Nurglings (0 PV).
+leg_daemons	DDm-559	OK	app/js/data.js:2991	Gaitero de Bilis (35 pts, cat e): Solo Heraldo de Nurgle de infantería: +1 M a unidades de Nurgle que empiecen su movimiento en su alcance de mando.
+leg_daemons	DDm-560	OK	app/js/data.js:2992	Escriba de Pústulas (30 pts, cat e): Solo Heraldo de Nurgle de infantería: las unidades de Nurgle en su alcance de mando repiten los 1 naturales para impactar.
+leg_daemons	DDm-561	OK	app/js/data.js:2993	Torrente de Contagio* (25 pts, cat e): Arma de aliento F3 FP −2, ataques mágicos (una vez por ronda).
+leg_daemons	DDm-562	OK	app/js/data.js:2994	Atavíos de Nurgle (30 pts, cat a): Armadura 4+ que no se puede mejorar.
+leg_daemons	DDm-563	OK	app/js/data.js:2995	Icono de Virulencia Eterna (50 pts, cat s, estandarte): Solo Nurgle: +1 resolución por herida no salvada de un ataque envenenado (máx. +3).
+leg_daemons	DDm-564	OK	app/js/data.js:2996	Estandarte de Decadencia Supurante (35 pts, cat s, estandarte): Solo Nurgle: repite 1 naturales para herir en combate.
+leg_daemons	DDm-565	OK	app/js/data.js:2997	Icono Podrido (10 pts, cat s, estandarte): Solo Nurgle: los enemigos no ganan bonus por su retaguardia.
+leg_daemons	DDm-566	OK	app/js/data.js:2998	Cautivadora Infernal (50 pts, cat e): Solo Heraldo de Slaanesh de infantería: +1 a lanzar de los Magos de Slaanesh amigos y −1 a los Magos enemigos en su alcance de mando.
+leg_daemons	DDm-567	OK	app/js/data.js:2999	Atractivo de Slaanesh (35 pts, cat e): Los enemigos deben pasar Ld para impactarle; si fallan solo con 6.
+leg_daemons	DDm-568	DEFECTO	app/js/data.js:3000	Canto de Sirena (30 pts, cat e, único): Solo Slaanesh, un solo uso: al inicio de Declarar cargas del rival, una unidad enemiga que pueda cargarle hace un chequeo de Ld; si falla debe declara — uso automático sin decisión: ahora popup de uso y de objetivo, anuncio del Ld (v892)
+leg_daemons	DDm-569	OK	app/js/data.js:3001	Almizcle Soporífero* (30 pts, cat e): Los enemigos trabados no pueden usar Ataca primero; los demás golpean último.
+leg_daemons	DDm-570	OK	app/js/data.js:3002	Mirada Cautivadora* (20 pts, cat e): Los enemigos trabados no pueden usar la Presencia inspiradora de su General.
+leg_daemons	DDm-571	OK	app/js/data.js:3003	Estandarte de Aquiescencia (55 pts, cat s, estandarte): Solo Slaanesh: una unidad enemiga trabada con el portador sufre −D3 HA e I (mín. 1).
+leg_daemons	DDm-572	OK	app/js/data.js:3004	Estandarte Arrebatador (35 pts, cat s, estandarte): Solo Slaanesh: los enemigos que cargan su frente hacen carga desordenada.
+leg_daemons	DDm-573	OK	app/js/data.js:3005	Estandarte de Sirena (25 pts, cat s, estandarte): Solo Slaanesh: para huir (o Disparar y huir) como reacción a su carga el enemigo debe pasar Ld; si falla debe aguantar.
+leg_daemons	DDm-574	OK	app/js/data.js:3006	Bastón del Cambio (65 pts, cat w): FP −1, flamígero, mágico. Cada herida no salvada: test de R o pierde todas sus Heridas.
+leg_daemons	DDm-575	OK	app/js/data.js:3007	Voluntad de Tzeentch (55 pts, cat e): Una vez por ronda repite un D6 (impactar, herir o salvación; el jugador elige cuál).
+leg_daemons	DDm-576	OK	app/js/data.js:3008	Vórtice de Poder (35 pts, cat x): Los Magos enemigos en su alcance de disipación sufren −1 a lanzar.
+leg_daemons	DDm-577	OK	app/js/data.js:3009	Corona Iridiscente* (30 pts, cat e): Los disparos contra él sufren −1 adicional para impactar.
+leg_daemons	DDm-578	OK	app/js/data.js:3010	Dos Cabezas (20 pts, cat x): Conoce un hechizo más.
+leg_daemons	DDm-579	OK	app/js/data.js:3011	Estandarte de la Discordia (60 pts, cat s, estandarte): Solo Tzeentch: Resistencia a la magia (−3) a la unidad; amigos a 6": (−1).
+leg_daemons	DDm-580	OK	app/js/data.js:3012	Estandarte del Cambio (45 pts, cat s, estandarte): Solo Tzeentch: al inicio de la Fase de Combate una unidad enemiga trabada con el portador sufre 3D6 impactos F2 sin FP.
+leg_daemons	DDm-581	DEFECTO	app/js/data.js:3013	Icono de Hechicería* (35 pts, cat s, estandarte): Solo Horrores Rosas: los hechizos ligados se lanzan con un Nivel de Poder igual al doble de su bonus de fila. — Icono de Hechicería restringido a Horrores Rosas (onlyT) y comprobado en armyIssues (v892)
+leg_daemons	DDm-582	OK	app/js/data.js:5698	Himno Cacofónico (Slaanesh, firma, CV 10, 12"): maleficio permanente que expira Encantamientos previos (txt Lore of Daemons)
+leg_daemons	DDm-583	OK	app/js/data.js:5699	Don de la Mutación (Tzeentch, firma, CV 8/12+, 12"): -D3 a HA/F/R a elección, efecto reforzado con 12+
+leg_daemons	DDm-584	OK	app/js/data.js:5700	Fuego Rosa (Tzeentch, CV 8, 18"): D3+3 impactos F3 flamígeros
+leg_daemons	DDm-585	DEFECTO	app/js/data.js:5701	Viento de Plaga (Nurgle, firma, CV 7, 12"): vórtice que no debe afectar a Gran Inmundo/Bestias/Zánganos de Nurgle; corregido v892 (filtro alignOf nurgle)
+leg_daemons	DDm-586	OK	app/js/data.js:5736	Saber de los Demonios: tabla de firmas por alineación y descarte de hechizo tirado (legacyLore)
+leg_darkelves	DEm-001	OK	app/js/data.js:4980	Composición Grand Army: Brujas Elfas pasan a Básica si hay Bruja Sanguinaria (txt:77-78)
+leg_darkelves	DEm-002	OK	app/js/data.js:4982	Composición: Hidra de Guerra / Kharibdyss pasan a Especial si el General es Maestro de Bestias Alto (txt:90-91)
+leg_darkelves	DEm-003	OK	app/js/data.js:5345	Composición: 0-1 Señor Oscuro o Suprema Hechicera por cada 1.000 pts (txt:65)
+leg_darkelves	DEm-004	OK	app/js/data.js:5347	Composición: 0-1 unidad de Brujos de Fuego Maldito por 1.000 pts (txt:67)
+leg_darkelves	DEm-005	OK	app/js/data.js:5348	Composición: 0-1 unidad de Caballeros Gélidos por 1.000 pts (txt:87)
+leg_darkelves	DEm-006	OK	app/js/data.js:5349	Composición: 0-1 Guardia Negra por Noble Oscuro (txt:85-86)
+leg_darkelves	DEm-007	OK	app/js/data.js:5350	Composición: 0-1 Caldero de Sangre por 1.000 pts, solo como montura de Bruja Sanguinaria (txt:69, 667-668)
+leg_darkelves	DEm-008	OK	app/js/data.js:5351	Composición: 0-2 Carros Azote o de Gélidos por 1.000 pts (txt:88-89)
+leg_darkelves	DEm-009	OK	app/js/data.js:5352	Composición: 0-2 Segadores por 1.000 pts (txt:68)
+leg_darkelves	DEm-010	OK	app/js/data.js:5346	Veteranos / estandarte mágico de Guerreros y Ballesteros: 0-1 unidad por 1.000 pts (txt:363-365)
+leg_darkelves	DEm-011	OK	app/js/data.js:4100	Sombras: Emboscadores / Corredores de carro / Veteranos, 0-1 unidad en el ejército (txt:471-474)
+leg_darkelves	DEm-012	OK	app/js/data.js:4110	Jinetes Oscuros: Disparar y huir / Exploradores 0-1 por 1.000 pts (txt:582-584)
+leg_darkelves	DEm-013	OK	app/js/data.js:4714	Aliados: Guerreros del Caos (Incómodos) hasta 25% (txt:74-79); mercenarios 20% (txt:70-72)
+leg_darkelves	DEm-014	OK	app/js/data.js:3280	Grupo de mando: Lordling/Corsario Jefe/Maestro de Torre/Maestro Draich/Sombra Sangrienta/Jefa/Caballero Terrible/Heraldo/Maestro de Brujos con objetos (CHAMP_IB 50/25/25/50/25)
+leg_darkelves	DEm-015	OK	app/js/data.js:2499	Costes de grupo de mando de los Elfos Oscuros (5/6/7 por unidad) comparados con las tablas del libro
+leg_darkelves	DEm-016	OK	app/js/rules.js:2453	Asesino nato (Murderous): repite 1 para herir solo con una arma de mano no mágica; cesa con dos armas u otra arma (txt:1054-1061)
+leg_darkelves	DEm-017	OK	app/js/rules.js:6666	Reflejos élficos: +1 Iniciativa (máx. 10) en la primera ronda de combate, no la montura (txt:1053-1055)
+leg_darkelves	DEm-018	OK	app/js/rules.js:7838	Odio eterno: el Odio contra Altos Elfos se aplica en cada ronda (txt:1057-1065)
+leg_darkelves	DEm-019	OK	app/js/rules.js:6789	Destreza marcial: ataques de apoyo a flanco y retaguardia (txt:1041-1047)
+leg_darkelves	DEm-020	OK	app/js/rules.js:2904	Capa de Dragón Marino: +1 al valor de armadura (máx. 2+) contra disparo no mágico (txt:1063-1069)
+leg_darkelves	DEm-021	OK	app/js/rules.js:6552	Bendición de Hekarti: una vez por partida repite un lanzamiento fallado, con popup (txt:1034-1039)
+leg_darkelves	DEm-022	OK	app/js/rules.js:1668	Aquelarre maldito: hechizo atado de Magia Oscura o Demonología elegido antes del despliegue, nivel 2/1/0 (txt:610-622)
+leg_darkelves	DEm-023	OK	app/js/rules.js:2926	Runas oscuras: salvación especial 5+ contra heridas no mágicas (txt:624-629)
+leg_darkelves	DEm-024	OK	app/js/rules.js:1751	Oculto (Asesino): se esconde en unidad de infantería con Fuerza de Unidad 10+ (excluye Arpías) y se revela en Inicio de turno o inicio de Combate (txt:248-261)
+leg_darkelves	DEm-025	OK	app/js/rules.js:10099	Aguijonear a la bestia: en la subfase de Mando un monstruo en alcance de mando (incluida su montura) gana +D3 Ataques (máx. 10) (txt:184-191)
+leg_darkelves	DEm-026	OK	app/js/rules.js:8941	Bestia obstinada (Mantícora): chequeo de Ld propio al inicio de turno; si falla, la montura gana Frenesí y el jinete no +1 A (txt:796-806)
+leg_darkelves	DEm-027	OK	app/js/rules.js:2354	Aullido abismal: -1 Ld a enemigos a 6" (mín. 2), no acumulativo (txt:890-896)
+leg_darkelves	DEm-028	OK	app/js/rules.js:2381	Don de Khaine: Grito de Guerra: enemigos -1 Ld en alcance de mando de Brujas con la regla (txt:219-221)
+leg_darkelves	DEm-029	OK	app/js/rules.js:602	Don de Khaine: Brebaje de Bruja: ni ella, ni su montura ni su unidad pierden Frenesí (txt:223-224)
+leg_darkelves	DEm-030	OK	app/js/data.js:1630	Don de Khaine: Runa de Khaine: Ataques adicionales (+D3) (txt:222)
+leg_darkelves	DEm-031	OK	app/js/rules.js:7907	Veneno prohibido: Loto Negro: -1 Ld permanente a personajes por herida no salvada (txt:270-272)
+leg_darkelves	DEm-032	OK	app/js/rules.js:6834	Veneno prohibido: Perdición del Hombre: 4+ para herir siempre tiene éxito (txt:274-275)
+leg_darkelves	DEm-033	OK	app/js/data.js:1633	Veneno prohibido: Veneno Oscuro: Golpe letal (txt:273)
+leg_darkelves	DEm-034	OK	app/js/rules.js:5621	Danza de la muerte: -1 al Rango máximo del objetivo hasta el final de la fase de Combate tras carga con éxito (txt:508-513)
+leg_darkelves	DEm-035	OK	app/js/rules.js:6905	Hidra: Ataques adicionales (+Heridas restantes) con las fauces; aliento ardiente F = Heridas restantes (txt:832-846)
+leg_darkelves	DEm-036	OK	app/js/rules.js:2656	Cuidadores de monstruos: los cuidadores pueden morir y su pérdida reduce los ataques (txt:833)
+leg_darkelves	DEm-037	OK	app/js/rules.js:10083	Bendiciones del Caldero: hechizo atado nivel 2 que da Carga furiosa / Golpe de Khaine (Hendedura) / salvación especial 5+ a Brujas y Hermanas en alcance (txt:648-664)
+leg_darkelves	DEm-038	PARCIAL	app/js/rules.js:8312	Mirada pétrea: la tirada ya se avisa con el popup+OK de dados de la resolución de combate; el chequeo se limita a 3 modelos en contacto (no se modela el contacto real peana con peana) (txt:735-746)
+leg_darkelves	DEm-039	OK	app/js/rules.js:3237	Disciplinados (Guardia Negra +1, Verdugos +2) (txt:413, 442)
+leg_darkelves	DEm-040	OK	app/js/rules.js:5406	Disparar y huir / Exploradores / Corredores de carro de las opciones de Sombras y Jinetes (txt:472-474, 583-584)
+leg_darkelves	DEm-041	OK	app/js/data.js:5710	Saber de Naggaroth: Horror Negro (vórtice, CV 9, 18") (txt:1075-1095)
+leg_darkelves	DEm-042	OK	app/js/data.js:5711	Saber de Naggaroth: Palabra Maldita (maleficio, CV 9, 12", -1 HA o HP a elección, sustituye maleficio previo) (txt:1079-1092)
+leg_darkelves	DEm-043	OK	app/js/data.js:5739	Saber de Naggaroth: el mago descarta un hechizo tirado y elige la firma de su Saber o un hechizo de Naggaroth (txt:1075-1077)
+leg_darkelves	DEm-044	OK	app/js/data.js:3280	Objetos mágicos: límites de puntos por personaje (Señor 100, Noble 50, Hechicera 50/Suprema 100, Maestro de Bestias 75, Bruja 75, Asesino 50)
+leg_darkelves	DEm-045	OK	app/js/data.js:2484	Lista de unidades del ejército Elfos Oscuros: todas las del libro presentes (perfiles de Yelmo/Corcel/Pegaso/Dragón/Mantícora integrados)
+leg_darkelves	DEm-046	SIN_FUENTE	app/js/data.js:1600	Puntos y Ld de Señor Oscuro, Noble, Hechiceras, Bruja, Asesino y Maestro de Bestias: la columna de Ld/Puntos del texto fuente está cortada; no verificable contra el txt
+leg_darkelves	DEm-047	SIN_FUENTE	app/js/data.js:1660	Puntos de Corsarios, Guardia Negra, Caballeros Gélidos, Jinetes Oscuros y Mantícora: ausentes en el texto fuente
+leg_darkelves	DEm-048	OK	app/js/data.js:1600	Señor Oscuro: perfil M5 HA7 HP7 F4 R3 H3 I6 A4 Ld10, salvación 6+ (comparado con la tabla del libro)
+leg_darkelves	DEm-049	OK	app/js/data.js:1600	Señor Oscuro: 130 pts, tamaño 1-1, tipo char, peana 25x25 (unitCost y límites sondeados)
+leg_darkelves	DEm-050	OK	app/js/rules.js:7838	Señor Oscuro: Odio eterno (efecto en el gancho de reglas)
+leg_darkelves	DEm-051	OK	app/js/rules.js:6940	Señor Oscuro: Odio (Altos Elfos) (efecto en el gancho de reglas)
+leg_darkelves	DEm-052	OK	app/js/rules.js:2453	Señor Oscuro: Asesino nato (efecto en el gancho de reglas)
+leg_darkelves	DEm-053	OK	app/js/rules.js:6657	Señor Oscuro: Atacar primero (efecto en el gancho de reglas)
+leg_darkelves	DEm-054	OK	app/js/data.js:1600	Señor Oscuro: opción «Arma de mano adicional» 3 pts
+leg_darkelves	DEm-055	OK	app/js/data.js:1600	Señor Oscuro: opción «Arma a dos manos» 4 pts
+leg_darkelves	DEm-056	OK	app/js/data.js:1600	Señor Oscuro: opción «Alabarda» 3 pts
+leg_darkelves	DEm-057	OK	app/js/data.js:1600	Señor Oscuro: opción «Ballesta de repetición» 6 pts
+leg_darkelves	DEm-058	OK	app/js/data.js:1600	Señor Oscuro: opción «Arco de mano de repetición» 5 pts
+leg_darkelves	DEm-059	OK	app/js/data.js:1600	Señor Oscuro: opción «Pareja de arcos de mano de repetición» 10 pts
+leg_darkelves	DEm-060	OK	app/js/data.js:1600	Señor Oscuro: opción «Escudo» 2 pts
+leg_darkelves	DEm-061	OK	app/js/data.js:1600	Señor Oscuro: opción «Armadura pesada en vez de ligera» 3 pts
+leg_darkelves	DEm-062	OK	app/js/data.js:1600	Señor Oscuro: opción «Armadura completa en vez de ligera» 6 pts
+leg_darkelves	DEm-063	OK	app/js/data.js:1600	Señor Oscuro: opción «Capa de Dragón Marino» 4 pts
+leg_darkelves	DEm-064	OK	app/js/data.js:1603	Señor Oscuro en corcel oscuro: perfil M9 HA7 HP7 F4 R3 H3 I6 A5 Ld10, salvación 5+ (comparado con la tabla del libro)
+leg_darkelves	DEm-065	OK	app/js/data.js:1603	Señor Oscuro en corcel oscuro: 144 pts, tamaño 1-1, tipo char, peana 30x60 (unitCost y límites sondeados)
+leg_darkelves	DEm-066	OK	app/js/rules.js:7838	Señor Oscuro en corcel oscuro: Odio eterno (efecto en el gancho de reglas)
+leg_darkelves	DEm-067	OK	app/js/rules.js:6940	Señor Oscuro en corcel oscuro: Odio (Altos Elfos) (efecto en el gancho de reglas)
+leg_darkelves	DEm-068	OK	app/js/rules.js:2453	Señor Oscuro en corcel oscuro: Asesino nato (efecto en el gancho de reglas)
+leg_darkelves	DEm-069	OK	app/js/rules.js:6657	Señor Oscuro en corcel oscuro: Atacar primero (efecto en el gancho de reglas)
+leg_darkelves	DEm-070	OK	app/js/rules.js:2572	Señor Oscuro en corcel oscuro: Caballería rápida (efecto en el gancho de reglas)
+leg_darkelves	DEm-071	OK	app/js/rules.js:409	Señor Oscuro en corcel oscuro: Zancada rápida (efecto en el gancho de reglas)
+leg_darkelves	DEm-072	OK	app/js/data.js:1603	Señor Oscuro en corcel oscuro: opción «Arma de mano adicional» 3 pts
+leg_darkelves	DEm-073	OK	app/js/data.js:1603	Señor Oscuro en corcel oscuro: opción «Arma a dos manos» 4 pts
+leg_darkelves	DEm-074	OK	app/js/data.js:1603	Señor Oscuro en corcel oscuro: opción «Alabarda» 3 pts
+leg_darkelves	DEm-075	OK	app/js/data.js:1603	Señor Oscuro en corcel oscuro: opción «Lanza» 4 pts
+leg_darkelves	DEm-076	OK	app/js/data.js:1603	Señor Oscuro en corcel oscuro: opción «Ballesta de repetición» 6 pts
+leg_darkelves	DEm-077	OK	app/js/data.js:1603	Señor Oscuro en corcel oscuro: opción «Arco de mano de repetición» 5 pts
+leg_darkelves	DEm-078	OK	app/js/data.js:1603	Señor Oscuro en corcel oscuro: opción «Pareja de arcos de mano de repetición» 10 pts
+leg_darkelves	DEm-079	OK	app/js/data.js:1603	Señor Oscuro en corcel oscuro: opción «Escudo» 2 pts
+leg_darkelves	DEm-080	OK	app/js/data.js:1603	Señor Oscuro en corcel oscuro: opción «Armadura pesada en vez de ligera» 3 pts
+leg_darkelves	DEm-081	OK	app/js/data.js:1603	Señor Oscuro en corcel oscuro: opción «Armadura completa en vez de ligera» 6 pts
+leg_darkelves	DEm-082	OK	app/js/data.js:1603	Señor Oscuro en corcel oscuro: opción «Capa de Dragón Marino» 4 pts
+leg_darkelves	DEm-083	OK	app/js/data.js:1606	Señor Oscuro en Gélido: perfil M7 HA7 HP7 F4 R4 H3 I6 A6 Ld10, salvación 5+ (comparado con la tabla del libro)
+leg_darkelves	DEm-084	OK	app/js/data.js:1606	Señor Oscuro en Gélido: 148 pts, tamaño 1-1, tipo char, peana 30x60 (unitCost y límites sondeados)
+leg_darkelves	DEm-085	OK	app/js/rules.js:7838	Señor Oscuro en Gélido: Odio eterno (efecto en el gancho de reglas)
+leg_darkelves	DEm-086	OK	app/js/rules.js:6940	Señor Oscuro en Gélido: Odio (Altos Elfos) (efecto en el gancho de reglas)
+leg_darkelves	DEm-087	OK	app/js/rules.js:2453	Señor Oscuro en Gélido: Asesino nato (efecto en el gancho de reglas)
+leg_darkelves	DEm-088	OK	app/js/rules.js:6657	Señor Oscuro en Gélido: Atacar primero (efecto en el gancho de reglas)
+leg_darkelves	DEm-089	OK	app/js/rules.js:599	Señor Oscuro en Gélido: Miedo (efecto en el gancho de reglas)
+leg_darkelves	DEm-090	OK	app/js/rules.js:5641	Señor Oscuro en Gélido: Primera carga (efecto en el gancho de reglas)
+leg_darkelves	DEm-091	OK	app/js/rules.js:276	Señor Oscuro en Gélido: Estupidez (efecto en el gancho de reglas)
+leg_darkelves	DEm-092	OK	app/js/rules.js:409	Señor Oscuro en Gélido: Zancada rápida (efecto en el gancho de reglas)
+leg_darkelves	DEm-093	OK	app/js/data.js:1606	Señor Oscuro en Gélido: opción «Arma de mano adicional» 3 pts
+leg_darkelves	DEm-094	OK	app/js/data.js:1606	Señor Oscuro en Gélido: opción «Arma a dos manos» 4 pts
+leg_darkelves	DEm-095	OK	app/js/data.js:1606	Señor Oscuro en Gélido: opción «Alabarda» 3 pts
+leg_darkelves	DEm-096	OK	app/js/data.js:1606	Señor Oscuro en Gélido: opción «Lanza» 4 pts
+leg_darkelves	DEm-097	OK	app/js/data.js:1606	Señor Oscuro en Gélido: opción «Ballesta de repetición» 6 pts
+leg_darkelves	DEm-098	OK	app/js/data.js:1606	Señor Oscuro en Gélido: opción «Arco de mano de repetición» 5 pts
+leg_darkelves	DEm-099	OK	app/js/data.js:1606	Señor Oscuro en Gélido: opción «Pareja de arcos de mano de repetición» 10 pts
+leg_darkelves	DEm-100	OK	app/js/data.js:1606	Señor Oscuro en Gélido: opción «Escudo» 2 pts
+leg_darkelves	DEm-101	OK	app/js/data.js:1606	Señor Oscuro en Gélido: opción «Armadura pesada en vez de ligera» 3 pts
+leg_darkelves	DEm-102	OK	app/js/data.js:1606	Señor Oscuro en Gélido: opción «Armadura completa en vez de ligera» 6 pts
+leg_darkelves	DEm-103	OK	app/js/data.js:1606	Señor Oscuro en Gélido: opción «Capa de Dragón Marino» 4 pts
+leg_darkelves	DEm-104	OK	app/js/data.js:1609	Señor Oscuro en Dragón Negro: perfil M10 HA7 HP7 F4 R6 H9 I6 A10 Ld10, salvación 4+ (comparado con la tabla del libro)
+leg_darkelves	DEm-105	OK	app/js/data.js:1609	Señor Oscuro en Dragón Negro: 410 pts, tamaño 1-1, tipo behemoth, peana 60x100 (unitCost y límites sondeados)
+leg_darkelves	DEm-106	OK	app/js/rules.js:7838	Señor Oscuro en Dragón Negro: Odio eterno (efecto en el gancho de reglas)
+leg_darkelves	DEm-107	OK	app/js/rules.js:6940	Señor Oscuro en Dragón Negro: Odio (Altos Elfos) (efecto en el gancho de reglas)
+leg_darkelves	DEm-108	OK	app/js/rules.js:2453	Señor Oscuro en Dragón Negro: Asesino nato (efecto en el gancho de reglas)
+leg_darkelves	DEm-109	OK	app/js/rules.js:6657	Señor Oscuro en Dragón Negro: Atacar primero (efecto en el gancho de reglas)
+leg_darkelves	DEm-110	OK	app/js/rules.js:604	Señor Oscuro en Dragón Negro: Orden cerrado (efecto en el gancho de reglas)
+leg_darkelves	DEm-111	OK	app/js/rules.js:409	Señor Oscuro en Dragón Negro: Volar (efecto en el gancho de reglas)
+leg_darkelves	DEm-112	OK	app/js/rules.js:597	Señor Oscuro en Dragón Negro: Objetivo grande (efecto en el gancho de reglas)
+leg_darkelves	DEm-113	OK	app/js/rules.js:7756	Señor Oscuro en Dragón Negro: Pisotón (efecto en el gancho de reglas)
+leg_darkelves	DEm-114	OK	app/js/rules.js:409	Señor Oscuro en Dragón Negro: Zancada rápida (efecto en el gancho de reglas)
+leg_darkelves	DEm-115	OK	app/js/rules.js:599	Señor Oscuro en Dragón Negro: Terror (efecto en el gancho de reglas)
+leg_darkelves	DEm-116	OK	app/js/data.js:1609	Señor Oscuro en Dragón Negro: opción «Arma de mano adicional» 3 pts
+leg_darkelves	DEm-117	OK	app/js/data.js:1609	Señor Oscuro en Dragón Negro: opción «Arma a dos manos» 4 pts
+leg_darkelves	DEm-118	OK	app/js/data.js:1609	Señor Oscuro en Dragón Negro: opción «Alabarda» 3 pts
+leg_darkelves	DEm-119	OK	app/js/data.js:1609	Señor Oscuro en Dragón Negro: opción «Ballesta de repetición» 6 pts
+leg_darkelves	DEm-120	OK	app/js/data.js:1609	Señor Oscuro en Dragón Negro: opción «Arco de mano de repetición» 5 pts
+leg_darkelves	DEm-121	OK	app/js/data.js:1609	Señor Oscuro en Dragón Negro: opción «Pareja de arcos de mano de repetición» 10 pts
+leg_darkelves	DEm-122	OK	app/js/data.js:1609	Señor Oscuro en Dragón Negro: opción «Escudo» 2 pts
+leg_darkelves	DEm-123	OK	app/js/data.js:1609	Señor Oscuro en Dragón Negro: opción «Armadura pesada en vez de ligera» 3 pts
+leg_darkelves	DEm-124	OK	app/js/data.js:1609	Señor Oscuro en Dragón Negro: opción «Armadura completa en vez de ligera» 6 pts
+leg_darkelves	DEm-125	OK	app/js/data.js:1609	Señor Oscuro en Dragón Negro: opción «Capa de Dragón Marino» 4 pts
+leg_darkelves	DEm-126	OK	app/js/data.js:1612	Noble Oscuro: perfil M5 HA6 HP6 F4 R3 H2 I5 A3 Ld9, salvación 6+ (comparado con la tabla del libro)
+leg_darkelves	DEm-127	OK	app/js/data.js:1612	Noble Oscuro: 70 pts, tamaño 1-1, tipo char, peana 25x25 (unitCost y límites sondeados)
+leg_darkelves	DEm-128	OK	app/js/rules.js:7838	Noble Oscuro: Odio eterno (efecto en el gancho de reglas)
+leg_darkelves	DEm-129	OK	app/js/rules.js:6940	Noble Oscuro: Odio (Altos Elfos) (efecto en el gancho de reglas)
+leg_darkelves	DEm-130	OK	app/js/rules.js:2453	Noble Oscuro: Asesino nato (efecto en el gancho de reglas)
+leg_darkelves	DEm-131	OK	app/js/rules.js:6657	Noble Oscuro: Atacar primero (efecto en el gancho de reglas)
+leg_darkelves	DEm-132	OK	app/js/data.js:1612	Noble Oscuro: opción «Arma de mano adicional» 3 pts
+leg_darkelves	DEm-133	OK	app/js/data.js:1612	Noble Oscuro: opción «Arma a dos manos» 4 pts
+leg_darkelves	DEm-134	OK	app/js/data.js:1612	Noble Oscuro: opción «Alabarda» 3 pts
+leg_darkelves	DEm-135	OK	app/js/data.js:1612	Noble Oscuro: opción «Ballesta de repetición» 6 pts
+leg_darkelves	DEm-136	OK	app/js/data.js:1612	Noble Oscuro: opción «Arco de mano de repetición» 5 pts
+leg_darkelves	DEm-137	OK	app/js/data.js:1612	Noble Oscuro: opción «Pareja de arcos de mano de repetición» 10 pts
+leg_darkelves	DEm-138	OK	app/js/data.js:1612	Noble Oscuro: opción «Escudo» 2 pts
+leg_darkelves	DEm-139	OK	app/js/data.js:1612	Noble Oscuro: opción «Armadura pesada en vez de ligera» 3 pts
+leg_darkelves	DEm-140	OK	app/js/data.js:1612	Noble Oscuro: opción «Armadura completa en vez de ligera» 6 pts
+leg_darkelves	DEm-141	OK	app/js/data.js:1612	Noble Oscuro: opción «Capa de Dragón Marino» 4 pts
+leg_darkelves	DEm-142	OK	app/js/data.js:1615	Noble Oscuro en corcel oscuro: perfil M9 HA6 HP6 F4 R3 H2 I5 A4 Ld9, salvación 5+ (comparado con la tabla del libro)
+leg_darkelves	DEm-143	OK	app/js/data.js:1615	Noble Oscuro en corcel oscuro: 84 pts, tamaño 1-1, tipo char, peana 30x60 (unitCost y límites sondeados)
+leg_darkelves	DEm-144	OK	app/js/rules.js:7838	Noble Oscuro en corcel oscuro: Odio eterno (efecto en el gancho de reglas)
+leg_darkelves	DEm-145	OK	app/js/rules.js:6940	Noble Oscuro en corcel oscuro: Odio (Altos Elfos) (efecto en el gancho de reglas)
+leg_darkelves	DEm-146	OK	app/js/rules.js:2453	Noble Oscuro en corcel oscuro: Asesino nato (efecto en el gancho de reglas)
+leg_darkelves	DEm-147	OK	app/js/rules.js:6657	Noble Oscuro en corcel oscuro: Atacar primero (efecto en el gancho de reglas)
+leg_darkelves	DEm-148	OK	app/js/rules.js:2572	Noble Oscuro en corcel oscuro: Caballería rápida (efecto en el gancho de reglas)
+leg_darkelves	DEm-149	OK	app/js/rules.js:409	Noble Oscuro en corcel oscuro: Zancada rápida (efecto en el gancho de reglas)
+leg_darkelves	DEm-150	OK	app/js/data.js:1615	Noble Oscuro en corcel oscuro: opción «Arma de mano adicional» 3 pts
+leg_darkelves	DEm-151	OK	app/js/data.js:1615	Noble Oscuro en corcel oscuro: opción «Arma a dos manos» 4 pts
+leg_darkelves	DEm-152	OK	app/js/data.js:1615	Noble Oscuro en corcel oscuro: opción «Alabarda» 3 pts
+leg_darkelves	DEm-153	OK	app/js/data.js:1615	Noble Oscuro en corcel oscuro: opción «Lanza» 4 pts
+leg_darkelves	DEm-154	OK	app/js/data.js:1615	Noble Oscuro en corcel oscuro: opción «Ballesta de repetición» 6 pts
+leg_darkelves	DEm-155	OK	app/js/data.js:1615	Noble Oscuro en corcel oscuro: opción «Arco de mano de repetición» 5 pts
+leg_darkelves	DEm-156	OK	app/js/data.js:1615	Noble Oscuro en corcel oscuro: opción «Pareja de arcos de mano de repetición» 10 pts
+leg_darkelves	DEm-157	OK	app/js/data.js:1615	Noble Oscuro en corcel oscuro: opción «Escudo» 2 pts
+leg_darkelves	DEm-158	OK	app/js/data.js:1615	Noble Oscuro en corcel oscuro: opción «Armadura pesada en vez de ligera» 3 pts
+leg_darkelves	DEm-159	OK	app/js/data.js:1615	Noble Oscuro en corcel oscuro: opción «Armadura completa en vez de ligera» 6 pts
+leg_darkelves	DEm-160	OK	app/js/data.js:1615	Noble Oscuro en corcel oscuro: opción «Capa de Dragón Marino» 4 pts
+leg_darkelves	DEm-161	OK	app/js/data.js:1618	Noble Oscuro en Gélido: perfil M7 HA6 HP6 F4 R4 H2 I5 A5 Ld9, salvación 5+ (comparado con la tabla del libro)
+leg_darkelves	DEm-162	OK	app/js/data.js:1618	Noble Oscuro en Gélido: 88 pts, tamaño 1-1, tipo char, peana 30x60 (unitCost y límites sondeados)
+leg_darkelves	DEm-163	OK	app/js/rules.js:7838	Noble Oscuro en Gélido: Odio eterno (efecto en el gancho de reglas)
+leg_darkelves	DEm-164	OK	app/js/rules.js:6940	Noble Oscuro en Gélido: Odio (Altos Elfos) (efecto en el gancho de reglas)
+leg_darkelves	DEm-165	OK	app/js/rules.js:2453	Noble Oscuro en Gélido: Asesino nato (efecto en el gancho de reglas)
+leg_darkelves	DEm-166	OK	app/js/rules.js:6657	Noble Oscuro en Gélido: Atacar primero (efecto en el gancho de reglas)
+leg_darkelves	DEm-167	OK	app/js/rules.js:599	Noble Oscuro en Gélido: Miedo (efecto en el gancho de reglas)
+leg_darkelves	DEm-168	OK	app/js/rules.js:5641	Noble Oscuro en Gélido: Primera carga (efecto en el gancho de reglas)
+leg_darkelves	DEm-169	OK	app/js/rules.js:276	Noble Oscuro en Gélido: Estupidez (efecto en el gancho de reglas)
+leg_darkelves	DEm-170	OK	app/js/rules.js:409	Noble Oscuro en Gélido: Zancada rápida (efecto en el gancho de reglas)
+leg_darkelves	DEm-171	OK	app/js/data.js:1618	Noble Oscuro en Gélido: opción «Arma de mano adicional» 3 pts
+leg_darkelves	DEm-172	OK	app/js/data.js:1618	Noble Oscuro en Gélido: opción «Arma a dos manos» 4 pts
+leg_darkelves	DEm-173	OK	app/js/data.js:1618	Noble Oscuro en Gélido: opción «Alabarda» 3 pts
+leg_darkelves	DEm-174	OK	app/js/data.js:1618	Noble Oscuro en Gélido: opción «Lanza» 4 pts
+leg_darkelves	DEm-175	OK	app/js/data.js:1618	Noble Oscuro en Gélido: opción «Ballesta de repetición» 6 pts
+leg_darkelves	DEm-176	OK	app/js/data.js:1618	Noble Oscuro en Gélido: opción «Arco de mano de repetición» 5 pts
+leg_darkelves	DEm-177	OK	app/js/data.js:1618	Noble Oscuro en Gélido: opción «Pareja de arcos de mano de repetición» 10 pts
+leg_darkelves	DEm-178	OK	app/js/data.js:1618	Noble Oscuro en Gélido: opción «Escudo» 2 pts
+leg_darkelves	DEm-179	OK	app/js/data.js:1618	Noble Oscuro en Gélido: opción «Armadura pesada en vez de ligera» 3 pts
+leg_darkelves	DEm-180	OK	app/js/data.js:1618	Noble Oscuro en Gélido: opción «Armadura completa en vez de ligera» 6 pts
+leg_darkelves	DEm-181	OK	app/js/data.js:1618	Noble Oscuro en Gélido: opción «Capa de Dragón Marino» 4 pts
+leg_darkelves	DEm-182	OK	app/js/data.js:1621	Hechicera Oscura: perfil M5 HA4 HP4 F3 R3 H2 I4 A1 Ld8, salvación 7+ (comparado con la tabla del libro)
+leg_darkelves	DEm-183	OK	app/js/data.js:1621	Hechicera Oscura: 75 pts, tamaño 1-1, tipo char, peana 25x25 (unitCost y límites sondeados)
+leg_darkelves	DEm-184	OK	app/js/rules.js:6666	Hechicera Oscura: Reflejos élficos (efecto en el gancho de reglas)
+leg_darkelves	DEm-185	OK	app/js/rules.js:7838	Hechicera Oscura: Odio eterno (efecto en el gancho de reglas)
+leg_darkelves	DEm-186	OK	app/js/rules.js:6940	Hechicera Oscura: Odio (Altos Elfos) (efecto en el gancho de reglas)
+leg_darkelves	DEm-187	OK	app/js/rules.js:6552	Hechicera Oscura: Bendición de Hekarti (efecto en el gancho de reglas)
+leg_darkelves	DEm-188	OK	app/js/rules.js:2453	Hechicera Oscura: Asesino nato (efecto en el gancho de reglas)
+leg_darkelves	DEm-189	OK	app/js/data.js:1621	Hechicera Oscura: opción «Mago de nivel 2» 30 pts
+leg_darkelves	DEm-190	OK	app/js/data.js:1624	Suprema Hechicera (nivel 3): perfil M5 HA4 HP4 F3 R3 H3 I5 A2 Ld8, salvación 7+ (comparado con la tabla del libro)
+leg_darkelves	DEm-191	OK	app/js/data.js:1624	Suprema Hechicera (nivel 3): 150 pts, tamaño 1-1, tipo char, peana 25x25 (unitCost y límites sondeados)
+leg_darkelves	DEm-192	OK	app/js/rules.js:6666	Suprema Hechicera (nivel 3): Reflejos élficos (efecto en el gancho de reglas)
+leg_darkelves	DEm-193	OK	app/js/rules.js:7838	Suprema Hechicera (nivel 3): Odio eterno (efecto en el gancho de reglas)
+leg_darkelves	DEm-194	OK	app/js/rules.js:6940	Suprema Hechicera (nivel 3): Odio (Altos Elfos) (efecto en el gancho de reglas)
+leg_darkelves	DEm-195	OK	app/js/rules.js:6552	Suprema Hechicera (nivel 3): Bendición de Hekarti (efecto en el gancho de reglas)
+leg_darkelves	DEm-196	OK	app/js/rules.js:2453	Suprema Hechicera (nivel 3): Asesino nato (efecto en el gancho de reglas)
+leg_darkelves	DEm-197	OK	app/js/data.js:1624	Suprema Hechicera (nivel 3): opción «Mago de nivel 4» 30 pts
+leg_darkelves	DEm-198	OK	app/js/data.js:1627	Suprema Hechicera en Gélido (nivel 3): perfil M7 HA4 HP4 F3 R4 H3 I5 A4 Ld8, salvación 6+ (comparado con la tabla del libro)
+leg_darkelves	DEm-199	OK	app/js/data.js:1627	Suprema Hechicera en Gélido (nivel 3): 168 pts, tamaño 1-1, tipo char, peana 30x60 (unitCost y límites sondeados)
+leg_darkelves	DEm-200	OK	app/js/rules.js:6666	Suprema Hechicera en Gélido (nivel 3): Reflejos élficos (efecto en el gancho de reglas)
+leg_darkelves	DEm-201	OK	app/js/rules.js:7838	Suprema Hechicera en Gélido (nivel 3): Odio eterno (efecto en el gancho de reglas)
+leg_darkelves	DEm-202	OK	app/js/rules.js:6940	Suprema Hechicera en Gélido (nivel 3): Odio (Altos Elfos) (efecto en el gancho de reglas)
+leg_darkelves	DEm-203	OK	app/js/rules.js:6552	Suprema Hechicera en Gélido (nivel 3): Bendición de Hekarti (efecto en el gancho de reglas)
+leg_darkelves	DEm-204	OK	app/js/rules.js:2453	Suprema Hechicera en Gélido (nivel 3): Asesino nato (efecto en el gancho de reglas)
+leg_darkelves	DEm-205	OK	app/js/rules.js:599	Suprema Hechicera en Gélido (nivel 3): Miedo (efecto en el gancho de reglas)
+leg_darkelves	DEm-206	OK	app/js/rules.js:5641	Suprema Hechicera en Gélido (nivel 3): Primera carga (efecto en el gancho de reglas)
+leg_darkelves	DEm-207	OK	app/js/rules.js:276	Suprema Hechicera en Gélido (nivel 3): Estupidez (efecto en el gancho de reglas)
+leg_darkelves	DEm-208	OK	app/js/rules.js:409	Suprema Hechicera en Gélido (nivel 3): Zancada rápida (efecto en el gancho de reglas)
+leg_darkelves	DEm-209	OK	app/js/data.js:1627	Suprema Hechicera en Gélido (nivel 3): opción «Mago de nivel 4» 30 pts
+leg_darkelves	DEm-210	OK	app/js/data.js:1630	Bruja Sanguinaria: perfil M5 HA6 HP6 F4 R3 H2 I7 A3 Ld8, salvación 7+ (comparado con la tabla del libro)
+leg_darkelves	DEm-211	OK	app/js/data.js:1630	Bruja Sanguinaria: 70 pts, tamaño 1-1, tipo char, peana 25x25 (unitCost y límites sondeados)
+leg_darkelves	DEm-212	OK	app/js/rules.js:7838	Bruja Sanguinaria: Odio eterno (efecto en el gancho de reglas)
+leg_darkelves	DEm-213	OK	app/js/rules.js:593	Bruja Sanguinaria: Frenesí (efecto en el gancho de reglas)
+leg_darkelves	DEm-214	OK	app/js/rules.js:598	Bruja Sanguinaria: Odio (todos los enemigos) (efecto en el gancho de reglas)
+leg_darkelves	DEm-215	OK	app/js/rules.js:1492	Bruja Sanguinaria: Solitario (efecto en el gancho de reglas)
+leg_darkelves	DEm-216	OK	app/js/rules.js:2453	Bruja Sanguinaria: Asesino nato (efecto en el gancho de reglas)
+leg_darkelves	DEm-217	OK	app/js/rules.js:318	Bruja Sanguinaria: Ataques envenenados (efecto en el gancho de reglas)
+leg_darkelves	DEm-218	OK	app/js/rules.js:6657	Bruja Sanguinaria: Atacar primero (efecto en el gancho de reglas)
+leg_darkelves	DEm-219	OK	app/js/data.js:1630	Bruja Sanguinaria: opción «Don de Khaine: Grito de Guerra» 15 pts
+leg_darkelves	DEm-220	OK	app/js/data.js:1630	Bruja Sanguinaria: opción «Don de Khaine: Runa de Khaine (+D3 Ataques)» 10 pts
+leg_darkelves	DEm-221	OK	app/js/data.js:1630	Bruja Sanguinaria: opción «Don de Khaine: Brebaje de Bruja» 20 pts
+leg_darkelves	DEm-222	OK	app/js/data.js:1633	Asesino Oscuro: perfil M5 HA8 HP7 F4 R3 H2 I7 A3 Ld8, salvación 7+ (comparado con la tabla del libro)
+leg_darkelves	DEm-223	OK	app/js/data.js:1633	Asesino Oscuro: 80 pts, tamaño 1-1, tipo char, peana 25x25 (unitCost y límites sondeados)
+leg_darkelves	DEm-224	OK	app/js/rules.js:7838	Asesino Oscuro: Odio eterno (efecto en el gancho de reglas)
+leg_darkelves	DEm-225	OK	app/js/rules.js:598	Asesino Oscuro: Odio (todos los enemigos) (efecto en el gancho de reglas)
+leg_darkelves	DEm-226	OK	app/js/rules.js:1751	Asesino Oscuro: Oculto (efecto en el gancho de reglas)
+leg_darkelves	DEm-227	OK	app/js/rules.js:598	Asesino Oscuro: Inmune a la psicología (efecto en el gancho de reglas)
+leg_darkelves	DEm-228	OK	app/js/rules.js:2453	Asesino Oscuro: Asesino nato (efecto en el gancho de reglas)
+leg_darkelves	DEm-229	OK	app/js/rules.js:6657	Asesino Oscuro: Atacar primero (efecto en el gancho de reglas)
+leg_darkelves	DEm-230	OK	app/js/data.js:1633	Asesino Oscuro: opción «Arma de mano adicional» 3 pts
+leg_darkelves	DEm-231	OK	app/js/data.js:1633	Asesino Oscuro: opción «Veneno prohibido: Loto Negro» 5 pts
+leg_darkelves	DEm-232	OK	app/js/data.js:1633	Asesino Oscuro: opción «Veneno prohibido: Veneno Oscuro» 15 pts
+leg_darkelves	DEm-233	OK	app/js/data.js:1633	Asesino Oscuro: opción «Veneno prohibido: Perdición del Hombre» 15 pts
+leg_darkelves	DEm-234	OK	app/js/data.js:1633	Asesino Oscuro: opción «Arco de mano de repetición (en vez de armas arrojadizas)» 5 pts
+leg_darkelves	DEm-235	OK	app/js/data.js:1636	Maestro de Bestias: perfil M5 HA7 HP7 F4 R3 H3 I5 A3 Ld9, salvación 6+ (comparado con la tabla del libro)
+leg_darkelves	DEm-236	OK	app/js/data.js:1636	Maestro de Bestias: 75 pts, tamaño 1-1, tipo char, peana 25x25 (unitCost y límites sondeados)
+leg_darkelves	DEm-237	OK	app/js/rules.js:7838	Maestro de Bestias: Odio eterno (efecto en el gancho de reglas)
+leg_darkelves	DEm-238	OK	app/js/rules.js:10099	Maestro de Bestias: Aguijonear a la bestia (efecto en el gancho de reglas)
+leg_darkelves	DEm-239	OK	app/js/rules.js:6940	Maestro de Bestias: Odio (Altos Elfos) (efecto en el gancho de reglas)
+leg_darkelves	DEm-240	OK	app/js/rules.js:2453	Maestro de Bestias: Asesino nato (efecto en el gancho de reglas)
+leg_darkelves	DEm-241	OK	app/js/rules.js:6657	Maestro de Bestias: Atacar primero (efecto en el gancho de reglas)
+leg_darkelves	DEm-242	OK	app/js/data.js:1636	Maestro de Bestias: opción «Ballesta de repetición» 6 pts
+leg_darkelves	DEm-243	OK	app/js/data.js:1636	Maestro de Bestias: opción «Escudo» 2 pts
+leg_darkelves	DEm-244	OK	app/js/data.js:1636	Maestro de Bestias: opción «Armadura pesada en vez de ligera» 3 pts
+leg_darkelves	DEm-245	OK	app/js/data.js:1636	Maestro de Bestias: opción «Capa de Dragón Marino» 4 pts
+leg_darkelves	DEm-246	OK	app/js/data.js:1639	Guerreros Oscuros: perfil M5 HA4 HP4 F3 R3 H1 I4 A1 Ld8, salvación 5+ (comparado con la tabla del libro)
+leg_darkelves	DEm-247	OK	app/js/data.js:1639	Guerreros Oscuros: 8 pts, tamaño 10-99, tipo regInf, peana 25x25 (unitCost y límites sondeados)
+leg_darkelves	DEm-248	OK	app/js/rules.js:604	Guerreros Oscuros: Orden cerrado (efecto en el gancho de reglas)
+leg_darkelves	DEm-249	OK	app/js/rules.js:6666	Guerreros Oscuros: Reflejos élficos (efecto en el gancho de reglas)
+leg_darkelves	DEm-250	OK	app/js/rules.js:6940	Guerreros Oscuros: Odio (Altos Elfos) (efecto en el gancho de reglas)
+leg_darkelves	DEm-251	OK	app/js/rules.js:6789	Guerreros Oscuros: Destreza marcial (efecto en el gancho de reglas)
+leg_darkelves	DEm-252	OK	app/js/data.js:1639	Guerreros Oscuros: opción «Lanzas de empuje» 1 pts
+leg_darkelves	DEm-253	OK	app/js/data.js:1639	Guerreros Oscuros: opción «Veteranos (0-1 por 1.000 pts)» 1 pts
+leg_darkelves	DEm-254	OK	app/js/data.js:1642	Ballesteros Oscuros: perfil M5 HA4 HP4 F3 R3 H1 I4 A1 Ld8, salvación 6+ (comparado con la tabla del libro)
+leg_darkelves	DEm-255	OK	app/js/data.js:1642	Ballesteros Oscuros: 11 pts, tamaño 10-99, tipo regInf, peana 25x25 (unitCost y límites sondeados)
+leg_darkelves	DEm-256	OK	app/js/rules.js:604	Ballesteros Oscuros: Orden cerrado (efecto en el gancho de reglas)
+leg_darkelves	DEm-257	OK	app/js/rules.js:6666	Ballesteros Oscuros: Reflejos élficos (efecto en el gancho de reglas)
+leg_darkelves	DEm-258	OK	app/js/rules.js:6940	Ballesteros Oscuros: Odio (Altos Elfos) (efecto en el gancho de reglas)
+leg_darkelves	DEm-259	OK	app/js/rules.js:6789	Ballesteros Oscuros: Destreza marcial (efecto en el gancho de reglas)
+leg_darkelves	DEm-260	OK	app/js/data.js:1642	Ballesteros Oscuros: opción «Escudos» 1 pts
+leg_darkelves	DEm-261	OK	app/js/data.js:1642	Ballesteros Oscuros: opción «Veteranos (0-1 por 1.000 pts)» 1 pts
+leg_darkelves	DEm-262	OK	app/js/data.js:1645	Sombras: perfil M5 HA5 HP5 F3 R3 H1 I5 A1 Ld8, salvación 7+ (comparado con la tabla del libro)
+leg_darkelves	DEm-263	OK	app/js/data.js:1645	Sombras: 15 pts, tamaño 5-99, tipo regInf, peana 25x25 (unitCost y límites sondeados)
+leg_darkelves	DEm-264	OK	app/js/rules.js:6666	Sombras: Reflejos élficos (efecto en el gancho de reglas)
+leg_darkelves	DEm-265	OK	app/js/rules.js:604	Sombras: Evasivo (efecto en el gancho de reglas)
+leg_darkelves	DEm-266	OK	app/js/rules.js:6940	Sombras: Odio (Altos Elfos) (efecto en el gancho de reglas)
+leg_darkelves	DEm-267	OK	app/js/rules.js:599	Sombras: Moverse entre la maleza (efecto en el gancho de reglas)
+leg_darkelves	DEm-268	OK	app/js/rules.js:1056	Sombras: Exploradores (efecto en el gancho de reglas)
+leg_darkelves	DEm-269	OK	app/js/rules.js:6	Sombras: Escaramuzadores (efecto en el gancho de reglas)
+leg_darkelves	DEm-270	OK	app/js/data.js:1645	Sombras: opción «Armas de mano adicionales» 1 pts
+leg_darkelves	DEm-271	OK	app/js/data.js:1645	Sombras: opción «Armas a dos manos» 2 pts
+leg_darkelves	DEm-272	OK	app/js/data.js:1645	Sombras: opción «Armadura ligera» 1 pts
+leg_darkelves	DEm-273	OK	app/js/data.js:1645	Sombras: opción «Emboscadores (0-1 unidad)» 1 pts
+leg_darkelves	DEm-274	OK	app/js/data.js:1645	Sombras: opción «Corredores de carro (0-1 unidad)» 1 pts
+leg_darkelves	DEm-275	OK	app/js/data.js:1645	Sombras: opción «Veteranos (0-1 unidad)» 1 pts
+leg_darkelves	DEm-276	OK	app/js/data.js:1648	Corsarios Oscuros: perfil M5 HA4 HP4 F3 R3 H1 I4 A1 Ld8, salvación 6+ (comparado con la tabla del libro)
+leg_darkelves	DEm-277	OK	app/js/data.js:1648	Corsarios Oscuros: 11 pts, tamaño 10-99, tipo regInf, peana 25x25 (unitCost y límites sondeados)
+leg_darkelves	DEm-278	OK	app/js/rules.js:6666	Corsarios Oscuros: Reflejos élficos (efecto en el gancho de reglas)
+leg_darkelves	DEm-279	OK	app/js/rules.js:6940	Corsarios Oscuros: Odio (Altos Elfos) (efecto en el gancho de reglas)
+leg_darkelves	DEm-280	OK	app/js/rules.js:599	Corsarios Oscuros: Moverse entre la maleza (efecto en el gancho de reglas)
+leg_darkelves	DEm-281	OK	app/js/rules.js:604	Corsarios Oscuros: Orden abierto (efecto en el gancho de reglas)
+leg_darkelves	DEm-282	OK	app/js/rules.js:2904	Corsarios Oscuros: Capa de Dragón Marino (efecto en el gancho de reglas)
+leg_darkelves	DEm-283	OK	app/js/data.js:1648	Corsarios Oscuros: opción «Armas de mano adicionales en vez de ballestas de mano» 0 pts
+leg_darkelves	DEm-284	OK	app/js/data.js:1651	Verdugos de Har Ganeth: perfil M5 HA5 HP4 F4 R3 H1 I5 A1 Ld9, salvación 5+ (comparado con la tabla del libro)
+leg_darkelves	DEm-285	OK	app/js/data.js:1651	Verdugos de Har Ganeth: 15 pts, tamaño 10-99, tipo regInf, peana 25x25 (unitCost y límites sondeados)
+leg_darkelves	DEm-286	OK	app/js/rules.js:604	Verdugos de Har Ganeth: Hoja infernal / Hendedura (efecto en el gancho de reglas)
+leg_darkelves	DEm-287	OK	app/js/rules.js:604	Verdugos de Har Ganeth: Orden cerrado (efecto en el gancho de reglas)
+leg_darkelves	DEm-288	OK	app/js/rules.js:6666	Verdugos de Har Ganeth: Reflejos élficos (efecto en el gancho de reglas)
+leg_darkelves	DEm-289	OK	app/js/rules.js:6940	Verdugos de Har Ganeth: Odio (Altos Elfos) (efecto en el gancho de reglas)
+leg_darkelves	DEm-290	OK	app/js/rules.js:2453	Verdugos de Har Ganeth: Asesino nato (efecto en el gancho de reglas)
+leg_darkelves	DEm-291	OK	app/js/rules.js:604	Verdugos de Har Ganeth: Veterano (efecto en el gancho de reglas)
+leg_darkelves	DEm-292	OK	app/js/data.js:1651	Verdugos de Har Ganeth: opción «Disciplinados» 2 pts
+leg_darkelves	DEm-293	OK	app/js/data.js:1654	Guardia Negra de Naggarond: perfil M5 HA5 HP4 F3 R3 H1 I5 A1 Ld9, salvación 4+ (comparado con la tabla del libro)
+leg_darkelves	DEm-294	OK	app/js/data.js:1654	Guardia Negra de Naggarond: 15 pts, tamaño 10-99, tipo regInf, peana 25x25 (unitCost y límites sondeados)
+leg_darkelves	DEm-295	OK	app/js/rules.js:604	Guardia Negra de Naggarond: Orden cerrado (efecto en el gancho de reglas)
+leg_darkelves	DEm-296	OK	app/js/rules.js:6666	Guardia Negra de Naggarond: Reflejos élficos (efecto en el gancho de reglas)
+leg_darkelves	DEm-297	OK	app/js/rules.js:7838	Guardia Negra de Naggarond: Odio eterno (efecto en el gancho de reglas)
+leg_darkelves	DEm-298	OK	app/js/rules.js:6789	Guardia Negra de Naggarond: Pelear en fila extra (efecto en el gancho de reglas)
+leg_darkelves	DEm-299	OK	app/js/rules.js:6940	Guardia Negra de Naggarond: Odio (Altos Elfos) (efecto en el gancho de reglas)
+leg_darkelves	DEm-300	OK	app/js/rules.js:598	Guardia Negra de Naggarond: Inmune a la psicología (efecto en el gancho de reglas)
+leg_darkelves	DEm-301	OK	app/js/rules.js:6789	Guardia Negra de Naggarond: Destreza marcial (efecto en el gancho de reglas)
+leg_darkelves	DEm-302	OK	app/js/rules.js:598	Guardia Negra de Naggarond: Tozudos (efecto en el gancho de reglas)
+leg_darkelves	DEm-303	OK	app/js/data.js:1654	Guardia Negra de Naggarond: opción «Disciplinados» 1 pts
+leg_darkelves	DEm-304	OK	app/js/data.js:1657	Hermanas de la Matanza: perfil M5 HA5 HP4 F3 R3 H1 I6 A2 Ld9, salvación 6+ (comparado con la tabla del libro)
+leg_darkelves	DEm-305	OK	app/js/data.js:1657	Hermanas de la Matanza: 17 pts, tamaño 10-99, tipo regInf, peana 25x25 (unitCost y límites sondeados)
+leg_darkelves	DEm-306	OK	app/js/rules.js:5621	Hermanas de la Matanza: Danza de la muerte (efecto en el gancho de reglas)
+leg_darkelves	DEm-307	OK	app/js/rules.js:6666	Hermanas de la Matanza: Reflejos élficos (efecto en el gancho de reglas)
+leg_darkelves	DEm-308	OK	app/js/rules.js:6789	Hermanas de la Matanza: Pelear en fila extra (efecto en el gancho de reglas)
+leg_darkelves	DEm-309	OK	app/js/rules.js:6940	Hermanas de la Matanza: Odio (Altos Elfos) (efecto en el gancho de reglas)
+leg_darkelves	DEm-310	OK	app/js/rules.js:389	Hermanas de la Matanza: Impetuoso (efecto en el gancho de reglas)
+leg_darkelves	DEm-311	OK	app/js/rules.js:1492	Hermanas de la Matanza: Solitario (efecto en el gancho de reglas)
+leg_darkelves	DEm-312	OK	app/js/rules.js:2453	Hermanas de la Matanza: Asesino nato (efecto en el gancho de reglas)
+leg_darkelves	DEm-313	OK	app/js/rules.js:604	Hermanas de la Matanza: Orden abierto (efecto en el gancho de reglas)
+leg_darkelves	DEm-314	OK	app/js/data.js:1660	Caballeros Gélidos: perfil M7 HA5 HP4 F4 R4 H1 I5 A3 Ld9, salvación 3+ (comparado con la tabla del libro)
+leg_darkelves	DEm-315	OK	app/js/data.js:1660	Caballeros Gélidos: 31 pts, tamaño 5-99, tipo heavyCav, peana 30x60 (unitCost y límites sondeados)
+leg_darkelves	DEm-316	OK	app/js/rules.js:604	Caballeros Gélidos: Orden cerrado (efecto en el gancho de reglas)
+leg_darkelves	DEm-317	OK	app/js/rules.js:6666	Caballeros Gélidos: Reflejos élficos (efecto en el gancho de reglas)
+leg_darkelves	DEm-318	OK	app/js/rules.js:599	Caballeros Gélidos: Miedo (efecto en el gancho de reglas)
+leg_darkelves	DEm-319	OK	app/js/rules.js:5641	Caballeros Gélidos: Primera carga (efecto en el gancho de reglas)
+leg_darkelves	DEm-320	OK	app/js/rules.js:6940	Caballeros Gélidos: Odio (Altos Elfos) (efecto en el gancho de reglas)
+leg_darkelves	DEm-321	OK	app/js/rules.js:276	Caballeros Gélidos: Estupidez (efecto en el gancho de reglas)
+leg_darkelves	DEm-322	OK	app/js/rules.js:409	Caballeros Gélidos: Zancada rápida (efecto en el gancho de reglas)
+leg_darkelves	DEm-323	OK	app/js/data.js:1660	Caballeros Gélidos: opción «Armadura completa en vez de pesada» 4 pts
+leg_darkelves	DEm-324	OK	app/js/data.js:1663	Brujos de Fuego Maldito: perfil M9 HA4 HP4 F4 R3 H1 I5 A2 Ld8, salvación 7+ (comparado con la tabla del libro)
+leg_darkelves	DEm-325	OK	app/js/data.js:1663	Brujos de Fuego Maldito: 22 pts, tamaño 5-99, tipo lightCav, peana 30x60 (unitCost y límites sondeados)
+leg_darkelves	DEm-326	OK	app/js/rules.js:1668	Brujos de Fuego Maldito: Aquelarre maldito (efecto en el gancho de reglas)
+leg_darkelves	DEm-327	OK	app/js/rules.js:2926	Brujos de Fuego Maldito: Runas oscuras (efecto en el gancho de reglas)
+leg_darkelves	DEm-328	OK	app/js/rules.js:6666	Brujos de Fuego Maldito: Reflejos élficos (efecto en el gancho de reglas)
+leg_darkelves	DEm-329	OK	app/js/rules.js:2572	Brujos de Fuego Maldito: Caballería rápida (efecto en el gancho de reglas)
+leg_darkelves	DEm-330	OK	app/js/rules.js:6940	Brujos de Fuego Maldito: Odio (Altos Elfos) (efecto en el gancho de reglas)
+leg_darkelves	DEm-331	OK	app/js/rules.js:604	Brujos de Fuego Maldito: Orden abierto (efecto en el gancho de reglas)
+leg_darkelves	DEm-332	OK	app/js/rules.js:318	Brujos de Fuego Maldito: Ataques envenenados (efecto en el gancho de reglas)
+leg_darkelves	DEm-333	OK	app/js/rules.js:409	Brujos de Fuego Maldito: Zancada rápida (efecto en el gancho de reglas)
+leg_darkelves	DEm-334	OK	app/js/data.js:1666	Brujas Elfas: perfil M5 HA4 HP4 F3 R3 H1 I5 A1 Ld8, salvación 7+ (comparado con la tabla del libro)
+leg_darkelves	DEm-335	OK	app/js/data.js:1666	Brujas Elfas: 11 pts, tamaño 10-99, tipo regInf, peana 25x25 (unitCost y límites sondeados)
+leg_darkelves	DEm-336	OK	app/js/rules.js:604	Brujas Elfas: Orden cerrado (efecto en el gancho de reglas)
+leg_darkelves	DEm-337	OK	app/js/rules.js:6666	Brujas Elfas: Reflejos élficos (efecto en el gancho de reglas)
+leg_darkelves	DEm-338	OK	app/js/rules.js:593	Brujas Elfas: Frenesí (efecto en el gancho de reglas)
+leg_darkelves	DEm-339	OK	app/js/rules.js:6940	Brujas Elfas: Odio (Altos Elfos) (efecto en el gancho de reglas)
+leg_darkelves	DEm-340	OK	app/js/data.js:404	Brujas Elfas: Horda (efecto en el gancho de reglas)
+leg_darkelves	DEm-341	OK	app/js/rules.js:1492	Brujas Elfas: Solitario (efecto en el gancho de reglas)
+leg_darkelves	DEm-342	OK	app/js/rules.js:2453	Brujas Elfas: Asesino nato (efecto en el gancho de reglas)
+leg_darkelves	DEm-343	OK	app/js/rules.js:318	Brujas Elfas: Ataques envenenados (efecto en el gancho de reglas)
+leg_darkelves	DEm-344	OK	app/js/data.js:1669	Jinetes Oscuros: perfil M9 HA4 HP4 F3 R3 H1 I4 A2 Ld8, salvación 6+ (comparado con la tabla del libro)
+leg_darkelves	DEm-345	OK	app/js/data.js:1669	Jinetes Oscuros: 16 pts, tamaño 5-99, tipo lightCav, peana 30x60 (unitCost y límites sondeados)
+leg_darkelves	DEm-346	OK	app/js/rules.js:6666	Jinetes Oscuros: Reflejos élficos (efecto en el gancho de reglas)
+leg_darkelves	DEm-347	OK	app/js/rules.js:2572	Jinetes Oscuros: Caballería rápida (efecto en el gancho de reglas)
+leg_darkelves	DEm-348	OK	app/js/rules.js:6940	Jinetes Oscuros: Odio (Altos Elfos) (efecto en el gancho de reglas)
+leg_darkelves	DEm-349	OK	app/js/rules.js:604	Jinetes Oscuros: Orden abierto (efecto en el gancho de reglas)
+leg_darkelves	DEm-350	OK	app/js/rules.js:6	Jinetes Oscuros: Escaramuzadores (efecto en el gancho de reglas)
+leg_darkelves	DEm-351	OK	app/js/rules.js:409	Jinetes Oscuros: Zancada rápida (efecto en el gancho de reglas)
+leg_darkelves	DEm-352	OK	app/js/data.js:1669	Jinetes Oscuros: opción «Ballestas de repetición» 2 pts
+leg_darkelves	DEm-353	OK	app/js/data.js:1669	Jinetes Oscuros: opción «Escudos» 1 pts
+leg_darkelves	DEm-354	OK	app/js/data.js:1669	Jinetes Oscuros: opción «Disparar y huir (0-1 por 1.000 pts)» 1 pts
+leg_darkelves	DEm-355	OK	app/js/data.js:1669	Jinetes Oscuros: opción «Exploradores (0-1 por 1.000 pts)» 1 pts
+leg_darkelves	DEm-356	OK	app/js/data.js:1672	Medusa Sangrienta: perfil M7 HA5 HP5 F4 R4 H4 I5 A3 Ld7, salvación 6+ (comparado con la tabla del libro)
+leg_darkelves	DEm-357	OK	app/js/data.js:1672	Medusa Sangrienta: 85 pts, tamaño 1-1, tipo monCreature, peana 40x40 (unitCost y límites sondeados)
+leg_darkelves	DEm-358	OK	app/js/rules.js:604	Medusa Sangrienta: Orden cerrado (efecto en el gancho de reglas)
+leg_darkelves	DEm-359	OK	app/js/rules.js:6666	Medusa Sangrienta: Reflejos élficos (efecto en el gancho de reglas)
+leg_darkelves	DEm-360	OK	app/js/rules.js:599	Medusa Sangrienta: Miedo (efecto en el gancho de reglas)
+leg_darkelves	DEm-361	OK	app/js/rules.js:593	Medusa Sangrienta: Frenesí (efecto en el gancho de reglas)
+leg_darkelves	DEm-362	OK	app/js/rules.js:6940	Medusa Sangrienta: Odio (Altos Elfos) (efecto en el gancho de reglas)
+leg_darkelves	DEm-363	OK	app/js/rules.js:593	Medusa Sangrienta: Resistencia mágica (-1) (efecto en el gancho de reglas)
+leg_darkelves	DEm-364	OK	app/js/rules.js:2453	Medusa Sangrienta: Asesino nato (efecto en el gancho de reglas)
+leg_darkelves	DEm-365	OK	app/js/rules.js:318	Medusa Sangrienta: Ataques envenenados (efecto en el gancho de reglas)
+leg_darkelves	DEm-366	OK	app/js/rules.js:8312	Medusa Sangrienta: Mirada pétrea (efecto en el gancho de reglas)
+leg_darkelves	DEm-367	PARCIAL	app/js/data.js:1672	Medusa Sangrienta: Mirada pétrea: tope de 3 modelos en contacto
+leg_darkelves	DEm-368	OK	app/js/data.js:1676	Arpías: perfil M10 HA3 HP0 F3 R3 H1 I5 A2 Ld6, salvación 7+ (comparado con la tabla del libro)
+leg_darkelves	DEm-369	OK	app/js/data.js:1676	Arpías: 11 pts, tamaño 5-99, tipo regInf, peana 25x25 (unitCost y límites sondeados)
+leg_darkelves	DEm-370	OK	app/js/rules.js:409	Arpías: Volar (efecto en el gancho de reglas)
+leg_darkelves	DEm-371	OK	app/js/rules.js:599	Arpías: Moverse entre la maleza (efecto en el gancho de reglas)
+leg_darkelves	DEm-372	OK	app/js/rules.js:6	Arpías: Escaramuzadores (efecto en el gancho de reglas)
+leg_darkelves	DEm-373	OK	app/js/rules.js:409	Arpías: Zancada rápida (efecto en el gancho de reglas)
+leg_darkelves	DEm-374	OK	app/js/rules.js:1056	Arpías: Exploradores (efecto en el gancho de reglas)
+leg_darkelves	DEm-375	OK	app/js/data.js:1679	Segador (lanzavirotes de repetición): perfil M5 HA4 HP4 F3 R6 H2 I4 A2 Ld8, salvación 6+ (comparado con la tabla del libro)
+leg_darkelves	DEm-376	OK	app/js/data.js:1679	Segador (lanzavirotes de repetición): 80 pts, tamaño 1-1, tipo war, peana 50x50 (unitCost y límites sondeados)
+leg_darkelves	DEm-377	OK	app/js/rules.js:6	Segador (lanzavirotes de repetición): Escaramuzadores (efecto en el gancho de reglas)
+leg_darkelves	DEm-378	OK	app/js/rules.js:6666	Segador (lanzavirotes de repetición): Reflejos élficos (efecto en el gancho de reglas)
+leg_darkelves	DEm-379	OK	app/js/rules.js:6940	Segador (lanzavirotes de repetición): Odio (Altos Elfos) (efecto en el gancho de reglas)
+leg_darkelves	DEm-380	OK	app/js/rules.js:3606	Segador (lanzavirotes de repetición): Mover o disparar (efecto en el gancho de reglas)
+leg_darkelves	DEm-381	OK	app/js/data.js:1683	Hidra de Guerra: perfil M6 HA4 HP0 F5 R5 H5 I3 A2 Ld6, salvación 5+ (comparado con la tabla del libro)
+leg_darkelves	DEm-382	OK	app/js/data.js:1683	Hidra de Guerra: 200 pts, tamaño 1-1, tipo behemoth, peana 60x100 (unitCost y límites sondeados)
+leg_darkelves	DEm-383	OK	app/js/rules.js:604	Hidra de Guerra: Orden cerrado (efecto en el gancho de reglas)
+leg_darkelves	DEm-384	OK	app/js/rules.js:598	Hidra de Guerra: Inmune a la psicología (efecto en el gancho de reglas)
+leg_darkelves	DEm-385	OK	app/js/rules.js:597	Hidra de Guerra: Objetivo grande (efecto en el gancho de reglas)
+leg_darkelves	DEm-386	OK	app/js/rules.js:2656	Hidra de Guerra: Cuidadores de monstruos (efecto en el gancho de reglas)
+leg_darkelves	DEm-387	OK	app/js/rules.js:2233	Hidra de Guerra: Regeneración (efecto en el gancho de reglas)
+leg_darkelves	DEm-388	OK	app/js/rules.js:7756	Hidra de Guerra: Pisotón (efecto en el gancho de reglas)
+leg_darkelves	DEm-389	OK	app/js/rules.js:599	Hidra de Guerra: Terror (efecto en el gancho de reglas)
+leg_darkelves	DEm-390	OK	app/js/rules.js:6905	Hidra de Guerra: Ataques adicionales (+Heridas restantes) (efecto en el gancho de reglas)
+leg_darkelves	DEm-391	OK	app/js/data.js:1687	Kharibdyss: perfil M6 HA5 HP0 F7 R5 H5 I3 A5 Ld6, salvación 5+ (comparado con la tabla del libro)
+leg_darkelves	DEm-392	OK	app/js/data.js:1687	Kharibdyss: 195 pts, tamaño 1-1, tipo behemoth, peana 60x100 (unitCost y límites sondeados)
+leg_darkelves	DEm-393	OK	app/js/rules.js:2354	Kharibdyss: Aullido abismal (efecto en el gancho de reglas)
+leg_darkelves	DEm-394	OK	app/js/rules.js:604	Kharibdyss: Orden cerrado (efecto en el gancho de reglas)
+leg_darkelves	DEm-395	OK	app/js/rules.js:598	Kharibdyss: Inmune a la psicología (efecto en el gancho de reglas)
+leg_darkelves	DEm-396	OK	app/js/rules.js:597	Kharibdyss: Objetivo grande (efecto en el gancho de reglas)
+leg_darkelves	DEm-397	OK	app/js/rules.js:2656	Kharibdyss: Cuidadores de monstruos (efecto en el gancho de reglas)
+leg_darkelves	DEm-398	OK	app/js/rules.js:7756	Kharibdyss: Pisotón (efecto en el gancho de reglas)
+leg_darkelves	DEm-399	OK	app/js/rules.js:599	Kharibdyss: Terror (efecto en el gancho de reglas)
+leg_darkelves	DEm-400	NA	app/js/data.js:1	Bruja Sanguinaria en Caldero de Sangre: variante generada por mkVariant (perfil heredado de la base)
+leg_darkelves	DEm-401	NA	app/js/data.js:1	Señor Oscuro en Carro de Gélidos: variante generada por mkVariant (perfil heredado de la base)
+leg_darkelves	DEm-402	NA	app/js/data.js:1	Noble Oscuro en Carro de Gélidos: variante generada por mkVariant (perfil heredado de la base)
+leg_darkelves	DEm-403	NA	app/js/data.js:1	Señor Oscuro en Mantícora: variante generada por mkVariant (perfil heredado de la base)
+leg_darkelves	DEm-404	NA	app/js/data.js:1	Hechicera Oscura en Pegaso Oscuro: variante generada por mkVariant (perfil heredado de la base)
+leg_darkelves	DEm-405	NA	app/js/data.js:1	Suprema Hechicera en Pegaso Oscuro: variante generada por mkVariant (perfil heredado de la base)
+leg_darkelves	DEm-406	NA	app/js/data.js:1	Hechicera Oscura en Corcel Oscuro: variante generada por mkVariant (perfil heredado de la base)
+leg_darkelves	DEm-407	NA	app/js/data.js:1	Suprema Hechicera en Corcel Oscuro: variante generada por mkVariant (perfil heredado de la base)
+leg_darkelves	DEm-408	NA	app/js/data.js:1	Hechicera Oscura en Gélido: variante generada por mkVariant (perfil heredado de la base)
+leg_darkelves	DEm-409	NA	app/js/data.js:1	Gran Maestro de Bestias en Mantícora: variante generada por mkVariant (perfil heredado de la base)
+leg_darkelves	DEm-410	NA	app/js/data.js:1	Gran Maestro de Bestias en Carro Corredor: variante generada por mkVariant (perfil heredado de la base)
+leg_darkelves	DEm-411	NA	app/js/data.js:1	Santuario Sangriento: variante generada por mkVariant (perfil heredado de la base)
+leg_darkelves	DEm-412	NA	app/js/data.js:1	Suprema Hechicera en Dragón Negro (nivel 3): variante generada por mkVariant (perfil heredado de la base)
+leg_darkelves	DEm-413	OK	app/js/data.js:6150	Carros Azote (Scourgerunner): perfil M9 HA4 HP4 F4 R4 H4 I4 A4 Ld8, salvación 5+ (comparado con la tabla del libro)
+leg_darkelves	DEm-414	OK	app/js/data.js:6150	Carros Azote (Scourgerunner): 85 pts, tamaño 1-3, tipo lightChar, peana 50x100 (unitCost y límites sondeados)
+leg_darkelves	DEm-415	OK	app/js/rules.js:2890	Carros Azote (Scourgerunner): Carro (efecto en el gancho de reglas)
+leg_darkelves	DEm-416	OK	app/js/rules.js:6666	Carros Azote (Scourgerunner): Reflejos élficos (efecto en el gancho de reglas)
+leg_darkelves	DEm-417	OK	app/js/rules.js:6940	Carros Azote (Scourgerunner): Odio (Altos Elfos) (efecto en el gancho de reglas)
+leg_darkelves	DEm-418	OK	app/js/rules.js:8243	Carros Azote (Scourgerunner): Impacto (efecto en el gancho de reglas)
+leg_darkelves	DEm-419	OK	app/js/rules.js:604	Carros Azote (Scourgerunner): Orden abierto (efecto en el gancho de reglas)
+leg_darkelves	DEm-420	OK	app/js/rules.js:2904	Carros Azote (Scourgerunner): Capa de Dragón Marino (efecto en el gancho de reglas)
+leg_darkelves	DEm-421	OK	app/js/rules.js:409	Carros Azote (Scourgerunner): Zancada rápida (efecto en el gancho de reglas)
+leg_darkelves	DEm-422	OK	app/js/data.js:6157	Carro de Gélidos: perfil M7 HA5 HP4 F4 R5 H4 I5 A6 Ld9, salvación 4+ (comparado con la tabla del libro)
+leg_darkelves	DEm-423	OK	app/js/data.js:6157	Carro de Gélidos: 125 pts, tamaño 1-1, tipo heavyChar, peana 50x100 (unitCost y límites sondeados)
+leg_darkelves	DEm-424	OK	app/js/rules.js:2890	Carro de Gélidos: Carro (efecto en el gancho de reglas)
+leg_darkelves	DEm-425	OK	app/js/rules.js:604	Carro de Gélidos: Orden cerrado (efecto en el gancho de reglas)
+leg_darkelves	DEm-426	OK	app/js/rules.js:6666	Carro de Gélidos: Reflejos élficos (efecto en el gancho de reglas)
+leg_darkelves	DEm-427	OK	app/js/rules.js:599	Carro de Gélidos: Miedo (efecto en el gancho de reglas)
+leg_darkelves	DEm-428	OK	app/js/rules.js:5641	Carro de Gélidos: Primera carga (efecto en el gancho de reglas)
+leg_darkelves	DEm-429	OK	app/js/rules.js:6940	Carro de Gélidos: Odio (Altos Elfos) (efecto en el gancho de reglas)
+leg_darkelves	DEm-430	OK	app/js/rules.js:8243	Carro de Gélidos: Impacto (efecto en el gancho de reglas)
+leg_darkelves	DEm-431	OK	app/js/rules.js:276	Carro de Gélidos: Estupidez (efecto en el gancho de reglas)
+leg_darkelves	DEm-432	OK	app/js/data.js:3015	Hacha del Verdugo (70 pts, cat w): FP −2, Golpe letal, mágica, golpea último; hiere siempre con 2+.
+leg_darkelves	DEm-433	OK	app/js/data.js:3016	Espada de la Ruina (65 pts, cat w): Mágica; sin salvación de armadura, especial ni regeneración contra sus heridas.
+leg_darkelves	DEm-434	OK	app/js/data.js:3017	Tomador de Vidas (35 pts, cat w): Disparo 24", F3, FP −1, Perforación (1), Disparos múltiples (D3+1), ataques envenenados y mágicos.
+leg_darkelves	DEm-435	PARCIAL	app/js/data.js:3018	Látigo de Agonía (30 pts, cat w): Solo Maestros de Bestias Altos: F+1, FP −1, mágico, Ataca primero; el modelo que sufra una herida no salvada tiene −1 R el resto de la partida. — −1 R permanente se aplica a la unidad entera (no por modelo herido); aproximación documentada
+leg_darkelves	DEm-436	OK	app/js/data.js:3019	Escudo de Ghrond (40 pts, cat a): Escudo; los ataques contra él sufren −1 Fuerza.
+leg_darkelves	DEm-437	OK	app/js/data.js:3020	Armadura de Sangre (30 pts, cat a): Infantería o caballería: armadura 5+ que mejora 1 por herida no salvada causada (máx. 2+).
+leg_darkelves	DEm-438	OK	app/js/data.js:3021	Colgante de Khaeleth (40 pts, cat t): Salvación especial 5+ contra heridas de ataques de F4 o menos y 4+ contra F5 o más.
+leg_darkelves	DEm-439	OK	app/js/data.js:3022	Perla de la Desolación Infinita (15 pts, cat t): El portador y su unidad ganan Inmune a la psicología.
+leg_darkelves	DEm-440	OK	app/js/data.js:3023	Estandarte de Nagarythe (65 pts, cat s, estandarte): La unidad gana Tozudos y +1 a la resolución del combate.
+leg_darkelves	DEm-441	OK	app/js/data.js:3024	Estandarte de Matanza (40 pts, cat s, estandarte): Al cargar, +D3 resolución adicional.
+leg_darkelves	DEm-442	OK	app/js/data.js:3025	Estandarte de Har Ganeth (25 pts, cat s, estandarte): La unidad mejora +1 la FP de sus armas de combate.
+leg_darkelves	DEm-443	DEFECTO	app/js/data.js:3026	Estandarte de Sangre Fría (20 pts, cat s, estandarte): Un solo uso: en un chequeo de Ld (también de Ruptura) tira un D6 extra y descarta el más alto. — uso automático sin consultar al jugador; ahora popup de uso al fallar el chequeo (v892)
+leg_darkelves	DEm-444	OK	app/js/data.js:3027	Huevo de Dragón Negro (35 pts, cat e, único): Un solo uso, Fase de Mando: hasta el final del turno Resistencia 6 y aliento nocivo (F4, sin armadura, −1 HA).
+leg_darkelves	DEm-445	OK	app/js/data.js:3028	Diente de Hidra (30 pts, cat e): Arma arrojadiza 9", F propia, FP −3, mágica, Mover y disparar, Disparo rápido; puede apuntar a un personaje de la unidad.
+leg_darkelves	DEm-446	OK	app/js/data.js:3029	Ojo Guía (25 pts, cat e, único): Un solo uso: el portador y su unidad repiten los impactos fallados en la Fase de Disparo.
+leg_darkelves	DEm-447	OK	app/js/data.js:3030	Bastón Negro (55 pts, cat x): Al lanzar tira un D6 extra y descarta el más bajo; si dos dados sacan 1 es percance.
+leg_darkelves	DEm-448	OK	app/js/data.js:3031	Familiar de Enfoque* (10 pts, cat x, único): Un solo uso: al lanzar, coloca un marcador a 12" del Mago; alcance, visión y efectos del hechizo se miden desde él.
+leg_darkelves	DEm-449	OK	app/js/data.js:3032	Tomo de Furion (15 pts, cat x): Conoce un hechizo más.
+leg_darkelves	DEm-450	DEFECTO	app/js/data.js:6809	Dragón Negro (Señor Oscuro y Suprema Hechicera, txt:747-778): las fauces dentadas (F, sin FP, Perforante (2), Heridas múltiples (2), un Ataque obligatorio cada turno) eran garras normales; corregido con ranuras fauces 1 + garras 5 (FP −2); test v892-dem-dragon-fauces
+leg_darkelves	DEm-451	DEFECTO	app/js/rules.js:4836	Estandarte de Sangre Fría (txt:987-994): se gastaba automáticamente al fallar el chequeo; ahora popup de uso; test v892-dem-estandarte-sangre-fria

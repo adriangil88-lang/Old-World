@@ -1,0 +1,81 @@
+id	mi_veredicto	evidencia	nota
+C4-070	DEFECTO	rules.js:6738,6751,6752,6798 (antes Math.max; ahora ab += )	Core p.165 Reglas acumulativas: Perforante de regla/estandarte/forja se suma al del arma (ej. ejemplo Armour Bane 2+1=3). Prioridad ejercito/unica>universal: sin mecanismo generico, se resuelve en data (sr/ITEMS); corregido solo lo acumulativo. Test en 240
+core_7-035	OK	rules.js:1510-1519 (3 marcadores rich), 9518-9519 (gana quien controle mas objetivos al final; centerController), 9212 (no puntua por turno)	Texto: varios objetivos, gana el que controle mas al final
+core_7-036	OK	rules.js:9491-9499 (4 cuartos, unidades completamente dentro via corners(u), huidas excluidas), 9522 (gana quien controle mas cuartos)	Empate de unidades: nadie controla el cuarto
+core_7-037	DEFECTO	rules.js:803 SFEAT_CORE(sec,z) featp, 1476, 1509; main.js:1088 boton	Core: rasgo en el centro O en posicion bien defendida. Centro existia; variante defendida AUSENTE -> implementada (monumento en la zona del Jugador 2). Test 240
+core_7-044	OK	rules.js:704 (surprise turns:6); concesion en s.conceded (finish 9518-9522)	seis rondas, hasta concesion
+core_7-050	OK	rules.js:703 (colina 14" + feat monolith/monumento via featPick, obj vp:200 at:end), 9487 (+50 normal) ; 1472 featPick	+200 al controlar el rasgo al final, ademas del bono normal
+core_7-051	OK	rules.js:1909 ZONE_CHOICE, 1950-1956, 2005-2022 altDoZone (ganador elige zona A/B), 2064 altDoFirst; main.js:1688-1689 popups; despliegue alterno	ganador de la tirada elige primer desplegador y zona
+core_7-057	OK	rules.js:705 (feat monolith + featPick + colina 14" central)	terreno p.268 + colina central con monolito o monumento
+core_8-018	OK	data.js:2368 (vx D3+3 F4 FP-1 diff nolos size 3 rango 15 VL9); rules.js:8866-8892 (D6" con dado de dispersion, solo enemigos que toca o cruza), 6176-6182 (colocacion, terreno dificil sin LoS)	FAQ Core p.327 aplicada (dificil, no peligroso)
+core_8-024	DEFECTO	data.js:2407; rules.js:3871-3877 tplPlan (dado de dispersion ausente) -> corregido con rzD6 tplPlan:2 (1-2 Impacto no se mueve); tplExtras 3880	Core p.95 Scatter: Impacto = no se mueve. Antes siempre se desviaba
+core_8-035	OK	data.js:2357; rules.js:6002 (2D6 impactos con perfil del lanzador attackProfile), 6011, 6527-6539 doppelLast (FAQ Strike Last -> I1), dual.oneAttack (FAQ un solo ataque -> 1 impacto)	solo helsturm define oneAttack en datos
+core_8-039	OK	data.js:2384 (VL 8 FAQ p.333); rules.js:6258 (fx cabal en unidad del lanzador+unida), 2887 (6+ especial solo no magico), 602 has0 Terror/Miedo, 6039 expiracion	
+core_8-045	DEFECTO	data.js:2310 (VL8 FAQ, F4 FP-1); rules.js:3871-3877 plan fist (all:true amigos y enemigos) -> mismo defecto del dado de dispersion, corregido	
+core_8-047	OK	data.js:2315 (VL7 18"); rules.js:5640 (solo personajes amigos incl. trabados), 6192-6200 (2D6, doble 1 pierde 1 Herida, >3" enemigos, manualReloc popup)	
+core_8-049	OK	data.js:2313; rules.js:4420 (repite 1 disparo), 7769 (repite 1 melee), 6749 (+1 FP melee), 2371 rangedOf (+1 FP proyectil, via fx evilsun); aura 12 en 6300-6301	Primer intento de 'defecto' (FP proyectil) descartado: ya estaba en rangedOf; prueba v885 de regresion
+core_8-050	OK	data.js:2314 (VL8 FAQ); rules.js:6283-6285 (fx charge a unidades en mando), 4986 chargeReach +3, 5133/5430 +D3	
+core_8-051	OK	data.js:2316 (VL8 size5 2D6 D3+3 F5 FP-1 all diff); rules.js:8866-8892 (dist 2D6, VX0.all amigos y enemigos)	FAQ Core p.334
+C5-109	OK	rules.js: throughRanks (resolveCombats, paso 1.1), contactSideOf, charGeom kind 'thru', syncJoined (vuelta a la posicion), frontLayout/rearChars (thru)	PARCIAL->OK: implementada la mecanica (popup 'Moverse por las filas', inactivo primero, Too Many Characters, vuelve al terminar). Test v885-mover-por-las-filas*
+C5-114	OK	rules.js: throughRanks + charContact (contacto real de peana), 7110/7817 solo atacan los que tocan	PARCIAL->OK, ver C5-109
+C5-133	OK	rules.js: champDiff/champView/champPick, step11Weapons (campeon como modelo propio con popup 'Arma mágica'/'Arma de combate')	PARCIAL->OK: eleccion de arma separada para campeon con equipo distinto. Test v885-campeon-equipo-distinto*
+core6-030	DEFECTO	NA heredado era falso. rules.js TERRAIN_ALT (count/weight/check/aiPlace); main.js terrainEditor (boton Colocacion alterna, tirada enfrentada, popup OK, confirmacion)	AUSENTE->implementado: Core p.268 colocacion alterna con tirada, 12" del centro y del rival, 1 elemento/12", pesos por tamano. La IA elige por muestreo legal (en el editor previo a la partida no hay aiPick). Test v885-colocacion-alterna-terreno
+core6-091	OK	rules.js:1690-1692 (detOf), 2170-2195 (placeDetOne <=3" misma zona; detToReserve/detArrive llegan juntos), 1734 (reserva solo la regimental), 10564 (3" al desplegar a mano)	Core p.282 Regimental Deployment releido a fondo
+core6-096	DEFECTO	rules.js:5217-5230 supportCharges; 5416-5426 declaracion; 10486,10495,10502,10754,10925 (fin de Movimientos de carga)	Core p.283: la carga de apoyo solo contra una unidad que SI llego a contacto con la regimental (no se comprobaba) y al final de los Movimientos de carga (solo se hacia al acabar la fase). Corregido. Test v885-carga-de-apoyo
+core6-099	OK	rules.js:1734 (D6=1 reserva por unidad, personaje unido va con su unidad con una sola tirada), reinforcePos (unidades M0 tocando el borde), detToReserve	Se anade linea de registro. La tirada es de createGame (sin ventana previa: se resuelve antes de empezar la partida)
+core6-100	OK	rules.js:1003 RO (+1 al que acabo de desplegar antes / ganador elige), 1160-1200 firstRoll con ackT y tabla	Core p.286
+core6-109	DEFECTO	main.js:715 PITCHED y boton sScnP (nuevo)	Tabla de batallas campales D6 solo existia para campana de liga; anadido boton con tabla y tu numero antes de aplicar (Core p.287). Orden de la tabla verificado
+C20	OK	data.js:2256 (ct_lancers: spear:true, spearAp:1, spearAb:1); rules.js:6757 chgE, 6761 (S+1 y FP-1 solo si chgE), 6762 (Perforante 1 siempre)	Releido con perfil cathay_aj.txt:3154 (S+1, FP-1, Perforante 1, Lucha en fila adicional) y FAQ p.48; la nota heredada 'perfil generico de lanza' era falsa
+RQ01	DEFECTO	rules.js:8577 fanPlace (nuevo), 8679 (liberar sin exclusion de trabada)	FAQ: se puede soltar trabada SI cabe a 3" sin tocar peanas; antes se colocaba sin comprobar sitio. Corregido + test v885-fanatico-sitio-legal
+RQ02	DEFECTO	rules.js:8591-8600 fanaticMove (continua en linea recta hasta quedar libre; golpea todas las unidades cruzadas)	Antes se paraba encima de la unidad. Corregido. Tambien: movimiento en Movimientos obligatorios de CADA turno (RH p.26), no al inicio del turno del dueno: rules.js compulsoryMoves final, direccion elegida en ese momento (popup 'Direccion del Fanatico'). Tests v885-fanatico-continua / v882 actualizado
+RQ03	OK	data.js:4025 (coste 25/Fanatico dentro de la unidad, per unit); rules.js:8679 los Fanaticos viven en s.fanatics, no son unidades (no puntuan PV)	
+RQ04	OK	rules.js:8596 (stakeU: has(t,'stakes') && !t.everMoved && !t.fleeing; para en seco y muere), 8606 mensaje	Cualquier direccion: la ruta del Fanatico cruza el rectangulo de la unidad
+RQ05	OK	rules.js:8603 (hostileTerrain en rango de mando de unidad enemiga no huyendo ni trabada -> test de Terreno peligroso, 1 muere)	
+RQ06	OK	rules.js:6883 (mS +1 montura Big 'Uns), 6775 (S+1 y Perforante 1 jinete), 5254-5269 chargeImpacts usa F sin modificar (imp.S del perfil base)	
+RQ07	OK	rules.js:4342-4350 (r.diver: D3 completo, popup 'Goblin volador' con rumbos y 'hacia personaje'), 4352	
+RQ08	OK	rules.js:5206 fearsFrom (fearElves && isElf => Miedo), 5199 terrorTo (solo con regla terror)	El Miedo de los Elfos no da Terror a los Goblins
+RQ09	OK	rules.js:6547-6556 (glowyBoom), 6556 tryDispel(..., glowyBoom): sustituye la dispersion de Mago aunque explote	
+RQ13	OK	rules.js:8108-8117 motherlyAttack (att = {..., items: [], banner: null})	Sin arma magica en Amor maternal
+RQ14	OK	rules.js:5663 (aj_idol_gork: +3 alcance solo si sp.range > 0), data.js:3133	Los hechizos Self no amplian su aura
+RQ26	OK	rules.js:6294 (se reemplaza el efecto previo), 2908 y 4434 (some(): un solo +), data.js hechizo lightProt	No acumulable
+C5-086	OK	rules.js:426-427 cavTT/infTT (personaje con mount cuenta como caballeria; tt 'char' en datos), 2803 sameTTc, 9673-9674 (solo se une a caballeria si va montado)	re-medido a file:line v885. re-medido; la evidencia heredada 'data.js tt' era inexacta
+C5-089	OK	data.js:1235 he_dragonmage (T5 W6), 794 orc_warboss_wyvern (T6 W7): perfiles de monstruo montado con T/W mejoradas	re-medido a file:line v885. por dato; sin mecanica adicional
+C5-090	OK	data.js:1339 tk_king_chariot (W7 = heridas del carro + personaje, T unica = la mayor), rules.js:2858 woundNeed contra T	re-medido a file:line v885. T unica en datos (la mayor); no hay T separadas
+C5-092	OK	rules.js:3506 isLone, 3580 (vision/arco), 2264 isColumn; unidad con personaje usa formacion de la unidad (joined sin formacion propia)	re-medido a file:line v885. evidencia parcial: la adopcion de formacion es estructural (el personaje no tiene files propios)
+C5-093	OK	rules.js:3506 isLone, 3422 is360, 3580, 602 has0 (skirmish && isLone)	re-medido a file:line v885.
+C5-099	OK	rules.js:9774-9785 doJoin (varios personajes en host.joined), joinCheck 9700-9770; sin union entre dos personajes	re-medido a file:line v885.
+C5-100	OK	rules.js:678-682 usOf (suma us de joined vivos)	re-medido a file:line v885.
+C5-102	OK	rules.js:4750-4755 destroy (survivors vs runDown: alcanzada la unidad, los personajes mueren; j.fleeing = u.fleeing)	re-medido a file:line v885.
+C5-103	OK	rules.js:4750-4755 (no runDown: sobreviven como Lone, hostId borrado)	re-medido a file:line v885.
+C5-105	OK	rules.js:9807-9815 doLeave (no si host.moved/charged/fleeing/immovable/joinedMove), 10524-10526 (Movimientos restantes)	re-medido a file:line v885.
+C5-106	OK	rules.js:3429 (la unidad no tapa la vision del personaje unido), 2761; geom.js unitDist	re-medido a file:line v885. evidencia parcial: solo vision y reparto; medicion de distancias es de geom.js
+C5-108	OK	rules.js:2425-2431 mvOf (movimiento del modelo mas lento con restricciones de ambos), 2256	re-medido a file:line v885.
+C5-111	OK	rules.js:2802-2810 (5+ modelos del mismo tipo de tropa), 4575 (Look Out Sir con plantilla)	re-medido a file:line v885.
+C5-112	OK	rules.js:2802-2810 (cuenta modelos del mismo tipo que el personaje; el mando cuenta)	re-medido a file:line v885.
+C5-115	OK	rules.js:7110-7130 y 7817 (solo atacan personajes en contacto, charContact), 2761 (impactos/pisoton <5 de tropa)	re-medido a file:line v885.
+C5-117	OK	rules.js:3884 (exceso del campeon no pasa a la unidad), 2974 (exceso de Heridas multiples se pierde), 4559	re-medido a file:line v885.
+C5-119	OK	rules.js:6985-6992 setupDuels (el jugador activo lanza primero: bucle por unidad activa, popup 'Desafío')	re-medido a file:line v885.
+C5-120	OK	rules.js:6939 duelists, 6940 duelEligible (personajes/campeones en o adyacentes a la fila de combate: rearChars excluye)	re-medido a file:line v885.
+C5-121	OK	rules.js:6997-7012 (el rival nomina al aceptante; canRefuse), 6940	re-medido a file:line v885.
+C5-125	OK	rules.js:7280 duelSwing, 6952 duelOn, 7682 duelLoneX (el resto no puede atacar a los duelistas)	re-medido a file:line v885.
+C5-126	OK	rules.js:7157 mountOnlyPass (si el rival o el jinete mueren antes, se pierden los ataques de la montura)	re-medido a file:line v885.
+C5-128	OK	rules.js:6952 duelOn, 7682 duelKeep (el desafio continua mientras ambos vivan y trabados)	re-medido a file:line v885. evidencia parcial: la continuidad se infiere de duelOn/duelKeep
+C5-129	OK	rules.js:3525 lb() (alcance en pulgadas, minimo-maximo en las armas con min), data.js:408-414 W	re-medido a file:line v885.
+C5-130	OK	rules.js:5246 (S/ap/ab de arma), data.js:408-414 (s, ap negativo como numero positivo)	re-medido a file:line v885.
+C5-131	OK	rules.js:7386 step11Weapons (arma en cada paso 1.1 de cada Elegir combate y pelear)	re-medido a file:line v885.
+C5-132	OK	rules.js:7386 step11Weapons bucle [u, ...joinedLive(u), campeon] (personajes eligen por separado; v885 campeon con equipo distinto)	re-medido a file:line v885.
+C5-134	OK	rules.js:396-397 (u.hwOn: arma de mano sin AP), 7425 (arma de combate vs mano)	re-medido a file:line v885.
+C5-137	OK	data.js:474,959 melee {sb:2,ap:2,ab:1,twoHands,last} (Arma a dos manos)	re-medido a file:line v885.
+C5-138	OK	rules.js:6760 (alabarda: FP-2 contra cargados), data.js melee {sb:1,ap:1,ab:1,twoHands}	re-medido a file:line v885.
+C5-139	OK	rules.js:6801 flailFirst/6805 abCharge (mayal / maza: F y Perforante solo contra cargados), data.js:520	re-medido a file:line v885.
+C5-141	OK	rules.js:6759 (lanza S+2 FP-2 Perforante 1 solo con chgE), 6758 lanceOff	re-medido a file:line v885.
+C5-142	OK	rules.js:6761-6762 spear, 6741 ((d.spear && !u.chargeOK) fila extra solo sin cargar)	re-medido a file:line v885.
+C5-143	OK	rules.js:6741 (d.melee?.thrown && u.chargeOK), data.js:4005,4068,4128 thrown	re-medido a file:line v885.
+C5-144	OK	rules.js:6741 (d.melee?.thrust fila extra siempre), 6736 sin apoyo si cargo	re-medido a file:line v885.
+C5-151	OK	data.js:526 (24" F4 FP-1 Perforante 1 Disparos multiples 3 Ponderoso), 3801 (pistola de repeticion)	re-medido a file:line v885.
+C5-156	OK	data.js:4159,4162 (honda 18" F3 disparos 2 ms)	re-medido a file:line v885.
+C5-157	OK	data.js:514 (alcance 9" disparo rapido), rules.js:7271 (hacha arrojadiza: solo Disparo rapido)	re-medido a file:line v885. F+1 del hacha no re-medida
+C5-160	OK	data.js:46-48 ARM (sin armadura 7, ligera 6) y av()	re-medido a file:line v885.
+C5-161	OK	data.js:48 av(): shield resta 1 a la armadura	re-medido a file:line v885.
+C5-162	OK	rules.js:7425 shB (arma a dos manos: no usa escudo salvo Parada), 7419	re-medido a file:line v885.
+C5-163	OK	data.js:48 av(): barding resta 1	re-medido a file:line v885.

@@ -64,12 +64,12 @@ T('rh-qa-024', F, 'Hombres Bestia: 0-1 Piedra de las Manadas por ejército (incl
   eq([A(1), A(2)], [[], ['Aliados (Hombres Bestia · Gran Ejército): ' + MSG]], 'en el contingente aliado');
 });
 T('rh-qa-027', F, 'Necroesfinge: el Golpe decapitador es UN ataque adicional por turno', () => {
-  const s = game([{ type: 'tk_necrosphinx', models: 1 }], [{ type: 'state_troops', models: 20 }], { f: ['tk', 'empire'] }); const a = U(s, 'tk_necrosphinx'), d = U(s, 'state_troops', 1); d.files = 5; engage(s, a, d); cur(s);
+  const s = game([{ type: 'tk_necrosphinx', models: 1, opts: ['es'] }], [{ type: 'state_troops', models: 20 }], { f: ['tk', 'empire'] }); const a = U(s, 'tk_necrosphinx'), d = U(s, 'state_troops', 1); d.files = 5; engage(s, a, d); cur(s);
   diceAll(4); const o = asks(s, (q) => fight(q), [0, 1], (n) => (/Aguij/.test(n.title) ? 'n' : undefined)); const b = blows(o.r, 'Necroesfinge'); ok(b.some((x) => x.n === 1), 'sin el ataque decapitador'); eq(b.reduce((t, x) => t + x.n, 0), UNITS.tk_necrosphinx.A + 1, 'ataques totales (A + 1)');
 });
-T('rh-qa-029', F, 'Ataúd de las Almas: puede hacer el Movimiento de reserva al final de la fase de Disparo si tiene la regla', () => {
+T('rh-qa-029', F, 'Ataúd de las Almas: NO puede hacer el Movimiento de reserva al final de la fase de Disparo aunque tenga la regla (FAQ RH 1.5.3, 7-jul-2026, entrada revisada: sustituye al «Yes» de la 1.5.2)', () => {
   const s = game([{ type: 'tk_casket', models: 1 }], [{ type: 'orc_boyz', models: 10 }], { f: ['tk', 'orcs'], phase: 'shoot' }); const c = put(U(s, 'tk_casket'), 36, 40); cur(s);
-  withSr('tk_casket', ['reserveMove'], () => { const r = R.previewMove(s, c.id, { x: 36, y: 38, face: c.face }, false, true); ok(r.ok, 'no puede hacer el Movimiento de reserva: ' + r.reason); });
+  withSr('tk_casket', ['reserveMove'], () => { const r = R.previewMove(s, c.id, { x: 36, y: 38, face: c.face }, false, true); ok(!r.ok, 'la 1.5.3 prohíbe el Movimiento de reserva del Ataúd'); });
 });
 T('rh-qa-030', F, 'Resucitar modelos en una unidad de Escaramuzadores: los modelos resucitados vuelven a la unidad y quedan en coherencia (a ≤ 1" de otro modelo)', () => {
   const k = 'vc_risen'; ok(UNITS[k].sr.includes('skirmish'), 'montaje: unidad de Escaramuzadores (' + k + ')');

@@ -839,3 +839,37 @@ dm_herald_slaanesh_chariot_w2	x_dm_herald_slaanesh_chariot	0	G	dm_herald_slaanes
 dm_herald_slaanesh_exalted_w1	x_dm_seekerchariot	0	G	dm_herald_slaanesh_exalted	bestias de tiro delante, tripulación detrás
 dm_herald_slaanesh_exalted_w2	x_dm_seekerchariot	0	G	dm_herald_slaanesh_exalted	bestias de tiro delante, tripulación detrás
 he_noble_tiranoc	x_he_prince_tiranoc	0	G	he_prince_tiranoc	bestias de tiro delante, tripulación detrás
+orc_bully	orc_boyz	0	G	orc_boyz	cara del modelo hacia el frente
+ng_warboss_squig	squig_hoppers	0	G	squig_hoppers	cabeza de la montura/monstruo (y jinete) hacia el frente
+ng_bigboss_squig	squig_hoppers	0	G	squig_hoppers	cabeza de la montura/monstruo (y jinete) hacia el frente
+woc_exalted_steed	woc_lord_steed	0	G	woc_lord_steed	cabeza de la montura/monstruo (y jinete) hacia el frente
+woc_aspiring_steed	woc_lord_steed	0	G	woc_lord_steed	cabeza de la montura/monstruo (y jinete) hacia el frente
+woc_sorc_steed	woc_lord_steed	0	G	woc_lord_steed	cabeza de la montura/monstruo (y jinete) hacia el frente
+woc_exsorc_steed	woc_lord_steed	0	G	woc_lord_steed	cabeza de la montura/monstruo (y jinete) hacia el frente
+woc_aspiring_steed_amb	woc_lord_steed	0	G	woc_lord_steed	cabeza de la montura/monstruo (y jinete) hacia el frente
+bm_razorgors	procedural	0	C	proc	cabeza de la montura/monstruo (y jinete) hacia el frente
+woc_cultists	x_woc_marauders	0	G	woc_marauders	cara del modelo hacia el frente
+woc_magister	woc_ex_sorc	0	G	woc_ex_sorc	cara del modelo hacia el frente
+woc_champion_ruin	x_woc_aspiring	0	G	woc_aspiring	cara del modelo hacia el frente
+bm_chieftain_ruin	bm_wargor	3.1416	G	bm_wargor	Wargor: con la flecha alejándose se ve el pecho y el rostro cornudo; con la flecha hacia la cámara se ve la espalda -> giro 180°
+tk_king_steed	vc_wightlord_steed	0	G	vc_wightlord_steed	cabeza de la montura/monstruo (y jinete) hacia el frente
+tk_king_barded	vc_wightlord_steed	0	G	vc_wightlord_steed	cabeza de la montura/monstruo (y jinete) hacia el frente
+tk_prince_steed	vc_wightlord_steed	0	G	vc_wightlord_steed	cabeza de la montura/monstruo (y jinete) hacia el frente
+tk_prince_barded	vc_wightlord_steed	0	G	vc_wightlord_steed	cabeza de la montura/monstruo (y jinete) hacia el frente
+tk_herald_steed	vc_wightlord_steed	0	G	vc_wightlord_steed	cabeza de la montura/monstruo (y jinete) hacia el frente
+tk_herald_barded	vc_wightlord_steed	0	G	vc_wightlord_steed	cabeza de la montura/monstruo (y jinete) hacia el frente
+tk_hpriest_steed	vc_wightlord_steed	0	G	vc_wightlord_steed	cabeza de la montura/monstruo (y jinete) hacia el frente
+tk_hpriest_barded	vc_wightlord_steed	0	G	vc_wightlord_steed	cabeza de la montura/monstruo (y jinete) hacia el frente
+woc_champion_ruin_steed	woc_lord_steed	0	G	woc_lord_steed	cabeza de la montura/monstruo (y jinete) hacia el frente
+woc_champion_ruin_daemon	woc_aspiring_daemon	0	G	woc_aspiring_daemon	cabeza de la montura/monstruo (y jinete) hacia el frente
+woc_champion_ruin_dragon	woc_galrauch	0	G	woc_galrauch	cabeza de la montura/monstruo (y jinete) hacia el frente
+woc_champion_ruin_chariot	woc_aspiring_cchariot	3.1416	G	woc_aspiring_cchariot	carro (Chosen): bestias a la izquierda -> giro 180°
+bm_chieftain_ruin_tusk	bm_beastlord_tusk	0	G	bm_beastlord_tusk	bestias de tiro delante, tripulación detrás
+ct_levy	x_ct_jade_spear	0	G	ct_jade_spear	cara del modelo hacia el frente
+ct_levy_bow	x_ct_jade	0	G	ct_jade	cara del modelo hacia el frente
+ct_crane	x_ct_jade_spear	0	G	ct_jade_spear	cara del modelo hacia el frente
+ct_ironhail	x_ct_jade	0	G	ct_jade	cara del modelo hacia el frente
+ct_astromancer	x_ct_strategist	0	G	ct_strategist	cara del modelo hacia el frente
+ct_astromancer_horse	x_ct_gatemaster_horse	0	G	ct_gatemaster_horse	cabeza de la montura/monstruo (y jinete) hacia el frente
+ct_supreme	x_ct_strategist	0	G	ct_strategist	cara del modelo hacia el frente
+ct_supreme_horse	x_ct_gatemaster_horse	0	G	ct_gatemaster_horse	cabeza de la montura/monstruo (y jinete) hacia el frente

@@ -35,6 +35,9 @@ button.ghost:hover { border-color: var(--brass); }
 #banner b { font-family: var(--f-display); color: var(--brass2); font-weight: 400; font-size: 17px; }
 #banner small { display: block; color: var(--muted); }
 #toast { position: absolute; left: 12px; bottom: 12px; max-width: min(86%, 440px); background: rgba(20,23,15,.92); border: 1px solid var(--line); border-left: 3px solid var(--brass); border-radius: 8px; padding: 8px 12px; z-index: 6; font-size: 14px; line-height: 1.3; }
+#glNote { position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; background: var(--bg, #14170f); font-size: 16px; line-height: 1.4; }
+#glNote[hidden] { display: none; }
+#glNote h2 { margin: 0 0 10px; }
 #toast.rival { border-left-color: var(--blood); }
 #placebar { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; max-width: 96%; background: rgba(20,23,15,.95); border: 1px solid var(--brass); border-radius: 14px; padding: 8px 10px; z-index: 7; box-shadow: 0 8px 26px rgba(0,0,0,.5); }
 #placebar { flex-direction: column; gap: 4px; padding: 6px 8px; } #placebar .msg { text-align: center; font-size: 13.5px; line-height: 1.2; } .pbrow { display: flex; gap: 5px; justify-content: center; } .btn.ic { min-width: 40px; padding: 4px 8px; font-size: 16px; }
@@ -250,7 +253,8 @@ details.adv summary::-webkit-details-marker { display: none; } details.adv summa
 #tCv { width: 100%; display: block; border-radius: 14px; border: 1px solid #000; box-shadow: 0 8px 22px rgba(0,0,0,.4); touch-action: none; background: #2c3d24; }
 .tsel { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 44px; margin-top: 10px; padding: 6px 8px; border-radius: 12px; background: #14180e; border: 1px solid #2f3624; } .tsel > b { flex: 1 1 100%; font-size: 14px; } .tsel .muted { font-size: 13.5px; }
 .tsel button { border-radius: 10px; min-height: 36px; padding: 5px 12px; background: #232a1b; border: 1px solid #3a4230; font-weight: 600; font-size: 13.5px; } .tsel button.dng { color: #ffb3aa; border-color: #7a3630; margin-left: auto; }
-.tgrp { display: inline-flex; align-items: center; border-radius: 10px; border: 1px solid #3a4230; overflow: hidden; background: #10130b; } .tgrp button { border: 0; border-radius: 0; width: 36px; padding: 0; font-size: 18px; background: none; } .tgrp em { font-style: normal; font-size: 12.5px; color: var(--muted); padding: 0 2px; }
+.tgrp { display: inline-flex; align-items: center; border-radius: 10px; border: 1px solid #3a4230; overflow: hidden; background: #10130b; } .tgrp button { border: 0; border-radius: 0; width: 36px; padding: 0; font-size: 18px; background: none; } .tgx { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; } .tgx button { flex: 1 1 28%; min-height: 40px; white-space: nowrap; }
+.tgrp em { font-style: normal; font-size: 12.5px; color: var(--muted); padding: 0 2px; }
 .tpal { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; margin: 0 -18px; padding: 0 18px 2px; } .tpal::-webkit-scrollbar { display: none; }
 .tpal button { flex: none; display: inline-flex; align-items: center; gap: 7px; border-radius: 12px; padding: 8px 12px 8px 9px; background: linear-gradient(180deg, #262d1d, #1f2518); border: 1px solid #3a4230; font-weight: 600; font-size: 13.5px; white-space: nowrap; } .tpal i { width: 18px; height: 18px; border-radius: 5px; box-shadow: 0 0 0 1px rgba(0,0,0,.5), 0 1px 0 rgba(255,255,255,.25) inset; }
 /* fin de partida y campaña */

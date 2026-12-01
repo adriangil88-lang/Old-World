@@ -1,23 +1,23 @@
 id	fuente	resumen	estado	referencia_codigo	nota
-C5-001	p.190 Unit Strength	Fuerza de Unidad = modelos actuales x FU por modelo (la FU de personajes unidos se suma)	OK	rules.js:165-171	usOf; los personajes unidos suman su FU
+C5-001	p.190 Unit Strength	Fuerza de Unidad = modelos actuales x FU por modelo (la FU de personajes unidos se suma)	OK	rules.js:165-171	usOf; los personajes unidos suman su FU | B3 v875: PARCIAL hallado y corregido: FU de personajes montados en monstruo/carro calculada con el perfil base (Dragón Negro 3 en vez de 9; carros de personaje 1 en vez de 3/5)
 C5-002	p.190 Troop Type Tables	Modelos por fila minimos para dar Bonificacion de Filas	OK	rules.js:1340-1353; data.js:30-44	rankBonus cuenta filas con >= minRank modelos; no cuenta en Columna, Escaramuza, Alterada ni personajes/maquinas
 C5-003	p.190 Troop Type Tables	Bonificacion maxima de filas por tipo de tropa	OK	rules.js:1352; data.js:30-44	min(n, maxRank); Horda +1 en data.js:384
 C5-004	p.190 Regular Infantry	Tabla: 5 por fila, +2 max, FU 1	OK	data.js:30	
-C5-005	p.191 Heavy Infantry	Tabla: 4 por fila, +2 max, FU 1	OK	data.js:31	
+C5-005	p.191 Heavy Infantry	Tabla: 4 por fila, +2 max, FU 1	OK	data.js:31	B3 v875: PARCIAL hallado y corregido: Falange mercenaria (infantería pesada) conservaba 5 por fila en vez de 4
 C5-006	p.191 Monstrous Infantry	Tabla: 3 por fila, +2 max, FU 3	OK	data.js:32	
 C5-007	p.191 Swarms	Tabla: sin filas, FU 3	OK	data.js:40	minRank 99 = sin bonus
 C5-008	p.192 Light/Heavy/Monstrous Cavalry, War Beasts	Tablas: 5/+1/2, 4/+1/2, 3/+1/3, 5/+1/1	OK	data.js:33-37	
-C5-009	p.194 Chariots	Tablas: ligero 3/+1/3, pesado -/-/5	OK	data.js:38-39	
-C5-010	p.195 Monsters	Tabla criatura monstruosa/behemot: sin filas, FU = Heridas iniciales	OK	data.js:41-42,381	d.us = d.W para monCreature/behemoth; usOf = models x us
+C5-009	p.194 Chariots	Tablas: ligero 3/+1/3, pesado -/-/5	OK	data.js:38-39	B3 v875: PARCIAL hallado y corregido (FU de personajes en carro: ligero 3, pesado 5)
+C5-010	p.195 Monsters	Tabla criatura monstruosa/behemot: sin filas, FU = Heridas iniciales	OK	data.js:41-42,381	d.us = d.W para monCreature/behemoth; usOf = models x us | B3 v875: PARCIAL hallado y corregido (FU = Heridas finales del personaje montado en monstruo)
 C5-011	p.197 War Machines	Tabla maquina de guerra: FU = Heridas iniciales	OK	rules.js:175	usOf usa startModels x W (Heridas iniciales)
 C5-012	p.190 FAQ 1.5.2 Regular Infantry	Press of Battle: la fila de combate (orden de combate, salvo el turno de carga) tiene 2 filas de fondo	OK	rules.js:3949-3951	Excluye lanza/empuje/escaramuza; segunda fila ataca con los mismos Ataques
 C5-013	p.190 FAQ 1.5.2 Regular Infantry	Massed Infantry: +1 resultado de combate si el bando tiene mayor FU e incluye infanteria regular/pesada	OK	rules.js:4731-4732	usAfter compara FU de ambos bandos
 C5-014	p.190 FAQ 1.5.2 Regular Infantry	Parry: arma de mano + escudo mejora la armadura en 1 en combate, maximo 3+	OK	rules.js:1645	Solo regInf/heavyInf con escudo, sin lanza/empuje/dos manos/extra; svOf>3 asegura el tope 3+
 C5-015	p.191 FAQ 1.5.2 Heavy Infantry	Press of Battle, Massed Infantry y Parry tambien para infanteria pesada	OK	rules.js:3949,4732,1645	Mismas condiciones tt in [regInf, heavyInf]
 C5-016	p.191 Heavy Infantry	Steady in the Ranks: no queda Alterada por flanco/retaguardia salvo enemigo FU 10+	OK	rules.js:4299-4305	Umbral 10 si tt=heavyInf, 5 en el resto; solo en Orden cerrado/abierto no se distingue (aplica tambien a escaramuza, sin efecto)
-C5-017	p.191 Monstrous Infantry	Clumsy: solo admite personajes tambien Clumsy	OK	rules.js:5918-5919	FAQ: un Clumsy puede unirse a unidad no Clumsy (clC)
+C5-017	p.191 Monstrous Infantry	Clumsy: solo admite personajes tambien Clumsy	OK	rules.js:5918-5919	v877 (B3 t3): el bloqueo por monstruo era total (isMonster incluia monInf/monCav) y el Clumsy era inalcanzable; corregido con isMonsterTT y la excepcion del personaje Clumsy; test v877-union-torpe-*
 C5-018	p.191 Swarms	Insignificant: se puede trazar linea de vision a traves de un enjambre	OK	rules.js:2089	rayBlockedByUnits ignora enjambres
-C5-019	p.191 Swarms	Insignificant: los enjambres se ignoran al elegir objetivo entre personajes enemigos	OK	rules.js:2114	loneProtected ignora enjambres al hallar el blanco mas cercano
+C5-019	p.191 Swarms	Insignificant: los enjambres se ignoran al elegir objetivo entre personajes enemigos	OK	rules.js:2114	v877 (B3 t3): loneProtected sigue contando enjambres como protectores; ahora los ignora (D(f).tt !== swarm); test v877-solitario-enjambre-no-protege
 C5-020	p.191 Swarms	No One Cares: los enjambres nunca causan Panico en unidades amigas	OK	rules.js:2912	Nadie se preocupa: ningun enjambre causa Panico
 C5-021	p.191 Swarms / p.191 War Beasts	Undisciplined: no usan Presencia Inspiradora ni Mantened la Posicion	OK	rules.js:2654,1418,2658	undisc(u) con excepciones runPack/boundSpirits; bsbNear y gen lo respetan
 C5-022	p.192 Light Cavalry	Split Profile: las reglas especiales de jinete/montura se aplican a ambos salvo indicacion	OK	data.js:u() 376-387	Perfil unico por unidad; sr a nivel de unidad
@@ -27,7 +27,7 @@ C5-025	p.192 Light Cavalry	Impactos de carga y Pisoton usan la F de la montura	O
 C5-026	p.192 Light Cavalry	Tirada de salvacion usa la armadura del jinete	OK	rules.js:1451-1466	svOf sobre Sv de la unidad (jinete + barda via av())
 C5-027	p.192 Light Cavalry	Si el jinete llega a 0 Heridas se retira el modelo entero	OK	rules.js:1480-1500	Reserva unica de Heridas (la del jinete)
 C5-028	p.192 Cavalry Support	En ataque de apoyo solo ataca el jinete, no la montura	OK	rules.js:3925,3958	supN suma 1 ataque por modelo de apoyo; los ataques de montura solo van en la fila de frente (mountFrac 4075)
-C5-029	p.192-193 Heavy/Monstrous Cavalry	Split Profile y Cavalry Support (remite a Light Cavalry); Monstrous Cavalry Clumsy	OK	rules.js:5918	Clumsy via clU (monCav)
+C5-029	p.192-193 Heavy/Monstrous Cavalry	Split Profile y Cavalry Support (remite a Light Cavalry); Monstrous Cavalry Clumsy	OK	rules.js:5918	v877 (B3 t3): idem C5-017 para caballeria monstruosa (monCav)
 C5-030	p.194 Light Chariots	Split Profile: usa el Movimiento de las bestias; tripulacion y bestias con sus propias caracteristicas	OK	data.js mountAtk	v763: perfiles exactos por elemento (personaje/tripulación/bestias) con ranuras de ataque; HA/I de todas las monturas con fila en los libros. Sin fila de libro no queda ninguna.
 C5-031	p.194 Light Chariots	Impactos de carga/Pisoton usan la F del carro; carro a 0 Heridas retira el modelo	OK	rules.js:3092-3102	impact S por unidad en data.js; reserva unica de Heridas
 C5-032	p.194 Light Chariots	Iron Shod Wheels: terreno dificil = peligroso	OK	rules.js:5957	"terrainEffects: dangerTest si has(u,""chariot"") y hay terreno dificil"

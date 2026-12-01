@@ -15,7 +15,7 @@ T('core-qa-124', FC, 'Los modelos del grupo de mando siempre van en la fila dela
   const b = mk(false); ok(!b.rc.includes(b.c) && b.L.chars[b.c.id] >= 0, 'control: sin grupo de mando, el personaje ocupa un hueco de la fila delantera');
 });
 T('core-qa-125', FC, 'Un personaje en la última fila (sin hueco delante) no confiere bonificaciones: su Liderazgo no cuenta para la unidad', () => {
-  const mk = (cmd) => { const s = game([{ type: 'state_troops', models: 12, champ: cmd, std: cmd, mus: cmd }, { type: 'empire_general', models: 1 }], [{ type: 'orc_boyz', models: 10 }], { f: ['empire', 'orcs'], phase: 'move' }); const h = put(U(s, 'state_troops', 0), 36, 40); h.files = 3; const c = U(s, 'empire_general', 0); put(c, 36, 46); cur(s); join(s, c, h); R.syncJoined(s); return { h, c, rc: R.rearChars(h), ld: R.ldOf(s, h) }; };
+  const mk = (cmd) => { const s = game([{ type: 'state_troops', models: 12, champ: cmd, std: cmd, mus: cmd }, { type: 'empire_general', models: 1 }], [{ type: 'orc_boyz', models: 10 }], { f: ['empire', 'orcs'], phase: 'move' }); const h = put(U(s, 'state_troops', 0), 36, 40); h.files = 3; const c = U(s, 'empire_general', 0); c.baseW = h.baseW; c.baseD = h.baseD; /* v866a: peana que encaja (si no, iría al flanco y sí conferiría bonificaciones) */ put(c, 36, 46); cur(s); join(s, c, h); R.syncJoined(s); return { h, c, rc: R.rearChars(h), ld: R.ldOf(s, h) }; };
   const a = mk(true), b = mk(false); ok(R.D(a.c).Ld > UNITS.state_troops.Ld, 'montaje: el personaje tiene más Ld (' + R.D(a.c).Ld + ' > ' + UNITS.state_troops.Ld + ')'); ok(a.rc.includes(a.c) && !b.rc.includes(b.c), 'montaje: atrás / delante'); eq(a.ld, UNITS.state_troops.Ld, 'atrás: la unidad usa su propio Ld'); eq(b.ld, R.D(b.c).Ld, 'delante: la unidad usa el Ld del personaje');
 });
 T('core-qa-145', FC, 'Un modelo con dos armas de mano puede elegir combatir con una sola (renunciando al +1 Ataque); los mercenarios no reciben las reglas de ejército', () => {
@@ -87,8 +87,8 @@ T('rh-qa-017', FQ, 'Títere Infernal: también afecta a los hechizos ligados (el
 T('rh-qa-022', FQ, 'Fetiche del Árbol Bruja: no repite las tiradas para herir de un hechizo ligado (solo de los hechizos del portador)', () => {
   const run = (key) => { const s = game([{ type: 'orc_weirdboy', models: 1, items: ['hagtree'] }], [{ type: 'state_troops', models: 10 }], { f: ['orcs', 'empire'], phase: 'shoot' }); const w = put(U(s, 'orc_weirdboy', 0), 36, 40), t = put(U(s, 'state_troops', 1), 36, 26, Math.PI / 2); w.spells = [key]; w.casted = []; w.wizLevel = 2; cur(s); globalThis.__WSL = []; dice(6, 6, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3); diceAll(1); const r = R.apply(s, { t: 'cast', id: w.id, spell: key, target: t.id }); ok(r.ok, r.error); return globalThis.__WSL.slice(); };
   const a = run('fireball'), b = run('ring_fireball'); ok(a.length && b.length, 'montaje: ambos hechizos hieren: ' + a.length + '/' + b.length);
-  const rr = (l) => l.some((x) => JSON.stringify(x).includes('"rrw":true'));
-  ok(rr(a), 'hechizo propio: repite para herir'); ok(!rr(b), 'hechizo ligado: no repite para herir');
+  const rr = (l) => l.some((x) => JSON.stringify(x).includes('"rerollOnes":true'));
+  ok(rr(a), 'hechizo propio: repite los 1 para herir (FAQ 1.5.3)'); ok(!rr(b), 'hechizo ligado: no repite los 1 para herir (FAQ 1.5.3)');
 });
 T('rh-qa-031', FQ, 'Terrores de las profundidades: el número de chequeos de Iniciativa es la Fuerza de Unidad de quien usa la regla, no la de la unidad enemiga', () => {
   const s = game([{ type: 'tk_hpriest', models: 1 }, { type: 'tk_scorpion', models: 1, opts: ['tb'] }], [{ type: 'state_troops', models: 20 }], { f: ['tk', 'empire'], phase: 'strategy', active: 0 });

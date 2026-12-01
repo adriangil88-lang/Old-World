@@ -1,0 +1,133 @@
+# v911 (Fase H6) — extractos de fuentes en internet, consultados el 2026-11-30 (WebSearch/WebFetch).
+# AVISO sobre el método: WebFetch devuelve un resumen de un modelo con citas de <=125 caracteres; la línea entre «comillas» es cita literal de la página; lo demás es paráfrasis fiel de la herramienta ([PARÁFRASIS]) o mi anotación para implementar.
+# Formato: «## [ID] título — URL (fecha)» y debajo lo necesario para implementar.
+# CORRECCIÓN respecto a v910: en v910 se declaró SIN_FUENTE HT-0014 y HT-0052 («no aparecen en ninguna fuente accesible»). Era falso: tow.whfb.app SÍ tiene las páginas (ver abajo). Las filas HT-0014/HT-0052/HQ-0094 pasan a filas HU- con fuente.
+
+## [W11-REWARDS] Tabla de Recompensas del Caos (Chaos Rewards) — AJ La Marcha del Caos — https://tow.whfb.app/special-rules/chaos-rewards (2026-11-30)
+Texto de introducción (citas literales):
+- «The Chaos Rewards table is a narrative way to craft your own unique Champion of Chaos»
+- «Along with a host of options found within their profiles, they are also able to roll on the Chaos Rewards table»
+- «The Chaos Rewards table and the two profiles ... are designed with narrative and campaign play in mind, and are not intended for use in Matched Play» [la página añade que un organizador de torneo puede permitirlas: «should an event organiser wish to allow these rules at their tournament, this is perfectly acceptable»]
+- «To craft your own Champion of Chaos, first choose either the Champion of Ruin profile if you are fielding a Warriors of Chaos army» (o el Chieftain of Ruin si es Beastmen Brayherds) [PARÁFRASIS del final]
+- «You may always choose a Champion of Ruin or a Chieftain of Ruin to be your army's General»
+- «Once your muster list has been created and shared with your opponent, you then roll on the Chaos Rewards table.»
+- «Roll on the Chaos Rewards table three times for each Champion»  «plus any additional rolls purchased when creating your muster list»
+- «Ensure that each roll is done in clear view of your opponent so that they can lament or celebrate each result»
+- «Once all of the rolls are complete, your Champion is ready for battle.»
+- Regla general de aplicación [PARÁFRASIS de la herramienta]: se aplica cada resultado al personaje por turno; los máximos de cada entrada acotan el total; solo la entrada 11 (y 4/8 por repetición) dice qué pasa con un resultado repetido.
+Tabla 2D6 (nombre en inglés; el efecto, literal donde va entre comillas):
+ 2 Curse of Ambition: «Not all gifts bestowed by the Dark Gods are welcome.» El modelo pasa a tener Stupidity; si ya la tiene, «-1 modifier to its Leadership, to a minimum of 2».
+ 3 Flare of Anger: gana Impetuous; si ya la tiene, «apply a -1 modifier to their Leadership (to a minimum of 2)» al comprobar si es Impetuoso.
+ 4 Deadly Precision: «During the Combat phase, the Armour Piercing characteristic of any weapon used by this model (but not its mount, should it have one) is improved by D3.» «If you have already rolled this result, re-roll the 2D6 and apply the new result instead.»
+ 5 Grisly Fortitude: «Improve this model's Wounds characteristic by 1.»
+ 6 Dark Executioner: «Improve this model's Weapon Skill characteristic by 1 (to a maximum of 10).»
+ 7 Daemonic Swiftness: «Improve this model's Initiative Characteristic by 1 (to a maximum of 10).»
+ 8 Unchecked Fury: gana Hatred (all enemies). «If you have already rolled this result, re-roll the 2D6 and apply the new result instead.»
+ 9 Iron Fortitude: «Improve this model's Toughness characteristic by 1 (to a maximum of 7).»
+10 Strength of Chaos: «Improve this model's Strength characteristic by 1 (to a maximum of 10).»
+11 Ruinous Blessings: gana Regeneration (5+); si ya salió este resultado, en su lugar mejora su valor de Regeneración en 1.
+12 Champion of the Gods: «Improve this model's Attacks characteristic by D3 (to a maximum of 7)» y «its Leadership characteristics by 1 (to a maximum of 10)».
+NOTA de ambigüedad: el texto NO dice cuándo se tira el D3 de Deadly Precision ni el de Champion of the Gods. Champion of the Gods es una mejora de perfil (se tira al obtener el resultado). Para Deadly Precision el texto dice «During the Combat phase … improved by D3» sin decir cuándo se tira: se implementa un D3 tirado UNA vez al obtener el resultado (con su propia ventana de aviso y OK), como el D3 de Ataques (decisión según la filosofía del diseño: la mejora es permanente de la partida y el jugador ve el dado; anotada en el código y en las notas de la fila HU).
+Contraste: https://www.newrecruit.eu/wiki/tow/warhammer-the-old-world/warriors-of-chaos/7bc5-40d4-44d5-08aa/champion-of-ruin (2026-11-30) lista la misma tabla (2 Curse of Ambition … 12 Champion of the Gods) con los mismos máximos.
+
+## [W11-CHAMPION] Champion of Ruin (Warriors of Chaos, AJ The March of Chaos p.36; actualizada 2026-09-13) — https://tow.whfb.app/unit/champion-of-ruin (2026-11-30)
+Perfil M4 WS6 BS3 S4 T4 W3 I5 A3 Ld8; 90 pts; Unit Size 1; base 30x30; Infantería pesada y personaje; equipo: arma de mano y armadura pesada.
+Opciones: arma adicional +3 / arma a dos manos +4 / lanza «if appropriately mounted» +4 (una); escudo +2; montura (opcional): Chaos Steed +16, Daemonic Mount +35, Chaos Chariot +110, Chaos Dragon +285; Marca (sustituye a Indivisa) Khorne/Nurgle/Slaanesh/Tzeentch +10 cada una; «May take Gifts of Chaos and or Chaos Mutations up to a total of 50 points.»; «May purchase up to 3 additional rolls on the Chaos Rewards table (+25 points per roll)»; «May purchase magic items up to a total of 100 points.»
+Reglas: Chaos Armour (5+), Ensorcelled Weapons, Gaze of the Gods, Mark of Chaos Undivided, Rallying Cry (+ Marcas).
+NewRecruit (mismo perfil/90 pts) añade que puede tomar TANTO los Dones (Acid Ichor, Aura of Pain, Daemon-Flesh, Dark Majesty, Diabolic Splendour, Enchanting Aura, Extra Arm, Master of Mortals, Poisonous Slime) COMO las Mutaciones (Crown of Horns, Gnarled Hide, Gouge-tusks, Many-limbed Fiend, Muscular Monstrosity, Pelt of Midnight, Rune of the Beast Ascendant, Slug-skin, Uncanny Senses) y armadura completa/pesada.
+DIFERENCIA con el motor v910: el bloque decía «Recompensas del Caos hasta 50 pts» (leído mal); lo de 50 pts son Dones/Mutaciones; las Recompensas son 3 tiradas incluidas + hasta 3 adicionales a +25.
+
+## [W11-CHIEFTAIN] Chieftain of Ruin (Beastmen Brayherds, AJ The March of Chaos p.37) — https://tow.whfb.app/unit/chieftain-of-ruin (2026-11-30)
+M5 WS5 BS3 S4 T5 W3 I4 A3 Ld7; 70 pts; base 25x25 a 30x30; Infantería pesada y personaje; arma de mano.
+Opciones: arma adicional +3 o arma a dos manos +4; armadura ligera +2 o pesada +4; escudo +2; «May take Gifts of Chaos and or Chaos Mutations up to a total of 50 points.»; Tuskgor Chariot +85 («Move Through Cover does not apply to this model's mount»); «May purchase up to 3 additional rolls on the Chaos Rewards table (+25 points per roll)»; «May purchase magic items up to a total of 100 points.»
+Reglas: Blood Rage, Brayhorn (General only), Foe Render, Gaze of the Gods, Mark of Chaos Undivided, Move Through Cover, Primal Fury, Warband.
+
+## [W11-GIFTS] Dones del Caos (Ravening Hordes p.77) — https://tow.whfb.app/magic-items/gifts-of-chaos (2026-11-30)
+General: un Don no afecta a la montura; cada Don una vez por ejército. Dark Majesty 50 (si no huye, los enemigos que hacen Miedo/Terror dentro del rango de mando tienen -1 Ld, mín. 2); Daemon-flesh 45 («cannot be wounded by a roll To Wound of 2»); Extra Arm 40 (+1 A); Diabolic Splendour 35 (solo infantería/caballería; -1 adicional a impactar a los disparos contra él y su unidad); Enchanting Aura 35 (solo infantería/caballería; enemigos trabados no pueden usar Golpear primero; sin Golpear primero → Golpear último); Aura of Pain 30 (una vez por partida, paso 1.1 de Elegir y luchar: una unidad enemiga trabada sufre D6 impactos F3 sin salvación por armadura ni Regeneración; Ward sí); Master of Mortals 25 (solo Marauders y Marauder Horsemen amigos: +1 Ld en rango de mando, máx. 10); Acid Ichor 15 (por cada Herida que pierde en un desafío, el enemigo sufre un impacto F4 PA-2); Poisonous Slime 15 (Poisoned Attacks).
+Ya implementados en data.js (gf_*); no cambian (comprobación en la sonda HU).
+
+## [W11-MUT] Mutaciones del Caos (RH p.111) — https://tow.whfb.app/magic-items/chaos-mutations (2026-11-30)
+Una Mutación no afecta a la montura; cada una una vez por ejército. Slug-skin 50; Crown of Horns 45 (solo personajes: Stubborn al personaje y su unidad); Muscular Monstrosity 35 (+1 F); Pelt of Midnight 35 (solo personajes; -1 adicional a impactar a los disparos); Gouge-tusks 30 (+1 PA); Rune of the Beast Ascendant 25 (solo Chieftains hombres bestia: +1 Ld a Gor/Ungor/Bestigor Herds en rango de mando, máx. 10); Many-limbed Fiend 20 (+1 A con arma de mano); Gnarled Hide 15 (solo infantería: Armoured Hide (1)); Uncanny Senses 10 (+1 I).
+Ya implementados (mu_*).
+
+## [W11-PAWNS] Dark Pawns (Peones oscuros; AJ The March of Chaos p.45; actualizada 2026-09-18) — https://tow.whfb.app/special-rules/dark-pawns (2026-11-30, dos consultas)
+- «Little is expected from denizens of the Old World who have been seduced by the power of the Dark Gods.»
+- «Friendly units do not have to make a Panic test when this unit is destroyed or Breaks and flees from combat whilst within 6' of it.» (la página escribe 6' = 6")
+- «Nor do friendly units have to make a Panic test when fled through by this unit.»
+OBSERVACIÓN: el texto NO dice que la unidad con Dark Pawns sea ella misma inmune al Pánico. El motor v910 (immuneToPanic) sí le daba inmunidad: extra sin fuente → se elimina (DEFECTO).
+
+## [W11-THRALLS] Thralls of Chaos (Esclavos del Caos; p.44, 2026-09-18) — https://tow.whfb.app/special-rules/thralls-of-chaos (2026-11-30)
+- «Those who pull on the strings of the masses within the Old World on behalf of the Dark Gods have little idea just how small a part they play in the designs of the gods.»
+- «A Cult Magister cannot be your General and can only join a unit with the Dark Pawns special rule.»
+
+## [W11-UNSEEN] Unseen Threat (literal; p.45, 2026-09-18) — https://tow.whfb.app/special-rules/unseen-threat (2026-11-30)
+- «By hiding their accursed mutations, Chaos Cultists can approach their unsuspecting enemies before revealing their true allegiance at the last moment.»
+- «If this unit is held in reserve, you may apply a +1 or -1 modifier to the result when rolling to determine if it arrives this turn as reinforcements or is delayed.»
+- «In addition, a unit with this special rule must be placed more than 4" away from an enemy unit when arriving from reserve, rather than the usual 8".»
+
+## [W11-UNION] An Unholy Union (literal; p.43, 2026-09-18) — https://tow.whfb.app/special-rules/an-unholy-union (2026-11-30)
+- «Whilst within 6" of a friendly Beastmen Brayherds unit, Warriors of Chaos units (but not characters) may re-roll any rolls To Hit of a natural 1.»
+- «Whilst within 6" of a Warriors of Chaos unit, Beastmen Brayherds units (but not characters) may re-roll any rolls To Wound of a natural 1.»
+- «In addition, whilst a unit from one army list (Warriors of Chaos or Beastmen Brayherds) is within 6" of a friendly unit drawn from the other army list, it may apply a -1 modifier to the result of any Flee roll.»
+- «Note that characters and any units present in both army lists (Chaos Spawn, Chaos Warhounds, Dragon Ogres, Dragon Ogre Shaggoths and Chaos Giants) are unaffected by this special rule.»
+
+## [W11-UNTRUST] Untrusting Allies (literal; p.43) — https://tow.whfb.app/special-rules/untrusting-allies (2026-11-30)
+- «Warriors of Chaos characters cannot join a Beastmen Brayherds unit, nor can Beastmen Brayherds characters join a Warriors of Chaos unit, and neither can join a unit of Chaos Cultists.»
+- «In addition, Warriors of Chaos units cannot use the Leadership characteristic of Beastmen Brayherds characters, nor can Beastmen Brayherds units use the Leadership characteristic of Warriors of Chaos characters.»
+
+## [W11-SHADOW] The Shadow Grows (literal) — https://tow.whfb.app/special-rules/the-shadow-grows (2026-11-30)
+- «For each character your army includes that has a Mark of Chaos other than the Mark of Chaos Undivided, it must also include a non-character unit with the same Mark of Chaos, and vice versa.»
+- «For example, if your army includes two characters with the Mark of Khorne, it must also include two non-character units with the Mark of Khorne.»
+
+## [W11-CULTISTS] Chaos Cultists (literal de tabla; p.45, 2026-09-13) — https://tow.whfb.app/unit/chaos-cultists (2026-11-30)
+Cultist M4 WS3 BS3 S3 T3 W1 I3 A1 Ld6; Apostle A2 Ld7; 6 pts; Unit Size 1 (la página no lista mínimo ni máximo); base 25x25; Regular Infantry. «Mixed weapons (counts as two hand weapons and throwing weapons)»; «The entire unit may swap their mixed weapons for the following:» hand weapon y shortbows (gratis); «Any unit may: Upgrade one model to an Apostle (champion) (+7 points per unit)». Reglas: Ambushers, Dark Pawns, Mark of Chaos Undivided, Open Order, Skirmishers, Unseen Threat, Warband.
+
+# ---------------------------------------------------------------- CATHAY (AJ The Breaching of the Great Bastion, actualizaciones 1.5.2)
+
+## [W11-CTREF] Tabla de referencia de Gran Cathay — https://tow.whfb.app/army/grand-cathay/reference (2026-11-30) [la herramienta transcribe la tabla]
+Astromancer 4 3 3 3 3 2 3 1 8 (tamaño 1; Magical Attacks, Magic Resistance (-1), Mastery of the Elemental Winds)
+Supreme Astromancer 4 3 3 3 3 3 3 2 8 (tamaño 1; mismas reglas)
+Cathayan Horse M7 WS3 S3 I3 A1 (Counter Charge, Swiftstride)
+Crane Gunner Teams 4 3 3 3 3 2 3 2 7 (tamaño 3-8; Open Order)
+Iron Hail Gunners 4 3 3 3 3 1 3 1 7 (tamaño 4-12; Open Order, Skirmishers) / Marksman BS4
+Peasant Levy (Peasant Soldier) 4 2 3 3 3 1 3 1 5 (tamaño 10+; Close Order, Horde, Warband) / Peasant Elder 4 2 4 3 3 1 3 2 6
+«Cathayan Dragon»: la tabla NO tiene ninguna entrada con ese nombre; solo Miao Ying (forma Humana/Dragón). En el AJ original («Armies of Grand Cathay», rules/new/cathay_aj.txt:1103 y 1350-1376) «Cathayan Dragons are unique characters» con la regla «Transformation of the Dragon»: «Cathayan Dragon» es el TIPO de personaje; el único con perfil publicado es Miao Ying (ya en el motor: ct_miaoying / ct_miaoying_h). La lista actualizada solo conserva «0-1 Cathayan Dragon por 1.000 pts».
+
+## [W11-LEVY] Peasant Levy (AJ Breaching of the Great Bastion p.45; actualizada 2026-11-25) — https://tow.whfb.app/unit/peasant-levy (2026-11-30)
+4 pts por modelo; tamaño 10 o más; base 25x25; Infantería regular; equipo: armas de mano.
+Opciones: arma obligatoria gratis: long spears o warbows; armadura ligera +1 por modelo (toda la unidad); Peasant Elder (campeón) +8 por unidad; portaestandarte +5; músico +5; Skirmishers gratis (sustituye a Close Order); Ambushers +1 por modelo (0-1 unidad por 1.000 pts).
+Reglas: Close Order, Horde, Warband (Long Spears, Skirmishers, Ambushers enlazadas).
+Complemento (https://www.warhammer-community.com/articles/paqibeae/old-world-almanack-enhance-your-grand-cathay-collection-with-the-new-reinforcements, 2026-11-30): «Long Spears give Strike First and Fight in Extra Rank»; las unidades de warbow pueden cambiar Close Order por Skirmishers. BoLS (https://www.belloflostsouls.net/2026/04/warhammer-the-old-world-now-thats-thinking-with-peasants-building-lists-with-new-cathay-units.html): 14 modelos warbows sin armadura = 56 pts; 20 modelos + Elder + músico = 93 pts (4x20+8+5): coincide.
+
+## [W11-CRANE] Crane Gunner Teams (AJ Breaching p.46; 2026-03-27) — https://tow.whfb.app/unit/crane-gunner-teams (2026-11-30)
+M4 WS3 BS3 S3 T3 W2 I3 A2 Ld7; 16 pts por modelo (equipo); tamaño 3-8; base 25x50; Infantería regular; equipo: armas de mano, crane guns, armadura ligera y tower shields. «Up to 0-1 unit per 1,000 points may take either or both»: Ambushers +1/modelo, Reserve Move +2/modelo. Formación: Open Order. Sin grupo de mando listado (la página no lo lista).
+Crane gun (Almanack): alcance 36", F6, PA-2, Armour Bane (2), Cumbersome, Move or Shoot. BoLS: 6 equipos con Reserve Move = 108 pts (6x18) y 4 equipos = 72 pts (4x18).
+Tower shields (https://tow.whfb.app/special-rules/tower-shields, 2026-11-30): «A tower shield is a shield that improves its wielder's armour value by 3» contra ataques de enemigos en el arco frontal del portador (en lugar del +1 habitual del escudo); «offers no protection» contra ataques de flanco o retaguardia.
+
+## [W11-HAIL] Iron Hail Gunners (AJ Breaching p.47; 2026-06-23) — https://tow.whfb.app/unit/iron-hail-gunners (2026-11-30)
+M4 WS3 BS3 S3 T3 W1 I3 A1 Ld7; Marksman (campeón) BS4. 12 pts por modelo; tamaño 4-12; base 25x25; Infantería regular; equipo: armas de mano, iron hail guns y armadura ligera. «The entire unit may take gunpowder bombs (+2 points per model).» «Any unit may upgrade one model to a Marksman (champion) (+6 points per unit).» Formaciones: Open Order, Skirmishers. Sin músico/portaestandarte (la página no los lista).
+Iron hail gun (Almanack): 12", F3, PA-1, Move & Shoot, Multiple Shots (D3), sin penalizadores por largo alcance, Multiple Shots ni Stand & Shoot. BoLS: 10 modelos = 120 pts, +Marksman 126; 4 modelos + Marksman = 54.
+
+## [W11-ASTRO] Astromancer / Supreme Astromancer (AJ Breaching p.44; 2026-03-27) — https://tow.whfb.app/unit/astromancer y https://tow.whfb.app/unit/supreme-astromancer (2026-11-30)
+Astromancer: «M 4, WS 3, BS 3, S 3, T 3, W 2, I 3, A 1, Ld 8»; 65 pts; base 25x25; Infantería regular y personaje; arma de mano; «Astromancer is a Level 1 Wizard who uses spells from Battle Magic, Elementalism, Illusion, or High Magic.»; debe elegir Lore of Yang o Lore of Yin (gratis); montura Cathayan Horse +16; nivel 2 +30; objetos mágicos hasta 50 pts; reglas Magical Attacks, Magic Resistance (-1), Mastery of the Elemental Winds.
+Supreme Astromancer: M4 WS3 BS3 S3 T3 W3 I3 A2 Ld8; 125 pts; mago de nivel 2 (mismos saberes y Yang/Yin gratis); montura Cathayan Horse +16; nivel 4 +60; objetos hasta 100 pts; mismas reglas.
+Mastery of the Elemental Winds (literal, https://tow.whfb.app/special-rules/mastery-of-the-elemental-winds): «Once per turn, a Wizard within your army that has this special rule and that is within 6" of one or more friendly Wizards that also have this special rule may apply a +1 modifier to a Casting roll.»; «Note that this is a modifier to the result of a roll - it does not negate a roll of a natural double 1.»
+Warhammer Community Almanack: Astromancers son Wizards nivel 1 o 2, Supreme nivel 3 o 4 (se refiere a los niveles alcanzables); el kit trae un Onyx Crowman familiar (miniatura, sin regla).
+Composición (FAQ 1.5.2, ya en web_v910.txt W10-CATHAY): Supreme Astromancer en el cupo 0-1 por 1.000 pts con Shugengan Lord, Gate Master y Lord Magistrate; Astromancer sin límite propio (como Shugengan, Gate Keeper, Strategist).
+BoLS (muestra, antigua, DESCARTADA por la página más reciente): daba nivel 3; Almanack «3 o 4». La página oficial actualizada (2026-03-27) dice solo: nivel 2 base, nivel 4 +60. Sin opción de nivel 3 (el dato más reciente gana).
+
+## SIN_FUENTE razonada tras búsqueda exhaustiva (ver también las filas HU)
+- Nivel 3 del Supreme Astromancer: no existe en la página oficial (nivel 2 base, nivel 4 +60); no se inventa.
+- Texto literal de las reglas Long Spears / Ambushers / Reserve Move: son reglas del Core ya implementadas.
+- Grupo de mando de Crane Gunner Teams / estandarte y músico de Iron Hail: la página no los lista (no existen en el perfil).
+
+# ---------------------------------------------------------------- CONSULTAS REALIZADAS (WebSearch/WebFetch), registro
+Caos (tablas): 1 «Old World "Boons of Chaos" table Champion of Ruin Chaos Rewards Arcane Journal March of Chaos»; 2 fetch tow.whfb.app/unit/champion-of-ruin; 3 fetch tow.whfb.app/special-rules/chaos-rewards (x3 con distintos recortes); 4 fetch NewRecruit Champion of Ruin; 5 búsqueda «tow.whfb.app Gifts of Chaos Acid Ichor Aura of Pain…»; 6 búsqueda «tow.whfb.app Chaos Mutations Crown of Horns Gnarled Hide…»; 7 fetch tow.whfb.app/magic-items/chaos-mutations; 8 fetch tow.whfb.app/magic-items/gifts-of-chaos; 9 fetch tow.whfb.app/unit/chieftain-of-ruin; 10 búsqueda «"Chaos Rewards" table "Curse of Ambition" "Flare of Anger" "Deadly Precision" Old World Champion of Ruin» (sin más fuentes; solo 8th.whfb.app/special-rules/the-rewards-of-chaos, otro juego); 11 fetch dark-pawns (x2), thralls-of-chaos, unseen-threat, an-unholy-union, untrusting-allies, the-shadow-grows, chaos-cultists.
+Cathay: 12 búsqueda «tow.whfb.app Peasant Levy Grand Cathay unit profile»; 13 «tow.whfb.app Crane Gunner Team…»; 14 «tow.whfb.app Iron Hail Gunners Cathay»; 15 «tow.whfb.app Supreme Astromancer Astromancer Cathay»; 16 «tow.whfb.app Cathayan Dragon Grand Cathay»; 17 fetch tow.whfb.app/army/grand-cathay; 18 fetch BoLS «now thats thinking with peasants»; 19 fetch Warhammer Community Almanack «enhance your Grand Cathay collection»; 20 búsquedas con «BackSource: Warhammer: The Old World Online Rules Index» + cada unidad (5); 21 fetch tow.whfb.app/warhammer-armies/grand-cathay-army-list; 22 fetch BoLS «breaching of the great bastion adds much needed diversity»; 23 fetch WC «world championships preview»; 24 fetch tow.whfb.app/army/grand-cathay/reference (tabla de perfiles); 25 fetch unit/peasant-levy, crane-gunner-teams, iron-hail-gunners, astromancer, supreme-astromancer; 26 fetch special-rules/tower-shields y mastery-of-the-elemental-winds; 27 fetch hoodedhorse.com (sin Cathay), fliphtml5 (fallo), WC «sunday preview levies», BoLS «lets guess» (suposiciones, descartado).
+
+## [W11-PHALANX] Phalanx (literal por segmentos; sustituye la marca [PARÁFRASIS] de W10-FALANGE) — https://tow.whfb.app/special-rules/phalanx (2026-11-30)
+- «A Close Order unit in which the majority of models have this special rule is considered to be in Combat Order» «rather than Marching Column even if it is deeper than it is wide,» «provided it contains enough models per rank to claim a rank bonus.»
+- «Whilst such a unit is deeper than it is wide it can claim a rank bonus and can perform a charge move,» «but cannot march at triple its Movement characteristic.»
+- «should such a unit be charged by an enemy unit with the First Charge special rule,» «it does not become Disrupted.»
+- «If a unit with this special rule wishes to adopt Marching Column and march at triple its Movement characteristic,» «it must be deeper than it is wide and contain fewer models per rank than it requires to claim a rank bonus.»
+Coincide con la definición operativa de W10-FALANGE (sin cambios de motor).

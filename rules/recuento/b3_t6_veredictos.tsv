@@ -1,0 +1,187 @@
+id	mi_veredicto	evidencia	discrepancia
+core6-001	OK_GREP	data.js:1447	N
+core6-002	OK_GREP	rules.js:2496	N
+core6-003	OK_GREP	rules.js:2497	N
+core6-004	OK_GREP	rules.js:2498	N
+core6-005	OK_GREP	ai.js:526	N
+core6-006	OK_GREP	data.js:608	N
+core6-007	OK_GREP	rules.js:2043	N
+core6-008	OK_GREP	rules.js:2362	N
+core6-009	OK_GREP	rules.js blastCount/hInfo.hole/cañón	N
+core6-010	OK_GREP	rules.js blastCount/hInfo.hole/cañón	N
+core6-011	OK_GREP	rules.js:2366	N
+core6-012	OK_GREP	rules.js:2058	N
+core6-013	OK_GREP	data.js:526	N
+core6-014	OK_GREP	rules.js:2281	N
+core6-015	OK_GREP	rules.js:2267	N
+core6-016	OK_GREP	rules.js:2269	N
+core6-017	OK_GREP	rules.js blastCount/hInfo.hole/cañón	N
+core6-018	OK_GREP	rules.js:2302	N
+core6-019	OK_GREP	rules.js:2454	N
+core6-020	OK_GREP	rules.js:2254	N
+core6-021	OK_GREP	rules.js:2441	N
+core6-022	OK_GREP	data.js:514	N
+core6-023	OK_GREP	rules.js blastCount/hInfo.hole/cañón	N
+core6-024	OK_GREP	rules.js:2225	N
+core6-025	OK_GREP	rules.js:2227	N
+core6-026	OK_GREP	rules.js:2088	N
+core6-027	OK_GREP	rules.js:2058	N
+core6-028	OK_GREP	rules.js:400	N
+core6-029	OK_GREP	rules.js:400	N
+core6-030	NA	rules.js:309	N
+core6-031	OK_GREP	rules.js:1932	N
+core6-032	OK_GREP	rules.js:2051	N
+core6-033	OK_GREP	rules.js:3016	N
+core6-034	OK_GREP	rules.js:6458	N
+core6-035	OK_GREP	rules.js dangerModels/dangerTest(mv) + terrainEffects; move	N
+core6-036	OK_GREP	rules.js:6460	N
+core6-037	OK_GREP	rules.js:5964	N
+core6-038	OK_GREP	rules.js:1332	N
+core6-039	OK_GREP	rules.js:3648	N
+core6-040	OK_GREP	rules.js:1932	N
+core6-041	OK_GREP	rules.js:6465	N
+core6-042	OK_GREP	rules.js:3065	N
+core6-043	NA	rules.js:307	N
+core6-044	NA	rules.js:1932	N
+core6-045	OK_GREP	rules.js:2113	N
+core6-046	OK_GREP	rules.js:1953	N
+core6-047	OK_GREP	rules.js (sin penalización)	N
+core6-048	OK_GREP	rules.js:2389	N
+core6-049	OK_GREP	rules.js:2086	N
+core6-050	OK_GREP	rules.js:1953	N
+core6-051	OK_GREP	rules.js:578	N
+core6-052	NA	rules.js:1953	N
+core6-053	NA	-	N
+core6-054	OK_GREP	rules.js:341	N
+core6-055	OK_GREP	rules.js:293	N
+core6-056	OK_GREP	rules.js:1921	N
+core6-057	OK_GREP	rules.js:3311	N
+core6-058	OK_GREP	rules.js:garrisonOpts (una sola unidad), leaveBuilding	N
+core6-059	OK_GREP	rules.js:1570	N
+core6-060	OK_GREP	rules.js:4036	N
+core6-061	OK_GREP	rules.js:6361	N
+core6-062	OK_GREP	rules.js:4443	N
+core6-063	OK_GREP	rules.js:6361	N
+core6-074	OK_GREP	data.js:4394	N
+core6-075	OK_GREP	data.js:4529	N
+core6-076	OK_GREP	data.js:4377	N
+core6-077	NA	-	N
+core6-078	OK_GREP	data.js:3414	N
+core6-079	OK_GREP	data.js:4435	N
+core6-080	OK_GREP	data.js:4376	N
+core6-081	OK_GREP	data.js:5027	N
+core6-082	OK_GREP	rules.js:807	N
+core6-083	OK_GREP	rules.js:891	N
+core6-084	OK_GREP	rules.js:1470	N
+core6-085	OK_GREP	rules.js:815	N
+core6-086	OK_GREP	rules.js:1419	N
+core6-087	OK_GREP	data.js allyArmyIssues (General propio, >=1 unidad no person	N
+core6-088	OK_GREP	rules.js sameForce (Presencia Inspiradora, BSB, unirse a uni	N
+core6-089	OK_GREP	rules.js friendsPanicDestroyed/exileVow (Uneasy=Levas, anunc	N
+core6-090	OK_GREP	rules.js:821	N
+core6-091	OK_GREP	rules.js:1263	N
+core6-092	OK_GREP	rules.js:1375	N
+core6-093	OK_GREP	rules.js:146	N
+core6-094	OK_GREP	rules.js:3485	N
+core6-095	OK_GREP	rules.js:3002	N
+core6-096	OK_GREP	rules.js:2874	N
+core6-097	OK_GREP	rules.js:652	N
+core6-098	OK_GREP	rules.js:1149	N
+core6-099	OK_GREP	rules.js:1750	N
+core6-100	OK_GREP	rules.js:383	N
+core6-102	OK_GREP	rules.js:6571	N
+core6-103	NA	-	N
+core6-108	OK_GREP	rules.js:6723	N
+core6-109	NA	-	N
+core6-110	OK_GREP	rules.js:5651	N
+core_7-001	NA	-	N
+core_7-002	NA	-	N
+core_7-003	NA	-	N
+core_7-004	OK_GREP	rules.js:180	N
+core_7-005	OK_GREP	rules.js:1044	N
+core_7-006	OK_GREP	rules.js:1037	N
+core_7-007	OK_GREP	rules.js:383	N
+core_7-008	OK_GREP	rules.js:188	N
+core_7-009	OK_GREP	rules.js:3100	N
+core_7-010	NA	-	N
+core_7-011	NA	-	N
+core_7-012	NA	-	N
+core_7-013	NA	-	N
+core_7-014	OK_GREP	rules.js:SCENARIOS.tower (feat special+core+monolith, featPi	N
+core_7-015	OK_GREP	rules.js:1044	N
+core_7-016	OK_GREP	rules.js:383	N
+core_7-017	OK_GREP	main.js:430	N
+core_7-018	NA	-	N
+core_7-021	NA	-	N
+core_7-022	NA	-	N
+core_7-023	OK_GREP	main.js:323	N
+core_7-024	OK_GREP	main.js:323	N
+core_7-025	OK_GREP	main.js:323	N
+core_7-026	NA	-	N
+core_7-027	OK_GREP	main.js campaignMenu: selector 1/2/3 vueltas (tow_lr) y cLea	N
+core_7-028	OK_GREP	main.js:378	N
+core_7-029	NA	main.js campaignMenu: PV totales como desempate	N
+core_7-030	NA	-	N
+core_7-031	NA	-	N
+core_7-032	NA	-	N
+core_7-033	NA	-	N
+core_7-034	NA	-	N
+core_7-035	OK_GREP	rules.js:createGame sec riches (L.rich), endPlayerTurn (no p	N
+core_7-036	OK_GREP	rules.js:finish() bloque sec dom (cuenta unidades, s.domQ, v	N
+core_7-037	OK_GREP	rules.js:682	N
+core_7-038	NA	-	N
+core_7-039	NA	-	N
+core_7-040	NA	-	N
+core_7-041	OK_GREP	rules.js:SCENARIOS.surprise (stir:true) y stirInit	N
+core_7-042	OK_GREP	rules.js:createGame SC.stir/rollDep + stirInit	N
+core_7-043	OK_GREP	rules.js:RO.surprise	N
+core_7-044	OK_GREP	rules.js:SCENARIOS.surprise turns:6	N
+core_7-045	OK_GREP	rules.js:declareCharge (SCENARIOS[s.scn].surprise, ~3183)	N
+core_7-046	OK_GREP	rules.js:stirEntryPos / reinforce (s.stir)	N
+core_7-047	NA	-	N
+core_7-048	OK	linkedTables/need (v880)	S
+core_7-049	OK	linkedTables/need (v880)	S
+core_7-050	OK_GREP	rules.js:SCENARIOS.monolith (feat core monolith + colina 14"	N
+core_7-051	OK_GREP	rules.js:ZONE_CHOICE.monolith + alt deployment	N
+core_7-052	OK_GREP	rules.js:RO.monolith + gend random forceG	N
+core_7-053	OK_GREP	rules.js:SCENARIOS.monolith obj {feat:true,vp:200}; finish()	N
+core_7-054	NA	-	N
+core_7-055	OK	linkedTables/need (v880)	S
+core_7-056	OK	linkedTables/need (v880)	S
+core_7-057	OK_GREP	rules.js:SCENARIOS.laststand (feat monolith/monumento + coli	N
+core_7-058	OK_GREP	rules.js:SCENARIOS.laststand zf + inZone z.gap=8; ALT_RULE l	N
+core_7-059	OK_GREP	rules.js:createGame s.first = 1 - atk para laststand	N
+core_7-060	OK_GREP	rules.js:SCENARIOS.laststand turns:6 + accion de rendirse ex	N
+core_7-061	OK_GREP	rules.js:finish() bloque laststand	N
+core_7-062	NA	-	N
+core_7-063	OK_GREP	rules.js:765	N
+core_7-064	OK_GREP	rules.js:763	N
+core_7-065	OK_GREP	data.js:2411	N
+core_7-066	OK_GREP	rules.js:createGame spellAlt (~880) + spellPick; main.js pan	N
+core_7-067	OK_GREP	rules.js:spellPick; ai.js optionGroups sa	N
+core_7-068	OK_GREP	rules.js:767	N
+core_7-069	OK_GREP	rules.js:castCheck (phase: conveyance -> move)	N
+core_7-070	OK_GREP	rules.js:3149	N
+core_7-071	NA	-	N
+core_7-072	OK_GREP	data.js:2272	N
+core_7-073	OK_GREP	data.js:2278	N
+core_7-074	OK_GREP	data.js:2279	N
+core_7-075	OK_GREP	data.js:pillar_fire; rules.js vortex placement	N
+core_7-076	OK_GREP	data.js:pillar_fire vx S:3 ap:2 flaming (FAQ p.321)	N
+core_7-077	OK_GREP	rules.js:castCheck conveyance en fase move; data.js arcane_u	N
+core_7-078	OK_GREP	data.js:2281	N
+core_7-079	OK_GREP	data.js:2283	N
+core_7-080	NA	-	N
+C10	OK_GREP	data.js:3365	N
+C11	OK_GREP	data.js:3365	N
+C21	OK_GREP	data.js:2486	N
+C25	OK	Baliza ±1 popup bcp/bcm (v880)	S
+Q09	OK	rules.js:6597	N
+R10	OK_GREP	data.js	N
+R11	OK_GREP	data.js:1236	N
+R20	OK_GREP	data.js CMD.orc_ogre_bulls	N
+R35	OK_GREP	data.js SPELLS (cv 9,7,9,9)	N
+R38	OK	rules.js:4436	N
+R41	OK_GREP	data.js woc_horsemen opts (CULT_OPTS)	N
+RQ11	OK_GREP	data.js:4452	N
+RQ16	OK_GREP	rules.js (mark por unidad fusionada)	N

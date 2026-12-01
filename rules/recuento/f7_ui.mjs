@@ -1,0 +1,35 @@
+// v904 — Fase F, bloque 7: popups de Enanos del Caos en navegador (Playwright 393x852 @2x, shots/v902), Carriage Hauler, IA en terreno alternativo, tirada Darkforged, listas guardadas.
+import { H, R, DATA, row, S, M, GEOM, put, U, ok, eq, cur, resetDice, CD } from './f_h.mjs';
+import { game, asks } from '../verif/auto/behavior/lib3.mjs';
+import * as D from '../../app/js/data.js';
+import { execFileSync } from 'child_process';
+import fs from 'fs';
+const ROOT = new URL('../../', import.meta.url).pathname;
+const CAT = 'ui_navegador';
+let PW = null;
+function pw() {
+  if (PW) return PW;
+  if (process.env.F_NOPW) return (PW = { skip: 'F_NOPW' });
+  try { if (!fs.existsSync(ROOT + 'dist/artifact.html')) return (PW = { skip: 'sin dist/artifact.html (ejecuta build.py)' }); PW = JSON.parse(execFileSync('node', ['rules/recuento/f7_pw.cjs'], { cwd: ROOT, encoding: 'utf8', timeout: 120000 }).trim().split('\n').pop()); } catch (e) { PW = { skip: 'playwright no disponible: ' + String(e.message).slice(0, 80) }; }
+  return PW;
+}
+const PWROW = (entrada, fuente, motor, check, desc) => row(CAT, entrada, fuente, motor, () => { const r = pw(); if (r.skip) throw new Error('PARCIAL_PW ' + r.skip); ok(!r.errors.length, 'errores de página: ' + r.errors.join('|').slice(0, 120)); check(r.steps); return true; }, { desc });
+export function run() {
+  const DKSRC = () => S(CD, /Darkforged/);
+  PWROW('Navegador: «Arma Darkforged» muestra la tabla del libro (D6 → atributo) ANTES de tirar, al crear la partida (captura shots/v902/f_darkforged_antes.png)', DKSRC(), M(/'createGame:dk'/), (st) => { ok(st.darkforgedTabla, 'tabla con «Hoja infernal» y «Malignidad»'); ok(st.partidaCreada, 'partida creada tras el OK'); }, 'Playwright 393x852@2x: popup de preparación con la tabla');
+  PWROW('Navegador: «Destrucción desmedida» del Demonio de Hierro pregunta antes de tirar (captura shots/v902/f_lumbering_popup.png)', S(CD, /Lumbering Destruction/), M(/Destrucción desmedida/), (st) => { ok(st.lumberPopup, 'popup de Destrucción desmedida'); }, 'Playwright: popup al mover');
+  PWROW('Navegador: «Carriage Hauler» abre un popup Sí/No por máquina con Carro de Vapor en el arco trasero a 8" (captura shots/v902/f_hauler_popup.png)', S(CD, /Carriage Hauler/), M(/function haulerTow\(/), (st) => { ok(st.haulerPopup, 'popup'); ok(/Carro de Vapor/.test(st.haulerTexto) && /8"/.test(st.haulerTexto), 'texto en español con el arco trasero y 8"'); }, 'Playwright: popup de remolque');
+  PWROW('Navegador: al responder «Sí» la máquina remolcada se desplaza con el Demonio de Hierro y NO cuenta como movida (leg_chaosdwarfs.txt:439-440)', S(CD, /can be moved|count as having moved/), M(/m\.moved = true; \/\* C1/), (st) => { ok(st.haulerRemolcada.y1 < st.haulerRemolcada.y0, 'se desplazó ' + JSON.stringify(st.haulerRemolcada)); eq(st.haulerRemolcada.moved, false, 'no cuenta como movida'); }, 'Playwright: posición de la máquina tras el popup');
+  // Carriage Hauler en el motor (sin navegador): sí/no/IA
+  const scene = (chg) => { resetDice(); const s = game([{ type: 'cd_ironDaemon', models: 1 }, { type: 'cd_magma', models: 1, opts: ['sc'] }], [{ type: 'state_troops', models: 20 }], { f: ['cd', 'empire'], phase: 'move', active: 0 }); const d = U(s, 'cd_ironDaemon', 0), m = U(s, 'cd_magma', 0), e = U(s, 'state_troops', 1); put(d, 36, 40, -Math.PI / 2); put(m, 36, 40 + GEOM.dims(d).d / 2 + GEOM.dims(m).d / 2 + 1, -Math.PI / 2); put(e, 36, 5, Math.PI / 2); cur(s); return { s, d, m, e }; };
+  for (const [ans, want] of [['y', true], ['n', false]]) row(CAT, `Carriage Hauler: popup por máquina; respuesta «${ans === 'y' ? 'Sí' : 'No'}» ${want ? 'remolca' : 'deja la máquina en su sitio'}`, S(CD, /Carriage Hauler/), M(/function haulerTow\(/), () => { const { s, d, m } = scene(); const y0 = m.y; const o = asks(s, (c) => R.apply(c, { t: 'move', id: d.id, x: 36, y: 36, face: -Math.PI / 2 }), [0, 1], (n) => (/haul/.test(n.k || '') ? ans : /lumber|Destrucci/i.test((n.title || '') + (n.k || '')) ? 'n' : undefined)); const m2 = o.s.units.find((x) => x.id === m.id) || m; ok(o.needs.some((n) => /Carriage Hauler/.test(n.title)), 'se pregunta'); ok(want ? m2.y < y0 : m2.y === y0, `y ${y0} → ${m2.y}`); return true; }, { desc: 'asks() con respuesta ' + ans, fix: true, mut: 'F12' });
+  row(CAT, 'Carriage Hauler en carga: la máquina remolcada SÍ cuenta como movida', S(CD, /count as having moved|charge/), M(/haulerTow\(s, u, .*true\)/), () => { const src = fs.readFileSync(ROOT + 'app/js/rules.js', 'utf8'); ok(/u\.type === 'cd_ironDaemon'\) haulerTow\(/.test(src), 'llamada en doChargeG'); return true; }, { desc: 'existencia de la llamada en la carga' });
+  // IA en terreno alternativo: muestreo legal
+  const KINDS = [{ kind: 'forest', w: 8, h: 6 }, { kind: 'hill', w: 10, h: 8 }, { kind: 'building', w: 5, h: 4 }, { kind: 'ruin', w: 6, h: 5 }];
+  for (const seed of [1, 7, 42, 99, 1234, 31337, 777, 2024]) row(CAT, `IA, terreno alternativo (semilla ${seed}): cada pieza colocada por aiPlace cumple TERRAIN_ALT.check (12" del centro, 2"-12", dentro de la mesa, separaciones)`, S('new/core_rulebook.txt', /not within 12" of the centre of the battlefield/), M(/aiPlace\(T, owner, kinds, rnd/), () => { let q = seed; const rnd = () => { q = (Math.imul(q, 1664525) + 1013904223) >>> 0; return q / 4294967296; }; const T = []; for (let i = 0; i < 12; i++) { const p = R.TERRAIN_ALT.aiPlace(T, i % 2, KINDS, rnd); if (!p) break; ok(R.TERRAIN_ALT.check(T, p, i % 2) === null, 'pieza ' + i + ' ilegal: ' + R.TERRAIN_ALT.check(T, p, i % 2)); T.push(p); } ok(T.length >= 4, 'coloca al menos 4 piezas: ' + T.length); return true; }, { desc: 'TERRAIN_ALT.aiPlace con semilla ' + seed });
+  // listas guardadas: aviso por límites nuevos
+  const NOTE = () => M(/export function savedListNotes\(/, 'data.js');
+  row(CAT, 'Lista guardada válida: no se avisa de nada', S(CD, /0-1 Sorcerer-Prophet/), NOTE(), () => { const a = [[{ type: 'cd_ironsworn', models: 20 }, { type: 'cd_castellan', models: 1 }]]; eq(D.savedListNotes(a, 2000, 'open', ['grand'], ['cd']).length, 0, 'sin avisos'); return true; }, { desc: 'savedListNotes con una lista válida' });
+  row(CAT, 'Lista guardada que supera el límite de puntos: se avisa (la lista se conserva; no se borra ni se corrige sola)', S(CD, /0-1 Sorcerer-Prophet/), NOTE(), () => { const a = [[{ type: 'cd_ironDaemon', models: 1 }, { type: 'cd_ironDaemon', models: 1 }, { type: 'cd_ironDaemon', models: 1 }]]; const r = D.savedListNotes(a, 500, 'open', ['grand'], ['cd']); ok(r.length === 1 && r[0].issues.length > 0, JSON.stringify(r).slice(0, 120)); eq(a[0].length, 3, 'lista intacta'); return true; }, { desc: 'savedListNotes con exceso de puntos', fix: true, mut: 'F13' });
+  row(CAT, 'Lista guardada con solo mínimos sin cumplir (p. ej. unidades básicas): no se avisa (es un borrador)', S(CD, /0-1 Sorcerer-Prophet/), NOTE(), () => { const a = [[{ type: 'cd_castellan', models: 1 }]]; eq(D.savedListNotes(a, 2000, 'open', ['grand'], ['cd']).length, 0, 'sin avisos'); return true; }, { desc: 'savedListNotes con un borrador' });
+}

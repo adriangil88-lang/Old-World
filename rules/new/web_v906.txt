@@ -1,0 +1,17 @@
+FASE H (v906) - EXTRACTOS DE LA WEB tow.whfb.app (indice comunitario de reglas, no de Games Workshop; datos oficiales con fecha). Capturados 2026-11-30.
+
+== Doubles Scenario 1: Double Envelopment ==
+(MPG 2025-07-30, pagina /matched-play/doubles-scenario-1-double-envelopment)
+Deployment: board 72" x 48". Deployment zone A is 12" deep, from 24" to 36" across the table, full width; deployment zone B is 12" deep, from 36" to 48" across the table, full width (map). The winner of a roll-off chooses deployment zone A or B and deploys the first unit of their Primary force. Primary forces deploy using the alternating units method.
+Reserves: Both teams' Secondary forces start in reserve and are not deployed at the start of the battle. Each controlling player can bring them in during the Compulsory Moves sub-phase of any turn, including the first, at a time of their choosing, from the short battlefield edge shown on the map (Team B from the left short edge and Team A from the right short edge). A player may instead deploy Secondary force war machines with the Primary force.
+Game length: the recommended game end conditions are Fixed Turn Limit or Break Point.
+Secondary objectives: Baggage Trains, Special Features, Domination and/or Strategic Locations (3 or 4). No other special rules.
+
+== Doubles Scenario 2: Forward Battlelines ==
+(MPG 2025-07-30, pagina /matched-play/doubles-scenario-2-forward-battlelines)
+Deployment: the winner of a roll-off chooses deployment zone A or B as shown on the map; alternating units, the winner of the final roll-off places the first unit. Map: zones are 12" deep across the central 36" of each long edge and 18" deep across the 18" at each side (24" of no man's land in the centre, 12" at the sides).
+Game length: the recommended game end conditions are Fixed Turn Limit or Random Game Length.
+Secondary objectives: Baggage Trains and/or Strategic Locations (2 or 3). This scenario has no special rules.
+
+== Dogs of War / Legacy Army List (paginas Legacy, 2024-12-27/30) ==
+Legacy Lizardmen, Ogre Kingdoms, Skaven, Chaos Dwarfs, Dark Elves: mercenaries up to 20% of the army's points value, including: Badlands Ogre Bulls (Arcane Journal Orc & Goblin Tribes, Dogs of War).

@@ -51,3 +51,5 @@ No publicar ni actualizar el artefacto hasta que el usuario diga «Publica». Pu
 
 ## Recuento frase por frase (v716)
 Ver rules/RECUENTO.md: global 61,3% exacto / 75,0% ponderado (Core 63,0/76,4; FAQ Core 53,4/68,9; FAQ libros 65,6/77,9). Pendiente: corregir AUSENTE/PARCIAL listados y segunda pasada con libros de facción.
+
+- v866a: sin dato oficial para T/H/Ld separados de monturas ordinarias; el render no-GL (fallback 2D) no dibuja aún la posición física de los personajes de flanco.

@@ -1,4 +1,5 @@
 // v835 — Q/A de la FAQ del Core 083-170 (rules/new/faq_core.txt)
+import { withoutSr } from '../lib3.mjs';
 import { T, N, R, DATA, GEOM, game, U, ok, eq, has, no, dice, diceAll, engage, charged, fight, cur, asks, put, msgs, withSr, blows, join } from '../lib.mjs';
 const { UNITS, ITEMS, SPELLS } = DATA;
 const F = 'rules/new/faq_core.txt';
@@ -26,8 +27,9 @@ T('core-qa-086', F, 'Frenesí no acumulable: dos fuentes de Frenesí siguen dand
 T('core-qa-088', F, 'Fuerza de Unidad para el Miedo: solo cuenta la de los modelos que causan Miedo (un personaje unido sin Miedo no suma; con Miedo, sí)', () => {
   const run = (ch, atkN) => { const s = game([{ type: 'tk_cohort', models: 5 }, { type: ch, models: 1 }], [{ type: 'state_troops', models: atkN }], { f: ['tk', 'empire'], phase: 'move' }); const H = U(s, 'tk_cohort', 0), C = U(s, ch, 0), A = U(s, 'state_troops', 1); put(H, 36, 24, Math.PI / 2); put(C, 36, 30); eq(R.joinCheck(s, C, H), null, 'montaje: ' + ch + ' puede unirse'); join(s, C, H); R.syncJoined(s); put(A, 36, 24 + GEOM.dims(H).d / 2 + 4 + GEOM.dims(A).d / 2, -Math.PI / 2); s.active = 1; cur(s); s.phase = 'move';
     const info = { fear: R.fearUS(H), total: R.usOf(H), host: H.models * R.D(H).us, ch: R.D(C).us, atk: R.usOf(A) }; dice(1, 1, 6, 6, 6, 6); diceAll(3); const r = R.apply(s, { t: 'charge', id: A.id, target: H.id }); return { info, ok: r.ok, tested: !!A.fearTested }; };
-  ok(DATA.UNITS.tk_cohort.sr.includes('fear') && !DATA.UNITS.tk_archnecro.sr.includes('fear') && DATA.UNITS.tk_king.sr.includes('fear'), 'montaje: la Cohorte causa Miedo, el Archinecrotecto no, el Rey Funerario sí');
-  const a = run('tk_archnecro', 20), b = run('tk_king', 20); eq(a.info.fear, a.info.host, 'personaje sin Miedo: la FU para el Miedo es solo la de la Cohorte (' + a.info.host + ' de ' + a.info.total + ')'); eq(b.info.fear, b.info.total, 'personaje con Miedo: la FU incluye al personaje'); eq([a.info.atk, b.info.atk], [20, 20], 'montaje: el cargador tiene FU 20');
+  ok(DATA.UNITS.tk_cohort.sr.includes('fear') && DATA.UNITS.tk_king.sr.includes('fear'), 'montaje: la Cohorte y el Rey Funerario causan Miedo');
+  // v900 C7: todos los personajes No muertos de Nehekhara causan Miedo (rh.txt:6712-6722; el Arch Necrotecto lo tenía mal): el personaje «sin Miedo» se simula quitándole la regla
+  const a = withoutSr('tk_archnecro', 'fear', () => run('tk_archnecro', 20)), b = run('tk_king', 20); eq(a.info.fear, a.info.host, 'personaje sin Miedo: la FU para el Miedo es solo la de la Cohorte (' + a.info.host + ' de ' + a.info.total + ')'); eq(b.info.fear, b.info.total, 'personaje con Miedo: la FU incluye al personaje'); eq([a.info.atk, b.info.atk], [20, 20], 'montaje: el cargador tiene FU 20');
   ok(a.ok && !a.tested, 'FU 20 no es menor que la del modelo que causa Miedo (20): no hace el chequeo de Miedo (con la FU total, 21, sí lo haría)'); ok(b.ok && b.tested, 'con el Rey Funerario (FU total 21 > 20) el cargador hace el chequeo de Miedo');
 });
 T('core-qa-090', F, 'Unidad con Mover a través de cobertura y personaje unido sin ella: se mueve a la velocidad del más lento', () => {
@@ -74,7 +76,7 @@ T('core-qa-116', F, 'Personaje con 6+ en un carro con 4+: elige la mejor (no est
 T('core-qa-118', F, 'Un personaje con peana de varias casillas dentro de una unidad no reduce su bonificación por filas', () => {
   for (const [h, n] of [['bm_ungor', 20], ['bm_warherd', 20]]) {
     const mk = (join_) => { const s = game([{ type: h, models: n }, { type: 'bm_doombull', models: 1 }], [{ type: 'state_troops', models: 10 }], { f: ['bm', 'empire'], phase: 'move' }); const H = U(s, h, 0), C = U(s, 'bm_doombull', 0); H.files = 5; put(H, 36, 40); put(C, 36, 46); cur(s); if (join_) { eq(R.joinCheck(s, C, H), null, 'montaje: se une'); join(s, C, H); R.syncJoined(s); } return { H, rb: R.rankBonus(H), ranks: GEOM.dims(H).ranks, w: GEOM.dims(H).w }; };
-    const a = mk(false), b = mk(true); ok(UNITS.bm_doombull.baseW >= 50 && UNITS[h].baseW <= 25, 'montaje: peana del personaje (' + UNITS.bm_doombull.baseW + ' mm) mayor que la de la tropa'); eq([b.rb, b.ranks], [a.rb, a.ranks], `${UNITS[h].name}: el bonus por filas (${a.rb}) y las filas (${a.ranks}) no cambian al unirse el personaje`);
+    const a = mk(false), b = mk(true); ok(UNITS.bm_doombull.baseW >= 50 && UNITS[h].baseW <= 25, 'montaje: peana del personaje (' + UNITS.bm_doombull.baseW + ' mm) mayor que la de la tropa'); eq(b.rb, a.rb, `${UNITS[h].name}: el bonus por filas (${a.rb}) no cambia al unirse el personaje`); ok(b.ranks >= a.ranks, `v866a: la rejilla física crece (${a.ranks} → ${b.ranks} filas) porque la tropa desplazada va detrás, pero la bonificación no baja`);
   }
 });
 T('core-qa-120', F, 'Una unidad con un personaje de otro tipo de tropa no gana las reglas de ese tipo de tropa', () => {
@@ -95,7 +97,7 @@ T('core-qa-134', F, 'Las reglas del arma del jinete no se aplican a los ataques 
   const p = R.attackProfile(u, e); eq(p.mS ?? R.D(u).mountAtk.S, R.D(u).mountAtk.S, 'la montura usa la F del arma del jinete');
 });
 T('core-qa-135', F, 'Armas de monstruo que hacen uno (o uno adicional) de sus ataques: no más de uno por turno', () => {
-  const s = game([{ type: 'tk_necrosphinx', models: 1 }], [{ type: 'state_troops', models: 20 }], { f: ['tk', 'empire'] }); const a = U(s, 'tk_necrosphinx'), d = U(s, 'state_troops', 1); d.files = 5; engage(s, a, d); cur(s);
+  const s = game([{ type: 'tk_necrosphinx', models: 1, opts: ['es'] }], [{ type: 'state_troops', models: 20 }], { f: ['tk', 'empire'] }); const a = U(s, 'tk_necrosphinx'), d = U(s, 'state_troops', 1); d.files = 5; engage(s, a, d); cur(s);
   diceAll(4); const o = asks(s, (q) => fight(q), [0, 1], (n) => (/Aguij/.test(n.title) ? 'y' : undefined)); eq(blows(o.r, 'Necroesfinge').filter((x) => x.n === 1).length, 2, 'aguijón y golpe decapitador: uno cada uno');
 });
 T('core-qa-136', F, 'Un modelo con dos armas de mano puede luchar con una sola (si hay un beneficio)', () => {

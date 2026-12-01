@@ -50,7 +50,7 @@ T('core-qa-010', F, 'Presión del combate con dos filas de combate: las bajas sa
 });
 T('core-qa-011', F, 'Unidad con dos tipos de tropa: la mayoría determina la bonificación máxima por filas', () => {
   const s = game([{ type: 'bm_primalhounds', models: 20 }], [{ type: 'orc_boyz', models: 10 }], { f: ['bm', 'orcs'] }); const u = U(s, 'bm_primalhounds'); u.files = 5; cur(s);
-  u.mix = 12; const rMaj = R.rankBonus(u); u.mix = 6; const rMin = R.rankBonus(u); eq([rMaj, rMin], [3, 1], 'mayoría Ungors (infantería, +3) / mayoría sabuesos (bestias, +1)');
+  u.mix = 12; const rMaj = R.rankBonus(u); u.mix = 6; const rMin = R.rankBonus(u); eq([rMaj, rMin], [3, 2], 'mayoría Ungors (infantería con Horda, +3) / mayoría sabuesos (bestias de guerra +1, más Horda +1 = +2; v875: antes se ignoraba la Horda de los Perros Primigenios)');
 });
 T('core-qa-012', F, 'Una unidad de Orden cerrado de un solo modelo sigue siendo de Orden cerrado (bonificación por orden cerrado con US 10+)', () => {
   const s = game([{ type: 'we_treeman', models: 1 }], [{ type: 'goblins', models: 10 }], { f: ['wood', 'orcs'] }); const t = U(s, 'we_treeman'), g = U(s, 'goblins'); engage(s, t, g); cur(s);

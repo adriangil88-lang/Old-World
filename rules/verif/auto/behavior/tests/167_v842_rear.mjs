@@ -8,13 +8,13 @@ function scene(n = 30, o = {}) {
   if (o.side) engage(s, e, h, o.side); else engage(s, h, e, 'front'); cur(s); R.syncJoined(s); return { s, h, c, e };
 }
 const run = (s, pick) => asks(s, (c) => { cur(c); R.ensureRear(c); return []; }, [0, 1], pick);
-const idxOf = (h, c) => R.modelPts(h).findIndex((p) => Math.hypot(p.x - c.x, p.y - c.y) < 1e-6);
+const idxOf = (h, c) => R.cellPts(h).findIndex((p) => Math.hypot(p.x - c.x, p.y - c.y) < 1e-6);
 
 T('v842-retire-popup-rank-file', CR + ':7061-7083 («Moves through the ranks to take up a position away from the fighting rank») + ' + CR + ':6928-6931', 'Un personaje que se retira de un desafío elige en el momento fila y columna (popup) fuera de la fila de combate; su modelo queda exactamente en la ranura elegida', () => {
   const { s, h, c, e } = scene(); c.retiredFrom = e.id;
   const o = run(s, (n) => (n.k.includes('rearR') ? '2' : n.k.includes('rearF') ? '14' : undefined));
   ok(o.needs.length === 2 && o.needs[0].title === 'Colocar al personaje', 'dos popups: fila y columna (' + o.needs.length + ')');
-  eq(o.needs[0].opts.map((x) => x[0]), ['1', '2'], 'filas elegibles: todas menos la de combate (fila 1)');
+  eq(o.needs[0].opts.map((x) => x[0]), ['1', '2', '3'], 'filas elegibles: todas menos la de combate (fila 1); v866a: 30 modelos + el personaje = 31 cuerpos = 4 filas (la 4.ª con 1)');
   eq(o.needs[1].opts.map((x) => x[0]), ['20', '21', '22', '23', '24', '25', '26', '27', '28', '29'].slice(0, 10), 'columnas de la fila 3 (10 posibles)');
 });
 T('v842-retire-choice-applies', CR + ':7061-7083', 'La ranura elegida se guarda y syncJoined coloca al personaje en el modelo correspondiente (fila 3, columna 5)', () => {
@@ -30,7 +30,7 @@ T('v842-nonroom-rear-rank', CR + ':6930-6931 («If there is no room for a charac
   for (const c of s.units.filter((x) => x.type === 'empire_captain' && x.owner === 0)) join(s, c, h);
   cur(s); const rc = R.rearChars(h); ok(rc.length >= 1, 'montaje: hay personajes sin hueco (' + rc.length + ')');
   const o = run(s); ok(o.needs.every((n) => n.k.includes('rearF')), 'solo se pregunta la columna (un único rango posible)'); ok(o.needs.length >= 1, 'se pregunta');
-  const h2 = o.s.units.find((u) => u.id === h.id); const last = Math.floor((h2.models - 1) / 4);
+  const h2 = o.s.units.find((u) => u.id === h.id); const last = Math.ceil((h2.models + (h2.dsp || 0)) / 4) - 1; /* v866a: la última fila de la rejilla física (12 tropas + 3 personajes = 15 cuerpos) */
   for (const c of R.rearChars(h2)) { const i = h2.rearAt[c.id]; eq(Math.floor(i / 4), last, 'último rango'); }
 });
 T('v842-lance-middle', FF + ':4492-4496 («may be placed in the middle of any rank (not including the first or second)»)', 'En una Lanza el personaje retirado va al medio de cualquier rango que no sea el primero ni el segundo (solo se elige el rango)', () => {

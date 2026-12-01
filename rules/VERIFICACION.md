@@ -2579,3 +2579,371 @@ Tests 218-220 (2059/2059). Estado por caso:
 7. «~56% de llegar»: era aproximación; ahora `chargeOdds` es exacta (36 tiradas, trayectoria mínima real; test 218).
 8. «Ya has movido otras unidades»: la cita era p.116 (incorrecta); la secuencia de la fase de Movimiento es Core p.118 («completa una subfase antes de pasar a la siguiente»). Texto corregido y botón ⓘ con `chargeWhy` (causa exacta, mismas condiciones que `chargeTargets`).
 9. Resumen del combate: el cálculo de ruptura ya era exacto (Core p.154: natural > Ld rompe; natural ≤ Ld y modificado > Ld retrocede, rompe si FU > doble; modificado ≤ Ld o doble 1 cede). El mensaje ahora añade el motivo exacto; el resumen es desplazable con Continuar fijo.
+
+## v866a — Personajes en rejilla real y perfil jinete/montura
+- Fuentes: Core p.207 «Positioning Characters» (Fig. 207.1), p.208-209 (Characters in Combat, Look Out Sir, Too Many Characters); FAQ Core p.14 y p.16 (desplazamiento, bonificación por rango, «retiran a la retaguardia» faq_core.txt:805-815).
+- Implementado: la unidad es una rejilla (N = modelos + casillas ocupadas); cada personaje va delante (kw×kd casillas, desplaza tropa a la última fila), al flanco (peana que no encaja limpiamente; **criterio corregido en v872**: la primera versión usaba un umbral propio de «media peana», eliminado; como mucho uno por lado) o a la retaguardia (sin hueco, retirado de desafío). El jugador elige ranura por popup (needSlot al unirse/girar/reformar); la IA, por el decisor aprendido. Plantillas, visión y contacto usan las posiciones reales (bodies/charGeom/charContact). Caso «Chamán Orco 1 / General 1» corregido: casillas de retaguardia distintas (elecciones explícitas primero).
+- «Too Many Characters»: con rejilla real los que sobran se retiran a la retaguardia (FAQ Core p.14), ya no se expulsan (solo Lanza/Escaramuza conservan la expulsión). Test core-qa-123 adaptado.
+- Jinete/montura: ya separados en mountAtk (a, S, ap, ws, i, tail/horn…), slots de carros/monstruos y mountSv/armPick; auditados en test 222. Sin dato: T/H/Ld propios de monturas ordinarias (libros dan perfil combinado), no se inventan.
+- Pruebas nuevas: 221 (rejilla), 222 (jinete/montura). Harness 2071/2071.
+
+## v870 — Recuento ciego (rules/RECUENTO_CIEGO.md) y correcciones de opciones de equipo
+- Método: recuento independiente por clases de cláusula medibles (tablas Core, 46 erratas FAQ Core, puntos FAQ, perfiles M-Ld, puntos por modelo, costes de mando y líneas «Options» de fof/rh/7 Legends y 10 AJ) antes de leer los documentos de estado; resultado antes de corregir: 96,4 % exacto / 96,6 % ponderado sobre 2.005 cláusulas; después: 99,8 % / 99,8 %.
+- Corregido (fuentes: rh.txt, fof.txt, leg_*.txt, aj_empire2.txt; bloques «v870» al final de app/js/data.js): opciones que no existían (Orcos Negros, Shaggoth, Warhoof, Bruja de las Ramas, Doncella de la Reina, Ent Anciano, Sargento de armas, Jinetes Salvajes, Caballeros Elegidos del Caos, Jinetes del Claro, Vigías, Gran Chamán Bray, Guardia de la Tumba, Guardia Teutogen, Chamanes Orcos, Cocatriz, armas de campeón enano/estatal/pistolero/Barbaférrea, Girocóptero y Girobombardero con cañón de vapor, cañón de azufre y ametralladora); equipo base mal fijado (Toro de la Perdición/Sangriento sin armadura de serie, Cazador de Brujas sin pistolas de serie, Escaramuzadores Esqueleto sin arcos de serie, Necroesfinge con aguijón opcional +5); Pintura de guerra del Jefe/Gran Jefe Orco con Salvación especial 6+.
+- Pruebas nuevas: tests/223_v870_recuento_ciego.mjs (ciego-001…014, 14 pruebas). Ajustadas 5 pruebas antiguas que daban por fijo el equipo erróneo (160 it_misc4: Cazador de Brujas con par de pistolas; 34/35/70: Necroesfinge con aguijón, opción `es`). Arnés: 2085/2085.
+- Sigue pendiente con fuente: Taladro de vapor (+20), Orco Bruto (+10) del Lanzarrocas, Jefe/Gran Jefe Goblin Nocturno sobre Calamar Cavernario Gigante (+25) y la pérdida del escudo de la Barbaférrea que sustituye su arma; detalle en RECUENTO_CIEGO.md. Cambia el coste de listas guardadas con Toro de la Perdición/Sangriento, Cazador de Brujas y Escaramuzadores Esqueleto (ahora sin arcos hay que elegir «Arcos de guerra»).
+
+## v871 — Pendientes con fuente del recuento ciego y recuento ampliado (Renegade web, Dawn, personajes montados)
+- Implementado (fuentes: fof.txt:1031,1046-1049; rh.txt:600,707,749-762,1753-1775; fof.txt:924-931; rh.txt Cuerno de Isha y Tatuajes talismánicos):
+  - Taladro de vapor del Prospector (+20 por unidad, exige campeón): arma de campeón F+3, FP −3, Carga furiosa, a dos manos, Golpea último; resto de Mineros con su arma; los Mineros en reserva repiten el D6 de llegada (ventana al momento).
+  - Orco Bruto (+10) del Lanzarrocas: modelo real con perfil propio, se une a la máquina al despliegue, usa su Ld, lo pierde al destruirse la máquina. Cambia el recuento de unidades a 843.
+  - Jefe de Guerra / Gran Jefe Goblin Nocturno sobre Calamar Cavernario Gigante (+25): Movimiento aleatorio 3D6, Impactos D3, Solitario, Piel acorazada (1), +1 Herida, Gran Boca (Perforante 1) con Golpe letal solo de los ataques de la montura.
+  - Armadura por modelo: el Barbaférrea que cambia el escudo por un arma pierde su +1 de salvación personal (también en desafío, vista de campeón con `champWpn`).
+  - Cuerno de Isha (acción) y Tatuajes talismánicos (Salvación especial 6+).
+- Recuento ciego ampliado (RECUENTO_CIEGO.md, sección v871): Renegade web, Dawn y prosa de reglas especiales.
+  - Hallado y corregido: Ataques de personajes montados (General del Imperio a caballo, Jefe de Guerra sobre jabalí, Señor del Claro a caballo, Jefes Goblin sobre araña gigantesca, Jefe de Tribu a caballo, Sargento de armas a caballo) no sumaban los Ataques de la montura (tabla A_MOUNT_FIX en data.js).
+- Pruebas nuevas: tests/224_v871_pendientes.mjs (13) y tests/225_v871_recuento_ciego2.mjs (6). Antiguas ajustadas: recuento de unidades (843) y TSV de base/frente, core-qa-143 reescrita. Arnés 2104/2104; build.py, /tmp/pw.js (errors: []) y /tmp/ask_test.mjs (exit 0) en verde.
+
+## v872 — Criterio exacto de «encaja limpiamente» y desaparición de la vista 2D
+### A. Colocación de personajes (Core p.207 «Positioning Characters», Fig. 207.1; FAQ Core p.14 y p.16)
+- **Se elimina el umbral de media peana** de v866a (criterio inventado). Lo que dicen las fuentes, literal: el personaje «is placed in its front rank, displacing one or more rank and file models (not including command group models) to the rear rank as required»; «if the character's base does not fit neatly within the unit's ranks, position the model on the unit's flank, adjacent to, and in base contact with, its front rank»; «if there is no room for a character within a unit's front rank, it is placed in the rear rank»; al girar o reformar se recoloca «into, or adjacent to, the new front rank». FAQ Core p.14: los personajes van siempre en la fila delantera (no a la segunda, ni con Press of Battle); si no es posible «they retire to the rear»; pueden colocarse entre el grupo de mando pero no desplazarlo; un personaje en la retaguardia no confiere bonificaciones; una peana de varias casillas no reduce la bonificación por rango. No hay FAQ posterior sobre «neatly» (comprobadas FAQ Core, FoF y RH del directorio rules/new).
+- **Lo que las fuentes NO definen**: ninguna medida de «neatly». Resolución documentada como decisión de diseño, no como regla del libro:
+  1. Encaja sin discusión (lectura literal de la Fig. 207.1, donde los modelos desplazados son exactamente los que ocupa la peana) cuando ancho y fondo de la peana son múltiplos enteros exactos de la peana de la tropa (tolerancia 0,01 mm). Entra en la fila delantera y desplaza tantas casillas como ocupa; sin popup.
+  2. Si sobra hueco, el libro no dice si «encaja»: filosofía del juego (dos jugadores lo juzgan en la mesa) = **popup en el momento** al jugador («¿Encaja limpiamente en la fila delantera?», con el hueco en mm y las dos opciones). La IA lo decide por el decisor aprendido (`ask:neat`). La respuesta se guarda por personaje (`neatOk`) y no se vuelve a preguntar. Sin respuesta (pruebas, partidas por código) vale la lectura estricta: no encaja, va al flanco.
+  3. El flanco admite un personaje por lado: debe estar «adjacent to, and in base contact with» la fila delantera; un segundo detrás del primero ya no la toca. Si no hay lado libre, aplica «no room» → retaguardia (sin bonificaciones, FAQ p.14). El jugador sigue eligiendo el lado por popup.
+- Efecto: peanas con hueco (p. ej. 40×40 sobre 25×25, 25×25 sobre 30×30) dejaron de ir automáticamente a la fila delantera; ahora preguntan.
+- Pruebas: 226 (tests/226_v872_encaje_personaje.mjs, 9) y las de v866a (221) siguen en verde con el criterio nuevo (la de flanco 35 sobre 25 se cumple por la lectura estricta).
+- Límite que sigue: «neatly» queda a juicio del jugador cuando hay hueco; no se puede derivar de otra fuente.
+
+### B. Vista 2D eliminada (solo 3D)
+- Ya no existía selector ni botón (v843s); quedaba la bandera interna `window.__TOW_2D` y todo el dibujo plano. Borrado de render.js: `drawTable`, `drawTerrain`, `drawUnitBody`, `drawChars2D`, `unitRectPath`, `drawRing`, `arrow`, `drawRival`, `cs()`, las ramas `view.m3` de `w2s/s2w/fit/camUnit/camZone/t3cam` y el cuerpo 2D de `draw()` (ahora siempre `t3draw`). main.js: ramas `view.m3` de gestos, zoom, lupa y `set3`.
+- Conservado (lo usa la 3D): proyección `t3p/t3inv`, `w2s/s2w` (selección por toque), `unitAt`, `moveLimits`/círculos de movimiento y alcance (`t3circle`), plantillas, líneas de visión, flechas y fantasmas (`t3arrow`, `t3rect`), etiquetas (`drawLabels`, `roleTag`, `atkInfo`, `viaOf`), `floatTxt`, `unitChip`, canvas `#cv` superpuesto al GL y todos los popups.
+- Arranque: siempre 3D (`yaw 0,42`, `pitch 0,62`). Las partidas guardadas no guardan ningún campo de vista, así que las antiguas con preferencia 2D abren en 3D (test 227). Sin ajuste de vista en almacenamiento.
+- Sin WebGL: **ninguna vista alternativa**, ni plana ni simplificada. `#glNote` es un mensaje a pantalla completa en castellano («Este juego necesita WebGL…»); `view.noGL` hace que `draw()` no dibuje nada. Solo bajo automatización (`navigator.webdriver`, sin `window.__TOW_GL`) se mantiene el dibujo de lienzo para las pruebas; nunca lo ve un jugador. Manifiesto, ayuda, LEEME, artefacto y zip revisados: sin rutas, botones ni textos de 2D.
+- Pruebas: 227 (tests/227_v872_solo_3d.mjs, 5). Ajustada la 175 (`v843n-front-render`): comprobaba el frente de la unidad 2D; ahora comprueba la peana 3D (`t3rect`, +x local de u.face). Capturas en shots/v872: movil_393x852 y tablet_820x1180 (solo 3D) y sin_webgl_movil_393x852 (solo el mensaje). app/files.json sin cambios (no se añadieron ni quitaron ficheros de app/).
+
+## v873 — Fase B del recuento ciego (tests 228)
+Fichero `rules/verif/auto/behavior/tests/228_v873_recuento_ciego_B.mjs` (7 pruebas): dispersión del destino una vez por turno de jugador (Core p.110/115); F del portador en jabalina y F+1 en hacha arrojadiza (p.219-220); pistola Perforante (1) sin disparos múltiples (p.218); jabalina mueve y dispara y hacha no; tablas de impactar/herir/HP celda a celda (p.148-149). Cambios: `rules.js` (tryDispel, rangedOf1), `data.js` (bloque v873 con `sMod`, pistolas, jabalinas), `main.js` (ficha). Detalle y límites de lectura en RECUENTO_CIEGO.md «Fase B».
+
+## v874 — Fase B2 del recuento ciego (tests 229)
+Fichero `tests/229_v874_recuento_B2.mjs` (4 pruebas): umbral >25 % de Fuerza de Unidad y tiradas de batallas enlazadas (2ª y 3ª), CV de los 56 hechizos. Inventario `rules/recuento/b2_core.tsv`; tabla y límites en `RECUENTO_CIEGO.md` («Fase B2»). Sin cambios de motor. Arnés: 2129/2129.
+
+## v875 — Fase B3 (tramo 1) del recuento ciego: reverificación de lo heredado (tests 230)
+Informe completo, método, tabla por bloque, porcentajes reales y lista exacta de filas pendientes en `rules/RECUENTO_CIEGO.md` («Fase B3»). Tramo 1: ≈190 filas de Core + FAQ releídas contra el texto y el código antes de mirar el veredicto previo; precisión real 95,3 % (181/190), 9 PARCIAL con fuente (v732 daba 79,4 %). **La B3 NO está terminada.**
+- **Dead or Fled (FAQ p.286):** los personajes con FU = Heridas iniciales (montados en monstruo/behemot) al 25 % de sus Heridas valen el 50 % de sus puntos (`quarterLeft`, usada por `unitScore` y `scoreVP`).
+- **Horda (Core p.171):** `mkVariant` suma el +1 de filas cuando la variante gana Horda (Jinetes de Lobo en Manadas de caza y Emboscadores, Perros Primigenios). Prueba antigua `core-qa-011` corregida (esperaba +1 en los Perros Primigenios).
+- **FU de personajes montados (Core p.105, p.204):** monstruo/behemot = Heridas del modelo entero tras los ajustes de montura; carro ligero 3, pesado 5. Excepción: Settra.
+- **Falanges mercenarias** (infantería pesada): 4 modelos por fila, no 5.
+- Pruebas nuevas: `tests/230_v875_recuento_B3.mjs` (5). Notas de los 9 renglones en `rules/recuento/*.tsv`. Arnés: 2134/2134; `build.py`, `/tmp/pw.js` (errors: []) y `/tmp/ask_test.mjs` (exit 0) en verde.
+
+## v876 — Fase B3 (tramo 2) del recuento ciego: reverificación de lo heredado (tests 231)
+Informe completo, método, profundidad por bloque, porcentajes reales y lista exacta de lo pendiente en `rules/RECUENTO_CIEGO.md` («Fase B3 (v876)»). Tramo 2: 302 filas de Core + FAQ releídas contra el texto y el código (core_3 completo salvo lo del tramo 1, reglas especiales de core_4, objetos de core_8-052…106, 9 FAQ); 8 filas halladas PARCIAL y corregidas; precisión 97,4 % (98,7 % ponderado); acumulado con el tramo 1: 96,5 % (98,2 % ponderado).
+- **Cargar a través de terreno (Core p.128, 169, 170, 174):** Volar (X) y Etéreo no sufren −1 M ni descartan el dado más alto; Moverse a través de cobertura quita solo el −1 M (el dado más alto se sigue descartando). El Etéreo trata todo terreno como terreno abierto al mover, huir y cargar (sin Terreno peligroso ni Alterada). `chargeTerr`, `mcAll`, `terrainEffects`, `terrainDisrupted`, `previewMove`, `pushAway`.
+- **Zancada veloz al huir (FAQ Core p.176):** el +D6 es opcional («may choose»); popup en el momento (`swiftFlee`), IA con su decisor aprendido.
+- **Iniciativa de carga (Core p.146, p.124):** +1 por pulgada completa movida (con rueda, la del modelo exterior), acotada por el alcance de carga; antes, la distancia recta declarada.
+- Pruebas nuevas: `tests/231_v876_recuento_B3_t2.mjs` (5; las 5 fallan con el motor anterior y pasan con el nuevo). Notas de los 8 renglones en `rules/recuento/core_3.tsv` y `core_4.tsv`. Arnés: 2139/2139; `build.py`, `/tmp/pw.js` (errors: []) y `/tmp/ask_test.mjs` (exit 0) en verde.
+
+## v877 — Fase B3 (tramo 3) del recuento ciego: reverificación de lo heredado (tests 232)
+Informe completo, profundidad por bloque y pendientes exactos en `rules/RECUENTO_CIEGO.md` («Fase B3 (v877)»). Tramo 3 parcial (no se llegó al objetivo de 300 filas).
+- **Unirse a infantería/caballería monstruosa (Core p.195-196 Torpe; C5-017, C5-029):** `joinCheck` rechazaba en bloque con `isMonster` (que incluye monInf/monCav), de modo que la regla Torpe era inalcanzable y un personaje a pie no podía unirse a Ogros/Toros. Nuevo `isMonsterTT` (monstruos, behemoths, criaturas y bestias monstruosas de verdad) y excepción del personaje Torpe con montura sobre caballería monstruosa. Un personaje con montura sigue rechazado con el motivo «Torpe».
+- **Enjambres y Personaje solitario (Core p.191 Insignificante; C5-019):** `loneProtected` contaba enjambres de 5+ modelos como protectores; ahora se ignoran (también al buscar el blanco más próximo).
+- Pruebas nuevas: `tests/232_v877_recuento_B3_t3.mjs` (4). Arnés: 2143/2143.
+
+
+## v878 — Fase B3 tramo 4
+- Proximidad (Core p.272) con distancia real a la huella (`herdCtl`, `herdNear`, psicología de manada).
+- Terreno: separación de 12" entre elementos (`genTerrain`).
+- Volar (X) (Core p.170): efectos de terreno peligroso/difícil al acabar el movimiento en él.
+- Pruebas: `tests/233_v878_recuento_B3_t4.mjs` (6). Arnés 2149/2149.
+
+## v879 — Fase B3 (tramo 5): FAQ pendientes (tests 234)
+Informe y contadores en `rules/RECUENTO_CIEGO.md` («Fase B3 (v879)»); veredictos fila a fila en `rules/recuento/b3_t5_veredictos.tsv`.
+- **Torrente de Duendes (FAQ FoF p.45; faq_libros F59):** `vortexMoveHits0` saltaba los vórtices sin objeto `vx`, así que la unidad enemiga que atraviesa la plantilla no sufría nada; ahora sufre 3D6 impactos F2 FP−1 (solo enemigos del lanzador).
+- **Refuerzos (FAQ Core p.9; F2-083):** `enter` no comprobaba «ningún modelo a más de 2×M del borde de entrada»; ahora la unidad se reordena con más modelos de frente (con aviso) y, si no puede cumplirse, se rechaza con el motivo.
+- **¡Cuidado, señor! y ataques a modelo concreto (FAQ Core p.15; FC4-19):** la rama Cazador certero/elegir modelo mandaba todos los impactos al personaje; ahora cada impacto tira D6 con 5+ modelos de tropa del mismo tipo (1 = personaje, 2+ = unidad).
+- Pruebas nuevas: `tests/234_v879_recuento_B3_t5.mjs` (4). Arnés: 2153/2153. Notas obsoletas de TSV actualizadas (core6-056…063, core_7-019/020, b2-011, Volar).
+
+## v880 — Fase B3 (tramo 6): elecciones del jugador y batallas enlazadas (tests 235)
+Informe en `rules/RECUENTO_CIEGO.md` («Fase B3 (v880)»); veredictos en `rules/recuento/b3_t6_veredictos.tsv`.
+- **Modelo objetivo elegido por el jugador (FAQ Core p.15; Cazador certero / «elige modelo»):** antes el motor elegía solo al personaje de más puntos. Ahora el humano recibe un popup en el momento (personaje unido, campeón si procede, o «ninguno» = a la unidad) y la IA usa su decisor autoaprendido (`ask:pm`). Se conserva ¡Cuidado, señor! por impacto.
+- **Baliza celestial (FAQ Cathay):** el +1 se aplicaba solo y el −1 no se ofrecía; ahora ambos son popups (el −1 solo si no se aplicó el +1 ese turno).
+- **Atrincheramiento del Ingeniero (FoF p.19):** las máquinas se elegían solas (las más caras); ahora el jugador las nomina en la fase de nominaciones previas y la IA decide con `pn:eng…`.
+- **Batallas enlazadas (Core p.269-273):** las tablas de bajas y de unidades retiradas se muestran antes de tirar, con la lista de unidades que tiran (`linkedTables`, `linkedArmy().need`).
+- Pruebas nuevas: `tests/235_v880_recuento_B3_t6.mjs` (4).
+
+## v881 — Fase B3 tramo 7 (lectura profunda)
+- **Navegador (393x852, shots/v881):** Cazador certero (popup de modelo), Baliza celestial +1/−1 y tablas de batallas enlazadas: correctos. Atrincheramiento del Ingeniero: defecto real (el modal de nominación no se abría con el espectador ya listo y no se cerraba con `{wait}`); corregido en `app/js/main.js`.
+- **Motor:** Runa de Vacilación no se aplicaba al alcanzar por persecución a una unidad que huye en buen orden (`pursuitCatch`); `pnOpts` numera opciones con nombre repetido.
+- **Registro:** `rules/recuento/b3_t7_veredictos.tsv` (145 filas: 108 OK, 35 OK_GREP, 2 DEFECTO corregidos).
+- Pruebas nuevas: `tests/236_v881_recuento_B3_t7.mjs` (3).
+
+## v882 — Fase B3 tramo 8 (lectura ciega con código; B3 NO cerrada)
+- **Motor:** Yin/Yang con descarte opcional (sin sustitución al azar); Heroísmo/arma de jinete ya no pasan Golpe Letal/Matamonstruos a la montura/dotación; Yunque de Perdición con runas (100 pts, solo dotación); Golpe Mortal respeta Matademonios/Matadragones; Duelista Experto de Harald elige al retado; Títere Infernal decide el dueño; Da Skull Smasha se elige en cada paso 1.1; Aquelarre Oscuro solo con doble 1 (o doble con Cáliz de Plaga); Fanáticos con popup de dirección; Familiar de Saber (también innato de Ogdruz) con elección libre de hechizos.
+- **Registro:** `rules/recuento/b3_t8_veredictos.tsv` (83 filas: 71 OK, 9 DEFECTO corregidos, 2 PARCIAL... ver archivo).
+- Pruebas nuevas: `tests/237_v882_recuento_B3_t8.mjs` (11, ejecutan el caso).
+
+## v883 — Fase B3 tramo 9 (lectura ciega con código; B3 NO cerrada)
+
+- Método: texto fuente primero (core.txt, FAQ, RH, AJ), después el código real (rules.js/data.js/main.js), sin mirar veredictos previos. Veredictos fila a fila en `recuento/b3_t9_veredictos.tsv` (209 filas).
+- Defectos corregidos (10): Lobos Piel (FAQ RH: el personaje unido no se transfigura, `WF_FX` en `fx()`); Cáliz de la Plaga + Aquelarre Oscuro (el lanzador sufre también la Disfunción); Ráfaga del lanzavirotes de repetición (ahora popup/decisor aprendido, antes automática); Disrupted al acabar el movimiento en cualquier terreno difícil/peligroso (no solo bosque); resultado de la batalla fuera de juego igualado (Core p.285: <100 PV empate, doble = aplastante, resto Victoria; `s.cmp`, `MATCHED_COMP`); Punto de Ruptura (Core p.290: victoria aplastante, sin el +500 inventado); D3 de zona de entrada de reservas de Batalla sorpresa (Core p.308: antes `rnd()` silencioso, ahora `rzD3` con aviso previo).
+- Pruebas nuevas: `tests/238_v883_recuento_B3_t9.mjs` (7, ejecutan el caso).
+- Cambiado en main.js: `comp: setup.comp || 'open'` en las dos configuraciones de partida.
+
+## v884 — Fase B3, tramo 10 (core_5 reverificado a ciegas)
+- Método: texto fuente primero, después código real; veredictos en `recuento/b3_t10_veredictos.tsv` (59 filas de core_5: 56 OK, 3 PARCIAL: C5-109, C5-114, C5-133).
+- Defectos corregidos (10 mecánicas): unirse en la fase de movimiento inicia los Movimientos restantes (sin cargas después); Esquivar con popups y elección de dirección, y la infantería/caballería monstruosa cuenta como Solitaria (`isLone`); transferencia de hechizos personaje→unidad al unirse; LdV a un personaje unido (la unidad anfitriona lo tapa de frente, no desde el flanco); el escudo se pierde con arma de mano adicional (popup de una sola arma también con escudo); elección de arma de proyectil por popup (`pickWpnAsk`, unidad y personajes unidos; botón «Elegir al disparar»); armas de repetición de personajes Elfos Oscuros con Disparos múltiples; cinco armas arrojadizas con Mover y disparar; Torre solitaria admite monolito/monumento/ruinas oscuras/torre (`featAny`), con control por ocupación.
+- Pruebas nuevas: `tests/239_v884_recuento_B3_t10.mjs` (3: unirse/Movimientos restantes, repetición ms, Torre solitaria). Los demás cambios del tramo solo tienen cobertura de la suite existente (2181/2181), sin prueba propia.
+- Validación: build.py ok, pw.js errors: [], ask_test exit 0, suite verde.
+
+## v885 — Fase B3, tramo 11 (último de la lista; cierre parcial)
+- Método: texto fuente primero, luego código real; `recuento/b3_t11_veredictos.tsv` (80 filas: 71 OK, 9 DEFECTO corregidos; incluye C5-109/114/133, antes PARCIAL, ahora OK tras implementar).
+- Defectos corregidos / mecánicas implementadas: Perforante acumulativo (Core p.165, C4-070); dado de dispersión en plantillas («¡Impacto!» = sin desvío, Core p.95); Moverse por las filas (Core p.208-209, popup, comprobación de «demasiados personajes»); rasgo «posición defendida» y colocación alterna de terreno (Core p.268) con panel y IA por muestreo legal; campeón con equipo distinto (elección de arma aparte, Core p.213 + FAQ); Batalla campal al azar (D6, Core p.287); carga de apoyo del Destacamento exige que el padre esté trabado con el cargador (Core p.283); Fanáticos (RH p.26 + FAQ): se mueven en los Movimientos obligatorios de cualquier jugador, dirección con popup en el turno de liberación, continúan hasta quedar libres de peanas; aviso de reservas con personaje.
+- Repasados con file:line: C20, RQ03-RQ09, RQ13, RQ14, RQ26 (OK); RQ01 y RQ02 DEFECTO corregidos; 41 filas core_5 re-medidas (todas OK; con evidencia parcial: C5-089/090 por datos, 092, 106, 128, 157).
+- Navegador (393x852, shots/v884): popup «Ráfaga del lanzavirotes de repetición» verificado (a_rafaga_00…05, cabe en pantalla, sin errores). NO verificados en navegador: Esquivar (no logré llevar la persecución a un personaje solitario con dados controlados), «Elegir al disparar», aviso de zona D3 de reservas, Moverse por las filas, colocación alterna y batalla campal D6; sí los cubren los tests de motor (tests/240 y 239).
+- Pruebas nuevas: `tests/240_v885_recuento_B3_t11.mjs` (11, ejecutan el caso).
+
+## v886 — Fase B3, tramo 12 (final)
+- Método: `recuento/b3_t12_veredictos.tsv`; resueltas SIN_VERIFICAR/PARCIAL/OK_GREP restantes; tabla final en RECUENTO_CIEGO «Fase B3 (v886)» (736 ids únicos: 670 OK, 28 DEFECTO corregidos, 38 NA, 0 pendientes).
+- Defectos corregidos: (1) Esquivar no se ofrecía si el perseguidor era quien trababa al personaje (`engagedWith` excluye al perseguidor en movePursuer0); (2) tirada D6 de reservas (Encuentro) y par D6 de Líneas de batalla sin aviso previo en la creación: ahora ventana con tirada (`createGame:12-15`); (3) Corcel del Caos solo existía para el Señor: añadidos Exaltado, Aspirante, Señor Hechicero y Hechicero Exaltado (+16, M7, Contracarga, Primera carga, Zancada rápida, barda).
+- Comprobado sin defecto: lanza de empuje/caballería/arrojadiza en filas extra (solo si no cargó / solo si cargó), contacto frontal sin Moverse por las filas, unidad Atrincherada no pierde el estado por Moverse por las filas (FAQ FoF), Mayal de Calaveras solo contra cargados.
+- Navegador 393x852 (shots/v885: c… i…): Esquivar, «Elegir al disparar», D3 de reservas, D6 de reservas, Moverse por las filas, Batalla campal D6, colocación alterna de terreno; sin errores de página.
+- Pruebas nuevas: `tests/241_v886_recuento_B3_t12.mjs` (9, ejecutan el caso).
+- Límites: IA de colocación alterna por decisor aprendido no viable (editor previo a la partida); bloque `blast3` de rules.js muerto; D6 de Battle March (#sScnD6): corregido a popup con tabla (main.js ~1112), sin captura en navegador.
+
+## v887 — Fase C, tramo C1 (Enanos del Caos Legacy; C NO cerrada)
+- Método: texto fuente `new/leg_chaosdwarfs.txt` primero, código real después (data.js/rules.js; perfiles, costes y opciones comparados con script contra el libro; `unitCost` y `armyIssues` ejecutados), luego `recuento2/leg_chaosdwarfs.tsv`. Veredictos en `recuento/c1_veredictos.tsv` (141 cláusulas CD-001…CD-141: 121 OK, 20 DEFECTO corregidos).
+- Defectos corregidos: Juramentados sin Destacamento; lanza de caballería del Khan = Cavalry spear (no lanza de justa); Ld 5 del Jefe hobgoblin, Ld 8 del Quemahombres y HP 4 del Jefe de Jinetes; sin estandarte mágico en Hobgoblins y Jinetes de lobo (`bnMax 0`); Rompecráneos sin FP −2 en los Impactos; Carro de Vapor en Lanzacohetes/Cañón de magma Ligados al infierno; Gran Taurus de hechicero con Tozudo y Armas encantadas (y sin Grito de reagrupamiento); Cuerpo ardiente = un impacto por modelo en contacto (amigos incluidos) con aviso previo; Temblor del Mortero mide hasta la peana; Recarga lenta con tabla previa; Pergamino de Atadura opcional (popup / decisor aprendido); tirada Darkforged con tabla previa (`createGame:dk`); Taur'ruk como Caballería monstruosa; Cargador ogro (dotación H5 y +2 A con F4; la máquina conserva H4); máquinas remolcadas cuentan como movidas tras Destrucción desmedida; cupo único «0-1 por 1.000 pts» para Disciplinados/Escudo Negro y Huida fingida/Movimiento de reserva.
+- Costes: sin cambios de puntos; listas guardadas que cambian de validez: Hobgoblins/Jinetes con estandarte mágico, dos unidades de Guardia con Disciplinados y Escudo Negro (o dos de Jinetes con Huida fingida y Movimiento de reserva) a 1.000 pts. Las Tauruses de hechicero ganan Tozudo/Armas encantadas (no cambia coste). Los Cargadores ogro guardados reducen la H de la máquina (4) y suben la de la dotación (5).
+- Pruebas nuevas: `tests/242_v887_recuento_C1.mjs` (16, ejecutan el caso); `84_rules_b` (Cuerpo ardiente) adaptada a un impacto por modelo. Suite 2217/2217.
+- Límites: sin captura en navegador de los popups nuevos; el Temblor (distancia a la peana) y el aviso de Cuerpo ardiente no tienen prueba propia; la tirada Darkforged ocurre al crear la partida, no «después del despliegue» (el motor no tiene hueco entre despliegue y turno 1); el Carriage Hauler elige las dos primeras máquinas elegibles (sin popup si hay más de dos).
+- NO hecho en C1: Demonios del Caos y Elfos Oscuros (sin leer).
+
+
+## v888 — Fase B4 (recuento ciego de 702 filas heredadas)
+
+- Defectos corregidos: (1) la persecución/contención se declara antes de tirar la huida (bloque declRS en resolveCombats); (2) Impetuoso sí puede Contenerse y Frenesí nunca (restrains, Core p.172/178); (3) «Disparar y huir» solo se ofrece a distancia >= M (reacción a la carga); (4) el tope de F 10 se quitaba mal con estandarte/Espada demoníaca (sin tope).
+- Pruebas: `tests/243_v888_recuento_B4.mjs` (4, ejecutan el caso; comprobadas por mutación).
+- Límites: 6 PARCIAL abiertos (ver RECUENTO_CIEGO «Fase B4»); sin captura de navegador.
+
+
+## v889 — Fase B4b (6 PARCIAL de B4, captura de popups, auditoría de calidad)
+
+- Defectos corregidos: (1) paso al frente en Disparo: las bajas previas de la fase descuentan tiradores (C2-070); (2) Tragar entero del Ghorgon (acción `swallow` + datos + IA + botón; c3-154); (3) ceder terreno directo lejos de todos los enemigos y unidad rodeada no cede (C4-027, C4-026); (4) persecución contra un combate pendiente (C4-045); (5) No More Foes (C4-049); (6) pergamino de disipación contra hechizos ligados (C2-126); (7) un dado no se repite más de una vez: impactar en combate/disparo, herir y salvación (C2-020, c3-140); (8) aviso de Miedo en combate con el Ld real (C4-085); (9) Ruedas herradas: D3 Heridas solo con un 1 (C5-034); (10) texto del popup de contención.
+- Pruebas: `tests/244_v889_b4b.mjs` (13, ejecutan el caso; las de repetición y la de Miedo comprobadas por mutación). Suite completa 2234/2234.
+- Auditoría de calidad: 160 filas OK de B4 releídas (semilla 20261130): 8 fallos (6 DEFECTO corregidos, 2 PARCIAL abiertos), 5,0 % con IC 95 % 2,6–9,6 %. Tabla final en RECUENTO_CIEGO «Fase B4b (v889)».
+- Capturas: `shots/v887/` (persecución antes de huir, Impetuoso, Disparar y huir cerca/lejos, Unidad rodeada, Tragar entero).
+- Límites: PARCIAL abiertos c3-177 (apoyo con bajas en exceso) y C2-032 (Fuerza/Heridas a 0); core_2 con 85 filas sin releer; 8 filas sin veredicto ciego.
+
+## Fase B4c (v890)
+- Cerrados los pendientes de B4b: c3-177 (bajas en exceso solo reducen ataques de apoyo, Core p.149), C2-032 (F/R/H a 0 matan, Core p.97), 8 filas sin veredicto (C4-133 Rápida zancada FAQ p.176, C5-001 FU de personajes montados, C5-009/C5-010 FU de carros y criaturas monstruosas, C5-005, FQ1-070, F2-001, F2-002 OK).
+- Defectos añadidos: C4-137 (Inestable, reparto de Heridas con popup), faq_core_3 «53» (Miedo con personaje unido), core_8 lateral (solo armas y runas dan Ataques mágicos).
+- core_2 releído entero (85 filas más, 0 defectos). Muestra de 100 filas OK (semilla 20261201): 2 fallos, 2,0 %, IC 95 % de Wilson 0,55-7,0 %.
+- Pruebas: `tests/245_v890_b4c.mjs` (11); suite 2245/2245. Capturas en `shots/v888/`. Detalle en RECUENTO_CIEGO «Fase B4c (v890)».
+
+## Fase C2 (v891)
+- Libros leg_daemons y leg_darkelves: 100 veredictos (28 DEFECTO corregidos, 72 OK) en `rules/recuento/c2_veredictos.tsv`. Detalle en RECUENTO_CIEGO «Fase C2 (v891)».
+- Pruebas: `tests/246_v891_c2.mjs` (9); suite 2254/2254; `node /tmp/pw.js` con `errors: []`; `node /tmp/ask_test.mjs` salida 0.
+
+## Fase C2b (v892)
+- leg_daemons (586 filas) y leg_darkelves (453): 14 DEFECTO corregidos, 4 PARCIAL, 2 SIN_FUENTE en `rules/recuento/c2b_veredictos.tsv`. Detalle en RECUENTO_CIEGO «Fase C2b (v892)».
+- Pruebas: `tests/247_v892_c2b.mjs`; suite 2267/2267; `node /tmp/pw.js` con `errors: []`; `node /tmp/ask_test.mjs` salida 0.
+
+## Fase C3 (v893)
+- leg_lizardmen (540 filas) y leg_ogres (496): 64 DEFECTO corregidos en `rules/recuento/c3_veredictos.tsv`; cierre parcial de C2b (Mirada pétrea). Detalle y límites en RECUENTO_CIEGO «Fase C3 (v893)».
+- Pruebas: `tests/248_v893_c3.mjs`; suite 2285/2285; `python3 build.py` correcto; `node /tmp/pw.js` con `errors: []`; `node /tmp/ask_test.mjs` salida 0.
+
+## Fase C3b (v894)
+- Huecos de C3 en leg_ogres y leg_lizardmen (objetos, hechizos del Gran Maw y de Lustria, máquinas ogras, reglas con efecto) y estado por modelo: `rules/recuento/c3b_veredictos.tsv` (130 filas, 15 DEFECTO corregidos; 122 `ejecutado`). Cierra los PARCIAL de C2b: campeón H3 del Lanzallamas Exaltado y Látigo de Agonía solo al modelo herido. Detalle y límites en RECUENTO_CIEGO «Fase C3b (v894)».
+- Pruebas: `tests/249_v894_c3b.mjs` (+17) y ajuste de `v843j-breakdown`; suite 2302/2302; `python3 build.py` correcto; `node /tmp/pw.js` con `errors: []`; `node /tmp/ask_test.mjs` salida 0; captura del popup nuevo en `shots/v892/c3b_cookbook_popup.png`. Citas file:line de `c3_veredictos.tsv` y `c3b_veredictos.tsv` regeneradas y revalidadas tras editar data.js/rules.js (0 citas sin línea).
+
+## Fase C3c (v895)
+- Huecos de C3b en leg_ogres y leg_lizardmen: `rules/recuento/c3c_veredictos.tsv` (100 filas, 12 DEFECTO corregidos, 1 SIN_FUENTE). Detalle y límites en RECUENTO_CIEGO «Fase C3c (v895)».
+- Pruebas: `tests/250_v895_c3c.mjs`; suite 2315/2315; `python3 build.py` correcto; `node /tmp/pw.js` con `errors: []`; `node /tmp/ask_test.mjs` salida 0. Sin popups nuevos (no hay capturas). Citas file:line revalidadas (0 sin línea).
+
+## Fase C4 (v896)
+- Recuento a nivel de cláusula de leg_skaven (532 filas) y leg_vampires (584): `rules/recuento/c4_veredictos.tsv` (1.094 OK, 21 DEFECTO corregidos, 1 SIN_FUENTE, 0 DEFECTO_ABIERTO). Detalle, defectos y límites en RECUENTO_CIEGO «Fase C4 (v896)».
+- PARTE 0: veneno del Jefe Skink solo del jinete (corregido, `attackProfile`), ruta `tplChampSplit` del Gnoblar Vigía ejecutada (sin fallos).
+- Pruebas: `tests/251_v896_c4.mjs` (+28); suite 2343/2343; `python3 build.py` correcto; `node /tmp/pw.js` con `errors: []`; `node /tmp/ask_test.mjs` salida 0. Popup nuevo «Señor de la Noche» capturado a 393×852 en `shots/v896/c4_senor_noche_popup.png`. Citas file:line revalidadas (0 sin línea).
+
+## Fase C5 (v897)
+- Recuento a nivel de cláusula de aj_beasts2 (463), aj_bretonnia (497) y aj_chaos2 (576): `rules/recuento/c5_veredictos.tsv` (1.490 OK ejecutados, 39 DEFECTO corregidos, 7 NA, 0 DEFECTO_ABIERTO). Detalle, defectos y límites en RECUENTO_CIEGO «Fase C5 (v897)».
+- Escenario nuevo `ruins` (Las Ruinas de Hollum, AJ Caos), distinto de la Reclamación de Hollum de Dawn. Raíz Estranguladora 8+ por FAQ.
+- Pruebas: `tests/252_v897_c5.mjs` (42); suite 2385/2385; `python3 build.py` correcto; `node /tmp/pw.js` con `errors: []`; `node /tmp/ask_test.mjs` salida 0. Captura a 393×852 en `shots/v895/c5_ruins_setup.png`. Citas file:line revalidadas (0 sin línea).
+
+## Fase C6 (v898)
+- Recuento a nivel de cláusula de aj_dwarfs2 (462), aj_empire2 (429) y aj_highelves (444): `rules/recuento/c6_veredictos.tsv` (1.309 OK ejecutadas, 26 DEFECTO corregidos, 0 abiertos). Detalle y lecciones en `RECUENTO_CIEGO.md`.
+- Cambios de motor: Châlons y Stirhügel (`way:true`, 150 + 50 PV), listas exclusivas de Chracia/Guarnición, Portaestandarte de batalla de Altos Elfos (CMD + aviso), `_late` sólo en el paso 0 (Carro del Caudillo/Korhil), Ishaya (arco, mágica, `isGenChar` en `commandRange`), y las correcciones de Enanos e Imperio listadas en la fase.
+- Pruebas: `tests/253_v898_c6.mjs` (27). Suite 2412/2412 (incluye tests 175-178); `build.py` correcto; `pw.js` errors: []; `ask_test.mjs` salida 0.
+
+
+## Fase C6b (v899)
+- Recuento de huecos de C6: `rules/recuento/c6b_veredictos.tsv` (50 filas: 44 OK, 5 DEFECTO corregidos, 1 NA), todas ejecutadas. Detalle en RECUENTO_CIEGO.md «Fase C6b (v899)».
+- Cambios de motor: `natAb` ignora el Perforante de ARMA (`abW`, Merwyrm); plantillas de llama con `tplChampSplit` («¡Cuidado, señor!» del campeón, Core p.199) en aliento, extras y hechizos. Sin popups nuevos.
+- Pruebas: `tests/254_v899_c6b.mjs` (51), verificadas por reversión; las 26 + agregada de 253 fallan al revertir. Suite 2462/2462 (incluye 175-178); `build.py` correcto; `pw.js` errors: []; `ask_test.mjs` salida 0.
+
+## Fase C7 (v900)
+- Parte 0: aliento y columna de fuego alcanzan a todas las unidades bajo la plantilla (popup «Plantilla de aliento»); CB-021 reforzada. Recuento de aj_orcs2, aj_tk2, aj_wood2 y aj_westerland_ocr300: `rules/recuento/c7_veredictos.tsv` (1.800 filas: 1.737 OK ejecutadas, 56 DEFECTO corregidos, 1 PARCIAL, 6 SIN_FUENTE, 0 abiertos). Detalle en RECUENTO_CIEGO.md «Fase C7 (v900)».
+- Pruebas: `tests/255_v900_c7.mjs`; reversión de 14 correcciones con `cmp` idéntico. Capturas en `shots/v898/` (393×852).
+
+
+## Fase C8 (v901)
+- Recuento de battlemarch_quickref, cathay y dawn_renegade_sc: `rules/recuento/c8_veredictos.tsv` (1.279 filas: 1.238 OK ejecutadas, 37 DEFECTO corregidos, 1 NA, 3 SIN_FUENTE, 0 abiertos). Detalle en RECUENTO_CIEGO.md «Fase C8 (v901)».
+- Popups y tablas nuevos: «Camino bien mantenido», «Agua rápida», «Corriente del agua rápida» (tabla al crear la partida), «Recompensa de victoria» (Mirada, Artillería, Vanguardia/Tozudo). Sitios de tirada nuevos registrados (`gazeRoll:4`, `fastWater:1/2`, `roadMarch:1`, `createGame:20`) con `sites_policy.json`.
+- Pruebas: `tests/256_v901_c8.mjs`; reversión de 21 mutaciones verificada. Arnés completo 5.536 pruebas, 0 fallos; C7 `--strict` y test 255 correctos; `build.py` correcto; `pw.js` errors: []; `ask_test.mjs` salida 0.
+- Capturas 393×852 en `shots/v899/`: `c8_camino_popup_0.png`, `c8_agua_rapida_popup_0/1.png`, `c8_recompensa_hollum_0/1.png`. La Mirada y la Artillería con recompensa solo están probadas en motor (requieren duelo/disparo largo).
+
+## Fase D (v902)
+- auditoría INVERSA motor → fuente de lo que el motor expone: `recuento/d_veredictos.tsv` (939 filas, 0 abiertas), `tests/257_v902_d.mjs`.
+- Cifras: objeto 695 (692 OK, 3 SIN_FUENTE: ct_beichai, ct_mantle, ct_ringjet, coste ilegible/ausente), hechizo 152 (152 OK; 35 VL de FAQ, FAQ>libro en Remolino Fétido y Pie de Gork), saber 37 (35 OK, 2 DEFECTO corregidos), escenario 45 (40 OK, 5 PARCIAL), regla de partida 10 (10 OK).
+- Defectos corregidos: tablas D6 de Elementalismo (5 Ráfaga de viento / 6 Sendero místico) y Waaagh (1 Mirada vengativa / 2 Mano de Gork) estaban invertidas (data.js LORES). Mesa de las Piedras: con 4.000 puntos crece también en anchura (108x72, zonas de 18"; «si es posible» = se hace, filosofía del juego: reglas al máximo), sonda de C8 actualizada.
+- Hueco C8 (b) svb: los yelmos mágicos («may be worn with other armour») se suman al escudo de la opción normal; los escudos mágicos lo sustituyen: el motor ya lo hacía, probado. Hueco C8 (a): capturas 393x852 `shots/v900/d_recompensa_gaze_0.png` y `d_recompensa_art_0.png`.
+- Límites: 5 escenarios PARCIAL (cotas de mapa de khazid, zandri, winter, seize, timely: PV y rondas coinciden, mapas no localizados en los PDF); mejoras de facción/opciones de unidad (Fase E), tablas de terreno generales, semántica de efectos más allá de fichas numéricas (Fase C), nombres en español (sin fuente), saberes de Dawn (cathay_dawn.txt no tiene hechizos).
+- Lecciones de arnés: columnas de PDF (una regex por línea), `\f` en líneas, encabezados desordenados por OCR (verificar en PDF), anclajes forzados por fichero para objetos duplicados, mutación de coste con varios deltas para comprobar la reversión.
+
+
+
+## Fase E (v903) — Juego igualado (Matched Play Guide)
+
+Archivos: `rules/recuento/e_lib.mjs`, `e_parse.mjs`, `e_mpg1.mjs`, `e_lists.mjs`, `e_scen.mjs`, `e_comp.mjs`, `e_run.mjs` (ejecutor), `e_mut.py` (verificación de reversión: copia/restaura + cmp), salida `e_veredictos.tsv` (276 filas MP-0001..MP-0276, `E_OUT` con guardas contra los TSV de otras fases). Prueba: `rules/verif/auto/behavior/tests/258_v903_e.mjs` (una prueba por fila + agregados).
+
+Filas por categoría y veredicto: tabla de PV 66 OK; Puntos de Torneo 10 DEFECTO corregido; PV comunes 9 OK + 1 corregido; porcentajes por lista (Gran Ejército, Infamia, Legends, Cathay, Renegados) 135 OK; El rey de la colina 11 OK + 1 corregido; fin de partida 3 OK + 4 corregidos; secundarios 4 OK + 1 corregido; Gran Refriega 6 OK + 2 corregidos; Armas Combinadas 8 OK + 1 corregido + 1 PARCIAL («1+ es una restricción»: sin sonda ejecutable); composición Core 8 OK; las 5 cotas de mapa PARCIAL de la Fase D (khazid, zandri, winter, seize, timely) pasan a SIN_FUENTE razonada (el mapa es imagen; no hay cota literal en los .txt).
+
+Defectos corregidos en el motor: (1) Puntos de Torneo ausentes (`TP_TABLE/tpOf/tpPair` en rules.js; nota en la pantalla final, main.js); (2) elemento especial de la Guía (`sec: 'sfeat'`, +200 PV, opción en el menú) y «Un encuentro fortuito» en juego igualado lo incluye por omisión; (3) El rey de la colina: sin movimientos de Vanguardia; (4) Romper al ejército rival: +500 PV y, si los dos están rotos, resultado máximo MV / mínimo MD (antes se aplicaba la regla del Core: victoria aplastante automática); (5) rendición: el rival cuenta con PV iguales al tamaño de la partida; (6) Gran Refriega: los personajes con nombre y los magos con nombre quedan fuera de los límites; (7) Armas Combinadas: los Mercenarios sin otra restricción se limitan a 0-2 (+1 por cada 1.000 pts sobre 2.000).
+
+Revert verificado con `python3 rules/recuento/e_mut.py` (35 mutaciones, todas detectadas). 11 filas llevan etiqueta «sin verificar» (su mutación no está en e_mut.py).
+
+No auditado / pendiente: selección aleatoria de escenario entre los no jugados, objetivos secundarios múltiples simultáneos (`sec` sigue siendo una cadena), Dominio de la Guía (cuartos de mesa por Fuerza de Unidad) y Doubles/torneos por equipos; geometría de los mapas de los 6 escenarios (imágenes) leída pero no contrastada cota a cota; captura Playwright del modal final con Puntos de Torneo no obtenida (el popup de tirada de despliegue lo tapa; sí se capturó la partida de juego igualado con elemento especial en `shots/v901/e_partida_sfeat.png`).
+
+Lecciones: los porcentajes por lista se sondean por búsqueda binaria del aviso del motor (más fiable que leer INF); una sonda con `>=` puede ser tautológica (la de «El Rey ha muerto» no detectaba la mutación hasta exigir igualdad exacta); la regex de fuente debe caer en una sola línea del OCR.
+
+
+## Fase E2 (v903b): lo que la Fase E dejó sin hacer
+
+Archivos nuevos: `recuento/e2_feat.mjs` (sorteo de escenario, secundarios múltiples, Dominio, Dobles/Puesto Avanzado, equipos), `e2_core.mjs` (composición del Core), `e2_faq.mjs` (FAQ); `e_run.mjs` los carga; `e_mut.py` ahora acepta lista de sustituciones y `python3 e_mut.py M52 M53` para un subconjunto. `e_veredictos.tsv`: 1283 filas (MP-0001..MP-1283; las 276 de la Fase E se conservan, solo cambian línea de motor y etiqueta de mutación/fila PARCIAL cerrada).
+
+Mecánicas nuevas del motor (rules.js/main.js/data.js): (1) `pickScenario/markPlayed/scnPool` (Guía p.17 «Choosing Scenarios»: al azar entre los no jugados; ninguno se repite hasta jugarlos todos; en dobles se usa por omisión el de dobles) + botón «Al azar entre los no jugados» con popup que muestra el estado de cada escenario ANTES de aplicarlo (se guardan los jugados en `tow_scn_played`); (2) objetivos secundarios múltiples: `s.secs` (lista), `SEC_GROUPS` (una sola opción por familia), el obligatorio del escenario se conserva siempre (`SC.mustSec` para el Puesto Avanzado también fuera del juego igualado); menú multiselección; (3) Dominio de la Guía `gdom` (cuartos por Fuerza de Unidad de los modelos completamente dentro, sin huidas; +100, +50 si más del doble, +100 si incontestado), distinto del «Conquistar nuevas tierras» del Core (`dom`); (4) escenario «The Old Outpost» (Doubles Scenario 3; banda diagonal de 9" a cada lado, característica especial al centro; ZONE_CHOICE/FIRST_WIN); (5) corrección: una restricción «1+» ya no cuenta como carácter libre de Armas Combinadas (FAQ Guía p.17; `isOnePlus/ownRestricted` en data.js; antes el Ingeniero de la Expedición contaba en el 0-3).
+
+Filas E2 por categoría (todas ejecutadas salvo las indicadas): Core: muster 6 OK + 2 NA, listas 131 OK, nombrados 22 OK, mercenarios 134 OK, aliados 32 OK + 2 PARCIAL, destacamentos 136 OK + 4 PARCIAL (469); FAQ: faq_core 249, faq_fof 105, faq_rh 83, faq_cathay 22 (459 OK; cada fila ejecuta las pruebas del arnés que cubren la entrada del inventario, sin pruebas nuevas «a ciegas»); escenario al azar 24 OK + 1 NA; secundarios múltiples 21 OK; Dominio 20 OK; dobles 5 OK + 1 DEFECTO corregido + 2 PARCIAL + 1 SIN_FUENTE; equipos 4 NA. Guía: 276 + 77 filas nuevas; Core 469; FAQ 459.
+
+SIN_FUENTE / PARCIAL / NA razonados: Dobles Escenarios 1 y 2 (SIN_FUENTE: el PDF solo trae el 3); eventos por equipos (capitán, emparejamiento, suma de PT: NA, organización de torneo con varios jugadores humanos); PARCIAL: mapa A/B del Puesto Avanzado (solo imagen), fin «recomendado», aliados incómodos/sospechosos (efectos fuera de la composición), cuatro cláusulas de combate de destacamentos.
+
+Revert verificado: 63 mutaciones en `e_mut.py` (las 11 filas «sin verificar» M04, M25-27, M31, M36, M38, M43, M50, M51 cerradas; fila PARCIAL de Armas Combinadas «1+» con sonda ejecutable, M51; nuevas M52-M63). Capturas 393x852 @2x en `shots/v901/`: `e2_fin_puntos_torneo_dominio.png` (modal final con Puntos de Torneo y Dominio; se evitó el popup de despliegue con AUTOACK activo durante el despliegue y desactivado después), `e2_popup_escenario_azar.png`, `e2_menu_secundarios_multi.png`, `e2_partida_puesto_avanzado.png`.
+
+No auditado: reglas de combate de Dobles (solo composición); geometría exacta de las zonas A/B del Puesto Avanzado frente al diagrama del PDF (revisada solo a ojo en la captura); torneos por equipos.
+
+Lecciones: las filas de FAQ no se pueden ejecutar dentro de run.mjs durante la importación (contaminan el estado global: `E_NOFAQ=1` en el test 258, que lee esas filas del TSV); las regex de motor de fases anteriores (c8_dr7, d_scen) se rompen al añadir un elemento a un `Set` literal; una sonda con `R.X` inexistente es vacuamente verdadera (comprobar que las funciones están exportadas); cuando el empate de distancia depende de las dimensiones, hay que calcularlas (`GEOM.dims`) o la prueba no ejercita el desempate.
+
+## Fase F (v904) — Límites de motor
+
+Auditoría fila a fila (`rules/recuento/f_veredictos.tsv`, ids FL-0001…FL-0349, módulos `f1…f8`, biblioteca `f_lib.mjs`, mutaciones `f_mut.py` F01-F13 sin patrones sin detectar). Todas las filas OK/DEFECTO se ejecutan contra el motor real y citan archivo:línea de fuente y de motor.
+
+| Categoría | Filas | Veredictos |
+|---|---|---|
+| reparto_edificio (guarnición, 8 tipos) | 26 | 24 DEFECTO corregido, 2 OK |
+| reparto_lanza | 9 | 8 DEFECTO corregido, 1 OK |
+| reparto_variopinto (9 tipos) | 27 | 27 DEFECTO corregido |
+| cargas_especiales (conjunta, escaramuza, modelo único, Impetuosidad) | 19 | 17 OK, 2 PARCIAL (escaramuza se mueve como bloque) |
+| carga_vapor (Steam Tank, 36 tiradas) | 27 | 24 DEFECTO corregido, 3 OK |
+| apoyo_caballeria (27 tipos con lanza de caballería × 3) | 78 | 78 OK |
+| golpear_primero (61 tipos + cancelación) | 62 | 62 OK |
+| carro_personaje (43 carros con personaje) | 43 | 43 OK |
+| desafio_montura | 1 | OK |
+| carga_terreno (huella) | 28 | 9 DEFECTO corregido, 19 OK |
+| mano_khaine | 3 | OK (CV 7+ por FAQ FoF p.186) |
+| ui_navegador (popups CD, Hauler, aiPlace, Darkforged, listas guardadas) | 18 | 15 OK, 3 DEFECTO corregido |
+| fuentes_faltantes | 8 | 1 DEFECTO (blast3), 3 OK, 1 PARCIAL, 3 SIN_FUENTE |
+
+Defectos corregidos (rules.js / data.js / main.js): reparto de ataques por modelo en guarnición, Lanza y Banda variopinta (ranuras sintéticas, `u._mgOv`, equipo por pase de Iniciativa); `chargeFootInTerrain` barre la huella de la unidad (Core p.128, descarta el dado mayor y −1 M); `chargeOdds` exacta con Potencia de vapor (doble 1 = fallo; un 1 con ≤1 Herida = fallo); `haulerTow` (Carriage Hauler: popup Sí/No por máquina, cuenta como movida con Destrucción desmedida o carga); `savedListNotes` + aviso al reanudar una partida con lista inválida; eliminadas las ramas muertas blast5/blast3s/blast3/fist del ternario de hechizos.
+
+Hallazgos sin cambio de motor: Mano de Khaine ya usaba 7+ (FAQ > libro); Comandante Ingeniero y Banner of the King SÍ tienen fuente (fof.txt:2735-2742, rh.txt:5331; la nota de RECUENTO.md:39 estaba obsoleta) y están implementados. Pendiente de decisión: Ogros Imperiales 29 (web, 2026-07-10) frente a 31 (AJ impreso; criterio v871); el motor mantiene 31. SIN_FUENTE: listas de mercenarios de Lizardmen (HL-017), Ogros (OG-015) y Skaven (el libro solo da el 20 %).
+
+Test 259_v904_f.mjs (una prueba por fila + agregados): 8143 pruebas, 0 fallos; build.py, /tmp/pw.js (errors: []) y /tmp/ask_test.mjs (exit 0) en verde. Navegador 393x852@2x: shots/v902/f_darkforged_antes.png, f_lumbering_popup.png, f_hauler_popup.png, f_hauler_tras.png.
+
+
+## Fase G (v905) — Recuento final integrado
+
+`rules/recuento/g_count.mjs` (autónomo; `--write` regenera `rules/RECUENTO_FINAL.md`, `--json` vuelca los conteos) lee todos los TSV de veredictos, valida y cuenta por bloque, por libro (19 + Westerland), por fase y total. Resultado: 13.680 filas = 13.041 OK + 512 DEFECTO corregidos + 0 DEFECTO abiertos + 13 PARCIAL + 0 AUSENTE + 27 SIN_FUENTE + 87 NA; 99,7 % exacto / 99,8 % ponderado. Detalle y lista de pendientes con lo que haría falta (fuente o decisión del usuario): `rules/RECUENTO_FINAL.md`; tabla por bloque y hallazgos: RECUENTO_CIEGO.md «Fase G (v905)».
+
+Único defecto de datos hallado: `c8 DR-139` con cita `data.js:0` (arreglado a `data.js:4615` y localizador `dU` robustecido en `c8_dr4.mjs`). Sin cambios en `app/`.
+
+Test `260_v905_g.mjs` (8 pruebas): 8151 pruebas en total, 0 fallos; build.py, /tmp/pw.js (errors: []) y /tmp/ask_test.mjs (exit 0) en verde. Mutación comprobada: una cita `data.js:999999` hace fallar `v905-g-citas-existen`.
+
+## Fase H (v906): cierre de pendientes con la fuente más reciente
+
+Fecha: 2026-11-30. Fuente web: tow.whfb.app (índice comunitario de reglas, no de Games Workshop, con datos oficiales fechados); extractos en `rules/new/web_v906.txt`. Filas: `rules/recuento/h_veredictos.tsv` (HP-0001…HP-0051, 51 filas; 0 DEFECTO abierto), sondas `h1_data, h2_doubles, h4_maps, h7_misc, h9_close` (ejecutor `h_run.mjs`), mutaciones H01-H23 verificadas con `h_mut.py` (copia/restaura/cmp), pruebas `tests/261_v906_h.mjs`.
+
+- **Ogros Imperiales**: 29 pts/modelo (web, actualizada 2026-07-10) sobre los 31 del AJ impreso; pruebas 225, DR-427 y AE-243 ajustadas.
+- **Mercenarios**: Badlands Ogre Bulls para Hombres Lagarto, Reinos Ogros, Skaven, Enanos del Caos y Elfos Oscuros (Legacy Army List web, 2024-12-27/30, y AJ Orcos y Goblins).
+- **Dobles 1 y 2** (MPG pp.38-39, web 2025-07-30): escenarios `dbl_env` (zonas 24"-36"/36"-48", fuerzas secundarias en reserva con entrada por el borde corto desde el turno 1, máquinas de la secundaria desplegables con la primaria mediante popup; la IA decide con el decisor aprendido) y `dbl_fwd` (12" en el centro, 18" en los costados); fin recomendado por defecto y sorteo con los tres escenarios de dobles.
+- **Mapas** leídos visualmente: khazid (defensor 72"x12", puerta de radio 12"), zandri (V de 18"/6" y defensor 12" con margen 12"), winter (48"x12" con margen 12"; la lectura 36"/18" era error de OCR), Profeta y Cazador (Piedra a 6"), Westerland (Shadowlands), Outpost 9" confirmado, timely confirmado.
+- **Costes**: Cathay (40/20/30), Elfos Oscuros (puntos/Ld), Westerland (35/30/30) confirmados.
+- **Límite por bando** en El Profeta y el Cazador (2.500 atacante / 3.500 defensor).
+- **Sondas propias** de aliados inquietos/sospechosos y de acciones de apoyo de destacamentos (MP-0682/0683/0821-0824).
+- **Siguen abiertos** (la escaramuza modelo a modelo se cierra en H3, v908): escaramuza modelo a modelo (FL-0076/0077), cotas de Seize the Tower (sin PDF; SIN_FUENTE razonada HP-0042), colocación alterna de terreno con flujo de interfaz (b2-011), revisión de las filas NA restantes, diff de la FAQ 1.5.3 (≈49 entradas candidatas) y el AJ «The March of Chaos» (2026) no aplicados.
+
+## Fase H2 (v907): FAQ 1.5.3, Cathay 1.5.2, Marcha del Caos, Seize the Tower, terreno alterno y revisión de NA
+
+Fecha: 2026-11-30. Fuentes: FAQ y Erratas 1.5.3 (7-jul-2026: Reglamento, Forces of Fantasy y Ravening Hordes; solo las entradas resaltadas en magenta = nuevas o cambiadas en la revisión), FAQ Cathay 1.5.2 (18-mar-2026), PDF de «Seize the Tower» (feb-2025) y el índice oficial tow.whfb.app (fichas del AJ «The March of Chaos», 2026). Extractos con URL y fecha en `rules/new/web_v907.txt`. Filas: `rules/recuento/i_veredictos.tsv` (HQ-0001…HQ-0152; 0 DEFECTO abierto), sondas `i1_faq_core … i9_terrain`, reversiones `i_mut.py` (I01-I21, todas detectadas), prueba `262_v907_i.mjs`.
+
+- **FAQ 1.5.3 aplicada** (la FAQ manda sobre el libro): puntos (Cañón 95, Órgano 115, Llamas 120, Pistoleros 15, Caballeros 20, Círculo Interior 28, Jinetes Halcón 41, Lanceros 8, Arqueros 9, Guardia Marina 10, Lanzavirotes 70, Guardia del León 17, Merwyrm 200, Ogros Imperiales 29, Trolls 39/47/43…), perfiles (Gigantes F7/R7, Troll Hag HA3, Jabberslythe HA5, Ushabti HP2…), tamaños mínimos, peana del Dragón del Caos 100x150, reglas (Furia/Contracarga/Armadura del Caos añadidas, Formación dispersa de gyrocópteros, Pericia marcial +1 HA, Marea Vil 5D6 F1 FP −2, Fetiche del Árbol Bruja repite 1 naturales, Icono de Rakaph, Muerte de un Fanático con choque y terreno, Atrincherada solo el frente, Tanque de Vapor con cañón y ametralladora, Falange exigida para la excepción de Carga inicial, Aura de las Hadas una sola vez, Batidores veteranos 0-1, Heraldo Real y desafío, Cofre de Almas sin Movimiento de reserva, Alzar a los Muertos a más de 1").
+- **Cathay 1.5.2**: Vientos elementales 1-2 sin efecto / 3-4 Yang / 5-6 Yin (antes 1-3 / 4-6); Guardia Celestial del Dragón +2 pts y una sola unidad (Guerreros o Lanceros de Jade).
+- **Seize the Tower**: el PDF contiene todas las reglas (página 2); mesa de 44x30, zonas A/B de 36,5"x7,5", torre en el centro (22,15), cinco rondas, 50/25/25/100 PV: filas ejecutadas con reversión (I14-I16). Pasa de SIN_FUENTE a OK.
+- **Colocación alterna de terreno** (Core p.268): flujo completo en la interfaz (ventana por pieza, tirada enfrentada, deshacer, turno de la IA con ventanas antes/después), la IA elige con el decisor aprendido (`aiTerrainPick`, tipo `terr`); filas con reversión (I17-I19); capturas 393x852 @2x en `shots/v904/terrain-alt-*.png`.
+- **AJ La Marcha del Caos (2026)**: cuatro unidades (Cultistas, Magister Cultista, Campeón de la Ruina, Jefe de la Ruina) con perfiles y puntos de la ficha oficial, reglas Esclavos del Caos (literal) y Peones oscuros (resumen) y lista «Hordas del Caos» PARCIAL. **No implementado por falta del texto literal** (solo resúmenes): Amenaza invisible, Sacrificio, reglas de ejército, opciones y monturas.
+- **Revisión de las 29 NA**: 17 variantes heredadas de C2b pasan a OK por sonda (la unidad existe), CB-050 (Mano de Khaine 7+) pasa a OK, las 8 de narrativa/organización se confirman NA, y los torneos por equipos (MP-0352…0354) dejan de ser NA porque hay fuente (`matched.txt:1726-1900`): AUSENTE honesto (la aplicación no tiene modo de equipos).
+- **SIN_FUENTE**: La Guerra de la Furia de Settra (la FAQ solo da la corrección; falta el AJ original), lista de Cathay actualizada (cuadro ilegible), texto literal de la Marcha del Caos.
+- **Escaramuza modelo a modelo (FL-0076/0077)**: no iniciada; sigue PARCIAL con el diseño pendiente (desplazamientos por modelo, acción con validación, editor móvil, candidatas para el decisor).
+- **Pruebas ajustadas**: 170 (la elección del extremo de bajas casEnd se contesta por omisión al comparar con la partida sin avisos), 175/178 (853 unidades), 202 (Magister), 260 (29 TSV, AUSENTE permitido si está en PENDING), c8 (Cathay 1.5.2).
+- **Lección**: una prueba que compara «con avisos» y «sin avisos» solo es válida si ambas rutas leen igual las respuestas; casEnd ignora `ans` fuera del modo de preguntas.
+
+
+## Fase H3 (v908): Escaramuza modelo a modelo (FL-0076 / FL-0077)
+
+Fecha: 2026-11-30. Fuentes: Core p.184-187 (`core.txt:5979-6060`), FAQ Core (`new/faq_core.txt:143-160, 706-733, 745-753`). Filas: `rules/recuento/j_veredictos.tsv` (HR-0001…HR-0036; 0 DEFECTO abierto: 30 OK, 4 PARCIAL, 1 SIN_FUENTE, 1 NA), sondas `j1_modelo`, `j2_combate`, `j3_ui_ia` (`j_run.mjs`, biblioteca `j_lib.mjs`), reversión `j_mut.py` (J01…J29, copia/restaura/cmp, cada una hace fallar al menos una fila), prueba `tests/263_v908_j.mjs`.
+
+- **Estado por modelo**: `u.mp = [{f,l}]` (desplazamiento adelante/lateral respecto al centro, caja ajustada) activo solo con `u.sp > 0`; el bloque que se mueve rígido lo conserva; cambiar filas, separación o formar lo borra. `geom.js`: `skActive`, `mpRects`, casco convexo para `corners` (las demás unidades no pasan por los huecos, Core p.184).
+- **Coherencia y bajas**: cada modelo a 1" (3" Extendida/Dispersa) de otro y un solo grupo (`skGroups`); termina el movimiento coherente (`skShapeCheck`); las bajas no rompen la coherencia (`skCasualties`: ventana «skCas» lejanos/cercanos/retaguardia, la IA por `ask:skCas`); si se pierde, se retiran los modelos fuera del grupo mayor con aviso (`syncJoined`, `skForce`).
+- **Movimiento**: acción `move` con `mp` (también marcha y despliegue `deployMove`): cada modelo con su ruta (grafo de visibilidad), ninguno más de M (M-1 con terreno difícil para toda la unidad, impasable bloquea), a ≥1" de enemigos, sin girar ni formar.
+- **Carga y combate (FAQ)**: el cargador registra las posiciones reales antes de formar; el bloque formado queda con el borde contra el enemigo (proyección en la dirección de la carga) y los modelos se asignan por cercanía (`skFormGreedy`: fila de combate primero, luego detrás); los que no llegan son baja con popup+OK antes de que ocurra. Cargados: igual con límite M. Tras el combate los modelos se separan lo mínimo (¼", errata p.185). Sin bonificación de filas ni Desorganización; sin arcos de flanco/trasero; plantilla centrada en el modelo más cercano al centro (FAQ).
+- **Refuerzos**: `skEdgeRow` coloca cada modelo a ≤1" del borde (anunciado); resurrección: `skAdd` en coherencia.
+- **Editor táctil** (`main.js`: `startSkEdit`, `skSetModel`, `confirmSkEdit`; `render.js`: capa con cadena de coherencia, rectángulos verdes/rojos, números y alcance): botones «Colocar modelos uno a uno» (despliegue), «Mover modelos uno a uno» y «Marchar modelos uno a uno», disposiciones (línea, arco, cuña, compacta, escalonada), reiniciar, ✓ y ✕, validación en vivo. Capturas 393x852 @2x en `shots/v905/skedit_move_invalido.png`, `skedit_move_valido.png`, `skedit_tras_mover.png` (resultado en `shots/v905/skedit.json`).
+- **IA**: `skCands` (disposiciones, cobertura, repliegue, legalizadas por `skLegalize`) entra en `moveCandidates` y se puntúa con la valoración aprendida; el despliegue (`skArrange`) pasa por `askH` con la función que aplica cada disposición sobre la copia (`aiPick 'ask:skl'`, decisor aprendido, sin heurística fija). Cachés: `mpSig` en `planKey`/`unitSig` (la máscara de visión de los demás dependía de caché sin las posiciones por modelo).
+- **Abierto (declarado)**: HR-0012 (campeón/personaje apuntado: no hay ranura propia), HR-0028 SIN_FUENTE (carga fallida, avance del bloque), HR-0029 (separación tras el combate automática), HR-0030 (hueco de resurrección automático), HR-0036 (el decisor casi no elige las jugadas por modelo con los pesos actuales: falta reentrenar).
+- **Pruebas ajustadas**: 260 (30 TSV, fase J, 55 filas sustituidas: FL-0076/0077 y HQ-0143/0144/0145 pasan a filas HR-). Suite: 8421 pruebas, 0 fallos.
+
+## Fase H4 (v909): cierre de los pendientes de la Escaramuza modelo a modelo (HR-0012, 0028, 0029, 0030, 0036)
+
+Fecha: 2026-11-30. Orden de la usuaria: «Hazlo todo perfecto y exacto». Fuentes: FAQ Core p.13 «Unusual Formations» (`new/faq_core.txt:706-719`), errata p.185 «Skirmishers in Combat» (`new/faq_core.txt:143-149`), FAQ RH Resurrección (`rh.txt:278-280`), Core p.121 «Failed Charge», p.184-187 (`core.txt:5979-6060`). Filas: `rules/recuento/k_veredictos.tsv` (HS-0001…HS-0028; 0 DEFECTO abierto: 25 OK, 2 DEFECTO corregido, 1 SIN_FUENTE), sondas `k1_champ`, `k2_sep_res`, `k3_charge`, `k4_ia` (`k_run.mjs`, biblioteca `k_lib.mjs`/`k_h.mjs`, salida `K_OUT`), reversión `k_mut.py` (K01…K14, K16, K17; copia/restaura/cmp; cada una hace fallar al menos una fila), A/B de la IA en `k_ab.json`, prueba `tests/264_v909_k.mjs`. Las filas HR-0012/0029/0030/0036 pasan a OK (`j_veredictos.tsv`, coherente con el test 263); HR-0028 sigue SIN_FUENTE solo por el residuo.
+
+- **HR-0012 (campeón apuntado)**: el campeón tiene identidad propia entre los modelos sueltos: `u.skCh` = ranura de `u.mp` (la marca el jugador en el editor con el botón «C», viaja con la ranura; por omisión, el modelo más cercano al centro del grupo, FAQ Core p.13 «centro»). Un ataque dirigido (disparo a un modelo concreto, hechizo, golpe a campeón) marca `_tgtCh` y `skCasualties` retira SU modelo. Si sin él la unidad pierde la coherencia, por la FAQ «se sustituye por otro modelo de la unidad que pudiera retirarse como baja»: el campeón cae igualmente, el hueco queda ocupado por otro modelo y se retira un modelo que pueda caer sin romper la coherencia; lo elige el jugador (popup «Sustituir al campeón» con vista previa sobre el mapa) o la IA (`ask:skRep`, decisor aprendido); con una sola opción se anuncia con popup+OK antes. Las bajas ordinarias retiran al campeón el último.
+- **HR-0029 (separación)**: al acabar el combate los modelos se separan «moviendo lo mínimo posible» (¼" entre peanas); el libro deja libre dónde: popup «Separación tras el combate» con vista previa de cada opción (uniforme, hacia atrás, hacia delante, flanco izquierdo, flanco derecho; solo las válidas) para el jugador y decisor aprendido (`ask:skSep`) para la IA. Sin alternativas se anuncia. Por omisión (código) se mantiene el comportamiento anterior (uniforme).
+- **HR-0030 (resurrección)**: `skHoles` calcula los huecos válidos (a 1" o menos de otro modelo, un solo grupo, sin solapes, a ≥1" del enemigo, distintos entre sí) y `skAdd` ofrece el popup «Hueco del modelo recuperado» (vista previa) al jugador o `ask:skAdd` a la IA; con un único hueco se anuncia.
+- **HR-0036 (IA por modelo)**: sin heurística fija ni forzado. La causa era la característica de cobertura de la valoración (`ai.js` f[17]), que medía la unidad entera y no veía las posiciones sueltas; ahora mide la cobertura de cada modelo (`covAt` sobre `modelPts`). El sondeo de 24 escenarios pasa de 2/24 a 6/24 jugadas por modelo elegidas (en bosque; a campo abierto sigue prefiriendo el bloque) y el A/B de 48 partidas contra la IA anterior (mismos pesos, `exp/ab.mjs`) da 0,552 de media (0,646 y 0,458): no empeora. `app/weights.json` no cambia (reentrenar no hizo falta: el decisor ya las elige al verlas mejor cubiertas).
+- **HR-0028 (carga fallida)**: buscado en Core, FAQ, Arcane Journals y `rules/new`. Core p.121: la unidad que falla «avanza directamente hacia el objetivo tantas pulgadas como la tirada»; p.186: cada modelo se mueve individualmente, el más cercano primero, lo más directamente posible; solo se forman «una vez hecho el contacto». DEFECTO corregido: antes los Escaramuzadores (atacantes y cargados) se formaban en bloque y el cargado perdía modelos antes de saber si la carga llegaba. Ahora forman y pierden modelos solo si la carga llega al contacto (anunciado antes); si falla conservan su formación suelta y cada modelo avanza lo que pueda hasta la tirada sin pasar de 1" del enemigo (`skFailedMove`, proporcional λ=1, ¾, ½, ¼ si rompe forma o coherencia). Queda SIN_FUENTE (HS-0024) solo el residuo: choques entre modelos y coherencia durante el avance fallido, que el libro no regula.
+- **Pruebas ajustadas**: 260 (31 TSV, fase K, `HR-0012/0029/0030/0036` OK y `HR-0028` SIN_FUENTE), 264 nuevo; sonda c8_dr5 con ventana de líneas ampliada (el motor creció). `RECUENTO_FINAL.md` regenerado con `node rules/recuento/g_count.mjs --write`; PENDING reducido a HR-0028/HS-0024.
+- **Capturas** (393x852 @2x, `shots/v906/`): `k_campeon_sustituir.png` (popup «Sustituir al campeón» con vista previa), `k_separacion_popup.png` y `k_separacion_opcion.png` (separación tras el combate), `k_resurreccion_hueco.png` (hueco del modelo recuperado), `k_editor_campeon.png` (editor con el botón «Campeón: modelo N»). Suite: 8454 pruebas, 0 fallos; Playwright `errors: []`; `ask_test` salida 0.
+
+## Fase H5 (v910): Settra, La Marcha del Caos, Cathay, Falange, Seize the Tower, torneos por equipos, HS-0024 e IA por modelo (HT-0001…HT-0054)
+
+Orden del usuario: «Hazlo todo exacto». Nada queda PARCIAL/SIN_FUENTE si hay forma de resolverlo. Fuentes buscadas en internet el 2026-11-30 (tow.whfb.app, FAQ 1.5.2/1.5.3, Wahapedia, Warhammer Community) y guardadas con URL y fecha en `rules/new/web_v910.txt`.
+
+- Filas: 54 en `rules/recuento/l_veredictos.tsv` (ids HT-). Veredictos: DEFECTO 40, SIN_FUENTE 2, OK 12. Categorías: {'HS-0024 carga fallida': 1, 'Falange': 1, 'Settra: monturas': 4, 'IA por modelo': 8, 'March of Chaos': 9, 'Seize the Tower': 6, 'Settra: Pergaminos': 10, 'Torneo por equipos': 10, 'Cathay composición': 5}.
+- Método: sondas `l1_h5…l7_h5.mjs` (ejecutor `l_run.mjs`, biblioteca propia `l_lib.mjs`, variable `L_OUT`) sobre el motor real; cada fila con mutación (`l_mut.py`, L01…L38) falla al revertirla (copia/restaura + cmp, «revert verificado»).
+- Cerradas con probe: HS-0024 (carga fallida: búsqueda fina de λ en 1/32; el texto literal solo fija «avanza directamente hacia el objetivo tantas pulgadas como la tirada» y coherencia), Falange (definición operativa AJ p.37 + FAQ 1.5.3: Orden cerrado, más profunda que ancha y con modelos suficientes por fila), Seize the Tower (primer turno, zona, estandartes +25 PV, topes de 500 pts), Settra (Corcel Esquelético +12 y Acorazado +16 con Contracarga; seis Pergaminos de Incantación con chequeo de Liderazgo), La Marcha del Caos (Cultistas, Magister, Campeón/Jefe de la Ruina, Amenaza invisible, Sacrificio, Hordas, Aliados desconfiados), Cathay (lista actualizada y aliados), torneos por equipos (menú, popups, emparejamiento, TP y desempates, IA con el decisor aprendido).
+- IA por modelo (`app/js/ai.js` f[17] y `skCands` en rules.js): cobertura por modelo en bosque, colina, muro, ruina, edificio, torre y pantano más candidatas de objetivo y de abrigo junto a edificio; pesos sin cambios. A/B de 48 partidas contra la IA v909: puntuación media 0,615 (`l_ab.json`). Una variante con término de objetivo empeoraba (0,417) y se descartó. A campo abierto la IA no usa la jugada por modelo (no se fuerza).
+- Quedan abiertos (con motivo): HQ-0094 (Peones oscuros: implementado, sin sonda de pánico), HT-0014 (tablas de Recompensas/Dones/Mutaciones del Caos: sin fuente accesible), HT-0052 (seis unidades nuevas de Cathay: sin perfil accesible), y lo de fases anteriores no tocado (Fanático, colocación alterna).
+- Dispositivos: sin hardware; Playwright con Chromium emulando iPhone 14 Pro (393x852, ×3, táctil) e iPad (1024x768, ×2); WebKit no está instalado. Capturas en `shots/v907/`. NO es hardware real.
+
+## Fase H6 (v911): Tablas del Caos, Cathay (Leva, Artilleros, Fusileros, Astromantes), Peones oscuros y textos literales (HU-0001…HU-0049)
+
+Orden de la usuaria (19:21 local, 2026-11-30): «buscar online y hacerlo exacto». Fuentes (tow.whfb.app, Warhammer Community, BoLS) guardadas con URL y fecha en `rules/new/web_v911.txt` (secciones W11-*; 40+ consultas registradas al final del fichero). El FAQ gana al libro y el dato más reciente gana (p. ej. Astromante Supremo: nivel 2 base y nivel 4 +60, sin nivel 3, según la página de 2026-03-27 frente a BoLS/Almanack antiguos).
+
+- Filas: 49 en `rules/recuento/m_veredictos.tsv` (ids HU-). Veredictos: DEFECTO (corregido) 35, OK 12, PARCIAL 2. Sustituyen a HT-0014 y HT-0052 (marcadas SIN_FUENTE en v910: error, las páginas existen) y a HQ-0094 (PARCIAL).
+- Método: sondas `m1_h6…m3_h6.mjs` (ejecutor `m_run.mjs`, biblioteca propia `m_lib.mjs`, variable `M_OUT`, el TSV se creó primero y se vuelca por tandas) sobre el motor real; 43 mutaciones M01…M43 en `m_mut.py` (copia/restaura + cmp); cada una hace fallar al menos una fila («revert verificado»). Prueba `tests/266_v911_m.mjs`.
+- Tablas del Caos (HT-0014): Tabla de Recompensas 2D6 (2 Maldición de la Ambición … 12 Campeón de los Dioses) con los efectos y máximos literales; 3 tiradas incluidas + hasta 3 compradas a +25 (`rw1…rw3`); ventana ANTES de cada tirada con la tabla y TU número resaltado (se espía el dado: mismo resultado y mismo `rng` con y sin avisos); 4 y 8 repetidos se vuelven a tirar; 11 repetido mejora la Regeneración; D3 de Precisión Mortal y de Campeón de los Dioses con su propia ventana (el texto no dice cuándo se tira el D3 de Precisión Mortal: se tira una vez al obtener el resultado; decisión de diseño anotada). La IA no tiene decisión en la tabla (el libro no da ninguna). Campeón y Jefe de la Ruina: siempre pueden ser General, Dones y Mutaciones (los 17) hasta 50 pts en total (la Runa de la Bestia Ascendente solo el Jefe), textos corregidos (el «hasta 50 pts» era de Dones/Mutaciones, no de Recompensas). Aviso: la tabla no está pensada para Juego Igualado (solo texto; el organizador puede permitirla).
+- Gran Cathay (HT-0052): Leva Campesina (lanzas largas / arcos; 4 pts; Anciano +8, estandarte +5, músico +5, armadura ligera +1, Escaramuzadores gratis con arcos, Emboscadores +1 0-1/1.000), Equipos de Artilleros Grulla (16 pts, 3-8, base 25x50, escudos torre: +3 solo contra el arco frontal, nada contra flanco/retaguardia, mecánica nueva con el atacante en curso `ATTU`), Fusileros Granizo de Hierro (12 pts, 4-12, bombas +2, Tirador +6), Astromante (65 pts, nivel 1; nivel 2 +30) y Astromante Supremo (125 pts, nivel 2; nivel 4 +60), ambos con Caballo cathayano +16, Yang/Yin gratis (bandera `ctYY`) y Maestría de los vientos elementales; el Supremo entra en el 0-1 por 1.000 pts con Shugengan/Maestro de la Puerta/Magistrado Señor. «Cathayan Dragon» no tiene entrada propia: es el tipo de Miao Ying (ya implementado).
+- Peones oscuros / Esclavos del Caos (HQ-0094): sondas de pánico por destrucción, por rotura y huida y de «atravesado» con control sin la regla; DEFECTO corregido: la propia unidad con Peones oscuros ya NO es inmune al Pánico (el texto solo exime a las amigas). Magister: no puede ser General y solo se une a Peones oscuros.
+- Texto literal: Amenaza invisible, Unión Impía, Aliados desconfiados, La Sombra Crece, Cultistas, opciones del Campeón y del Jefe de la Ruina y Falange (segmentos literales, W11-PHALANX) contrastados; sin cambios de motor salvo lo dicho.
+- Tests actualizados por las unidades nuevas: 175/178 (874 unidades), 176 (tablas de peanas y frentes en `rules/verif/auto/out/`), 170 (rnd catalogado: `peekDie`, `chaosRewards`), 202 (saberes de Astromantes), 260 (33 TSV, 73 filas sustituidas, filas HU-).
+- Capturas 393x852 @2x en `shots/v908/` (ventana de Recompensas con el número resaltado; unidades de Cathay).
+- Quedan abiertos (con motivo): HU-0021 (IA sin decisión en la tabla: el libro no da ninguna; el constructor de la IA no trata las Recompensas compradas de forma especial) y HU-0044 (Amenaza invisible se sondeó en H5; no se duplica). Figuras 3D de las unidades nuevas: se usan las más parecidas de VASSAL/TTS (alias), no hay figura propia.

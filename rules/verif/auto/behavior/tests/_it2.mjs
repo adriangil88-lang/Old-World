@@ -35,7 +35,7 @@ export function thr(kind, key, o = {}) {
     const h = hurt(key, { ...o, all: v, ctx: { auto: true, ...ctx }, S: o.S ?? 10, ap: o.ap ?? 0 }); if (h.through === 0) return v; } return 7;
 }
 // combate: atacante del jugador 0 (foeT) contra el portador; devuelve {n ataques, h impactos, wd heridas} del primer golpe del atacante con todos los dados a v
-export function muted(type) { const id = type + '_a0'; DATA.UNITS[id] = { ...DATA.UNITS[type], id, A: 0, sr: [...DATA.UNITS[type].sr] }; return id; }
+export function muted(type) { const id = type + '_a0'; DATA.UNITS[id] = { ...DATA.UNITS[type], id, A: 0, sr: DATA.UNITS[type].sr.filter((x) => x !== 'furiousCharge') }; return id; }
 export function meleeHits(key, o = {}) {
   const b = bearer(key, { like: o.like, type: o.mute ? muted(o.type || carrierOf(ITEMS[key || o.like])) : o.type, foe: o.foe, foeN: o.foeN || 5, phase: 'combat' }); put(b.t, 36, 24, -Math.PI / 2); engage(b.s, b.a, b.t); if (o.setup) o.setup(b); b.s.phase = 'combat'; cur(b.s);
   if (o.q) dice(...o.q); diceAll(o.v ?? 4); const ev = fight(b.s); const m = msgs(ev); const x = new RegExp(`^${b.a.name.replace(/[()*]/g, '\\$&')} golpea a [^(]*\\((\\d+) ataques?, (\\d+) impactos?\\): (\\d+) heridas?`, 'm').exec(m);

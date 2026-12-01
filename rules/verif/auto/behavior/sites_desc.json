@@ -3428,5 +3428,12 @@
   "desc": "Ojo del Dragón / Maw Rúnico (…): … — ${dr >= dthr ?",
   "loop": true,
   "kind": "d6"
+ },
+ "tplPlan:2": {
+  "fn": "tplPlan",
+  "line": 3875,
+  "desc": "dado de dispersión de la plantilla (Hit: no se mueve)",
+  "loop": false,
+  "kind": "d6"
  }
 }

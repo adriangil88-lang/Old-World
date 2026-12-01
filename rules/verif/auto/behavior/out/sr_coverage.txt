@@ -1,17 +1,17 @@
-reglas en sr: 440; sin referencia en rules.js/ai.js: 37
+reglas en sr: 447; sin referencia en rules.js/ai.js: 38
 regla | nº perfiles | ejemplos | apariciones en data.js
-horde | 77 | state_halberds,state_spears,state_swords | 54
+horde | 77 | state_halberds,state_spears,state_swords | 56
 bombard | 20 | mortar,helstorm,rock_lobber | 15
 cannon | 3 | great_cannon,dw_cannon,dw_cannon_ff | 3
 motley | 42 | black_orcs,trolls,we_wardancers | 25
 daBoyz | 3 | black_orcs,black_warboss_boar,black_bigboss_boar | 4
 bigStabbas | 1 | orc_frenzy | 2
-warpaint | 1 | orc_frenzy | 5
+warpaint | 1 | orc_frenzy | 6
 skulkers | 1 | goblins_sk | 2
 ladyLore | 9 | br_damsel,br_prophetess,br_prophetess_war16 | 2
 arcBacklash | 1 | br_elisse | 1
 chaliceBr | 1 | br_elisse | 1
-khopesh | 16 | tk_king_dragon,tk_hpriest_dragon,tk_guard_ph | 15
+khopesh | 24 | tk_king_dragon,tk_hpriest_dragon,tk_guard_ph | 15
 breathChange | 1 | woc_galrauch | 1
 foeRenderR | 1 | bm_razorchariot | 1
 royalGuard | 1 | dw_hammerers | 2
@@ -34,6 +34,7 @@ mercCmd | 1 | emp_hans | 1
 peerless | 1 | woc_frydaal | 1
 cursedGods | 8 | woc_gspawnk,woc_gspawnn,woc_gspawns | 1
 crown | 3 | bm_preyton,bm_preyton_amb,bm_preyton_fr | 1
+talTattoos | 1 | (opción) | 1
 ctFort | 1 | (opción) | 1
 ctLong | 1 | (opción) | 2
 ctWill | 1 | (opción) | 1
