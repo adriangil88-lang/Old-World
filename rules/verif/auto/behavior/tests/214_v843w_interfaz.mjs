@@ -8,7 +8,7 @@ T('v843w-sin-zoom-de-pagina', 'v843w punto 11', 'index.html bloquea el zoom de l
 });
 T('v843w-calidad-al-alejar', 'v843w punto 12', 'Al alejar el zoom no cae la resolución del lienzo (suelo 0,8 en vez de 0,55) y hay antialias en móvil/tableta; texturas con mipmaps y anisotropía', () => {
   ok(/RES_MIN = 0\.8/.test(REN), 'suelo de resolución 0,8'); ok(/antialias: true/.test(GL), 'MSAA siempre'); ok(/generateMipmap/.test(GL) && /LINEAR_MIPMAP_LINEAR/.test(GL) && /EXT_texture_filter_anisotropic/.test(GL), 'mipmaps y anisotropía');
-  ok(/TABLET/.test(GL) && /ULTRA = HI && \(DESKTOP \|\| TABLET\)/.test(GL), 'tabletas con recursos de máxima calidad');
+  ok(/TABLET/.test(GL) && /ULTRA = HI && \(DESKTOP \|\| TABLET( \|\| FORCEULTRA)?\)/.test(GL), 'tabletas con recursos de máxima calidad');
 });
 T('v843w-info-filas', 'v843w punto 15', 'El ⓘ de filas fallaba con «has is not defined» (main.js usaba has() sin importarlo): ahora se importa y la ventana se abre', () => {
   ok(/import \{[^}]*\bhas\b[^}]*\} from '\.\/rules\.js'/.test(MAIN), 'main.js importa has'); ok(/export const has = /.test(fs.readFileSync(new URL('../../../../../app/js/rules.js', import.meta.url), 'utf8')), 'rules.js exporta has');

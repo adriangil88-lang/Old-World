@@ -858,7 +858,7 @@ export function glInit(canvas) {
       canvas.__lostH = true;
       // si el sistema retira el contexto (falta de memoria de GPU, típico en iPhone), se recupera sin texturas HD
       // en calidad Alta primero se baja a Normal (la próxima vez); solo si vuelve a ocurrir en Normal se desactivan las texturas HD
-      canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); gl3.ok = false; gl3.noHD = true; try { if (MOBILE && HI) localStorage.setItem('tow_gfx', 'normal'); else localStorage.setItem('tow_nohd', '1'); } catch { /* */ } }, false);
+      canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); gl3.ok = false; gl3.noHD = true; try { if (MOBILE && HI) { localStorage.setItem('tow_gfx', 'normal'); localStorage.removeItem('tow_ultra'); } else localStorage.setItem('tow_nohd', '1'); } catch { /* */ } }, false);
       canvas.addEventListener('webglcontextrestored', () => { hdQ.length = 0; hdBusy = 0; hdCount = 0; hdTex.clear(); glInit(canvas); gl3.dirty = true; }, false);
     }
     const pr = gl.createProgram(); gl.attachShader(pr, sh(gl, gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl, gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
@@ -974,10 +974,13 @@ const HI = (() => { try { const g = localStorage.getItem('tow_gfx'); if (g === '
 // Ultra: solo ordenador (no móvil ni iPad) en calidad Alta: mallas completas del mod y texturas de hasta 4096 px (paquete hd/xu_*)
 const DESKTOP = (() => { try { return !/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) && !(/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1); } catch { return false; } })();
 const TABLET = (() => { try { return !DESKTOP && Math.min(screen.width, screen.height) >= 700; } catch { return false; } })(); // v843w: iPad y tabletas Android
-const ULTRA = HI && (DESKTOP || TABLET); let xuBig = 0; // v843w: las tabletas también usan las mallas completas y las texturas de máxima calidad (xu_*), a 2048 px por memoria de vídeo
+const FORCEULTRA = (() => { try { return localStorage.getItem('tow_ultra') === '1'; } catch { return false; } })(); // v914: interruptor «Ultra móvil» (menú Gráficos): mallas completas y texturas de 2048 px también en el móvil, bajo responsabilidad del jugador (memoria de vídeo)
+const ULTRA = HI && (DESKTOP || TABLET || FORCEULTRA); let xuBig = 0; // v843w: las tabletas también usan las mallas completas y las texturas de máxima calidad (xu_*), a 2048 px por memoria de vídeo
 export const gfxUltra = () => ULTRA;
+export const gfxCanForceUltra = () => HI && !DESKTOP && !TABLET;
+export const gfxForcedUltra = () => FORCEULTRA;
 export const gfxHi = () => HI;
-export const gfxMode = () => { try { if (localStorage.getItem('tow_nohd') === '1') return 'Básica'; } catch { /* */ } return HI ? (ULTRA ? (DESKTOP ? 'Alta (Ultra PC)' : 'Alta (Ultra tableta)') : 'Alta') : 'Normal'; };
+export const gfxMode = () => { try { if (localStorage.getItem('tow_nohd') === '1') return 'Básica'; } catch { /* */ } return HI ? (ULTRA ? (DESKTOP ? 'Alta (Ultra PC)' : TABLET ? 'Alta (Ultra tableta)' : 'Alta (Ultra móvil)') : 'Alta') : 'Normal'; };
 const hdQ = []; let hdBusy = 0, hdCount = 0, xtCount = 0; const hdTex = new Map();
 // tapetes del mod (Old World Setup): piedra rúnica (el de siempre), pradera y tierra con rocas. Se elige en el menú y se guarda
 const MAT_SRC = { prado: ['hd/mat_prado_lo.avif', 'hd/mat_prado.webp'], tierra: ['hd/mat_tierra_lo.avif', 'hd/mat_tierra.webp'] };
