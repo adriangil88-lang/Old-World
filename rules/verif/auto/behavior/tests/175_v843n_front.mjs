@@ -8,7 +8,7 @@ const blk = RSRC.slice(RSRC.indexOf('// <FRONT_TABLE>'), RSRC.indexOf('// </FRON
 const FT = new Function('const exports = {}; ' + blk.replace('export const FRONT_TABLE =', 'return ').replace(/;\s*$/, ';'))();
 const PI = Math.PI;
 T('v843n-front-cobertura', 'render.js FRONT_TABLE + rules/verif/auto/out/front_table_v843n.tsv', 'Ninguna unidad (843) queda sin frente definido: yaw finito, fuente M/G/C y evidencia; G apunta a una unidad medida (M); M se mide en la propia unidad; C no cita captura', () => {
-  const ids = Object.keys(REAL); eq(ids.length, 874, 'nº de unidades');
+  const ids = Object.keys(REAL); eq(ids.length, 875, 'nº de unidades'); // v913: +1 (fanatic_ball, unidad transitoria del Fanático como blanco de disparo)
   for (const id of ids) {
     const f = FT[id]; ok(f, 'sin frente definido: ' + id); ok(Array.isArray(f) && f.length === 4, 'formato: ' + id);
     ok(Number.isFinite(f[0]) && Math.abs(f[0]) <= 2 * PI + 1e-6, 'yaw no válido: ' + id); ok(['M', 'G', 'C'].includes(f[1]), 'fuente no válida: ' + id);

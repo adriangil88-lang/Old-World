@@ -471,7 +471,7 @@ export const D = (u) => {
 export const alive = (s, owner) => s.units.filter((u) => u.models > 0 && (owner === undefined || u.owner === owner));
 export const byId = (s, id) => s.units.find((u) => u.id === id);
 // busca también entre los personajes unidos a unidades
-export const anyById = (s, id) => byId(s, id) || s.units.flatMap((h) => h.joined || []).find((j) => j.id === id);
+export const anyById = (s, id) => byId(s, id) || s.units.flatMap((h) => h.joined || []).find((j) => j.id === id) || ((F) => F ? fanPU(s, F) : undefined)(fanById(s, id));
 export const hostOf = (s, c) => (s.units.includes(c) ? null : s.units.find((h) => (h.joined || []).includes(c)) || null);
 export const unitPts = (u) => u.raised ? 0 : unitCost(u.type, u.startModels - (UNITS[u.type]?.reliquae ? 6 : 0), u.std, u.mus, u.champ, u.items, u.banner, u.arrows, u.mark, u.mixStart ?? u.mix, u.opts);
 export const curPts = (u) => (u.models <= 0 ? 0 : Math.round(unitPts(u) * u.models / u.startModels));
@@ -5162,6 +5162,7 @@ function resolveShot0(s, u, target, ev, { standShoot = false } = {}) {
     k: 'shoot', id: u.id, target: target.id, owner: u.owner, hits, wounds, kills, from: { x: u.x, y: u.y }, to: { x: target.x, y: target.y },
   });
   if (standShoot) target.sasWounds = (target.sasWounds || 0) + wounds;
+  if (target.isFan) { if (target.models <= 0) fanSlain(s, target, ev, u); return; } // v913 FAQ RH 1.5.3 «Death of a Fanatic»: un Fanático no es una unidad (se retira como baja): ni destruye ni provoca pánico
   if (target.models <= 0) { if (s.phase === 'shoot' && D(target).cat !== 'char' && phaseStartModels * D(target).us >= 10) ssOf(s, u.owner).firepower = true; destroy(s, target, ev); }
   else if (target.skullPanic) { target.skullPanic = false; if (!passPanic(s, target, u)) panicFlee(s, target, u, ev, 'calaveras gritonas'); else logE(ev, `${target.name} supera el pánico`, { k: 'hold', id: target.id, owner: target.owner }); }
   else if (!standShoot) panicFromLosses(s, target, u, phaseStartModels, ev);
@@ -9434,7 +9435,7 @@ function beginStrategy(s, ev) {
       for (let k = 0; k < n; k++) {
         const pos = fanPlace(s, u, ang); // FAQ RH p.? «Provided they can be placed within 3" of their concealing unit and not touching the bases of any other models, yes»
         if (!pos) { announce(CUR, ev, `${u.name}: no hay sitio a 3" de la unidad (sin tocar peanas de otros modelos) para soltar más Fanáticos`, { k: 'hold', id: u.id, owner: o }); break; }
-        const F = { owner: o, x: pos.x, y: pos.y };
+        const F = { id: 'f' + (s.fanSeq = (s.fanSeq || 0) + 1), owner: o, x: pos.x, y: pos.y };
         announce(CUR, ev, `¡${u.name} suelta un Fanático!`, { k: 'hold', id: u.id, owner: o }); rel++;
         F.rel = turnKey(s); F.src = u.id; s.fanatics.push(F);
       }
@@ -11773,8 +11774,10 @@ function apply0(s, a) {
       break;
     }
     case 'shoot': {
-      const t = byId(s, a.target);
+      const FT = fanById(s, a.target), t = FT ? fanPU(s, FT) : byId(s, a.target);
       if (!t) return fail('Objetivo inválido');
+      if (FT) s.units.push(t);
+      try {
       if (u && D(u).rangedAlt && u.rocketK !== turnKey(s)) { const rk = askH(s, u.owner, 'rk' + u.id, 'Cohetes', `${u.name}: elige el tipo de cohete que dispara este turno.`, [['b', 'Bastión (plantilla 3", F4(5), FP −1(−3), Heridas múltiples D6 en el centro)'], ['f', 'Batería (plantilla 5", F3(4), FP −1, flamígeros, Espíritus gimientes)']], s.askMode?.[u.owner] ? (u.rocketBat ? 'f' : 'b') : aiPick(s, u.owner, 'rocketBat', u.rocketBat ? ['f', 'b'] : ['b', 'f'])); u.rocketBat = rk === 'f'; u.rocketK = turnKey(s); } // v833: sin preferencia previa (rocketBat)
       const wp = pickWpnAsk(s, u, t, { wpn: a.wpn });
       // Core (Cannon Fire, paso 1): el jugador elige el punto objetivo, que debe estar en LDV y a alcance máximo; no tiene por qué ser un enemigo
@@ -11801,6 +11804,7 @@ function apply0(s, a) {
         try { resolveShot(s, j, t, ev, { wpn: pickWpnAsk(s, j, t, {}) }); } catch (e) { if (e && e.need) throw e; /* el arma del personaje no pudo resolverse */ }
       }
       if (D(u).ogreLoader && !u.ogreUsed && u.models > 0 && !(u.disabledUntil && s.turn <= u.disabledUntil) && askH(s, u.owner, 'ogt' + u.id, 'Tripulación mercenaria', `${u.name}: ¿el Cargador ogro le permite disparar otra vez este turno? (una vez por partida: después ya no podrá repetir un dado de Artillería)`, YN, 'y') === 'y') { /* v832: en el momento (antes, preferencia previa ogreMode) */ u.ogreUsed = true; u.shot = false; announce(CUR, ev, `${u.name}: el Cargador ogro permite disparar otra vez este turno (Tripulación mercenaria, una vez por partida)`, { k: 'hold', id: u.id, owner: u.owner }); }
+      } finally { if (FT) s.units = s.units.filter((x) => x !== t); }
       break;
     }
     case 'cast': {
@@ -11847,7 +11851,19 @@ export function shootBlocked(s, u) {
 }
 export function legalShootTargets(s, u) {
   if (!rangedOf(u)) return [];
-  return alive(s, 1 - u.owner).filter((e) => !shootCheck(s, u, e));
+  return [...alive(s, 1 - u.owner), ...fanTargets(s, u)].filter((e) => !shootCheck(s, u, e));
+}
+// v913 FAQ RH 1.5.3 «Death of a Fanatic»: «a Fanatic can be targeted by enemy shooting as if it were a lone character». El Fanático (s.fanatics) no es una unidad: se le crea una unidad transitoria de 1 modelo (personaje solitario, F5 R3 H1 I5) que solo existe mientras dura el disparo
+export const FAN_PREFIX = 'fan:';
+export function fanPU(s, F) {
+  const t = 'fanatic_ball', d = UNITS[t], [bw, bd] = baseOf(t);
+  return { id: FAN_PREFIX + F.id, ldm: 0, owner: F.owner, type: t, opts: [], items: [], banner: null, arrows: null, std: false, mus: false, champ: false, champ2: false, champItems: [], name: d.name, models: 1, startModels: 1, wounds: 1, lanceable: false, lance: false, files: 1, sp: 0, spPref: 0, baseW: bw, baseD: bd, base: null, x: F.x, y: F.y, face: F.face ?? 0, fleeing: false, moved: false, marched: false, shot: false, charged: false, noCharge: false, rallied: false, fx: [], casted: [], mark: null, isFan: true };
+}
+export function fanTargets(s, u) { return (s.fanatics || []).filter((F) => !F.dead && F.owner !== u.owner && F.id && F.rel !== undefined).map((F) => fanPU(s, F)); }
+export const fanById = (s, id) => typeof id === 'string' && id.startsWith(FAN_PREFIX) ? (s.fanatics || []).find((F) => !F.dead && FAN_PREFIX + F.id === id) : null;
+function fanSlain(s, pu, ev, by) {
+  const F = (s.fanatics || []).find((f) => FAN_PREFIX + f.id === pu.id); if (!F) return;
+  F.dead = true; announce(CUR, ev, `¡${by.name} abate a un Fanático! Se retira como baja`, { k: 'hold', id: by.id, owner: by.owner });
 }
 export function canAct(s, u) {
   if (u.models <= 0 || u.owner !== s.active) return false;

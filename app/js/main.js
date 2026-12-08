@@ -3113,6 +3113,6 @@ async function init() {
   orient(); renderAll(); G.curtain = false;
   loop();
   titleProg(1, 'Listo'); await sleep(450); titleReady();
-  window.__TOW = { get G() { return G; }, startSkEdit, skCheckUI, skSetModel, undoLast, undoWhy, dispatchDeploy, newGame, UI, AI, dispatch, setup, handleEvents, onGameOver, selectUnit, showSpellHand, spellGenFlow, pickAck };
+  window.__TOW = { get G() { return G; }, startSkEdit, skCheckUI, skSetModel, undoLast, undoWhy, dispatchDeploy, newGame, UI, AI, dispatch, setup, handleEvents, onGameOver, selectUnit, showSpellHand, spellGenFlow, pickAck, w2s, s2w, view, unitAt };
 }
 init();

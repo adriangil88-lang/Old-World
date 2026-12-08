@@ -64,10 +64,11 @@ with zipfile.ZipFile(zp,'w',zipfile.ZIP_DEFLATED) as z:
     if os.path.exists('/home/claude/tow/LEEME.txt'): z.writestr('LEEME.txt',open('/home/claude/tow/LEEME.txt',encoding='utf8').read())
 print('ok', len(js)//1024,'KB js', os.path.getsize('/home/claude/tow/dist/artifact.html')//1024,'KB artifact')
 
+if os.environ.get('NOHD'): sys.exit(0)  # v913: compilación rápida para pruebas (sin recodificar las texturas HD del artefacto)
 # ficheros de soporte del artefacto (calidad adecuada: figuras ligeras xp + mallas altas xh + texturas 1536 xt); el zip lleva TODO (incl. xu 4096 px y mallas completas)
 import shutil, glob
 AF='/home/claude/tow/dist/artifact-files/hd'
-shutil.rmtree('/home/claude/tow/dist/artifact-files', ignore_errors=True); os.makedirs(AF)
+shutil.rmtree('/home/claude/tow/dist/artifact-files', ignore_errors=True); os.makedirs(AF, exist_ok=True)
 n=0; sz=0
 for pat in ('xp_*.json','xh_*.dat.wasm','xt_*.avif'):
     for f in sorted(glob.glob(f'{A}/hd/{pat}')):

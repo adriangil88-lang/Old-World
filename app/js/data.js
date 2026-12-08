@@ -7511,6 +7511,10 @@ if (UNITS.teutogen && !(UNITS.teutogen.opts || []).some((o) => o.id === 'gt')) U
 UNITS.orc_bully = u({ id: 'orc_bully', faction: 'orcs', name: 'Orco Bruto', cat: 'char', tt: 'regInf', comp: 'char', ppm: 10, min: 1, max: 1, files: 1, hidden: true,
   M: 4, WS: 3, BS: 3, S: 3, T: 4, W: 1, I: 3, A: 2, Ld: 7, arm: 'none', sr: ['bully', 'choppas'], baseW: 30, baseD: 30, blurb: 'Personaje que acompaña a una máquina de guerra goblin: las máquinas amigas en su alcance de mando usan su Liderazgo.' });
 
+// Fanático (RH p.26, FAQ RH 1.5.3 «Death of a Fanatic»): no se despliega ni se lista (s.fanatics); solo existe como unidad transitoria de 1 modelo cuando el enemigo le dispara «as if it were a lone character»
+UNITS.fanatic_ball = u({ id: 'fanatic_ball', faction: 'orcs', name: 'Fanático', cat: 'char', tt: 'regInf', comp: 'char', ppm: 25, min: 1, max: 1, files: 1, hidden: true, noList: true,
+  M: 0, WS: 1, BS: 1, S: 5, T: 3, W: 1, I: 5, A: 1, Ld: 10, arm: 'none', sr: ['immunePsy'], baseW: 25, baseD: 25, blurb: 'Fanático suelto (RH p.26): perfil F5 R3 H1 I5 Ld10; Inmune a psicología.' });
+
 // Taladro de vapor del Prospector (FoF p.51, fof.txt:1031,1046-1049): +20 pts por unidad, solo el Prospector (campeón); F+3, FP −3, Carga furiosa, a dos manos, Golpea último
 // (arma propia del campeón: el Prospector combate aparte con ella, ver champWpn en rules.js) y la unidad de Mineros en reserva con un Prospector con taladro puede repetir el D6 de llegada (drillRR)
 if (UNITS.dw_miners) {

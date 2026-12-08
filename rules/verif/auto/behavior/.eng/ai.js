@@ -14,9 +14,9 @@ function withAnimus(s, a) {
   const src = animusSources(s, u).sort((x, y) => y.wounds - x.wounds)[0]; const sp = SPELLS[a.spell];
   return src && src.wounds > 1 && sp && (sp.cv || 0) >= 8 ? { ...a, animus: src.id } : a;
 }
-export const NF = 20;
-export const FEATURE_NAMES = ['material', 'agresividad', 'disparo', 'flancos', 'huidas', 'seguridad general', 'nº unidades', 'avance', 'amenaza de carga', 'fuerza restante', 'objetivos', 'inmovilizar enemigos caros con unidades baratas (sacrificio)', 'heridos a salvo (retirada)', 'pantalla de unidades baratas', 'alcance a flancos y retaguardia', 'control de objetivos (fuerza que los mantiene)', 'objetivos amenazados (defensa/ataque)', 'terreno defendible (colinas y cobertura)', 'objetivos de fin de partida si acabara ahora', 'equipo de la fila de combate (Banda variopinta)'];
-export const DEFAULT_WEIGHTS = [3.0, 0.4, 0.5, 0.6, 1.5, 0.2, 0.3, 0.2, 0.4, 1.4, 1.0, 0.3, 0.3, 0.2, 0.3, 0.3, 0.3, 0.2, 0.3, 0.3];
+export const NF = 21;
+export const FEATURE_NAMES = ['material', 'agresividad', 'disparo', 'flancos', 'huidas', 'seguridad general', 'nº unidades', 'avance', 'amenaza de carga', 'fuerza restante', 'objetivos', 'inmovilizar enemigos caros con unidades baratas (sacrificio)', 'heridos a salvo (retirada)', 'pantalla de unidades baratas', 'alcance a flancos y retaguardia', 'control de objetivos (fuerza que los mantiene)', 'objetivos amenazados (defensa/ataque)', 'terreno defendible (colinas y cobertura)', 'objetivos de fin de partida si acabara ahora', 'equipo de la fila de combate (Banda variopinta)', 'Fanáticos sueltos (los propios menos los del rival)'];
+export const DEFAULT_WEIGHTS = [3.0, 0.4, 0.5, 0.6, 1.5, 0.2, 0.3, 0.2, 0.4, 1.4, 1.0, 0.3, 0.3, 0.2, 0.3, 0.3, 0.3, 0.2, 0.3, 0.3, 1.5];
 
 export const LEVELS = {
   // idle: prob. de no actuar con una unidad; shoot: prob. de disparar; cast: prob. de lanzar hechizos
@@ -126,6 +126,7 @@ export function features(s, p) {
   { let g = 0; const mv = (u) => { const L = u.mgP, n = L.length, F = Math.max(1, Math.min(u.files || 1, n)), os = optList(u.type), c = {}; const v = (k) => (c[k] ??= k === '_b' ? 0 : (os.find((o) => o.id === k)?.cost || 0)); let a = 0, fr = 0; for (let i = 0; i < n; i++) { a += v(L[i]); if (i < F) fr += v(L[i]); } return fr - (F * a) / n; };
     for (const u of me) if (u.mgP && u.mgP.length > 1) g += mv(u); for (const u of en) if (u.mgP && u.mgP.length > 1) g -= mv(u);
     f[19] = Math.max(-2, Math.min(2, g / tot * 10)); }
+  { const fl = (o) => (s.fanatics || []).filter((F) => !F.dead && F.owner === o).length; f[20] = Math.max(-2, Math.min(2, (fl(p) - fl(q)) / 2)); } // v913 H12: Fanáticos sueltos (FAQ RH 1.5.3 permite dispararles); el peso lo fija el autoaprendizaje (A/B en train.mjs), no una regla fija
   return f;
 }
 export const valueOf = (w, f) => { let v = 0; for (let i = 0; i < NF; i++) v += (w[i] ?? DEFAULT_WEIGHTS[i]) * f[i]; return v; };

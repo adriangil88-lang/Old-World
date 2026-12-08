@@ -1,0 +1,20 @@
+{
+ "games": 8,
+ "when": "2026-12-08T12:40:52.668Z",
+ "res": {
+  "0.8": {
+   "score": 0.688,
+   "margin": 0.195,
+   "fanShots": 0,
+   "fanKills": 0,
+   "soltados": 16
+  },
+  "1.5": {
+   "score": 0.75,
+   "margin": 0.231,
+   "fanShots": 0,
+   "fanKills": 0,
+   "soltados": 16
+  }
+ }
+}

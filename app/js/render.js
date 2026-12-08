@@ -1,7 +1,7 @@
 // Dibujo de la mesa en canvas (coordenadas del mundo en pulgadas).
 import { dims } from './geom.js';
 import { LOOKS as DLOOKS } from './dawn.js';
-import { D, alive, byId, rangedOf, shortName, labelName, unitTag, moveLimits, modelPts, charGeom } from './rules.js';
+import { D, alive, byId, rangedOf, shortName, labelName, unitTag, moveLimits, modelPts, charGeom, fanPU } from './rules.js';
 import { FACTIONS, FIG_ALIAS, SPELLS, UNITS } from './data.js';
 const CAST_COL = { missile: '#ff7ad9', hex: '#9b6bff', assail: '#ff9b4a', vortex: '#5ac8ff', enchant: '#7be38a', conveyance: '#ffd75a' }; // color del proyectil de magia según el tipo de hechizo
 const fxCol = (e) => (e.k === 'cast' ? CAST_COL[SPELLS[e.spell]?.type] || '#c79bff' : '#ff8a5a');
@@ -122,7 +122,10 @@ export function focus(p, minScale = 14) {
   view.px += view.w / 2 - s.x; view.py += view.h / 2 - s.y;
 }
 
-export function unitAt(s, p, filter = () => true) {
+const ANY_U = () => true;
+export function unitAt(s, p, filter = ANY_U) {
+  // v913 FAQ RH 1.5.3: el Fanático (marcador de 25 mm) es un objetivo de disparo: solo al elegir objetivo (con filtro), con margen táctil de 1,1"
+  if (filter !== ANY_U) for (const F of s.fanatics || []) { if (F.dead) continue; const pu = fanPU(s, F); if (filter(pu) && Math.hypot(p.x - F.x, p.y - F.y) <= 1.1) return pu; }
   const list = hideFl(s).units.filter((u) => u.models > 0 && filter(u));
   for (let i = list.length - 1; i >= 0; i--) {
     const u = list[i]; const { w, d } = dims(u);
@@ -1062,6 +1065,7 @@ export const FRONT_TABLE = {
   bm_primalhounds: [0, 'G', 'bm_hounds', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
   woc_hhandler: [0, 'M', 'woc_hhandler', 'cara del modelo hacia el frente'],
   orc_bully: [0, 'G', 'orc_boyz', 'cara del modelo hacia el frente'],
+  fanatic_ball: [0, 'G', 'orc_boyz', 'cara del modelo hacia el frente'],
   ng_warboss_squig: [0, 'G', 'squig_hoppers', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
   ng_bigboss_squig: [0, 'G', 'squig_hoppers', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
   bm_ravager: [0, 'G', 'bm_ungor', 'cara del modelo hacia el frente'],
