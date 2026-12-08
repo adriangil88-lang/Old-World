@@ -13,7 +13,7 @@ T = {
  'arachnarok': ('orcs', '2428746683', r'Skitterstrand Arachnarok', 0, 4500),
  'vc_blackcoach': ('vc', '3477087013', r'^Black Coach', 0, 4500),
  'woc_spawn': ('woc', '3477087013', r'^Chaos Spawn$', 0, 4500),
- 'dm_bloodletters': ('dm', '2430383879', r'^Bloodletter$', 0, 3000),
+ 'dm_bloodletters': ('dm', '2059967700', r'^Bloodletter$', 0, 3000),
  'squig_hoppers': ('orcs', '3352713596', r'^Squig Hopper$', 0, 3000),
  'he_merwyrm': ('he', '2283042079', r'^Merwyrm w/', 0, 4500),
  'spider_riders': ('orcs', '1628651629', r'^Spider Riders 2/2$', 0, 4500),
@@ -23,6 +23,9 @@ T = {
  'de_master_chariot': ('de', '2283042079', r'^Master on Cold One Chariot Stand In', 0, 4500),
  'de_deathhag_cauldron': ('de', '2283042079', r'^Death Hag on Cauldron of Blood w/', 0, 4500),
  'vc_fellbat_test': ('vc', '2283042079', r'^Fell Bat$', 0, 3000),
+ 'dm_herald_khorne_throne': ('dm', '2430383879', r'^Herald on Bloodthrone', 0, 4500),
+ 'dm_bloodletters_b': ('dm', '2059967700', r'^Bloodletter$', 0, 3000),
+ 'dm_bloodletters_c': ('dm', '2854655090', r'^Bloodletter$', 0, 3000),
  'bm_harpies': ('bm', '2944179483', r'^Harp$', 0, 3000),
 }
 def urls(o, out):
