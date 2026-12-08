@@ -1,0 +1,51 @@
+# Añade a los paquetes xp/xh/xu las figuras halladas en OTROS mods de TTS: descarga malla y textura desde la CDN de Steam (UGC) y llama a figkit.add_figure
+# Uso: python3 otros_mods.py uid ...   (ver T). Requiere los JSON de Workshop en WS y salida a steamusercontent.
+import sys, os, re, json, urllib.request
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import types
+for _m in ('get', 'src', 'ex7', 'abx'): sys.modules[_m] = types.ModuleType(_m)  # esos módulos leen cachés de sesiones antiguas: aquí no hacen falta
+sys.path.insert(0, HERE)
+import fig, view, compose, figkit
+from PIL import Image
+WS = '/home/claude/work/ws/'; DEST = '/home/claude/work/cand2'
+# uid -> (paquete, JSON, apodo (regex), nº de instancia con malla real, tope de triángulos xp)
+T = {
+ 'arachnarok': ('orcs', '2428746683', r'Skitterstrand Arachnarok', 0, 4500),
+ 'vc_blackcoach': ('vc', '3477087013', r'^Black Coach', 0, 4500),
+ 'woc_spawn': ('woc', '3477087013', r'^Chaos Spawn$', 0, 4500),
+ 'dm_bloodletters': ('dm', '2430383879', r'^Bloodletter$', 0, 3000),
+ 'squig_hoppers': ('orcs', '3352713596', r'^Squig Hopper$', 0, 3000),
+}
+def urls(o, out):
+    if isinstance(o, dict):
+        for k in ('MeshURL', 'DiffuseURL'):
+            if isinstance(o.get(k), str) and o[k]: out[fig.key(o[k])] = o[k]
+        for v in o.values(): urls(v, out)
+    elif isinstance(o, list):
+        for v in o: urls(v, out)
+def fetch(k, u):
+    for f in os.listdir(DEST):
+        if os.path.splitext(f)[0] == k: return
+    d = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=60).read()
+    ext = '.obj' if d[:1] in (b'#', b'v', b'o', b'm', b'g') or b'\nv ' in d[:4000] else '.png' if d[:4] == b'\x89PNG' else '.jpg'
+    open(os.path.join(DEST, k + ext), 'wb').write(d)
+def find(o, pat, res):
+    if isinstance(o, dict):
+        if re.search(pat, fig.clean(o.get('Nickname')), re.I) and (o.get('CustomMesh') or o.get('ChildObjects')): res.append(o)
+        for v in o.values(): find(v, pat, res)
+    elif isinstance(o, list):
+        for v in o: find(v, pat, res)
+for uid in sys.argv[1:]:
+    pack, j, pat, idx, cap = T[uid]; d = json.load(open(WS + j + '.json')); res = []; find(d, pat, res)
+    cands = [o for o in res if [p for p in fig.parts_of(o) if not p['key'].endswith(compose.PLACEHOLDER) and p['kind'] == 'mesh']]
+    if not cands: print('SIN MALLA', uid); continue
+    o = cands[idx]; ps = [p for p in fig.parts_of(o) if not p['key'].endswith(compose.PLACEHOLDER) and p['kind'] == 'mesh']
+    U = {}; urls(o, U)
+    for p in ps:
+        for k in (p['key'], p['tex']):
+            if k and k in U: fetch(k, U[k])
+    g = view.parts_geom(ps, DEST)
+    if not g: print('SIN GEOMETRÍA', uid); continue
+    parts = [(x[0], x[1], x[2], x[5]) for x in g]
+    view.sheet([x[:4] for x in g], '/home/claude/work/cand2/%s.png' % uid)
+    figkit.add_figure(uid, pack, compose.split_big(compose.merge_by_tex(parts)), xp_cap=cap, xh_exact=60000)

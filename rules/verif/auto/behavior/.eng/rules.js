@@ -5162,7 +5162,7 @@ function resolveShot0(s, u, target, ev, { standShoot = false } = {}) {
     k: 'shoot', id: u.id, target: target.id, owner: u.owner, hits, wounds, kills, from: { x: u.x, y: u.y }, to: { x: target.x, y: target.y },
   });
   if (standShoot) target.sasWounds = (target.sasWounds || 0) + wounds;
-  if (target.isFan) { return; } // v913 FAQ RH 1.5.3 «Death of a Fanatic»: un Fanático no es una unidad (se retira como baja): ni destruye ni provoca pánico
+  if (target.isFan) { if (target.models <= 0) fanSlain(s, target, ev, u); return; } // v913 FAQ RH 1.5.3 «Death of a Fanatic»: un Fanático no es una unidad (se retira como baja): ni destruye ni provoca pánico
   if (target.models <= 0) { if (s.phase === 'shoot' && D(target).cat !== 'char' && phaseStartModels * D(target).us >= 10) ssOf(s, u.owner).firepower = true; destroy(s, target, ev); }
   else if (target.skullPanic) { target.skullPanic = false; if (!passPanic(s, target, u)) panicFlee(s, target, u, ev, 'calaveras gritonas'); else logE(ev, `${target.name} supera el pánico`, { k: 'hold', id: target.id, owner: target.owner }); }
   else if (!standShoot) panicFromLosses(s, target, u, phaseStartModels, ev);
