@@ -15,8 +15,6 @@ T = {
  'woc_spawn': ('woc', '3477087013', r'^Chaos Spawn$', 0, 4500),
  'dm_bloodletters': ('dm', '2059967700', r'^Bloodletter$', 0, 3000),
  'squig_hoppers': ('orcs', '3352713596', r'^Squig Hopper$', 0, 3000),
- 'he_merwyrm': ('he', '2283042079', r'^Merwyrm w/', 0, 4500),
- 'spider_riders': ('orcs', '1628651629', r'^Spider Riders 2/2$', 0, 4500),
  'de_dreadlord_manticore': ('de', '2283042079', r'^Dreadlord on Manticore w/', 0, 4500),
  'de_beastmaster_manticore': ('de', '2283042079', r'^High Beastmaster on Manticore w/', 0, 4500),
  'de_dreadlord_chariot': ('de', '2283042079', r'^Dreadlord on Cold One Chariot Stand In', 0, 4500),
@@ -26,6 +24,9 @@ T = {
  'dm_herald_khorne_throne': ('dm', '2430383879', r'^Herald on Bloodthrone', 0, 4500),
  'dm_bloodletters_b': ('dm', '2059967700', r'^Bloodletter$', 0, 3000),
  'dm_bloodletters_c': ('dm', '2854655090', r'^Bloodletter$', 0, 3000),
+ 'spider_riders': ('orcs', '2283042079', r'^Forest Goblin Spider Rider w/ Shield and Spear', 0, 4500),
+ 'vc_vargheists': ('vc', '2283042079', r'^Vargheists$', 0, 4500),
+ 'he_merwyrm': ('he', '2283042079', r'^Merwyrm w/', 0, 4500),
  'bm_harpies': ('bm', '2944179483', r'^Harp$', 0, 3000),
 }
 def urls(o, out):
