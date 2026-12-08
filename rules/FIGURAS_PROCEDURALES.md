@@ -19,3 +19,9 @@ v843p: br_prophetess_uni pasa a figura del mod (JSON 2426103195); br_damsel_uni 
 
 v914 (otros mods de TTS): Arachnarok (arachnarok, mod 2428746683 «Skitterstrand Arachnarok»), Saltagarrapatos (squig_hoppers, mod 3352713596), Carruaje Negro (vc_blackcoach, mod 3477087013) y Engendros del Caos (woc_spawn y sus variantes de dios, mod 3477087013) pasan a figura con malla y textura reales. Herramienta: tools/v843k/otros_mods.py. Prueba visual: rules/verif/ui/figuras_otros_mods.mjs (por HTTP con window.__TOW_GL).
 Siguen sin malla en ningún mod disponible: Jinetes de Araña, Arpías, Merwyrm, Vargheists, Sanguinarios (la malla del mod 2430383879 es solo la peana; la figura va en un paquete Unity no descargado), manadas silvanas, carros de los Elfos Oscuros, etc.
+
+v914b (búsqueda en más mods de TTS, 2026-12-08): se consultó la API pública de Steam (GetPublishedFileDetails) y se descargaron los mods del «Warhammer Armies Project»: Elfos Oscuros 2959034011 (111 paquetes Unity animados), Hombres Bestia 2944179483, Condes Vampiro 2718205112/2718171474 y 2236117051. Resultado:
+- Elfos Oscuros: las figuras (mantícoras, carros, Pegaso Oscuro, Caldero de Sangre…) son mallas con esqueleto (SkinnedMeshRenderer) y las texturas van en un segundo paquete. tools/v843k/wap_fig.py ya las extrae en pose de reposo con textura, pero la pose es la de «T» (alas alzadas, armas sueltas) y no se ve bien en la mesa: NO integradas.
+- Hombres Bestia: «Harp» es un arpa musical, no una arpía. Engendros del Caos: mismas mallas ya integradas.
+- Condes Vampiro: «Fell Bat» y «Terrorgeist» son paquetes Unity; no son Vargheists. Sin integrar.
+Siguen sin figura propia en ningún mod accesible: Jinetes de Araña, Arpías, Merwyrm, Vargheists, Sanguinarios, manadas silvanas y carros/mantícoras de Elfos Oscuros (hasta resolver la pose).

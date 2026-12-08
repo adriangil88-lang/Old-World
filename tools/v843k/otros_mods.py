@@ -15,6 +15,7 @@ T = {
  'woc_spawn': ('woc', '3477087013', r'^Chaos Spawn$', 0, 4500),
  'dm_bloodletters': ('dm', '2430383879', r'^Bloodletter$', 0, 3000),
  'squig_hoppers': ('orcs', '3352713596', r'^Squig Hopper$', 0, 3000),
+ 'bm_harpies': ('bm', '2944179483', r'^Harp$', 0, 3000),
 }
 def urls(o, out):
     if isinstance(o, dict):
@@ -26,7 +27,11 @@ def urls(o, out):
 def fetch(k, u):
     for f in os.listdir(DEST):
         if os.path.splitext(f)[0] == k: return
-    d = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=60).read()
+    d = None
+    for uu in ([u] + (['https://steamusercontent-a.akamaihd.net/ugc/' + u.split('/ugc/')[1], 'https://cdn.steamusercontent.com/ugc/' + u.split('/ugc/')[1]] if '/ugc/' in u else [])):
+        try: d = urllib.request.urlopen(urllib.request.Request(uu, headers={'User-Agent': 'Mozilla/5.0'}), timeout=60).read(); break
+        except Exception: pass
+    if d is None: raise RuntimeError('no se pudo descargar ' + u)
     ext = '.obj' if d[:1] in (b'#', b'v', b'o', b'm', b'g') or b'\nv ' in d[:4000] else '.png' if d[:4] == b'\x89PNG' else '.jpg'
     open(os.path.join(DEST, k + ext), 'wb').write(d)
 def find(o, pat, res):
@@ -36,7 +41,7 @@ def find(o, pat, res):
     elif isinstance(o, list):
         for v in o: find(v, pat, res)
 for uid in sys.argv[1:]:
-    pack, j, pat, idx, cap = T[uid]; d = json.load(open(WS + j + '.json')); res = []; find(d, pat, res)
+    pack, j, pat, idx, cap = T[uid]; d = json.load(open(WS + j + '.json' if os.path.exists(WS + j + '.json') else '/home/claude/work/wap/' + j + '.json')); res = []; find(d, pat, res)
     cands = [o for o in res if [p for p in fig.parts_of(o) if not p['key'].endswith(compose.PLACEHOLDER) and p['kind'] == 'mesh']]
     if not cands: print('SIN MALLA', uid); continue
     o = cands[idx]; ps = [p for p in fig.parts_of(o) if not p['key'].endswith(compose.PLACEHOLDER) and p['kind'] == 'mesh']
