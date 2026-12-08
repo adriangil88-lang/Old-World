@@ -1,0 +1,6 @@
+#!/bin/bash
+# Humo completo de v914: batería de comportamiento + pruebas de interfaz (Playwright). Uso: bash rules/verif/smoke_all.sh  (requiere dist/viejo-mundo-single.html ya construido)
+cd "$(dirname "$0")/../.." || exit 1; fail=0
+( cd rules/verif/auto/behavior && node run.mjs 2>&1 | tail -1 | tee /tmp/smoke_bat.txt | cut -c1-140; grep -q "fallan 0 " /tmp/smoke_bat.txt ) || fail=1
+for t in ui/pw.mjs ui/fanatico_toque.mjs ui/skedit_iphone.mjs ui/ultra_movil.mjs; do echo "== $t"; node rules/verif/$t > /tmp/smoke_ui.txt 2>&1 || { fail=1; tail -5 /tmp/smoke_ui.txt; }; grep -c "  ok" /tmp/smoke_ui.txt | sed 's/^/  comprobaciones ok: /'; done
+[ $fail = 0 ] && echo "SMOKE OK" || { echo "SMOKE FALLA"; exit 1; }

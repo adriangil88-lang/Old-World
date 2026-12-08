@@ -6625,6 +6625,7 @@ function dispelRipOne(s, p, src, spell, ev) {
   return null;
 }
 // Invoca una unidad nueva (0 PV) completamente a `rad`" del modelo invocador y a más de 1" de cualquier enemigo
+const WITHIN_EPS = 1e-4; // within X incluye exactamente X: para exigir a mas de X se pide X mas una diezmilesima
 function summonUnit(s, host, type, n, rad, ev, name) {
   const d0 = UNITS[type]; s.raisedN = (s.raisedN || 0) + 1;
   const z = { id: `p${host.owner}r${s.raisedN}`, owner: host.owner, type, items: [], banner: null, arrows: null, std: false, mus: false, champ: false, name, models: n, startModels: n, wounds: n * d0.W,
@@ -6633,7 +6634,7 @@ function summonUnit(s, host, type, n, rad, ev, name) {
     const ang = host.face + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 0.35, pos = { x: host.x + Math.cos(ang) * dist, y: host.y + Math.sin(ang) * dist, face: host.face };
     if (pos.x < 2 || pos.y < 2 || pos.x > TABLE_W - 2 || pos.y > TABLE_H - 2) continue;
     z.x = pos.x; z.y = pos.y;
-    if (checkPlacement(s, z, pos, { enemyGap: 1 })) continue;
+    if (checkPlacement(s, z, pos, { enemyGap: 1 + WITHIN_EPS })) continue; // v914: not within 1 inch = a mas de 1 inch
     if (!corners(z).every((c) => Math.hypot(c.x - host.x, c.y - host.y) <= rad)) continue;
     s.units.push(z); return z;
   }
@@ -10767,7 +10768,7 @@ function apply0(s, a) {
       if (a.t === 'relocate') {
         dest = { x: a.x, y: a.y, face: a.face ?? ru.face };
         if (Math.hypot(dest.x - r.from.x, dest.y - r.from.y) > r.r + 1e-6) return fail(`Debe quedar a ${r.r}" o menos de su posición original`);
-        const bad = checkPlacement(s, ru, { ...dest, files: ru.files }, { enemyGap: r.gap });
+        const bad = checkPlacement(s, ru, { ...dest, files: ru.files }, { enemyGap: r.gap + (r.kind === 'raise' ? WITHIN_EPS : 0) }); // v914: not within 1 inch de enemigos: within incluye exactamente 1
         if (!bad && r.kind === 'gk' && !s.terrain.some((tt) => (tt.kind === 'forest' || tt.kind === 'swamp') && corners({ ...ru, ...dest }).every((c) => inRect(c, tt)))) return fail('Debe quedar completamente dentro de un terreno natural (bosque o terreno difícil/peligroso)');
         if (!bad && r.kind === 'edge' && !edgeOk(s, corners({ ...ru, ...dest }))) return fail('Debe tocar el borde de la mesa fuera de las zonas de despliegue');
         if (!bad && r.kind === 'leap' && !corners({ ...ru, ...dest }).every((c) => Math.hypot(c.x - r.from.x, c.y - r.from.y) <= r.r + 1e-6)) return fail('Debe quedar completamente a 24" o menos de su posición original');
