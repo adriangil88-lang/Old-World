@@ -25,8 +25,16 @@ T = {
  'dm_bloodletters_b': ('dm', '2059967700', r'^Bloodletter$', 0, 3000),
  'dm_bloodletters_c': ('dm', '2854655090', r'^Bloodletter$', 0, 3000),
  'spider_riders': ('orcs', '2283042079', r'^Forest Goblin Spider Rider w/ Shield and Spear', 0, 4500),
- 'vc_vargheists': ('vc', '2283042079', r'^Vargheists$', 0, 4500),
  'he_merwyrm': ('he', '2283042079', r'^Merwyrm w/', 0, 4500),
+ 'de_sorceress_pegasus': ('de', '2283042079', r'^Lvl 1 Sorceress on Dark Pegasus', 0, 4500),
+ 'de_supreme_pegasus': ('de', '2283042079', r'^Lvl 3 Supreme Sorceress on Dark Pegasus', 0, 4500),
+ 'de_beastmaster_chariot': ('de', '2283042079', r'^High Beastmaster on Scourge Runner Chariot', 0, 4500),
+ 'sk_greyseer': ('sk', '1165725242', r'^Grey Seer$', 0, 4500),
+ 'vc_thrall': ('vc', '2718205112', r'^Vampire Lord$', 0, 4500),
+ 'dm_herald_slaanesh_exalted': ('dm', '1734188545', r'^Exalted Chariot', 0, 4500),
+ 'dw_sapper': ('dw', '2283042079', r'^Miner$', 0, 4500),
+ 'he_stormweaver': ('he', '2283042079', r'^Lvl 1 Mistweaver w/ Hand Weapon', 0, 4500),
+ 'vc_vargheists': ('vc', '3352713596', r'^Vargheist$', 0, 4500),
  'bm_harpies': ('bm', '2944179483', r'^Harp$', 0, 3000),
 }
 def urls(o, out):
