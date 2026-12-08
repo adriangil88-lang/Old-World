@@ -5,6 +5,12 @@ import { savedListNotes, TROOP, mixMinOf, champBudgetSpec, champEligible, champI
 import { RULE_SRC } from './rulesrc.js';
 import { unitTag, assignVariantNames, has, moveLimits, phaseWhy, unitScore, chargePreview, chargeOdds, chargeWhy } from './rules.js';
 import { unitChip, unitChipURL, labelName } from './render.js';
+const toggleTab4k = () => { // v915: texturas de 4096 px en la tableta (las 8 primeras de unidad); usa mucha memoria de vídeo
+  const on = gfxTab4k();
+  if (!on && !confirm('Texturas 4K carga las 8 primeras texturas de unidad a 4096 px (calidad de los originales). Usa mucha memoria gráfica: si la vista 3D se queda en negro, vuelve a este menú y desactívalo. ¿Activarlo?')) return;
+  try { if (on) localStorage.removeItem('tow_4k'); else localStorage.setItem('tow_4k', '1'); } catch { /* */ }
+  location.reload();
+};
 const toggleUltraMovil = () => { // v914: Ultra en el móvil (mallas completas + texturas 2048 px): puede agotar la memoria de vídeo de iOS; si el navegador pierde el contexto 3D vuelve solo a Normal
   const on = gfxForcedUltra();
   if (!on && !confirm('Ultra móvil carga las mallas completas y texturas de hasta 2048 px. Puede agotar la memoria gráfica del móvil y dejar la vista 3D en negro (si pasa, el juego vuelve solo a Normal). ¿Activarlo bajo tu responsabilidad?')) return;
@@ -16,7 +22,7 @@ const UC = (u, peers) => unitChip(G.s, u, { peers }); // v843t: unidad en un sel
 import { fxInfo, baseChoices, allyOptions, doublesOptions, allyXo, allyName, autoAlly, ALLY_SCN, ALLY_MAX, ALLY_KIND } from './data.js';
 import { unitDist, dims, angDiff, corners, wheelPivot } from './geom.js';
 import { nextAction, mkRng, LEVELS, DEFAULT_WEIGHTS, features, learn, outcomeFor, FEATURE_NAMES, setWeightsGetter } from './ai.js';
-import { glInit, gl3, prefetchPack, gfxMode, gfxCanForceUltra, gfxForcedUltra, glMat, glSetMat, MAT_NAMES } from './gl3d.js';
+import { glInit, gl3, prefetchPack, gfxMode, gfxCanForceUltra, gfxForcedUltra, gfxCanTab4k, gfxTab4k, glMat, glSetMat, MAT_NAMES } from './gl3d.js';
 import { TEAM_SIZE, teamIssues, aiVanguard, aiBattleline, aiPickOpponent, teamPairing, gameTP, teamScore, simulateGame, gensSlain } from './team.js';
 import { sndPlay, sndToggle, sndEnabled } from './audio.js';
 import { syncTable, TW, TH, view, fit, resize, adaptRes, draw, w2s, s2w, zoomAt, focus, unitAt, shortName, animActive, camZone, camUnit } from './render.js';
@@ -2950,7 +2956,7 @@ function gameMenu() {
   <div class="hbody"><button class="btn primary" id="gmSlots">💾 Guardar y cargar partidas</button>
   <button class="btn" id="gmReplay" ${nh ? '' : 'disabled'}>🎞 Repetición del turno del rival${nh ? '' : ' (aún no hay turnos de la IA)'}</button>
   <button class="btn" id="gmUndo"${undoWhy() ? ' disabled' : ''} title="${esc(undoWhy() || 'Deshace la última acción que no haya dado información ni consumido azar')}">↶ Deshacer${undoWhy() ? ' — ' + esc(undoWhy().replace(/^No se puede deshacer:? ?/, 'no disponible: ').replace(/^No hay nada/, 'no hay nada')) : ' la última acción'}</button>
-  <div class="lbl">Ajustes</div><div class="mrow"><button class="btn" id="gmSnd">${sndEnabled() ? '🔊 Sonido: sí' : '🔇 Sonido: no'}</button><button class="btn" id="gmGfx" title="Recarga la partida guardada con otros gráficos">Gráficos: ${esc(gfxMode())}</button>${gfxCanForceUltra() ? `<button class="btn" id="gmUltra" title="Recarga la partida guardada con Ultra móvil">Ultra móvil: ${gfxForcedUltra() ? 'sí' : 'no'}</button>` : ''}<button class="btn" id="gmMat">Tapete: ${esc(MAT_NAMES[glMat()])}</button><button class="btn" id="gmHow">Cómo se juega</button><button class="btn" id="gmStats">Estadísticas</button></div>
+  <div class="lbl">Ajustes</div><div class="mrow"><button class="btn" id="gmSnd">${sndEnabled() ? '🔊 Sonido: sí' : '🔇 Sonido: no'}</button><button class="btn" id="gmGfx" title="Recarga la partida guardada con otros gráficos">Gráficos: ${esc(gfxMode())}</button>${gfxCanTab4k() ? `<button class="btn" id="gmTab4k" title="Texturas de 4096 px en la tableta">Texturas 4K: ${gfxTab4k() ? 'sí' : 'no'}</button>` : ''}${gfxCanForceUltra() ? `<button class="btn" id="gmUltra" title="Recarga la partida guardada con Ultra móvil">Ultra móvil: ${gfxForcedUltra() ? 'sí' : 'no'}</button>` : ''}<button class="btn" id="gmMat">Tapete: ${esc(MAT_NAMES[glMat()])}</button><button class="btn" id="gmHow">Cómo se juega</button><button class="btn" id="gmStats">Estadísticas</button></div>
   ${!over && G.s.phase !== 'deploy' ? '<button class="btn danger" id="gmConcede" title="Core p.286: si te rindes, la victoria es de tu rival">Rendirse (la victoria es del rival)</button>' : ''}
   <div class="lbl">Salir</div><button class="btn" id="gmHome">⌂ Volver al menú principal</button></div>
   <footer class="mfoot"><button class="btn primary cta" id="gmBack">Volver a la partida</button></footer></div>`);
@@ -2959,6 +2965,7 @@ function gameMenu() {
   $('gmReplay').onclick = () => replayMenu();
   $('gmUndo').onclick = () => { closeModal(); undoLast(); };
   $('gmSnd').onclick = () => { sndToggle(); sndPlay('turn'); gameMenu(); $('zSnd').innerHTML = sndEnabled() ? IC.snd : IC.mute; };
+  if ($('gmTab4k')) $('gmTab4k').onclick = () => { save(); toggleTab4k(); };
   if ($('gmUltra')) $('gmUltra').onclick = () => { save(); toggleUltraMovil(); };
   $('gmGfx').onclick = () => { save(); try { const md = gfxMode(); localStorage.removeItem('tow_nohd'); localStorage.setItem('tow_gfx', md === 'Alta' ? 'normal' : 'alta'); } catch { /* */ } location.reload(); };
   $('gmMat').onclick = () => { const ks = Object.keys(MAT_NAMES), k = ks[(ks.indexOf(glMat()) + 1) % ks.length]; glSetMat(k); $('gmMat').textContent = 'Tapete: ' + MAT_NAMES[k]; };
