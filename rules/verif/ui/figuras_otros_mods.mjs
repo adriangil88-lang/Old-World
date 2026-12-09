@@ -5,7 +5,7 @@ const { chromium } = require('playwright');
 import path from 'node:path'; import fs from 'node:fs'; import { fileURLToPath, pathToFileURL } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../'), HTML = process.argv[2] || ROOT + '/dist/viejo-mundo-single.html';
 fs.mkdirSync(ROOT + '/shots', { recursive: true }); let bad = 0; const ck = (c, m) => { console.log((c ? '  ok  ' : '  FALLA ') + m); if (!c) bad++; };
-const CASOS = [['de', 'orcs', [{ type: 'de_dreadlord_manticore', models: 1 }, { type: 'de_deathhag_cauldron', models: 1 }], [{ type: 'spider_riders', models: 5 }], 'a'], ['dm', 'bm', [{ type: 'dm_herald_khorne_throne', models: 1 }, { type: 'dm_bloodletters', models: 6 }], [{ type: 'bm_harpies', models: 5 }], 'b']];
+const CASOS = [['dw', 'dw', [{ type: 'dw_cart', models: 1 }, { type: 'dw_engineer', models: 1 }], [{ type: 'dw_cart', models: 1 }], 'a'], ['dm', 'dm', [{ type: 'dm_herald_slaanesh_exalted', models: 1 }], [{ type: 'dm_herald_khorne_throne', models: 1 }], 'b']];
 const b = await chromium.launch();
 for (const [f0, f1, a0, a1, tag] of CASOS) {
   const p = await (await b.newContext({ viewport: { width: 1400, height: 900 } })).newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
