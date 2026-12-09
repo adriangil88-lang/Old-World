@@ -25,3 +25,5 @@ v914b (búsqueda en más mods de TTS, 2026-12-08): se consultó la API pública 
 - Hombres Bestia: «Harp» es un arpa musical, no una arpía. Engendros del Caos: mismas mallas ya integradas.
 - Condes Vampiro: «Fell Bat» y «Terrorgeist» son paquetes Unity; no son Vargheists. Sin integrar.
 Siguen sin figura propia en ningún mod accesible: Jinetes de Araña, Arpías, Merwyrm, Vargheists, Sanguinarios, manadas silvanas y carros/mantícoras de Elfos Oscuros (hasta resolver la pose).
+
+v930 (2026-12-09): Carro Enano (de Minero) (dw_cart_miner) toma prestada la figura real del Carro de Bugman (mismo mod 3690182205, mismo perfil). Quedan 13 procedurales: carro de mercancías, 6 manadas silvanas (felinos, jabalíes y osos, normales y de Kurnous), Necroserpientes, Lobos de Piel (solo hay una ficha plana 2D en un mod de AoS), Compañía del Barco, Leñadores Chracios y los dos Tejedores de Tormentas. Búsqueda por nombre de figura en 922 mods descargados y nuevas consultas al Workshop: sin mallas utilizables.
