@@ -5,7 +5,7 @@ const { chromium } = require('playwright');
 import path from 'node:path'; import fs from 'node:fs'; import { fileURLToPath, pathToFileURL } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../'), HTML = process.argv[2] || ROOT + '/dist/viejo-mundo-single.html';
 fs.mkdirSync(ROOT + '/shots', { recursive: true }); let bad = 0; const ck = (c, m) => { console.log((c ? '  ok  ' : '  FALLA ') + m); if (!c) bad++; };
-const CASOS = [['de', 'de', [{ type: 'de_dreadlord_chariot', models: 1 }, { type: 'de_master_chariot', models: 1 }, { type: 'de_beastmaster_chariot', models: 1 }], [{ type: 'de_dreadlord_chariot', models: 1 }], 'a'], ['sk', 'sk', [{ type: 'sk_greyseer', models: 1 }], [{ type: 'sk_greyseer', models: 1 }], 'b']];
+const CASOS = [['de', 'de', [{ type: 'de_sorceress_pegasus', models: 1 }, { type: 'de_supreme_pegasus', models: 1 }], [{ type: 'de_sorceress_pegasus', models: 1 }], 'a'], ['he', 'he', [{ type: 'he_merwyrm', models: 1 }], [{ type: 'he_merwyrm', models: 1 }], 'b'], ['vc', 'vc', [{ type: 'vc_thrall', models: 1 }], [{ type: 'vc_thrall', models: 1 }], 'c']];
 const b = await chromium.launch();
 for (const [f0, f1, a0, a1, tag] of CASOS) {
   const p = await (await b.newContext({ viewport: { width: 1400, height: 900 } })).newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
