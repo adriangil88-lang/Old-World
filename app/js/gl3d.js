@@ -918,7 +918,7 @@ export function glInit(canvas) {
       // si el sistema retira el contexto (falta de memoria de GPU, típico en iPhone), se recupera sin texturas HD
       // en calidad Alta primero se baja a Normal (la próxima vez); solo si vuelve a ocurrir en Normal se desactivan las texturas HD
       canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); gl3.ok = false; gl3.noHD = true; try { if (MOBILE && HI) { localStorage.setItem('tow_gfx', 'normal'); localStorage.removeItem('tow_ultra'); } else localStorage.setItem('tow_nohd', '1'); } catch { /* */ } }, false);
-      canvas.addEventListener('webglcontextrestored', () => { hdQ.length = 0; hdBusy = 0; hdCount = 0; hdTex.clear(); glInit(canvas); gl3.dirty = true; }, false);
+      canvas.addEventListener('webglcontextrestored', () => { hdQ.length = 0; hdBusy = 0; hdCount = 0; hdTex.clear(); hdLast.clear(); hdUsers.clear(); hdXm.clear(); glInit(canvas); gl3.dirty = true; }, false);
     }
     const pr = gl.createProgram(); gl.attachShader(pr, sh(gl, gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl, gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
     if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
@@ -1035,7 +1035,7 @@ const DESKTOP = (() => { try { return !/iPhone|iPad|iPod|Android/i.test(navigato
 const TABLET = (() => { try { return !DESKTOP && Math.min(screen.width, screen.height) >= 700; } catch { return false; } })(); // v843w: iPad y tabletas Android
 const FORCEULTRA = (() => { try { return localStorage.getItem('tow_ultra') === '1'; } catch { return false; } })(); // v914: interruptor «Ultra móvil» (menú Gráficos): mallas completas y texturas de 2048 px también en el móvil, bajo responsabilidad del jugador (memoria de vídeo)
 const TAB4K = (() => { try { const v = localStorage.getItem('tow_4k'); return v === '1' ? 8 : v === '2' ? 16 : v === '3' ? 999 : 0; } catch { return 0; } })(); // v915: interruptor «Texturas 4K» (tabletas): las 8 primeras texturas de unidad a 4096 px (calidad de los originales)
-const ULTRA = HI && (DESKTOP || TABLET || FORCEULTRA); let xuBig = 0; // v843w: las tabletas también usan las mallas completas y las texturas de máxima calidad (xu_*), a 2048 px por memoria de vídeo
+const ULTRA = HI && (DESKTOP || TABLET || FORCEULTRA); let xuBig = 0, realmBig = 0; // v843w: las tabletas también usan las mallas completas y las texturas de máxima calidad (xu_*), a 2048 px por memoria de vídeo
 export const gfxUltra = () => ULTRA;
 export const gfxCanTab4k = () => HI && TABLET;
 export const gfxTab4k = () => TAB4K;
@@ -1044,6 +1044,21 @@ export const gfxForcedUltra = () => FORCEULTRA;
 export const gfxHi = () => HI;
 export const gfxMode = () => { try { if (localStorage.getItem('tow_nohd') === '1') return 'Básica'; } catch { /* */ } return HI ? (ULTRA ? (DESKTOP ? 'Alta (Ultra PC)' : TABLET ? 'Alta (Ultra tableta)' : 'Alta (Ultra móvil)') : 'Alta') : 'Normal'; };
 const hdQ = []; let hdBusy = 0, hdCount = 0, xtCount = 0; const hdTex = new Map();
+// v933: en móvil/tableta las texturas HD ya no tienen un tope vitalicio (tras ver unas pocas unidades el resto se quedaba en baja resolución): hay un tope de texturas vivas y se descarta la menos usada (vuelve a la ligera de la malla) para dar sitio a la que se mira
+const hdLast = new Map(), hdUsers = new Map(), hdXm = new Set(); let hdRetry = 0;
+const HDCAP = MOBILE ? (HI ? 72 : 48) : 400, XMCAP = 24;
+function hdAssign(gl, p, url, tex) {
+  if (!p.lowTex && p.tex && p.tex !== tex) p.lowTex = p.tex;
+  p.tex = tex; p.hdUrl = url; let u = hdUsers.get(url); if (!u) hdUsers.set(url, u = new Set()); u.add(p); hdLast.set(url, performance.now()); gl3.dirty = true;
+}
+function hdEvict(gl, xmOnly) {
+  const now = performance.now(); let best = null, bt = Infinity;
+  for (const [url] of hdTex) { if (xmOnly && !hdXm.has(url)) continue; const t = hdLast.get(url) || 0; if (now - t > 1500 && t < bt) { bt = t; best = url; } }
+  if (!best) return false;
+  const tex = hdTex.get(best); hdTex.delete(best); hdXm.delete(best); hdLast.delete(best);
+  for (const q of hdUsers.get(best) || []) { q.tex = q.lowTex || null; q.hdReq = false; q.hdUrl = null; } hdUsers.delete(best);
+  if (tex) gl.deleteTexture(tex); return true;
+}
 // tapetes del mod (Old World Setup): piedra rúnica (el de siempre), pradera y tierra con rocas. Se elige en el menú y se guarda
 const MAT_SRC = { prado: ['hd/mat_prado_lo.avif', 'hd/mat_prado.webp'], tierra: ['hd/mat_tierra_lo.avif', 'hd/mat_tierra.webp'], rich: [['hd/mats_lo.avif', 0, 0, 1024, 745], ['hd/matsx_0.webp', 0, 0, 4400, 3200]],muddy: [['hd/mats_lo.avif', 1, 0, 1024, 745], ['hd/matsx_0.webp', 1, 0, 4400, 3200]],rocky: [['hd/mats_lo.avif', 2, 0, 1024, 745], ['hd/matsx_1.webp', 0, 0, 4400, 3200]],patchy: [['hd/mats_lo.avif', 3, 0, 1024, 745], ['hd/matsx_1.webp', 1, 0, 4400, 3200]],grass: [['hd/mats_lo.avif', 0, 1, 1024, 745], ['hd/matsx_2.webp', 0, 0, 4400, 3200]],snowy: [['hd/mats_lo.avif', 1, 1, 1024, 745], ['hd/matsx_2.webp', 1, 0, 4400, 3200]],snow: [['hd/mats_lo.avif', 2, 1, 1024, 745], ['hd/matsx_3.webp', 0, 0, 4400, 3200]],rsnow: [['hd/mats_lo.avif', 3, 1, 1024, 745], ['hd/matsx_3.webp', 1, 0, 4400, 3200]],dstone: [['hd/mats_lo.avif', 0, 2, 1024, 745], ['hd/matsx_4.webp', 0, 0, 4400, 3200]],dpath: [['hd/mats_lo.avif', 1, 2, 1024, 745], ['hd/matsx_4.webp', 1, 0, 4400, 3200]],sdirt: [['hd/mats_lo.avif', 2, 2, 1024, 745], ['hd/matsx_5.webp', 0, 0, 4400, 3200]],gsand: [['hd/mats_lo.avif', 3, 2, 1024, 745], ['hd/matsx_5.webp', 1, 0, 4400, 3200]],rsand: [['hd/mats_lo.avif', 0, 3, 1024, 745], ['hd/matsx_6.webp', 0, 0, 4400, 3200]],dunes: [['hd/mats_lo.avif', 1, 3, 1024, 745], ['hd/matsx_6.webp', 1, 0, 4400, 3200]],ssand: [['hd/mats_lo.avif', 2, 3, 1024, 745], ['hd/matsx_7.webp', 0, 0, 4400, 3200]],driver: [['hd/mats_lo.avif', 3, 3, 1024, 745], ['hd/matsx_7.webp', 1, 0, 4400, 3200]],dwaste: [['hd/mats_lo.avif', 0, 4, 1024, 745], ['hd/matsx_8.webp', 0, 0, 4400, 3200]],mwaste: [['hd/mats_lo.avif', 1, 4, 1024, 745], ['hd/matsx_8.webp', 1, 0, 4400, 3200]],mriver: [['hd/mats_lo.avif', 2, 4, 1024, 745], ['hd/matsx_9.webp', 0, 0, 4400, 3200]] };
 // v922: tapetes del mod «Warhammer 8th Edition» (Workshop 3720855820, 4400x3200): hojas con 2 tapetes a resolución original 4400x3200 (alta) y una hoja de 20 miniaturas (baja) (límite de ficheros del artefacto)
@@ -1065,11 +1080,14 @@ function hdRequest(gl, p, id = '') {
   let zk = null; { const mz = /\/xu_(.+)\.avif$/.exec(p.hdp || ''); if (mz && XZ[mz[1]] && (DESKTOP || TABLET) && ULTRA && (xzUsed.has(XZ[mz[1]]) || xzUsed.size < (DESKTOP ? 6 : 2))) { xzUsed.add(XZ[mz[1]]); p.hdp = XZ[mz[1]]; zk = 1; } }
   const mat = p.hdp === MAT4K; if (mat) p.isMat = true; if (mat && !HI) p.hdp = MATLO;
   // tapete (compartido con colinas y bosques): 4096; escenografía: 2048; miniaturas: 1024 en móvil
-  const xm = /^m:x_/.test(id) && HI; p.hdCap = zk ? 8192 : mat && HI ? 4096 : /^m:[ts]_/.test(id) && (HI || !MOBILE) ? 2048 : xm ? (ULTRA && /\/xu_/.test(p.hdp || '') ? ((DESKTOP ? xuBig++ < 20 : TAB4K && xuBig++ < TAB4K) ? 4096 : 2048) : 1536) : MOBILE ? 1024 : 2048; // Ultra: las 20 primeras texturas de unidad a 4096 px, el resto a 2048 (memoria de vídeo)
-  if (xm && MOBILE) { if (xtCount >= 24) return; xtCount++; }
-  const hit = hdTex.get(p.hdp); if (hit) { const old = p.tex; p.tex = hit; if (old && old !== hit) gl.deleteTexture(old); gl3.dirty = true; return; }
-  if (hdCount >= (MOBILE ? (HI ? 72 : 48) : 400)) return;
-  hdCount++; hdQ.push(p); hdPump(gl);
+  const xm = /^m:x_/.test(id) && HI; p.hdCap = zk ? 8192 : mat && HI ? 4096 : /^m:[ts]_/.test(id) && (HI || !MOBILE) ? 2048 : xm ? (ULTRA && /\/xu_/.test(p.hdp || '') ? ((DESKTOP ? xuBig++ < 20 : TAB4K && xuBig++ < TAB4K) ? 4096 : 2048) : 1536) : MOBILE ? (TABLET && HI ? 2048 : 1024) : (DESKTOP && ULTRA && /^m:/.test(id) && !/^m:[ts]_/.test(id) && realmBig++ < 20 ? 4096 : 2048); // v933: figuras de 1 miniatura (nivel m_): 4096 en PC (las 20 primeras), 2048 en iPad; Ultra: las 20 primeras texturas de unidad a 4096 px, el resto a 2048 (memoria de vídeo)
+  const hit = hdTex.get(p.hdp); if (hit) { hdAssign(gl, p, p.hdp, hit); return; }
+  if (MOBILE) {
+    const now = performance.now(); if (now < hdRetry) { p.hdReq = false; return; }
+    if (xm && hdXm.size + hdQ.filter((q) => q.hdXm).length >= XMCAP && !hdEvict(gl, true)) { p.hdReq = false; hdRetry = now + 600; return; }
+    if (hdTex.size + hdQ.length + hdBusy >= HDCAP && !hdEvict(gl, false)) { p.hdReq = false; hdRetry = now + 600; return; }
+  }
+  p.hdXm = xm; hdQ.push(p); hdPump(gl);
 }
 function hdPump(gl) {
   if (hdBusy >= 2 || !hdQ.length) return;
@@ -1078,10 +1096,10 @@ function hdPump(gl) {
   im.onload = () => {
     hdBusy--; if (gl3.noHD || !gl3.ok) return;
     const url = p.hdp, hit = hdTex.get(url);
-    if (hit) { const old = p.tex; p.tex = hit; if (old && old !== hit) gl.deleteTexture(old); gl3.dirty = true; hdPump(gl); return; }
+    if (hit) { hdAssign(gl, p, url, hit); hdPump(gl); return; }
     let src = im; const cap = Math.min(p.hdCap || 1024, gl.getParameter(gl.MAX_TEXTURE_SIZE));
     if (Math.max(im.width, im.height) > cap) { const c = document.createElement('canvas'); c.width = c.height = cap; c.getContext('2d').drawImage(im, 0, 0, cap, cap); src = c; }
-    const old = p.tex; p.tex = texFrom(gl, src, true); hdTex.set(url, p.tex); if (old) gl.deleteTexture(old); gl3.dirty = true; hdPump(gl);
+    const nt = texFrom(gl, src, true); hdTex.set(url, nt); if (p.hdXm) hdXm.add(url); hdAssign(gl, p, url, nt); hdPump(gl);
   };
   im.onerror = () => { hdBusy--; if (/^hd8k\/xz_/.test(p.hdp)) { p.hdp = p.hdp.replace(/^hd8k\/xz_/, 'hd/xu_'); p.hdCap = 4096; hdQ.push(p); } hdPump(gl); }; // sin la de 8192 (p. ej. en el artefacto): vuelve a la de 4096
   im.src = p.hdp;
@@ -1160,7 +1178,7 @@ function hdMeshRequest(gl, key, r) {
     return;
   }
   const scn = /^s_/.test(id); // los árboles no cuentan para el límite del móvil: son 3 mallas compartidas por todos los bosques
-  if (gl3.noHD || !view3HD() || !HDMESH.includes(id) || (!scn && hdMeshN >= (MOBILE ? 24 : 200))) return;
+  if (gl3.noHD || !view3HD() || !HDMESH.includes(id) || (!scn && hdMeshN >= (MOBILE && !TABLET ? 24 : 200))) return;
   if (!scn) hdMeshN++;
   fetch('hd/m_' + id + '.json').then((x) => (x.ok ? x.json() : null)).then((md) => {
     if (!md || !gl3.ok || gl3.noHD || md.parts.length !== r.parts.length) return;
@@ -1282,7 +1300,7 @@ export function glDraw(cam, view, C0, draws, dpr) {
     gl.uniform1f(gl3.u.uDetOn, d.id.startsWith('m:t_') || d.id.startsWith('m:s_') ? 1 : 0);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl3.inst); gl.bufferData(gl.ARRAY_BUFFER, d.list.subarray(0, d.n * 12), gl.DYNAMIC_DRAW);
     for (const p of r.parts) {
-      if (p.hdp && !p.hdReq && p.tex) hdRequest(gl, p, d.id);
+      if (p.hdp && !p.hdReq && p.tex) hdRequest(gl, p, d.id); else if (p.hdUrl) hdLast.set(p.hdUrl, performance.now());
       gl.bindVertexArray(p.vao); gl.bindBuffer(gl.ARRAY_BUFFER, gl3.inst);
       for (const [loc, off] of [[4, 0], [5, 16], [6, 32]]) { gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 4, gl.FLOAT, false, 48, off); gl.vertexAttribDivisor(loc, 1); }
       if (p.isMat) gl.uniform1f(gl3.u.uDetOn, 3); else if (d.id.startsWith('m:flag_')) gl.uniform1f(gl3.u.uDetOn, 4); else if (d.id === 'base_sq' || d.id === 'base_round' || DETFLAT.has(d.id) || d.id.startsWith('f:')) gl.uniform1f(gl3.u.uDetOn, 2); else if (/^m:(?!t_|s_)/.test(d.id) && !p.flat) gl.uniform1f(gl3.u.uDetOn, 5); else if (p.flat && !(d.id.startsWith('m:t_') || d.id.startsWith('m:s_'))) gl.uniform1f(gl3.u.uDetOn, 2); else gl.uniform1f(gl3.u.uDetOn, d.id.startsWith('m:t_') || d.id.startsWith('m:s_') ? 1 : 0);
