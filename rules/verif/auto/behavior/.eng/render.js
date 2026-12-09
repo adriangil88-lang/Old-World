@@ -6,7 +6,7 @@ import { FACTIONS, FIG_ALIAS, SPELLS, UNITS } from './data.js';
 const CAST_COL = { missile: '#ff7ad9', hex: '#9b6bff', assail: '#ff9b4a', vortex: '#5ac8ff', enchant: '#7be38a', conveyance: '#ffd75a' }; // color del proyectil de magia según el tipo de hechizo
 const fxCol = (e) => (e.k === 'cast' ? CAST_COL[SPELLS[e.spell]?.type] || '#c79bff' : '#ff8a5a');
 import { unitDist } from './geom.js';
-import { gl3, glDraw, glFig, glHas, glExt, gfxHi } from './gl3d.js';
+import { gl3, glDraw, glSetScn, glFig, glHas, glExt, gfxHi } from './gl3d.js';
 import { XMODELS } from './hdmap.js';
 
 export let TW = 72, TH = 48;
@@ -311,7 +311,7 @@ function t3gl(s, UI, t) {
   for (const [id, arr] of sb) push(id, arr, false);
   for (const [id, arr] of lateB) push(id, arr, true);
   const cam = t3cam();
-  glDraw(cam, view, C0, draws, view.dpr);
+  glSetScn(s.scn); glDraw(cam, view, C0, draws, view.dpr);
   void UI; void t;
 }
 // v843h: medidas de escala de una figura. wEff: lado mayor SIN alas/lanzas (a lo sumo 1,4 veces el cuerpo; así un pegaso/grifo/águila con las alas abiertas no encoge el cuerpo hasta la mitad); hEff: altura sin la punta de astas/estandartes finos (percentil 98 de los vértices, como mucho 1,3 veces)
