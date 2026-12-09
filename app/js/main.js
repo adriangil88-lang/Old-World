@@ -165,7 +165,7 @@ function banner(html) { const b = $('banner'); if (!html) { b.hidden = true; ret
 function newGame(opts) {
   const { mode, level, side, limit, seed = (Date.now() % 2147483647) | 0, myOwner = 0, armiesBy } = opts;
   const other = opts.opp || setup.opp;
-  const tcfg = opts.tcfg || { tsize: setup.tsize, scn: setup.scn, tmode: setup.tmode, tdd: setup.tdd === 'danger' ? 'danger' : 'diff', terrain: setup.terrain, sec: setup.sec, hap: setup.hap || 'none', raid: !!setup.raid, herdRepl: !!setup.herdRepl, bagc: +setup.bagc || 0, rev: +setup.rev || 0, zsw: +setup.zsw || 0, boon: setup.boon || null, fastW: !!setup.fastW, comp: setup.comp || 'open', alt: (mode === 'ai' || mode === 'hot' || mode === 'code') && setup.alt !== false, game: modeOf(setup.scn), lists: [(setup.lists || {})[side] || 'grand', (setup.lists || {})[other] || 'grand'] };
+  const tcfg = opts.tcfg || { tsize: setup.tsize, scn: setup.scn, tmode: setup.tmode, czones: setup.czones || null, tdd: setup.tdd === 'danger' ? 'danger' : 'diff', terrain: setup.terrain, sec: setup.sec, hap: setup.hap || 'none', raid: !!setup.raid, herdRepl: !!setup.herdRepl, bagc: +setup.bagc || 0, rev: +setup.rev || 0, zsw: +setup.zsw || 0, boon: setup.boon || null, fastW: !!setup.fastW, comp: setup.comp || 'open', alt: (mode === 'ai' || mode === 'hot' || mode === 'code') && setup.alt !== false, game: modeOf(setup.scn), lists: [(setup.lists || {})[side] || 'grand', (setup.lists || {})[other] || 'grand'] };
   const factions = [side, other];
   const armies = armiesBy || [armyFor(side, limit), armyFor(other, limit)];
   const pick = opts.tcfg ? tcfg.secretPick : setup.secret;
@@ -1306,7 +1306,7 @@ async function startFromMenu() {
   closeModal();
   const clean = (a) => a.filter((u) => u.models > 0);
   const lk = setup.linked; setup.linked = null; const arm0 = lk ? lk.armies : [clean(a0), clean(a1)]; if (setup.boon === 'hdef' && setup.scn === 'hollum') { const ex = ((PRESETS[other] && (PRESETS[other][500] || PRESETS[other][1000])) || []).filter((e) => e.models > 0 && UNITS[e.type]?.cat !== 'char').map((e) => { const r = { ...e, boonAmb: true }; delete r.gen; delete r.ally; return r; }); arm0[1] = [...arm0[1], ...ex]; } // v901 C8 (cathay_dawn.txt L922-928): lista adicional de 500 puntos del defensor (Emboscadores gratis, empieza en reserva) // batallas enlazadas: ejércitos ya ajustados por las tablas de bajas
-  newGame({ mode, level, side, opp: other, limit, myOwner: 0, armiesBy: arm0, tcfg: { tsize: setup.tsize, scn: setup.scn, tmode: setup.tmode, tdd: setup.tdd === 'danger' ? 'danger' : 'diff', sec: setup.sec, secretPick: setup.secret, gend: setup.gend === 'auto' ? null : setup.gend, terrain: setup.tmode === 'custom' ? setup.terrain : null, hap: setup.hap || 'none', raid: !!setup.raid, herdRepl: !!setup.herdRepl, bagc: +setup.bagc || 0, rev: +setup.rev || 0, zsw: +setup.zsw || 0, boon: setup.boon || null, fastW: !!setup.fastW, comp: setup.comp || 'open', alt: (mode === 'ai' || mode === 'hot' || mode === 'code') && setup.alt !== false, game: modeOf(setup.scn), lists: [(setup.lists || {})[side] || 'grand', (setup.lists || {})[other] || 'grand'], doubles: !!setup.doubles } });
+  newGame({ mode, level, side, opp: other, limit, myOwner: 0, armiesBy: arm0, tcfg: { tsize: setup.tsize, scn: setup.scn, tmode: setup.tmode, czones: setup.czones || null, tdd: setup.tdd === 'danger' ? 'danger' : 'diff', sec: setup.sec, secretPick: setup.secret, gend: setup.gend === 'auto' ? null : setup.gend, terrain: setup.tmode === 'custom' ? setup.terrain : null, hap: setup.hap || 'none', raid: !!setup.raid, herdRepl: !!setup.herdRepl, bagc: +setup.bagc || 0, rev: +setup.rev || 0, zsw: +setup.zsw || 0, boon: setup.boon || null, fastW: !!setup.fastW, comp: setup.comp || 'open', alt: (mode === 'ai' || mode === 'hot' || mode === 'code') && setup.alt !== false, game: modeOf(setup.scn), lists: [(setup.lists || {})[side] || 'grand', (setup.lists || {})[other] || 'grand'], doubles: !!setup.doubles } });
   if (G) G.linkBase = { armies: arm0.map((a) => a.map((e) => ({ ...e }))), orig: lk ? lk.orig : arm0.map((a) => a.map((e) => ({ ...e }))), stage: lk ? lk.stage : 1 };
   if (mode === 'hot') { G.curtain = true; showCurtain(); }
   if (mode === 'code') showCodeModal('setup');
@@ -1323,12 +1323,17 @@ function terrainEditor() {
   let sel = -1, drag = null, nid = 1, alt = null; // alt: colocación alterna de terreno (Core p.268)
   const KIND = { forest: ['Bosque', '#2d5a2d', 8, 6], hill: ['Colina', '#8a6f45', 7, 5], swamp: ['Pantano', '#2f6663', 6, 5], ruin: ['Ruina', '#85816f', 5, 3], building: ['Edificio', '#7a5a40', 4, 3], wall: ['Muro bajo', '#9a927a', 6, 0.6], deco: ['Decorado', '#6a5acd', 4, 4] };
   const DECO_N = { bazaar1: 'Puesto de mercado', bazaar2: 'Carpa de mercado', bazaar3: 'Puesto pequeño', loonshrine: 'Santuario de la Luna Loca', crystal: 'Columna de cristal', dais: 'Estrado sigmarita', dragondais: 'Estrado del dragón', stormvault: 'Bóveda de tormenta', cairn: 'Túmulo', wyldwood: 'Bosque despertado', rubble: 'Escombros', venom: 'Matorral venenoso' };
-  const Z = scaledScn(setup.scn, setup.tsize, setup.limit).z, TB = tableFor(setup.tsize, setup.limit), TWe = TB.w, THe = TB.h;
+  const Z0 = scaledScn(setup.scn, setup.tsize, setup.limit).z, TB = tableFor(setup.tsize, setup.limit), TWe = TB.w, THe = TB.h;
+  const Z = (setup.czones || Z0).map((z) => ({ x0: z.x0, y0: z.y0, x1: z.x1, y1: z.y1 })); let zm = null, zd = null; // zm: zona que se está dibujando (0 = tú, 1 = rival); zd: arrastre
   openModal(`<div class="card home ted">
     <header class="hero"><div class="emblem">${IC.fit}</div><div><h1>Terreno</h1><p class="lead">${esc(SCENARIOS[setup.scn].name)}</p></div><button class="hclose" id="tCancel" aria-label="Cancelar">✕</button></header>
     <div class="hbody">
       <canvas id="tCv" width="900" height="600"></canvas>
       <div class="tsel" id="tSel"></div>
+      <div class="lbl">Tapete</div>
+      <div class="tpal" id="tMat">${Object.entries(MAT_NAMES).map(([k, v]) => `<button data-m="${k}" class="${glMat() === k ? 'on' : ''}"><i style="background:#6d7f4a"></i>${v}</button>`).join('')}</div>
+      <div class="lbl">Zonas de despliegue (arrastra sobre la mesa para dibujar la zona)</div>
+      <div class="tpal" id="tZon"><button data-z="0"><i style="background:${FACTIONS[setup.side].color}"></i>Dibujar mi zona</button><button data-z="1"><i style="background:${FACTIONS[setup.opp].color}"></i>Dibujar zona rival</button><button data-z="r"><i style="background:#999"></i>Restablecer zonas</button></div>
       <div class="lbl">Añadir elemento</div>
       <div class="tpal" id="tAdd">${Object.entries(KIND).filter(([k]) => k !== 'deco').map(([k, v]) => `<button data-k="${k}"><i style="background:${v[1]}"></i>${v[0]}</button>`).join('')}</div>
       <div class="lbl">Decorado (no afecta a las reglas)</div>
@@ -1365,6 +1370,7 @@ function terrainEditor() {
   };
   const pos = (e) => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * TWe, y: (e.clientY - r.top) / r.height * THe }; };
   cv.onpointerdown = (e) => {
+    if (zm !== null) { const p = pos(e); zd = { x: Math.round(p.x * 2) / 2, y: Math.round(p.y * 2) / 2 }; Z[zm] = { x0: zd.x, y0: zd.y, x1: zd.x, y1: zd.y }; cv.setPointerCapture(e.pointerId); draw(); return; }
     const p = pos(e); let hit = -1;
     for (let i = T.length - 1; i >= 0; i--) if (Math.abs(p.x - T[i].x) <= T[i].w / 2 && Math.abs(p.y - T[i].y) <= T[i].h / 2) { hit = i; break; }
     if (alt && (hit < 0 || T[hit] !== alt.cur)) hit = -1;
@@ -1372,10 +1378,15 @@ function terrainEditor() {
     if (drag) cv.setPointerCapture(e.pointerId); draw();
   };
   cv.onpointermove = (e) => {
+    if (zd && zm !== null) { const p = pos(e), q = { x: Math.max(0, Math.min(TWe, Math.round(p.x * 2) / 2)), y: Math.max(0, Math.min(THe, Math.round(p.y * 2) / 2)) }; Z[zm] = { x0: Math.min(zd.x, q.x), y0: Math.min(zd.y, q.y), x1: Math.max(zd.x, q.x), y1: Math.max(zd.y, q.y) }; draw(); return; }
     if (!drag || sel < 0) return; const p = pos(e), t = T[sel];
     t.x = Math.max(t.w / 2, Math.min(TWe - t.w / 2, Math.round((p.x - drag.dx) * 2) / 2)); t.y = Math.max(t.h / 2, Math.min(THe - t.h / 2, Math.round((p.y - drag.dy) * 2) / 2)); draw();
   };
-  cv.onpointerup = () => { drag = null; };
+  cv.onpointerup = () => { drag = null; if (zd && zm !== null) { const z = Z[zm]; if (z.x1 - z.x0 < 6 || z.y1 - z.y0 < 6) { Z[zm] = (setup.czones || Z0)[zm]; Z[zm] = { x0: Z[zm].x0, y0: Z[zm].y0, x1: Z[zm].x1, y1: Z[zm].y1 }; toast('La zona debe medir al menos 6"×6"'); } zd = null; zm = null; $('tZon').querySelectorAll('button').forEach((b) => b.classList.remove('on')); draw(); } };
+  $('tMat').querySelectorAll('button').forEach((b) => (b.onclick = () => { glSetMat(b.dataset.m); $('tMat').querySelectorAll('button').forEach((c) => c.classList.toggle('on', c === b)); toast('Tapete: ' + MAT_NAMES[b.dataset.m]); }));
+  $('tZon').querySelectorAll('button').forEach((b) => (b.onclick = () => {
+    if (b.dataset.z === 'r') { Z0.forEach((z, i) => { Z[i] = { x0: z.x0, y0: z.y0, x1: z.x1, y1: z.y1 }; }); zm = null; setup.czones = null; $('tZon').querySelectorAll('button').forEach((c) => c.classList.remove('on')); draw(); return; }
+    zm = zm === +b.dataset.z ? null : +b.dataset.z; $('tZon').querySelectorAll('button').forEach((c) => c.classList.toggle('on', zm !== null && c.dataset.z === String(zm))); if (zm !== null) toast('Arrastra sobre la mesa para dibujar la zona'); }));
   $('tDeco').querySelectorAll('button').forEach((b) => (b.onclick = () => { T.push({ id: 'e' + nid++, kind: 'deco', piece: b.dataset.p, x: TWe / 2, y: THe / 2, w: 4, h: 4 }); sel = T.length - 1; draw(); }));
   $('tAdd').querySelectorAll('button').forEach((b) => (b.onclick = () => {
     const k = KIND[b.dataset.k];
@@ -1456,7 +1467,11 @@ function terrainEditor() {
   };
   $('tRnd').onclick = () => { alt = null; T.length = 0; T.push(...defaultTerrain()); sel = -1; draw(); };
   $('tClr').onclick = () => { alt = null; T.length = 0; sel = -1; draw(); };
-  $('tOk').onclick = () => { setup.terrain = T; setup.tmode = 'custom'; showMenu(); };
+  $('tOk').onclick = () => {
+    const A = Z[0], B = Z[1];
+    if (A.x0 < B.x1 && B.x0 < A.x1 && A.y0 < B.y1 && B.y0 < A.y1) { toast('Las zonas de despliegue no pueden solaparse'); return; }
+    const same = Z.every((z, i) => ['x0', 'y0', 'x1', 'y1'].every((k) => z[k] === Z0[i][k])); setup.czones = same ? null : Z.map((z) => ({ ...z }));
+    setup.terrain = T; setup.tmode = 'custom'; showMenu(); };
   $('tCancel').onclick = () => showMenu();
   draw();
 }
