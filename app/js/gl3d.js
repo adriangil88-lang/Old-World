@@ -998,12 +998,12 @@ let matApply = null;
 export function glSetMat(k) { try { localStorage.setItem('tow_mat', k); } catch { /* */ } matShown = matEff(k); if (matApply) matApply(k); gl3.dirty = true; }
 export function glSetScn(scn) { if (scn === curScn) return; curScn = scn; if (glMat() === 'auto' && matApply && matEff('auto') !== matShown) { matShown = matEff('auto'); matApply('auto'); gl3.dirty = true; } }
 const MAT4K = 'hd/mat4k.webp', MATLO = 'hd/3179f2a981.avif';
-// v924: texturas a 8192 px (originales del mod) para las pocas unidades cuya textura original supera 4096. Solo PC (memoria de vídeo: 8192² ≈ 358 MB cada una), máx. 6; en tableta/móvil se queda la de 4096
+// v924: texturas a 8192 px (originales del mod) para las pocas unidades cuya textura original supera 4096. PC (máx. 6) y tableta (máx. 2; memoria de vídeo: 8192² ≈ 358 MB cada una); en móvil se queda la de 4096
 const XZ = {"4026f52695": "hd8k/xz_4026f52695.avif", "4d56396b7a": "hd8k/xz_4d56396b7a.avif", "k_de_beastmaster_manticore_1": "hd8k/xz_k_de_beastmaster_manticore_1.avif", "k_de_dreadlord_manticore_1": "hd8k/xz_k_de_beastmaster_manticore_1.avif", "c4d1e4df94": "hd8k/xz_c4d1e4df94.avif", "e5cd595efb": "hd8k/xz_e5cd595efb.avif", "e0f69e542d": "hd8k/xz_e0f69e542d.avif"}; const xzUsed = new Set();
 function hdRequest(gl, p, id = '') {
   p.hdReq = true;
   if (gl3.noHD || !view3HD()) return;
-  let zk = null; { const mz = /\/xu_(.+)\.avif$/.exec(p.hdp || ''); if (mz && XZ[mz[1]] && DESKTOP && ULTRA && (xzUsed.has(XZ[mz[1]]) || xzUsed.size < 6)) { xzUsed.add(XZ[mz[1]]); p.hdp = XZ[mz[1]]; zk = 1; } }
+  let zk = null; { const mz = /\/xu_(.+)\.avif$/.exec(p.hdp || ''); if (mz && XZ[mz[1]] && (DESKTOP || TABLET) && ULTRA && (xzUsed.has(XZ[mz[1]]) || xzUsed.size < (DESKTOP ? 6 : 2))) { xzUsed.add(XZ[mz[1]]); p.hdp = XZ[mz[1]]; zk = 1; } }
   const mat = p.hdp === MAT4K; if (mat) p.isMat = true; if (mat && !HI) p.hdp = MATLO;
   // tapete (compartido con colinas y bosques): 4096; escenografía: 2048; miniaturas: 1024 en móvil
   const xm = /^m:x_/.test(id) && HI; p.hdCap = zk ? 8192 : mat && HI ? 4096 : /^m:[ts]_/.test(id) && (HI || !MOBILE) ? 2048 : xm ? (ULTRA && /\/xu_/.test(p.hdp || '') ? ((DESKTOP ? xuBig++ < 20 : TAB4K && xuBig++ < TAB4K) ? 4096 : 2048) : 1536) : MOBILE ? 1024 : 2048; // Ultra: las 20 primeras texturas de unidad a 4096 px, el resto a 2048 (memoria de vídeo)
