@@ -15,7 +15,7 @@ precision highp float;
 layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNrm; layout(location=2) in vec2 aUV; layout(location=3) in vec4 aCol;
 layout(location=4) in vec4 iA; layout(location=5) in vec4 iB; layout(location=6) in vec4 iC;
 uniform vec4 uCam; uniform vec4 uView; uniform vec2 uPan; uniform vec2 uC0; uniform vec2 uWH; uniform mat4 uLVP; uniform mat4 uLVP2; uniform float uPass;
-out vec2 vUV; out vec4 vCol; out vec3 vN; out vec4 vTint; out float vAlpha; out float vZ; out vec3 vV; out vec4 vLp; out vec4 vLp2; out vec3 vWP;
+out vec2 vUV; out vec4 vCol; out vec3 vN; out vec4 vTint; out float vAlpha; out float vZ; out vec3 vV; out vec4 vLp; out vec4 vLp2; out vec3 vWP; out float vWr;
 void main(){
   float cy = cos(iA.w), sy = sin(iA.w);
   vec3 l = aPos * iB.xyz; // x derecha, y arriba, z adelante
@@ -28,13 +28,14 @@ void main(){
   // profundidad en perspectiva estándar (lineal en clip space → interpolación correcta en triángulos grandes como la mesa)
   float dn = 1.0, df = uView.w + 260.0;
   gl_Position = vec4((uView.x * X * uView.w + uPan.x * w) * 2.0 / uWH.x, -(uView.x * Y * uView.w + uPan.y * w) * 2.0 / uWH.y, (df + dn) / (df - dn) * w - 2.0 * df * dn / (df - dn), w);
+  vWr = w / max(uView.w, 1.0);
   vUV = aUV; vCol = aCol; vN = n; vTint = iC; vAlpha = iB.w; vZ = wp.z; vWP = wp - iA.xyz;
   vV = normalize(vec3(uCam.y * uCam.w, uCam.x * uCam.w, uCam.z)); // dirección hacia la cámara
   vLp2 = uLVP2 * vec4(wp, 1.0); vLp = uLVP * vec4(wp, 1.0); if (uPass > 0.5) gl_Position = vLp; // pasada de sombras: vista desde el sol
 }`;
 const FS = `#version 300 es
 precision mediump float;
-in vec2 vUV; in vec4 vCol; in vec3 vN; in vec4 vTint; in float vAlpha; in float vZ; in vec3 vV; in vec4 vLp; in vec4 vLp2; in highp vec3 vWP;
+in vec2 vUV; in vec4 vCol; in vec3 vN; in vec4 vTint; in float vAlpha; in float vZ; in vec3 vV; in vec4 vLp; in vec4 vLp2; in highp vec3 vWP; in float vWr; uniform float uFogK;
 uniform sampler2D uTex; uniform float uBias; uniform float uSharp; uniform float uUseTex; uniform float uCut; uniform float uFx; uniform sampler2D uDet; uniform float uDetOn; uniform highp sampler2DShadow uSh; uniform float uShOn; uniform float uShTx; uniform highp sampler2DShadow uAO; uniform float uAOOn; uniform float uAOTx; uniform vec2 uRes;
 float shadowAt(float nl) {
   if (uShOn < 0.5) return 1.0;
@@ -76,7 +77,16 @@ void main(){
     float h0 = texture(uDet, q).r, hx = texture(uDet, q + vec2(e, 0.0)).r, hy = texture(uDet, q + vec2(0.0, e)).r;
     float h1 = texture(uDet, vUV * 37.0 + 0.2).g;
     c *= (0.95 + 0.10 * h0) * (0.97 + 0.06 * h1);
-    Nd = vec3(h0 - hx, h0 - hy, 0.0) * 1.2;
+    { // v919: relieve y variación del suelo (moteado de baja frecuencia, manchas de hierba/tierra y guijarros) por encima de la textura 4K
+      float m0 = texture(uDet, vUV * 9.0 + 0.31).g, m1 = texture(uDet, vUV * 23.0 + 0.7).b, m2 = texture(uDet, vUV * 61.0 + 0.1).r;
+      float mott = (m0 - 0.5) * 0.30 + (m1 - 0.5) * 0.18;
+      c *= 1.0 + mott;
+      c = mix(c, c * vec3(0.90, 1.06, 0.84), smoothstep(0.52, 0.72, m1) * 0.45);   // manchas de hierba
+      c = mix(c, c * vec3(1.08, 0.97, 0.82), smoothstep(0.58, 0.80, m0) * 0.30);   // manchas de tierra seca
+      float peb = smoothstep(0.80, 0.93, m2); c = mix(c, c * 0.62, peb * 0.55);    // guijarros y motas oscuras
+      Nd += vec3(m2 - 0.5, m1 - 0.5, 0.0) * 0.55;
+    }
+    Nd += vec3(h0 - hx, h0 - hy, 0.0) * 1.2;
   } else if (uDetOn > 1.5) { // modelo con color plano (sin textura original): grano, pinceladas y relieve suaves para que no parezca de plástico liso
     vec2 q = vUV * 14.0; float e = 0.004;
     float h0 = texture(uDet, q).r, hx = texture(uDet, q + vec2(e, 0.0)).r, hy = texture(uDet, q + vec2(0.0, e)).r;
@@ -118,6 +128,7 @@ void main(){
   col += rim * (uSharp > 0.0 && (uDetOn < 0.5 || uDetOn > 4.5) ? 0.26 : 0.16) * mix(vec3(0.50, 0.55, 0.70), vec3(1.0, 0.9, 0.75), 0.35) * (0.4 + 0.6 * shd);
   col = mix(vec3(dot(col, vec3(0.299, 0.587, 0.114))), col, 1.12);
   col = clamp(col * 1.08, 0.0, 1.0); col = mix(col, col * col * (3.0 - 2.0 * col), 0.22); // curva en S suave: más contraste y profundidad
+  if (uFogK > 0.0) { float fg = uFogK * smoothstep(1.02, 1.55, vWr); col = mix(col, vec3(0.46, 0.48, 0.44) * (0.85 + 0.25 * vN.z * 0.0), fg * 0.60); } // v919: niebla atmosférica ligera con la distancia
   if (uRes.x > 0.0) { vec2 vq = gl_FragCoord.xy / uRes - 0.5; col *= 1.0 - 0.22 * smoothstep(0.38, 0.82, length(vq * vec2(1.0, 0.85))); } // viñeta suave: centra la mirada en la mesa
   o = vec4(col, vAlpha * t.a * fadeA * cutA);
 }`;
@@ -863,8 +874,8 @@ export function glInit(canvas) {
     }
     const pr = gl.createProgram(); gl.attachShader(pr, sh(gl, gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl, gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
     if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
-    gl3.gl = gl; gl3.cv = canvas; gl3.pr = pr; gl3.u = {};
-    for (const n of ['uCam', 'uView', 'uPan', 'uC0', 'uWH', 'uTex', 'uBias', 'uSharp', 'uUseTex', 'uDet', 'uDetOn', 'uLVP', 'uPass', 'uSh', 'uShOn', 'uShTx', 'uLVP2', 'uAO', 'uAOOn', 'uAOTx', 'uRes', 'uCut', 'uFx']) gl3.u[n] = gl.getUniformLocation(pr, n);
+    gl3.gl = gl; gl3.cv = canvas; gl3.pr = pr; gl3.u = {}; gl3.fx = null; gl3.fxFail = false;
+    for (const n of ['uCam', 'uView', 'uPan', 'uC0', 'uWH', 'uTex', 'uBias', 'uSharp', 'uUseTex', 'uDet', 'uDetOn', 'uLVP', 'uPass', 'uSh', 'uShOn', 'uShTx', 'uLVP2', 'uAO', 'uAOOn', 'uAOTx', 'uRes', 'uCut', 'uFx', 'uFogK']) gl3.u[n] = gl.getUniformLocation(pr, n);
     // mapa de sombras (luz del sol ortográfica sobre toda la mesa)
     try {
       const SH = Math.min(MOBILE && !HI ? 1024 : 4096, gl.getParameter(gl.MAX_TEXTURE_SIZE)), st = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, st);
@@ -980,6 +991,11 @@ const ULTRA = HI && (DESKTOP || TABLET || FORCEULTRA); let xuBig = 0; // v843w: 
 export const gfxUltra = () => ULTRA;
 export const gfxCanTab4k = () => HI && TABLET;
 export const gfxTab4k = () => TAB4K;
+// v919: «Ambiente» = profundidad de campo tipo maqueta + niebla ligera + fondo de sala (posproceso); por defecto en PC y tabletas
+const FXPREF = (() => { try { return localStorage.getItem('tow_fx'); } catch { return null; } })();
+const FX = HI && (FXPREF === '1' || (FXPREF === null && (DESKTOP || TABLET)));
+export const gfxFx = () => FX;
+export const gfxCanFx = () => HI;
 export const gfxCanForceUltra = () => HI && !DESKTOP && !TABLET;
 export const gfxForcedUltra = () => FORCEULTRA;
 export const gfxHi = () => HI;
@@ -1167,6 +1183,68 @@ export const glFit = FIT;
 
 // ---------- renderizado ----------
 // cam: { c, s, sp, cp } ; view: { scale, w, h, px, py } ; draws: [{ id, list: Float32Array(x,y,z,yaw, sx,sy,sz,alpha, r,g,b,mix) }]
+
+// ---------- posproceso «Ambiente» (v919) ----------
+const PVS = `#version 300 es
+void main(){ vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2)); gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }`;
+const PFS = `#version 300 es
+precision highp float;
+uniform sampler2D uScene; uniform vec2 uRes; uniform float uStr; uniform float uDpr;
+out vec4 o;
+float ign(vec2 p){ return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
+void main(){
+  vec2 uv = gl_FragCoord.xy / uRes; // origen abajo-izquierda
+  float fy = 1.0 - uv.y;            // 0 arriba, 1 abajo
+  // desenfoque tipo maqueta: banda nítida en el centro de la mesa, y se va difuminando hacia el fondo y el primer plano
+  float dist = max(abs(fy - 0.56) - 0.17, 0.0);
+  float b = smoothstep(0.0, 0.42, dist) * uStr;
+  float R = b * 7.0 * uDpr;
+  vec4 acc = texture(uScene, uv); float wsum = 1.0;
+  if (R > 0.35) {
+    float a0 = ign(gl_FragCoord.xy) * 6.2831853;
+    for (int i = 0; i < 14; i++) {
+      float f = float(i); float a = a0 + f * 2.3999632, r = sqrt((f + 0.5) / 14.0) * R;
+      vec4 s = texture(uScene, uv + vec2(cos(a), sin(a)) * r / uRes);
+      acc += s; wsum += 1.0;
+    }
+    acc /= wsum;
+  }
+  // fondo de sala: madera oscura con un pozo de luz cálida tras la mesa y viñeta
+  vec2 q = uv - vec2(0.5, 0.56);
+  float glow = exp(-dot(q * vec2(1.0, 1.5), q * vec2(1.0, 1.5)) * 5.0);
+  vec3 bg = mix(vec3(0.030, 0.026, 0.022), vec3(0.115, 0.092, 0.066), smoothstep(0.95, 0.15, fy));
+  bg += glow * vec3(0.17, 0.125, 0.075);
+  bg *= 1.0 - 0.45 * smoothstep(0.35, 0.95, length(q * vec2(1.0, 0.8)));
+  bg += (ign(gl_FragCoord.xy + 7.0) - 0.5) / 255.0;
+  o = vec4(acc.rgb + bg * (1.0 - acc.a), 1.0);
+}`;
+function fxEnsure(gl, W, H) {
+  let f = gl3.fx;
+  if (!f) {
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl, gl.VERTEX_SHADER, PVS)); gl.attachShader(pr, sh(gl, gl.FRAGMENT_SHADER, PFS)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
+    f = gl3.fx = { pr, W: 0, H: 0, ms: gl.createFramebuffer(), rs: gl.createFramebuffer(), cb: gl.createRenderbuffer(), db: gl.createRenderbuffer(), tex: gl.createTexture(),
+      u: { uScene: gl.getUniformLocation(pr, 'uScene'), uRes: gl.getUniformLocation(pr, 'uRes'), uStr: gl.getUniformLocation(pr, 'uStr'), uDpr: gl.getUniformLocation(pr, 'uDpr') } };
+    f.samples = Math.min(4, gl.getParameter(gl.MAX_SAMPLES) || 0);
+  }
+  if (f.W !== W || f.H !== H) {
+    f.W = W; f.H = H;
+    gl.bindRenderbuffer(gl.RENDERBUFFER, f.cb); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, f.samples, gl.RGBA8, W, H);
+    gl.bindRenderbuffer(gl.RENDERBUFFER, f.db); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, f.samples, gl.DEPTH_COMPONENT24, W, H);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, f.ms);
+    gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, f.cb); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, f.db);
+    gl.bindTexture(gl.TEXTURE_2D, f.tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    const s1 = gl.checkFramebufferStatus(gl.FRAMEBUFFER);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, f.rs); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, f.tex, 0);
+    const s2 = gl.checkFramebufferStatus(gl.FRAMEBUFFER);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    if (s1 !== gl.FRAMEBUFFER_COMPLETE || s2 !== gl.FRAMEBUFFER_COMPLETE) throw new Error('fx fbo');
+  }
+  return f;
+}
+
 export function glDraw(cam, view, C0, draws, dpr) {
   const gl = gl3.gl, cv = gl3.cv;
   const W = Math.round(view.w * dpr), H = Math.round(view.h * dpr);
@@ -1204,8 +1282,11 @@ export function glDraw(cam, view, C0, draws, dpr) {
   gl.uniform1f(gl3.u.uPass, 0);
   gl.uniform1i(gl3.u.uDet, 2); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, gl3.det || gl3.white); gl.activeTexture(gl.TEXTURE0);
   gl.uniform2f(gl3.u.uRes, W, H);
-  gl.viewport(0, 0, W, H); gl.clearColor(0.09, 0.085, 0.075, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-  gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  let fxs = null; if (FX && !gl3.fxFail) { try { fxs = fxEnsure(gl, W, H); } catch (e) { gl3.fxFail = true; fxs = null; } }
+  gl.uniform1f(gl3.u.uFogK, fxs ? 1 : 0);
+  if (fxs) gl.bindFramebuffer(gl.FRAMEBUFFER, fxs.ms);
+  gl.viewport(0, 0, W, H); if (fxs) gl.clearColor(0, 0, 0, 0); else gl.clearColor(0.09, 0.085, 0.075, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.enable(gl.BLEND); if (fxs) gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); else gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
   gl.uniform4f(gl3.u.uCam, cam.c, cam.s, cam.sp, cam.cp); gl.uniform4f(gl3.u.uView, view.scale, view.w, view.h, view.dcam || GLDCAM);
   gl.uniform2f(gl3.u.uPan, view.px, view.py); gl.uniform2f(gl3.u.uC0, C0.x, C0.y); gl.uniform2f(gl3.u.uWH, view.w, view.h); gl.uniform1i(gl3.u.uTex, 0);
   for (const d of draws) {
@@ -1226,4 +1307,14 @@ export function glDraw(cam, view, C0, draws, dpr) {
     }
   }
   gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.depthMask(true); gl.bindVertexArray(null);
+  if (fxs) {
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, fxs.ms); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, fxs.rs);
+    gl.blitFramebuffer(0, 0, W, H, 0, 0, W, H, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.useProgram(fxs.pr);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, fxs.tex); gl.uniform1i(fxs.u.uScene, 0);
+    gl.uniform2f(fxs.u.uRes, W, H); gl.uniform1f(fxs.u.uDpr, dpr); gl.uniform1f(fxs.u.uStr, Math.max(0.35, Math.min(1, 1.25 - 0.9 * cam.sp)));
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.useProgram(gl3.pr);
+  }
 }

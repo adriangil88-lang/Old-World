@@ -4,7 +4,7 @@
 // - DATA (persistente): todo lo de hd/ (datos 3D y texturas). NO se borra al actualizar; solo se eliminan los archivos que ya no
 //   figuran en files.json. offline.js descarga y verifica el «core»; las texturas HD (AVIF, ~490 MB) se bajan con el botón del
 //   menú (mensaje {t:'hd'}).
-const V = 'tow-v918';
+const V = 'tow-v919';
 const DATA = 'tow-data';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const abs = (f) => new URL(f, self.registration.scope).href;
