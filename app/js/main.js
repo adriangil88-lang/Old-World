@@ -2720,7 +2720,7 @@ cv.addEventListener('pointerdown', (e) => {
   const w = s2w(p);
   const panBtn = e.button === 1 || e.button === 2 || e.shiftKey;
   drag = { pan: panBtn, kind: 'tap' };
-  if (!G || panBtn) return;
+  if (!G || panBtn || UI.cam === 'tilt') return; // v921: con «Inclinar» activo arrastrar SOLO inclina (antes arrastrar sobre una unidad en despliegue/movimiento la movía)
   { const rec = pts.get(e.pointerId); rec.lp = setTimeout(() => { if (!rec.moved && pts.size === 1 && drag && drag.kind === 'tap' && G && !UI.mode) { const u = unitAt(G.s, w); if (u) { rec.long = true; selectUnit(u.id); UI.tab = 'unit'; renderPanel(); if (UI.sheetTo) UI.sheetTo(2); try { navigator.vibrate && navigator.vibrate(15); } catch { /* */ } dirty = true; } } }, 450); }
   if (UI.mode?.k === 'skedit' && UI.sk && UI.sk.chPick) { const i = skPick(p); if (i >= 0) { UI.sk.ch = i; UI.sk.chPick = false; UI.sk.sel = i; renderPlacebar(); } dirty = true; }
   else if (UI.mode?.k === 'skedit' && UI.sk) { const i = skPick(p); UI.sk.sel = i >= 0 ? i : null; if (i >= 0) { const q = UI.sk.pts[i]; UI.sk.off = { x: q.x - w.x, y: q.y - w.y }; drag.kind = 'skedit'; } dirty = true; }
