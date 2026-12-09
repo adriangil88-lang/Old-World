@@ -137,6 +137,7 @@ const IC = {
   plus: svg('<path d="M12 5v14M5 12h14"/>'), minus: svg('<path d="M5 12h14"/>'),
   fit: svg('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'), rot: svg('<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>'),
   snd: svg('<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>'), mute: svg('<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/>'),
+  base: svg('<path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/>'),
   eye: svg('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
   menu: svg('<path d="M4 7h16M4 12h16M4 17h16"/>'), next: svg('<path d="M9 6l6 6-6 6"/>'),
   strategy: svg('<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.800-2.2z"/>'), move: svg('<path d="M5 12h13M13 6l6 6-6 6"/>'),
@@ -2833,7 +2834,7 @@ function handleTap(w) {
 
 // ---------- herramientas ----------
 function bindTools() {
-  for (const [id, ic] of [['zIn', 'plus'], ['zOut', 'minus'], ['zFit', 'fit'], ['zRot', 'rot'], ['zRival', 'eye'], ['btnMenu', 'menu']]) $(id).innerHTML = IC[ic];
+  for (const [id, ic] of [['zIn', 'plus'], ['zOut', 'minus'], ['zFit', 'fit'], ['zRot', 'rot'], ['zBase', 'base'], ['zRival', 'eye'], ['btnMenu', 'menu']]) $(id).innerHTML = IC[ic];
   $('zIn').onclick = () => { zoomAt(view.w / 2, view.h / 2, 1.3); dirty = true; };
   $('zOut').onclick = () => { zoomAt(view.w / 2, view.h / 2, 1 / 1.3); dirty = true; };
   $('zUndo').onclick = undoLast;
@@ -2860,6 +2861,9 @@ function bindTools() {
   };
   set3();
   const sb = $('zSnd'); sb.innerHTML = sndEnabled() ? IC.snd : IC.mute; sb.onclick = () => { sb.innerHTML = sndToggle() ? IC.snd : IC.mute; sndPlay('turn'); };
+  { const BMS = ['corners', 'outline', 'full', 'off'], BMN = { corners: 'Esquinas', outline: 'Contorno', full: 'Completa', off: 'Sin marca' }; let bm = 'corners'; try { const v = localStorage.getItem('tow_basemode'); if (BMS.includes(v)) bm = v; } catch { /* */ }
+    window.__BASEMODE = bm; $('zBase').title = 'Marca de las peanas: ' + BMN[bm];
+    $('zBase').onclick = () => { bm = BMS[(BMS.indexOf(bm) + 1) % BMS.length]; window.__BASEMODE = bm; try { localStorage.setItem('tow_basemode', bm); } catch { /* */ } $('zBase').title = 'Marca de las peanas: ' + BMN[bm]; if (typeof toast === 'function') toast(BMN[bm]); dirty = true; }; }
   $('zRival').onclick = () => { UI.showRival = !UI.showRival; $('zRival').classList.toggle('on', UI.showRival); dirty = true; };
   $('btnMenu').onclick = () => (G && !G.demo && !G.tutorial ? gameMenu() : showMenu()); // v843s: en la batalla, el menú de la partida
   // Panel inferior (móvil en vertical): se arrastra por el asa entre tres alturas (mínimo, medio y grande); un toque alterna mínimo/medio

@@ -1377,6 +1377,11 @@ function t3poly(ctx, pts, fill, stroke, lw = 1, dash = null) {
   if (fill) { ctx.fillStyle = fill; ctx.fill(); }
   if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]); }
 }
+function t3corners(ctx, r, color, lw, k = 0.26) { // esquinas en L (sin relleno): solo marcan la huella sin tapar la figura; se desvanecen al acercar el zoom (nunca desaparecen del todo)
+  const wpx = Math.hypot(r[1][0] - r[2][0], r[1][1] - r[2][1]) * view.scale, ga = ctx.globalAlpha; ctx.globalAlpha = ga * Math.max(0.3, Math.min(1, 1.25 - wpx / 260));
+  for (let i = 0; i < 4; i++) { const a = r[i], b = r[(i + 1) % 4], z = r[(i + 3) % 4]; const A = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2]], Z = [a[0] + (z[0] - a[0]) * k, a[1] + (z[1] - a[1]) * k, a[2]]; t3line(ctx, [Z, a, A], color, lw); }
+  ctx.globalAlpha = ga;
+}
 function t3line(ctx, pts, color, lw, dash = null) {
   ctx.beginPath(); pts.forEach((q, i) => { const p = t3p(q[0], q[1], q[2] || 0); if (i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); });
   ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]);
@@ -1535,15 +1540,17 @@ function t3draw(canvas, s, UI) {
   // huellas de unidad
   for (const u of act) {
     const f = col(s, u.owner);
-    t3poly(ctx, t3rect(u), f.color + (useGL ? (u.fleeing ? '14' : '1e') : (u.fleeing ? '30' : '48')), f.accent, 1.4);
-    const r = t3rect(u); t3line(ctx, [r[0], r[1]], f.accent, 3.5);
+    const BM = (typeof window !== 'undefined' && window.__BASEMODE) || 'corners', r = t3rect(u);
+    if (BM === 'full') { t3poly(ctx, r, f.color + (useGL ? (u.fleeing ? '14' : '1e') : (u.fleeing ? '30' : '48')), f.accent, 1.4); t3line(ctx, [r[0], r[1]], f.accent, 3.5); }
+    else if (BM === 'outline') { t3poly(ctx, r, null, f.accent, 1.1); t3line(ctx, [r[0], r[1]], f.accent, 2.2); }
+    else if (BM === 'corners') { t3corners(ctx, r, f.accent, 2.4); t3line(ctx, [r[0], r[1]], f.accent, 2.2); }
     const fw = { x: u.x + Math.cos(u.face) * (dims(u).d / 2 + 1.1), y: u.y + Math.sin(u.face) * (dims(u).d / 2 + 1.1) };
     t3line(ctx, [[u.x + Math.cos(u.face) * dims(u).d / 2, u.y + Math.sin(u.face) * dims(u).d / 2, 0.04], [fw.x, fw.y, 0.04]], f.accent, 2);
   }
   // anillos
   for (const u of act) {
     if (u.fleeing) t3poly(ctx, t3rect(u, 0.3), null, '#9fb4ff', 1.5, [3, 3]);
-    if (u.id === UI.sel) t3poly(ctx, t3rect(u, 0.5), null, '#fff3c4', 3);
+    if (u.id === UI.sel) { const BM = (typeof window !== 'undefined' && window.__BASEMODE) || 'corners'; if (BM === 'full') t3poly(ctx, t3rect(u, 0.5), null, '#fff3c4', 3); else if (BM === 'outline') t3poly(ctx, t3rect(u, 0.5), null, '#fff3c4', 1.2); else if (BM === 'corners') t3corners(ctx, t3rect(u, 0.5), '#fff3c4', 2.6); }
     else if (UI.hover === u.id) t3poly(ctx, t3rect(u, 0.4), null, 'rgba(255,255,255,.55)', 1.6);
     if (UI.targets && UI.targets.includes(u.id)) t3poly(ctx, t3rect(u, 0.6), null, UI.mode.k === 'cast' && UI.mode.friend ? '#8be28b' : '#ff5a4a', 3 + 1.2 * Math.sin(t / 220));
     { const ai = atkInfo(UI); if (ai) { if (ai.id === u.id) { t3poly(ctx, t3rect(u, 0.8), null, '#ffb347', 5); t3poly(ctx, t3rect(u, 1.1), null, '#fff6d6', 1.6, [5, 4]); } else if (ai.res && ai.tg.includes(u.id)) t3poly(ctx, t3rect(u, 0.6), null, '#ff5a4a', 3 + 1.2 * Math.sin(t / 220)); } }

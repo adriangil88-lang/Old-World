@@ -137,6 +137,7 @@ const IC = {
   plus: svg('<path d="M12 5v14M5 12h14"/>'), minus: svg('<path d="M5 12h14"/>'),
   fit: svg('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'), rot: svg('<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>'),
   snd: svg('<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>'), mute: svg('<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/>'),
+  base: svg('<path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/>'),
   eye: svg('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
   menu: svg('<path d="M4 7h16M4 12h16M4 17h16"/>'), next: svg('<path d="M9 6l6 6-6 6"/>'),
   strategy: svg('<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.800-2.2z"/>'), move: svg('<path d="M5 12h13M13 6l6 6-6 6"/>'),
@@ -1211,7 +1212,7 @@ function showMenu() {
     </div>
     <footer class="mfoot">
       <button class="btn primary cta" id="mStart">${IC.play}<span>${setup.mode === 'code' && setup.join ? 'Unirme' : 'Configurar ejército'}</span>${setup.mode === 'code' && setup.join ? '' : IC.next}</button>
-      <div class="mrow"><button class="btn" id="mSlots">Partidas</button><button class="btn" id="mStats">Estadísticas</button><button class="btn" id="mTut">Tutorial</button><button class="btn" id="mCampaign">Campaña</button><button class="btn" id="mHow">Cómo se juega</button><button class="btn" id="mOff" title="Descarga todas las texturas HD (~470 MB) para jugar sin conexión">Descargar todo (sin conexión)</button><button class="btn" id="mPre" title="Descarga las miniaturas 3D de los dos ejércitos para jugar sin esperas">Precargar 3D</button><button class="btn" id="mGfx" title="Alta: suavizado de bordes, resolución completa y texturas más nítidas. Normal: más ligera">Gráficos: ${gfxMode()}</button>${gfxCanForceUltra() ? `<button class="btn" id="mUltra" title="Mallas completas y texturas de 2048 px en el móvil. Puede agotar la memoria gráfica">Ultra móvil: ${gfxForcedUltra() ? 'sí' : 'no'}</button>` : ''}<button class="btn" id="mMat" title="Cambia el tapete de la mesa">Tapete: ${MAT_NAMES[glMat()]}</button></div>
+      <div class="mrow"><button class="btn" id="mSlots">Partidas</button><button class="btn" id="mStats">Estadísticas</button><button class="btn" id="mGal">Galería de miniaturas</button><button class="btn" id="mTut">Tutorial</button><button class="btn" id="mCampaign">Campaña</button><button class="btn" id="mHow">Cómo se juega</button><button class="btn" id="mOff" title="Descarga todas las texturas HD (~470 MB) para jugar sin conexión">Descargar todo (sin conexión)</button><button class="btn" id="mPre" title="Descarga las miniaturas 3D de los dos ejércitos para jugar sin esperas">Precargar 3D</button><button class="btn" id="mGfx" title="Alta: suavizado de bordes, resolución completa y texturas más nítidas. Normal: más ligera">Gráficos: ${gfxMode()}</button>${gfxCanForceUltra() ? `<button class="btn" id="mUltra" title="Mallas completas y texturas de 2048 px en el móvil. Puede agotar la memoria gráfica">Ultra móvil: ${gfxForcedUltra() ? 'sí' : 'no'}</button>` : ''}<button class="btn" id="mMat" title="Cambia el tapete de la mesa">Tapete: ${MAT_NAMES[glMat()]}</button></div>
     </footer>
   </div>`);
   { const ad = $('mAdv'); if (ad) ad.addEventListener('toggle', () => { UI.advOpen = ad.open; }); const cd = document.querySelector('#modal .hbody'); if (cd) { cd.scrollTop = UI.menuScroll || 0; cd.addEventListener('scroll', () => { UI.menuScroll = cd.scrollTop; }, { passive: true }); } }
@@ -1272,6 +1273,7 @@ function showMenu() {
   if ($('mSlots')) $('mSlots').onclick = () => slotsMenu(showMenu); if ($('mStats')) $('mStats').onclick = statsMenu; if ($('mTut')) $('mTut').onclick = startTutorial;
   if ($('mUltra')) $('mUltra').onclick = toggleUltraMovil;
   if ($('mGfx')) $('mGfx').onclick = () => { try { const md = gfxMode(); localStorage.removeItem('tow_nohd'); localStorage.setItem('tow_gfx', md === 'Alta' ? 'normal' : 'alta'); } catch { /* */ } location.reload(); };
+  $('mGal').onclick = () => openGallery();
   if ($('mMat')) $('mMat').onclick = () => { const ks = Object.keys(MAT_NAMES), k = ks[(ks.indexOf(glMat()) + 1) % ks.length]; glSetMat(k); $('mMat').textContent = 'Tapete: ' + MAT_NAMES[k]; };
   if ($('mPre')) $('mPre').onclick = async () => {
     const b = $('mPre'), packs = [...new Set([setup.side, setup.opp].flatMap((s) => armyFor(s).map((e) => XMODELS[e.type])).filter(Boolean))];
@@ -2832,7 +2834,7 @@ function handleTap(w) {
 
 // ---------- herramientas ----------
 function bindTools() {
-  for (const [id, ic] of [['zIn', 'plus'], ['zOut', 'minus'], ['zFit', 'fit'], ['zRot', 'rot'], ['zRival', 'eye'], ['btnMenu', 'menu']]) $(id).innerHTML = IC[ic];
+  for (const [id, ic] of [['zIn', 'plus'], ['zOut', 'minus'], ['zFit', 'fit'], ['zRot', 'rot'], ['zBase', 'base'], ['zRival', 'eye'], ['btnMenu', 'menu']]) $(id).innerHTML = IC[ic];
   $('zIn').onclick = () => { zoomAt(view.w / 2, view.h / 2, 1.3); dirty = true; };
   $('zOut').onclick = () => { zoomAt(view.w / 2, view.h / 2, 1 / 1.3); dirty = true; };
   $('zUndo').onclick = undoLast;
@@ -2859,6 +2861,9 @@ function bindTools() {
   };
   set3();
   const sb = $('zSnd'); sb.innerHTML = sndEnabled() ? IC.snd : IC.mute; sb.onclick = () => { sb.innerHTML = sndToggle() ? IC.snd : IC.mute; sndPlay('turn'); };
+  { const BMS = ['corners', 'outline', 'full', 'off'], BMN = { corners: 'Esquinas', outline: 'Contorno', full: 'Completa', off: 'Sin marca' }; let bm = 'corners'; try { const v = localStorage.getItem('tow_basemode'); if (BMS.includes(v)) bm = v; } catch { /* */ }
+    window.__BASEMODE = bm; $('zBase').title = 'Marca de las peanas: ' + BMN[bm];
+    $('zBase').onclick = () => { bm = BMS[(BMS.indexOf(bm) + 1) % BMS.length]; window.__BASEMODE = bm; try { localStorage.setItem('tow_basemode', bm); } catch { /* */ } $('zBase').title = 'Marca de las peanas: ' + BMN[bm]; if (typeof toast === 'function') toast(BMN[bm]); dirty = true; }; }
   $('zRival').onclick = () => { UI.showRival = !UI.showRival; $('zRival').classList.toggle('on', UI.showRival); dirty = true; };
   $('btnMenu').onclick = () => (G && !G.demo && !G.tutorial ? gameMenu() : showMenu()); // v843s: en la batalla, el menú de la partida
   // Panel inferior (móvil en vertical): se arrastra por el asa entre tres alturas (mínimo, medio y grande); un toque alterna mínimo/medio
@@ -3119,6 +3124,47 @@ function safeArea() {
   root.style.setProperty('--sat', framed || r.top > 8 ? '0px' : 'env(safe-area-inset-top, 0px)');
   root.style.setProperty('--sab', framed || vh - r.bottom > 8 ? '0px' : 'env(safe-area-inset-bottom, 0px)');
 }
+function makeDemo() {
+  const s = createGame({ seed: 5, armies: [PRESETS.empire[1000], PRESETS.orcs[1000]], factions: ['empire', 'orcs'], limit: 1000 }); syncTable(s);
+  G = { s, mode: 'ai', level: 'medium', limit: 1000, seed: 5, factions: ['empire', 'orcs'], armies: [], myOwner: 0, actions: [], synced: 0, log: [], cur: [], deployPlayer: 0, aiBusy: false, curtain: true, waiting: false, record: [], recordH: [], demo: true };
+  orient(); renderAll(); G.curtain = false;
+}
+// ---- Galería de miniaturas (v928): cada unidad sola sobre la mesa, con el mismo motor 3D del juego; sirve para comprobar si su modelo es real, prestado o procedural ----
+let GAL = { fac: null, list: [], i: 0 };
+const galState = (t) => (FIG_PROC.has(t) || FIG_GENERIC.has(t) ? ['⚠', 'Modelo procedural (sin malla propia)'] : FIG_ALIAS[t] ? ['≈', 'Usa la miniatura de ' + (UNITS[FIG_ALIAS[t]]?.name || FIG_ALIAS[t])] : FIG_BORROW.has(t) ? ['≈', 'Toma figuras prestadas de otra unidad'] : ['✓', 'Modelo propio']);
+function galList(fac) { return Object.values(UNITS).filter((u) => u.faction === fac && u.name).sort((a, b) => a.name.localeCompare(b.name, 'es')); }
+function openGallery() {
+  if (!GAL.fac) GAL.fac = setup.side;
+  const facs = Object.keys(FACTIONS).filter((k) => galList(k).length);
+  if (!facs.includes(GAL.fac)) GAL.fac = facs[0];
+  const L = galList(GAL.fac), cnt = L.reduce((a, u) => { a[galState(u.id)[0]]++; return a; }, { '✓': 0, '≈': 0, '⚠': 0 });
+  openModal(`<div class="card home"><header class="hero"><div class="emblem">${IC.fit}</div><div><h1>Galería de miniaturas</h1><p class="lead">Toca una unidad para verla en 3D · ✓ propio ${cnt['✓']} · ≈ prestado ${cnt['≈']} · ⚠ procedural ${cnt['⚠']}</p></div><button class="hclose" id="gClose" aria-label="Cerrar">✕</button></header>
+    <div class="hbody"><div class="seg" id="gFac" style="flex-wrap:wrap">${facs.map((k) => `<button data-k="${k}" class="${GAL.fac === k ? 'on' : ''}" style="border-bottom:3px solid ${FACTIONS[k].color}">${esc(FNAME[k] || FACTIONS[k].name)}</button>`).join('')}</div>
+    <div class="tpal" id="gList" style="margin-top:10px">${L.map((u, i) => { const st = galState(u.id); return `<button data-i="${i}" title="${esc(st[1])}"><i style="background:${st[0] === '✓' ? '#3d8b3d' : st[0] === '≈' ? '#c9a227' : '#b5452f'}"></i>${st[0]} ${esc(u.name)}</button>`; }).join('')}</div></div></div>`);
+  $('gClose').onclick = () => showMenu();
+  $('gFac').querySelectorAll('button').forEach((b) => (b.onclick = () => { GAL.fac = b.dataset.k; openGallery(); }));
+  $('gList').querySelectorAll('button').forEach((b) => (b.onclick = () => { GAL.list = L; closeModal(); galShow(+b.dataset.i); }));
+}
+function galBar() {
+  let bar = document.getElementById('galBar');
+  if (!bar) { bar = document.createElement('div'); bar.id = 'galBar'; bar.style.cssText = 'position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:flex;gap:8px;align-items:center;background:rgba(20,22,16,.92);border:1px solid #cfa94a;border-radius:14px;padding:8px 10px;max-width:96vw;color:#f3ead0;font:600 14px system-ui,sans-serif'; document.body.appendChild(bar); }
+  return bar;
+}
+function galShow(i) {
+  const L = GAL.list; if (!L.length) return; GAL.i = (i + L.length) % L.length;
+  const u = L[GAL.i], n = u.cat === 'char' ? 1 : Math.max(1, Math.min(u.min || 1, 10));
+  let s; try { s = createGame({ seed: 5, armies: [[{ type: u.id, models: n }], [{ type: u.faction === 'orcs' ? 'empire_general' : 'orc_boyz', models: u.faction === 'orcs' ? 1 : 5 }]], factions: [u.faction, u.faction === 'orcs' ? 'empire' : 'orcs'], limit: 4000 }); } catch (e) { toast('No se puede mostrar «' + u.name + '»: ' + (e.message || e)); return; }
+  s.units = s.units.filter((x) => x.owner === 0); const m = s.units[0]; if (!m) { toast('Sin unidad para mostrar'); return; }
+  m.x = 36; m.y = 24; m.face = Math.PI / 2; s.terrain = []; s.obj = []; s.objs = []; s.scenery = []; s.extra = []; s.feat = null; syncTable(s);
+  G = { s, mode: 'ai', level: 'medium', limit: 4000, seed: 5, factions: [u.faction, u.faction === 'orcs' ? 'empire' : 'orcs'], armies: [], myOwner: 0, actions: [], synced: 0, log: [], cur: [], deployPlayer: 0, aiBusy: false, curtain: true, waiting: false, record: [], recordH: [], demo: true, gallery: true };
+  orient(); const span = Math.max(4, (m.baseW || 40) * (u.files || 1) / 25.4 + 2, (m.baseD || 40) * Math.ceil(n / (u.files || 1)) / 25.4 + 2);
+  view.scale = Math.min(view.w, view.h) / span * 1.15; view.px = 0; view.py = 0; UI.userZoom = true;
+  renderAll(); G.curtain = false; dirty = true;
+  const st = galState(u.id), bar = galBar();
+  bar.innerHTML = `<button class="btn small" id="gPrev">◀</button><div style="min-width:0;text-align:center"><div>${esc(u.name)} <span style="opacity:.6">(${GAL.i + 1}/${L.length})</span></div><div style="font-weight:400;font-size:12px;opacity:.85">${st[0]} ${esc(st[1])}</div></div><button class="btn small" id="gNext">▶</button><button class="btn small" id="gList2">Lista</button><button class="btn small" id="gExit">Salir</button>`;
+  $('gPrev').onclick = () => galShow(GAL.i - 1); $('gNext').onclick = () => galShow(GAL.i + 1);
+  $('gList2').onclick = () => { bar.remove(); openGallery(); }; $('gExit').onclick = () => { bar.remove(); UI.userZoom = false; makeDemo(); showMenu(); };
+}
 async function init() {
   buildTitle(); titleProg(0.1, 'Preparando la mesa…');
   safeArea();
@@ -3138,9 +3184,7 @@ async function init() {
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
   titleProg(0.75, 'Levantando el campo de batalla…');
   // partida demo vacía detrás del menú
-  const s = createGame({ seed: 5, armies: [PRESETS.empire[1000], PRESETS.orcs[1000]], factions: ['empire', 'orcs'], limit: 1000 }); syncTable(s);
-  G = { s, mode: 'ai', level: 'medium', limit: 1000, seed: 5, factions: ['empire', 'orcs'], armies: [], myOwner: 0, actions: [], synced: 0, log: [], cur: [], deployPlayer: 0, aiBusy: false, curtain: true, waiting: false, record: [], recordH: [], demo: true };
-  orient(); renderAll(); G.curtain = false;
+  makeDemo();
   loop();
   titleProg(1, 'Listo'); await sleep(450); titleReady();
   window.__TOW = { get G() { return G; }, startSkEdit, skCheckUI, skSetModel, undoLast, undoWhy, dispatchDeploy, newGame, UI, AI, dispatch, setup, handleEvents, onGameOver, selectUnit, showSpellHand, spellGenFlow, pickAck, w2s, s2w, view, unitAt };
