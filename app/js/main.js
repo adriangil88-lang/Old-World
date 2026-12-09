@@ -1679,7 +1679,7 @@ function showHow() {
   <p><b>Mover.</b> Elige la unidad, pulsa Mover o Marchar y toca o arrastra el destino. El fantasma verde indica un movimiento válido. Marchar dobla el movimiento pero no se puede si hay enemigos a 8".</p>
   <p><b>Cargar.</b> Elige una unidad y un objetivo resaltado en rojo. La carga tiene éxito si la distancia es menor que M + el mayor de 2D6; cargar da Iniciativa extra. Atacar de flanco (+1) o de retaguardia (+2) da bonificación de resolución.</p>
   <p><b>Sombreado del rival.</b> Tras el turno del rival verás en ámbar de dónde partió cada unidad, flechas de movimiento y cargas, líneas de disparo y hechizos, y aros en las unidades afectadas. El ojo 👁 lo oculta; el Registro lo detalla.</p>
-  <p><b>Vista 3D.</b> El juego se ve siempre en 3D (estilo mesa de juego). Arrastra el fondo para mover el mapa, usa ⤡ para inclinar la cámara (pulsa de nuevo para soltarlo), ⟳ para girar la mesa y ⤢ para alternar mesa entera / acercarse a tu lado; 🔊 activa o silencia los efectos de sonido.</p>
+  <p><b>Vista 3D.</b> El juego se ve siempre en 3D (estilo mesa de juego). Arrastra el fondo para mover el mapa, inclina la cámara arrastrando dos dedos hacia arriba o abajo, o con ⤡ (pulsa de nuevo para soltarlo) y un dedo, ⟳ para girar la mesa y ⤢ para alternar mesa entera / acercarse a tu lado; 🔊 activa o silencia los efectos de sonido.</p>
   <p><b>Reglas.</b> Perfiles, puntos y reglas del reglamento oficial de Warhammer: The Old World. Los personajes sin magia empiezan unidos a una unidad (★) y pueden separarse o unirse en el despliegue y el movimiento. Se simplifican las opciones de equipo y el despliegue alterno.</p>
   <p><b>Escenarios y terreno.</b> En el menú eliges uno de ocho escenarios de los libros (zonas, objetivo central o torre), el terreno (clásico, aleatorio según reglas o personalizado con el editor) y un objetivo secundario (puntos estratégicos o dominio de cuartos). Bosques y pantanos son terreno difícil; las colinas bloquean la visión; las ruinas bloquean el paso.</p>
   <p><b>Desafíos.</b> Al empezar cada combate, un personaje o campeón puede desafiar a uno enemigo: ambos luchan solo entre sí, el exceso de heridas suma hasta +5 a la resolución, y quien rechaza retira a un personaje a la retaguardia (no lucha ni presta su Liderazgo). En el panel de la unidad eliges si sus desafíos son automáticos, siempre o nunca.</p>
@@ -2737,7 +2737,7 @@ cv.addEventListener('pointermove', (e) => {
   if (Math.hypot(p.x - rec.x0, p.y - rec.y0) > 6) rec.moved = true;
   if (pts.size === 2 && pinch) {
     const [a, b] = [...pts.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y), cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
-    UI.userZoom = true; zoomAt(cx, cy, d / pinch.d); view.px += cx - pinch.cx; view.py += cy - pinch.cy;
+    UI.userZoom = true; zoomAt(cx, cy, d / pinch.d); view.px += cx - pinch.cx; { const dyc = cy - pinch.cy; if (Math.abs(dyc) > Math.abs(cx - pinch.cx) * 1.4 && Math.abs(d - pinch.d) < 6) view.pitch = Math.max(0.32, Math.min(1.35, view.pitch - dyc * 0.005)); else view.py += dyc; } // v918: dos dedos hacia arriba/abajo inclinan la cámara (sin pulsar ⤡)
     const an = Math.atan2(b.y - a.y, b.x - a.x); { let da = an - pinch.a; if (da > Math.PI) da -= 2 * Math.PI; if (da < -Math.PI) da += 2 * Math.PI; view.yaw += da; }
     pinch = { d, cx, cy, a: an }; dirty = true; return;
   }
