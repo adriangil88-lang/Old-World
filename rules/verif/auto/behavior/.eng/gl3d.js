@@ -975,7 +975,7 @@ const HI = (() => { try { const g = localStorage.getItem('tow_gfx'); if (g === '
 const DESKTOP = (() => { try { return !/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) && !(/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1); } catch { return false; } })();
 const TABLET = (() => { try { return !DESKTOP && Math.min(screen.width, screen.height) >= 700; } catch { return false; } })(); // v843w: iPad y tabletas Android
 const FORCEULTRA = (() => { try { return localStorage.getItem('tow_ultra') === '1'; } catch { return false; } })(); // v914: interruptor «Ultra móvil» (menú Gráficos): mallas completas y texturas de 2048 px también en el móvil, bajo responsabilidad del jugador (memoria de vídeo)
-const TAB4K = (() => { try { return localStorage.getItem('tow_4k') === '1'; } catch { return false; } })(); // v915: interruptor «Texturas 4K» (tabletas): las 8 primeras texturas de unidad a 4096 px (calidad de los originales)
+const TAB4K = (() => { try { const v = localStorage.getItem('tow_4k'); return v === '1' ? 8 : v === '2' ? 16 : v === '3' ? 999 : 0; } catch { return 0; } })(); // v915: interruptor «Texturas 4K» (tabletas): las 8 primeras texturas de unidad a 4096 px (calidad de los originales)
 const ULTRA = HI && (DESKTOP || TABLET || FORCEULTRA); let xuBig = 0; // v843w: las tabletas también usan las mallas completas y las texturas de máxima calidad (xu_*), a 2048 px por memoria de vídeo
 export const gfxUltra = () => ULTRA;
 export const gfxCanTab4k = () => HI && TABLET;
@@ -997,7 +997,7 @@ function hdRequest(gl, p, id = '') {
   if (gl3.noHD || !view3HD()) return;
   const mat = p.hdp === MAT4K; if (mat) p.isMat = true; if (mat && !HI) p.hdp = MATLO;
   // tapete (compartido con colinas y bosques): 4096; escenografía: 2048; miniaturas: 1024 en móvil
-  const xm = /^m:x_/.test(id) && HI; p.hdCap = mat && HI ? 4096 : /^m:[ts]_/.test(id) && (HI || !MOBILE) ? 2048 : xm ? (ULTRA && /\/xu_/.test(p.hdp || '') ? ((DESKTOP ? xuBig++ < 20 : TAB4K && xuBig++ < 8) ? 4096 : 2048) : 1536) : MOBILE ? 1024 : 2048; // Ultra: las 20 primeras texturas de unidad a 4096 px, el resto a 2048 (memoria de vídeo)
+  const xm = /^m:x_/.test(id) && HI; p.hdCap = mat && HI ? 4096 : /^m:[ts]_/.test(id) && (HI || !MOBILE) ? 2048 : xm ? (ULTRA && /\/xu_/.test(p.hdp || '') ? ((DESKTOP ? xuBig++ < 20 : TAB4K && xuBig++ < TAB4K) ? 4096 : 2048) : 1536) : MOBILE ? 1024 : 2048; // Ultra: las 20 primeras texturas de unidad a 4096 px, el resto a 2048 (memoria de vídeo)
   if (xm && MOBILE) { if (xtCount >= 24) return; xtCount++; }
   const hit = hdTex.get(p.hdp); if (hit) { const old = p.tex; p.tex = hit; if (old && old !== hit) gl.deleteTexture(old); gl3.dirty = true; return; }
   if (hdCount >= (MOBILE ? (HI ? 72 : 48) : 400)) return;

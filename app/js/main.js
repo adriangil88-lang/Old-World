@@ -5,10 +5,10 @@ import { savedListNotes, TROOP, mixMinOf, champBudgetSpec, champEligible, champI
 import { RULE_SRC } from './rulesrc.js';
 import { unitTag, assignVariantNames, has, moveLimits, phaseWhy, unitScore, chargePreview, chargeOdds, chargeWhy } from './rules.js';
 import { unitChip, unitChipURL, labelName } from './render.js';
-const toggleTab4k = () => { // v915: texturas de 4096 px en la tableta (las 8 primeras de unidad); usa mucha memoria de vídeo
-  const on = gfxTab4k();
-  if (!on && !confirm('Texturas 4K carga las 8 primeras texturas de unidad a 4096 px (calidad de los originales). Usa mucha memoria gráfica: si la vista 3D se queda en negro, vuelve a este menú y desactívalo. ¿Activarlo?')) return;
-  try { if (on) localStorage.removeItem('tow_4k'); else localStorage.setItem('tow_4k', '1'); } catch { /* */ }
+const toggleTab4k = () => { // v917: texturas de 4096 px en la tableta por niveles: no → 8 → 16 → todas; usa mucha memoria de vídeo (64 MB por textura)
+  const cur = gfxTab4k(); const nxt = cur === 0 ? 8 : cur === 8 ? 16 : cur === 16 ? 999 : 0;
+  if (nxt && !confirm(`Texturas 4K: las ${nxt === 999 ? 'unidades' : nxt + ' primeras texturas de unidad'} a 4096 px (calidad de los originales). Usa mucha memoria gráfica (unos 64 MB por textura): si la vista 3D se queda en negro o la app se cierra, vuelve a este menú y baja el nivel. ¿Activarlo?`)) return;
+  try { if (!nxt) localStorage.removeItem('tow_4k'); else localStorage.setItem('tow_4k', nxt === 8 ? '1' : nxt === 16 ? '2' : '3'); } catch { /* */ }
   location.reload();
 };
 const toggleUltraMovil = () => { // v914: Ultra en el móvil (mallas completas + texturas 2048 px): puede agotar la memoria de vídeo de iOS; si el navegador pierde el contexto 3D vuelve solo a Normal
@@ -2956,7 +2956,7 @@ function gameMenu() {
   <div class="hbody"><button class="btn primary" id="gmSlots">💾 Guardar y cargar partidas</button>
   <button class="btn" id="gmReplay" ${nh ? '' : 'disabled'}>🎞 Repetición del turno del rival${nh ? '' : ' (aún no hay turnos de la IA)'}</button>
   <button class="btn" id="gmUndo"${undoWhy() ? ' disabled' : ''} title="${esc(undoWhy() || 'Deshace la última acción que no haya dado información ni consumido azar')}">↶ Deshacer${undoWhy() ? ' — ' + esc(undoWhy().replace(/^No se puede deshacer:? ?/, 'no disponible: ').replace(/^No hay nada/, 'no hay nada')) : ' la última acción'}</button>
-  <div class="lbl">Ajustes</div><div class="mrow"><button class="btn" id="gmSnd">${sndEnabled() ? '🔊 Sonido: sí' : '🔇 Sonido: no'}</button><button class="btn" id="gmGfx" title="Recarga la partida guardada con otros gráficos">Gráficos: ${esc(gfxMode())}</button>${gfxCanTab4k() ? `<button class="btn" id="gmTab4k" title="Texturas de 4096 px en la tableta">Texturas 4K: ${gfxTab4k() ? 'sí' : 'no'}</button>` : ''}${gfxCanForceUltra() ? `<button class="btn" id="gmUltra" title="Recarga la partida guardada con Ultra móvil">Ultra móvil: ${gfxForcedUltra() ? 'sí' : 'no'}</button>` : ''}<button class="btn" id="gmMat">Tapete: ${esc(MAT_NAMES[glMat()])}</button><button class="btn" id="gmHow">Cómo se juega</button><button class="btn" id="gmStats">Estadísticas</button></div>
+  <div class="lbl">Ajustes</div><div class="mrow"><button class="btn" id="gmSnd">${sndEnabled() ? '🔊 Sonido: sí' : '🔇 Sonido: no'}</button><button class="btn" id="gmGfx" title="Recarga la partida guardada con otros gráficos">Gráficos: ${esc(gfxMode())}</button>${gfxCanTab4k() ? `<button class="btn" id="gmTab4k" title="Texturas de 4096 px en la tableta">Texturas 4K: ${gfxTab4k() === 0 ? 'no' : gfxTab4k() === 999 ? 'todas' : gfxTab4k()}</button>` : ''}${gfxCanForceUltra() ? `<button class="btn" id="gmUltra" title="Recarga la partida guardada con Ultra móvil">Ultra móvil: ${gfxForcedUltra() ? 'sí' : 'no'}</button>` : ''}<button class="btn" id="gmMat">Tapete: ${esc(MAT_NAMES[glMat()])}</button><button class="btn" id="gmHow">Cómo se juega</button><button class="btn" id="gmStats">Estadísticas</button></div>
   ${!over && G.s.phase !== 'deploy' ? '<button class="btn danger" id="gmConcede" title="Core p.286: si te rindes, la victoria es de tu rival">Rendirse (la victoria es del rival)</button>' : ''}
   <div class="lbl">Salir</div><button class="btn" id="gmHome">⌂ Volver al menú principal</button></div>
   <footer class="mfoot"><button class="btn primary cta" id="gmBack">Volver a la partida</button></footer></div>`);
