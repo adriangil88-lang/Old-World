@@ -1576,7 +1576,7 @@ export let SEC_GROUPS = [['loc', 'loc2', 'loc4', 'riches'], ['feat', 'featm', 'f
 let FEAT_FAM = SEC_GROUPS[1], LOC_FAM = SEC_GROUPS[0];
 export let secList = (sec) => (Array.isArray(sec) ? sec : String(sec || 'none').split('+')).map((x) => String(x).trim()).filter((x) => x && x !== 'none');
 export let hasSec = (s, k) => (s.secs || secList(s.sec)).includes(k);
-export function createGame({ seed = 1, armies, factions = ['empire', 'orcs'], limit = 1000, scn = 'glory', tmode = 'classic', terrain = null, sec = 'none', secret = null, gend = null, lists = null, tsize = 'std', hap = 'none', raid = false, herdRepl = false, bagc = 0, rev = 0, zsw = 0, game = null, alt = false, tdd = 'diff', boon = null, fastW = false, prim = 'auto', doubles = false, comp = 'open', ackMap = null, ackAns = null }) {
+export function createGame({ seed = 1, armies, factions = ['empire', 'orcs'], limit = 1000, scn = 'glory', tmode = 'classic', terrain = null, sec = 'none', secret = null, gend = null, lists = null, tsize = 'std', hap = 'none', raid = false, herdRepl = false, bagc = 0, rev = 0, zsw = 0, game = null, alt = false, tdd = 'diff', boon = null, fastW = false, prim = 'auto', doubles = false, comp = 'open', ackMap = null, ackAns = null, czones = null }) {
   if (game && (game === 'bm') !== !!SCENARIOS[scn]?.bm) scn = game === 'bm' ? 'bm_pitched' : 'glory'; // el tipo de partida manda sobre el escenario
   armies = armies.map(normArmy);
   if (SCENARIOS[scn]?.bm && bagc) armies = armies.map((a, o) => (bagc === 3 || bagc === o + 1) ? [...a, { type: 'bm_cart', models: 1 }] : a); // Carros de equipaje (Battle March): 1 = jugador 1, 2 = jugador 2, 3 = ambos
@@ -1605,6 +1605,10 @@ export function createGame({ seed = 1, armies, factions = ['empire', 'orcs'], li
     if (flip) { const W = tb.w, mz = (z) => ({ ...z, x0: W - z.x1, x1: W - z.x0, ...(z.poly ? { poly: z.poly.map((q) => ({ x: W - q.x, y: q.y })) } : {}), ...(z.excl ? { excl: { ...z.excl, x: W - z.excl.x } } : {}) }); SC = { ...SC, z: SC.z.map(mz), f: SC.f.map((a) => normAng(Math.PI - a)) }; s.flipped = true; }
   }
   if ((SC.bm || SC.laststand) && zswOn) { SC = { ...SC, z: [SC.z[1], SC.z[0]], f: [SC.f[1], SC.f[0]] }; s.zswapped = true; } if (SC.laststand) s.atk = atk; // Heroic Last Stand: con zsw=1 el atacante es el jugador 2 y el defensor (el ganador de la 2ª batalla) el jugador 1 // El rival de quien eligió el mapa elige su zona de despliegue
+  if (Array.isArray(czones) && czones.length === 2) { // v926: batalla a medida — zonas de despliegue definidas por el jugador (rectángulos); cada ejército mira hacia la zona rival
+    const cc = (z) => [(z.x0 + z.x1) / 2, (z.y0 + z.y1) / 2], fa = (a, b) => { const [ax, ay] = cc(a), [bx, by] = cc(b), dx = bx - ax, dy = by - ay; return Math.abs(dy) >= Math.abs(dx) ? (dy < 0 ? -Math.PI / 2 : Math.PI / 2) : (dx < 0 ? Math.PI : 0); };
+    SC = { ...SC, native: true, z: czones.map((z) => ({ x0: z.x0, y0: z.y0, x1: z.x1, y1: z.y1 })), f: [fa(czones[0], czones[1]), fa(czones[1], czones[0])] }; s.czones = true;
+  }
   if (SC.bm) armies = armies.map((army) => { // Battle March: cualquier personaje puede ser el General
     if (army.some((e) => e.models && !e.ally && UNITS[e.type]?.general)) return army;
     const ch = army.map((e, i) => ({ e, i })).filter((x) => x.e.models && !x.e.ally && UNITS[x.e.type]?.cat === 'char' && !x.e.std);
