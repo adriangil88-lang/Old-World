@@ -44,6 +44,7 @@ T = {
  'vl_a': ('vc', '2493410605', r'^Vampire Lord$', 0, 4500),
  'vl_b': ('vc', '3352713596', r'^Vampire Lord$', 0, 4500),
  'dw_cart': ('dw', '3690182205', r"Bugman's Cart", 0, 4500),
+ 'he_ishaya': ('he', '3843250251', r'^Ishaya Vess', 0, 4500),
  'bm_harpies': ('bm', '2944179483', r'^Harp$', 0, 3000),
 }
 def urls(o, out):
