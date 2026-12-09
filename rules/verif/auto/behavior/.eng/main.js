@@ -3124,6 +3124,10 @@ function safeArea() {
   root.style.setProperty('--sat', framed || r.top > 8 ? '0px' : 'env(safe-area-inset-top, 0px)');
   root.style.setProperty('--sab', framed || vh - r.bottom > 8 ? '0px' : 'env(safe-area-inset-bottom, 0px)');
 }
+// v931: tras un gesto de dos dedos (girar/inclinar) iPadOS puede dejar la página desplazada o con el viewport antiguo (banda negra abajo): se recoloca y se recalculan los márgenes
+{ const fix = () => { try { if (window.scrollX || window.scrollY) window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; safeArea(); } catch {} };
+  ['gestureend', 'touchend', 'touchcancel', 'orientationchange', 'resize'].forEach((ev) => window.addEventListener(ev, () => setTimeout(fix, 60), { passive: true }));
+  if (window.visualViewport) { window.visualViewport.addEventListener('resize', fix); window.visualViewport.addEventListener('scroll', fix); } }
 function makeDemo() {
   const s = createGame({ seed: 5, armies: [PRESETS.empire[1000], PRESETS.orcs[1000]], factions: ['empire', 'orcs'], limit: 1000 }); syncTable(s);
   G = { s, mode: 'ai', level: 'medium', limit: 1000, seed: 5, factions: ['empire', 'orcs'], armies: [], myOwner: 0, actions: [], synced: 0, log: [], cur: [], deployPlayer: 0, aiBusy: false, curtain: true, waiting: false, record: [], recordH: [], demo: true };

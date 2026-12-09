@@ -379,40 +379,82 @@ function figHarpy(o) { // arpía: cuerpo emplumado, cabeza humana, alas desplega
   mbLimb(m, [0, 0.2 * s, -0.05 * s], [0, 0.05 * s, -0.4 * s], 0.08 * s, 0.03 * s, col, 0, 5);
   return m;
 }
-function figShip(o) { // barco: casco con proa elevada, mástil y vela con los colores del jugador
-  const m = mb(), s = o.s || 1;
-  mbBox(m, 0, 0.15 * s, 0, 0.9 * s, 0.35 * s, 2.0 * s, o.hull || [0.55, 0.42, 0.3], 0);
-  mbBox(m, 0, 0.5 * s, 0, 0.78 * s, 0.05 * s, 1.8 * s, [0.7, 0.58, 0.4], 0);
-  mbLimb(m, [0, 0.3 * s, 1.0 * s], [0, 0.85 * s, 1.55 * s], 0.2 * s, 0.07 * s, o.hull || [0.55, 0.42, 0.3], 0, 6);
-  mbBall(m, 0, 0.95 * s, 1.6 * s, 0.12 * s, o.trim || [0.85, 0.7, 0.3], 0);
-  mbLimb(m, [0, 0.3 * s, -1.0 * s], [0, 0.7 * s, -1.4 * s], 0.15 * s, 0.06 * s, o.hull || [0.55, 0.42, 0.3], 0, 6);
-  mbLimb(m, [0, 0.5 * s, 0.1 * s], [0, 2.4 * s, 0.1 * s], 0.05 * s, 0.035 * s, WOOD, 0, 5);
-  mbSlab(m, 0, 1.55 * s, 0.1 * s, 0.03, 1.4 * s, 1.1 * s, WHITE, 1, 0);
-  for (const sx of [-1, 1]) for (const z of [-0.5, 0, 0.5]) mbBall(m, sx * 0.47 * s, 0.4 * s, z * s, 0.12 * s, [0.8, 0.7, 0.3], 0);
+function figShip(o) { // barco de vela cuadrada (estilo drakkar/galera élfica): casco de tablones afinado a proa y popa, proa curva, mástil, verga, vela, remos y escudos
+  const m = mb(), s = o.s || 1, H = o.hull || [0.55, 0.42, 0.3], D = [H[0] * 0.7, H[1] * 0.7, H[2] * 0.7], T = o.trim || [0.85, 0.7, 0.3];
+  const P = [[-1.15, 0.28, 0.1], [-0.8, 0.2, 0.34], [-0.3, 0.12, 0.45], [0.3, 0.12, 0.45], [0.8, 0.2, 0.34], [1.15, 0.28, 0.1]]; // [z,y,semiancho] de la quilla a cubierta
+  for (let i = 0; i < P.length - 1; i++) { const a0 = P[i], a1 = P[i + 1];
+    for (const sx of [-1, 1]) { mbLimb(m, [sx * a0[2] * s, a0[1] * s + 0.2 * s, a0[0] * s], [sx * a1[2] * s, a1[1] * s + 0.2 * s, a1[0] * s], 0.13 * s, 0.13 * s, i % 2 ? D : H, 0, 6); mbLimb(m, [sx * a0[2] * 0.7 * s, a0[1] * s + 0.02 * s, a0[0] * s], [sx * a1[2] * 0.7 * s, a1[1] * s + 0.02 * s, a1[0] * s], 0.1 * s, 0.1 * s, D, 0, 5); } }
+  mbLimb(m, [0, 0.04 * s, -1.0 * s], [0, 0.04 * s, 1.0 * s], 0.07 * s, 0.07 * s, D, 0, 5); // quilla
+  mbBox(m, 0, 0.36 * s, 0, 0.62 * s, 0.04 * s, 1.9 * s, [0.72, 0.6, 0.42], 0); // cubierta
+  // proa y popa curvas
+  mbLimb(m, [0, 0.38 * s, 1.1 * s], [0, 0.72 * s, 1.42 * s], 0.09 * s, 0.07 * s, H, 0, 6); mbLimb(m, [0, 0.72 * s, 1.42 * s], [0, 1.0 * s, 1.36 * s], 0.07 * s, 0.05 * s, H, 0, 6); mbBall(m, 0, 1.04 * s, 1.34 * s, 0.1 * s, T, 0);
+  mbLimb(m, [0, 0.38 * s, -1.1 * s], [0, 0.65 * s, -1.38 * s], 0.08 * s, 0.06 * s, H, 0, 6); mbLimb(m, [0, 0.65 * s, -1.38 * s], [0, 0.88 * s, -1.3 * s], 0.06 * s, 0.045 * s, H, 0, 6);
+  // mástil, verga, vela, jarcias
+  mbLimb(m, [0, 0.36 * s, 0.1 * s], [0, 2.3 * s, 0.1 * s], 0.05 * s, 0.032 * s, WOOD, 0, 6);
+  mbLimb(m, [-0.75 * s, 1.95 * s, 0.1 * s], [0.75 * s, 1.95 * s, 0.1 * s], 0.03 * s, 0.03 * s, WOOD, 0, 5);
+  mbSlab(m, 0, 1.38 * s, 0.14 * s, 1.4 * s, 1.1 * s, 0.03, WHITE, 1, 0);
+  for (const sx of [-1, 1]) { mbLimb(m, [0, 2.2 * s, 0.1 * s], [sx * 0.42 * s, 0.4 * s, 1.0 * s], 0.012 * s, 0.012 * s, [0.2, 0.15, 0.1], 0, 3); mbLimb(m, [0, 2.2 * s, 0.1 * s], [sx * 0.42 * s, 0.4 * s, -0.8 * s], 0.012 * s, 0.012 * s, [0.2, 0.15, 0.1], 0, 3); }
+  mbLimb(m, [0, 2.3 * s, 0.1 * s], [0, 1.05 * s, 1.34 * s], 0.01 * s, 0.01 * s, [0.2, 0.15, 0.1], 0, 3);
+  // escudos en la borda y remos
+  for (const sx of [-1, 1]) for (let z = -0.75; z <= 0.8; z += 0.3) { const e = P.reduce((q, r) => Math.abs(r[0] - z) < Math.abs(q[0] - z) ? r : q); mbBall(m, sx * (e[2] + 0.02) * s, 0.5 * s, z * s, 0.075 * s, (Math.round(z * 10) % 2) ? T : [0.75, 0.12, 0.1], 0); mbLimb(m, [sx * e[2] * s, 0.42 * s, z * s], [sx * (e[2] + 0.5) * s, 0.12 * s, (z - 0.12) * s], 0.015 * s, 0.015 * s, WOOD, 0, 3); }
   return m;
 }
-function figSerpent(o) { // serpiente marina (Merwyrm): cuerpo ondulante de esferas, cresta y cabeza con aletas
-  const m = mb(), s = o.s || 1, col = o.col || [0.2, 0.5, 0.5];
-  for (let i = 0; i < 9; i++) { const t = i / 8, z = (-1.2 + t * 2.0) * s, x = Math.sin(t * 6.3) * 0.3 * s, y = (0.45 + Math.sin(t * 5 + 1) * 0.12) * s, r = (0.34 - t * 0.14) * s; mbBall(m, x, y, z, r, i % 2 ? col : [col[0] * 0.8, col[1] * 0.85, col[2] * 0.9], 0); if (i % 2 === 0) mbCone(m, x, y + r * 0.8, z, r * 0.35, r * 1.1, [0.85, 0.35, 0.3], 0, 5); }
-  const hx = Math.sin(6.3) * 0.3 * s;
-  mbBall(m, hx, 0.5 * s, 0.9 * s, 0.22 * s, col, 0); mbBox(m, hx, 0.38 * s, 1.1 * s, 0.22 * s, 0.1 * s, 0.3 * s, col, 0);
-  for (const sx of [-1, 1]) { mbBall(m, hx + sx * 0.14 * s, 0.6 * s, 1.0 * s, 0.045 * s, [1, 0.9, 0.3], 0); mbSlab(m, hx + sx * 0.28 * s, 0.55 * s, 0.82 * s, 0.03, 0.3 * s, 0.3 * s, [0.85, 0.35, 0.3], 0, sx * 0.5); }
-  mbLimb(m, [Math.sin(0) * 0.3 * s, 0.45 * s, -1.2 * s], [0, 0.6 * s, -1.6 * s], 0.12 * s, 0.02, col, 0, 5);
+function figSerpent(o) { // serpiente/sierpe: cuerpo continuo ondulante que se afina hacia la cola, vientre claro, cabeza con mandíbula, cresta y lengua
+  const m = mb(), s = o.s || 1, col = o.col || [0.2, 0.5, 0.5], bel = o.belly || [Math.min(1, col[0] + 0.3), Math.min(1, col[1] + 0.25), Math.min(1, col[2] + 0.2)], N = 22;
+  const pt = t => [Math.sin(t * 7.2) * 0.34 * (1 - t * 0.35) * s, (0.2 + (1 - Math.abs(t - 0.45) * 1.1) * 0.12 + Math.max(0, t - 0.8) * 0.5) * s * (t > 0.85 ? 1 : 1), (-1.25 + t * 2.15) * s];
+  for (let i = 0; i < N; i++) { const t0 = i / N, t1 = (i + 1) / N, a = pt(t0), b = pt(t1), r0 = (0.2 - t0 * 0.17 + (t0 > 0.8 ? 0.05 : 0)) * s, r1 = (0.2 - t1 * 0.17 + (t1 > 0.8 ? 0.05 : 0)) * s;
+    mbLimb(m, a, b, Math.max(0.03 * s, r0), Math.max(0.03 * s, r1), i % 4 < 2 ? col : [col[0] * 0.78, col[1] * 0.8, col[2] * 0.85], 0, 8); mbLimb(m, [a[0], a[1] - r0 * 0.6, a[2]], [b[0], b[1] - r1 * 0.6, b[2]], r0 * 0.75, r1 * 0.75, bel, 0, 6);
+    if (i % 2 === 0 && i > 2 && i < N - 4) mbCone(m, a[0], a[1] + r0 * 0.85, a[2], r0 * 0.3, r0 * 0.9, [0.85, 0.35, 0.3], 0, 4); }
+  const h = pt(1), hx = h[0];
+  mbLimb(m, [hx, h[1] + 0.02 * s, h[2]], [hx, h[1] + 0.3 * s, h[2] + 0.06 * s], 0.13 * s, 0.1 * s, col, 0, 7); // cuello erguido
+  const hy = h[1] + 0.32 * s, hz = h[2] + 0.08 * s;
+  mbBall(m, hx, hy, hz, 0.13 * s, col, 0); mbLimb(m, [hx, hy - 0.01 * s, hz], [hx, hy - 0.04 * s, hz + 0.26 * s], 0.1 * s, 0.07 * s, col, 0, 7); mbLimb(m, [hx, hy - 0.08 * s, hz], [hx, hy - 0.09 * s, hz + 0.24 * s], 0.07 * s, 0.05 * s, bel, 0, 6);
+  mbLimb(m, [hx, hy - 0.08 * s, hz + 0.24 * s], [hx, hy - 0.1 * s, hz + 0.42 * s], 0.008 * s, 0.004 * s, [0.8, 0.1, 0.15], 0, 3); // lengua
+  for (const sx of [-1, 1]) { mbBall(m, hx + sx * 0.085 * s, hy + 0.06 * s, hz + 0.08 * s, 0.032 * s, [1, 0.9, 0.3], 0); mbCone(m, hx + sx * 0.03 * s, hy - 0.1 * s, hz + 0.2 * s, 0.01 * s, 0.05 * s, [0.97, 0.95, 0.88], 0, 4); mbSlab(m, hx + sx * 0.15 * s, hy + 0.0, hz - 0.02 * s, 0.03, 0.2 * s, 0.22 * s, [0.85, 0.35, 0.3], 0, sx * 0.5); }
+  mbCone(m, hx, hy + 0.1 * s, hz - 0.04 * s, 0.05 * s, 0.2 * s, [0.85, 0.35, 0.3], 0, 4);
   return m;
 }
-function figPackBeast(o) { // manadas de bestias silvanas: cuadrúpedo sin jinete, proporciones de cada especie
-  const m = mb(), s = o.s || 1, col = o.col, L = o.len || 1.0, H = o.h || 0.4;
-  mbBox(m, 0, (H * 0.6) * s, 0, o.w * s, H * s, L * s, col, 0);
-  mbBox(m, 0, (H * 0.65) * s, (L * 0.55) * s, o.w * 0.85 * s, H * 0.85 * s, 0.3 * s, col, 0);
-  mbBox(m, 0, (H * 0.55) * s, (L * 0.55 + 0.28) * s, o.w * 0.5 * s, H * 0.5 * s, 0.26 * s, o.snout || col, 0);
-  mbBall(m, 0, (H * 0.65) * s, (L * 0.55 + 0.42) * s, 0.045 * s, [0.08, 0.06, 0.06], 0);
-  for (const sx of [-1, 1]) mbCone(m, sx * o.w * 0.3 * s, (H * 1.2) * s, (L * 0.5) * s, 0.06 * s, o.ear * s, col, 0, 4);
-  if (o.tusks) for (const sx of [-1, 1]) mbLimb(m, [sx * 0.1 * s, (H * 0.5) * s, (L * 0.55 + 0.38) * s], [sx * 0.16 * s, (H * 0.95) * s, (L * 0.55 + 0.5) * s], 0.035 * s, 0.01, [0.95, 0.93, 0.85], 0, 4);
-  if (o.hump) mbBall(m, 0, (H * 1.25) * s, (L * 0.2) * s, o.w * 0.55 * s, col, 0);
-  if (o.stripes) for (let i = 0; i < 4; i++) mbBox(m, 0, (H * 1.02) * s, (-0.35 + i * 0.22) * L * s, o.w * 1.04 * s, 0.03 * s, 0.07 * s, o.stripes, 0);
-  const lw = o.leg || 0.07;
-  for (const [x, z] of [[0.5, 0.38], [-0.5, 0.38], [0.5, -0.36], [-0.5, -0.36]]) mbLimb(m, [x * o.w * s, H * 0.55 * s, z * L * s], [x * o.w * s, 0.0, z * L * s], lw * s, lw * 0.7 * s, col, 0, 5);
-  mbLimb(m, [0, H * 0.9 * s, -L * 0.5 * s], o.tailUp ? [0, H * 1.8 * s, -L * 0.8 * s] : [0, H * 0.7 * s, -L * 0.75 * s], 0.05 * s, 0.02 * s, col, 0, 4);
+function figPackBeast(o) { // cuadrúpedos silvanos/salvajes: pecho y grupa de volumen, cuello, cabeza con hocico, orejas, patas de dos tramos con zarpas y cola
+  const m = mb(), s = o.s || 1, col = o.col, k = o.kind || 'wolf', sn = o.snout || col, dk = [0.07, 0.05, 0.05];
+  const L = o.len || 1.0, H = o.h || 0.5, W = o.w || 0.35, bel = o.belly || col;
+  const yb = H * 0.95 * s, zc = L * 0.28 * s, zr = -L * 0.3 * s; // alturas/posiciones de pecho y grupa
+  const rc = W * (k === 'bear' ? 0.62 : k === 'boar' ? 0.58 : 0.5) * s, rr = W * (k === 'cat' ? 0.42 : 0.5) * s * (k === 'bear' ? 1.15 : 1);
+  mbBall(m, 0, yb + rc * 0.1, zc, rc, col, 0); mbBall(m, 0, yb, zr, rr, col, 0);
+  mbLimb(m, [0, yb + (k === 'boar' ? 0.04 : 0) * s, zc], [0, yb, zr], rc * 0.92, rr * 0.92, col, 0, 8); // lomo
+  mbLimb(m, [0, yb - rc * 0.55, zc], [0, yb - rr * 0.5, zr], rc * 0.6, rr * 0.5, bel, 0, 6); // vientre
+  if (o.hump) mbBall(m, 0, yb + rc * 0.75, zc - 0.05 * s, rc * 0.85, col, 0);
+  // cuello y cabeza
+  const nk = k === 'bear' ? 0.1 : k === 'boar' ? 0.02 : 0.12, hx = [0, yb + rc * 0.5 + nk * s, zc + (k === 'boar' ? 0.38 : 0.34) * s];
+  mbLimb(m, [0, yb + rc * 0.2, zc + 0.05 * s], hx, rc * 0.78, rc * 0.62, col, 0, 7);
+  const hr = (k === 'bear' ? 0.19 : k === 'boar' ? 0.17 : k === 'cat' ? 0.14 : 0.14) * s;
+  mbBall(m, hx[0], hx[1], hx[2], hr, col, 0);
+  const sl = (k === 'bear' ? 0.2 : k === 'boar' ? 0.3 : k === 'cat' ? 0.1 : 0.26) * s;
+  const dy = (k === 'boar' ? -0.06 : -0.045) * s, tip = [0, hx[1] + dy, hx[2] + sl + hr * 0.5];
+  mbLimb(m, [0, hx[1] - 0.01 * s, hx[2] + hr * 0.3], tip, hr * (k === 'cat' ? 0.78 : 0.62), hr * (k === 'boar' ? 0.5 : 0.36), sn, 0, 7);
+  mbBall(m, 0, tip[1] + 0.012 * s, tip[2] + 0.01 * s, hr * (k === 'boar' ? 0.38 : 0.26), dk, 0);
+  for (const sx of [-1, 1]) {
+    mbBall(m, sx * hr * 0.62, hx[1] + hr * 0.42, hx[2] + hr * 0.55, hr * 0.2, [0.95, 0.8, 0.2], 0);
+    if (k === 'boar') mbCone(m, sx * hr * 0.9, hx[1] + hr * 0.7, hx[2] - hr * 0.15, 0.055 * s, o.ear * 1.3 * s, col, 0, 4); // orejas anchas caídas
+    else mbCone(m, sx * hr * (k === 'bear' ? 0.85 : 0.6), hx[1] + hr * 0.9, hx[2] - hr * 0.2, (k === 'bear' ? 0.07 : 0.055) * s, o.ear * s * (k === 'bear' ? 0.6 : 0.75), col, 0, 4);
+    if (o.tusks) { mbLimb(m, [sx * hr * 0.55, tip[1] - 0.01 * s, tip[2] - 0.05 * s], [sx * hr * 0.95, tip[1] + 0.13 * s, tip[2] + 0.07 * s], 0.032 * s, 0.006 * s, [0.96, 0.94, 0.86], 0, 5); }
+    if (k === 'wolf' || k === 'cat') mbCone(m, sx * hr * 0.25, tip[1] - 0.035 * s, tip[2] - 0.03 * s, 0.014 * s, 0.05 * s, [0.97, 0.95, 0.88], 0, 4);
+  }
+  if (k === 'boar') for (let i = 0; i < 6; i++) mbCone(m, 0, yb + rc * 1.05 - i * 0.012 * s, (zc - 0.02 - i * 0.12) * 1, 0.04 * s, 0.1 * s, dk, 0, 4); // cerdas del lomo
+  if (k === 'wolf') for (let i = 0; i < 5; i++) mbCone(m, 0, yb + rc * 0.95, zc + 0.12 * s - i * 0.14 * s, 0.045 * s, 0.09 * s, [col[0] * 0.8, col[1] * 0.8, col[2] * 0.8], 0, 4); // pelaje erizado
+  if (o.stripes) for (let i = 0; i < 5; i++) { const z = zc - (i / 4) * (zc - zr); mbBox(m, 0, yb + rc * 0.92, z, W * s * 0.34, 0.02 * s, 0.045 * s, o.stripes, 0); }
+  // patas: muslo + zanca + zarpa
+  const lw = (o.leg || 0.07) * s;
+  for (const [sx, z, fr] of [[1, zc - 0.02 * s, 1], [-1, zc - 0.02 * s, 1], [1, zr, 0], [-1, zr, 0]]) {
+    const x = sx * W * 0.38 * s, kn = [x * 1.1, H * 0.42 * s, z + (fr ? 0.05 : -0.07) * s], ft = [x * 1.12, 0.02 * s, z + (fr ? 0.07 : 0.0) * s];
+    mbLimb(m, [x, yb - 0.02 * s, z], kn, lw * (fr ? 1.15 : 1.4), lw * 0.85, col, 0, 6); mbLimb(m, kn, ft, lw * 0.85, lw * 0.6, col, 0, 6);
+    mbBox(m, ft[0], 0.02 * s, ft[2] + 0.04 * s, lw * 1.5, 0.04 * s, lw * 2.6, k === 'bear' ? dk : sn, 0);
+  }
+  // cola
+  const t0 = [0, yb + 0.02 * s, zr - rr * 0.8];
+  if (k === 'cat') { mbLimb(m, t0, [0, yb - 0.02 * s, zr - 0.35 * s], 0.045 * s, 0.035 * s, col, 0, 5); mbLimb(m, [0, yb - 0.02 * s, zr - 0.35 * s], [0, yb + 0.28 * s, zr - 0.5 * s], 0.035 * s, 0.025 * s, col, 0, 5); }
+  else if (k === 'boar') mbLimb(m, t0, [0, yb - 0.02 * s, zr - 0.12 * s], 0.03 * s, 0.012 * s, col, 0, 4);
+  else if (k === 'bear') mbBall(m, 0, yb + 0.02 * s, zr - rr * 0.95, 0.05 * s, col, 0);
+  else mbLimb(m, t0, [0, yb - 0.1 * s, zr - 0.38 * s], 0.06 * s, 0.025 * s, col, 0, 5);
   return m;
 }
 function figBat(o) { // vampiro-murciélago (Vargheist / Terrorgheist): cuerpo encorvado, orejas, colmillos y alas de membrana
@@ -509,26 +551,43 @@ function figManticore(o) { // mantícora: cuerpo de león, alas de membrana, col
   if (o.rider) { const t = 0.88 * s; mbCyl(m, 0, t, 0.05 * s, 0.17 * s, 0.14 * s, 0.4 * s, 8, o.tunic, 0); mbBall(m, 0, t + 0.5 * s, 0.05 * s, 0.13 * s, o.skin, 0); mbCyl(m, 0, t + 0.52 * s, 0.05 * s, 0.15 * s, 0.13 * s, 0.14 * s, 8, [0.2, 0.2, 0.28], 0); mbLimb(m, [0.2 * s, t + 0.1 * s, 0], [0.25 * s, t + 0.8 * s, 0.4 * s], 0.025 * s, 0.015 * s, WOOD, 0, 4); }
   return m;
 }
+function figSpearChukka(o) { // Lanzavirotes Goblin (Spear Chukka): ballesta de madera con gran proyectil, ruedas toscas y 3 servidores goblin de piel verde (el mod solo trae la máquina enana)
+  const m = mb(), W = [0.5, 0.36, 0.2], DK = [0.25, 0.18, 0.1], GS = o.skin || [0.42, 0.6, 0.3], ST = [0.7, 0.7, 0.72];
+  mbBox(m, 0, 0.42, 0, 0.5, 0.08, 0.9, W, 0); // plataforma
+  for (const sx of [-1, 1]) { for (let a = 0; a < 4; a++) { const t = a * Math.PI / 4, dy = Math.sin(t) * 0.26, dz = Math.cos(t) * 0.26; mbLimb(m, [sx * 0.32, 0.34 - dy, 0.05 - dz], [sx * 0.32, 0.34 + dy, 0.05 + dz], 0.035, 0.035, DK, 0, 5); } mbBall(m, sx * 0.32, 0.34, 0.05, 0.05, DK, 0); }
+  mbBox(m, 0, 0.62, 0.05, 0.18, 0.2, 0.5, W, 0); // cureña
+  mbLimb(m, [0, 0.74, -0.38], [0, 0.78, 0.95], 0.04, 0.03, DK, 0, 6); // riel
+  for (const sx of [-1, 1]) mbLimb(m, [sx * 0.05, 0.78, 0.5], [sx * 0.62, 0.9, 0.62], 0.035, 0.03, W, 0, 5); // brazos del arco
+  mbLimb(m, [-0.6, 0.9, 0.62], [0.6, 0.9, 0.62], 0.008, 0.008, [0.85, 0.8, 0.6], 0, 3); // cuerda
+  mbLimb(m, [0, 0.8, 0.0], [0, 0.82, 1.1], 0.03, 0.012, W, 0, 5); mbCone(m, 0, 0.82, 1.1, 0.045, 0.16, ST, 0, 5); // proyectil/lanza
+  mbLimb(m, [0, 0.4, -0.45], [0, 0.18, -0.95], 0.04, 0.04, DK, 0, 5); // cola de apoyo
+  for (const [x, z, f] of [[-0.42, -0.35, 0.7], [0.45, -0.3, -0.4], [0.05, -0.8, 0]]) { // servidores goblin
+    mbCyl(m, x, 0.18, z, 0.09, 0.07, 0.34, 7, [0.35, 0.28, 0.2], 0); mbBall(m, x, 0.52, z, 0.09, GS, 0);
+    mbCone(m, x - 0.04, 0.58, z, 0.05, 0.12, GS, 0, 4); mbCone(m, x + 0.04, 0.58, z, 0.05, 0.12, GS, 0, 4); mbCone(m, x, 0.6, z, 0.07, 0.18, [0.45, 0.1, 0.1], 0, 5);
+    mbLimb(m, [x + 0.07, 0.42, z], [x + 0.2 * Math.cos(f), 0.6, z + 0.25], 0.025, 0.02, GS, 0, 4); }
+  return m;
+}
 function figSpecial(d, r) {
   switch (d.id) {
     case 'arachnarok': return figSpider({ col: [0.16, 0.13, 0.14], s: 1.6, lat: 0.6, dk: [0.07, 0.05, 0.05], eye: [0.95, 0.5, 0.1], rider: true });
     case 'spider_riders': return figSpider({ col: [0.2, 0.16, 0.14], s: 0.7, lat: 0.45, rider: true, tunic: [0.35, 0.3, 0.22] });
     case 'squig_hoppers': return figSquig({ col: [0.85, 0.3, 0.2], s: 0.9, spots: [0.95, 0.75, 0.3] });
     case 'bm_harpies': return figHarpy({ s: 0.6 });
-    case 'he_ship': return figShip({ s: 0.5 });
+    case 'he_ship': return figShip({ s: 0.3 });
     case 'he_merwyrm': return figSerpent({ s: 1.05 });
-    case 'we_pack_cats': case 'we_pack_cats_sk': return figPackBeast({ col: [0.78, 0.6, 0.3], snout: [0.9, 0.8, 0.6], w: 0.32, h: 0.38, len: 1.15, ear: 0.12, tailUp: true, stripes: [0.25, 0.15, 0.08], leg: 0.06, s: 0.75 });
-    case 'we_pack_boars': case 'we_pack_boars_sk': return figPackBeast({ col: [0.32, 0.22, 0.16], snout: [0.25, 0.17, 0.13], w: 0.42, h: 0.5, len: 0.95, ear: 0.1, tusks: true, hump: true, leg: 0.07, s: 0.85 });
-    case 'we_pack_bears': case 'we_pack_bears_sk': return figPackBeast({ col: [0.36, 0.26, 0.18], snout: [0.55, 0.42, 0.3], w: 0.6, h: 0.8, len: 1.1, ear: 0.09, hump: true, leg: 0.13, s: 0.85 });
+    case 'we_pack_cats': case 'we_pack_cats_sk': return figPackBeast({ kind: 'cat', col: [0.78, 0.6, 0.3], snout: [0.9, 0.8, 0.6], w: 0.32, h: 0.38, len: 1.15, ear: 0.12, tailUp: true, stripes: [0.25, 0.15, 0.08], leg: 0.06, s: 0.75 });
+    case 'we_pack_boars': case 'we_pack_boars_sk': return figPackBeast({ kind: 'boar', col: [0.32, 0.22, 0.16], snout: [0.25, 0.17, 0.13], w: 0.42, h: 0.5, len: 0.95, ear: 0.1, tusks: true, hump: true, leg: 0.07, s: 0.85 });
+    case 'we_pack_bears': case 'we_pack_bears_sk': return figPackBeast({ kind: 'bear', col: [0.36, 0.26, 0.18], snout: [0.55, 0.42, 0.3], w: 0.6, h: 0.8, len: 1.1, ear: 0.09, hump: true, leg: 0.13, s: 0.85 });
     case 'vc_terrorgheist': return figBat({ s: 1.5, col: [0.4, 0.36, 0.34] });
     case 'vc_vargheists': return figBat({ s: 0.55 });
-    case 'woc_skinwolves': return figPackBeast({ col: [0.45, 0.42, 0.4], snout: [0.35, 0.32, 0.3], w: 0.34, h: 0.5, len: 1.1, ear: 0.14, tailUp: false, leg: 0.07, s: 0.65 });
+    case 'woc_skinwolves': return figPackBeast({ kind: 'wolf', col: [0.45, 0.42, 0.4], snout: [0.35, 0.32, 0.3], w: 0.34, h: 0.5, len: 1.1, ear: 0.14, tailUp: false, leg: 0.07, s: 0.65 });
     case 'tk_necroserpent': return figSerpent({ s: 1.0, col: [0.8, 0.68, 0.35] });
     case 'de_medusa': return figNaga({ s: 0.5, col: [0.25, 0.3, 0.5] });
-    case 'he_woodsmen': return figInfantry({ h: 1.2, r: r * 0.9, skin: [0.85, 0.72, 0.58], tunic: [0.25, 0.42, 0.25], legs: [0.35, 0.28, 0.2], helm: 'hood', hat: [0.2, 0.35, 0.2], weapon: 'bow', cape: [0.3, 0.45, 0.3] });
+    case 'he_woodsmen': return figInfantry({ h: 1.2, r: r * 0.9, skin: [0.85, 0.72, 0.58], tunic: [0.25, 0.42, 0.25], legs: [0.35, 0.28, 0.2], helm: 'none', hair: [0.45, 0.32, 0.18], weapon: 'bow', cape: [0.3, 0.45, 0.3] });
     case 'de_deathhag_cauldron': return figCauldron({ s: 0.85 });
     case 'dm_herald_khorne_throne': return figThrone({ s: 0.85 });
     case 'dm_herald_slaanesh_exalted': return figThrone({ s: 0.85, col: [0.75, 0.3, 0.6], seat: [0.35, 0.1, 0.4], skin: [0.75, 0.45, 0.7] });
+    case 'bolt_throwa': return figSpearChukka({});
     case 'de_shrine': return figShrine({ s: 0.9 });
     case 'de_sorceress_pegasus': return figPegasusRider({ col: [0.12, 0.1, 0.14], robe: [0.3, 0.1, 0.4], skin: [0.82, 0.78, 0.84], hat: [0.2, 0.08, 0.3] });
     case 'de_supreme_pegasus': return figPegasusRider({ col: [0.12, 0.1, 0.14], robe: [0.5, 0.08, 0.15], skin: [0.82, 0.78, 0.84], hat: [0.4, 0.06, 0.12] });
@@ -536,7 +595,7 @@ function figSpecial(d, r) {
     case 'lm_scar_carno': return figTheropod({ s: 1.0, rider: true, col: [0.2, 0.35, 0.5], belly: [0.8, 0.75, 0.55], tunic: [0.6, 0.3, 0.15] });
     case 'de_dreadlord_manticore': return figManticore({ s: 0.7, rider: true, tunic: [0.22, 0.1, 0.32], skin: [0.78, 0.74, 0.82] });
     case 'de_beastmaster_manticore': return figManticore({ s: 0.7, rider: true, tunic: [0.3, 0.12, 0.12], skin: [0.78, 0.74, 0.82], col: [0.4, 0.3, 0.25] });
-    case 'de_dreadlord_chariot': case 'de_master_chariot': case 'de_beastmaster_chariot': return figChariot({ wood: [0.13, 0.1, 0.17], trim: [0.55, 0.08, 0.15], beast: [0.22, 0.38, 0.32], bs: 0.85, crew: [0.78, 0.74, 0.82], helm: [0.2, 0.2, 0.28] });
+    case 'de_dreadlord_chariot': case 'de_master_chariot': case 'de_beastmaster_chariot': case 'de_coldchariot': return figChariot({ wood: [0.13, 0.1, 0.17], trim: [0.55, 0.08, 0.15], beast: [0.22, 0.38, 0.32], bs: 0.85, crew: [0.78, 0.74, 0.82], helm: [0.2, 0.2, 0.28] });
     case 'he_stormweaver_uni': return figPegasusRider({ horn: true, col: [0.92, 0.92, 0.95], robe: [0.2, 0.4, 0.8], skin: [0.9, 0.78, 0.65], hat: null, hair: [0.85, 0.9, 0.95] });
     case 'br_elisse': return figRider({ s: 0.85, col: [0.95, 0.95, 0.97], skin: [0.92, 0.8, 0.7], tunic: [0.2, 0.3, 0.7], armor: [0.8, 0.8, 0.85], helm: 'none', cape: [0.2, 0.3, 0.7], sword: true });
     case 'dw_engineer': case 'dw_sapper': return figInfantry({ h: 1.0, r: r * 0.9, skin: [0.85, 0.65, 0.55], tunic: [0.4, 0.3, 0.2], legs: [0.3, 0.25, 0.2], armor: [0.5, 0.45, 0.4], helm: 'hood', hat: [0.45, 0.35, 0.2], weapon: 'axe', cape: d.id === 'dw_sapper' ? [0.35, 0.25, 0.15] : null });

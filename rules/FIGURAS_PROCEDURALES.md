@@ -27,3 +27,9 @@ v914b (búsqueda en más mods de TTS, 2026-12-08): se consultó la API pública 
 Siguen sin figura propia en ningún mod accesible: Jinetes de Araña, Arpías, Merwyrm, Vargheists, Sanguinarios, manadas silvanas y carros/mantícoras de Elfos Oscuros (hasta resolver la pose).
 
 v930 (2026-12-09): Carro Enano (de Minero) (dw_cart_miner) toma prestada la figura real del Carro de Bugman (mismo mod 3690182205, mismo perfil). Quedan 13 procedurales: carro de mercancías, 6 manadas silvanas (felinos, jabalíes y osos, normales y de Kurnous), Necroserpientes, Lobos de Piel (solo hay una ficha plana 2D en un mod de AoS), Compañía del Barco, Leñadores Chracios y los dos Tejedores de Tormentas. Búsqueda por nombre de figura en 922 mods descargados y nuevas consultas al Workshop: sin mallas utilizables.
+
+## v931 — modelos procedurales mejorados
+Cuadrúpedos (lobos, felinos, jabalíes, osos y variantes Kurnous) rehechos con pecho/grupa, cuello, cabeza con hocico y ojos, orejas por especie, patas de dos tramos con zarpas, colmillos (jabalí), cerdas, rayas (felino) y cola propia. Serpiente: cuerpo continuo ondulante con vientre claro, cabeza con mandíbula, lengua y cresta. Barco: casco de tablones afinado, proa/popa curvas, mástil, verga, vela, jarcias, escudos y remos.
+
+### v931 — auditoría de renderizado
+Informe completo en tools/audit/auditoria_render_unidades.csv. Correcciones: Lanzavirotes Goblin (usaba la máquina con servidores enanos → ahora procedural con servidores goblin; el mod solo trae un figurín plano de la Spear Chukka), Cañón Órgano de los Príncipes Fronterizos (servidores enanos → Helblaster imperial), Carro de Gélidos élfico (carro del Caos → procedural élfico), Lobos de Piel (modelo de troll → lobo procedural). «Compañía del Barco» y Tejedor de Tormentas a pie conservan la miniatura real de Guardia Marina/Mago.

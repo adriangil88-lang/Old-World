@@ -2,7 +2,7 @@
 import { dims } from './geom.js';
 import { LOOKS as DLOOKS } from './dawn.js';
 import { D, alive, byId, rangedOf, shortName, labelName, unitTag, moveLimits, modelPts, charGeom, fanPU } from './rules.js';
-import { FACTIONS, FIG_ALIAS, SPELLS, UNITS } from './data.js';
+import { FACTIONS, FIG_ALIAS, FIG_PROC, SPELLS, UNITS } from './data.js';
 const CAST_COL = { missile: '#ff7ad9', hex: '#9b6bff', assail: '#ff9b4a', vortex: '#5ac8ff', enchant: '#7be38a', conveyance: '#ffd75a' }; // color del proyectil de magia según el tipo de hechizo
 const fxCol = (e) => (e.k === 'cast' ? CAST_COL[SPELLS[e.spell]?.type] || '#c79bff' : '#ff8a5a');
 import { unitDist } from './geom.js';
@@ -278,7 +278,7 @@ function t3gl(s, UI, t) {
         const rearM = !CH && !!rtype && placed >= u.models - u.mix, ut = CH ? CH.type : rearM ? rtype : u.type, data = CH ? D(CH) : rearM ? dataR : data0, fid = CH ? glFig(data) : rearM ? fidR : fid0;
         const k = (0.97 + j * 0.08) * 1.3 * (FIG_SCALE[ut] || 1);
         const XID = XMODELS[ut] ? ut : XMODELS[FIG_ALIAS[ut]] ? FIG_ALIAS[ut] : null;
-        let RM = rmOf(ut) || (XMODELS[ut] ? xRealm(ut, data) : null);
+        let RM = (FIG_PROC.has(ut) ? null : rmOf(ut)) || (XMODELS[ut] ? xRealm(ut, data) : null);
         if (!RM) { RM = rmOf(FIG_ALIAS[ut]) || (XID ? xRealm(XID, data) : null); if (RM) RM = lendRM(ut, data, RM); } // figura prestada por otra unidad (alias): ver lendRM
         const rm = RM && glHas(RM.id) ? gl3.reg['m:' + RM.id] : null;
         if (RM && !rm && /^x_/.test(RM.id) && XMODELS[RM.id.slice(2)]) glExt(RM.id.slice(2), XMODELS[RM.id.slice(2)]);

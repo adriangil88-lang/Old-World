@@ -1,0 +1,876 @@
+id,nombre,facción,origen_de_la_miniatura,malla,paquete_mod,facción_de_la_malla
+empire_general,General del Imperio,empire,self:mod,empire_general,empire,empire
+empire_general_h,General del Imperio a caballo,empire,self:realm,empire_general_h,empire,empire
+empire_general_peg,General del Imperio en Pegaso,empire,self:mod,empire_general_peg,empire,empire
+empire_general_demi,General del Imperio en Demigrifo,empire,self:mod,empire_general_demi,empire,empire
+empire_captain_peg,Capitán del Imperio en Pegaso,empire,self:mod,empire_captain_peg,empire,empire
+empire_captain_demi,Capitán del Imperio en Demigrifo,empire,self:mod,empire_captain_demi,empire,empire
+empire_lord_peg,Señor de la Magia en Pegaso (nivel 3),empire,self:mod,empire_lord_peg,empire,empire
+empire_captain,Capitán del Imperio,empire,self:mod,empire_captain,empire,empire
+empire_mage,Maestro Mago (nivel 1),empire,self:mod,empire_mage,empire,empire
+empire_lord,Señor de la Magia (nivel 3),empire,self:mod,empire_lord,empire,empire
+state_halberds,Tropas Estatales (alabardas),empire,self:mod,state_halberds,empire,empire
+state_spears,Tropas Estatales (lanzas y escudos),empire,self:mod,state_spears,empire,empire
+state_swords,Tropas Estatales (espadas y escudos),empire,self:mod,state_swords,empire,empire
+crossbowmen,Ballesteros,empire,self:mod,crossbowmen,empire,empire
+handgunners,Arcabuceros,empire,self:mod,handgunners,empire,empire
+greatswords,Espadones del Imperio,empire,self:mod,greatswords,empire,empire
+empire_knights,Caballeros del Imperio,empire,self:realm,empire_knights,empire,empire
+emp_grandmaster,Gran Maestre,empire,self:mod,emp_grandmaster,empire,empire
+emp_chaptermaster,Maestre de Capítulo,empire,self:mod,emp_chaptermaster,empire,empire
+emp_general_griffon,General del Imperio en Grifo,empire,self:realm,emp_general_griffon,empire,empire
+emp_witchhunter,Cazador de Brujas,empire,self:mod,emp_witchhunter,empire,empire
+emp_lector,Lector de Sigmar,empire,self:mod,emp_lector,empire,empire
+emp_priest,Sacerdote Guerrero de Sigmar,empire,self:mod,emp_priest,empire,empire
+emp_ulric,Sacerdote de Ulric,empire,self:mod,emp_ulric,empire,empire
+emp_hulric,Sumo Sacerdote de Ulric,empire,alias:mod,emp_ulric,empire,empire
+emp_lector_altar,Lector de Sigmar en Altar de Guerra,empire,self:mod,emp_lector_altar,empire,empire
+emp_engineer,Ingeniero Imperial,empire,self:realm,emp_engineer,empire,empire
+state_veterans,Tropas Estatales Veteranas (alabardas),empire,self:mod,state_veterans,empire,empire
+free_company,Milicia de la Compañía Libre,empire,self:mod,free_company,empire,empire
+emp_archers,Arqueros Imperiales,empire,self:realm,emp_archers,empire,empire
+flagellants,Flagelantes,empire,self:mod,flagellants,empire,empire
+pistoliers,Pistoleros,empire,self:mod,pistoliers,empire,empire
+outriders,Batidores,empire,self:mod,outriders,empire,empire
+inner_circle,Caballeros del Círculo Interior,empire,self:mod,inner_circle,empire,empire
+demigryph_knights,Caballeros Demigrifo,empire,self:mod,demigryph_knights,empire,empire
+steam_tank,Tanque de Vapor,empire,self:mod,steam_tank,empire,empire
+mortar,Mortero,empire,self:mod,mortar,empire,empire
+helblaster,Cañón de Salvas Helblaster,empire,self:mod,helblaster,empire,empire
+helstorm,Batería de Cohetes Helstorm,empire,self:mod,helstorm,empire,empire
+great_cannon,Cañón Grande,empire,self:realm,great_cannon,empire,empire
+orc_warboss,Jefe de Guerra Orco,orcs,self:mod,orc_warboss,orcs,orcs
+orc_warboss_boar,Jefe de Guerra sobre jabalí,orcs,self:mod,orc_warboss_boar,orcs,orcs
+black_warboss,Jefe de Guerra Orco Negro,orcs,self:mod,black_warboss,orcs,orcs
+orc_bigboss,Gran Jefe Orco (Bigboss),orcs,self:mod,orc_bigboss,orcs,orcs
+black_bigboss,Gran Jefe Orco Negro (Bigboss),orcs,self:mod,black_bigboss,orcs,orcs
+gob_bigboss,Gran Jefe Goblin (Bigboss),orcs,self:realm,gob_bigboss,,orcs
+orc_weirdboy,Chamán Orco (nivel 1),orcs,self:realm,orc_weirdboy,orcs,orcs
+orc_weirdnob,Chamán Mayor Orco (nivel 3),orcs,self:realm,orc_weirdnob,orcs,orcs
+orc_boyz,Orcos,orcs,self:mod,orc_boyz,orcs,orcs
+orc_twin,Orcos (dos armas),orcs,self:mod,orc_twin,orcs,orcs
+orc_arrers,Orcos Arqueros,orcs,self:mod,orc_arrers,orcs,orcs
+black_orcs,Orcos Negros,orcs,self:mod,black_orcs,orcs,orcs
+goblins,Goblins,orcs,self:mod,goblins,orcs,orcs
+orc_bigs,Orcos Grandotes (Big 'Uns),orcs,self:mod,orc_bigs,orcs,orcs
+orc_frenzy,Orcos Frenéticos (pintura de guerra y Grandes Pinchos),orcs,self:mod,orc_frenzy,orcs,orcs
+goblins_sk,Goblins con 3 Merodeadores Rastreros,orcs,self:mod,goblins_sk,orcs,orcs
+night_goblins,Goblins Nocturnos (lanzas),orcs,self:mod,night_goblins,orcs,orcs
+night_goblins_net,Goblins Nocturnos con Redes,orcs,self:mod,night_goblins_net,orcs,orcs
+night_goblins_fan,Goblins Nocturnos con 2 Fanáticos,orcs,self:mod,night_goblins_fan,orcs,orcs
+wolf_riders,Jinetes de Lobo,orcs,self:realm,wolf_riders,,orcs
+wolf_riders_amb,Jinetes de Lobo Emboscadores,orcs,alias:realm,wolf_riders,,orcs
+boar_boyz,Jinetes de Jabalí,orcs,self:mod,boar_boyz,orcs,orcs
+boar_bigs,Jinetes de Jabalí Grandotes (Big 'Uns),orcs,self:mod,boar_bigs,orcs,orcs
+trolls,Trolls,orcs,self:realm,trolls,,orcs
+rock_lobber,Lanzapiedras Goblin,orcs,self:mod,rock_lobber,orcs,orcs
+bolt_throwa,Lanzavirotes Goblin,orcs,procedural,,,
+we_lord,Señor del Claro,wood,self:realm,we_lord,wood,wood
+we_lord_h,Señor del Claro a caballo,wood,self:realm,we_lord_h,wood,wood
+we_captain,Capitán del Claro,wood,self:realm,we_captain,wood,wood
+we_spellsinger,Cantor de Hechizos (nivel 1),wood,self:realm,we_spellsinger,wood,wood
+we_spellweaver,Tejedor de Hechizos (nivel 3),wood,self:realm,we_spellweaver,wood,wood
+we_branchwraith,Hechicera Rama (nivel 1),wood,self:realm,we_branchwraith,wood,wood
+we_ancient,Anciano Hombre Árbol (nivel 2),wood,self:realm,we_ancient,wood,wood
+we_glade_guard,Guardia del Claro,wood,self:realm,we_glade_guard,wood,wood
+we_eternal,Guardia Eterna,wood,self:realm,we_eternal,wood,wood
+we_dryads,Dríadas,wood,self:realm,we_dryads,wood,wood
+we_glade_riders,Jinetes del Claro,wood,self:realm,we_glade_riders,wood,wood
+we_rangers,Guardabosques del Bosque Salvaje,wood,self:realm,we_rangers,wood,wood
+we_wardancers,Bailarines de Guerra,wood,self:realm,we_wardancers,wood,wood
+we_wild_riders,Jinetes Salvajes,wood,self:realm,we_wild_riders,wood,wood
+we_warhawks,Jinetes de Halcón de Guerra,wood,self:realm,we_warhawks,wood,wood
+we_treekin,Parientes del Árbol,wood,self:realm,we_treekin,wood,wood
+we_treeman,Hombre Árbol,wood,self:realm,we_treeman,wood,wood
+we_lord_stag,Señor del Claro en Gran Ciervo,wood,self:realm,we_lord_stag,wood,wood
+we_captain_stag,Capitán del Claro en Gran Ciervo,wood,self:realm,we_captain_stag,wood,wood
+we_lord_dragon,Señor del Claro en Dragón Forestal,wood,self:realm,we_lord_dragon,wood,wood
+we_lord_eagle,Señor del Claro en Gran Águila,wood,self:mod,we_lord_eagle,wood,wood
+we_captain_hawk,Capitán del Claro en Halcón de Guerra,wood,self:mod,we_captain_hawk,wood,wood
+we_weaver_unicorn,Tejedor de Hechizos en Unicornio,wood,self:mod,we_weaver_unicorn,wood,wood
+we_singer_unicorn,Cantor de Hechizos en Unicornio,wood,alias:mod,we_weaver_unicorn,wood,wood
+we_shadowdancer,Danzante de las Sombras,wood,self:realm,we_shadowdancer,wood,wood
+we_shadowdancer_w,Danzante de las Sombras (mago nivel 1),wood,self:realm,we_shadowdancer,wood,wood
+we_waystalker,Acechador del Sendero,wood,self:realm,we_waystalker,wood,wood
+we_araloth,"Araloth, Señor de Talsyn",wood,self:mod,we_araloth,wood,wood
+we_orion,"Orión, el Rey del Bosque",wood,self:mod,we_orion,wood,wood
+we_scouts,Exploradores del Bosque Profundo,wood,self:mod,we_scouts,wood,wood
+we_waywatchers,Vigías del Sendero,wood,self:realm,we_waywatchers,wood,wood
+we_sisters,Hermanas de la Espina,wood,self:realm,we_sisters,wood,wood
+we_eagle,Gran Águila,wood,self:realm,we_eagle,wood,wood
+we_pack_hounds,Manada: Sabuesos del Bosque Profundo,wood,self:mod,we_pack_hounds,wood,wood
+we_orion_hounds,Sabuesos de Orión,wood,alias:mod,we_pack_hounds,wood,wood
+we_pack_cats,Manada: Felinos del Bosque,wood,procedural,,,
+we_pack_boars,Manada: Jabalíes Silvanos,wood,procedural,,,
+we_pack_bears,Manada: Osos de Loren,wood,procedural,,,
+we_warden,Guardián de Talsyn,wood,self:mod,we_warden,wood,wood
+we_guardians,Guardianes de Talsyn,wood,self:mod,we_guardians,wood,wood
+gob_warboss,Jefe de Guerra Goblin,orcs,self:mod,gob_warboss,orcs,orcs
+ng_warboss,Jefe de Guerra Goblin Nocturno,orcs,alias:mod,gob_warboss,orcs,orcs
+ng_bigboss,Gran Jefe Goblin Nocturno,orcs,alias:realm,gob_bigboss,,orcs
+gob_oddnob,Chamán Goblin (nivel 3),orcs,self:mod,gob_oddnob,orcs,orcs
+gob_oddgit,Chamán Goblin (nivel 1),orcs,alias:mod,gob_oddnob,orcs,orcs
+ng_oddnob,Chamán Goblin Nocturno (nivel 3),orcs,alias:mod,gob_oddnob,orcs,orcs
+ng_oddgit,Chamán Goblin Nocturno (nivel 1),orcs,alias:mod,gob_oddnob,orcs,orcs
+orc_warboss_wyvern,Jefe de Guerra Orco en Wyvern,orcs,self:mod,orc_warboss_wyvern,orcs,orcs
+snotlings,Snotlings,orcs,self:mod,snotlings,orcs,orcs
+spider_riders,Jinetes de Araña,orcs,self:mod,spider_riders,orcs,orcs
+squig_herd,Manada de Garrapatos,orcs,self:realm,squig_herd,,orcs
+squig_hoppers,Saltagarrapatos,orcs,self:mod,squig_hoppers,orcs,orcs
+river_trolls,Trolls de Río,orcs,self:realm,river_trolls,,orcs
+stone_trolls,Trolls de Piedra,orcs,self:realm,river_trolls,,orcs
+black_chariot,Carro de Jabalíes de Orcos Negros,orcs,self:mod,black_chariot,orcs,orcs
+orc_boar_chariot,Carro de Jabalíes Orco,orcs,self:mod,orc_boar_chariot,orcs,orcs
+bm_herdstone,Piedra de las Manadas,bm,ninguno/genérico,,,
+goods_cart,Carro de mercancías,empire,procedural,,,
+wolf_chariot,Carros de Lobos Goblin,orcs,self:mod,wolf_chariot,orcs,orcs
+pump_wagon,Carro Bomba Snotling,orcs,self:mod,pump_wagon,orcs,orcs
+arachnarok,Araña Arachnarok,orcs,self:mod,arachnarok,orcs,orcs
+mangler_squig,Garrapato Destrozón,orcs,self:mod,mangler_squig,orcs,orcs
+gob_kiknik,Kiknik Toofsnatcha,orcs,self:mod,gob_kiknik,orcs,orcs
+orc_ogdruz,Ogdruz Swampdigga,orcs,self:mod,orc_ogdruz,orcs,orcs
+troll_hag,Bruja Troll,orcs,self:mod,troll_hag,orcs,orcs
+orc_ogre_bulls,Ogros de las Tierras Yermas,orcs,alias:realm,woc_ogres,,woc
+orc_bonegrinder,Gigante Triturador,orcs,self:mod,orc_bonegrinder,orcs,orcs
+orc_giant,Gigante,orcs,self:mod,orc_giant,orcs,orcs
+doom_diver,Catapulta de Goblins Voladores,orcs,self:mod,doom_diver,orcs,orcs
+br_duke,Duque de Bretonia (a caballo),bret,self:realm,br_duke,,bret
+br_baron,Barón de Bretonia (a caballo),bret,self:realm,br_baron,,bret
+br_paladin,Paladín de Bretonia (a caballo),bret,self:realm,br_paladin,bret,bret
+br_duke_hippo,Duque de Bretonia en Hipogrifo,bret,self:mod,br_duke_hippo,bret,bret
+br_baron_pegasus,Barón de Bretonia en Pegaso Real,bret,self:mod,br_baron_pegasus,bret,bret
+br_sergeant,Sargento de Armas,bret,self:mod,br_sergeant,bret,bret
+br_realm_foot,Caballeros del Reino a pie,bret,self:realm,br_realm_foot,,bret
+br_yeomen,Jinetes Terratenientes,bret,self:mod,br_yeomen,bret,bret
+br_damsel,Doncella (nivel 1),bret,self:realm,br_damsel,,bret
+br_prophetess,Profetisa (nivel 3),bret,self:realm,br_prophetess,,bret
+br_cecil,Sir Cecil Gastonne,bret,self:mod,br_cecil,bret,bret
+br_green_knight,El Caballero Verde,bret,self:mod,br_green_knight,bret,bret
+br_elisse,Lady Élisse Duchaard,bret,self:mod,br_elisse,bret,bret
+br_outcast,Mago Proscrito (nivel 1),bret,self:mod,br_outcast,bret,bret
+br_outcast3,Mago Proscrito (nivel 3),bret,self:mod,br_outcast3,bret,bret
+br_yeoman_guard,Guardia de Terratenientes,bret,self:mod,br_yeoman_guard,bret,bret
+br_men_at_arms,Hombres de Armas,bret,self:realm,br_men_at_arms,bret,bret
+br_bowmen,Arqueros Campesinos,bret,self:realm,br_bowmen,bret,bret
+br_squires,Escuderos,bret,self:realm,br_squires,bret,bret
+br_bowmen_fire,Arqueros Campesinos con Braseros,bret,alias:realm,br_bowmen,bret,bret
+br_bowmen_stakes,Arqueros Campesinos con Estacas,bret,alias:realm,br_bowmen,bret,bret
+br_pilgrims,Peregrinos de Batalla,bret,self:realm,br_pilgrims,bret,bret
+br_pilgrims_rel,Peregrinos de Batalla con Reliquia del Grial,bret,alias:realm,br_pilgrims,bret,bret
+br_errant,Caballeros Errantes,bret,self:realm,br_errant,,bret
+br_realm,Caballeros del Reino,bret,self:realm,br_realm,,bret
+br_questing,Caballeros de la Búsqueda,bret,self:realm,br_questing,,bret
+br_grail,Caballeros del Grial,bret,self:realm,br_grail,,bret
+br_pegasus,Caballeros Pegaso,bret,self:realm,br_pegasus,bret,bret
+br_bombard,Bombarda de los Príncipes Fronterizos,bret,alias:realm,great_cannon,empire,empire
+br_brigands,Bandidos de los Príncipes Fronterizos,bret,alias:realm,br_men_at_arms,bret,bret
+br_brigands_bb,Bandidos con Trabucos,bret,alias:realm,br_bowmen,bret,bret
+br_trebuchet,Trabuquete de Campaña,bret,self:realm,br_trebuchet,,bret
+bm_beastlord,Señor de las Bestias,bm,self:realm,bm_beastlord,bm,bm
+bm_wargor,Wargor,bm,self:realm,bm_wargor,,bm
+bm_centigor_chief,Jefe Centigor (Warhoof),bm,self:mod,bm_centigor_chief,bm,bm
+bm_gbs,Gran Chamán Bray (nivel 3),bm,self:realm,bm_gbs,,bm
+bm_bs,Chamán Bray (nivel 1),bm,self:mod,bm_bs,bm,bm
+bm_doombull,Toro de la Perdición,bm,self:realm,bm_doombull,,bm
+bm_gorebull,Gorebull,bm,self:mod,bm_gorebull,bm,bm
+bm_gor,Gors (escudos),bm,self:mod,bm_gor,bm,bm
+bm_gor_aw,Gors (dos armas),bm,self:mod,bm_gor_aw,bm,bm
+bm_ungor,Ungors,bm,self:mod,bm_ungor,bm,bm
+bm_ungor_bow,Ungors con arcos cortos,bm,self:mod,bm_ungor_bow,bm,bm
+bm_warped,Gors Deformes,bm,alias:mod,bm_gor,bm,bm
+bm_hounds,Perros del Caos,bm,self:mod,bm_hounds,bm,bm
+bm_razorgors,Manada de Razorgors,bm,ninguno/genérico,,,
+bm_bestigor,Bestigors,bm,self:mod,bm_bestigor,bm,bm
+bm_minotaurs,Minotauros,bm,self:mod,bm_minotaurs,bm,bm
+bm_minotaurs_gw,Minotauros (armas a dos manos),bm,self:mod,bm_minotaurs_gw,bm,bm
+bm_centigors,Centigors,bm,self:mod,bm_centigors,bm,bm
+bm_harpies,Arpías,bm,alias:mod,de_harpies,de,de
+bm_dragon_ogres,Ogros Dragón,bm,self:realm,bm_dragon_ogres,,bm
+bm_ghorgon,Ghorgon,bm,self:realm,bm_ghorgon,,bm
+woc_lord,Señor del Caos,woc,self:realm,woc_lord,,woc
+woc_lord_steed,Señor del Caos en corcel,woc,self:realm,woc_lord_steed,woc,woc
+woc_exalted,Campeón Exaltado,woc,self:realm,woc_exalted,woc,woc
+woc_aspiring,Campeón Aspirante,woc,self:mod,woc_aspiring,woc,woc
+woc_sorc_lord,Señor Hechicero (nivel 3),woc,self:realm,woc_sorc_lord,woc,woc
+woc_ex_sorc,Hechicero Exaltado (nivel 1),woc,self:realm,woc_ex_sorc,woc,woc
+woc_dprince,Príncipe Demonio,woc,self:realm,woc_dprince,woc,woc
+woc_warriors,Guerreros del Caos,woc,self:realm,woc_warriors,woc,woc
+woc_warriors_hb,Guerreros del Caos (alabardas),woc,self:realm,woc_warriors,woc,woc
+woc_warriors_gw,Guerreros del Caos (armas a dos manos),woc,self:realm,woc_warriors,woc,woc
+woc_marauders,Bárbaros del Caos,woc,self:realm,woc_marauders,woc,woc
+woc_marauders_gw,Bárbaros del Caos (armas a dos manos),woc,self:realm,woc_marauders,woc,woc
+woc_forsaken,Desamparados,woc,self:realm,woc_forsaken,woc,woc
+woc_knights,Caballeros del Caos,woc,self:mod,woc_knights,woc,woc
+woc_knights_l,Caballeros del Caos (lanzas),woc,self:mod,woc_knights_l,woc,woc
+woc_horsemen,Jinetes Bárbaros,woc,self:mod,woc_horsemen,woc,woc
+woc_hounds,Perros del Caos,woc,self:mod,woc_hounds,woc,woc
+woc_chosen,Elegidos del Caos,woc,self:realm,woc_chosen,woc,woc
+woc_chosen_knights,Caballeros Elegidos del Caos,woc,self:mod,woc_chosen_knights,woc,woc
+woc_ogres,Ogros del Caos,woc,self:realm,woc_ogres,,woc
+woc_trolls,Trolls del Caos,woc,self:realm,woc_trolls,,woc
+tk_king_dragon,Rey Funerario en Dragón de Hueso Necrolito,tk,self:mod,tk_king_dragon,tk,tk
+tk_hpriest_dragon,Sumo Sacerdote en Dragón de Hueso Necrolito,tk,self:mod,tk_hpriest_dragon,tk,tk
+tk_warriors_ph,Guerreros Esqueleto (Falange),tk,alias:realm,tk_warriors,,tk
+tk_guard_ph,Guardia de la Tumba (Falange),tk,self:mod,tk_guard_ph,tk,tk
+tk_swarm_amb,Enjambres de la Tumba (Emboscadores),tk,alias:realm,tk_swarm,,tk
+tk_king,Rey Funerario,tk,self:mod,tk_king,tk,tk
+tk_prince,Príncipe Funerario,tk,self:mod,tk_prince,tk,tk
+tk_herald,Heraldo Real,tk,self:mod,tk_herald,tk,tk
+tk_hpriest,Sumo Sacerdote Funerario (nivel 3),tk,self:mod,tk_hpriest,tk,tk
+tk_mpriest,Sacerdote Funerario (nivel 1),tk,self:mod,tk_mpriest,tk,tk
+tk_warriors,Guerreros Esqueleto,tk,self:realm,tk_warriors,,tk
+tk_summoned,Guerreros Esqueleto Invocados,tk,alias:realm,tk_warriors,,tk
+tk_warriors_sp,Guerreros Esqueleto (lanzas),tk,self:realm,tk_warriors,,tk
+tk_archers,Arqueros Esqueleto,tk,self:mod,tk_archers,tk,tk
+tk_horsemen,Jinetes Esqueleto,tk,self:mod,tk_horsemen,tk,tk
+tk_horse_archers,Arqueros Esqueleto a caballo,tk,self:mod,tk_horse_archers,tk,tk
+tk_guard,Guardia de la Tumba,tk,self:mod,tk_guard,tk,tk
+tk_guard_hb,Guardia de la Tumba (alabardas),tk,self:mod,tk_guard_hb,tk,tk
+tk_ushabti,Ushabti,tk,self:mod,tk_ushabti,tk,tk
+tk_ushabti_bow,Ushabti (grandes arcos),tk,self:mod,tk_ushabti_bow,tk,tk
+tk_necroknights,Caballeros de la Necrópolis,tk,self:mod,tk_necroknights,tk,tk
+tk_carrion,Carroñeros,tk,self:mod,tk_carrion,tk,tk
+he_prince_griffon,Príncipe Alto Elfo en Grifo,he,self:mod,he_prince_griffon,he,he
+he_prince_moon,Príncipe Alto Elfo en Dragón Lunar,he,self:mod,he_prince_moon,he,he
+he_skycutter,Cortacielos de Lothern,he,self:realm,he_skycutter,he,he
+he_skycutter_bt,Cortacielos con Lanzavirotes Ojo de Águila,he,self:realm,he_skycutter,he,he
+he_prince_star,Príncipe Alto Elfo en Dragón Estelar,he,self:realm,he_prince_star,he,he
+he_archmage_star,Archimago en Dragón Estelar,he,self:realm,he_archmage_star,he,he
+he_noble_eagle,Noble Alto Elfo en Gran Águila,he,self:mod,he_noble_eagle,he,he
+he_mage_eagle,Mago Alto Elfo en Gran Águila,he,self:mod,he_mage_eagle,he,he
+he_noble_griffon,Noble Alto Elfo en Grifo,he,self:mod,he_noble_griffon,he,he
+he_prince_sun,Príncipe de Caledor en Dragón Solar,he,self:mod,he_prince_sun,he,he
+he_noble_sun,Noble de Caledor en Dragón Solar,he,self:mod,he_noble_sun,he,he
+he_archmage_moon,Archimago en Dragón Lunar,he,self:mod,he_archmage_moon,he,he
+he_dragonmage,Mago Dragón (nivel 1),he,self:realm,he_dragonmage,he,he
+he_flamespyre,Fénix Flamígero,he,self:realm,he_flamespyre,he,he
+he_frostheart,Fénix Corazón Helado,he,self:realm,he_frostheart,he,he
+woc_lord_manticore,Señor del Caos en Mantícora,woc,self:realm,woc_lord_manticore,woc,woc
+woc_lord_dragon,Señor del Caos en Dragón del Caos,woc,self:mod,woc_lord_dragon,woc,woc
+woc_sorc_manticore,Señor Hechicero en Mantícora (nivel 3),woc,self:mod,woc_sorc_manticore,woc,woc
+woc_spawn,Engendros del Caos,woc,self:mod,woc_spawn,woc,woc
+woc_hellcannon,Cañón Infernal,woc,self:mod,woc_hellcannon,woc,woc
+woc_chimera,Quimera,woc,self:realm,woc_chimera,,woc
+woc_galrauch,"Galrauch, el Gran Dragón",woc,alias:mod,woc_lord_dragon,woc,woc
+tk_necrotect,Necrotecto,tk,self:mod,tk_necrotect,tk,tk
+tk_skirmishers,Escaramuzadores Esqueleto,tk,self:mod,tk_skirmishers,tk,tk
+tk_swarm,Enjambres de la Tumba,tk,self:realm,tk_swarm,,tk
+tk_stalkers,Acechadores Sepulcrales,tk,self:mod,tk_stalkers,tk,tk
+tk_stalkers_amb,Acechadores Sepulcrales (Emboscadores),tk,self:mod,tk_stalkers_amb,tk,tk
+tk_catapult,Catapulta de Calaveras Gritonas,tk,self:mod,tk_catapult,tk,tk
+tk_casket,Ataúd de las Almas,tk,self:mod,tk_casket,tk,tk
+tk_warsphinx,Esfinge de Guerra Khemria,tk,self:mod,tk_warsphinx,tk,tk
+tk_scorpion,Escorpión de la Tumba,tk,self:mod,tk_scorpion,tk,tk
+tk_colossus,Coloso Necrolito,tk,self:mod,tk_colossus,tk,tk
+tk_necrosphinx,Necroesfinge,tk,self:mod,tk_necrosphinx,tk,tk
+bm_giant,Gigante del Caos,bm,self:mod,bm_giant,bm,bm
+bm_shaggoth,Shaggoth Ogro Dragón,bm,self:realm,bm_shaggoth,,bm
+bm_jabberslythe,Jabberslythe,bm,self:mod,bm_jabberslythe,bm,bm
+bm_cockatrice,Cocatriz,bm,self:mod,bm_cockatrice,bm,bm
+bm_cygor,Cygor,bm,self:realm,bm_cygor,bm,bm
+he_prince_tiranoc,Príncipe Alto Elfo en Carro de Tiranoc,he,self:mod,he_prince_tiranoc,he,he
+tk_king_chariot,Rey Funerario en Carro Esqueleto,tk,self:mod,tk_king_chariot,tk,tk
+woc_lord_chariot,Señor del Caos en Carro del Caos,woc,self:mod,woc_lord_chariot,woc,woc
+bm_beastlord_tusk,Señor de las Bestias en Carro de Tuskgors,bm,self:mod,bm_beastlord_tusk,bm,bm
+he_tiranoc,Carro de Tiranoc,he,self:mod,he_tiranoc,he,he
+he_lionchariot,Carro de Leones de Chrace,he,self:mod,he_lionchariot,he,he
+tk_chariot,Carros Esqueleto,tk,self:mod,tk_chariot,tk,tk
+woc_chariot,Carro del Caos,woc,self:mod,woc_chariot,woc,woc
+woc_gorechariot,Carro de Bestia Sangrienta,woc,self:realm,woc_gorechariot,woc,woc
+bm_tuskchariot,Carro de Tuskgors,bm,self:mod,bm_tuskchariot,bm,bm
+bm_razorchariot,Carro de Razorgor,bm,self:mod,bm_razorchariot,bm,bm
+dw_king,Rey Enano,dw,self:realm,dw_king,dw,dw
+dw_thane,Thane,dw,self:realm,dw_thane,,dw
+dw_runelord,Señor de las Runas,dw,self:realm,dw_runesmith,dw,dw
+dw_runesmith,Herrero Rúnico,dw,self:realm,dw_runesmith,,dw
+dw_doomseeker,Buscadores de Fatalidad,dw,alias:realm,dw_dslayer,,dw
+dw_dslayer,Matademonios,dw,self:realm,dw_dslayer,,dw
+dw_drslayer,Matadragones,dw,self:realm,dw_drslayer,,dw
+dw_engineer,Ingeniero Enano,dw,self:mod,dw_engineer,dw,dw
+dw_king_shield,Rey Enano con Escoltas de escudo,dw,self:realm,dw_king_shield,dw,dw
+dw_anvil,Yunque del Destino,dw,self:realm,dw_anvil,dw,dw
+dw_gyrobomber,Girobombardero,dw,self:realm,dw_gyrobomber,,dw
+dw_warriors,Guerreros Enanos,dw,self:mod,dw_warriors,dw,dw
+dw_warriors_gw,Guerreros Enanos (armas a dos manos),dw,self:realm,dw_warriors_gw,,dw
+dw_quarrellers,Ballesteros Enanos,dw,self:realm,dw_quarrellers,,dw
+dw_thunderers,Atronadores,dw,self:realm,dw_thunderers,dw,dw
+dw_longbeards,Barbaslargas,dw,self:realm,dw_longbeards,,dw
+dw_hammerers,Martilladores,dw,self:mod,dw_hammerers,dw,dw
+dw_ironbreakers,Rompehierros,dw,self:mod,dw_ironbreakers,dw,dw
+dw_slayers,Matatrolls,dw,self:mod,dw_slayers,dw,dw
+dw_slayers_ahw,Matatrolls (dos hachas),dw,self:realm,dw_drslayer,,dw
+dw_miners,Mineros,dw,self:realm,dw_miners,,dw
+dw_scoutgyro,Girocóptero Explorador,dw,alias:realm,dw_gyro,,dw
+dw_royalwarriors,Guerreros del Clan Real,dw,alias:realm,dw_longbeards,,dw
+dw_gyro,Girocóptero,dw,self:realm,dw_gyro,,dw
+dw_rangers,Montaraces Enanos,dw,self:realm,dw_rangers,dw,dw
+dw_irondrakes,Dracohierros,dw,self:realm,dw_irondrakes,,dw
+dw_cart,Carro Enano (de Bugman),dw,self:mod,dw_cart,dw,dw
+dw_cart_miner,Carro Enano (de Minero),dw,ninguno/genérico,,,
+dw_hewer,Cortagoblins,dw,alias:mod,dw_bolt,dw,dw
+dw_bolt,Lanzavirotes Enano,dw,self:mod,dw_bolt,dw,dw
+dw_grudge,Lanzapiedras Enano (Rencor),dw,self:realm,dw_grudge,,dw
+dw_cannon,Cañón Enano,dw,self:mod,dw_cannon,dw,dw
+dw_organ,Cañón Órgano,dw,self:realm,dw_organ,,dw
+dw_flame,Cañón Lanzallamas,dw,self:mod,dw_flame,dw,dw
+he_prince,Príncipe Alto Elfo,he,self:mod,he_prince,he,he
+he_prince_h,Príncipe Alto Elfo en corcel élfico,he,self:mod,he_prince_h,he,he
+he_noble,Noble Alto Elfo,he,self:mod,he_noble,he,he
+he_archmage,Archimago (nivel 3),he,self:realm,he_archmage,he,he
+he_mage,Mago Alto Elfo (nivel 1),he,self:mod,he_mage,he,he
+he_handmaiden,Doncella de la Reina Eterna,he,self:mod,he_handmaiden,he,he
+he_spearmen,Lanceros Elfos,he,self:realm,he_spearmen,he,he
+he_archers,Arqueros Elfos,he,self:realm,he_archers,he,he
+he_seaguard,Guardia del Mar de Lothern,he,self:mod,he_seaguard,he,he
+he_chieftain,Caudillo Chracio,he,alias:mod,he_noble,he,he
+he_korhil,Korhil Melena de León,he,alias:mod,he_noble,he,he
+he_lionguard,Guardia del León,he,alias:realm,he_whitelions,he,he
+he_woodsmen,Leñadores Chracios,he,procedural,,,
+he_chieftain_chariot,Caudillo Chracio en Carro del Caudillo,he,alias:mod,he_lionchariot,he,he
+he_korhil_chariot,Korhil Melena de León en Carro del Caudillo,he,alias:mod,he_lionchariot,he,he
+he_garrison,Comandante de la Guarnición de la Guardia Marina,he,alias:mod,he_noble,he,he
+he_ishaya,"Ishaya Vess, Centinela de la Isla Silenciosa",he,self:mod,he_ishaya,he,he
+he_stormweaver,Tejedor de Tormentas (nivel 1),he,alias:mod,he_mage,he,he
+he_stormweaver_uni,Tejedor de Tormentas en Unicornio (nivel 1),he,procedural,,,
+he_ship,Compañía del Barco,he,alias:mod,he_seaguard,he,he
+he_warlions,Leones de Guerra,he,ninguno/genérico,,,
+he_merwyrm,Merwyrm,he,self:mod,he_merwyrm,he,he
+he_whitelions,Leones Blancos de Chrace,he,self:realm,he_whitelions,he,he
+he_swordmasters,Maestros de la Espada de Hoeth,he,self:mod,he_swordmasters,he,he
+he_phoenix,Guardia del Fénix,he,self:realm,he_phoenix,he,he
+he_shadow,Guerreros Sombríos,he,self:realm,he_shadow,he,he
+he_sisters,Hermanas de Avelorn,he,self:realm,he_sisters,he,he
+he_reavers,Jinetes de Ellyrion,he,self:realm,he_reavers,he,he
+he_reavers_bow,Jinetes de Ellyrion (arcos cortos),he,self:mod,he_reavers_bow,he,he
+he_silverhelms,Yelmos Plateados,he,self:mod,he_silverhelms,he,he
+he_dragonprinces,Príncipes Dragón de Caledor,he,self:realm,he_dragonprinces,he,he
+he_eagle,Gran Águila,he,self:realm,he_eagle,he,he
+he_boltthrower,Lanzavirotes Garra de Águila,he,self:realm,he_boltthrower,he,he
+de_dreadlord,Señor Oscuro,de,self:mod,de_dreadlord,de,de
+de_dreadlord_steed,Señor Oscuro en corcel oscuro,de,self:mod,de_dreadlord_steed,de,de
+de_dreadlord_cold,Señor Oscuro en Gélido,de,self:mod,de_dreadlord_cold,de,de
+de_dreadlord_dragon,Señor Oscuro en Dragón Negro,de,self:mod,de_dreadlord_dragon,de,de
+de_master,Noble Oscuro,de,self:mod,de_master,de,de
+de_master_steed,Noble Oscuro en corcel oscuro,de,self:mod,de_master_steed,de,de
+de_master_cold,Noble Oscuro en Gélido,de,self:mod,de_master_cold,de,de
+de_sorceress,Hechicera Oscura,de,self:mod,de_sorceress,de,de
+de_supreme,Suprema Hechicera (nivel 3),de,self:mod,de_supreme,de,de
+de_supreme_cold,Suprema Hechicera en Gélido (nivel 3),de,self:mod,de_supreme_cold,de,de
+de_deathhag,Bruja Sanguinaria,de,self:mod,de_deathhag,de,de
+de_assassin,Asesino Oscuro,de,self:mod,de_assassin,de,de
+de_beastmaster,Maestro de Bestias,de,self:mod,de_beastmaster,de,de
+de_warriors,Guerreros Oscuros,de,self:mod,de_warriors,de,de
+de_crossbows,Ballesteros Oscuros,de,self:mod,de_crossbows,de,de
+de_shades,Sombras,de,self:mod,de_shades,de,de
+de_corsairs,Corsarios Oscuros,de,self:mod,de_corsairs,de,de
+de_executioners,Verdugos de Har Ganeth,de,self:mod,de_executioners,de,de
+de_blackguard,Guardia Negra de Naggarond,de,self:mod,de_blackguard,de,de
+de_sisters,Hermanas de la Matanza,de,self:mod,de_sisters,de,de
+de_coldones,Caballeros Gélidos,de,self:mod,de_coldones,de,de
+de_warlocks,Brujos de Fuego Maldito,de,self:mod,de_warlocks,de,de
+de_witchelves,Brujas Elfas,de,alias:mod,de_sisters,de,de
+de_darkriders,Jinetes Oscuros,de,alias:realm,he_reavers,he,he
+de_medusa,Medusa Sangrienta,de,self:mod,de_medusa,de,de
+de_harpies,Arpías,de,self:mod,de_harpies,de,de
+de_boltthrower,Segador (lanzavirotes de repetición),de,self:mod,de_boltthrower,de,de
+de_hydra,Hidra de Guerra,de,self:mod,de_hydra,de,de
+de_kharibdyss,Kharibdyss,de,self:mod,de_kharibdyss,de,de
+lm_slann,Mago-Sacerdote Slann (nivel 4),lm,self:mod,lm_slann,lm,lm
+lm_oldblood,Veterano Sangrevieja Saurio,lm,self:mod,lm_oldblood,lm,lm
+lm_oldblood_cold,Sangrevieja Saurio en Gélido,lm,self:mod,lm_oldblood_cold,lm,lm
+lm_scar,Veterano Cicatrices Saurio,lm,self:mod,lm_scar,lm,lm
+lm_scar_cold,Veterano Cicatrices en Gélido,lm,self:mod,lm_scar_cold,lm,lm
+lm_skchief,Jefe Skink,lm,self:mod,lm_skchief,lm,lm
+lm_skchief_terra,Jefe Skink en Terradón,lm,self:mod,lm_skchief_terra,lm,lm
+lm_skchief_ripper,Jefe Skink en Ripperdáctilo,lm,self:mod,lm_skchief_ripper,lm,lm
+lm_skchief_steg,Jefe Skink en Stegadón,lm,self:mod,lm_skchief_steg,lm,lm
+lm_skpriest,Sacerdote Skink (nivel 1),lm,self:mod,lm_skpriest,lm,lm
+lm_skpriest_ancient,Sacerdote Skink en Stegadón Ancestral (nivel 1),lm,self:mod,lm_skpriest_ancient,lm,lm
+lm_saurus,Guerreros Saurios,lm,self:mod,lm_saurus,lm,lm
+lm_skirmishers,Escaramuzadores Skink,lm,self:mod,lm_skirmishers,lm,lm
+lm_swarm,Enjambres de la Jungla,lm,self:mod,lm_swarm,lm,lm
+lm_temple,Guardia del Templo,lm,self:mod,lm_temple,lm,lm
+lm_chameleon,Skinks Camaleón,lm,self:mod,lm_chameleon,lm,lm
+lm_coldones,Jinetes de Gélidos,lm,self:mod,lm_coldones,lm,lm
+lm_terradons,Jinetes de Terradón,lm,self:mod,lm_terradons,lm,lm
+lm_ripperdactyls,Jinetes de Ripperdáctilo,lm,self:mod,lm_ripperdactyls,lm,lm
+lm_kroxigor,Kroxigor,lm,self:mod,lm_kroxigor,lm,lm
+lm_salamander,Salamandras,lm,self:mod,lm_salamander,lm,lm
+lm_razordon,Razordones,lm,self:mod,lm_razordon,lm,lm
+lm_stegadon,Stegadón,lm,self:mod,lm_stegadon,lm,lm
+lm_bastiladon,Bastiladón,lm,self:mod,lm_bastiladon,lm,lm
+lm_troglodon,Troglodón,lm,self:mod,lm_troglodon,lm,lm
+sk_warlord,Señor de la Guerra Skaven,sk,self:mod,sk_warlord,sk,sk
+sk_chieftain,Jefe Skaven,sk,self:mod,sk_chieftain,sk,sk
+sk_greyseer,Vidente Gris (nivel 3),sk,self:mod,sk_greyseer,sk,sk
+sk_greyseer_bell,Vidente Gris en Campana Aullante (nivel 3),sk,self:mod,sk_greyseer_bell,sk,sk
+sk_plaguepriest,Sacerdote de la Plaga,sk,self:mod,sk_plaguepriest,sk,sk
+sk_assassin,Maestro Asesino del Clan Eshin,sk,self:mod,sk_assassin,sk,sk
+sk_engineer,Ingeniero Brujo del Clan Skryre,sk,self:mod,sk_engineer,sk,sk
+sk_clanrats,Ratas del Clan,sk,self:mod,sk_clanrats,sk,sk
+sk_giantrats,Ratas Gigantes,sk,self:mod,sk_giantrats,sk,sk
+sk_swarms,Enjambres de Ratas,sk,self:mod,sk_swarms,sk,sk
+sk_gutter,Corredores de las Cloacas,sk,self:mod,sk_gutter,sk,sk
+sk_nightrunners,Corredores Nocturnos,sk,self:mod,sk_nightrunners,sk,sk
+sk_plaguemonks,Monjes de la Plaga,sk,self:mod,sk_plaguemonks,sk,sk
+sk_censer,Portadores de Incensarios,sk,self:mod,sk_censer,sk,sk
+sk_stormvermin,Vermín de la Tormenta,sk,self:mod,sk_stormvermin,sk,sk
+sk_jezzail,Equipos de Jezzail,sk,self:mod,sk_jezzail,sk,sk
+sk_globadiers,Globadieres de Viento Envenenado,sk,self:mod,sk_globadiers,sk,sk
+sk_ratogres,Ogros Rata,sk,self:mod,sk_ratogres,sk,sk
+sk_ratlinggun,Ametralladora Ratling,sk,self:mod,sk_ratlinggun,sk,sk
+sk_warplightning,Cañón de Rayo de Disformidad,sk,self:mod,sk_warplightning,sk,sk
+sk_plagueclaw,Catapulta de Garra de Plaga,sk,self:mod,sk_plagueclaw,sk,sk
+sk_warpfire,Lanzallamas de Disformidad,sk,alias:mod,sk_ratlinggun,sk,sk
+sk_windmortar,Mortero de Viento Envenenado,sk,alias:mod,sk_plagueclaw,sk,sk
+sk_warpgrinder,Perforadora de Disformidad,sk,self:mod,sk_warpgrinder,sk,sk
+sk_doomflayer,Segadora del Destino,sk,self:mod,sk_doomflayer,sk,sk
+sk_plaguepriest_furnace,Sacerdote de la Plaga en Horno de la Plaga,sk,alias:mod,sk_greyseer_bell,sk,sk
+sk_doomwheel,Rueda de la Perdición,sk,self:mod,sk_doomwheel,sk,sk
+sk_hellpit,Abominación de la Fosa Infernal,sk,self:mod,sk_hellpit,sk,sk
+vc_count,Conde Vampiro,vc,self:mod,vc_count,vc,vc
+vc_ghoulking,Rey Ghoul Strigoi,vc,self:mod,vc_ghoulking,vc,vc
+vc_count_nightmare,Conde Vampiro en Pesadilla,vc,self:mod,vc_count_nightmare,vc,vc
+vc_count_dragon,Conde Vampiro en Dragón Zombi,vc,self:mod,vc_count_dragon,vc,vc
+vc_count_terror,Conde Vampiro en Terror Abisal,vc,self:mod,vc_count_terror,vc,vc
+vc_count_coven,Conde Vampiro en Trono del Aquelarre,vc,self:mod,vc_count_coven,vc,vc
+vc_thrall,Esbirro Vampiro,vc,self:mod,vc_thrall,vc,vc
+vc_thrall_nightmare,Esbirro Vampiro en Pesadilla,vc,self:mod,vc_thrall_nightmare,vc,vc
+vc_necromancer,Nigromante Maestro (nivel 3),vc,self:mod,vc_necromancer,vc,vc
+vc_necro_nightmare,Nigromante Maestro en Pesadilla (nivel 3),vc,self:mod,vc_necro_nightmare,vc,vc
+vc_acolyte,Acólito Nigromántico (nivel 1),vc,self:mod,vc_acolyte,vc,vc
+vc_wightking,Rey de los Tumularios,vc,self:mod,vc_wightking,vc,vc
+vc_wightlord,Señor Tumulario,vc,alias:mod,vc_wightking,vc,vc
+vc_wightking_steed,Rey de los Tumularios en Corcel Esquelético,vc,self:mod,vc_wightking_steed,vc,vc
+vc_wightlord_steed,Señor Tumulario en Corcel Esquelético,vc,alias:mod,vc_wightking_steed,vc,vc
+vc_knightshrouds,Caballero de las Mortajas,vc,self:mod,vc_knightshrouds,vc,vc
+vc_knightshrouds_steed,Caballero de las Mortajas en Corcel Etéreo,vc,self:mod,vc_knightshrouds_steed,vc,vc
+vc_zombies,Zombis,vc,self:mod,vc_zombies,vc,vc
+vc_skeletons,Guerreros Esqueleto,vc,self:mod,vc_skeletons,vc,vc
+vc_ghouls,Necrófagos de las Criptas,vc,self:mod,vc_ghouls,vc,vc
+vc_direwolves,Lobos Funestos,vc,self:mod,vc_direwolves,vc,vc
+vc_fellbats,Murciélagos Funestos,vc,self:mod,vc_fellbats,vc,vc
+vc_graveguard,Guardia de las Tumbas,vc,self:mod,vc_graveguard,vc,vc
+vc_blackknights,Caballeros Negros,vc,self:mod,vc_blackknights,vc,vc
+vc_spirithosts,Huestes Espectrales,vc,self:mod,vc_spirithosts,vc,vc
+vc_banshee,Banshee de las Tumbas,vc,self:mod,vc_banshee,vc,vc
+vc_cairnwraith,Espectro del Túmulo,vc,self:mod,vc_cairnwraith,vc,vc
+vc_hexwraith,Espectro Maldito,vc,self:mod,vc_hexwraith,vc,vc
+vc_bloodknights,Caballeros de Sangre,vc,self:mod,vc_bloodknights,vc,vc
+vc_vargheists,Vargheists,vc,self:mod,vc_vargheists,vc,vc
+vc_terrorgheist,Terrorgheist,vc,self:mod,vc_terrorgheist,vc,vc
+vc_blackcoach,Carruaje Negro,vc,self:mod,vc_blackcoach,vc,vc
+vc_batswarm,Enjambres de Murciélagos,vc,self:mod,vc_batswarm,vc,vc
+vc_horrors,Horrores de las Criptas,vc,self:mod,vc_horrors,vc,vc
+vc_varghulf,Varghulf,vc,self:mod,vc_varghulf,vc,vc
+vc_corpsecart,Carro de Cadáveres,vc,self:mod,vc_corpsecart,vc,vc
+vc_mortis,Motor Mortis,vc,self:mod,vc_mortis,vc,vc
+dm_herald_khorne,Heraldo de Khorne,dm,self:mod,dm_herald_khorne,dm,dm
+dm_herald_khorne_jug,Heraldo de Khorne en Juggernaut,dm,self:mod,dm_herald_khorne_jug,dm,dm
+dm_herald_nurgle,Heraldo de Nurgle,dm,self:mod,dm_herald_nurgle,dm,dm
+dm_herald_nurgle_pal,Heraldo de Nurgle en Palanquín,dm,self:mod,dm_herald_nurgle_pal,dm,dm
+dm_herald_slaanesh,Heraldo de Slaanesh,dm,self:mod,dm_herald_slaanesh,dm,dm
+dm_herald_slaanesh_steed,Heraldo de Slaanesh en Corcel,dm,self:mod,dm_herald_slaanesh_steed,dm,dm
+dm_herald_tzeentch,Heraldo de Tzeentch,dm,self:mod,dm_herald_tzeentch,dm,dm
+dm_herald_tzeentch_disc,Heraldo de Tzeentch en Disco,dm,self:mod,dm_herald_tzeentch_disc,dm,dm
+dm_herald_tzeentch_chariot,Heraldo de Tzeentch en Carro de Tzeentch,dm,self:mod,dm_herald_tzeentch_chariot,dm,dm
+dm_bloodthirster,Sanguinario,dm,self:mod,dm_bloodthirster,dm,dm
+dm_gud,Gran Inmundo,dm,self:mod,dm_gud,dm,dm
+dm_keeper,Guardián de Secretos,dm,self:mod,dm_keeper,dm,dm
+dm_lordchange,Señor del Cambio,dm,self:mod,dm_lordchange,dm,dm
+dm_prince,Príncipe Demonio,dm,self:mod,dm_prince,dm,dm
+dm_bloodletters,Sanguinarios de Khorne,dm,self:mod,dm_bloodletters,dm,dm
+dm_plaguebearers,Portadores de la Plaga de Nurgle,dm,self:mod,dm_plaguebearers,dm,dm
+dm_daemonettes,Demonetas de Slaanesh,dm,self:mod,dm_daemonettes,dm,dm
+dm_pinkhorrors,Horrores Rosados de Tzeentch,dm,self:mod,dm_pinkhorrors,dm,dm
+dm_nurglings,Nurglings,dm,self:mod,dm_nurglings,dm,dm
+dm_bluehorrors,Horrores Azules,dm,self:mod,dm_bluehorrors,dm,dm
+dm_fleshhounds,Sabuesos de Carne de Khorne,dm,self:mod,dm_fleshhounds,dm,dm
+dm_bloodcrushers,Machacasangre de Khorne,dm,self:mod,dm_bloodcrushers,dm,dm
+dm_plaguedrones,Zánganos de la Plaga de Nurgle,dm,self:mod,dm_plaguedrones,dm,dm
+dm_seekers,Buscadores de Slaanesh,dm,self:mod,dm_seekers,dm,dm
+dm_screamers,Chillones de Tzeentch,dm,self:mod,dm_screamers,dm,dm
+dm_flamers,Lanzallamas de Tzeentch,dm,self:mod,dm_flamers,dm,dm
+dm_furies,Furias,dm,self:mod,dm_furies,dm,dm
+dm_beast,Bestia de Nurgle,dm,self:mod,dm_beast,dm,dm
+dm_fiends,Engendros de Slaanesh,dm,self:mod,dm_fiends,dm,dm
+dm_skullcannon,Cañón de Calaveras de Khorne,dm,self:mod,dm_skullcannon,dm,dm
+dm_hellflayer,Hellflayer de Slaanesh,dm,alias:mod,dm_seekerchariot,dm,dm
+dm_brimstone,Horrores de Azufre de Tzeentch,dm,self:mod,dm_brimstone,dm,dm
+dm_seekerchariot,Carro de Buscadores de Slaanesh,dm,self:mod,dm_seekerchariot,dm,dm
+dm_soulgrinder,Moledor de Almas,dm,self:mod,dm_soulgrinder,dm,dm
+ok_tyrant,Tirano,ok,self:mod,ok_tyrant,ok,ok
+ok_tyrant_stone,Tirano en Cuernopétreo,ok,self:mod,ok_tyrant_stone,ok,ok
+ok_tyrant_thunder,Tirano en Colmillotrueno,ok,self:mod,ok_tyrant_thunder,ok,ok
+ok_bruiser,Matón,ok,alias:mod,ok_tyrant,ok,ok
+ok_bruiser_stone,Matón en Cuernopétreo,ok,self:mod,ok_bruiser_stone,ok,ok
+ok_bruiser_thunder,Matón en Colmillotrueno,ok,self:mod,ok_bruiser_thunder,ok,ok
+ok_hunter,Cazador,ok,self:mod,ok_hunter,ok,ok
+ok_hunter_stone,Cazador en Cuernopétreo,ok,self:mod,ok_hunter_stone,ok,ok
+ok_hunter_thunder,Cazador en Colmillotrueno,ok,self:mod,ok_hunter_thunder,ok,ok
+ok_butcher,Carnicero (nivel 1),ok,self:mod,ok_butcher,ok,ok
+ok_butcher_cauldron,Carnicero con Caldero (nivel 1),ok,self:mod,ok_butcher_cauldron,ok,ok
+ok_slaughtermaster,Maestro Matarife (nivel 3),ok,self:mod,ok_slaughtermaster,ok,ok
+ok_slaughter_cauldron,Maestro Matarife con Caldero (nivel 3),ok,self:mod,ok_slaughter_cauldron,ok,ok
+ok_firebelly,Panzafuego,ok,self:mod,ok_firebelly,ok,ok
+ok_bulls,Toros Ogro,ok,self:mod,ok_bulls,ok,ok
+ok_gnoblars,Gnoblars,ok,self:mod,ok_gnoblars,ok,ok
+ok_trappers,Trampeadores Gnoblar,ok,self:mod,ok_trappers,ok,ok
+ok_sabretusks,Colmillos de Sable,ok,self:mod,ok_sabretusks,ok,ok
+ok_ironguts,Panzahierro,ok,self:mod,ok_ironguts,ok,ok
+ok_leadbelchers,Plomiescupidores,ok,self:mod,ok_leadbelchers,ok,ok
+ok_maneaters,Devoradores,ok,self:mod,ok_maneaters,ok,ok
+ok_mournfang,Caballería Colmillotriste,ok,self:mod,ok_mournfang,ok,ok
+ok_yhetees,Yhetis,ok,self:mod,ok_yhetees,ok,ok
+ok_gorgers,Devoradores Gorger,ok,self:mod,ok_gorgers,ok,ok
+ok_giants,Gigante,ok,self:mod,ok_giants,ok,ok
+ok_ironblaster,Cañón de Hierro Ogro,ok,self:mod,ok_ironblaster,ok,ok
+ok_scraplauncher,Lanzachatarra Gnoblar,ok,self:mod,ok_scraplauncher,ok,ok
+ok_stonehorn,Cuernopétreo,ok,self:mod,ok_stonehorn,ok,ok
+ok_thundertusk,Colmillotrueno,ok,self:mod,ok_thundertusk,ok,ok
+cd_castellan,Castellán Infernal,cd,self:mod,cd_castellan,cd,cd
+cd_seneschal,Senescal Infernal,cd,self:mod,cd_seneschal,cd,cd
+cd_daemonsmith,Forjademonios,cd,self:mod,cd_daemonsmith,cd,cd
+cd_prophet,Profeta Hechicero (nivel 3),cd,self:mod,cd_prophet,cd,cd
+cd_daemonsmith_taurus,Forjademonios en Gran Taurus,cd,self:mod,cd_daemonsmith_taurus,cd,cd
+cd_prophet_taurus,Profeta Hechicero en Gran Taurus (nivel 3),cd,self:mod,cd_prophet_taurus,cd,cd
+cd_khan,Khan Hobgoblin,cd,self:mod,cd_khan,cd,cd
+cd_khan_wolf,Khan Hobgoblin en Lobo Gigante,cd,self:mod,cd_khan_wolf,cd,cd
+cd_taruk,Taur'ruk Centauro Toro,cd,self:mod,cd_taruk,cd,cd
+cd_guard,Guardia Infernal,cd,self:mod,cd_guard,cd,cd
+cd_hobgoblins,Hobgoblins,cd,self:mod,cd_hobgoblins,cd,cd
+cd_wolfriders,Jinetes de Lobo Hobgoblin,cd,self:mod,cd_wolfriders,cd,cd
+cd_blunderbuss,Guardia Infernal con Trabuco,cd,self:mod,cd_blunderbuss,cd,cd
+cd_ironsworn,Juramentados Infernales,cd,self:mod,cd_ironsworn,cd,cd
+cd_hailshot,Juramentados con Fusil de Granizo,cd,self:mod,cd_hailshot,cd,cd
+cd_render,Destripadores Centauro Toro,cd,self:mod,cd_render,cd,cd
+cd_centaurs,Centauros Toro,cd,self:mod,cd_centaurs,cd,cd
+cd_kdaai,K'daai Nacidos del Fuego,cd,self:mod,cd_kdaai,cd,cd
+cd_manburner,K'daai Quemahombres,cd,self:mod,cd_manburner,cd,cd
+cd_taurus,Gran Taurus,cd,self:mod,cd_taurus,cd,cd
+cd_mortar,Mortero Terremoto,cd,self:mod,cd_mortar,cd,cd
+cd_rocket,Lanzacohetes Gritamuertes,cd,self:mod,cd_rocket,cd,cd
+cd_magma,Cañón de Magma,cd,self:mod,cd_magma,cd,cd
+cd_bolt,Lanzavirotes Hobgoblin,cd,self:mod,cd_bolt,cd,cd
+cd_ironDaemon,Máquina de Guerra Demonio de Hierro,cd,self:mod,cd_ironDaemon,cd,cd
+ct_gatekeeper,Guardián de la Puerta,ct,self:mod,ct_gatekeeper,ct,ct
+ct_gatekeeper_horse,Guardián de la Puerta a caballo,ct,self:mod,ct_gatekeeper_horse,ct,ct
+ct_gatemaster,Maestro de la Puerta,ct,self:mod,ct_gatemaster,ct,ct
+ct_gatemaster_horse,Maestro de la Puerta a caballo,ct,self:mod,ct_gatemaster_horse,ct,ct
+ct_magistrate,Magistrado Señor,ct,self:mod,ct_magistrate,ct,ct
+ct_magistrate_lantern,Magistrado Señor en Linterna Celeste,ct,self:mod,ct_magistrate_lantern,ct,ct
+ct_strategist,Estratega,ct,self:mod,ct_strategist,ct,ct
+ct_strategist_lantern,Estratega en Linterna Celeste,ct,self:mod,ct_strategist_lantern,ct,ct
+ct_shugengan,Señor Shugengan (nivel 2),ct,self:mod,ct_shugengan,ct,ct
+ct_shugengan_gen,General Shugengan (nivel 1),ct,self:mod,ct_shugengan_gen,ct,ct
+ct_miaoying,"Miao Ying, el Dragón de la Tormenta (forma Dragón)",ct,self:mod,ct_miaoying,ct,ct
+ct_miaoying_h,"Miao Ying, el Dragón de la Tormenta (forma Humana)",ct,alias:mod,ct_gatemaster,ct,ct
+ct_jade,Guerreros de Jade (alabardas),ct,self:mod,ct_jade,ct,ct
+ct_jade_spear,Guerreros de Jade (escudos),ct,self:mod,ct_jade_spear,ct,ct
+ct_lancers,Lanceros de Jade,ct,self:mod,ct_lancers,ct,ct
+ct_levy,Leva Campesina (lanzas largas),ct,alias:mod,ct_jade_spear,ct,ct
+ct_levy_bow,Leva Campesina (arcos de guerra),ct,alias:mod,ct_jade,ct,ct
+ct_crane,Equipos de Artilleros Grulla,ct,self:mod,ct_crane,ct,ct
+ct_ironhail,Fusileros Granizo de Hierro,ct,self:mod,ct_ironhail,ct,ct
+ct_astromancer,Astromante nivel 1,ct,self:mod,ct_astromancer,ct,ct
+ct_astromancer_horse,Astromante a caballo nivel 1,ct,self:mod,ct_astromancer_horse,ct,ct
+ct_supreme,Astromante Supremo nivel 2,ct,alias:mod,ct_strategist,ct,ct
+ct_supreme_horse,Astromante Supremo a caballo nivel 2,ct,alias:mod,ct_gatemaster_horse,ct,ct
+ct_cannon,Gran Cañón Cathayano,ct,self:mod,ct_cannon,ct,ct
+ct_rockets,Batería de Cohetes Lluvia de Fuego,ct,self:mod,ct_rockets,ct,ct
+ct_lanterns,Linterna Celeste,ct,self:mod,ct_lanterns,ct,ct
+ct_lanterns_amb,Linterna Celeste (Globo de guerra),ct,alias:mod,ct_lanterns,ct,ct
+ct_sentinel,Centinela Cathayano (terracota),ct,self:mod,ct_sentinel,ct,ct
+ct_sentinel_jade,Centinela Cathayano (jade),ct,alias:mod,ct_sentinel,ct,ct
+ct_sentinel_obsidian,Centinela Cathayano (obsidiana),ct,alias:mod,ct_sentinel,ct,ct
+ct_sentinel_granite,Centinela Cathayano (granito),ct,alias:mod,ct_sentinel,ct,ct
+ct_sentinel_warpstone,Centinela Cathayano (piedra bruja),ct,alias:mod,ct_sentinel,ct,ct
+we_glade_riders_sk,Jinetes del Claro (Espíritu de Kurnous),wood,alias:realm,we_glade_riders,wood,wood
+we_warhawks_sk,Jinetes de Halcón de Guerra (Espíritu de Kurnous),wood,alias:realm,we_warhawks,wood,wood
+we_pack_hounds_sk,Manada: Sabuesos del Bosque Profundo (Espíritu de Kurnous),wood,alias:mod,we_pack_hounds,wood,wood
+we_pack_cats_sk,Manada: Felinos del Bosque (Espíritu de Kurnous),wood,procedural,,,
+we_pack_boars_sk,Manada: Jabalíes Silvanos (Espíritu de Kurnous),wood,procedural,,,
+we_pack_bears_sk,Manada: Osos de Loren (Espíritu de Kurnous),wood,procedural,,,
+dm_herald_khorne_throne,Heraldo de Khorne en Trono de Sangre,dm,self:mod,dm_herald_khorne_throne,dm,dm
+dm_herald_slaanesh_chariot,Heraldo de Slaanesh en Carro Buscador,dm,self:mod,dm_herald_slaanesh_chariot,dm,dm
+dm_herald_slaanesh_exalted,Heraldo de Slaanesh en Carro Buscador Exaltado,dm,self:mod,dm_herald_slaanesh_exalted,dm,dm
+de_deathhag_cauldron,Bruja Sanguinaria en Caldero de Sangre,de,self:realm,de_deathhag_cauldron,de,de
+de_dreadlord_chariot,Señor Oscuro en Carro de Gélidos,de,self:mod,de_dreadlord_chariot,de,de
+de_master_chariot,Noble Oscuro en Carro de Gélidos,de,self:mod,de_master_chariot,de,de
+de_dreadlord_manticore,Señor Oscuro en Mantícora,de,self:mod,de_dreadlord_manticore,de,de
+de_sorceress_pegasus,Hechicera Oscura en Pegaso Oscuro,de,self:mod,de_sorceress_pegasus,de,de
+de_supreme_pegasus,Suprema Hechicera en Pegaso Oscuro,de,self:mod,de_supreme_pegasus,de,de
+de_sorceress_steed,Hechicera Oscura en Corcel Oscuro,de,alias:mod,de_dreadlord_steed,de,de
+de_supreme_steed,Suprema Hechicera en Corcel Oscuro,de,alias:mod,de_dreadlord_steed,de,de
+de_sorceress_cold,Hechicera Oscura en Gélido,de,alias:mod,de_supreme_cold,de,de
+de_beastmaster_manticore,Gran Maestro de Bestias en Mantícora,de,self:mod,de_beastmaster_manticore,de,de
+de_beastmaster_chariot,Gran Maestro de Bestias en Carro Corredor,de,self:mod,de_beastmaster_chariot,de,de
+de_shrine,Santuario Sangriento,de,alias:mod,de_medusa,de,de
+de_supreme_dragon,Suprema Hechicera en Dragón Negro (nivel 3),de,alias:mod,de_dreadlord_dragon,de,de
+dm_burningchariot,Carro Ardiente de Tzeentch,dm,alias:mod,dm_burning,dm,dm
+wolf_riders_snk,Jinetes de Lobo de Kiknik (Todos sigilosos: Emboscadores),orcs,alias:realm,wolf_riders,,orcs
+orc_bigboss_boar,Gran Jefe Orco sobre jabalí,orcs,alias:mod,orc_warboss_boar,orcs,orcs
+black_warboss_boar,Jefe de Guerra Orco Negro sobre jabalí,orcs,alias:mod,orc_warboss_boar,orcs,orcs
+black_bigboss_boar,Gran Jefe Orco Negro sobre jabalí,orcs,alias:mod,orc_warboss_boar,orcs,orcs
+orc_weirdboy_boar,Chamán Orco sobre jabalí (nivel 1),orcs,self:mod,orc_weirdboy_boar,orcs,orcs
+orc_weirdnob_boar,Chamán Mayor Orco sobre jabalí (nivel 3),orcs,self:mod,orc_weirdnob_boar,orcs,orcs
+gob_warboss_spider,Jefe de Guerra Goblin sobre araña gigante,orcs,self:mod,gob_warboss_spider,orcs,orcs
+gob_bigboss_spider,Gran Jefe Goblin sobre araña gigante,orcs,self:mod,gob_bigboss_spider,orcs,orcs
+gob_warboss_wolf,Jefe de Guerra Goblin sobre lobo gigante,orcs,alias:realm,wolf_riders,,orcs
+gob_warboss_wolf_amb,Jefe de Guerra Goblin sobre lobo gigante (Cazadores astutos: Emboscador),orcs,alias:realm,wolf_riders,,orcs
+gob_bigboss_wolf,Gran Jefe Goblin sobre lobo gigante,orcs,alias:realm,wolf_riders,,orcs
+gob_bigboss_wolf_amb,Gran Jefe Goblin sobre lobo gigante (Cazadores astutos: Emboscador),orcs,alias:realm,wolf_riders,,orcs
+gob_oddnob_wolf,Chamán Goblin sobre lobo gigante (nivel 3),orcs,alias:realm,wolf_riders,,orcs
+gob_oddnob_wolf_amb,Chamán Goblin sobre lobo gigante (nivel 3) (Cazadores astutos: Emboscador),orcs,alias:realm,wolf_riders,,orcs
+gob_oddgit_wolf,Chamán Goblin sobre lobo gigante (nivel 1),orcs,alias:realm,wolf_riders,,orcs
+gob_oddgit_wolf_amb,Chamán Goblin sobre lobo gigante (nivel 1) (Cazadores astutos: Emboscador),orcs,alias:realm,wolf_riders,,orcs
+black_warboss_chariot,Jefe de Guerra Orco Negro en Carro de Jabalíes,orcs,alias:mod,orc_boar_chariot,orcs,orcs
+black_bigboss_chariot,Gran Jefe Orco Negro en Carro de Jabalíes,orcs,alias:mod,orc_boar_chariot,orcs,orcs
+wolf_riders_hp,Jinetes de Lobo (Manadas de caza: Orden cerrado y Horda),orcs,alias:realm,wolf_riders,,orcs
+wolf_riders_amb_hp,Jinetes de Lobo Emboscadores (Manadas de caza: Orden cerrado y Horda),orcs,alias:realm,wolf_riders,,orcs
+ct_cannon_ogre,Gran Cañón Cathayano (con Cargador ogro),ct,alias:mod,ct_cannon,ct,ct
+ct_cannon_ogre_gp,Gran Cañón Cathayano (con Cargador ogro y bombas de pólvora),ct,alias:mod,ct_cannon,ct,ct
+ct_rockets_ogre,Batería de Cohetes Lluvia de Fuego (con Cargador ogro),ct,alias:mod,ct_rockets,ct,ct
+ct_rockets_ogre_gp,Batería de Cohetes Lluvia de Fuego (con Cargador ogro y bombas de pólvora),ct,alias:mod,ct_rockets,ct,ct
+ct_jade_cdg,Guerreros de Jade (alabardas) (Guardia Celestial del Dragón),ct,alias:mod,ct_jade,ct,ct
+ct_lancers_cdg,Lanceros de Jade (Guardia Celestial del Dragón),ct,alias:mod,ct_lancers,ct,ct
+he_seaguard_g,Guardia del Mar (Orgullo de la Flota: Unidad regimental),he,alias:mod,he_seaguard,he,he
+he_seaguard_dr,Guardia del Mar (Orgullo de la Flota: Disciplinados),he,alias:mod,he_seaguard,he,he
+he_spearmen_lc,Lanceros Elfos (Guerreros de Chrace: Capa de león),he,alias:realm,he_spearmen,he,he
+he_spearmen_mc,Lanceros Elfos (Sendas ocultas: Moverse a cubierto),he,alias:realm,he_spearmen,he,he
+he_spearmen_lcmc,Lanceros Elfos (Capa de león + Sendas ocultas),he,alias:realm,he_spearmen,he,he
+he_archers_lc,Arqueros Elfos (Guerreros de Chrace: Capa de león),he,alias:realm,he_archers,he,he
+he_archers_mc,Arqueros Elfos (Sendas ocultas: Moverse a cubierto),he,alias:realm,he_archers,he,he
+he_archers_lcmc,Arqueros Elfos (Capa de león + Sendas ocultas),he,alias:realm,he_archers,he,he
+he_shadow_amb,Guerreros Sombríos (Montaraces del Viejo Mundo: Emboscadores),he,alias:realm,he_shadow,he,he
+he_skycutter_amb,Cortacielos (De las nubes de tormenta: Emboscador),he,alias:realm,he_skycutter,he,he
+he_skycutter_bt_amb,Cortacielos con Lanzavirotes (De las nubes: Emboscador),he,alias:realm,he_skycutter,he,he
+we_dryads_amb,Dríadas (Bosque Despierto: Emboscadores),wood,alias:realm,we_dryads,wood,wood
+we_treekin_amb,Parientes del Árbol (Bosque Despierto: Emboscadores),wood,alias:realm,we_treekin,wood,wood
+we_treeman_amb,Hombre Árbol (Bosque Despierto: Emboscador),wood,alias:realm,we_treeman,wood,wood
+we_ancient_amb,Anciano Hombre Árbol (nivel 2) (Bosque Despierto: Emboscador),wood,alias:realm,we_ancient,wood,wood
+road_wardens,Guardacaminos del Imperio,empire,alias:mod,outriders,empire,empire
+road_wardens_p,Guardacaminos del Imperio (pistolas),empire,alias:mod,outriders,empire,empire
+teutogen,Guardia Teutógena,empire,self:mod,teutogen,empire,empire
+emp_harbinger,Heraldo del Apocalipsis,empire,alias:mod,emp_priest,empire,empire
+imp_ogres,Ogros Imperiales (mercenarios),ok,self:mod,imp_ogres,ok,ok
+dw_impmerc,Mercenarios Enanos Imperiales,dw,alias:mod,dw_warriors,dw,dw
+dw_impmerc_gw,Mercenarios Enanos Imperiales (armas a dos manos),dw,alias:mod,dw_warriors,dw,dw
+dw_impmerc_sp,Mercenarios Enanos Imperiales (lanzas),dw,alias:mod,dw_warriors,dw,dw
+dw_impmerc_xb,Mercenarios Enanos Imperiales (ballestas),dw,alias:mod,dw_warriors,dw,dw
+dw_impmerc_hg,Mercenarios Enanos Imperiales (arcabuces),dw,alias:mod,dw_warriors,dw,dw
+empire_knights_ww,"Caballeros del Imperio (Orden del Lobo Blanco, mercenarios)",empire,alias:realm,empire_knights,empire,empire
+inner_circle_ww,"Caballeros del Círculo Interior (Orden del Lobo Blanco, mercenarios)",empire,alias:mod,inner_circle,empire,empire
+dw_royalwarriors_ga,Guerreros del Clan Real (grandes hachas de gromril),dw,alias:realm,dw_longbeards,,dw
+dw_sapper,Ingeniero Zapador,dw,alias:mod,dw_engineer,dw,dw
+dw_thunderers_em,Atronadores (Francotiradores expedicionarios),dw,alias:realm,dw_thunderers,dw,dw
+woc_chieftain,Jefe de Tribu Marauder,woc,alias:mod,woc_aspiring,woc,woc
+woc_berserkers,Berserkers de la Tribu Marauder,woc,alias:realm,woc_marauders,woc,woc
+woc_chieftain_horse,Jefe de Tribu Marauder (caballo de guerra),woc,self:mod,woc_chieftain_horse,woc,woc
+woc_huscarls,Huscarls de la Tribu Marauder,woc,alias:mod,woc_horsemen,woc,woc
+bm_centigors_sons,Hijos de Ghorros (Centigors),bm,alias:mod,bm_centigors,bm,bm
+woc_skinwolves,Lobos de Piel,woc,procedural,,,
+woc_chosen_chariot,Carro del Caos de Elegidos,woc,self:mod,woc_chosen_chariot,woc,woc
+woc_marauders_amb,Bárbaros del Caos (Incursores marinos: Emboscadores),woc,alias:realm,woc_marauders,woc,woc
+woc_marauders_gw_amb,Bárbaros del Caos a dos manos (Incursores marinos: Emboscadores),woc,alias:realm,woc_marauders,woc,woc
+woc_horsemen_amb,Jinetes Bárbaros (Incursores marinos: Emboscadores),woc,alias:mod,woc_horsemen,woc,woc
+woc_aspiring_amb,Campeón Aspirante (Emboscador),woc,alias:mod,woc_aspiring,woc,woc
+woc_marauders_famb,Bárbaros del Caos (Emboscadores gratis: Frydaal),woc,alias:realm,woc_marauders,woc,woc
+woc_marauders_gw_famb,Bárbaros del Caos (armas a dos manos) (Emboscadores gratis: Frydaal),woc,alias:realm,woc_marauders,woc,woc
+woc_horsemen_famb,Jinetes Bárbaros (Emboscadores gratis: Frydaal),woc,alias:mod,woc_horsemen,woc,woc
+woc_cultists,Cultistas del Caos,woc,alias:realm,woc_marauders,woc,woc
+woc_magister,Magister Cultista (nivel 1),woc,alias:realm,woc_ex_sorc,woc,woc
+woc_champion_ruin,Campeón de la Ruina,woc,alias:mod,woc_aspiring,woc,woc
+bm_chieftain_ruin,Jefe de la Ruina,bm,alias:realm,bm_wargor,,bm
+tk_guardchariot,Carros de la Guardia de la Tumba,tk,alias:mod,tk_chariot,tk,tk
+tk_archnecro,Arch Necrotecto,tk,alias:mod,tk_necrotect,tk,tk
+tk_vushabti,Ushabti Venerables,tk,alias:mod,tk_ushabti,tk,tk
+tk_necroserpent,Necroserpientes,tk,procedural,,,
+bm_primalhounds,Perros Primigenios,bm,alias:mod,bm_hounds,bm,bm
+woc_hhandler,Cuidador de Perros del Caos,woc,self:mod,woc_hhandler,woc,woc
+bm_ravager,Ungor Ravager,bm,alias:mod,bm_ungor,bm,bm
+lm_skinkhandler,Cuidador Skink,lm,self:mod,lm_skinkhandler,lm,lm
+we_beastkeeper,Cuidador de Bestias,wood,ninguno/genérico,,,
+squig_herder,Pastor de Garrapatos,orcs,alias:realm,squig_herd,,orcs
+sk_packmaster,Maestro de Manada,sk,self:mod,sk_packmaster,sk,sk
+sk_thingscatcher,Maestro de Manada con Cazacosas,sk,ninguno/genérico,,,
+bm_warherd,Manada Primigenia (Gors con escudo; Ungors con lanzas de empuje),bm,alias:mod,bm_gor,bm,bm
+bm_warherd_u,Ungor de Manada,bm,alias:mod,bm_ungor,bm,bm
+bm_warherd_shtw,Manada Primigenia (Gors con escudo; Ungors con lanzas arrojadizas),bm,alias:mod,bm_gor,bm,bm
+bm_warherd_shtw_u,Ungor de Manada,bm,alias:mod,bm_ungor,bm,bm
+bm_warherd_awth,Manada Primigenia (Gors con armas de mano adicionales; Ungors con lanzas de empuje),bm,alias:mod,bm_gor_aw,bm,bm
+bm_warherd_awth_u,Ungor de Manada,bm,alias:mod,bm_ungor,bm,bm
+bm_warherd_awtw,Manada Primigenia (Gors con armas de mano adicionales; Ungors con lanzas arrojadizas),bm,alias:mod,bm_gor_aw,bm,bm
+bm_warherd_awtw_u,Ungor de Manada,bm,alias:mod,bm_ungor,bm,bm
+lm_oldblood_carno,Veterano Sangrevieja en Carnosaurio,lm,self:mod,lm_oldblood_carno,lm,lm
+lm_scar_carno,Veterano Cicatrices en Carnosaurio,lm,self:mod,lm_scar_carno,lm,lm
+woc_spawn_khorne,Engendros de Khorne,woc,alias:mod,woc_spawn,woc,woc
+woc_spawn_nurgle,Engendros de Nurgle,woc,alias:mod,woc_spawn,woc,woc
+woc_spawn_slaanesh,Engendros de Slaanesh,woc,alias:mod,woc_spawn,woc,woc
+woc_spawn_tzeentch,Engendros de Tzeentch,woc,alias:mod,woc_spawn,woc,woc
+cd_prophet_lammasu,Profeta Hechicero en Lammasu (nivel 3),cd,alias:mod,cd_prophet_taurus,cd,cd
+cd_prophet_bale,Profeta Hechicero en Taurus Funesto (nivel 3),cd,alias:mod,cd_prophet_taurus,cd,cd
+cd_daemonsmith_lammasu,Forjademonios en Lammasu,cd,alias:mod,cd_prophet_taurus,cd,cd
+cd_mortar_hb,Mortero Terremoto (Ligado al infierno),cd,alias:mod,cd_mortar,cd,cd
+cd_rocket_hb,Lanzacohetes Gritamuertes (Ligado al infierno),cd,alias:mod,cd_rocket,cd,cd
+cd_magma_hb,Cañón de Magma (Ligado al infierno),cd,alias:mod,cd_magma,cd,cd
+bm_gor_amb,Gors (escudos) (Emboscadores),bm,alias:mod,bm_gor,bm,bm
+bm_gor_aw_amb,Gors (dos armas) (Emboscadores),bm,alias:mod,bm_gor_aw,bm,bm
+bm_ungor_amb,Ungors (Emboscadores),bm,alias:mod,bm_ungor,bm,bm
+bm_ungor_bow_amb,Ungors con arcos cortos (Emboscadores),bm,alias:mod,bm_ungor_bow,bm,bm
+dw_cannon_ff,Cañón Enano (Función sobre forma),dw,alias:mod,dw_cannon,dw,dw
+dw_organ_ff,Cañón Órgano (Función sobre forma),dw,alias:realm,dw_organ,,dw
+dw_flame_ff,Cañón Lanzallamas (Función sobre forma),dw,alias:mod,dw_flame,dw,dw
+tk_skirmishers_amb,Escaramuzadores Esqueleto (Emboscar: gratis),tk,alias:mod,tk_skirmishers,tk,tk
+tk_horse_archers_cr,Arqueros Esqueleto a caballo (Corredores de carro),tk,alias:mod,tk_horse_archers,tk,tk
+tk_horse_archers_mo,Arqueros Esqueleto a caballo (Jinetes veteranos: Corredores gratis),tk,alias:mod,tk_horse_archers,tk,tk
+dw_slayers_g,Matatrolls con Matagigantes,dw,alias:mod,dw_slayers,dw,dw
+state_troops,Tropas Estatales,empire,alias:mod,state_swords,empire,empire
+state_vets,Tropas Estatales Veteranas,empire,alias:mod,state_veterans,empire,empire
+night_gobs,Goblins Nocturnos,orcs,alias:mod,night_goblins,orcs,orcs
+boar_riders,Jinetes de Jabalí,orcs,alias:mod,boar_boyz,orcs,orcs
+br_duke_foot,Duque de Bretonia a pie,bret,alias:realm,br_realm_foot,,bret
+br_duke_peg,Duque de Bretonia en Pegaso con barda,bret,alias:realm,br_pegasus,bret,bret
+br_duke_rpeg,Duque de Bretonia en Pegaso Real,bret,alias:mod,br_baron_pegasus,bret,bret
+br_baron_foot,Barón de Bretonia a pie,bret,alias:realm,br_realm_foot,,bret
+br_baron_peg,Barón de Bretonia en Pegaso con barda,bret,alias:realm,br_pegasus,bret,bret
+br_baron_hippo,Barón de Bretonia en Hipogrifo,bret,alias:mod,br_duke_hippo,bret,bret
+br_paladin_foot,Paladín de Bretonia a pie,bret,alias:realm,br_realm_foot,,bret
+br_paladin_peg,Paladín de Bretonia en Pegaso con barda,bret,alias:realm,br_pegasus,bret,bret
+br_paladin_rpeg,Paladín de Bretonia en Pegaso Real,bret,alias:mod,br_baron_pegasus,bret,bret
+br_prophetess_war16,Profetisa en Corcel bretoniano (nivel 3),bret,alias:mod,br_prophetess_war,bret,
+br_damsel_war16,Doncella en Corcel bretoniano (nivel 1),bret,alias:mod,br_prophetess_war,bret,
+br_prophetess_war12,Profetisa en Corcel (nivel 3),bret,alias:mod,br_prophetess_war,bret,
+br_damsel_war12,Doncella en Corcel (nivel 1),bret,alias:mod,br_prophetess_war,bret,
+br_prophetess_uni,Profetisa en Unicornio (nivel 3),bret,self:mod,br_prophetess_uni,bret,bret
+br_damsel_uni,Doncella en Unicornio (nivel 1),bret,alias:mod,br_prophetess_uni,bret,bret
+br_prophetess_rpeg,Profetisa en Pegaso Real (nivel 3),bret,alias:mod,br_baron_pegasus,bret,bret
+br_sergeant_mtd,Sargento de Armas a caballo,bret,alias:realm,br_baron,,bret
+he_garrison_eagle,Comandante de Guarnición en Gran Águila,he,alias:mod,he_noble_eagle,he,he
+he_garrison_griffon,Comandante de Guarnición en Grifo,he,alias:mod,he_noble_griffon,he,he
+he_garrison_skycutter,Comandante de Guarnición en Cortacielos de Lothern,he,alias:realm,he_skycutter,he,he
+he_garrison_skycutter_amb,Comandante de Guarnición en Cortacielos (De las nubes: Emboscador),he,alias:realm,he_skycutter,he,he
+woc_lord_cchariot,Señor del Caos en Carro de Elegidos,woc,alias:mod,woc_lord_chariot,woc,woc
+woc_exalted_cchariot,Campeón Exaltado en Carro de Elegidos,woc,alias:mod,woc_lord_chariot,woc,woc
+woc_aspiring_cchariot,Campeón Aspirante en Carro de Elegidos,woc,self:mod,woc_aspiring_cchariot,woc,woc
+tk_cohort,Cohorte de Infantería Esqueleto,tk,alias:realm,tk_warriors,,tk
+tk_cohort_ph,Cohorte de Infantería Esqueleto (Falange),tk,alias:realm,tk_warriors,,tk
+tk_cohort_a,Arquero de la Hueste Real,tk,alias:mod,tk_archers,tk,tk
+tk_cohort_cav,Cohorte de Caballería Esqueleto,tk,alias:mod,tk_horsemen,tk,tk
+tk_cohort_cav_cc,Cohorte de Caballería Esqueleto (Contracarga),tk,alias:mod,tk_horsemen,tk,tk
+tk_cohort_ca,Arquero a caballo de la Hueste Real,tk,alias:mod,tk_horse_archers,tk,tk
+tk_cohort_ca_cc,Arquero a caballo de la Hueste Real,tk,alias:mod,tk_horse_archers,tk,tk
+emp_harald,"Harald Gemunsen, Gran Maestre de los Caballeros Pantera",empire,alias:mod,emp_grandmaster,empire,empire
+emp_hans,General Hans von Löwenhacke,empire,alias:mod,emp_grandmaster,empire,empire
+dw_thorgrim,"Thorgrim Ulleksson, Kharl del Dammaz Kron",dw,alias:realm,dw_king,dw,dw
+dw_ungrim,"Ungrim Ironfist, Rey Matador de Karak Kadrin",dw,alias:realm,dw_king,dw,dw
+dw_burlok,Burlok Damminson,dw,alias:realm,dw_king,dw,dw
+woc_frydaal,Frydaal la Forjadora de Cadenas,woc,alias:realm,woc_lord,,woc
+tk_apophas,"Príncipe Apophas, el Escarabajo Maldito",tk,alias:mod,tk_king,tk,tk
+tk_nekaph,"Nekaph, Emisario de Settra",tk,alias:mod,tk_king,tk,tk
+bm_kralmaw,"Kralmaw, el Profeta de la Ruina",bm,alias:realm,bm_gbs,,bm
+bm_ghorros,Ghorros Warhoof,bm,self:mod,bm_ghorros,bm,bm
+tk_king_steed,Rey Funerario en Corcel Esquelético,tk,ninguno/genérico,,,
+tk_king_barded,Rey Funerario en Corcel Esquelético Acorazado,tk,ninguno/genérico,,,
+tk_prince_steed,Príncipe Funerario en Corcel Esquelético,tk,ninguno/genérico,,,
+tk_prince_barded,Príncipe Funerario en Corcel Esquelético Acorazado,tk,ninguno/genérico,,,
+tk_herald_steed,Heraldo Real en Corcel Esquelético,tk,ninguno/genérico,,,
+tk_herald_barded,Heraldo Real en Corcel Esquelético Acorazado,tk,ninguno/genérico,,,
+tk_hpriest_steed,Sumo Sacerdote Funerario (nivel 3) en Corcel Esquelético,tk,ninguno/genérico,,,
+tk_hpriest_barded,Sumo Sacerdote Funerario (nivel 3) en Corcel Esquelético Acorazado,tk,ninguno/genérico,,,
+tk_settra,Settra el Imperecedero,tk,alias:mod,tk_king_chariot,tk,tk
+woc_gspawn,Engendro Gigante del Caos,woc,alias:mod,bm_gspawn,bm,bm
+woc_gspawnk,Engendro Gigante del Caos de Khorne,woc,alias:mod,bm_gspawn,bm,bm
+woc_gspawnn,Engendro Gigante del Caos de Nurgle,woc,alias:mod,bm_gspawn,bm,bm
+woc_gspawns,Engendro Gigante del Caos de Slaanesh,woc,alias:mod,bm_gspawn,bm,bm
+woc_gspawnt,Engendro Gigante del Caos de Tzeentch,woc,alias:mod,bm_gspawn,bm,bm
+bm_gspawn,Engendro Gigante del Caos,bm,self:mod,bm_gspawn,bm,bm
+bm_gspawnk,Engendro Gigante del Caos de Khorne,bm,alias:mod,bm_gspawn,bm,bm
+bm_gspawnn,Engendro Gigante del Caos de Nurgle,bm,alias:mod,bm_gspawn,bm,bm
+bm_gspawns,Engendro Gigante del Caos de Slaanesh,bm,alias:mod,bm_gspawn,bm,bm
+bm_gspawnt,Engendro Gigante del Caos de Tzeentch,bm,alias:mod,bm_gspawn,bm,bm
+bm_preyton,Preyton,bm,self:mod,bm_preyton,bm,bm
+bm_preyton_amb,Preyton (Emboscador),bm,alias:mod,bm_preyton,bm,bm
+bm_preyton_fr,Preyton (Frenesí),bm,alias:mod,bm_preyton,bm,bm
+woc_warpfire,Dragón Warpfire,woc,alias:mod,woc_lord_dragon,woc,woc
+woc_warpfire_w1,Dragón Warpfire (Mago nivel 1),woc,alias:mod,woc_lord_dragon,woc,woc
+woc_warpfire_w2,Dragón Warpfire (Mago nivel 2),woc,alias:mod,woc_lord_dragon,woc,woc
+war_wagon,Carro de Guerra,empire,alias:mod,steam_tank,empire,empire
+emp_engineer_wagon,Ingeniero Imperial en Carro de Guerra,empire,alias:mod,steam_tank,empire,empire
+dm_herald_slaanesh_w1,Heraldo de Slaanesh (Mago nv 1),dm,alias:mod,dm_herald_slaanesh,dm,dm
+dm_herald_slaanesh_w2,Heraldo de Slaanesh (Mago nv 2),dm,alias:mod,dm_herald_slaanesh,dm,dm
+dm_herald_slaanesh_steed_w1,Heraldo de Slaanesh en Corcel (Mago nv 1),dm,alias:mod,dm_herald_slaanesh_steed,dm,dm
+dm_herald_slaanesh_steed_w2,Heraldo de Slaanesh en Corcel (Mago nv 2),dm,alias:mod,dm_herald_slaanesh_steed,dm,dm
+ct_lanterns_hail,Linterna Celeste (fusiles de granizo),ct,alias:mod,ct_ironhail,ct,ct
+ct_lanterns_amb_hail,"Linterna Celeste (Globo de guerra, fusiles de granizo)",ct,alias:mod,ct_ironhail,ct,ct
+cd_blackboss,Jefe Orco Negro (aliado de los Enanos del Caos),cd,alias:mod,black_bigboss,orcs,orcs
+cd_blackorcs,Mob de Orcos Negros (aliados de los Enanos del Caos),cd,alias:mod,black_orcs,orcs,orcs
+cd_hellcannon,Cañón Infernal (Guerreros del Caos),cd,alias:mod,woc_hellcannon,woc,woc
+vc_risen,Zombi Resucitado,vc,alias:mod,vc_zombies,vc,vc
+dm_burning,Carro Ardiente de Tzeentch,dm,self:mod,dm_burning,dm,dm
+de_scourge,Carros Azote (Scourgerunner),de,self:mod,de_scourge,de,de
+de_coldchariot,Carro de Gélidos,de,procedural,,,
+cd_sneakygits,Soplones Furtivos,cd,self:mod,cd_sneakygits,cd,cd
+vc_necro_terror,Nigromante Maestro en Terror Abisal (nivel 3),vc,alias:mod,vc_count_terror,vc,vc
+vc_necro_dragon,Nigromante Maestro en Dragón Zombi (nivel 3),vc,alias:mod,vc_count_dragon,vc,vc
+vc_thrall_coven,Esbirro Vampiro en Trono del Aquelarre,vc,self:mod,vc_thrall_coven,vc,vc
+vc_ghoulking_terror,Rey Ghoul Strigoi en Terrorgheist,vc,alias:mod,vc_terrorgheist,vc,vc
+vc_necro_mortis,Nigromante Maestro en Motor Mortis (nivel 3),vc,alias:mod,vc_mortis,vc,vc
+vc_acolyte_mortis,Acólito Nigromántico en Motor Mortis (nivel 1),vc,alias:mod,vc_mortis,vc,vc
+vc_acolyte_nightmare,Acólito Nigromántico en Pesadilla (nivel 1),vc,alias:mod,vc_necro_nightmare,vc,vc
+bm_wtroll,Troll furioso,orcs,ninguno/genérico,,,
+bm_wmerc_hw,Mercenarios errantes (armas de mano y escudos),merc,ninguno/genérico,,,
+bm_wmerc_sb,Mercenarios errantes (arcos cortos),merc,ninguno/genérico,,,
+bm_cart,Carro de equipaje,merc,ninguno/genérico,,,
+rc_prince,Príncipe Renegado,empire,alias:mod,empire_captain,empire,empire
+rc_prince_h,Príncipe Renegado a caballo,empire,alias:realm,empire_general_h,empire,empire
+rc_captain,Capitán Renegado,empire,alias:mod,empire_captain,empire,empire
+rc_captain_h,Capitán Renegado a caballo,empire,alias:realm,empire_general_h,empire,empire
+rc_wizard1,Mago Proscrito (nivel 1),empire,alias:mod,empire_mage,empire,empire
+rc_wizard1_h,Mago Proscrito (nivel 1) a caballo,empire,alias:mod,empire_mage,empire,empire
+rc_wizard2,Mago Proscrito (nivel 2),empire,alias:mod,empire_mage,empire,empire
+rc_wizard2_h,Mago Proscrito (nivel 2) a caballo,empire,alias:mod,empire_mage,empire,empire
+rc_wizard3,Mago Proscrito (nivel 3),empire,alias:mod,empire_mage,empire,empire
+rc_wizard3_h,Mago Proscrito (nivel 3) a caballo,empire,alias:mod,empire_mage,empire,empire
+rc_sellswords,Infantería Mercenaria (Sellswords),empire,alias:mod,state_swords,empire,empire
+rc_vsellswords,Mercenarios Veteranos (Veteran Sellswords),empire,alias:mod,state_veterans,empire,empire
+rc_sellswords_ph,Infantería Mercenaria (Falange),empire,alias:mod,state_swords,empire,empire
+rc_vsellswords_ph,Mercenarios Veteranos (Falange),empire,alias:mod,state_veterans,empire,empire
+rc_freeblades,Caballeros Libres (Freeblade Knights),empire,alias:realm,empire_knights,empire,empire
+rc_vfreeblades,Caballeros Libres Veteranos,empire,alias:realm,empire_knights,empire,empire
+rc_outriders,Jinetes a Sueldo (Hireling Outriders),empire,alias:mod,pistoliers,empire,empire
+rc_mortar,Mortero de los Príncipes Fronterizos,empire,alias:mod,mortar,empire,empire
+rc_organ,Cañón Órgano de los Príncipes Fronterizos,empire,alias:mod,helblaster,empire,empire
+rc_bombard,Bombarda de los Príncipes Fronterizos,empire,alias:realm,great_cannon,empire,empire
+rc_brigands,Bandidos de los Príncipes Fronterizos,empire,alias:realm,br_men_at_arms,bret,bret
+br_outcast2,Mago Proscrito (nivel 2),bret,alias:mod,br_outcast,bret,bret
+br_outcast_h,Mago Proscrito (nivel 1) a caballo (Corcel),bret,alias:mod,br_outcast,bret,bret
+br_outcast2_h,Mago Proscrito (nivel 2) a caballo (Corcel),bret,alias:mod,br_outcast,bret,bret
+br_outcast3_h,Mago Proscrito (nivel 3) a caballo (Corcel),bret,alias:mod,br_outcast3,bret,bret
+emp_general_igriffon,General del Imperio en Grifo Imperial,empire,self:mod,emp_general_igriffon,empire,empire
+woc_exalted_manticore,Campeón Exaltado en Mantícora,woc,alias:realm,woc_lord_manticore,woc,woc
+woc_exalted_dragon,Campeón Exaltado en Dragón del Caos,woc,alias:mod,woc_lord_dragon,woc,woc
+woc_lord_daemon,Señor del Caos en Montura Demoníaca,woc,self:mod,woc_lord_daemon,woc,woc
+woc_exalted_daemon,Campeón Exaltado en Montura Demoníaca,woc,self:mod,woc_exalted_daemon,woc,woc
+woc_aspiring_daemon,Campeón Aspirante en Montura Demoníaca,woc,self:mod,woc_aspiring_daemon,woc,woc
+woc_sorc_daemon,Señor Hechicero en Montura Demoníaca (nivel 3),woc,self:mod,woc_sorc_daemon,woc,woc
+woc_exsorc_daemon,Hechicero Exaltado en Montura Demoníaca (nivel 1),woc,self:mod,woc_exsorc_daemon,woc,woc
+woc_exalted_steed,Campeón Exaltado en corcel,woc,alias:realm,woc_lord_steed,woc,woc
+woc_aspiring_steed,Campeón Aspirante en corcel,woc,alias:realm,woc_lord_steed,woc,woc
+woc_sorc_steed,Señor Hechicero en corcel (nivel 3),woc,alias:realm,woc_lord_steed,woc,woc
+woc_exsorc_steed,Hechicero Exaltado en corcel (nivel 1),woc,alias:realm,woc_lord_steed,woc,woc
+woc_aspiring_steed_amb,Campeón Aspirante en corcel (Emboscador),woc,alias:realm,woc_lord_steed,woc,woc
+woc_champion_ruin_steed,Campeón de la Ruina en corcel,woc,alias:realm,woc_lord_steed,woc,woc
+woc_champion_ruin_daemon,Campeón de la Ruina en Montura Demoníaca,woc,alias:mod,woc_lord_daemon,woc,woc
+woc_champion_ruin_dragon,Campeón de la Ruina en Dragón del Caos,woc,alias:mod,woc_lord_dragon,woc,woc
+woc_champion_ruin_chariot,Campeón de la Ruina en Carro del Caos,woc,alias:mod,woc_lord_chariot,woc,woc
+bm_chieftain_ruin_tusk,Jefe de la Ruina en Carro de Tuskgors,bm,alias:mod,bm_beastlord_tusk,bm,bm
+dm_herald_slaanesh_chariot_w1,Heraldo de Slaanesh en Carro Buscador (Mago nv 1),dm,alias:mod,dm_herald_slaanesh_chariot,dm,dm
+dm_herald_slaanesh_chariot_w2,Heraldo de Slaanesh en Carro Buscador (Mago nv 2),dm,alias:mod,dm_herald_slaanesh_chariot,dm,dm
+dm_herald_slaanesh_exalted_w1,Heraldo de Slaanesh en Carro Buscador Exaltado (Mago nv 1),dm,alias:mod,dm_herald_slaanesh_exalted,dm,dm
+dm_herald_slaanesh_exalted_w2,Heraldo de Slaanesh en Carro Buscador Exaltado (Mago nv 2),dm,alias:mod,dm_herald_slaanesh_exalted,dm,dm
+he_noble_tiranoc,Noble Alto Elfo en Carro de Tiranoc,he,alias:mod,he_prince_tiranoc,he,he
+orc_bully,Orco Bruto,orcs,alias:mod,orc_boyz,orcs,orcs
+fanatic_ball,Fanático,orcs,ninguno/genérico,,,
+ng_warboss_squig,Jefe de Guerra Goblin Nocturno sobre squig cavernario gigante,orcs,alias:mod,squig_hoppers,orcs,orcs
+ng_bigboss_squig,Gran Jefe Goblin Nocturno sobre squig cavernario gigante,orcs,alias:mod,squig_hoppers,orcs,orcs
