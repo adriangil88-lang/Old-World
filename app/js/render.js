@@ -193,7 +193,7 @@ function t3gl(s, UI, t) {
   const hasScn = glHas('s_oak');
   // piezas extra del mod (paquete 'terrain'): ruinas A/C/D/E, escombros, santuarios, mercado, cristal, etc.
   const scnx = (id, x, y, hh, ww, yaw) => { glExt(id, 'terrain'); const r = gl3.reg['m:x_' + id]; if (!r) return false; const k = Math.min(hh / Math.max(r.h, 1e-6), ww / Math.max(r.w, 1e-6)); solid.push(['m:x_' + id, x, y, 0.02, yaw, k, k, k, 1, 1, 1, 1, 0]); return true; };
-  const DECO = { bazaar1: ['t_bazaar1', 4.2], bazaar2: ['t_bazaar2', 3.6], bazaar3: ['t_bazaar3', 2.6], loonshrine: ['t_loonshrine', 6], crystal: ['t_crystal', 6], dais: ['t_dais', 3], dragondais: ['t_dragondais', 6], stormvault: ['t_stormvault', 3], cairn: ['t_cairn1', 1.6], wyldwood: ['t_wyldwood', 7], rubble: ['t_rubble', 0.5], venom: ['t_venom', 3] };
+  const DECO = { bazaar1: ['t_bazaar1', 4.2], bazaar2: ['t_bazaar2', 3.6], bazaar3: ['t_bazaar3', 2.6], loonshrine: ['t_loonshrine', 6], crystal: ['t_crystal', 6], dais: ['t_dais', 3], dragondais: ['t_dragondais', 6], stormvault: ['t_stormvault', 3], cairn: ['t_cairn1', 1.6], wyldwood: ['t_wyldwood', 7], rubble: ['t_rubble', 0.5], venom: ['t_venom', 3], skulltemple: ['t_skulltemple', 4.5] };
   // Emboscada subterránea: marcadores de Mina (solo los ve su dueño): montón de escombros y anillo de tierra
   if (s.mines && UI.viewer != null) for (const mk of s.mines[UI.viewer] || []) {
     if (!scnx('t_rubble', mk.x, mk.y, 1.1, 3.2, 0.7)) solid.push(['boxteam', mk.x, mk.y, 0, 0.3, 2.2, 0.5, 2.2, 1, 0.35, 0.27, 0.2, 2]);
@@ -205,7 +205,7 @@ function t3gl(s, UI, t) {
     if (tr.column) { solid.push(['boxteam', tr.x, tr.y, 0, 0.6, 2.2, 3.2, 2.2, 1, 0.75, 0.9, 1, 2]); solid.push(['boxteam', tr.x + 0.9, tr.y + 0.6, 0, 0.2, 1.4, 2.2, 1.4, 1, 0.7, 0.85, 1, 2]); continue; }
     if (tr.kind === 'deco' && tr.piece === 'road') { addA('boxteam', tr.x, tr.y, 0.06, 0, tr.h, 0.04, tr.w, 0.62, 0.5, 0.34, 0.6, 2); continue; }
     if (tr.pillar) { if (!scn('obelisk', tr.x, tr.y, 6.5, 2.2, 0)) solid.push(['box', tr.x, tr.y, 0, 0, tr.h, 6, tr.w, 0.8, 0.75, 0.7, 1, 0]); continue; }
-    if (tr.kind === 'deco') { const dd = DECO[tr.piece] || DECO.rubble; scnx(dd[0], tr.x, tr.y, dd[1], Math.max(tr.w, tr.h), tr.rot || 0); continue; }
+    if (tr.kind === 'deco' || (tr.piece && DECO[tr.piece])) { const dd = DECO[tr.piece] || DECO.rubble; scnx(dd[0], tr.x, tr.y, dd[1], Math.max(tr.w, tr.h), tr.rot || 0); continue; }
     if (tr.kind === 'forest') {
       if (glHas('t_wood')) {
         const nx = Math.max(1, Math.round(tr.w / 6)), ny = Math.max(1, Math.round(tr.h / 6)), cw = tr.w / nx, ch = tr.h / ny;
@@ -1536,6 +1536,11 @@ function t3draw(canvas, s, UI) {
   if (sel && sel.models > 0) {
     if (UI.mode?.k === 'place' || (!UI.mode && UI.prev === 'move')) { const L = moveLimits(s, sel); t3circle(ctx, sel.x, sel.y, L.move, 'rgba(255,255,255,.85)', 2.2); if (L.march > 0) t3circle(ctx, sel.x, sel.y, L.march, 'rgba(235,190,70,.95)', 2.2); } // v843w: alcances REALES del motor (mover M, marchar 2×M / 3×M en columna)
     if ((UI.mode?.k === 'shoot' || (!UI.mode && UI.prev === 'shoot')) && rangedOf(sel)) { const r = rangedOf(sel).range; t3circle(ctx, sel.x, sel.y, r, 'rgba(255,138,90,.75)', 1.4, [6, 5]); t3circle(ctx, sel.x, sel.y, r / 2, 'rgba(255,138,90,.35)', 1.2, [6, 5]); }
+    if (UI.aimMark && (UI.mode?.k === 'shoot' || UI.mode?.k === 'cast')) { // v932: plantilla de 3"/5" visible en el punto de puntería (el diámetro de la plantilla; vórtice: tamaño del hechizo)
+      const m9 = UI.mode, sp9 = m9.k === 'cast' ? SPELLS[m9.spell] : null, w9 = m9.k === 'shoot' ? rangedOf(sel) : null;
+      const hf = sp9?.hitsFn || '', rad9 = sp9?.vx ? (sp9.vx.size || 3) / 2 : (hf === 'blast5' || hf === 'fist' || w9?.blast5) ? 2.5 : (/^blast3|^flame/.test(hf) || w9?.blast || w9?.blast3) ? 1.5 : 0;
+      if (rad9) { t3circle(ctx, UI.aimMark.x, UI.aimMark.y, rad9, 'rgba(255,214,120,.95)', 2.4, null, 'rgba(255,170,60,.28)', 0.06); t3circle(ctx, UI.aimMark.x, UI.aimMark.y, 0.18, '#fff', 2); }
+    }
   }
   // huellas de unidad
   for (const u of act) {

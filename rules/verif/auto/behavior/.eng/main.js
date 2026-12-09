@@ -1324,7 +1324,7 @@ function terrainEditor() {
   const T = (setup.terrain || defaultTerrain()).map((t) => ({ ...t }));
   let sel = -1, drag = null, nid = 1, alt = null; // alt: colocación alterna de terreno (Core p.268)
   const KIND = { forest: ['Bosque', '#2d5a2d', 8, 6], hill: ['Colina', '#8a6f45', 7, 5], swamp: ['Pantano', '#2f6663', 6, 5], ruin: ['Ruina', '#85816f', 5, 3], building: ['Edificio', '#7a5a40', 4, 3], wall: ['Muro bajo', '#9a927a', 6, 0.6], deco: ['Decorado', '#6a5acd', 4, 4] };
-  const DECO_N = { bazaar1: 'Puesto de mercado', bazaar2: 'Carpa de mercado', bazaar3: 'Puesto pequeño', loonshrine: 'Santuario de la Luna Loca', crystal: 'Columna de cristal', dais: 'Estrado sigmarita', dragondais: 'Estrado del dragón', stormvault: 'Bóveda de tormenta', cairn: 'Túmulo', wyldwood: 'Bosque despertado', rubble: 'Escombros', venom: 'Matorral venenoso' };
+  const DECO_N = { bazaar1: 'Puesto de mercado', bazaar2: 'Carpa de mercado', bazaar3: 'Puesto pequeño', loonshrine: 'Santuario de la Luna Loca', crystal: 'Columna de cristal', dais: 'Estrado sigmarita', dragondais: 'Estrado del dragón', stormvault: 'Bóveda de tormenta', cairn: 'Túmulo', wyldwood: 'Bosque despertado', rubble: 'Escombros', venom: 'Matorral venenoso', skulltemple: 'Templo de las Calaveras' };
   const Z0 = scaledScn(setup.scn, setup.tsize, setup.limit).z, TB = tableFor(setup.tsize, setup.limit), TWe = TB.w, THe = TB.h;
   const Z = (setup.czones || Z0).map((z) => ({ x0: z.x0, y0: z.y0, x1: z.x1, y1: z.y1 })); let zm = null, zd = null; // zm: zona que se está dibujando (0 = tú, 1 = rival); zd: arrastre
   openModal(`<div class="card home ted">
@@ -1340,7 +1340,7 @@ function terrainEditor() {
       <div class="tpal" id="tAdd">${Object.entries(KIND).filter(([k]) => k !== 'deco').map(([k, v]) => `<button data-k="${k}"><i style="background:${v[1]}"></i>${v[0]}</button>`).join('')}</div>
       <div class="lbl">Decorado (no afecta a las reglas)</div>
       <div class="tpal" id="tDeco">${Object.entries(DECO_N).map(([k, v]) => `<button data-p="${k}"><i style="background:${KIND.deco[1]}"></i>${v}</button>`).join('')}</div>
-      <details class="adv" style="margin-top:12px"><summary><span>Qué hace cada elemento</span>${IC.next}</summary><p class="muted" style="margin:10px 0 2px">Bosque y pantano son terreno difícil. La colina bloquea la visión. La ruina bloquea el paso. El muro bajo es difícil de cruzar, da cobertura y hace desordenada la carga contra quien lo defiende. Toca un elemento para seleccionarlo y arrástralo para moverlo; el círculo punteado marca 12" desde el centro.</p></details>
+      <details class="adv" style="margin-top:12px"><summary><span>Qué hace cada elemento</span>${IC.next}</summary><p class="muted" style="margin:10px 0 2px">Bosque y pantano son terreno difícil. La colina bloquea la visión. La ruina bloquea el paso. El muro bajo es difícil de cruzar, da cobertura y hace desordenada la carga contra quien lo defiende. Las piezas de «Decorado» se ignoran para movimiento y combate si miden menos de 2" (Core p.271, «Battlefield Decoration»); si son más grandes, elige en el panel cómo se tratan (bosque, colina, pantano, ruina, edificio o muro bajo). Toca un elemento para seleccionarlo y arrástralo para moverlo; el círculo punteado marca 12" desde el centro.</p></details>
     </div>
     <footer class="mfoot"><button class="btn primary cta" id="tOk">Guardar terreno</button><div class="mrow"><button class="btn" id="tAlt">Colocación alterna (Core p.268)</button><button class="btn" id="tRnd">Aleatorio según reglas</button><button class="btn" id="tClr">Vaciar</button></div></footer></div>`);
   const cv = $('tCv'), x = cv.getContext('2d'); cv.height = Math.round(cv.width * THe / TWe); const K = cv.width / TWe;
@@ -1357,13 +1357,14 @@ function terrainEditor() {
     });
     x.strokeStyle = '#cfa94a'; x.lineWidth = 4; x.strokeRect(0, 0, cv.width, cv.height);
     const sp = $('tSel');
-    if (alt) sp.innerHTML = altPanel(); else sp.innerHTML = sel < 0 ? `<span class="muted">${T.length} elementos · toca uno para editarlo</span>` : `<b>${T[sel].piece ? DECO_N[T[sel].piece] : KIND[T[sel].kind][0]} ${T[sel].w}×${T[sel].h}"</b><span class="tgrp"><button data-a="w-" aria-label="Menos ancho">−</button><em>Ancho</em><button data-a="w+" aria-label="Más ancho">+</button></span><span class="tgrp"><button data-a="h-" aria-label="Menos alto">−</button><em>Alto</em><button data-a="h+" aria-label="Más alto">+</button></span><button data-a="rot">Girar</button><button data-a="mir">Espejo</button><button data-a="del" class="dng">Borrar</button>`;
+    if (alt) sp.innerHTML = altPanel(); else sp.innerHTML = sel < 0 ? `<span class="muted">${T.length} elementos · toca uno para editarlo</span>` : `<b>${T[sel].piece ? DECO_N[T[sel].piece] : KIND[T[sel].kind][0]} ${T[sel].w}×${T[sel].h}"</b><span class="tgrp"><button data-a="w-" aria-label="Menos ancho">−</button><em>Ancho</em><button data-a="w+" aria-label="Más ancho">+</button></span><span class="tgrp"><button data-a="h-" aria-label="Menos alto">−</button><em>Alto</em><button data-a="h+" aria-label="Más alto">+</button></span><button data-a="rot">Girar</button><button data-a="mir">Espejo</button><button data-a="del" class="dng">Borrar</button>${T[sel].piece ? `<div class="muted" style="flex-basis:100%;margin-top:6px">Reglas de la pieza (Core p.271, «Combining Terrain Categories»: los jugadores acuerdan cómo se trata):</div>${[['deco', 'Decorado (se ignora)'], ['forest', 'Bosque'], ['hill', 'Colina'], ['swamp', 'Pantano'], ['ruin', 'Ruina (impasable)'], ['building', 'Edificio'], ['wall', 'Muro bajo']].map(([k, n]) => `<button data-a="as:${k}" class="${T[sel].kind === k ? 'on' : ''}">${n}</button>`).join('')}` : ''}`;
     sp.querySelectorAll('button').forEach((b) => (b.onclick = () => {
       if (b.dataset.alt) { altAct(b.dataset.alt); return; }
       if (alt && alt.cur !== T[sel] && b.dataset.a) return; // en la colocación alterna solo se edita el elemento que se está colocando
       const t = T[sel], a = b.dataset.a;
       if (a === 'w-') t.w = Math.max(2, t.w - 1); if (a === 'w+') t.w = Math.min(18, t.w + 1);
       if (a === 'h-') t.h = Math.max(2, t.h - 1); if (a === 'h+') t.h = Math.min(18, t.h + 1);
+      if (a && a.startsWith('as:') && t.piece) t.kind = a.slice(3);
       if (a === 'rot') { const w = t.w; t.w = t.h; t.h = w; }
       if (a === 'mir' && !alt) { T.push({ ...t, id: 'e' + nid++, x: TWe - t.x, y: THe - t.y }); sel = T.length - 1; }
       if (a === 'del') { if (alt) alt.cur = null; T.splice(sel, 1); sel = -1; }
