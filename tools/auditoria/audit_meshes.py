@@ -48,10 +48,13 @@ best = {}
 for r in rows:
     k = r['uid']; rank = {'m': 0, 'xh': 1, 'xu': 2}[r['src']]
     if k not in best or rank > best[k][0]: best[k] = (rank, r)
+import statistics, hashlib
+med = statistics.median(r['tris'] for _, r in best.values())
 out = []
 for uid, (_, r) in sorted(best.items()):
     flags = []
     if r['tris'] < 3500: flags.append('POCOS_TRIANGULOS')
+    if 3500 <= r['tris'] < 0.30 * med: flags.append('BAJA_VS_PARES')  # caso Duque: 4318 tris frente a la mediana
     if r['degen'] > 0.03: flags.append('DEGENERADOS')
     if r['comps'] > 12: flags.append('MUY_FRAGMENTADA')
     if r['main'] < 0.35 and r['tris'] > 0: flags.append('SIN_CUERPO_PRINCIPAL')
@@ -65,6 +68,7 @@ with open('/home/claude/tow/rules/AUDITORIA_MALLAS.tsv', 'w') as f:
     f.write('uid\tfuente\tpack\tpartes\ttris\tdegen\tcomps\tcuerpo\tnormales_ext\taristas_largas\text\tflags\n')
     for r in out: f.write('\t'.join(str(x) for x in (r['uid'], r['src'], r['pack'], r['parts'], r['tris'], r['degen'], r['comps'], r['main'], r['out'], r['long'], r['ext'], r['flags'])) + '\n')
 fl = [r for r in out if r['flags']]
+print('mediana tris', med)
 print(len(out), 'figuras;', len(fl), 'con avisos')
 from collections import Counter
 print(Counter(x for r in fl for x in r['flags'].split(',')))

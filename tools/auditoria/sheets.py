@@ -25,9 +25,9 @@ for u in uids:
         tag = 'lado'
     else:
         r1 = np.array([right[0], 0, right[1]]); r2 = np.array([f[0], 0, f[1]]); r3 = np.array([0, 1, 0]); V = np.stack([r1, r2, r3]); tag = 'arriba'
-    img = splat(P, T, V, 200, spt=4)
+    img = splat(P, T, V, 266, spt=4)
     items.append((f'{u} {tag} y={yaw:.2f}{FT.get(u,(0,"?"))[1]}', img))
-per = 48
+per = 24
 for k in range(0, len(items), per):
-    sheet(items[k:k + per], f'/tmp/hoja_{k // per:02d}.png', cols=8, size=200)
+    sheet(items[k:k + per], f'/tmp/h2_{k // per:02d}.png', cols=6, size=266)
 print(len(items), 'figuras', (len(items) + per - 1) // per, 'hojas')

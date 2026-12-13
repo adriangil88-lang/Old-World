@@ -1,0 +1,5472 @@
+{
+"arachnarok": {
+"avisos": "DEGENERADOS",
+"hash": {
+"xh": "b712a6907a2ae92d",
+"xu": "b712a6907a2ae92d"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico DEGENERADOS",
+"tex": 4096,
+"yaw": "0"
+},
+"black_bigboss": {
+"avisos": "",
+"hash": {
+"xh": "d3cee6dd349fb19a",
+"xu": "d3cee6dd349fb19a"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"black_chariot": {
+"avisos": "",
+"hash": {
+"xh": "4f83a200a78494f8",
+"xu": "4f83a200a78494f8"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"black_orcs": {
+"avisos": "",
+"hash": {
+"xh": "9b2ccd3ff51caa3b",
+"xu": "9b2ccd3ff51caa3b"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"black_warboss": {
+"avisos": "",
+"hash": {
+"xh": "d3cee6dd349fb19a",
+"xu": "d3cee6dd349fb19a"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"bm_beastlord": {
+"avisos": "",
+"hash": {
+"xh": "aeb095ee9913ee17",
+"xu": "aeb095ee9913ee17"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"bm_beastlord_tusk": {
+"avisos": "",
+"hash": {
+"xh": "4dfb16cea6d83650",
+"xu": "4dfb16cea6d83650"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"bm_bestigor": {
+"avisos": "",
+"hash": {
+"xh": "e996d8de1659ce4f",
+"xu": "e996d8de1659ce4f"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"bm_bs": {
+"avisos": "",
+"hash": {
+"xh": "a7e52b71e7226d99",
+"xu": "a7e52b71e7226d99"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"bm_centigor_chief": {
+"avisos": "",
+"hash": {
+"xh": "fb29e8d471be1288"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"bm_centigors": {
+"avisos": "",
+"hash": {
+"xh": "a799a94b6aafce0c",
+"xu": "a799a94b6aafce0c"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"bm_cockatrice": {
+"avisos": "",
+"hash": {
+"xh": "93a0403cc0816b3f",
+"xu": "93a0403cc0816b3f"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"bm_cygor": {
+"avisos": "",
+"hash": {
+"xh": "0926bf4d94892052"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"bm_doombull": {
+"avisos": "",
+"hash": {
+"m": "33ddb00f7c135a74"
+},
+"motivo": "",
+"tex": 0,
+"yaw": "0"
+},
+"bm_dragon_ogres": {
+"avisos": "",
+"hash": {
+"m": "ad34bdb01d4d0474"
+},
+"motivo": "",
+"tex": 0,
+"yaw": "0"
+},
+"bm_gbs": {
+"avisos": "",
+"hash": {
+"m": "946abc6439d99c02"
+},
+"motivo": "",
+"tex": 0,
+"yaw": "0"
+},
+"bm_ghorgon": {
+"avisos": "",
+"hash": {
+"m": "086cf224e6bafff6"
+},
+"motivo": "",
+"tex": 0,
+"yaw": "0"
+},
+"bm_ghorros": {
+"avisos": "",
+"hash": {
+"xh": "fb29e8d471be1288",
+"xu": "fb29e8d471be1288"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"bm_giant": {
+"avisos": "",
+"hash": {
+"xh": "6a0dffc7e1d8c1ac",
+"xu": "6a0dffc7e1d8c1ac"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"bm_gor": {
+"avisos": "",
+"hash": {
+"xh": "67aa21b3907287f9",
+"xu": "67aa21b3907287f9"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"bm_gor_aw": {
+"avisos": "",
+"hash": {
+"xh": "67aa21b3907287f9",
+"xu": "67aa21b3907287f9"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"bm_gorebull": {
+"avisos": "",
+"hash": {
+"xh": "36d6c7b29d1f053b",
+"xu": "36d6c7b29d1f053b"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"bm_gspawn": {
+"avisos": "",
+"hash": {
+"xh": "8236235c6166ee33"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"bm_hounds": {
+"avisos": "",
+"hash": {
+"xh": "859fa2ca34311e0f",
+"xu": "feb33c3641382b37"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"bm_jabberslythe": {
+"avisos": "",
+"hash": {
+"xh": "098d7f8fc4058965",
+"xu": "098d7f8fc4058965"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"bm_minotaurs": {
+"avisos": "",
+"hash": {
+"xh": "f1f1522c8d969f36",
+"xu": "f1f1522c8d969f36"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"bm_minotaurs_gw": {
+"avisos": "",
+"hash": {
+"xh": "f1f1522c8d969f36",
+"xu": "f1f1522c8d969f36"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"bm_preyton": {
+"avisos": "",
+"hash": {
+"xh": "3ab7c719b366fcec"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"bm_razorchariot": {
+"avisos": "",
+"hash": {
+"xh": "7c9295726f4799e2",
+"xu": "7c9295726f4799e2"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"bm_shaggoth": {
+"avisos": "",
+"hash": {
+"m": "229c2fd0ebf573ea"
+},
+"motivo": "",
+"tex": 0,
+"yaw": "0"
+},
+"bm_tuskchariot": {
+"avisos": "",
+"hash": {
+"xh": "4dfb16cea6d83650",
+"xu": "4dfb16cea6d83650"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"bm_ungor": {
+"avisos": "",
+"hash": {
+"xh": "8477880b79810a7c",
+"xu": "8477880b79810a7c"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"bm_ungor_bow": {
+"avisos": "",
+"hash": {
+"xh": "8477880b79810a7c",
+"xu": "8477880b79810a7c"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"bm_wargor": {
+"avisos": "",
+"hash": {
+"m": "60fb2ab73ece4beb"
+},
+"motivo": "",
+"tex": 0,
+"yaw": "3.1416"
+},
+"boar_bigs": {
+"avisos": "",
+"hash": {
+"xh": "3bdbfe45eb28e3d1",
+"xu": "3bdbfe45eb28e3d1"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"boar_boyz": {
+"avisos": "",
+"hash": {
+"xh": "3bdbfe45eb28e3d1",
+"xu": "3bdbfe45eb28e3d1"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"bolt_throwa": {
+"avisos": "MUY_FRAGMENTADA,SIN_CUERPO_PRINCIPAL",
+"hash": {
+"m": "6501719b28971b22"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico MUY_FRAGMENTADA,SIN_CUERPO_PRINCIPAL",
+"tex": 0,
+"yaw": "0"
+},
+"br_baron_pegasus": {
+"avisos": "",
+"hash": {
+"xh": "c207753feefe083b",
+"xu": "c207753feefe083b"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"br_bowmen": {
+"avisos": "",
+"hash": {
+"xh": "f44dea0c5432f025",
+"xu": "f44dea0c5432f025"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"br_cecil": {
+"avisos": "",
+"hash": {
+"xh": "55070b20866796eb",
+"xu": "55070b20866796eb"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"br_damsel": {
+"avisos": "",
+"hash": {
+"m": "71dcbdf16f55b61f"
+},
+"motivo": "",
+"tex": 0,
+"yaw": "0"
+},
+"br_duke": {
+"avisos": "BAJA_VS_PARES",
+"hash": {
+"m": "316c780bd02e3773"
+},
+"motivo": "SUSTITUIDA en render por la malla de br_paladin (REALM): la fuente del mod \"Duke on Warhorse\" tiene 4318 tris y est\u00e1 deformada/flotante; verificado visualmente",
+"tex": 0,
+"yaw": "0"
+},
+"br_duke_hippo": {
+"avisos": "",
+"hash": {
+"xu": "df54471e87986476"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"br_elisse": {
+"avisos": "",
+"hash": {
+"xh": "eaf08155ebf9f5ff",
+"xu": "eaf08155ebf9f5ff"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "-1.5708"
+},
+"br_green_knight": {
+"avisos": "",
+"hash": {
+"xh": "fb6d98cb9a463464",
+"xu": "fb6d98cb9a463464"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"br_men_at_arms": {
+"avisos": "",
+"hash": {
+"xh": "632b4644a4588022",
+"xu": "632b4644a4588022"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"br_outcast": {
+"avisos": "",
+"hash": {
+"xh": "cfbb0ca41d89010a",
+"xu": "cfbb0ca41d89010a"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"br_outcast3": {
+"avisos": "",
+"hash": {
+"xh": "cfbb0ca41d89010a",
+"xu": "cfbb0ca41d89010a"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"br_paladin": {
+"avisos": "",
+"hash": {
+"xh": "ce663dd92bcd7e22",
+"xu": "ce663dd92bcd7e22"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"br_pegasus": {
+"avisos": "",
+"hash": {
+"xh": "a57deb6b0239553c",
+"xu": "a57deb6b0239553c"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"br_pilgrims": {
+"avisos": "",
+"hash": {
+"xh": "4821c687d3e30efa",
+"xu": "4821c687d3e30efa"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"br_prophetess": {
+"avisos": "",
+"hash": {
+"m": "dbe32c6970768b16"
+},
+"motivo": "",
+"tex": 0,
+"yaw": "0"
+},
+"br_prophetess_uni": {
+"avisos": "",
+"hash": {
+"xh": "645810170ff011c0",
+"xu": "645810170ff011c0"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"br_prophetess_war": {
+"avisos": "",
+"hash": {
+"xh": "48d31fca9b96b806",
+"xu": "48d31fca9b96b806"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": null
+},
+"br_realm_foot": {
+"avisos": "",
+"hash": {
+"m": "ddcbfa74dffc97d8"
+},
+"motivo": "",
+"tex": 0,
+"yaw": "0"
+},
+"br_sergeant": {
+"avisos": "",
+"hash": {
+"xh": "b75e3ba141de4ddc",
+"xu": "b75e3ba141de4ddc"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"br_squires": {
+"avisos": "",
+"hash": {
+"xh": "f44dea0c5432f025",
+"xu": "f44dea0c5432f025"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"br_yeoman_guard": {
+"avisos": "",
+"hash": {
+"xh": "6d829c4960b7c90a",
+"xu": "6d829c4960b7c90a"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"br_yeomen": {
+"avisos": "",
+"hash": {
+"xh": "2a1f6b60d01b9aa6",
+"xu": "2a1f6b60d01b9aa6"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"cd_blunderbuss": {
+"avisos": "",
+"hash": {
+"xh": "2f8228e0deb6e21c",
+"xu": "2f8228e0deb6e21c"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"cd_bolt": {
+"avisos": "",
+"hash": {
+"xh": "c6d277b384b9805b",
+"xu": "c6d277b384b9805b"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"cd_castellan": {
+"avisos": "",
+"hash": {
+"xh": "d4243d1aaac5be19",
+"xu": "d4243d1aaac5be19"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "3.1416"
+},
+"cd_centaurs": {
+"avisos": "",
+"hash": {
+"xh": "6ac1ff3028fabf99",
+"xu": "6ac1ff3028fabf99"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"cd_daemonsmith": {
+"avisos": "",
+"hash": {
+"xh": "e476894a324d1699",
+"xu": "e476894a324d1699"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"cd_daemonsmith_taurus": {
+"avisos": "",
+"hash": {
+"xh": "f706c938e94868c2",
+"xu": "f706c938e94868c2"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"cd_flamecannon": {
+"avisos": "",
+"hash": {
+"xh": "ad295e86f193c0b5",
+"xu": "ad295e86f193c0b5"
+},
+"motivo": "",
+"tex": 0,
+"yaw": null
+},
+"cd_guard": {
+"avisos": "",
+"hash": {
+"xh": "280af35b2d3d4493",
+"xu": "280af35b2d3d4493"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"cd_hailshot": {
+"avisos": "",
+"hash": {
+"xh": "16d2d54236a8efa8",
+"xu": "16d2d54236a8efa8"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"cd_hobgoblins": {
+"avisos": "",
+"hash": {
+"xh": "9a966782e65709b5",
+"xu": "9a966782e65709b5"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"cd_ironDaemon": {
+"avisos": "",
+"hash": {
+"xh": "a463f2832dcecebb",
+"xu": "a463f2832dcecebb"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"cd_ironsworn": {
+"avisos": "",
+"hash": {
+"xh": "9362bdb0b9ac28b2",
+"xu": "9362bdb0b9ac28b2"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"cd_kdaai": {
+"avisos": "",
+"hash": {
+"xh": "ec88341b645b657c",
+"xu": "ec88341b645b657c"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"cd_khan": {
+"avisos": "",
+"hash": {
+"xh": "0dfc42e0da878222",
+"xu": "0dfc42e0da878222"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"cd_khan_wolf": {
+"avisos": "",
+"hash": {
+"xh": "efd3c4cdb4dac97b",
+"xu": "efd3c4cdb4dac97b"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"cd_magma": {
+"avisos": "",
+"hash": {
+"xh": "7e28608c5431c4ce",
+"xu": "7e28608c5431c4ce"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"cd_manburner": {
+"avisos": "",
+"hash": {
+"xh": "130baf8648339ac0",
+"xu": "130baf8648339ac0"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"cd_mortar": {
+"avisos": "",
+"hash": {
+"xh": "3f844c52af87a4cd",
+"xu": "3f844c52af87a4cd"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"cd_prophet": {
+"avisos": "",
+"hash": {
+"xh": "9dee0da1e88d103f",
+"xu": "9dee0da1e88d103f"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"cd_prophet_taurus": {
+"avisos": "",
+"hash": {
+"xh": "f706c938e94868c2",
+"xu": "f706c938e94868c2"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"cd_render": {
+"avisos": "",
+"hash": {
+"xh": "daf12fbf31761f8c",
+"xu": "daf12fbf31761f8c"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"cd_rocket": {
+"avisos": "",
+"hash": {
+"xh": "746e86d8edd7ae73"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"cd_seneschal": {
+"avisos": "",
+"hash": {
+"xh": "892187a196e522bd",
+"xu": "892187a196e522bd"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"cd_sneakygits": {
+"avisos": "",
+"hash": {
+"xh": "adbe6d495ba4c024"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"cd_taruk": {
+"avisos": "",
+"hash": {
+"xh": "46d5e4dad337ba5f",
+"xu": "46d5e4dad337ba5f"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"cd_taurus": {
+"avisos": "",
+"hash": {
+"xh": "f706c938e94868c2",
+"xu": "f706c938e94868c2"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"cd_wolfriders": {
+"avisos": "POCOS_TRIANGULOS",
+"hash": {
+"xu": "f0d5a5afe740775a"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico POCOS_TRIANGULOS",
+"tex": 4096,
+"yaw": "0"
+},
+"crossbowmen": {
+"avisos": "",
+"hash": {
+"xh": "fa955de386b62e5b",
+"xu": "9c0aa54e8f5ba5ca"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ct_astromancer": {
+"avisos": "",
+"hash": {
+"xh": "81d3c9f0ee843a03",
+"xu": "a88a79e302d011f3"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ct_astromancer_horse": {
+"avisos": "",
+"hash": {
+"xh": "c3d5ee17f65cd064",
+"xu": "11361db9e23a0fb0"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ct_cannon": {
+"avisos": "",
+"hash": {
+"xh": "f1667b214efec4ba",
+"xu": "9943a72ca044c266"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ct_collider": {
+"avisos": "",
+"hash": {
+"xh": "6b30f8baf8076ed4",
+"xu": "6b30f8baf8076ed4"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": null
+},
+"ct_crane": {
+"avisos": "",
+"hash": {
+"xh": "4325ebde05964805",
+"xu": "fb875ff83d7ca191"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ct_fangshi": {
+"avisos": "",
+"hash": {
+"xh": "178b4e2cab1bea68",
+"xu": "178b4e2cab1bea68"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": null
+},
+"ct_gatekeeper": {
+"avisos": "",
+"hash": {
+"xh": "e0462951d410cf89",
+"xu": "e0462951d410cf89"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ct_gatekeeper_horse": {
+"avisos": "",
+"hash": {
+"xh": "fa1bab74cc821860",
+"xu": "56a8918eb0303c7f"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ct_gatemaster": {
+"avisos": "",
+"hash": {
+"xh": "e0462951d410cf89",
+"xu": "e0462951d410cf89"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ct_gatemaster_horse": {
+"avisos": "",
+"hash": {
+"xh": "fa1bab74cc821860",
+"xu": "56a8918eb0303c7f"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ct_ironhail": {
+"avisos": "",
+"hash": {
+"xh": "a89e574b48aa8d30",
+"xu": "b8860cb46fa153ec"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ct_jade": {
+"avisos": "",
+"hash": {
+"xh": "db47b083d0e561e4",
+"xu": "d0e6c5e4dc723b9f"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ct_jade_spear": {
+"avisos": "",
+"hash": {
+"xh": "35de14be62387d47",
+"xu": "f03dc3d15730b88a"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ct_junshi": {
+"avisos": "",
+"hash": {
+"xh": "bbd1f061a573b02f",
+"xu": "bbd1f061a573b02f"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": null
+},
+"ct_lancers": {
+"avisos": "",
+"hash": {
+"xh": "79bd30414571cbfa",
+"xu": "1a46cd7358c6b380"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ct_lanterns": {
+"avisos": "",
+"hash": {
+"xh": "6b5abf395499b623",
+"xu": "75b5366a262db3be"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ct_magistrate": {
+"avisos": "",
+"hash": {
+"xh": "f69c7f1b3cc57701",
+"xu": "f69c7f1b3cc57701"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ct_magistrate_lantern": {
+"avisos": "",
+"hash": {
+"xh": "6b5abf395499b623",
+"xu": "75b5366a262db3be"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ct_miaoying": {
+"avisos": "",
+"hash": {
+"xh": "39a52328fa3ea95b",
+"xu": "d08232b81f446e94"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ct_peasants": {
+"avisos": "",
+"hash": {
+"xh": "555f7c425ef0700f",
+"xu": "2803d3553b21e309"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": null
+},
+"ct_peasants_bow": {
+"avisos": "",
+"hash": {
+"xh": "544645b5f9d1f001",
+"xu": "65fa034f21e83dae"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": null
+},
+"ct_rockets": {
+"avisos": "",
+"hash": {
+"xh": "f917afd0275517b8",
+"xu": "28782097c2120619"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ct_sentinel": {
+"avisos": "",
+"hash": {
+"xh": "d37c585198f74d91",
+"xu": "93f9c085bd8a75ec"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ct_shugengan": {
+"avisos": "",
+"hash": {
+"xh": "696810e499d84d50",
+"xu": "49546d790a7250dc"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ct_shugengan_gen": {
+"avisos": "",
+"hash": {
+"xh": "f7d65265d420826c",
+"xu": "cc8e89be3d79d705"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "-1.5708"
+},
+"ct_strategist": {
+"avisos": "",
+"hash": {
+"xh": "6b1496bd59226a6a",
+"xu": "6b1496bd59226a6a"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ct_strategist_lantern": {
+"avisos": "",
+"hash": {
+"xh": "6b5abf395499b623",
+"xu": "75b5366a262db3be"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"de_assassin": {
+"avisos": "",
+"hash": {
+"xh": "bd44f21f0d36bfc6",
+"xu": "bd44f21f0d36bfc6"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"de_beastmaster": {
+"avisos": "",
+"hash": {
+"xh": "c47599b81d7432a3",
+"xu": "c47599b81d7432a3"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"de_beastmaster_chariot": {
+"avisos": "",
+"hash": {
+"xh": "7474dd8bf20ecaf5",
+"xu": "7474dd8bf20ecaf5"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"de_beastmaster_manticore": {
+"avisos": "",
+"hash": {
+"xh": "da57c26a9c813aa2",
+"xu": "da57c26a9c813aa2"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"de_blackguard": {
+"avisos": "",
+"hash": {
+"xh": "f66625062b1b9c73",
+"xu": "f66625062b1b9c73"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"de_boltthrower": {
+"avisos": "SIN_CUERPO_PRINCIPAL",
+"hash": {
+"xh": "42fbe8f1ef0592bd",
+"xu": "5c953396ffdef857"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico SIN_CUERPO_PRINCIPAL",
+"tex": 4096,
+"yaw": "0"
+},
+"de_coldones": {
+"avisos": "",
+"hash": {
+"xh": "476a857f4c5d11e7",
+"xu": "8fc6efeea2f878ba"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"de_corsairs": {
+"avisos": "",
+"hash": {
+"xh": "65091e4524c48495",
+"xu": "65091e4524c48495"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"de_crossbows": {
+"avisos": "",
+"hash": {
+"xh": "ef1b350dcb7a8e0f",
+"xu": "ef1b350dcb7a8e0f"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"de_deathhag": {
+"avisos": "",
+"hash": {
+"xh": "9d9842563c9ea8d4",
+"xu": "9d9842563c9ea8d4"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"de_deathhag_cauldron": {
+"avisos": "SIN_CUERPO_PRINCIPAL",
+"hash": {
+"xh": "5b80db670d99fb84",
+"xu": "5b80db670d99fb84"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico SIN_CUERPO_PRINCIPAL",
+"tex": 4096,
+"yaw": "0"
+},
+"de_dreadlord": {
+"avisos": "SIN_CUERPO_PRINCIPAL",
+"hash": {
+"xh": "e58b97a98488253a"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico SIN_CUERPO_PRINCIPAL; TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"tex": 1024,
+"yaw": "0"
+},
+"de_dreadlord_chariot": {
+"avisos": "",
+"hash": {
+"xh": "a4e75466446d245a",
+"xu": "a4e75466446d245a"
+},
+"motivo": "TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"tex": 1024,
+"yaw": "0"
+},
+"de_dreadlord_cold": {
+"avisos": "",
+"hash": {
+"xh": "307185c38edd5af4",
+"xu": "8483c4b4351bae68"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"de_dreadlord_dragon": {
+"avisos": "",
+"hash": {
+"xh": "b3fa48a903f936ef",
+"xu": "b3fa48a903f936ef"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"de_dreadlord_manticore": {
+"avisos": "",
+"hash": {
+"xh": "da57c26a9c813aa2",
+"xu": "da57c26a9c813aa2"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"de_dreadlord_steed": {
+"avisos": "",
+"hash": {
+"xh": "55f06d3f77071ab7",
+"xu": "9a911fc183e82eb9"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"de_executioners": {
+"avisos": "",
+"hash": {
+"xh": "9df8aaf1f782036d",
+"xu": "62974fd16cd8e1ec"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"de_harpies": {
+"avisos": "BAJA_VS_PARES",
+"hash": {
+"xh": "0f801408d9fa7430",
+"xu": "f0806539bc2107d7"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico BAJA_VS_PARES",
+"tex": 4096,
+"yaw": "0"
+},
+"de_hydra": {
+"avisos": "",
+"hash": {
+"xh": "3446baa9be483d9f",
+"xu": "3446baa9be483d9f"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "3.1416"
+},
+"de_kharibdyss": {
+"avisos": "",
+"hash": {
+"xh": "4dd7bdd2bfc2afb8",
+"xu": "4dd7bdd2bfc2afb8"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "3.1416"
+},
+"de_master": {
+"avisos": "SIN_CUERPO_PRINCIPAL",
+"hash": {
+"xh": "be953673b9a1feaf"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico SIN_CUERPO_PRINCIPAL; TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"tex": 1024,
+"yaw": "0"
+},
+"de_master_chariot": {
+"avisos": "",
+"hash": {
+"xh": "a4e75466446d245a",
+"xu": "a4e75466446d245a"
+},
+"motivo": "TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"tex": 1024,
+"yaw": "0"
+},
+"de_master_cold": {
+"avisos": "",
+"hash": {
+"xh": "2e0d12960d15bc62",
+"xu": "657c720a3fc9cd46"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "3.1416"
+},
+"de_master_steed": {
+"avisos": "",
+"hash": {
+"xh": "dd8da0a7c8841009",
+"xu": "3dca5d74447eb363"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"de_medusa": {
+"avisos": "",
+"hash": {
+"xh": "e2598581dddbf8c2"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"de_scourge": {
+"avisos": "",
+"hash": {
+"xh": "cef0ace5cf74f67a",
+"xu": "cef0ace5cf74f67a"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"de_shades": {
+"avisos": "POCOS_TRIANGULOS",
+"hash": {
+"xh": "bc2df53803767174",
+"xu": "f6595a4ef18471c7"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico POCOS_TRIANGULOS",
+"tex": 4096,
+"yaw": "0"
+},
+"de_sisters": {
+"avisos": "",
+"hash": {
+"xh": "efebb55fd9b0174f",
+"xu": "efebb55fd9b0174f"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"de_sorceress": {
+"avisos": "BAJA_VS_PARES",
+"hash": {
+"xh": "9aaa28e5f4242895",
+"xu": "3b3bde2a37f494ee"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico BAJA_VS_PARES",
+"tex": 4096,
+"yaw": "0"
+},
+"de_sorceress_pegasus": {
+"avisos": "",
+"hash": {
+"xh": "ee5d534e378979c0",
+"xu": "ee5d534e378979c0"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"de_supreme": {
+"avisos": "BAJA_VS_PARES",
+"hash": {
+"xh": "095ad7f1b362cb90",
+"xu": "b29e6a199d7533be"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico BAJA_VS_PARES",
+"tex": 4096,
+"yaw": "0"
+},
+"de_supreme_cold": {
+"avisos": "",
+"hash": {
+"xh": "eb71aba58fcb74f2",
+"xu": "11255cdf681938f2"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"de_supreme_pegasus": {
+"avisos": "",
+"hash": {
+"xh": "ee5d534e378979c0",
+"xu": "ee5d534e378979c0"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"de_warlocks": {
+"avisos": "",
+"hash": {
+"xh": "30abbc1829bd2753",
+"xu": "30abbc1829bd2753"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"de_warriors": {
+"avisos": "",
+"hash": {
+"xh": "33f9586a59cded5c",
+"xu": "33f9586a59cded5c"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"demigryph_knights": {
+"avisos": "",
+"hash": {
+"xh": "6c7b8c200cb8ba4e",
+"xu": "f3cea35eb83b786f"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_beast": {
+"avisos": "",
+"hash": {
+"xh": "495f1380e5a12ae4",
+"xu": "e560cf25e09225b4"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_bloodcrushers": {
+"avisos": "",
+"hash": {
+"xh": "5c54688a30cdccdc",
+"xu": "3b2898fdcf50e7b4"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "1.5708"
+},
+"dm_bloodletters": {
+"avisos": "BAJA_VS_PARES",
+"hash": {
+"xh": "938e6ffd68f94f69",
+"xu": "938e6ffd68f94f69"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico BAJA_VS_PARES; TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"tex": 1024,
+"yaw": "0"
+},
+"dm_bloodthirster": {
+"avisos": "",
+"hash": {
+"xh": "9c0e9caed735e221",
+"xu": "3950296fa269e7af"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_bluehorrors": {
+"avisos": "POCOS_TRIANGULOS",
+"hash": {
+"xu": "465a524d87c8933e"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico POCOS_TRIANGULOS",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_brimstone": {
+"avisos": "SIN_CUERPO_PRINCIPAL",
+"hash": {
+"xh": "1c93839bd1d22437",
+"xu": "f5b7b009d0e7330c"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico SIN_CUERPO_PRINCIPAL",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_burning": {
+"avisos": "",
+"hash": {
+"xh": "b5192f37b7e95de1",
+"xu": "b5192f37b7e95de1"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_daemonettes": {
+"avisos": "",
+"hash": {
+"xh": "7c4be00c6293f086",
+"xu": "ca3d7242199ff6f6"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_fiends": {
+"avisos": "",
+"hash": {
+"xh": "549bd894bb7ea9a9",
+"xu": "389c51e440b7c398"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_flamers": {
+"avisos": "",
+"hash": {
+"xh": "6fc515abc80ede65",
+"xu": "2643c9cfa3caa069"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_fleshhounds": {
+"avisos": "",
+"hash": {
+"xh": "3a6b79ec75f36881",
+"xu": "56c4f34304a49658"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_furies": {
+"avisos": "",
+"hash": {
+"xh": "90103815ba9d3f43",
+"xu": "529b9aaff42e14d8"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_gud": {
+"avisos": "",
+"hash": {
+"xh": "0f69d1b32cabc332",
+"xu": "806bf6017c9d9003"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_herald_khorne": {
+"avisos": "",
+"hash": {
+"xh": "8cc13241a2b2e49d",
+"xu": "489943ba3dc19513"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_herald_khorne_jug": {
+"avisos": "",
+"hash": {
+"xh": "0ed3a9fb3fbb517f",
+"xu": "7ea4edae9634cbbc"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_herald_khorne_throne": {
+"avisos": "",
+"hash": {
+"xh": "860ccb48c4e5c12a",
+"xu": "860ccb48c4e5c12a"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_herald_nurgle": {
+"avisos": "",
+"hash": {
+"xh": "2b02a07f5000810c",
+"xu": "842d9f8db921f7ad"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_herald_nurgle_pal": {
+"avisos": "",
+"hash": {
+"xh": "3a24b253f25debd3",
+"xu": "c72470bfbf4eecb8"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_herald_slaanesh": {
+"avisos": "",
+"hash": {
+"xh": "0a97225d06327681",
+"xu": "0a97225d06327681"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_herald_slaanesh_chariot": {
+"avisos": "",
+"hash": {
+"xh": "85460f041a6819d9",
+"xu": "042066eed4268d00"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_herald_slaanesh_exalted": {
+"avisos": "",
+"hash": {
+"xh": "deb828ebf25c9da9",
+"xu": "deb828ebf25c9da9"
+},
+"motivo": "TEX: 1536px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"tex": 1536,
+"yaw": "0"
+},
+"dm_herald_slaanesh_steed": {
+"avisos": "",
+"hash": {
+"xh": "942195d125ab2fc2",
+"xu": "942195d125ab2fc2"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_herald_tzeentch": {
+"avisos": "",
+"hash": {
+"xh": "8e236856faa11e63",
+"xu": "01be08da0796e9a0"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_herald_tzeentch_chariot": {
+"avisos": "",
+"hash": {
+"xh": "7b1a2c35492f78e9",
+"xu": "3c8a48b846d8dc73"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_herald_tzeentch_disc": {
+"avisos": "DEGENERADOS",
+"hash": {
+"xh": "343452b326e0071a",
+"xu": "1594848e3dcf1997"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico DEGENERADOS",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_keeper": {
+"avisos": "",
+"hash": {
+"xh": "2d55ee8571c61d90",
+"xu": "099cb416f5493e8f"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_lordchange": {
+"avisos": "",
+"hash": {
+"xh": "e91273efef2ac528",
+"xu": "e7d5f3f8bd2791cb"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_nurglings": {
+"avisos": "",
+"hash": {
+"xh": "7fa1cc3b57216030",
+"xu": "c256357021960900"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_pinkhorrors": {
+"avisos": "POCOS_TRIANGULOS",
+"hash": {
+"xu": "df867da9f6092502"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico POCOS_TRIANGULOS",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_plaguebearers": {
+"avisos": "",
+"hash": {
+"xh": "33b4eeb3bfc19268",
+"xu": "33b4eeb3bfc19268"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_plaguedrones": {
+"avisos": "",
+"hash": {
+"xh": "93ec6117007c241f",
+"xu": "93ec6117007c241f"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_prince": {
+"avisos": "",
+"hash": {
+"xh": "3097c7a4ec701940",
+"xu": "3097c7a4ec701940"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_screamers": {
+"avisos": "",
+"hash": {
+"xh": "bfeddc6d048e890f",
+"xu": "62aa39b0653f5482"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_seekerchariot": {
+"avisos": "",
+"hash": {
+"xh": "f1d83f9fdb09bb35",
+"xu": "f1d83f9fdb09bb35"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_seekers": {
+"avisos": "",
+"hash": {
+"xh": "1e165e416533ea4c",
+"xu": "86e0a17182202d28"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_skullcannon": {
+"avisos": "",
+"hash": {
+"xh": "c2d982a9b425c343",
+"xu": "90db4678898bea84"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dm_soulgrinder": {
+"avisos": "",
+"hash": {
+"xh": "9f44a87de7192900",
+"xu": "c6caa48ee9878f85"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"doom_diver": {
+"avisos": "",
+"hash": {
+"xh": "fd8649f661686c32",
+"xu": "fd8649f661686c32"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dw_anvil": {
+"avisos": "",
+"hash": {
+"xh": "f37c41a3e9435ad4"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dw_bolt": {
+"avisos": "",
+"hash": {
+"xh": "3be3a42556c7d1fe",
+"xu": "3be3a42556c7d1fe"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dw_cannon": {
+"avisos": "",
+"hash": {
+"xh": "d209deabd0927559",
+"xu": "d209deabd0927559"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dw_cart": {
+"avisos": "",
+"hash": {
+"xh": "57d5bf9386275fbb",
+"xu": "57d5bf9386275fbb"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dw_drslayer": {
+"avisos": "",
+"hash": {
+"m": "241b9a93f900ca3d"
+},
+"motivo": "",
+"tex": 0,
+"yaw": "0"
+},
+"dw_dslayer": {
+"avisos": "",
+"hash": {
+"m": "fa3dea58ea1e76a5"
+},
+"motivo": "",
+"tex": 0,
+"yaw": "0"
+},
+"dw_engineer": {
+"avisos": "",
+"hash": {
+"xh": "5b4d84cb4535adba"
+},
+"motivo": "TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"tex": 1024,
+"yaw": "0"
+},
+"dw_flame": {
+"avisos": "",
+"hash": {
+"xh": "84b0dbc15dd1e419"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dw_grudge": {
+"avisos": "SIN_CUERPO_PRINCIPAL",
+"hash": {
+"m": "70bfd7fcd266e6e7"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico SIN_CUERPO_PRINCIPAL",
+"tex": 0,
+"yaw": "0"
+},
+"dw_gyro": {
+"avisos": "",
+"hash": {
+"m": "bb3381cde3cf1a1d"
+},
+"motivo": "",
+"tex": 0,
+"yaw": "0"
+},
+"dw_gyrobomber": {
+"avisos": "",
+"hash": {
+"m": "85aeca78260d9755"
+},
+"motivo": "",
+"tex": 0,
+"yaw": "0"
+},
+"dw_hammerers": {
+"avisos": "",
+"hash": {
+"xh": "262326ecd45ef1e8",
+"xu": "262326ecd45ef1e8"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dw_ironbreakers": {
+"avisos": "",
+"hash": {
+"xh": "50e7efb8b86c3ebe",
+"xu": "50e7efb8b86c3ebe"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dw_irondrakes": {
+"avisos": "BAJA_VS_PARES",
+"hash": {
+"m": "697ec84ba635acc3"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico BAJA_VS_PARES",
+"tex": 0,
+"yaw": "3.1416"
+},
+"dw_king": {
+"avisos": "",
+"hash": {
+"xh": "6de1ba9820a90401"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dw_king_shield": {
+"avisos": "",
+"hash": {
+"xh": "94c340e4cdd0b68f"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dw_longbeards": {
+"avisos": "BAJA_VS_PARES",
+"hash": {
+"m": "aeb2c458f49959e6"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico BAJA_VS_PARES",
+"tex": 0,
+"yaw": "0"
+},
+"dw_miners": {
+"avisos": "",
+"hash": {
+"m": "3c7dd60c77df7128"
+},
+"motivo": "",
+"tex": 0,
+"yaw": "0"
+},
+"dw_organ": {
+"avisos": "SIN_CUERPO_PRINCIPAL",
+"hash": {
+"m": "5efbeba651cb89c9"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico SIN_CUERPO_PRINCIPAL",
+"tex": 0,
+"yaw": "0"
+},
+"dw_quarrellers": {
+"avisos": "",
+"hash": {
+"m": "f72ebb7012f7b1c5"
+},
+"motivo": "",
+"tex": 0,
+"yaw": "0"
+},
+"dw_rangers": {
+"avisos": "",
+"hash": {
+"xh": "0ca9a72f24b510ed"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dw_runelord": {
+"avisos": "",
+"hash": {
+"xh": "9c75e5b214ada860"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dw_runesmith": {
+"avisos": "",
+"hash": {
+"m": "c476c18def747ac5"
+},
+"motivo": "",
+"tex": 0,
+"yaw": "0"
+},
+"dw_slayers": {
+"avisos": "",
+"hash": {
+"xh": "523b013759ad1d68",
+"xu": "523b013759ad1d68"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dw_thane": {
+"avisos": "",
+"hash": {
+"m": "1ead66068cb9504d"
+},
+"motivo": "",
+"tex": 0,
+"yaw": "0"
+},
+"dw_thunderers": {
+"avisos": "",
+"hash": {
+"xh": "dd12ce698bb97eb9"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dw_warriors": {
+"avisos": "",
+"hash": {
+"xh": "b1e003cd36e08148",
+"xu": "b1e003cd36e08148"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"dw_warriors_gw": {
+"avisos": "",
+"hash": {
+"m": "c7341081aa00bc38"
+},
+"motivo": "",
+"tex": 0,
+"yaw": "0"
+},
+"emp_archers": {
+"avisos": "",
+"hash": {
+"xh": "ffd28e0105222ae6",
+"xu": "e41e5c0e308c6710"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"emp_chaptermaster": {
+"avisos": "",
+"hash": {
+"xh": "bcf879e123cbdcd1",
+"xu": "3f8c49da935933ea"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"emp_engineer": {
+"avisos": "",
+"hash": {
+"xh": "d7f101b5dbdd1bd5",
+"xu": "ca381b80aed504de"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"emp_general_griffon": {
+"avisos": "",
+"hash": {
+"m": "39db50a0b2256be4",
+"xh": "a3c9b8fa68e987ae",
+"xu": "a3c9b8fa68e987ae"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"emp_general_igriffon": {
+"avisos": "",
+"hash": {
+"xh": "32ed661486c5de48",
+"xu": "c3edca8984a7a581"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"emp_grandmaster": {
+"avisos": "",
+"hash": {
+"xh": "bcf879e123cbdcd1",
+"xu": "3f8c49da935933ea"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"emp_lector": {
+"avisos": "",
+"hash": {
+"xh": "691ab2cc8fed412d",
+"xu": "73a9413a2fbecceb"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"emp_lector_altar": {
+"avisos": "",
+"hash": {
+"xh": "2c02946e2836a97d",
+"xu": "ceb7bd9fde4562d6"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"emp_priest": {
+"avisos": "",
+"hash": {
+"xh": "2c74edce04e85400",
+"xu": "39c37aaaca2ecf4e"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"emp_ulric": {
+"avisos": "",
+"hash": {
+"xh": "49f02f26570ce661",
+"xu": "2f50440bd3c438ca"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"emp_witchhunter": {
+"avisos": "",
+"hash": {
+"xh": "c214e83d82a70088",
+"xu": "5ca65cad451dbf05"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"empire_captain": {
+"avisos": "",
+"hash": {
+"xh": "9cafee972f7781ca",
+"xu": "696330c9b4377a76"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"empire_captain_demi": {
+"avisos": "",
+"hash": {
+"xh": "9cba8cdc2d0db353",
+"xu": "e9f4c8cb7e0bd8fc"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"empire_captain_peg": {
+"avisos": "",
+"hash": {
+"xh": "b0a0aeb970cfa7b8",
+"xu": "ffa72982f35a6a36"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"empire_general": {
+"avisos": "",
+"hash": {
+"xh": "d42cdd92bd238285",
+"xu": "5e0d7fb30fb9fb50"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"empire_general_demi": {
+"avisos": "",
+"hash": {
+"xh": "9408d244928967cf",
+"xu": "8887ca0428a7b2a6"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"empire_general_h": {
+"avisos": "",
+"hash": {
+"xh": "34f142e16dc3f445",
+"xu": "e4328ce13738da6c"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"empire_general_peg": {
+"avisos": "",
+"hash": {
+"xh": "29474ce05de526e5",
+"xu": "29474ce05de526e5"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"empire_knights": {
+"avisos": "",
+"hash": {
+"xh": "9baa51f501236545",
+"xu": "98f01b00e82bd518"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"empire_lord": {
+"avisos": "",
+"hash": {
+"xh": "9576749a565d4f0b",
+"xu": "fe1ab75e334fa297"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"empire_lord_peg": {
+"avisos": "",
+"hash": {
+"xh": "2e27f9120b44e035",
+"xu": "2e27f9120b44e035"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"empire_mage": {
+"avisos": "",
+"hash": {
+"xh": "9576749a565d4f0b",
+"xu": "fe1ab75e334fa297"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"flagellants": {
+"avisos": "",
+"hash": {
+"xh": "81bbb09314011214",
+"xu": "44887ee437d4024b"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"free_company": {
+"avisos": "",
+"hash": {
+"xh": "60e7e504b7a852ca",
+"xu": "1fccf372b513e42f"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"gob_bigboss": {
+"avisos": "",
+"hash": {
+"m": "0209fc0dfd7b7a7c"
+},
+"motivo": "",
+"tex": 0,
+"yaw": "0"
+},
+"gob_bigboss_spider": {
+"avisos": "",
+"hash": {
+"xh": "00ab661c34d04de5"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"gob_kiknik": {
+"avisos": "",
+"hash": {
+"xh": "06336fa51cb05e35",
+"xu": "06336fa51cb05e35"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"gob_oddnob": {
+"avisos": "",
+"hash": {
+"xh": "d384c7496d62cbee",
+"xu": "d384c7496d62cbee"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"gob_warboss": {
+"avisos": "",
+"hash": {
+"xh": "776377175e564367",
+"xu": "776377175e564367"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"gob_warboss_spider": {
+"avisos": "",
+"hash": {
+"xh": "b7c6e3f527c4f787"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"goblins": {
+"avisos": "",
+"hash": {
+"xh": "e52dde22340017f9",
+"xu": "e52dde22340017f9"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"goblins_sk": {
+"avisos": "",
+"hash": {
+"xh": "e52dde22340017f9",
+"xu": "e52dde22340017f9"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"great_cannon": {
+"avisos": "",
+"hash": {
+"xh": "1cda71538a35bf51",
+"xu": "52b37d09df5775ba"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"greatswords": {
+"avisos": "",
+"hash": {
+"xh": "df62b26a478bd128",
+"xu": "6ad2b1c61bf08a36"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"handgunners": {
+"avisos": "",
+"hash": {
+"xh": "748bff4d8b4dd6ac",
+"xu": "f18025010302743f"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_archers": {
+"avisos": "",
+"hash": {
+"xh": "a9412c2c65a3e8c3",
+"xu": "6460ddddc958f0fe"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_archmage": {
+"avisos": "",
+"hash": {
+"xh": "c84230e3d0aa92c6",
+"xu": "02f94635e0c5547c"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_archmage_moon": {
+"avisos": "",
+"hash": {
+"xh": "ec1ff5d59240e0f2",
+"xu": "05266f08a8172635"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_archmage_star": {
+"avisos": "",
+"hash": {
+"xh": "b5d0e1ca863ff2a2"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_boltthrower": {
+"avisos": "",
+"hash": {
+"xh": "99a2fabd55c26a37",
+"xu": "d176bcda80831d09"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_dragonmage": {
+"avisos": "",
+"hash": {
+"xh": "b92c07af3672bbe2"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_dragonprinces": {
+"avisos": "",
+"hash": {
+"xh": "47fa25583e7eb60a",
+"xu": "8125df3c3ef3093f"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_eagle": {
+"avisos": "",
+"hash": {
+"xh": "279a2672704da885",
+"xu": "2699815b1449497f"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_flamespyre": {
+"avisos": "",
+"hash": {
+"xh": "738513d7e79579a4",
+"xu": "4735fb6bb94c8d4b"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_frostheart": {
+"avisos": "",
+"hash": {
+"xh": "241e04c6a98be62c",
+"xu": "1aea13a96da9db16"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_handmaiden": {
+"avisos": "",
+"hash": {
+"xh": "e6c1a55761b237fa",
+"xu": "f6de965f450a102c"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_ishaya": {
+"avisos": "",
+"hash": {
+"xh": "769e22ef95cd568d",
+"xu": "769e22ef95cd568d"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_lionchariot": {
+"avisos": "",
+"hash": {
+"xh": "486feb0282b84d7b",
+"xu": "75faa3b8b3ab6952"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_mage": {
+"avisos": "",
+"hash": {
+"xh": "a9fb8b47a293e0a8",
+"xu": "0d1459ed37441c6e"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_mage_eagle": {
+"avisos": "",
+"hash": {
+"xh": "da5ebba91e0b62bb",
+"xu": "ae68cfffa3b7ee83"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_merwyrm": {
+"avisos": "",
+"hash": {
+"xh": "36cf0b56ed13bf94",
+"xu": "36cf0b56ed13bf94"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_noble": {
+"avisos": "",
+"hash": {
+"xh": "17ac75f4ff2647cd",
+"xu": "2964ee7960607a9e"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_noble_eagle": {
+"avisos": "",
+"hash": {
+"xh": "da5ebba91e0b62bb",
+"xu": "ae68cfffa3b7ee83"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_noble_griffon": {
+"avisos": "",
+"hash": {
+"xh": "da5ebba91e0b62bb",
+"xu": "ae68cfffa3b7ee83"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_noble_sun": {
+"avisos": "",
+"hash": {
+"xh": "ec1ff5d59240e0f2",
+"xu": "05266f08a8172635"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_phoenix": {
+"avisos": "",
+"hash": {
+"xh": "ebd22313da3673ab",
+"xu": "f44e99dfb7fee69a"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_prince": {
+"avisos": "",
+"hash": {
+"xh": "42637749c2e0e670",
+"xu": "267ee63506e60f94"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_prince_griffon": {
+"avisos": "",
+"hash": {
+"xh": "da5ebba91e0b62bb",
+"xu": "ae68cfffa3b7ee83"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_prince_h": {
+"avisos": "",
+"hash": {
+"xh": "ae00d99e967f0bc6",
+"xu": "f6473cb423d28d28"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_prince_moon": {
+"avisos": "",
+"hash": {
+"xh": "ec1ff5d59240e0f2",
+"xu": "05266f08a8172635"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_prince_star": {
+"avisos": "",
+"hash": {
+"xh": "b5d0e1ca863ff2a2"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_prince_sun": {
+"avisos": "",
+"hash": {
+"xh": "ec1ff5d59240e0f2",
+"xu": "05266f08a8172635"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_prince_tiranoc": {
+"avisos": "",
+"hash": {
+"xh": "486feb0282b84d7b",
+"xu": "75faa3b8b3ab6952"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_reavers": {
+"avisos": "",
+"hash": {
+"xh": "a98aca083f765043",
+"xu": "778efeb8452ff4b7"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_reavers_bow": {
+"avisos": "",
+"hash": {
+"xh": "4ac900288d2fe015",
+"xu": "ff7ee18e7b788343"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_seaguard": {
+"avisos": "",
+"hash": {
+"xh": "63797752d7abdb3a",
+"xu": "5ad36899ae99a71d"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_shadow": {
+"avisos": "",
+"hash": {
+"xh": "f4b474fe74f54dc4",
+"xu": "06be124a143c44c7"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_silverhelms": {
+"avisos": "",
+"hash": {
+"xh": "62105440e7a3d7b4",
+"xu": "3c060f52c6656994"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_sisters": {
+"avisos": "",
+"hash": {
+"xh": "fc32b79f6bb0eb5d",
+"xu": "0962d7e620d84005"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_skycutter": {
+"avisos": "MUY_FRAGMENTADA,SIN_CUERPO_PRINCIPAL",
+"hash": {
+"m": "9bc1c7b4767b3272",
+"xh": "5db39a80554c7420",
+"xu": "5db39a80554c7420"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico MUY_FRAGMENTADA,SIN_CUERPO_PRINCIPAL",
+"tex": 4096,
+"yaw": "0"
+},
+"he_spearmen": {
+"avisos": "",
+"hash": {
+"xh": "ead5c5dc8b3e806b",
+"xu": "d601c58f5b02d56c"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_swordmasters": {
+"avisos": "",
+"hash": {
+"xh": "e74b6af272b817b7",
+"xu": "ed67a5873f4739b9"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_tiranoc": {
+"avisos": "",
+"hash": {
+"xh": "486feb0282b84d7b",
+"xu": "75faa3b8b3ab6952"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"he_whitelions": {
+"avisos": "",
+"hash": {
+"xh": "f2fc0c75e82faf30",
+"xu": "a35169136c212868"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"helblaster": {
+"avisos": "",
+"hash": {
+"xh": "f8f62dbde5102f09",
+"xu": "d38d5df9c8117225"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"helstorm": {
+"avisos": "",
+"hash": {
+"xh": "2ff02773b28434b6",
+"xu": "f0e8c162de123100"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"imp_ogres": {
+"avisos": "",
+"hash": {
+"xh": "bc65f5e41bd3c9a9",
+"xu": "bc65f5e41bd3c9a9"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"inner_circle": {
+"avisos": "",
+"hash": {
+"xh": "e07c4ef742a6a5fa",
+"xu": "6f2127c27f243359"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"lm_bastiladon": {
+"avisos": "",
+"hash": {
+"xh": "c7563941753ddd75",
+"xu": "ef14aae65727f8f2"
+},
+"motivo": "TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"tex": 1024,
+"yaw": "0"
+},
+"lm_chameleon": {
+"avisos": "",
+"hash": {
+"xh": "356ed2ae1f1d56b3",
+"xu": "356ed2ae1f1d56b3"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"lm_coldones": {
+"avisos": "",
+"hash": {
+"xh": "434db6c5d5527c0a",
+"xu": "02b9de70b8072c4f"
+},
+"motivo": "TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"tex": 1024,
+"yaw": "0"
+},
+"lm_kroxigor": {
+"avisos": "",
+"hash": {
+"xh": "6d0eb3e1650289b1",
+"xu": "6d0eb3e1650289b1"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"lm_oldblood": {
+"avisos": "",
+"hash": {
+"xh": "e835bca43fe4fe8a",
+"xu": "ff3079cbd3c37007"
+},
+"motivo": "TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"tex": 1024,
+"yaw": "0"
+},
+"lm_oldblood_carno": {
+"avisos": "",
+"hash": {
+"xh": "31710821448aa61d"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"lm_oldblood_cold": {
+"avisos": "",
+"hash": {
+"xh": "7564f9f46f9540dc",
+"xu": "e96657f67dee7154"
+},
+"motivo": "TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"tex": 1024,
+"yaw": "0"
+},
+"lm_razordon": {
+"avisos": "",
+"hash": {
+"xh": "ac2d0cd5e0f3ed37",
+"xu": "ba01cfd20268d2d3"
+},
+"motivo": "TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"tex": 1024,
+"yaw": "0"
+},
+"lm_ripperdactyls": {
+"avisos": "",
+"hash": {
+"xh": "c49b8ac5940a48c1",
+"xu": "c49b8ac5940a48c1"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"lm_salamander": {
+"avisos": "",
+"hash": {
+"xh": "76122d1444fa78d8",
+"xu": "fa06c332d142d2c3"
+},
+"motivo": "TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"tex": 1024,
+"yaw": "0"
+},
+"lm_saurus": {
+"avisos": "",
+"hash": {
+"xh": "dd82534f37fbf9a6",
+"xu": "1a1759fd677787bc"
+},
+"motivo": "TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"tex": 1024,
+"yaw": "0"
+},
+"lm_scar": {
+"avisos": "",
+"hash": {
+"xh": "e835bca43fe4fe8a",
+"xu": "ff3079cbd3c37007"
+},
+"motivo": "TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"tex": 1024,
+"yaw": "0"
+},
+"lm_scar_carno": {
+"avisos": "",
+"hash": {
+"xh": "affc3aaa4058969d"
+},
+"motivo": "TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"tex": 1024,
+"yaw": "2.3562"
+},
+"lm_scar_cold": {
+"avisos": "",
+"hash": {
+"xh": "96e1446ac73272da",
+"xu": "a321068adc0749bf"
+},
+"motivo": "TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"tex": 1024,
+"yaw": "0"
+},
+"lm_skchief": {
+"avisos": "POCOS_TRIANGULOS",
+"hash": {
+"xh": "5fb72c415399782c",
+"xu": "138f571938f5ff57"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico POCOS_TRIANGULOS",
+"tex": 4096,
+"yaw": "0"
+},
+"lm_skchief_ripper": {
+"avisos": "",
+"hash": {
+"xh": "9ae00a0019352f81",
+"xu": "9ae00a0019352f81"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"lm_skchief_steg": {
+"avisos": "",
+"hash": {
+"xh": "90a8815f67a5a795",
+"xu": "61916e58a7cf1374"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"lm_skchief_terra": {
+"avisos": "",
+"hash": {
+"xh": "42afd911db3954a0",
+"xu": "42afd911db3954a0"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"lm_skinkhandler": {
+"avisos": "BAJA_VS_PARES",
+"hash": {
+"xh": "3cc923cb370c2d90"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico BAJA_VS_PARES; TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"tex": 1024,
+"yaw": "0"
+},
+"lm_skirmishers": {
+"avisos": "",
+"hash": {
+"xh": "125531e5747500fe",
+"xu": "1ebde9478dde91ae"
+},
+"motivo": "TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"tex": 1024,
+"yaw": "0"
+},
+"lm_skpriest": {
+"avisos": "",
+"hash": {
+"xh": "dfdf96e13652ded3",
+"xu": "9dd001110cf32a67"
+},
+"motivo": "TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"tex": 1024,
+"yaw": "0"
+},
+"lm_skpriest_ancient": {
+"avisos": "",
+"hash": {
+"xh": "17163ff7376d2327",
+"xu": "c38576e066e9f629"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"lm_slann": {
+"avisos": "",
+"hash": {
+"xh": "8420cac5cf9f0690",
+"xu": "29cab25c8d4c2707"
+},
+"motivo": "TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"tex": 1024,
+"yaw": "0"
+},
+"lm_stegadon": {
+"avisos": "",
+"hash": {
+"xh": "8f359937704ed4c0",
+"xu": "2fc396651278bfc1"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"lm_swarm": {
+"avisos": "SIN_CUERPO_PRINCIPAL",
+"hash": {
+"xh": "ed33c5f12900b178",
+"xu": "cc20f167340b08c2"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico SIN_CUERPO_PRINCIPAL",
+"tex": 4096,
+"yaw": "0"
+},
+"lm_temple": {
+"avisos": "",
+"hash": {
+"xh": "ed9275ac023b5a34",
+"xu": "78f7644f715d53f9"
+},
+"motivo": "TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"tex": 1024,
+"yaw": "0"
+},
+"lm_terradons": {
+"avisos": "",
+"hash": {
+"xh": "8d5b3571cb4d117c",
+"xu": "ee48f800f91f6e41"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"lm_troglodon": {
+"avisos": "",
+"hash": {
+"xh": "39c5c39d438b084a",
+"xu": "c77392d22c598080"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "3.1416"
+},
+"mangler_squig": {
+"avisos": "",
+"hash": {
+"xh": "e019591199a3e01e",
+"xu": "e019591199a3e01e"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"mortar": {
+"avisos": "",
+"hash": {
+"xh": "c93eae46e1a51e5a",
+"xu": "8a4dad8b7f999478"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"night_goblins": {
+"avisos": "",
+"hash": {
+"xh": "edcf81f9e0178894",
+"xu": "edcf81f9e0178894"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"night_goblins_fan": {
+"avisos": "",
+"hash": {
+"xh": "edcf81f9e0178894",
+"xu": "edcf81f9e0178894"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"night_goblins_net": {
+"avisos": "",
+"hash": {
+"xh": "edcf81f9e0178894",
+"xu": "edcf81f9e0178894"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ok_bruiser_stone": {
+"avisos": "",
+"hash": {
+"xh": "c0bc14dde21bc786",
+"xu": "c0bc14dde21bc786"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "3.1416"
+},
+"ok_bruiser_thunder": {
+"avisos": "",
+"hash": {
+"xh": "6eda9bb39ce91252",
+"xu": "6eda9bb39ce91252"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "3.1416"
+},
+"ok_bulls": {
+"avisos": "",
+"hash": {
+"xh": "425c4df77ec9303c",
+"xu": "425c4df77ec9303c"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ok_butcher": {
+"avisos": "",
+"hash": {
+"xh": "607b7f28816e00f2",
+"xu": "607b7f28816e00f2"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ok_butcher_cauldron": {
+"avisos": "",
+"hash": {
+"xh": "9e6ba9891010df0a",
+"xu": "9e6ba9891010df0a"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ok_firebelly": {
+"avisos": "",
+"hash": {
+"xh": "5a0519113b7745ec",
+"xu": "5a0519113b7745ec"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ok_giants": {
+"avisos": "",
+"hash": {
+"xh": "6a0dffc7e1d8c1ac",
+"xu": "6a0dffc7e1d8c1ac"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ok_gnoblars": {
+"avisos": "",
+"hash": {
+"xh": "94af6f283a634c8a",
+"xu": "94af6f283a634c8a"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ok_gorgers": {
+"avisos": "",
+"hash": {
+"xh": "fd219e2893dfcd1f",
+"xu": "fd219e2893dfcd1f"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ok_hunter": {
+"avisos": "",
+"hash": {
+"xh": "5da0c97157472332",
+"xu": "5da0c97157472332"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ok_hunter_stone": {
+"avisos": "",
+"hash": {
+"xh": "c0bc14dde21bc786",
+"xu": "c0bc14dde21bc786"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "3.1416"
+},
+"ok_hunter_thunder": {
+"avisos": "",
+"hash": {
+"xh": "6eda9bb39ce91252",
+"xu": "6eda9bb39ce91252"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "3.1416"
+},
+"ok_ironblaster": {
+"avisos": "",
+"hash": {
+"xh": "0ef83ad2ae675e7e",
+"xu": "0ef83ad2ae675e7e"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "3.1416"
+},
+"ok_ironguts": {
+"avisos": "",
+"hash": {
+"xh": "d602c028138f459c",
+"xu": "d602c028138f459c"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ok_leadbelchers": {
+"avisos": "",
+"hash": {
+"xh": "5028eb93159d9a2e",
+"xu": "5028eb93159d9a2e"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "3.1416"
+},
+"ok_maneaters": {
+"avisos": "",
+"hash": {
+"xh": "547e2920c2437ec4",
+"xu": "547e2920c2437ec4"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ok_mournfang": {
+"avisos": "",
+"hash": {
+"xh": "c04e6c13897de7ca",
+"xu": "c04e6c13897de7ca"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ok_sabretusks": {
+"avisos": "",
+"hash": {
+"xh": "eb25fb3e18bacbfe",
+"xu": "eb25fb3e18bacbfe"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ok_scraplauncher": {
+"avisos": "",
+"hash": {
+"xh": "4e6a10f17cc04a60",
+"xu": "4e6a10f17cc04a60"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ok_slaughter_cauldron": {
+"avisos": "",
+"hash": {
+"xh": "9e6ba9891010df0a",
+"xu": "9e6ba9891010df0a"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ok_slaughtermaster": {
+"avisos": "",
+"hash": {
+"xh": "607b7f28816e00f2",
+"xu": "607b7f28816e00f2"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ok_stonehorn": {
+"avisos": "",
+"hash": {
+"xh": "99db7ed76cd41581",
+"xu": "99db7ed76cd41581"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "3.1416"
+},
+"ok_thundertusk": {
+"avisos": "",
+"hash": {
+"xh": "a5fa72df53deb683",
+"xu": "a5fa72df53deb683"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "3.1416"
+},
+"ok_trappers": {
+"avisos": "BAJA_VS_PARES",
+"hash": {
+"xh": "a2244ce6700494e8",
+"xu": "a2244ce6700494e8"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico BAJA_VS_PARES",
+"tex": 4096,
+"yaw": "0"
+},
+"ok_tyrant": {
+"avisos": "",
+"hash": {
+"xh": "8398e06eb4167706",
+"xu": "8398e06eb4167706"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"ok_tyrant_stone": {
+"avisos": "",
+"hash": {
+"xh": "c0bc14dde21bc786",
+"xu": "c0bc14dde21bc786"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "3.1416"
+},
+"ok_tyrant_thunder": {
+"avisos": "",
+"hash": {
+"xh": "6eda9bb39ce91252",
+"xu": "6eda9bb39ce91252"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "3.1416"
+},
+"ok_yhetees": {
+"avisos": "",
+"hash": {
+"xh": "3d5fd61cd50f53f1",
+"xu": "3d5fd61cd50f53f1"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"orc_arrers": {
+"avisos": "",
+"hash": {
+"xh": "ad7ff70c5da22d54",
+"xu": "ad7ff70c5da22d54"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"orc_bigboss": {
+"avisos": "",
+"hash": {
+"xh": "fd0678a90f66e9e9",
+"xu": "fd0678a90f66e9e9"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"orc_bigs": {
+"avisos": "",
+"hash": {
+"xh": "61c6b588329b33ed",
+"xu": "61c6b588329b33ed"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"orc_boar_chariot": {
+"avisos": "",
+"hash": {
+"xh": "312f48b0108a20a4",
+"xu": "312f48b0108a20a4"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"orc_bonegrinder": {
+"avisos": "",
+"hash": {
+"xh": "6a0dffc7e1d8c1ac",
+"xu": "6a0dffc7e1d8c1ac"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"orc_boyz": {
+"avisos": "",
+"hash": {
+"xh": "3b8aa5302671ef08",
+"xu": "3b8aa5302671ef08"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"orc_frenzy": {
+"avisos": "",
+"hash": {
+"xh": "3b8aa5302671ef08",
+"xu": "3b8aa5302671ef08"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"orc_giant": {
+"avisos": "",
+"hash": {
+"xh": "6a0dffc7e1d8c1ac",
+"xu": "6a0dffc7e1d8c1ac"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"orc_ogdruz": {
+"avisos": "",
+"hash": {
+"xh": "370b8156119e9ad4",
+"xu": "370b8156119e9ad4"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"orc_twin": {
+"avisos": "",
+"hash": {
+"xh": "3b8aa5302671ef08",
+"xu": "3b8aa5302671ef08"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"orc_warboss": {
+"avisos": "",
+"hash": {
+"xh": "f61b894b71936154",
+"xu": "f61b894b71936154"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"orc_warboss_boar": {
+"avisos": "",
+"hash": {
+"xh": "a2564d87a5753647",
+"xu": "a2564d87a5753647"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"orc_warboss_wyvern": {
+"avisos": "",
+"hash": {
+"xh": "3e32f17a849bae4d",
+"xu": "3e32f17a849bae4d"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"orc_weirdboy": {
+"avisos": "",
+"hash": {
+"xh": "bd852d96e2340d97"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"orc_weirdboy_boar": {
+"avisos": "",
+"hash": {
+"xh": "e15194f210c8289b"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"orc_weirdnob": {
+"avisos": "",
+"hash": {
+"xh": "1b583791610f179d"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"orc_weirdnob_boar": {
+"avisos": "",
+"hash": {
+"xh": "05e7c6047cd3d909"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"outriders": {
+"avisos": "",
+"hash": {
+"xh": "2def6b87bdbee366",
+"xu": "6cc950fe49a8fb69"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"pistoliers": {
+"avisos": "",
+"hash": {
+"xh": "ce6ab23b5c1d339d",
+"xu": "ceac8af3466caa96"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"pump_wagon": {
+"avisos": "",
+"hash": {
+"xh": "95eda2e5d6d66e2b",
+"xu": "95eda2e5d6d66e2b"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"river_trolls": {
+"avisos": "",
+"hash": {
+"m": "9f60a1755a2c7b4c"
+},
+"motivo": "",
+"tex": 0,
+"yaw": "0"
+},
+"rock_lobber": {
+"avisos": "",
+"hash": {
+"xh": "27cca12e18156948",
+"xu": "27cca12e18156948"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"sk_assassin": {
+"avisos": "",
+"hash": {
+"xh": "ddc74d86ea67d7c7",
+"xu": "90de5b0b0448d11d"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"sk_censer": {
+"avisos": "",
+"hash": {
+"xh": "d0e04b13a00d869d",
+"xu": "d0e04b13a00d869d"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"sk_chieftain": {
+"avisos": "",
+"hash": {
+"xh": "424d90c44209ca8c",
+"xu": "424d90c44209ca8c"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"sk_clanrats": {
+"avisos": "",
+"hash": {
+"xh": "b1ff48699c450f24",
+"xu": "b1ff48699c450f24"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"sk_doomflayer": {
+"avisos": "",
+"hash": {
+"xh": "f679375bfc0866cc"
+},
+"motivo": "TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"tex": 1024,
+"yaw": "0"
+},
+"sk_doomwheel": {
+"avisos": "",
+"hash": {
+"xh": "83fe317af3c27bbb",
+"xu": "7a44402bb2fbee84"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"sk_engineer": {
+"avisos": "",
+"hash": {
+"xh": "6fa779ff983db8dc",
+"xu": "6fa779ff983db8dc"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"sk_giantrats": {
+"avisos": "",
+"hash": {
+"xh": "a938f020f138d6e2",
+"xu": "c47a7a29048ea3dc"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"sk_globadiers": {
+"avisos": "",
+"hash": {
+"xh": "ced0bdd056ab6a7f",
+"xu": "ced0bdd056ab6a7f"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"sk_greyseer": {
+"avisos": "",
+"hash": {
+"xh": "e746dc559e35c716",
+"xu": "e746dc559e35c716"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"sk_greyseer_bell": {
+"avisos": "",
+"hash": {
+"xh": "c8610c95338a183a",
+"xu": "c8610c95338a183a"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"sk_gutter": {
+"avisos": "",
+"hash": {
+"xh": "16b116d96fa60d9f",
+"xu": "16b116d96fa60d9f"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"sk_hellpit": {
+"avisos": "",
+"hash": {
+"xh": "ff4240b1d89579a7",
+"xu": "ff4240b1d89579a7"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"sk_jezzail": {
+"avisos": "",
+"hash": {
+"xh": "c8ef892ad7aa2534",
+"xu": "c8ef892ad7aa2534"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"sk_nightrunners": {
+"avisos": "",
+"hash": {
+"xh": "872d020b3e453887",
+"xu": "872d020b3e453887"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"sk_packmaster": {
+"avisos": "",
+"hash": {
+"xh": "c5f59189c9fb296a"
+},
+"motivo": "TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"tex": 1024,
+"yaw": "0"
+},
+"sk_plagueclaw": {
+"avisos": "",
+"hash": {
+"xh": "ad5f0c4a977cc7e4",
+"xu": "ad5f0c4a977cc7e4"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"sk_plaguemonks": {
+"avisos": "",
+"hash": {
+"xh": "c965c59b815f0dd6",
+"xu": "c965c59b815f0dd6"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"sk_plaguepriest": {
+"avisos": "",
+"hash": {
+"xh": "b96354f0b635b1bc",
+"xu": "b96354f0b635b1bc"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"sk_ratlinggun": {
+"avisos": "",
+"hash": {
+"xh": "544ee9d35d8d79d6",
+"xu": "544ee9d35d8d79d6"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"sk_ratogres": {
+"avisos": "",
+"hash": {
+"xh": "7681b50333dc93f6",
+"xu": "7681b50333dc93f6"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"sk_stormvermin": {
+"avisos": "",
+"hash": {
+"xh": "925ebfb482e0d521",
+"xu": "925ebfb482e0d521"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"sk_swarms": {
+"avisos": "",
+"hash": {
+"xh": "0c809318c5d112a3",
+"xu": "0c809318c5d112a3"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"sk_warlord": {
+"avisos": "",
+"hash": {
+"xh": "d4466b48581d6d80",
+"xu": "d4466b48581d6d80"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"sk_warpgrinder": {
+"avisos": "",
+"hash": {
+"xh": "5b90d8f2c6519b33",
+"xu": "5b90d8f2c6519b33"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"sk_warplightning": {
+"avisos": "",
+"hash": {
+"xh": "51f7b574c14f8366",
+"xu": "51f7b574c14f8366"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"snotlings": {
+"avisos": "SIN_CUERPO_PRINCIPAL",
+"hash": {
+"xh": "3820ac2f9ad338ca",
+"xu": "2d982b476600b6dc"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico SIN_CUERPO_PRINCIPAL",
+"tex": 4096,
+"yaw": "0"
+},
+"spider_riders": {
+"avisos": "POCOS_TRIANGULOS",
+"hash": {
+"xh": "545886244cf79cfc",
+"xu": "545886244cf79cfc"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico POCOS_TRIANGULOS",
+"tex": 4096,
+"yaw": "0"
+},
+"squig_herd": {
+"avisos": "",
+"hash": {
+"m": "e9ad099d15e47950"
+},
+"motivo": "",
+"tex": 0,
+"yaw": "0"
+},
+"squig_hoppers": {
+"avisos": "",
+"hash": {
+"xh": "8a4ea14118e396e6",
+"xu": "8a4ea14118e396e6"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"state_halberds": {
+"avisos": "",
+"hash": {
+"xh": "c34b0b896941da48",
+"xu": "04e15e9d504558f0"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"state_spears": {
+"avisos": "",
+"hash": {
+"xh": "c34b0b896941da48",
+"xu": "04e15e9d504558f0"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"state_swords": {
+"avisos": "",
+"hash": {
+"xh": "c34b0b896941da48",
+"xu": "04e15e9d504558f0"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"state_veterans": {
+"avisos": "",
+"hash": {
+"xh": "c34b0b896941da48",
+"xu": "04e15e9d504558f0"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"steam_tank": {
+"avisos": "",
+"hash": {
+"xh": "127b075fd2383846",
+"xu": "3605850d93207923"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"teutogen": {
+"avisos": "",
+"hash": {
+"xh": "7321775d9782c41b",
+"xu": "e3b1264aa92af370"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"tk_archers": {
+"avisos": "POCOS_TRIANGULOS",
+"hash": {
+"xu": "89356bd4c83551f7"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico POCOS_TRIANGULOS",
+"tex": 4096,
+"yaw": "0"
+},
+"tk_carrion": {
+"avisos": "",
+"hash": {
+"xh": "4e30fce33501e68a",
+"xu": "4e30fce33501e68a"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"tk_casket": {
+"avisos": "",
+"hash": {
+"xu": "18680774b810e9db"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"tk_catapult": {
+"avisos": "",
+"hash": {
+"xu": "b10f42f8f0291bc9"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"tk_chariot": {
+"avisos": "",
+"hash": {
+"xu": "180490ec2bb41c75"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "3.1416"
+},
+"tk_colossus": {
+"avisos": "",
+"hash": {
+"xh": "2589d9f3fbbccfc6",
+"xu": "2589d9f3fbbccfc6"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"tk_guard": {
+"avisos": "",
+"hash": {
+"xh": "e8b3d830f8e81794",
+"xu": "e8b3d830f8e81794"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"tk_guard_hb": {
+"avisos": "",
+"hash": {
+"xh": "e8b3d830f8e81794",
+"xu": "e8b3d830f8e81794"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"tk_guard_ph": {
+"avisos": "",
+"hash": {
+"xh": "e8b3d830f8e81794",
+"xu": "e8b3d830f8e81794"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"tk_herald": {
+"avisos": "",
+"hash": {
+"xh": "51e8e238bb8545dc",
+"xu": "51e8e238bb8545dc"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"tk_horse_archers": {
+"avisos": "",
+"hash": {
+"xh": "7e03c73d12c5617c",
+"xu": "7e03c73d12c5617c"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"tk_horsemen": {
+"avisos": "",
+"hash": {
+"xh": "7e03c73d12c5617c",
+"xu": "7e03c73d12c5617c"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"tk_hpriest": {
+"avisos": "POCOS_TRIANGULOS",
+"hash": {
+"xu": "f000a9a05f3c41fe"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico POCOS_TRIANGULOS",
+"tex": 4096,
+"yaw": "0"
+},
+"tk_hpriest_dragon": {
+"avisos": "",
+"hash": {
+"xh": "c818aee53a8ffd39",
+"xu": "c818aee53a8ffd39"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"tk_king": {
+"avisos": "",
+"hash": {
+"xh": "8c5700a77564d971",
+"xu": "8c5700a77564d971"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"tk_king_chariot": {
+"avisos": "",
+"hash": {
+"xh": "5340847cd1f48f3b",
+"xu": "5340847cd1f48f3b"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "3.1416"
+},
+"tk_king_dragon": {
+"avisos": "",
+"hash": {
+"xh": "c818aee53a8ffd39",
+"xu": "c818aee53a8ffd39"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"tk_mpriest": {
+"avisos": "",
+"hash": {
+"xh": "375397960c775a53",
+"xu": "375397960c775a53"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"tk_necroknights": {
+"avisos": "",
+"hash": {
+"xu": "691fd4311ece97c1"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"tk_necrosphinx": {
+"avisos": "",
+"hash": {
+"xh": "b5096166cd1bf644",
+"xu": "b5096166cd1bf644"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"tk_necrotect": {
+"avisos": "",
+"hash": {
+"xh": "5b52267f4a5915d1",
+"xu": "5b52267f4a5915d1"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"tk_prince": {
+"avisos": "",
+"hash": {
+"xh": "8c5700a77564d971",
+"xu": "8c5700a77564d971"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"tk_scorpion": {
+"avisos": "BAJA_VS_PARES",
+"hash": {
+"xu": "c646e4b61cb50c9e"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico BAJA_VS_PARES",
+"tex": 4096,
+"yaw": "3.1416"
+},
+"tk_skirmishers": {
+"avisos": "POCOS_TRIANGULOS",
+"hash": {
+"xu": "89356bd4c83551f7"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico POCOS_TRIANGULOS",
+"tex": 4096,
+"yaw": "0"
+},
+"tk_stalkers": {
+"avisos": "",
+"hash": {
+"xu": "7f7c15fdadb7e6ea"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"tk_stalkers_amb": {
+"avisos": "",
+"hash": {
+"xu": "7f7c15fdadb7e6ea"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"tk_swarm": {
+"avisos": "SIN_CUERPO_PRINCIPAL",
+"hash": {
+"m": "43bc31caa0a9e900"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico SIN_CUERPO_PRINCIPAL",
+"tex": 0,
+"yaw": "0"
+},
+"tk_ushabti": {
+"avisos": "",
+"hash": {
+"xh": "fc7abc79d425c5cd",
+"xu": "fc7abc79d425c5cd"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"tk_ushabti_bow": {
+"avisos": "",
+"hash": {
+"xh": "4fd14d4965402766",
+"xu": "4fd14d4965402766"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"tk_warriors": {
+"avisos": "",
+"hash": {
+"m": "95f6767716139f83"
+},
+"motivo": "",
+"tex": 0,
+"yaw": "0"
+},
+"tk_warsphinx": {
+"avisos": "SIN_CUERPO_PRINCIPAL",
+"hash": {
+"xh": "1be2008393b5e91a",
+"xu": "bc788d8341498359"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico SIN_CUERPO_PRINCIPAL",
+"tex": 4096,
+"yaw": "0"
+},
+"troll_hag": {
+"avisos": "",
+"hash": {
+"xh": "35e494d92da906dc",
+"xu": "35e494d92da906dc"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"trolls": {
+"avisos": "",
+"hash": {
+"m": "cfca00132bbd6065"
+},
+"motivo": "",
+"tex": 0,
+"yaw": "-1.5708"
+},
+"vc_acolyte": {
+"avisos": "",
+"hash": {
+"xh": "9fe6e60da36ad604",
+"xu": "9fe6e60da36ad604"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_banshee": {
+"avisos": "",
+"hash": {
+"xh": "f7b523588ab27e71",
+"xu": "f7b523588ab27e71"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_batswarm": {
+"avisos": "",
+"hash": {
+"xh": "8871b67950044751"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_blackcoach": {
+"avisos": "",
+"hash": {
+"xh": "661bedff5d14dfe4",
+"xu": "661bedff5d14dfe4"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "3.1416"
+},
+"vc_blackknights": {
+"avisos": "",
+"hash": {
+"xh": "e959b55a03842ccf",
+"xu": "e959b55a03842ccf"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_bloodknights": {
+"avisos": "ARISTAS_LARGAS",
+"hash": {
+"xh": "975fbc5b2222ddb8",
+"xu": "9a728d37d36ff33d"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico ARISTAS_LARGAS",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_cairnwraith": {
+"avisos": "",
+"hash": {
+"xh": "d0e41702c6bb339d",
+"xu": "d0e41702c6bb339d"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_corpsecart": {
+"avisos": "",
+"hash": {
+"xh": "424ad4a5b65c9cb7",
+"xu": "aabf686bee285e66"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "3.1416"
+},
+"vc_count": {
+"avisos": "",
+"hash": {
+"xh": "8e5c51de8eec7841",
+"xu": "9f69ebbed2a57fee"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_count_coven": {
+"avisos": "",
+"hash": {
+"xh": "df6665df3c438671",
+"xu": "df6665df3c438671"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_count_dragon": {
+"avisos": "",
+"hash": {
+"xh": "2262eaf9394d0567",
+"xu": "c9897aecde763a7d"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_count_nightmare": {
+"avisos": "",
+"hash": {
+"xh": "ba6f921ed88d5d48",
+"xu": "44d33bbdbe964839"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_count_terror": {
+"avisos": "",
+"hash": {
+"xh": "0defe6e39cc53a36"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_direwolves": {
+"avisos": "",
+"hash": {
+"xh": "f5278cad0db22de9",
+"xu": "f5278cad0db22de9"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_fellbats": {
+"avisos": "",
+"hash": {
+"xh": "d9a3741fcd9dac4f",
+"xu": "d9a3741fcd9dac4f"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_ghoulking": {
+"avisos": "",
+"hash": {
+"xh": "49394212980a0b75"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_ghouls": {
+"avisos": "POCOS_TRIANGULOS",
+"hash": {
+"xh": "0cf4df30b05f4ffa",
+"xu": "69457c9a9ca2bfde"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico POCOS_TRIANGULOS",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_graveguard": {
+"avisos": "",
+"hash": {
+"xh": "61d394e831a53f54",
+"xu": "61d394e831a53f54"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_hexwraith": {
+"avisos": "",
+"hash": {
+"xh": "bb4cd8b5f90a8fee",
+"xu": "bb4cd8b5f90a8fee"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_horrors": {
+"avisos": "",
+"hash": {
+"xh": "716752a14ecd547d",
+"xu": "716752a14ecd547d"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_knightshrouds": {
+"avisos": "",
+"hash": {
+"xh": "3e5f35280b8d98b6",
+"xu": "3e5f35280b8d98b6"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_knightshrouds_steed": {
+"avisos": "",
+"hash": {
+"xh": "744432c481610d60",
+"xu": "744432c481610d60"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_mortis": {
+"avisos": "",
+"hash": {
+"xh": "37530ea5ad3e5a6b",
+"xu": "43282f185cefe6b7"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_necro_nightmare": {
+"avisos": "",
+"hash": {
+"xh": "c3a762a7aeb206ae",
+"xu": "a5e1b73366cd0ac8"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_necromancer": {
+"avisos": "",
+"hash": {
+"xh": "24aeca166d99a115",
+"xu": "24aeca166d99a115"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_skeletons": {
+"avisos": "",
+"hash": {
+"xh": "d9a0c72cd3a4d380",
+"xu": "d9a0c72cd3a4d380"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_spirithosts": {
+"avisos": "",
+"hash": {
+"xh": "8d8eb9eaad4c147e",
+"xu": "8d8eb9eaad4c147e"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_terrorgheist": {
+"avisos": "",
+"hash": {
+"xh": "9610630abbd2c9d7",
+"xu": "15c72cfa6f58e6d4"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_thrall": {
+"avisos": "",
+"hash": {
+"xh": "dcd303268e3935a1",
+"xu": "dcd303268e3935a1"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_thrall_coven": {
+"avisos": "ARISTAS_LARGAS",
+"hash": {
+"xh": "e2e88d6cb81195f5"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico ARISTAS_LARGAS",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_thrall_nightmare": {
+"avisos": "",
+"hash": {
+"xh": "a805d1df8c597fd8",
+"xu": "a805d1df8c597fd8"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_vargheists": {
+"avisos": "",
+"hash": {
+"xh": "201bd91b4a96da60",
+"xu": "201bd91b4a96da60"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_varghulf": {
+"avisos": "",
+"hash": {
+"xh": "6f9ece5643bb2079",
+"xu": "6f9ece5643bb2079"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_wightking": {
+"avisos": "",
+"hash": {
+"xh": "3a8899471ff54727",
+"xu": "d5bce6362c7b9ad7"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_wightking_steed": {
+"avisos": "",
+"hash": {
+"xh": "8c34376bf51794bd",
+"xu": "8c34376bf51794bd"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"vc_zombies": {
+"avisos": "",
+"hash": {
+"xh": "82bac61320f5773a",
+"xu": "33abfc49eed19aa5"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"we_ancient": {
+"avisos": "",
+"hash": {
+"xh": "e8deebedea025261"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"we_araloth": {
+"avisos": "",
+"hash": {
+"xh": "f55fc349f19734c2",
+"xu": "a416d8cce74ae644"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"we_branchwraith": {
+"avisos": "",
+"hash": {
+"xh": "47628f42953f1405",
+"xu": "b7490ecddbcee15e"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"we_captain": {
+"avisos": "",
+"hash": {
+"xh": "e355111cf22b3789",
+"xu": "a6e2755aa3e7473b"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"we_captain_hawk": {
+"avisos": "",
+"hash": {
+"xh": "35209040d7b53b1f",
+"xu": "86ba9b637eceaf61"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"we_captain_stag": {
+"avisos": "",
+"hash": {
+"xh": "837436c84f71daea",
+"xu": "5329f6376426e78a"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"we_dryads": {
+"avisos": "",
+"hash": {
+"xh": "86b70c61ddb388c7"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"we_eagle": {
+"avisos": "",
+"hash": {
+"xh": "279a2672704da885",
+"xu": "2699815b1449497f"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"we_eternal": {
+"avisos": "",
+"hash": {
+"xh": "996c9c7be37fd539"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"we_glade_guard": {
+"avisos": "",
+"hash": {
+"xh": "11f0eb50ea823e24",
+"xu": "4ecaaee89ee2b60e"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"we_glade_riders": {
+"avisos": "",
+"hash": {
+"xh": "75e4dd980465afba"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"we_guardians": {
+"avisos": "",
+"hash": {
+"xh": "ce4872f77fab1389",
+"xu": "e25e250dc9e6acdb"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"we_lord": {
+"avisos": "",
+"hash": {
+"xh": "e355111cf22b3789",
+"xu": "a6e2755aa3e7473b"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"we_lord_dragon": {
+"avisos": "",
+"hash": {
+"xh": "3556ab29a279cba4",
+"xu": "f57b561db9b56b83"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"we_lord_eagle": {
+"avisos": "",
+"hash": {
+"xh": "35209040d7b53b1f",
+"xu": "86ba9b637eceaf61"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"we_lord_h": {
+"avisos": "",
+"hash": {
+"xh": "36cc519a617a33b5",
+"xu": "07e5d06b3a0ac584"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"we_lord_stag": {
+"avisos": "",
+"hash": {
+"xh": "837436c84f71daea",
+"xu": "5329f6376426e78a"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"we_orion": {
+"avisos": "",
+"hash": {
+"xh": "6adb89acce294734",
+"xu": "d4de89224c513523"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"we_pack_hounds": {
+"avisos": "",
+"hash": {
+"xh": "5fd4171672658d8e",
+"xu": "ea0da0d818c3fc94"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"we_rangers": {
+"avisos": "",
+"hash": {
+"xh": "94ec7cd298250c63"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"we_scouts": {
+"avisos": "",
+"hash": {
+"xh": "71248d5fd78443b0",
+"xu": "533894ed85ad9116"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"we_shadowdancer": {
+"avisos": "",
+"hash": {
+"xh": "c3d790f2cd30284f"
+},
+"motivo": "TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"tex": 1024,
+"yaw": "3.1416"
+},
+"we_sisters": {
+"avisos": "",
+"hash": {
+"xh": "33c09f8671721b97"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"we_spellsinger": {
+"avisos": "",
+"hash": {
+"xh": "64b0d523580ff851",
+"xu": "129b31f55fafc49c"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"we_spellweaver": {
+"avisos": "",
+"hash": {
+"xh": "64b0d523580ff851",
+"xu": "129b31f55fafc49c"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"we_treekin": {
+"avisos": "",
+"hash": {
+"xh": "9b3c6ad700323c64",
+"xu": "0ee4e2f9d441c185"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"we_treeman": {
+"avisos": "",
+"hash": {
+"xh": "e8deebedea025261"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"we_wardancers": {
+"avisos": "",
+"hash": {
+"xh": "c62b14a54afe4483",
+"xu": "c22520c6f04d824f"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"we_warden": {
+"avisos": "",
+"hash": {
+"xh": "f55fc349f19734c2",
+"xu": "a416d8cce74ae644"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"we_warhawks": {
+"avisos": "",
+"hash": {
+"xh": "fbffd690ec90e012",
+"xu": "79a79b384e8f6881"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"we_waystalker": {
+"avisos": "",
+"hash": {
+"xh": "fd73e1b03ec9a80e",
+"xu": "8150f459307507fd"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "3.1416"
+},
+"we_waywatchers": {
+"avisos": "",
+"hash": {
+"xh": "7fa371fff6e9a0cc",
+"xu": "69b7fc84b3df24d1"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"we_weaver_unicorn": {
+"avisos": "",
+"hash": {
+"xh": "2c99ca6f7afca739",
+"xu": "2c99ca6f7afca739"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"we_wild_riders": {
+"avisos": "",
+"hash": {
+"xh": "afafdcda25b854fa"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"woc_aspiring": {
+"avisos": "",
+"hash": {
+"xh": "51bb2a2ab06e8b4d",
+"xu": "51bb2a2ab06e8b4d"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"woc_aspiring_cchariot": {
+"avisos": "",
+"hash": {
+"xh": "a63de30a54b199c4"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "3.1416"
+},
+"woc_aspiring_daemon": {
+"avisos": "",
+"hash": {
+"xh": "71c68c0a38a5320e"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"woc_chariot": {
+"avisos": "POCOS_TRIANGULOS",
+"hash": {
+"xh": "bf4e8183c351b486",
+"xu": "dbd0e1b26a48595b"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico POCOS_TRIANGULOS",
+"tex": 4096,
+"yaw": "0"
+},
+"woc_chieftain_horse": {
+"avisos": "",
+"hash": {
+"xh": "eae016678f84ccbf"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"woc_chimera": {
+"avisos": "",
+"hash": {
+"m": "0b461d979dce6503"
+},
+"motivo": "",
+"tex": 0,
+"yaw": "0"
+},
+"woc_chosen": {
+"avisos": "",
+"hash": {
+"xh": "052aee7005fe3d8f"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"woc_chosen_chariot": {
+"avisos": "",
+"hash": {
+"xh": "b0470e3c4701cfc2"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"woc_chosen_knights": {
+"avisos": "",
+"hash": {
+"xh": "56ad131dcec52780"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"woc_dprince": {
+"avisos": "",
+"hash": {
+"m": "535d40a1d970a6cc",
+"xh": "a860ff5d4432b441",
+"xu": "a860ff5d4432b441"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"woc_ex_sorc": {
+"avisos": "",
+"hash": {
+"m": "2ba90dcb82b9984b",
+"xh": "c9899a4b1125a82b",
+"xu": "c9899a4b1125a82b"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"woc_exalted": {
+"avisos": "",
+"hash": {
+"xh": "efa98657fbf0b99d"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "3.1416"
+},
+"woc_exalted_daemon": {
+"avisos": "",
+"hash": {
+"xh": "71c68c0a38a5320e"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"woc_exsorc_daemon": {
+"avisos": "",
+"hash": {
+"xh": "af6dd90e04e7e7b2"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"woc_forsaken": {
+"avisos": "BAJA_VS_PARES",
+"hash": {
+"m": "918f275ff07a9473",
+"xh": "853a940adee6af38",
+"xu": "853a940adee6af38"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico BAJA_VS_PARES; TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"tex": 1024,
+"yaw": "0"
+},
+"woc_gorechariot": {
+"avisos": "",
+"hash": {
+"m": "46ce5e2beee57ac8",
+"xh": "d516c158da7f6545",
+"xu": "d516c158da7f6545"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"woc_hellcannon": {
+"avisos": "",
+"hash": {
+"xh": "cd50ef43855e09c4"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"woc_hhandler": {
+"avisos": "",
+"hash": {
+"xh": "72337590b48e2e28",
+"xu": "72337590b48e2e28"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"woc_horsemen": {
+"avisos": "",
+"hash": {
+"xh": "63449c63d7c29201",
+"xu": "63449c63d7c29201"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"woc_hounds": {
+"avisos": "",
+"hash": {
+"xh": "859fa2ca34311e0f",
+"xu": "feb33c3641382b37"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"woc_knights": {
+"avisos": "",
+"hash": {
+"xh": "ab8930e9f2bac4e3",
+"xu": "ab8930e9f2bac4e3"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"woc_knights_l": {
+"avisos": "",
+"hash": {
+"xh": "ab8930e9f2bac4e3",
+"xu": "ab8930e9f2bac4e3"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"woc_lord": {
+"avisos": "BAJA_VS_PARES",
+"hash": {
+"m": "8230efa57eea7730"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico BAJA_VS_PARES",
+"tex": 0,
+"yaw": "0"
+},
+"woc_lord_chariot": {
+"avisos": "",
+"hash": {
+"xh": "d32f7b325cc78607",
+"xu": "ccccac8b6f65eaef"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "3.1416"
+},
+"woc_lord_daemon": {
+"avisos": "",
+"hash": {
+"xh": "71c68c0a38a5320e"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"woc_lord_dragon": {
+"avisos": "",
+"hash": {
+"xh": "3541724dd004a656",
+"xu": "3541724dd004a656"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"woc_lord_manticore": {
+"avisos": "",
+"hash": {
+"m": "531dc989b38f061e",
+"xh": "c9a5eec63d11239d",
+"xu": "c9a5eec63d11239d"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"woc_lord_steed": {
+"avisos": "",
+"hash": {
+"m": "f35ffbe1129e8f3c",
+"xh": "260054eb6bb1df36",
+"xu": "260054eb6bb1df36"
+},
+"motivo": "TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"tex": 1024,
+"yaw": "0"
+},
+"woc_marauders": {
+"avisos": "",
+"hash": {
+"xh": "1dc854ea305bbf41"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"woc_marauders_gw": {
+"avisos": "",
+"hash": {
+"xh": "8b274c9a2dd79d4e"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"woc_ogres": {
+"avisos": "BAJA_VS_PARES",
+"hash": {
+"m": "b7ab7c3e475e14c0"
+},
+"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico BAJA_VS_PARES",
+"tex": 0,
+"yaw": "3.1416"
+},
+"woc_sorc_daemon": {
+"avisos": "",
+"hash": {
+"xh": "9cbd1037eed6dc89"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"woc_sorc_lord": {
+"avisos": "",
+"hash": {
+"m": "2697038ca186cb26",
+"xh": "1d3054d3eaf4a4ae",
+"xu": "1d3054d3eaf4a4ae"
+},
+"motivo": "TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"tex": 1024,
+"yaw": "0"
+},
+"woc_sorc_manticore": {
+"avisos": "",
+"hash": {
+"xh": "fc61939481714d1b",
+"xu": "fc61939481714d1b"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"woc_spawn": {
+"avisos": "",
+"hash": {
+"xh": "00d276455018f229",
+"xu": "00d276455018f229"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"woc_trolls": {
+"avisos": "",
+"hash": {
+"m": "cfca00132bbd6065"
+},
+"motivo": "",
+"tex": 0,
+"yaw": "-1.5708"
+},
+"woc_warriors": {
+"avisos": "",
+"hash": {
+"xh": "01435eb71d81e6b4"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"woc_warriors_gw": {
+"avisos": "",
+"hash": {
+"xh": "01435eb71d81e6b4"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"woc_warriors_hb": {
+"avisos": "",
+"hash": {
+"xh": "01435eb71d81e6b4"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+},
+"wolf_chariot": {
+"avisos": "",
+"hash": {
+"xh": "d4dc91ea2fd93702",
+"xu": "d4dc91ea2fd93702"
+},
+"motivo": "",
+"tex": 4096,
+"yaw": "0"
+}
+}
