@@ -4,20 +4,20 @@ import { T, R, GEOM, ok, eq } from '../lib.mjs';
 const MAIN = fs.readFileSync(new URL('../../../../../app/js/main.js', import.meta.url), 'utf8');
 const dm = { w: 10, d: 4 };
 const cross = (a, b) => Math.cos(a) * Math.sin(b) - Math.sin(a) * Math.cos(b);
-T('v843s-pivote-sentido', 'Core p.124 (giro de ala) · geom.js wheelPivot', 'Izquierda = antihorario visto desde arriba (la izquierda de la unidad) desde el primer toque, mirando a +x, −x, +y y −y; el pivote es la esquina delantera del lado pulsado y no se mueve', () => {
+T('v843s-pivote-sentido', 'Core p.124 (giro de ala) · geom.js wheelPivot', 'Izquierda = antihorario en pantalla (v934: u.face crece en sentido antihorario en la vista; la izquierda de la unidad es face+90°) desde el primer toque, mirando a +x, −x, +y y −y; el pivote es la esquina delantera del lado pulsado y no se mueve', () => {
   for (const face of [0, Math.PI, Math.PI / 2, -Math.PI / 2]) for (const side of ['L', 'R']) {
     let g = { x: 20, y: 20, face };
     for (let k = 0; k < 2; k++) { // dos toques seguidos: el primero ya gira bien
       const W = GEOM.wheelPivot(g, dm, side), turn = cross(g.face, W.face);
-      // eje y hacia abajo: sin(Δ) < 0 = el rumbo disminuye = antihorario visto desde arriba = izquierda
-      ok(side === 'L' ? turn < 0 && W.face < g.face : turn > 0 && W.face > g.face, `${side} desde rumbo ${face} toque ${k + 1}: Δ=${(W.face - g.face).toFixed(3)}`);
+      // v934: medido en pantalla (w2s) a todos los giros de cámara y pitch: face crece = antihorario = izquierda
+      ok(side === 'L' ? turn > 0 && W.face > g.face : turn < 0 && W.face < g.face, `${side} desde rumbo ${face} toque ${k + 1}: Δ=${(W.face - g.face).toFixed(3)}`);
       const before = GEOM.corners({ ...g, ...dm, files: undefined }), fwd = { x: Math.cos(g.face), y: Math.sin(g.face) };
-      const left = { x: Math.sin(g.face), y: -Math.cos(g.face) }; // izquierda de la unidad
+      const left = { x: -Math.sin(g.face), y: Math.cos(g.face) }; // izquierda de la unidad (face+90°)
       const Cv = { x: W.C.x - g.x, y: W.C.y - g.y };
       ok((Cv.x * left.x + Cv.y * left.y > 0) === (side === 'L'), 'el pivote está en el lado ' + side + ' de la unidad');
       ok(Cv.x * fwd.x + Cv.y * fwd.y > 0, 'el pivote es una esquina delantera');
       // la esquina pivote no se mueve
-      const C2 = { x: W.x + Math.cos(W.face) * dm.d / 2 - Math.sin(W.face) * (side === 'L' ? -1 : 1) * dm.w / 2, y: W.y + Math.sin(W.face) * dm.d / 2 + Math.cos(W.face) * (side === 'L' ? -1 : 1) * dm.w / 2 };
+      const C2 = { x: W.x + Math.cos(W.face) * dm.d / 2 - Math.sin(W.face) * (side === 'L' ? 1 : -1) * dm.w / 2, y: W.y + Math.sin(W.face) * dm.d / 2 + Math.cos(W.face) * (side === 'L' ? 1 : -1) * dm.w / 2 };
       ok(Math.hypot(C2.x - W.C.x, C2.y - W.C.y) < 1e-9, 'la esquina del pivote queda fija'); void before;
       g = { x: W.x, y: W.y, face: W.face };
     }
@@ -33,7 +33,7 @@ T('v843s-pivote-motor', 'rules.js previewMove', 'La pose que dibuja el botón de
     u.face = face; u.x = 36; u.y = 24;
     const W = GEOM.wheelPivot({ x: u.x, y: u.y, face }, GEOM.dims(u), side), r = R.previewMove(s, u.id, { x: W.x, y: W.y, face: W.face }, false, false);
     ok(r.ok, `${side} rumbo ${face.toFixed(2)}: ${r.reason}`);
-    ok(side === 'L' ? W.face < face : W.face > face, 'sentido');
+    ok(side === 'L' ? W.face > face : W.face < face, 'sentido');
   }
 });
 T('v843s-maxdist-optin', 'main.js (punto 15)', 'El modo «Distancia máxima» nace apagado, no se lee de localStorage y se apaga al elegir Mover/Marchar/Reservas', () => {

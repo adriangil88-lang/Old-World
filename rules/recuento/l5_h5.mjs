@@ -32,7 +32,7 @@ export function run() {
     const mv = [0, 1, 2, 3].map((i) => B.reduce((t, _, j) => t + T.matchValue(A[i], B[j], 500, W), 0) / 4), best = mv.indexOf(Math.max(...mv)), v2 = T.aiVanguard(A, B, 500, W); return { ok: v === best && v >= 0 && v < 4 && bl.length === 2 && !bl.includes(v) && [0, 1].includes(o) && v === v2, note: `vanguardia ${v}, línea ${bl}, elige ${o}` };
   }, { desc: 'aiVanguard/aiBattleline/aiPickOpponent con app/weights.json', fix: true, mut: 'L31' });
   row('Torneo por equipos', 'Los compañeros de equipo (que no maneja el jugador) juegan su partida con el decisor aprendido y producen PV y TP', 'matched.txt (cada jugador juega su partida)', engLine('team.js', /export function simulateGame/), () => {
-    const r = T.simulateGame(mem('empire'), mem('orcs'), 500, 'glory', W, 5); return { ok: Number.isFinite(r.vpA) && Number.isFinite(r.vpB) && r.vpA + r.vpB > 0, note: `${r.vpA}-${r.vpB}` };
+    const r = T.simulateGame(mem('empire'), mem('orcs'), 500, 'glory', W, 6); return { ok: Number.isFinite(r.vpA) && Number.isFinite(r.vpB) && r.vpA + r.vpB > 0, note: `${r.vpA}-${r.vpB}` };
   }, { desc: 'simulateGame IA contra IA a 500 pts', fix: true });
   row('Torneo por equipos', 'Menú y popups: el jugador decide Vanguardia, Retaguardia y rival en popups; el emparejamiento automático (paso 4) se anuncia con popup y OK antes', srcLine(M, /Both teams choose/), engLine('main.js', /async function teamStart/), () => {
     const t = fs.readFileSync(ROOT + 'app/js/main.js', 'utf8'); const i = t.indexOf('async function teamStart'), blk = t.slice(i, i + 4200);

@@ -3,7 +3,7 @@ import { modelPts, skChampPos, inZone, skShape, skMoveCheck, skReach, skLinks, s
 import { XMODELS, HDMESH, SPELLCARDS } from './hdmap.js';
 import { savedListNotes, TROOP, mixMinOf, champBudgetSpec, champEligible, champIssues, champItemsOf, SCN_REQ, scnIssues, scnFit, setItemCut, itemFacOk, bmFit, optList, normArmy, handN, FIG_PROC, FIG_GENERIC, FIG_BORROW, FIG_ALIAS, catsOf, compOf, MARKS, marksFor, cmdAllowed, WIZ_LORES, LORE_NAME, UNITS, SPELLS, LORES, yyOptions, FACTIONS, ARMIES, PRESETS, EXAMPLES, unitCost, armyIssues, LISTS, listAllows, mercsFor, RULES, ITEMS, ARROWS, hasBow, arrowCost, itemBudget, bannerBudget, itemsCost, spiteBudget } from './data.js';
 import { RULE_SRC } from './rulesrc.js';
-import { unitTag, assignVariantNames, has, moveLimits, phaseWhy, unitScore, chargePreview, chargeOdds, chargeWhy } from './rules.js';
+import { subPhase, shootReport, unitTag, assignVariantNames, has, moveLimits, phaseWhy, unitScore, chargePreview, chargeOdds, chargeWhy } from './rules.js';
 import { unitChip, unitChipURL, labelName } from './render.js';
 const toggleTab4k = () => { // v917: texturas de 4096 px en la tableta por niveles: no → 8 → 16 → todas; usa mucha memoria de vídeo (64 MB por textura)
   const cur = gfxTab4k(); const nxt = cur === 0 ? 8 : cur === 8 ? 16 : cur === 16 ? 999 : 0;
@@ -154,7 +154,7 @@ const kindOfD = (d) => { return d.cat === 'char' ? 'char' : d.cat === 'mach' ? '
 const kindBadge = (u, big = false) => `<span class="ubadge${big ? ' big' : ''}" style="--c:${FACTIONS[G.s.factions[u.owner]].color}">${IC['k_' + kindOf(u)]}</span>`;
 function toast(msg, cls = '') {
   const t = $('toast'); t.textContent = msg; t.className = cls; t.hidden = false;
-  clearTimeout(toast.h); toast.h = setTimeout(() => { t.hidden = true; }, 3600);
+  clearTimeout(toast.h); toast.h = setTimeout(() => { t.hidden = true; }, Math.max(3600, msg.length * 55));
 }
 function splash(title, sub, color, icon) {
   let el = $('splash'); if (!el) { el = document.createElement('div'); el.id = 'splash'; $('stage').appendChild(el); }
@@ -166,7 +166,7 @@ function banner(html) { const b = $('banner'); if (!html) { b.hidden = true; ret
 function newGame(opts) {
   const { mode, level, side, limit, seed = (Date.now() % 2147483647) | 0, myOwner = 0, armiesBy } = opts;
   const other = opts.opp || setup.opp;
-  const tcfg = opts.tcfg || { tsize: setup.tsize, scn: setup.scn, tmode: setup.tmode, czones: setup.czones || null, tdd: setup.tdd === 'danger' ? 'danger' : 'diff', terrain: setup.terrain, sec: setup.sec, hap: setup.hap || 'none', raid: !!setup.raid, herdRepl: !!setup.herdRepl, bagc: +setup.bagc || 0, rev: +setup.rev || 0, zsw: +setup.zsw || 0, boon: setup.boon || null, fastW: !!setup.fastW, comp: setup.comp || 'open', alt: (mode === 'ai' || mode === 'hot' || mode === 'code') && setup.alt !== false, game: modeOf(setup.scn), lists: [(setup.lists || {})[side] || 'grand', (setup.lists || {})[other] || 'grand'] };
+  const tcfg = opts.tcfg || { tsize: setup.tsize, scn: setup.scn, tmode: setup.tmode, czones: setup.czones || null, cobjs: setup.cobjs && setup.cobjs.length ? setup.cobjs : null, tdd: setup.tdd === 'danger' ? 'danger' : 'diff', terrain: setup.terrain, sec: setup.sec, hap: setup.hap || 'none', raid: !!setup.raid, herdRepl: !!setup.herdRepl, bagc: +setup.bagc || 0, rev: +setup.rev || 0, zsw: +setup.zsw || 0, boon: setup.boon || null, fastW: !!setup.fastW, comp: setup.comp || 'open', alt: (mode === 'ai' || mode === 'hot' || mode === 'code') && setup.alt !== false, game: modeOf(setup.scn), lists: [(setup.lists || {})[side] || 'grand', (setup.lists || {})[other] || 'grand'] };
   const factions = [side, other];
   const armies = armiesBy || [armyFor(side, limit), armyFor(other, limit)];
   const pick = opts.tcfg ? tcfg.secretPick : setup.secret;
@@ -227,6 +227,9 @@ function tblHTML(t) {
   const cap = t.cap ? `<div class="tbcap">${esc(t.cap)}</div>` : '';
   const need = t.need ? `<div class="tbneed">${t.k === 'grid' && t.hr !== undefined && t.rows[t.hr] && String(t.rows[t.hr][t.hc]) !== String(t.need) ? `Número de la tabla (sin modificadores): <b>${esc(t.rows[t.hr][t.hc])}</b> · con TODOS los modificadores (ver el desglose): ` : 'Necesitas: '}<b>${esc(t.need)}</b></div>` : '';
   const note = t.note ? `<div class="tbnote">${esc(t.note)}</div>` : '';
+  if (t.k === 'dice') { // v934: dados reales que ruedan y se detienen en su valor (la animación la lanza pickAck tras dibujar la ventana)
+    return `${cap}<div class="dicegrid">${t.rows.map((r) => `<div class="dgrow"><div class="dglab">${esc(r.lab)}: ${r.dice.length} dado${r.dice.length > 1 ? 's' : ''}</div><div class="dgdice">${r.dice.map((d, i) => `<span class="die3 ${d.ok === null ? '' : d.ok ? 'ok' : 'ko'}" data-v="${d.v}" style="--i:${i}">${d.v}</span>`).join('')}</div>${r.dice.some((d) => d.ok !== null) ? `<div class="dgsum">${r.dice.filter((d) => d.ok).length} superan · ${r.dice.filter((d) => d.ok === false).length} fallan</div>` : ''}</div>`).join('')}</div>${note}`;
+  }
   if (t.k === 'grid') {
     const head = `<tr><th class="tbc">${esc(t.rh || '')}</th>${t.cols.map((c, j) => `<th class="${j === t.hc ? 'tbh hh' : 'tbh'}">${esc(c)}</th>`).join('')}</tr>`;
     const body = t.rows.map((r, i) => `<tr><th class="${i === t.hr ? 'tbr hh' : 'tbr'}">${esc(t.rhs ? t.rhs[i] : i + 1)}</th>${r.map((v, j) => { const hit = i === t.hr && j === t.hc, fin = hit && t.need && String(t.need) !== String(v) ? ` <span class="tbfin">➜ ${esc(t.need)}</span>` : ''; return `<td class="${hit ? 'hi' : i === t.hr || j === t.hc ? 'hl' : ''}">${esc(v)}${fin}</td>`; }).join('')}</tr>`).join('');
@@ -239,6 +242,35 @@ function tblHTML(t) {
 }
 // v843w: historial de ventanas informativas: «← Anterior» / «Siguiente →» permiten releer los cuadros previos de la misma acción (solo lectura; el OK vale para el cuadro actual)
 let ACKH = [];
+// v934: animación de dados reales: cada dado cambia de cara unos instantes y se detiene en su valor (escalonado)
+function rollDice3(root) {
+  const ds = root.querySelectorAll('.die3'); if (!ds.length) return;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  ds.forEach((d, i) => {
+    const v = d.dataset.v; if (reduce) return;
+    d.classList.add('rolling'); const t0 = performance.now(), dur = 650 + Math.min(i, 12) * 70;
+    const tick = () => { if (!d.isConnected) return; if (performance.now() - t0 >= dur) { d.textContent = v; d.classList.remove('rolling'); return; } d.textContent = String(1 + Math.floor(Math.random() * 6)); setTimeout(tick, 55); };
+    tick();
+  });
+}
+// v934: botón «minimizar» en todas las ventanas emergentes: deja ver el campo de batalla y se restaura con la pastilla «Mostrar ventana»
+(function wirePopMin() {
+  const POPS = ['reactPop', 'noticePop', 'spellPop'];
+  const pill = () => { let b = document.getElementById('popPill'); if (!b) { b = document.createElement('button'); b.id = 'popPill'; b.type = 'button'; b.hidden = true; b.textContent = '▲ Mostrar ventana'; b.addEventListener('click', () => { for (const id of POPS) document.getElementById(id)?.classList.remove('pmini'); b.hidden = true; }); document.body.appendChild(b); } return b; };
+  const sync = () => {
+    let anyMin = false;
+    for (const id of POPS) {
+      const el = document.getElementById(id); if (!el) continue;
+      if (el.hidden) { el.classList.remove('pmini'); continue; }
+      const card = el.querySelector('.card');
+      if (card && !card.querySelector('.pmin')) { card.classList.add('hasmin'); const b = document.createElement('button'); b.type = 'button'; b.className = 'pmin'; b.title = 'Minimizar la ventana para ver el campo de batalla'; b.setAttribute('aria-label', 'Minimizar'); b.textContent = '▁'; b.addEventListener('click', (e) => { e.stopPropagation(); el.classList.add('pmini'); pill().hidden = false; }); b.addEventListener('pointerdown', (e) => e.stopPropagation()); card.appendChild(b); }
+      if (el.classList.contains('pmini')) anyMin = true;
+    }
+    if (!anyMin) { const b = document.getElementById('popPill'); if (b && !b.hidden) b.hidden = true; }
+  };
+  const start = () => { try { new MutationObserver(sync).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); } catch { /* sin observador */ } };
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})();
 function pickAck(need) {
   if (window.__TOW_AUTOACK) return Promise.resolve('ok');
   return new Promise((res) => {
@@ -251,6 +283,7 @@ function pickAck(need) {
     const draw = (n, label) => {
       const idx = view == null ? ACKH.findIndex((x) => key(x) === key(n)) : view, old = view != null;
       el.innerHTML = `<div class="card ncard tbcard" role="alertdialog" aria-modal="true"><div class="tbscroll">${hl}<p class="nmsg"><b>${esc(n.title)}</b><br>${esc(n.msg).replace(/\n/g, '<br>')}</p>${(n.tbls || []).map(tblHTML).join('')}</div><div class="nrow ackrow">${idx > 0 ? '<button class="btn" id="ackPrev" type="button">← Anterior</button>' : ''}${old ? '<button class="btn" id="ackNext" type="button">Siguiente →</button>' : `<button class="btn primary tbok" id="ackOk">${esc(label)}</button>`}</div></div>`;
+      rollDice3(el);
       const pv = $('ackPrev'), nx = $('ackNext');
       if (pv) pv.addEventListener('click', (e) => { e.stopPropagation(); view = (view == null ? idx : view) - 1; draw(ACKH[view], ''); const sc = el.querySelector('.tbscroll'); if (sc) sc.scrollTop = 0; });
       if (nx) nx.addEventListener('click', (e) => { e.stopPropagation(); const last = shown ? need.after || need : need; if (view + 1 >= ACKH.length - 0 || key(ACKH[view + 1]) === key(last)) { view = null; draw(last, shown && need.after ? 'Continuar' : need.okLabel || 'OK'); go(); } else { view++; draw(ACKH[view], ''); } const sc = el.querySelector('.tbscroll'); if (sc) sc.scrollTop = 0; });
@@ -300,19 +333,26 @@ function pickSkPv(need) {
   return new Promise((res) => {
     let el = $('reactPop'); if (!el) { el = document.createElement('div'); el.id = 'reactPop'; document.body.appendChild(el); }
     const pv = need.skPv, vals = need.opts.map((o) => o[0]); let sel = 0;
-    el.className = 'sheet'; el.hidden = false;
+    el.className = 'sheet'; el._dr = 0; el.hidden = false;
     for (const ev of ['pointerdown', 'touchstart', 'mousedown']) el.addEventListener(ev, (e) => { if (e.target === el) return; e.stopPropagation(); });
     try { const u0 = byId(G.s, pv.uid); if (u0) { focus({ x: u0.x, y: u0.y }, 16); view.py -= view.h * 0.2; } } catch { /* sin cámara */ }
     const paint = () => {
       UI.skPv = { uid: pv.uid, base: pv.base, mark: pv.mark || [], alt: pv.alts[vals[sel]] || null, sel }; dirty = true;
-      el.innerHTML = `<div class="card ncard" role="dialog" aria-modal="true" data-skpv="1"><p class="nmsg"><b>${esc(need.title)}</b><br>${esc(need.msg).replace(/\n/g, '<br>')}</p><div class="nrow" style="flex-wrap:wrap;gap:6px;justify-content:flex-start">${need.opts.map(([v, l], i) => `<button class="btn small${i === sel ? ' primary' : ''}" data-i="${i}" aria-pressed="${i === sel}">${esc(l)}</button>`).join('')}</div><div class="npunit">Verde: posiciones tras elegir · gris discontinuo: posiciones actuales · rojo: modelo que se retira · dorado: modelo nuevo.</div><div class="nrow"><button class="btn primary" id="spOk">Elegir</button></div></div>`;
+      el.innerHTML = `<div class="card ncard" role="dialog" aria-modal="true" data-skpv="1"><p class="nmsg"><b>${esc(need.title)}</b><br>${esc(need.msg).replace(/\n/g, '<br>')}</p>${(need.tbls || []).map(tblHTML).join('')}<div class="nrow" style="flex-wrap:wrap;gap:6px;justify-content:flex-start">${need.opts.map(([v, l], i) => `<button class="btn small${i === sel ? ' primary' : ''}" data-i="${i}" aria-pressed="${i === sel}">${esc(l)}</button>`).join('')}</div><div class="npunit">Verde: posiciones tras elegir · gris discontinuo: posiciones actuales · rojo: modelo que se retira · dorado: modelo nuevo.</div><div class="nrow"><button class="btn primary" id="spOk">Elegir</button></div></div>`;
+      if (!el._dr) { el._dr = 1; rollDice3(el); }
       el.querySelectorAll('[data-i]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); sel = +b.dataset.i; paint(); }));
       el.querySelector('#spOk').addEventListener('click', (e) => { e.stopPropagation(); el.hidden = true; el.innerHTML = ''; el.className = ''; UI.skPv = null; dirty = true; res(vals[sel]); });
     };
     paint();
   });
 }
+// v934: el resultado de los dados (cuadro «#dice») debe aceptarse con OK antes de que salga la ventana siguiente
+function waitDiceOk() {
+  const box = $('dice'); if (!box || box.hidden || !box.querySelector('#diceOk')) return Promise.resolve();
+  return new Promise((res) => { const iv = setInterval(() => { if (box.hidden || !box.querySelector('#diceOk')) { clearInterval(iv); res(); } }, 120); });
+}
 function pickChoice(need) {
+  if (!$('dice')?.hidden && $('dice')?.querySelector('#diceOk')) return waitDiceOk().then(() => pickChoice(need));
   if (need.ack) return pickAck(need);
   if (need.skPv) return pickSkPv(need);
   if (need.num) return pickNum(need);
@@ -538,7 +578,8 @@ function afterChange() {
   }
   const s = G.s;
   UI.canActIds = new Set();
-  if (interactive()) for (const u of alive(s, viewer())) if (s.phase !== 'deploy' && canAct(s, u)) UI.canActIds.add(u.id);
+  UI.canChargeIds = new Set();
+  if (interactive()) for (const u of alive(s, viewer())) if (s.phase !== 'deploy' && canAct(s, u)) { UI.canActIds.add(u.id); if (s.phase === 'move' && s.movesBegun !== s.turn + ':' + s.active && chargeTargets(s, u).length) UI.canChargeIds.add(u.id); } // v934: en la subfase de cargas se marcan aparte las unidades que SÍ pueden declarar una carga
   if (UI.sel) { const u = byId(s, UI.sel); if (!u || u.models <= 0) { UI.sel = null; UI.mode = null; UI.targets = null; } }
   if (s.nomPick != null && s.phase !== 'over' && !G.aiBusy && !G.curtain && !G.waiting && (viewer() === s.nomPick || G.mode === 'hot') && !UI.nomOpen) { // v881: las decisiones previas a la batalla (nominaciones) se piden DESPUÉS de pulsar «Listo»: interactive() es falso en el despliegue con el jugador ya listo, así que no se puede usar aquí
     UI.nomOpen = true; const k = s.secret?.[s.nomPick], cl = s.nomKind === 'clash', pk = s.nomKind === 'pn' ? pnInfo(s) : ({ wchal: ['Duelo del Guerrero', 'Lobos del Mar: puedes desafiar al rival a un Duelo del Guerrero en lugar de tirar para el primer turno.'], wacc: ['Duelo del Guerrero', 'El rival (Lobos del Mar) te desafía a un Duelo del Guerrero. Si lo rechazas, cuenta como ganador de la tirada.'], wnom: ['Duelo del Guerrero', 'Elige al campeón (1 Herida, infantería o caballería) que combatirá.'], gzd: ['Mirada de los Dioses', 'Has vencido en el Duelo del Guerrero: puedes tirar una vez en la tabla de la Mirada de los Dioses antes de volver a tu unidad (el resultado 1 es perjudicial).'], mists: ['Desde las Brumas', 'Tras el despliegue puedes retirar una unidad desplegada y recolocarla en cualquier punto de tu zona de despliegue (cerca o lejos del enemigo), o no usar la regla.'], reap: ['Segador de Usirian', 'Tras el despliegue, nomina a un personaje de la lista de ejército rival: Apophas repite los impactos y heridas fallados contra él y sus impactos son Mágicos.'], prey: ['Digno de Kurnous', 'Tras el despliegue, nomina a un personaje o monstruo enemigo como presa de la Cacería Salvaje: tus modelos repiten los 1 para impactar contra él y ganas 100 PV si muere, huye o está huyendo al final.'], first: ['Primer turno', 'Has ganado la tirada: elige quién juega el primer turno.'], hans: ['Maestría estratégica', 'Puedes sumar +1, restar 1 o no aplicar modificador a tu tirada para decidir el primer turno.'], bless: ['Bendiciones de la Dama', 'Tras el despliegue puedes arrodillarte y rezar: tus modelos con la regla ganan salvación especial 6+ (5+ contra F5 o más), pero el rival cuenta como ganador de la tirada del primer turno. Se pierde al huir o al rechazar un desafío.'] })[s.nomKind];
@@ -1212,7 +1253,7 @@ function showMenu() {
     </div>
     <footer class="mfoot">
       <button class="btn primary cta" id="mStart">${IC.play}<span>${setup.mode === 'code' && setup.join ? 'Unirme' : 'Configurar ejército'}</span>${setup.mode === 'code' && setup.join ? '' : IC.next}</button>
-      <div class="mrow"><button class="btn" id="mSlots">Partidas</button><button class="btn" id="mStats">Estadísticas</button><button class="btn" id="mGal">Galería de miniaturas</button><button class="btn" id="mTut">Tutorial</button><button class="btn" id="mCampaign">Campaña</button><button class="btn" id="mHow">Cómo se juega</button><button class="btn" id="mOff" title="Descarga todas las texturas HD (~470 MB) para jugar sin conexión">Descargar todo (sin conexión)</button><button class="btn" id="mPre" title="Descarga las miniaturas 3D de los dos ejércitos para jugar sin esperas">Precargar 3D</button><button class="btn" id="mGfx" title="Alta: suavizado de bordes, resolución completa y texturas más nítidas. Normal: más ligera">Gráficos: ${gfxMode()}</button>${gfxCanForceUltra() ? `<button class="btn" id="mUltra" title="Mallas completas y texturas de 2048 px en el móvil. Puede agotar la memoria gráfica">Ultra móvil: ${gfxForcedUltra() ? 'sí' : 'no'}</button>` : ''}<button class="btn" id="mMat" title="Cambia el tapete de la mesa">Tapete: ${MAT_NAMES[glMat()]}</button></div>
+      <div class="mrow"><button class="btn" id="mPre" title="Descarga las miniaturas 3D de los dos ejércitos para jugar sin esperas">Precargar 3D</button></div>
     </footer>
   </div>`);
   { const ad = $('mAdv'); if (ad) ad.addEventListener('toggle', () => { UI.advOpen = ad.open; }); const cd = document.querySelector('#modal .hbody'); if (cd) { cd.scrollTop = UI.menuScroll || 0; cd.addEventListener('scroll', () => { UI.menuScroll = cd.scrollTop; }, { passive: true }); } }
@@ -1273,7 +1314,6 @@ function showMenu() {
   if ($('mSlots')) $('mSlots').onclick = () => slotsMenu(showMenu); if ($('mStats')) $('mStats').onclick = statsMenu; if ($('mTut')) $('mTut').onclick = startTutorial;
   if ($('mUltra')) $('mUltra').onclick = toggleUltraMovil;
   if ($('mGfx')) $('mGfx').onclick = () => { try { const md = gfxMode(); localStorage.removeItem('tow_nohd'); localStorage.setItem('tow_gfx', md === 'Alta' ? 'normal' : 'alta'); } catch { /* */ } location.reload(); };
-  $('mGal').onclick = () => openGallery();
   if ($('mMat')) $('mMat').onclick = () => { const ks = Object.keys(MAT_NAMES), k = ks[(ks.indexOf(glMat()) + 1) % ks.length]; glSetMat(k); $('mMat').textContent = 'Tapete: ' + MAT_NAMES[k]; };
   if ($('mPre')) $('mPre').onclick = async () => {
     const b = $('mPre'), packs = [...new Set([setup.side, setup.opp].flatMap((s) => armyFor(s).map((e) => XMODELS[e.type])).filter(Boolean))];
@@ -1308,7 +1348,7 @@ async function startFromMenu() {
   closeModal();
   const clean = (a) => a.filter((u) => u.models > 0);
   const lk = setup.linked; setup.linked = null; const arm0 = lk ? lk.armies : [clean(a0), clean(a1)]; if (setup.boon === 'hdef' && setup.scn === 'hollum') { const ex = ((PRESETS[other] && (PRESETS[other][500] || PRESETS[other][1000])) || []).filter((e) => e.models > 0 && UNITS[e.type]?.cat !== 'char').map((e) => { const r = { ...e, boonAmb: true }; delete r.gen; delete r.ally; return r; }); arm0[1] = [...arm0[1], ...ex]; } // v901 C8 (cathay_dawn.txt L922-928): lista adicional de 500 puntos del defensor (Emboscadores gratis, empieza en reserva) // batallas enlazadas: ejércitos ya ajustados por las tablas de bajas
-  newGame({ mode, level, side, opp: other, limit, myOwner: 0, armiesBy: arm0, tcfg: { tsize: setup.tsize, scn: setup.scn, tmode: setup.tmode, czones: setup.czones || null, tdd: setup.tdd === 'danger' ? 'danger' : 'diff', sec: setup.sec, secretPick: setup.secret, gend: setup.gend === 'auto' ? null : setup.gend, terrain: setup.tmode === 'custom' ? setup.terrain : null, hap: setup.hap || 'none', raid: !!setup.raid, herdRepl: !!setup.herdRepl, bagc: +setup.bagc || 0, rev: +setup.rev || 0, zsw: +setup.zsw || 0, boon: setup.boon || null, fastW: !!setup.fastW, comp: setup.comp || 'open', alt: (mode === 'ai' || mode === 'hot' || mode === 'code') && setup.alt !== false, game: modeOf(setup.scn), lists: [(setup.lists || {})[side] || 'grand', (setup.lists || {})[other] || 'grand'], doubles: !!setup.doubles } });
+  newGame({ mode, level, side, opp: other, limit, myOwner: 0, armiesBy: arm0, tcfg: { tsize: setup.tsize, scn: setup.scn, tmode: setup.tmode, czones: setup.czones || null, cobjs: setup.cobjs && setup.cobjs.length ? setup.cobjs : null, tdd: setup.tdd === 'danger' ? 'danger' : 'diff', sec: setup.sec, secretPick: setup.secret, gend: setup.gend === 'auto' ? null : setup.gend, terrain: setup.tmode === 'custom' ? setup.terrain : null, hap: setup.hap || 'none', raid: !!setup.raid, herdRepl: !!setup.herdRepl, bagc: +setup.bagc || 0, rev: +setup.rev || 0, zsw: +setup.zsw || 0, boon: setup.boon || null, fastW: !!setup.fastW, comp: setup.comp || 'open', alt: (mode === 'ai' || mode === 'hot' || mode === 'code') && setup.alt !== false, game: modeOf(setup.scn), lists: [(setup.lists || {})[side] || 'grand', (setup.lists || {})[other] || 'grand'], doubles: !!setup.doubles } });
   if (G) G.linkBase = { armies: arm0.map((a) => a.map((e) => ({ ...e }))), orig: lk ? lk.orig : arm0.map((a) => a.map((e) => ({ ...e }))), stage: lk ? lk.stage : 1 };
   if (mode === 'hot') { G.curtain = true; showCurtain(); }
   if (mode === 'code') showCodeModal('setup');
@@ -1320,13 +1360,14 @@ function defaultTerrain() {
   const sc = scaledScn(setup.scn, setup.tsize, setup.limit), tb = tableFor(setup.tsize, setup.limit); setTable(tb.w, tb.h);
   return genTerrain(rg, sc.stir ? [] : sc.z, sc.feat, sc.terr, sc.extra);
 }
+function openMapEditor() { try { if (!PRESETS.empire[setup.limit]) setup.limit = 1000; } catch { /* */ } terrainEditor(); }
 function terrainEditor() {
   const T = (setup.terrain || defaultTerrain()).map((t) => ({ ...t }));
   let sel = -1, drag = null, nid = 1, alt = null; // alt: colocación alterna de terreno (Core p.268)
   const KIND = { forest: ['Bosque', '#2d5a2d', 8, 6], hill: ['Colina', '#8a6f45', 7, 5], swamp: ['Pantano', '#2f6663', 6, 5], ruin: ['Ruina', '#85816f', 5, 3], building: ['Edificio', '#7a5a40', 4, 3], wall: ['Muro bajo', '#9a927a', 6, 0.6], deco: ['Decorado', '#6a5acd', 4, 4] };
   const DECO_N = { bazaar1: 'Puesto de mercado', bazaar2: 'Carpa de mercado', bazaar3: 'Puesto pequeño', loonshrine: 'Santuario de la Luna Loca', crystal: 'Columna de cristal', dais: 'Estrado sigmarita', dragondais: 'Estrado del dragón', stormvault: 'Bóveda de tormenta', cairn: 'Túmulo', wyldwood: 'Bosque despertado', rubble: 'Escombros', venom: 'Matorral venenoso', skulltemple: 'Templo de las Calaveras' };
   const Z0 = scaledScn(setup.scn, setup.tsize, setup.limit).z, TB = tableFor(setup.tsize, setup.limit), TWe = TB.w, THe = TB.h;
-  const Z = (setup.czones || Z0).map((z) => ({ x0: z.x0, y0: z.y0, x1: z.x1, y1: z.y1 })); let zm = null, zd = null; // zm: zona que se está dibujando (0 = tú, 1 = rival); zd: arrastre
+  const Z = (setup.czones || Z0).map((z) => ({ x0: z.x0, y0: z.y0, x1: z.x1, y1: z.y1 })); const O = (setup.cobjs || []).map((o) => ({ ...o })); let om = false; let zm = null, zd = null; // objetivos propios; zm: zona que se está dibujando (0 = tú, 1 = rival); zd: arrastre
   openModal(`<div class="card home ted">
     <header class="hero"><div class="emblem">${IC.fit}</div><div><h1>Terreno</h1><p class="lead">${esc(SCENARIOS[setup.scn].name)}</p></div><button class="hclose" id="tCancel" aria-label="Cancelar">✕</button></header>
     <div class="hbody">
@@ -1336,6 +1377,8 @@ function terrainEditor() {
       <div class="tpal" id="tMat">${Object.entries(MAT_NAMES).map(([k, v]) => `<button data-m="${k}" class="${glMat() === k ? 'on' : ''}"><i style="background:#6d7f4a"></i>${v}</button>`).join('')}</div>
       <div class="lbl">Zonas de despliegue (arrastra sobre la mesa para dibujar la zona)</div>
       <div class="tpal" id="tZon"><button data-z="0"><i style="background:${FACTIONS[setup.side].color}"></i>Dibujar mi zona</button><button data-z="1"><i style="background:${FACTIONS[setup.opp].color}"></i>Dibujar zona rival</button><button data-z="r"><i style="background:#999"></i>Restablecer zonas</button></div>
+      <div class="lbl">Objetivos (puntos estratégicos: 30 PV por turno a quien los controle a 6")</div>
+      <div class="tpal" id="tObj"><button data-o="add"><i style="background:#ffd76a"></i>Colocar objetivo (toca la mesa)</button><button data-o="clr"><i style="background:#999"></i>Quitar todos</button></div>
       <div class="lbl">Añadir elemento</div>
       <div class="tpal" id="tAdd">${Object.entries(KIND).filter(([k]) => k !== 'deco').map(([k, v]) => `<button data-k="${k}"><i style="background:${v[1]}"></i>${v[0]}</button>`).join('')}</div>
       <div class="lbl">Decorado (no afecta a las reglas)</div>
@@ -1350,6 +1393,7 @@ function terrainEditor() {
     for (let i = 6; i < TWe; i += 6) { x.moveTo(i * K, 0); x.lineTo(i * K, cv.height); } for (let i = 6; i < THe; i += 6) { x.moveTo(0, i * K); x.lineTo(cv.width, i * K); } x.stroke();
     [0, 1].forEach((o) => { const z = Z[o], c = FACTIONS[o === 0 ? setup.side : setup.opp].color; x.fillStyle = c + '33'; x.fillRect(z.x0 * K, z.y0 * K, (z.x1 - z.x0) * K, (z.y1 - z.y0) * K); x.strokeStyle = c + 'aa'; x.setLineDash([8, 6]); x.strokeRect(z.x0 * K, z.y0 * K, (z.x1 - z.x0) * K, (z.y1 - z.y0) * K); x.setLineDash([]); });
     x.strokeStyle = 'rgba(255,255,255,.35)'; x.beginPath(); x.arc(TWe / 2 * K, THe / 2 * K, 12 * K, 0, 7); x.setLineDash([4, 6]); x.stroke(); x.setLineDash([]);
+    O.forEach((o) => { x.beginPath(); x.arc(o.x * K, o.y * K, 6 * K, 0, 7); x.fillStyle = 'rgba(255,215,106,.12)'; x.fill(); x.strokeStyle = '#ffd76a'; x.lineWidth = 2; x.setLineDash([6, 5]); x.stroke(); x.setLineDash([]); x.beginPath(); x.arc(o.x * K, o.y * K, 9, 0, 7); x.fillStyle = '#ffd76a'; x.fill(); x.strokeStyle = '#000'; x.stroke(); });
     T.forEach((t, i) => {
       x.fillStyle = KIND[t.kind][1] + 'dd'; x.fillRect((t.x - t.w / 2) * K, (t.y - t.h / 2) * K, t.w * K, t.h * K);
       x.strokeStyle = i === sel ? '#ffd76a' : 'rgba(0,0,0,.5)'; x.lineWidth = i === sel ? 4 : 2; x.strokeRect((t.x - t.w / 2) * K, (t.y - t.h / 2) * K, t.w * K, t.h * K);
@@ -1373,6 +1417,7 @@ function terrainEditor() {
   };
   const pos = (e) => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * TWe, y: (e.clientY - r.top) / r.height * THe }; };
   cv.onpointerdown = (e) => {
+    if (om) { const p = pos(e), hi = O.findIndex((o) => Math.hypot(o.x - p.x, o.y - p.y) < 2); if (hi >= 0) O.splice(hi, 1); else if (O.length < 9) O.push({ x: Math.round(p.x * 2) / 2, y: Math.round(p.y * 2) / 2, vp: 30 }); else toast('Máximo 9 objetivos'); draw(); return; }
     if (zm !== null) { const p = pos(e); zd = { x: Math.round(p.x * 2) / 2, y: Math.round(p.y * 2) / 2 }; Z[zm] = { x0: zd.x, y0: zd.y, x1: zd.x, y1: zd.y }; cv.setPointerCapture(e.pointerId); draw(); return; }
     const p = pos(e); let hit = -1;
     for (let i = T.length - 1; i >= 0; i--) if (Math.abs(p.x - T[i].x) <= T[i].w / 2 && Math.abs(p.y - T[i].y) <= T[i].h / 2) { hit = i; break; }
@@ -1469,12 +1514,13 @@ function terrainEditor() {
     if (alt.turn === 1) { alt.turn = 0; await altNext(); } else await myTurn();
   };
   $('tRnd').onclick = () => { alt = null; T.length = 0; T.push(...defaultTerrain()); sel = -1; draw(); };
+  $('tObj').querySelectorAll('button').forEach((b) => (b.onclick = () => { if (b.dataset.o === 'clr') { O.length = 0; om = false; } else { om = !om; if (om) { zm = null; toast('Toca la mesa para colocar un objetivo; toca uno existente para quitarlo'); } } $('tObj').querySelector('[data-o=add]').classList.toggle('on', om); draw(); }));
   $('tClr').onclick = () => { alt = null; T.length = 0; sel = -1; draw(); };
   $('tOk').onclick = () => {
     const A = Z[0], B = Z[1];
     if (A.x0 < B.x1 && B.x0 < A.x1 && A.y0 < B.y1 && B.y0 < A.y1) { toast('Las zonas de despliegue no pueden solaparse'); return; }
     const same = Z.every((z, i) => ['x0', 'y0', 'x1', 'y1'].every((k) => z[k] === Z0[i][k])); setup.czones = same ? null : Z.map((z) => ({ ...z }));
-    setup.terrain = T; setup.tmode = 'custom'; showMenu(); };
+    setup.cobjs = O.map((o) => ({ ...o })); setup.terrain = T; setup.tmode = 'custom'; showMenu(); };
   $('tCancel').onclick = () => showMenu();
   draw();
 }
@@ -1666,8 +1712,8 @@ function armyEditor(side, flow) {
       if (b.dataset.d === 'mxp' || b.dataset.d === 'mxm') { const mr = d.mixRear; e.mix = (d.handR ? handN(d, e.models, e.mix) : e.mix || 0) + (b.dataset.d === 'mxp' ? 1 : -1); fixMix(); render(); return; }
       const step = d.max === 1 ? 1 : d.cat === 'cav' ? 1 : 5;
       const dmin = e.reg && d.sr.includes('detachment') ? Math.min(5, d.min) : d.min;
-      if (dir > 0) e.models = e.models === 0 ? dmin : Math.min(d.max, e.models + step);
-      if (dir > 0 && d.sr.includes('wteam') && !e.reg) { const pk = Object.keys(byType).find((kk) => kk !== k && byType[kk].models > 0 && UNITS[byType[kk].type].sr.includes('wtParent') && !byType[kk].reg && !Object.values(byType).some((x) => x.reg === kk)); if (pk) e.reg = pk; } // equipo de armas: se adjunta solo a una unidad matriz libre
+      if (dir > 0) { e.models = e.models === 0 ? dmin : Math.min(d.max, e.models + step);
+      if (d.sr.includes('wteam') && !e.reg) { const pk = Object.keys(byType).find((kk) => kk !== k && byType[kk].models > 0 && UNITS[byType[kk].type].sr.includes('wtParent') && !byType[kk].reg && !Object.values(byType).some((x) => x.reg === kk)); if (pk) e.reg = pk; } } // equipo de armas: se adjunta solo a una unidad matriz libre
       else e.models = e.models - step < dmin ? 0 : e.models - step;
       fixMix();
       render();
@@ -1938,6 +1984,7 @@ function renderPanel() {
     } }
   } else {
     const label = { strategy: 'Pasar a movimiento ▸', move: 'Pasar a disparo ▸', shoot: 'Resolver combates y terminar turno ▸' }[s.phase];
+    if (s.phase === 'move' && s.movesBegun !== s.turn + ':' + s.active) mk('Terminar cargas ▸ Movimientos restantes', '', () => { cancelMode(); dispatch({ t: 'endCharges' }); }, !interactive()); // v934: cierre explícito de la subfase de cargas
     mk(label, 'primary', () => { cancelMode(); dispatch({ t: 'endPhase' }); }, !interactive());
   }
   if (G.mode === 'code' && !G.demo) mk(G.waiting ? 'Código del rival…' : 'Mis códigos', '', () => showCodeModal(G.lastCode ? 'last' : 'wait'));
@@ -1994,7 +2041,8 @@ function phaseList() { // unidades del jugador que pueden participar ahora (toca
   const s = G.s, my = viewer(); if (!interactive() || ['deploy', 'over'].includes(s.phase)) return '';
   const mine = s.units.filter((x) => x.owner === my && x.models > 0 && !x.garrison), rows = mine.map((x) => [x, phaseInfo(s, x)]).filter(([, p]) => p);
   const ok = rows.filter(([, p]) => p.can), no = rows.filter(([, p]) => !p.can);
-  return `<h3>Participan en esta fase (${ok.length}/${rows.length})</h3>` + (ok.length ? ok.map(([x, p]) => `<button class="btn small" data-sel="${x.id}" title="${esc(p.txt)}">✓ ${esc(x.name)}</button>`).join(' ') : '<p class="muted">Ninguna de tus unidades puede participar ahora.</p>') + (no.length ? `<details><summary class="muted">No participan (${no.length})</summary>${no.map(([x, p]) => `<div class="row"><button class="btn small" data-sel="${x.id}">${esc(x.name)}</button><span class="muted">${esc(p.txt)}</span> <button class="btn small" data-phwhy="${x.id}" aria-label="Por qué no participa">ⓘ</button></div>`).join('')}</details>` : '');
+  const sp = subPhase(s), stepper = sp ? `<div class="subph">${sp.list.map((n, i) => `<span class="sp ${i === sp.i ? 'on' : i < sp.i ? 'done' : ''}">${i + 1}. ${n}</span>`).join('<span class="spa">›</span>')}</div>${sp.note ? `<p class="muted" style="margin:4px 0 8px">${sp.note}</p>` : ''}` : '';
+  return stepper + `<h3>Participan en esta subfase: ${sp ? esc(sp.name) : 'fase'} (${ok.length}/${rows.length})</h3>` + (ok.length ? ok.map(([x, p]) => `<button class="btn small" data-sel="${x.id}" title="${esc(p.txt)}">✓ ${esc(x.name)}</button>`).join(' ') : '<p class="muted">Ninguna de tus unidades puede participar ahora.</p>') + (no.length ? `<details><summary class="muted">No participan (${no.length})</summary>${no.map(([x, p]) => `<div class="row"><button class="btn small" data-sel="${x.id}">${esc(x.name)}</button><span class="muted">${esc(p.txt)}</span> <button class="btn small" data-phwhy="${x.id}" aria-label="Por qué no participa">ⓘ</button></div>`).join('')}</details>` : '');
 }
 function unitTab() {
   const s = G.s; const u = UI.sel ? byId(s, UI.sel) : null;
@@ -2039,7 +2087,7 @@ function unitActions(u) {
       h += `<div class="row" style="flex-wrap:wrap;gap:4px"><span class="muted">${esc(c.name)} — conoce: ${(c.spells || []).map((k) => nm(k) + cardBtn(k)).join(', ') || '—'}.${pend ? ' Aún tienes una decisión pendiente sobre sus hechizos.' : ''}</span>${pend ? `<button class="btn small primary" data-act="spdecide" data-v="${c.id}">Decidir hechizos</button>` : ''}</div>`;
     }
     for (const c of [u, ...(u.joined || [])]) if (c.leering && c.models > 0 && !s.ready[c.owner]) h += `<div class="row"><span class="muted">Espíritu Mirón: marcador a más de 8" de todo enemigo (ahora en ${c.leerSet && c.leerPos ? Math.round(c.leerPos.x) + ',' + Math.round(c.leerPos.y) : 'Kralmaw'}).</span><button class="btn small${UI.leerSel === c.id ? ' on' : ''}" data-act="leer" data-v="${c.id}">Colocar marcador</button></div>`;
-    h += `<div class="row"><button class="btn small" data-act="rot" data-v="-0.2618">⟲ Girar</button><button class="btn small" data-act="rot" data-v="0.2618">⟳ Girar</button><button class="btn small" data-act="rot" data-v="1.5708" title="Girar 90° de golpe (solo se comprueba la posición final: Core p.124 «Turn»)">⟳ 90°</button><button class="btn small" data-act="rot" data-v="3.14159265" title="Media vuelta de golpe (180°; Core p.124 «Turn» y «Reform»: hasta 180°). Solo se comprueba la posición final, no los giros intermedios">↻ 180°</button>${u.models > 1 ? `<button class="btn small" data-act="files" data-v="-1">− fila</button><button class="btn small" data-act="files" data-v="1">+ fila</button><button class="btn small" data-act="filesinfo" title="Qué ganas y pierdes con más o menos filas" aria-label="Información sobre las filas">ⓘ</button>${spMaxOf(u) > 0 ? `<button class="btn small" data-act="sp" data-v="-0.5" title="Separación entre modelos (escaramuza)">⇥ Sep.</button><button class="btn small" data-act="sp" data-v="0.5" title="Separación entre modelos (máx ${spMaxOf(u)}&quot;)">⇤ Sep. ${u.spPref || 0}"</button>` : ''}${u.lanceable && u.models >= 3 ? `<button class="btn small ${u.lance ? 'primary' : ''}" data-act="lance" title="Formación en Lanza (cuña)">⛛ Lanza</button>` : ''}` : ''}</div>`;
+    h += `<div class="row"><button class="btn small" data-act="rot" data-v="0.2618">⟲ Girar</button><button class="btn small" data-act="rot" data-v="-0.2618">⟳ Girar</button><button class="btn small" data-act="rot" data-v="-1.5708" title="Girar 90° a la derecha de golpe (solo se comprueba la posición final: Core p.124 «Turn»)">⟳ 90°</button><button class="btn small" data-act="rot" data-v="3.14159265" title="Media vuelta de golpe (180°; Core p.124 «Turn» y «Reform»: hasta 180°). Solo se comprueba la posición final, no los giros intermedios">↻ 180°</button>${u.models > 1 ? `<button class="btn small" data-act="files" data-v="-1">− fila</button><button class="btn small" data-act="files" data-v="1">+ fila</button><button class="btn small" data-act="filesinfo" title="Qué ganas y pierdes con más o menos filas" aria-label="Información sobre las filas">ⓘ</button>${spMaxOf(u) > 0 ? `<button class="btn small" data-act="sp" data-v="-0.5" title="Separación entre modelos (escaramuza)">⇥ Sep.</button><button class="btn small" data-act="sp" data-v="0.5" title="Separación entre modelos (máx ${spMaxOf(u)}&quot;)">⇤ Sep. ${u.spPref || 0}"</button>` : ''}${u.lanceable && u.models >= 3 ? `<button class="btn small ${u.lance ? 'primary' : ''}" data-act="lance" title="Formación en Lanza (cuña)">⛛ Lanza</button>` : ''}` : ''}</div>`;
   } else if (s.phase === 'strategy') {
     if (u.owner === s.active && s.manualReloc?.[u.owner]) for (const c of [u, ...(u.joined || [])].filter((c) => c.models > 0)) for (const k of c.items || []) { // Pociones: las bebe el jugador
       const it = ITEMS[k]; if (!(it?.potion || (it?.darkHeart && c.wounds < c.startModels * D(c).W)) || (c.used || {})[k] || (it.potion && c.potK === s.turn + ':' + s.active)) continue;
@@ -2070,6 +2118,9 @@ function unitActions(u) {
   } else if (s.phase === 'shoot') {
     const ts = legalShootTargets(s, u);
     h += `<div class="row"><button class="btn danger" data-act="shoot" ${ts.length ? '' : 'disabled'}>Disparar${ts.length ? ` (${ts.length} objetivos)` : ''}</button></div>`;
+    if (u.owner === viewer() && !u.shot && rangedOf(u)) { // v934: a cuántas unidades enemigas puede disparar y por qué no a las demás (unidades amigas delante, terreno…)
+      try { const rp = shootReport(s, u); if (rp.length) h += `<details class="adv" open><summary><span>Línea de visión: ${rp.filter((r) => r.ok).length} de ${rp.length} unidades enemigas a tiro</span></summary>${rp.map((r) => `<div class="row"><span class="muted">${r.ok ? '✔' : '✘'} <b>${esc(r.name)}</b> a ${r.dist.toFixed(1)}"${r.ok && r.seen != null ? ` — ${r.seen} de ${r.total} modelos la ven` : ''}${r.ok ? '' : ': ' + esc(String(r.why).replace(/^Sin línea de visión: /, 'sin línea de visión · '))}</span></div>`).join('')}</details>`; } catch { /* sin informe */ }
+    }
     { const bk = u.owner === viewer() && !u.shot ? shootBlocked(s, u) : []; if (bk.length) { const names = [...new Set(bk.map((x) => x.blocker).filter(Boolean))].map((id) => anyById(s, id)).filter(Boolean); h += `<p class="muted">${ts.length ? 'Además, ' : 'Sin objetivos: '}${bk.length === 1 ? 'una unidad enemiga a alcance no se puede ver' : bk.length + ' unidades enemigas a alcance no se pueden ver'}: ${names.length ? names.map((b) => `${esc(unitTag(s, b))} (${b.owner === u.owner ? 'unidad amiga' : 'unidad enemiga'})`).join(', ') + ' tapa' + (names.length > 1 ? 'n' : '') + ' la vista' : 'lo impide el terreno'} (Core p.103).</p>`; } }
     if (D(u).sr.includes('wailing') && !u.marched && u.dirgeK !== s.turn + ':' + s.active) {
       const fs = alive(s, 1 - u.owner).filter((e) => unitDist(u, e) <= 8);
@@ -2242,6 +2293,15 @@ function unitActions(u) {
 }
 
 const LOGF = [['all', 'Todo'], ['mine', 'Mío'], ['rival', 'Rival'], ['shoot', 'Disparo'], ['combat', 'Combate'], ['cast', 'Magia'], ['move', 'Movimiento']];
+// v934: el registro empieza por el INFINITIVO de la acción (se deduce del verbo de la frase; si no hay uno conocido, del tipo de suceso)
+const LOGV = { 'se mueve': 'Mover', mueve: 'Mover', marcha: 'Marchar', carga: 'Cargar', cargan: 'Cargar', dispara: 'Disparar', disparan: 'Disparar', lanza: 'Lanzar', 'intenta lanzar': 'Lanzar', falla: 'Fallar', supera: 'Superar', usa: 'Usar', gana: 'Ganar', pierde: 'Perder', golpea: 'Golpear', hiere: 'Herir', impacta: 'Impactar', huye: 'Huir', 'se reagrupa': 'Reagrupar', reagrupa: 'Reagrupar', persigue: 'Perseguir', repite: 'Repetir', controla: 'Controlar', 'es destruida': 'Destruir', destruye: 'Destruir', mata: 'Matar', recupera: 'Recuperar', toma: 'Tomar', ocupa: 'Ocupar', sale: 'Salir', entra: 'Entrar', avanza: 'Avanzar', 'se reforma': 'Reformar', 'hace una reforma': 'Reformar', gira: 'Girar', pivota: 'Pivotar', declara: 'Declarar', elige: 'Elegir', decide: 'Decidir', activa: 'Activar', sufre: 'Sufrir', retira: 'Retirar', 'retira bajas': 'Retirar', rechaza: 'Rechazar', acepta: 'Aceptar', nomina: 'Nominar', desafía: 'Desafiar', sacrifica: 'Sacrificar', 'cede terreno': 'Ceder', 'se desengancha': 'Desenganchar', 'se aparta': 'Apartar', 'queda atrincherado': 'Atrincherar', tira: 'Tirar', comprueba: 'Comprobar', 'hace sonar': 'Tocar', abre: 'Abrir', 'se abre': 'Abrir', alcanza: 'Alcanzar', 'no puede': 'No poder', 'no logra': 'Fracasar', 'no consigue': 'Fracasar', 'queda superado': 'Perder', 'se desmorona': 'Desmoronar', 'se queda': 'Quedar', vuelve: 'Volver', ha: 'Resolver' };
+const LOGK = { shoot: 'Disparar', combat: 'Combatir', charge: 'Cargar', cast: 'Lanzar', move: 'Mover', flee: 'Huir', destroy: 'Destruir', hit: 'Impactar', rally: 'Reagrupar', ready: 'Preparar', leave: 'Salir', join: 'Unir', ward: 'Salvar', regen: 'Regenerar', misfire: 'Fallar', randMove: 'Mover', hold: 'Anotar' };
+function logInf(l) {
+  const w = String(l.msg || '').split(/\s+/).slice(0, 12).join(' ').toLowerCase().replace(/[:,;.¡!¿?"«»()]/g, '');
+  let best = null, bi = 1e9;
+  for (const k of Object.keys(LOGV)) { const m = new RegExp('(^|\\s)' + k + '(\\s|$)').exec(w); if (m && m.index < bi) { bi = m.index; best = LOGV[k]; } }
+  return best || LOGK[l.k] || 'Anotar';
+}
 const LOGIC = { shoot: '🏹', combat: '⚔', charge: '🐎', cast: '✦', move: '➜', flee: '⚑', destroy: '☠', hit: '💥', rally: '✓' };
 function logTab() {
   const f = UI.logF || 'all', my = viewer();
@@ -2264,7 +2324,7 @@ function logTab() {
     if (l.k === 'turn') { pend = `<div class="logline turn">${esc(l.msg)}</div>`; return; }
     if (pend) { rows.push(pend); pend = null; }
     const clickable = l.ev && (l.ev.from || l.ev.at || l.ev.to || l.ev.x !== undefined);
-    rows.push(`<div class="logline o${l.owner ?? 0} ${clickable ? 'click' : ''}" data-log="${idx}"><span class="li">${LOGIC[l.k] || '·'}</span>${esc(l.msg)}</div>`);
+    rows.push(`<div class="logline o${l.owner ?? 0} ${clickable ? 'click' : ''}" data-log="${idx}"><span class="li inf">${logInf(l)}</span> ${esc(l.msg)}</div>`);
   });
   return `<div class="lgf" id="lgf">${LOGF.map(([k, n]) => `<button data-lf="${k}" class="${f === k ? 'on' : ''}">${n}</button>`).join('')}</div>` + (rows.join('') || '<p class="muted">Nada que mostrar con este filtro.</p>');
 }
@@ -2577,7 +2637,7 @@ function checkGhost() {
     UI.ghostOk = r.ok; UI.ghostMsg = r.ok ? `Coste ${r.cost.toFixed(1)}" de ${r.limit}"` : r.reason + (r.tooLong ? ' → Para girar en el sitio usa «⟲ 90°», «⟳ 90°» o «180°» (Turn, Core p.124: ¼ del Movimiento por cada 90°); cualquier otro ángulo es Reformar (todo el Movimiento, hasta 180°).' : '');
     if (r.blocker) UI.atkHi = { atk: m.id, tgt: r.blocker, role: 'Se mueve', tgRole: 'Bloquea' }; else if (UI.atkHi && UI.atkHi.tgRole === 'Bloquea') UI.atkHi = null; // v843s: se señala QUÉ unidad bloquea el giro de ala
     const mx = UI.maxDist && UI.ghost.mx; // v843q: modo «Distancia máxima»: el mensaje dice si se llega al máximo o se recorta, y por qué
-    if (mx && r.ok) UI.ghostMsg = mx.clipped ? `⚠ Máximo legal ${r.cost.toFixed(1)}" de ${mx.limit}" (recortado: ${mx.reason || 'obstáculo'})` : `Distancia máxima: ${r.cost.toFixed(1)}" de ${r.limit}"`;
+    if (mx && r.ok) UI.ghostMsg = mx.clipped ? `⚠ Máximo legal ${r.cost.toFixed(1)}" de ${mx.limit}" (recortado: ${mx.reason || 'obstáculo'})` : `Distancia máxima: ${r.cost.toFixed(1)}" de ${r.limit}" (medida desde el borde delantero de la peana)`;
     else if (mx && !r.ok && mx.none) UI.ghostMsg = `No se puede avanzar en esa dirección: ${mx.reason || r.reason}`;
   } else if (m.k === 'deploy') {
     const u = byId(s, m.id);
@@ -2654,13 +2714,13 @@ function renderPlacebar() {
     $('pbCancel').onclick = cancelMode; return;
   }
   pb.innerHTML = `<div class="msg ${UI.ghostOk ? 'good' : 'bad'}" id="pbMsg">${esc(UI.ghostMsg || '')}</div>
-  <div class="pbrow"><button class="btn ic" id="pbL" title="Girar 15° a la izquierda">⟲</button><button class="btn ic" id="pbR" title="Girar 15° a la derecha">⟳</button>${G.s.phase === 'move' && !m.reloc && !m.trf && !m.reserve ? '<button class="btn ic" id="pbT1" title="Turn (Core p.124): gira 90° a la izquierda EN EL SITIO; cuesta ¼ del Movimiento">⟲90</button><button class="btn ic" id="pbT2" title="Turn (Core p.124): gira 90° a la derecha EN EL SITIO; cuesta ¼ del Movimiento">⟳90</button><button class="btn ic" id="pbT3" title="Turn (Core p.124): gira 180° EN EL SITIO; cuesta ½ del Movimiento">180</button>' : ''}<button class="btn ic" id="pbFace" title="Encarar al enemigo más cercano">⌖</button>${G.s.phase === 'move' || m.reserve ? `<button class="btn ic ${UI.maxDist ? 'primary' : ''}" id="pbMax" title="Distancia máxima: el movimiento usa siempre la mayor distancia legal (M, o 2M marchando) y tú solo eliges la dirección. ${UI.maxDist ? 'Activo' : 'Inactivo'}">⇥ Máx</button>` : ''}${G.s.phase === 'move' && !m.reloc && !m.trf ? '<button class="btn ic" id="pbWL" title="Girar de ala sobre la esquina delantera izquierda (15°): el coste es lo que recorre el modelo exterior">⤺</button><button class="btn ic" id="pbWR" title="Girar de ala sobre la esquina delantera derecha (15°): el coste es lo que recorre el modelo exterior">⤻</button>' : ''}
+  <div class="pbrow"><button class="btn ic" id="pbL" title="Girar 15° a la izquierda">⟲</button><button class="btn ic" id="pbR" title="Girar 15° a la derecha">⟳</button>${G.s.phase === 'move' && !m.reloc && !m.trf && !m.reserve ? '<button class="btn ic" id="pbT1" title="Turn (Core p.124): gira 90° a la izquierda EN EL SITIO; cuesta ¼ del Movimiento">⟲90</button><button class="btn ic" id="pbT2" title="Turn (Core p.124): gira 90° a la derecha EN EL SITIO; cuesta ¼ del Movimiento">⟳90</button><button class="btn ic" id="pbT3" title="Turn (Core p.124): gira 180° EN EL SITIO; cuesta ½ del Movimiento">180</button>' : ''}<button class="btn ic" id="pbFace" title="Encarar al enemigo más cercano">⌖</button>${G.s.phase === 'move' || m.reserve ? `<button class="btn ic ${UI.maxDist ? 'primary' : ''}" id="pbMax" title="Distancia máxima: el movimiento usa siempre la mayor distancia legal (M, o 2M marchando) y tú solo eliges la dirección. Se mide desde el BORDE DELANTERO de la peana de la unidad (Core p.123: «la distancia se mide desde el frente de la peana»); al girar de ala se mide el modelo exterior (Core p.124); atrás o de lado cuenta el doble. ${UI.maxDist ? 'Activo' : 'Inactivo'}">⇥ Máx</button>` : ''}${G.s.phase === 'move' && !m.reloc && !m.trf ? '<button class="btn ic" id="pbWL" title="Girar de ala sobre la esquina delantera izquierda (15°): el coste es lo que recorre el modelo exterior">⤺</button><button class="btn ic" id="pbWR" title="Girar de ala sobre la esquina delantera derecha (15°): el coste es lo que recorre el modelo exterior">⤻</button>' : ''}
   ${byId(G.s, UI.mode.id)?.lanceable && byId(G.s, UI.mode.id).models >= 3 ? `<button class="btn ic ${UI.ghost.lance ? 'primary' : ''}" id="pbLance" title="Formación en Lanza (cuña): ${UI.ghost.lance ? 'activa' : 'inactiva'}">⛛</button>` : ''}${/^bm_wmerc_/.test(byId(G.s, UI.mode.id)?.type || '') && G.s.reloc ? `<button class="btn ic" id="pbMerc" title="Equipo de los mercenarios: ${byId(G.s, UI.mode.id).type === 'bm_wmerc_sb' ? 'arcos cortos' : 'escudos'} (toca para cambiar)">${byId(G.s, UI.mode.id).type === 'bm_wmerc_sb' ? '🏹' : '🛡'}</button>` : ''}<button class="btn ic" id="pbF1" title="Una fila menos de frente">◂▸</button><button class="btn ic" id="pbF2" title="Una fila más de frente">▸◂</button><button class="btn ic" id="pbFI" title="Información: qué ganas y pierdes con más o menos filas" aria-label="Información sobre las filas">ⓘ</button>${spMaxOf(byId(G.s, UI.mode.id)) > 0 ? `<button class="btn ic" id="pbS1" title="Separación entre modelos (escaramuza): ${(UI.ghost.sp || 0)}\" — menos">⇥</button><button class="btn ic" id="pbS2" title="Separación entre modelos (escaramuza): ${(UI.ghost.sp || 0)}\" (máx ${spMaxOf(byId(G.s, UI.mode.id))}\") — más">⇤</button>` : ''}
   <button class="btn primary ic" id="pbOk" title="Confirmar">✓</button><button class="btn ic" id="pbCancel" title="Cancelar">✕</button></div>`;
   const rot = (d) => { UI.ghost.face += d; UI.ghost.manual = true; if (UI.maxDist && UI.ghost.bearing != null) fitMaxGhost(UI.ghost.bearing); else checkGhost(); renderPlacebar(); dirty = true; };
-  $('pbL').onclick = () => rot(-0.2618); $('pbR').onclick = () => rot(0.2618);
+  $('pbL').onclick = () => rot(0.2618); $('pbR').onclick = () => rot(-0.2618); // v934: sentido corregido (⟲ gira a la izquierda en pantalla)
   const turnG = (d) => { const u = byId(G.s, m.id), g = UI.ghost; g.x = u.x; g.y = u.y; g.face = u.face + d; g.path = []; g.manual = true; g.mx = null; checkGhost(); renderPlacebar(); dirty = true; }; // v843y: Turn en el sitio (Core p.124), desde la posición real de la unidad
-  if ($('pbT1')) { $('pbT1').onclick = () => turnG(-Math.PI / 2); $('pbT2').onclick = () => turnG(Math.PI / 2); $('pbT3').onclick = () => turnG(Math.PI); }
+  if ($('pbT1')) { $('pbT1').onclick = () => turnG(Math.PI / 2); $('pbT2').onclick = () => turnG(-Math.PI / 2); $('pbT3').onclick = () => turnG(Math.PI); }
   const wheelG = (side) => { // Core p.124: el borde delantero avanza pivotando sobre una de sus esquinas delanteras
     const u = byId(G.s, m.id), g = UI.ghost, dm = dims({ ...u, files: g.files ?? u.files, lance: g.lance ?? u.lance }), W = wheelPivot(g, dm, side), C = W.C, a = W.a, vx = g.x - C.x, vy = g.y - C.y;
     const p0 = g.path || (g.path = []), last = p0[p0.length - 1] || { x: u.x, y: u.y }; if (Math.hypot(g.x - last.x, g.y - last.y) > 0.02) p0.push({ x: g.x, y: g.y }); // la línea de recorrido sigue el arco del pivote
@@ -2851,7 +2911,7 @@ function bindTools() {
     focus({ x: u.x, y: u.y }, view.scale); $('zUnit').classList.add('on'); dirty = true;
   };
   $('zAI').onclick = () => { PB.open = true; PB.p = PB.steps.length; renderPbk(); };
-  $('rhL').onclick = () => rotSel(-0.2618); $('rhR').onclick = () => rotSel(0.2618);
+  $('rhL').onclick = () => rotSel(0.2618); $('rhR').onclick = () => rotSel(-0.2618); // v934: en pantalla el rumbo crece en sentido ANTIHORARIO (medido con w2s): ⟲ = +, ⟳ = −
   $('zRot').onclick = () => { UI.userRot = true; view.k = (view.k + 1) % 4; fit(); dirty = true; };
   const setCam = (m) => { UI.cam = UI.cam === m ? null : m; $('zTilt').classList.toggle('on', UI.cam === 'tilt'); };
   $('zTilt').onclick = () => setCam('tilt'); // el desplazamiento del mapa ya no tiene botón: arrastrar siempre mueve
@@ -2864,7 +2924,8 @@ function bindTools() {
   const sb = $('zSnd'); sb.innerHTML = sndEnabled() ? IC.snd : IC.mute; sb.onclick = () => { sb.innerHTML = sndToggle() ? IC.snd : IC.mute; sndPlay('turn'); };
   { const BMS = ['corners', 'outline', 'full', 'off'], BMN = { corners: 'Esquinas', outline: 'Contorno', full: 'Completa', off: 'Sin marca' }; let bm = 'corners'; try { const v = localStorage.getItem('tow_basemode'); if (BMS.includes(v)) bm = v; } catch { /* */ }
     window.__BASEMODE = bm; $('zBase').title = 'Marca de las peanas: ' + BMN[bm];
-    $('zBase').onclick = () => { bm = BMS[(BMS.indexOf(bm) + 1) % BMS.length]; window.__BASEMODE = bm; try { localStorage.setItem('tow_basemode', bm); } catch { /* */ } $('zBase').title = 'Marca de las peanas: ' + BMN[bm]; if (typeof toast === 'function') toast(BMN[bm]); dirty = true; }; }
+    $('zBase').onclick = () => { bm = BMS[(BMS.indexOf(bm) + 1) % BMS.length]; window.__BASEMODE = bm; try { localStorage.setItem('tow_basemode', bm); } catch { /* */ } $('zBase').title = 'Marca de las peanas: ' + BMN[bm]; if (typeof toast === 'function') toast(BMN[bm] + ' · Color de las esquinas = bando · Triángulo blanco y línea gruesa = FRENTE · Borde punteado = RETAGUARDIA · Halo dorado = puede actuar en esta subfase · Halo rojo = puede cargar · Anillo azul punteado = en huida'); dirty = true; }; }
+  $('evLegend').onclick = () => { UI.evLegMin = !UI.evLegMin; evLegKey = ''; };
   $('zRival').onclick = () => { UI.showRival = !UI.showRival; $('zRival').classList.toggle('on', UI.showRival); dirty = true; };
   $('btnMenu').onclick = () => (G && !G.demo && !G.tutorial ? gameMenu() : showMenu()); // v843s: en la batalla, el menú de la partida
   // Panel inferior (móvil en vertical): se arrastra por el asa entre tres alturas (mínimo, medio y grande); un toque alterna mínimo/medio
@@ -2923,11 +2984,23 @@ function updateRotHud() {
   }
   if (h.hidden === show) h.hidden = !show;
 }
+// v934: leyenda de color y tipo de flecha (visible mientras se muestra la actividad reciente)
+let evLegKey = '';
+function updateEvLegend() {
+  const el = $('evLegend'); if (!el) return;
+  const on = !!(G && UI.showRival && UI.rival && UI.rival.events?.some((e) => ['move', 'charge', 'shoot', 'cast', 'flee'].includes(e.k)));
+  const k = on ? (UI.evLegMin ? 'min' : 'full') : 'off'; if (k === evLegKey) return; evLegKey = k;
+  el.hidden = !on; if (!on) return;
+  const sw = (c, dash) => `<svg width="30" height="8" viewBox="0 0 30 8"><line x1="1" y1="4" x2="29" y2="4" stroke="${c}" stroke-width="3" ${dash ? `stroke-dasharray="${dash}"` : ''} stroke-linecap="round"/></svg>`;
+  const rows = [['#ffcf5a', '', 'Mover (posición inicial = mismo color)'], ['#7fe0c4', '', 'Marchar'], ['#ff6a5a', '', 'Cargar (resuelta)'], ['#ff9a8f', '6 5', 'Cargar (fallida)'], ['#9fb4ff', '3 3', 'Huir'], ['#ffd27a', '8 5', 'Disparar / Lanzar (color según efecto)']];
+  el.innerHTML = `<div class="evh" data-evleg="1">Leyenda de flechas ${UI.evLegMin ? '▸' : '▾'}</div>` + (UI.evLegMin ? '' : rows.map(([c, d, t]) => `<div class="evr">${sw(c, d)}<span>${t}</span></div>`).join('') + '<div class="evr"><span class="evq">Recuadro punteado = posición inicial de la unidad</span></div>');
+}
 function rotSel(d) { const u = G && byId(G.s, UI.sel); if (u) dispatchDeploy(u, { face: u.face + d }); }
 let lastT = 0, lastDrew = false;
 function loop(t) {
   if (G) UI.viewer = viewer();
   try { updateRotHud(); } catch { /* */ }
+  try { updateEvLegend(); } catch { /* */ }
   const continuous = lastDrew; // el fotograma anterior también se dibujó: el intervalo mide el rendimiento real
   lastDrew = false;
   if (G && (dirty || gl3.dirty || animActive() || UI.fx.length || UI.targets || UI.rival || UI.mode)) {
@@ -3071,9 +3144,14 @@ function titleReady() {
   const go = (fn) => () => { t.classList.add('out'); setTimeout(() => { t.hidden = true; }, 350); fn(); };
   t.innerHTML = `<div class="tlogo">⚔</div><div><h1>El Viejo Mundo</h1></div><div class="tsub">Batallas de regimientos por turnos</div>
   <div class="tmenu">${auto ? `<button class="btn primary" id="tCont">Continuar<small>${esc(metaTxt(auto.meta || { f: auto.factions, phase: 'move', turn: '', limit: auto.limit, ts: Date.now() }))}</small></button>` : ''}
-  <button class="btn ${auto ? '' : 'primary'}" id="tNew">Nueva batalla</button><button class="btn" id="tTut">Tutorial guiado<small>Tu primera partida, paso a paso</small></button><button class="btn" id="tSlots">Partidas guardadas</button><button class="btn" id="tStats">Estadísticas y logros</button><button class="btn" id="tHow">Cómo se juega</button></div><div class="tver">v${(window.__TOW_VER__ || '212')}</div>`;
+  <button class="btn ${auto ? '' : 'primary'}" id="tNew">Nueva batalla</button><button class="btn" id="tTut">Tutorial guiado<small>Tu primera partida, paso a paso</small></button><button class="btn" id="tSlots">Partidas guardadas</button><button class="btn" id="tStats">Estadísticas y logros</button><button class="btn" id="tHow">Cómo se juega</button><button class="btn" id="tCamp">Campaña</button><button class="btn" id="tGal">Galería de miniaturas</button><button class="btn" id="tRules">Reglas (PDF y buscador)</button><button class="btn" id="tEdit">Crear mi campo de batalla</button><button class="btn" id="tOff" title="Descarga todas las texturas HD (~470 MB) para jugar sin conexión">Descargar todo (sin conexión)</button><button class="btn" id="tGfx" title="Alta: suavizado, resolución completa. Normal: más ligera">Gráficos: ${gfxMode()}</button>${gfxCanForceUltra() ? `<button class="btn" id="tUltra">Ultra móvil: ${gfxForcedUltra() ? 'sí' : 'no'}</button>` : ''}<button class="btn" id="tMat">Tapete: ${MAT_NAMES[glMat()]}</button></div><div class="tver">v${(window.__TOW_VER__ || '212')}</div>`;
   if ($('tCont')) $('tCont').onclick = go(() => { if (!resume()) showMenu(); });
   $('tNew').onclick = go(showMenu); $('tTut').onclick = go(startTutorial); $('tSlots').onclick = go(() => slotsMenu(showMenu)); $('tStats').onclick = go(statsMenu); $('tHow').onclick = go(showHow);
+  $('tCamp').onclick = go(campaignMenu); $('tGal').onclick = () => openGallery(); $('tRules').onclick = () => openRules(); $('tEdit').onclick = go(() => openMapEditor());
+  $('tGfx').onclick = () => { try { const md = gfxMode(); localStorage.removeItem('tow_nohd'); localStorage.setItem('tow_gfx', md === 'Alta' ? 'normal' : 'alta'); } catch { /* */ } location.reload(); };
+  if ($('tUltra')) $('tUltra').onclick = toggleUltraMovil;
+  $('tMat').onclick = () => { const ks = Object.keys(MAT_NAMES), k = ks[(ks.indexOf(glMat()) + 1) % ks.length]; glSetMat(k); $('tMat').textContent = 'Tapete: ' + MAT_NAMES[k]; };
+  $('tOff').onclick = async () => { const b = $('tOff'); const reg = await navigator.serviceWorker?.getRegistration(); if (!reg || !reg.active) { b.textContent = 'Abre la app con conexión y recarga'; return; } navigator.serviceWorker.onmessage = (ev) => { const d = ev.data || {}; if (d.t !== 'hd') return; b.textContent = d.end ? (d.fail ? `Terminado (${d.fail} fallos)` : '✔ Listo sin conexión') : `Descargando… ${Math.round(100 * d.done / d.total)} %`; }; b.textContent = 'Descargando… 0 %'; reg.active.postMessage({ t: 'hd' }); };
 }
 // ---- tutorial guiado ----
 const TUT_STEPS = [
@@ -3195,3 +3273,78 @@ async function init() {
   window.__TOW = { get G() { return G; }, startSkEdit, skCheckUI, skSetModel, undoLast, undoWhy, dispatchDeploy, newGame, UI, AI, dispatch, setup, handleEvents, onGameOver, selectUnit, showSpellHand, spellGenFlow, pickAck, w2s, s2w, view, unitAt };
 }
 init();
+
+// ---------- Reglamento en PDF con buscador (v934) ----------
+// Los PDF de los libros son de tu propiedad: se cargan una vez desde el dispositivo y se guardan en él (IndexedDB), sin salir a ninguna red.
+const RV = { db: null, pdfjs: null, docs: [], cur: null, pdf: null, page: 1, idx: {}, scale: 1.4 };
+const rvDB = () => RV.db || (RV.db = new Promise((res, rej) => { const q = indexedDB.open('tow_rules', 1); q.onupgradeneeded = () => { q.result.createObjectStore('pdf'); q.result.createObjectStore('txt'); }; q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }));
+const rvOp = async (st, mode, fn) => { const db = await rvDB(); return new Promise((res, rej) => { const tx = db.transaction(st, mode), r = fn(tx.objectStore(st)); tx.oncomplete = () => res(r && r.result); tx.onerror = () => rej(tx.error); }); };
+async function rvLib() {
+  if (RV.pdfjs) return RV.pdfjs;
+  let m, worker;
+  try { m = await import('./vendor/pdf.min.mjs'); worker = new URL('./vendor/pdf.worker.min.mjs', import.meta.url).href; }
+  catch { // versión de un solo archivo: se carga desde cdn.jsdelivr (versión fijada)
+    const B = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/legacy/build/'; m = await import(B + 'pdf.min.mjs');
+    worker = URL.createObjectURL(new Blob([await (await fetch(B + 'pdf.worker.min.mjs')).text()], { type: 'text/javascript' }));
+  }
+  m.GlobalWorkerOptions.workerSrc = worker; return (RV.pdfjs = m);
+}
+const rvNorm = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+async function rvOpenDoc(name) {
+  const lib = await rvLib(), buf = await rvOp('pdf', 'readonly', (s) => s.get(name)); if (!buf) return;
+  RV.cur = name; RV.pdf = await lib.getDocument({ data: await buf.arrayBuffer() }).promise; RV.page = 1;
+}
+async function rvIndex(name, prog) { // texto de todas las páginas (se guarda para no repetirlo)
+  if (RV.idx[name]) return RV.idx[name];
+  let t = await rvOp('txt', 'readonly', (s) => s.get(name)); if (t) return (RV.idx[name] = t);
+  if (RV.cur !== name || !RV.pdf) await rvOpenDoc(name);
+  t = []; for (let i = 1; i <= RV.pdf.numPages; i++) { const pg = await RV.pdf.getPage(i), tc = await pg.getTextContent(); t.push(tc.items.map((x) => x.str).join(' ')); if (prog && i % 10 === 0) prog(i, RV.pdf.numPages); }
+  await rvOp('txt', 'readwrite', (s) => s.put(t, name)); return (RV.idx[name] = t);
+}
+async function openRules() {
+  let ov = $('rulesView'); if (!ov) { ov = document.createElement('div'); ov.id = 'rulesView'; document.body.appendChild(ov); }
+  ov.hidden = false;
+  try { RV.docs = (await rvOp('pdf', 'readonly', (s) => s.getAllKeys())) || []; } catch { RV.docs = []; }
+  ov.innerHTML = `<div class="rvbar"><b>Reglamento</b><select id="rvSel">${RV.docs.map((d) => `<option ${d === RV.cur ? 'selected' : ''}>${esc(d)}</option>`).join('')}</select>
+    <button class="btn small" id="rvAdd">＋ Añadir PDF</button><button class="btn small" id="rvDel" ${RV.docs.length ? '' : 'disabled'}>Quitar</button><input type="file" id="rvFile" accept="application/pdf" multiple hidden>
+    <span class="rvsp"></span><input id="rvQ" type="search" placeholder="Buscar palabra en todos los libros…" autocomplete="off"><button class="btn small" id="rvGo">Buscar</button><button class="btn small" id="rvX">✕ Cerrar</button></div>
+    <div class="rvmain"><div class="rvres" id="rvRes"><p class="muted">${RV.docs.length ? 'Escribe una palabra y pulsa «Buscar»: se buscará en todos los libros cargados.' : 'Pulsa «＋ Añadir PDF» y elige tus libros de reglas (Reglamento básico, Forces of Fantasy, Arcane Journals…). Se guardan en este dispositivo y funcionan sin conexión.'}</p></div>
+    <div class="rvdoc"><div class="rvnav"><button class="btn small" id="rvP">◀</button><span id="rvPg"></span><button class="btn small" id="rvN">▶</button><input id="rvJ" type="number" min="1" placeholder="Ir a pág."><button class="btn small" id="rvZm">−</button><button class="btn small" id="rvZp">＋</button></div><div class="rvcan"><canvas id="rvC"></canvas><canvas id="rvH"></canvas></div></div></div>`;
+  const q = (id) => $(id);
+  q('rvX').onclick = () => { ov.hidden = true; };
+  q('rvAdd').onclick = () => q('rvFile').click();
+  q('rvFile').onchange = async (ev) => { for (const f of ev.target.files) { const nm = f.name.replace(/\.pdf$/i, ''); await rvOp('pdf', 'readwrite', (s) => s.put(f, nm)); delete RV.idx[nm]; await rvOp('txt', 'readwrite', (s) => s.delete(nm)); RV.cur = nm; RV.pdf = null; } openRules(); };
+  q('rvDel').onclick = async () => { const n = q('rvSel').value; if (!n) return; await rvOp('pdf', 'readwrite', (s) => s.delete(n)); await rvOp('txt', 'readwrite', (s) => s.delete(n)); delete RV.idx[n]; if (RV.cur === n) { RV.cur = null; RV.pdf = null; } openRules(); };
+  const show = async (name, page, hl) => {
+    if (RV.cur !== name || !RV.pdf) await rvOpenDoc(name); if (!RV.pdf) return;
+    RV.page = Math.max(1, Math.min(RV.pdf.numPages, page)); q('rvSel').value = name;
+    const pg = await RV.pdf.getPage(RV.page), vp0 = pg.getViewport({ scale: 1 }), W = Math.min(q('rvC').parentElement.clientWidth - 8, 1000) * RV.scale / 1.4, vp = pg.getViewport({ scale: W / vp0.width }), dpr = Math.min(2, window.devicePixelRatio || 1);
+    for (const id of ['rvC', 'rvH']) { const c = q(id); c.width = Math.floor(vp.width * dpr); c.height = Math.floor(vp.height * dpr); c.style.width = vp.width + 'px'; c.style.height = vp.height + 'px'; }
+    const cx = q('rvC').getContext('2d'); cx.setTransform(dpr, 0, 0, dpr, 0, 0); await pg.render({ canvasContext: cx, viewport: vp }).promise;
+    q('rvPg').textContent = `${name} · pág. ${RV.page} / ${RV.pdf.numPages}`;
+    const hx = q('rvH').getContext('2d'); hx.setTransform(dpr, 0, 0, dpr, 0, 0); hx.clearRect(0, 0, vp.width, vp.height);
+    if (hl) { const tc = await pg.getTextContent(), w = rvNorm(hl); hx.fillStyle = 'rgba(255,214,0,.45)';
+      for (const it of tc.items) { const n = rvNorm(it.str); let k = n.indexOf(w); while (k >= 0 && w) { const tr = lib_mul(vp.transform, it.transform), fw = it.width * vp.scale / it.str.length; const x = tr[4] + k * fw, y = tr[5], h = Math.hypot(tr[2], tr[3]); hx.fillRect(x, y - h * 0.85, w.length * fw, h * 1.05); k = n.indexOf(w, k + w.length); } } }
+    q('rvC').parentElement.scrollTop = 0;
+  };
+  const lib_mul = (a, b) => [a[0] * b[0] + a[2] * b[1], a[1] * b[0] + a[3] * b[1], a[0] * b[2] + a[2] * b[3], a[1] * b[2] + a[3] * b[3], a[0] * b[4] + a[2] * b[5] + a[4], a[1] * b[4] + a[3] * b[5] + a[5]];
+  let lastHl = '';
+  q('rvSel').onchange = () => show(q('rvSel').value, 1);
+  q('rvP').onclick = () => show(RV.cur, RV.page - 1, lastHl); q('rvN').onclick = () => show(RV.cur, RV.page + 1, lastHl);
+  q('rvJ').onchange = () => show(RV.cur, +q('rvJ').value || 1, lastHl);
+  q('rvZp').onclick = () => { RV.scale = Math.min(3, RV.scale * 1.2); show(RV.cur, RV.page, lastHl); }; q('rvZm').onclick = () => { RV.scale = Math.max(0.6, RV.scale / 1.2); show(RV.cur, RV.page, lastHl); };
+  const search = async () => {
+    const w = q('rvQ').value.trim(); if (!w) return; const nw = rvNorm(w), R = q('rvRes'); lastHl = w; let tot = 0; R.innerHTML = '<p class="muted">Indexando y buscando…</p>';
+    for (const d of RV.docs) {
+      const idx = await rvIndex(d, (i, n) => { R.innerHTML = `<p class="muted">Indexando «${esc(d)}» ${i}/${n}…</p>`; }), hits = [];
+      idx.forEach((t, i) => { const n = rvNorm(t); let k = n.indexOf(nw), c = 0; while (k >= 0) { c++; if (c === 1) hits.push({ p: i + 1, s: t.slice(Math.max(0, k - 60), k + w.length + 80) }); k = n.indexOf(nw, k + nw.length); } if (c) hits[hits.length - 1].c = c; });
+      tot += hits.length;
+      R.insertAdjacentHTML('beforeend', `<h4>${esc(d)} · ${hits.length} página(s)</h4>` + hits.slice(0, 300).map((h) => `<button class="rvhit" data-d="${esc(d)}" data-p="${h.p}"><b>pág. ${h.p}</b>${h.c > 1 ? ` <em>(${h.c}×)</em>` : ''}<span>…${esc(h.s)}…</span></button>`).join(''));
+      if (d === RV.docs[0]) R.querySelector('p')?.remove();
+    }
+    R.querySelector('p')?.remove(); if (!tot) R.insertAdjacentHTML('afterbegin', '<p class="muted">Sin resultados.</p>');
+    R.querySelectorAll('.rvhit').forEach((b) => (b.onclick = () => show(b.dataset.d, +b.dataset.p, lastHl)));
+  };
+  q('rvGo').onclick = search; q('rvQ').onkeydown = (e) => { if (e.key === 'Enter') search(); };
+  if (RV.docs.length) show(RV.cur && RV.docs.includes(RV.cur) ? RV.cur : RV.docs[0], RV.page || 1);
+}

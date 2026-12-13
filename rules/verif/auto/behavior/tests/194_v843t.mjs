@@ -7,17 +7,17 @@ const PI = Math.PI;
 const mk = (extra = []) => game([{ type: 'crossbowmen', models: 20 }, { type: 'state_troops', models: 22 }], [{ type: 'orc_boyz', models: 39 }, { type: 'orc_boyz', models: 15 }, { type: 'black_orcs', models: 5 }, ...extra], { phase: 'shoot', active: 0, turn: 2, f: ['empire', 'orcs'] });
 T('v843t-nombre-unico', 'render.js labelName/unitTag (v843t, punto A)', 'Dos unidades del mismo nombre se distinguen igual que en el mapa: «Orcos 39» / «Orcos B 15» en selectores, nombre propio (registro/popups) con la letra de variante y ordinal si aun así empatan; la letra es estable aunque la otra unidad muera', () => {
   const s = mk(), [o1, o2] = s.units.filter((u) => u.type === 'orc_boyz');
-  eq(R.unitTag(s, o1), 'Orcos 39', 'primera unidad'); eq(R.unitTag(s, o2), 'Orcos B 15', 'segunda: variante B + nº de modelos');
-  eq([o1.name, o2.name], ['Orcos', 'Orcos B'], 'el nombre propio (registro y popups del motor) lleva la variante');
-  o1.joined = [{ models: 1 }]; eq(R.unitTag(s, o1), 'Orcos 39 ★', 'con personaje unido lleva ★ como en el mapa'); o1.joined = [];
+  eq(R.unitTag(s, o1), 'Orcos A 39', 'primera unidad (v934: también lleva letra A)'); eq(R.unitTag(s, o2), 'Orcos B 15', 'segunda: variante B + nº de modelos');
+  eq([o1.name, o2.name], ['Orcos A', 'Orcos B'], 'el nombre propio (registro y popups del motor) lleva la variante');
+  o1.joined = [{ models: 1 }]; eq(R.unitTag(s, o1), 'Orcos A 39 ★', 'con personaje unido lleva ★ como en el mapa'); o1.joined = [];
   o1.models = 0; eq(R.unitTag(s, o2), 'Orcos B 15', 'la letra no cambia al morir la otra'); o1.models = 39;
-  const clon = { ...o1, id: 'zz' }; eq(R.unitTag(s, o1, { peers: [o1, clon] }), 'Orcos 39 (1.ª)', 'empate exacto: ordinal'); eq(R.unitTag(s, clon, { peers: [o1, clon] }), 'Orcos 39 (2.ª)', 'ordinal de la segunda');
+  const clon = { ...o1, id: 'zz' }; eq(R.unitTag(s, o1, { peers: [o1, clon] }), 'Orcos A 39', 'v934: la letra de variante ya distingue (el ordinal solo sale con etiquetas idénticas)');
   ok(/UC\(t, tg\)/.test(MAIN) && /unitChip\(G\.s, u, \{ peers \}\)/.test(MAIN), 'el selector de objetivo usa el chip único (icono + etiqueta del mapa)');
 });
 T('v843t-popup-opciones', 'rules.js askH (v843t, punto A)', 'Las opciones de un popup que son unidades salen con la etiqueta del mapa («Orcos B 15»), no con el nombre pelado', () => {
   const s = mk(), [o1, o2] = s.units.filter((u) => u.type === 'orc_boyz'); s.askMode = { 0: true }; R.__setCUR(s);
   const r = (() => { try { R.askH(s, 0, 'tst', 'Prueba', '¿Cuál?', [[o1.id, o1.name], [o2.id, o2.name]], o1.id); } catch (e) { return e.need; } })();
-  eq(r.opts.map((o) => o[1]), ['Orcos 39', 'Orcos B 15'], 'opciones con etiqueta'); s.askMode = null;
+  eq(r.opts.map((o) => o[1]), ['Orcos A 39', 'Orcos B 15'], 'opciones con etiqueta'); s.askMode = null;
 });
 // B — geometría de la captura: Ballesteros con Tropas amigas delante y orcos a 14,8–24,8"
 const geom = (gap, tx = 0) => {

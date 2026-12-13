@@ -283,9 +283,9 @@ export function wheelPoses(a, path, step = 0.75) {
 // v843s: giro de ala de 15° (Core p.124): el borde delantero pivota sobre su esquina delantera izquierda ('L') o derecha ('R'). IZQUIERDA = antihorario visto desde arriba con la unidad mirando al frente (la izquierda de la unidad, no de la pantalla): con el eje y de la mesa hacia abajo, el rumbo DISMINUYE. Devuelve la nueva pose y el pivote.
 export let WHEEL_STEP = 0.2618;
 export function wheelPivot(g, dm, side) {
-  const c = Math.cos(g.face), sn = Math.sin(g.face), lx = side === 'L' ? -1 : 1;
+  const c = Math.cos(g.face), sn = Math.sin(g.face), lx = side === 'L' ? 1 : -1; // v934: la izquierda de la unidad es face+90° (antihorario en pantalla): ala izquierda = pivote en la esquina delantera izquierda y giro antihorario
   const C = { x: g.x + c * dm.d / 2 - sn * lx * dm.w / 2, y: g.y + sn * dm.d / 2 + c * lx * dm.w / 2 };
-  const a = (side === 'L' ? -1 : 1) * WHEEL_STEP, ca = Math.cos(a), sa = Math.sin(a), vx = g.x - C.x, vy = g.y - C.y;
+  const a = (side === 'L' ? 1 : -1) * WHEEL_STEP, ca = Math.cos(a), sa = Math.sin(a), vx = g.x - C.x, vy = g.y - C.y;
   return { C, a, x: C.x + vx * ca - vy * sa, y: C.y + vx * sa + vy * ca, face: g.face + a };
 }
 

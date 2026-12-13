@@ -7,7 +7,7 @@ T('v843w-resultado-dados-combate', 'Core p.148-150 (impactar, herir) y p.150 (sa
   const a = ackRun(s, (c) => { cur(c); const ev = []; R.resolveCombats(c, ev); return ev; });
   const h = a.needs.find((n) => /^Resultado de impactar/.test(n.title)), w = a.needs.find((n) => /^Resultado: heridas y salvaciones/.test(n.title));
   ok(h, 'ventana de resultado de impactar: ' + a.needs.map((n) => n.title).join(' | ')); ok(w, 'ventana de resultado de heridas y salvaciones');
-  const row = h.tbls[0].rows[0]; ok(/dados?$/.test(row[0]) && /5✔/.test(row[1]), 'se ven los dados lanzados: ' + JSON.stringify(row));
+  const row = h.tbls[0].rows[0]; ok(row.dice ? row.dice.length >= 1 && row.dice.every((d) => d.v === 5 && d.ok) : /dados?$/.test(row[0]) && /5✔/.test(row[1]), 'se ven los dados lanzados: ' + JSON.stringify(row));
   ok(h.opts[0][0] === 'ok', 'espera OK'); ok(a.needs.findIndex((n) => n === h) < a.needs.findIndex((n) => n.title === 'Tirada para herir') && a.needs.findIndex((n) => n.title === 'Tirada para herir') < a.needs.findIndex((n) => n === w), 'orden: impactar → herir → resultado');
 });
 T('v843w-dados-solo-con-ok', 'v843w punto 3', 'La ventana de dados del tablero (#dice) ya no se cierra sola: no hay temporizador y lleva el botón OK', () => {

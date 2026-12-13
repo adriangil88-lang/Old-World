@@ -8,6 +8,7 @@ const fxCol = (e) => (e.k === 'cast' ? CAST_COL[SPELLS[e.spell]?.type] || '#c79b
 import { unitDist } from './geom.js';
 import { gl3, glDraw, glSetScn, glFig, glHas, glExt, gfxHi } from './gl3d.js';
 import { XMODELS } from './hdmap.js';
+import { TERRAIN } from './terrain.js';
 
 export let TW = 72, TH = 48;
 // Tamaño de mesa de la partida en curso (normal 72"x48" o reducida)
@@ -163,6 +164,37 @@ const viaOf = (g, b) => { const v = (g && g.path) || []; return v.length && Math
 
 
 const hex3 = (h) => { const n = parseInt(h.slice(1, 7), 16); return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; };
+
+// v934: ALTURA DEL TERRENO (colinas). Se decodifica la malla real de la colina (TERRAIN.hill, la misma que se dibuja) a una rejilla de alturas; las figuras, las peanas y los recuadros se apoyan en ella (antes atravesaban la colina porque se dibujaban a z=0)
+let HG = null;
+function hillGrid() {
+  if (HG !== null) return HG;
+  HG = false;
+  try {
+    const md = TERRAIN.hill, N = 56, g = new Float32Array(N * N), un = (str) => { const bin = atob(str), a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return new Uint16Array(a.buffer, 0, a.length >> 1); };
+    const [mnx, mny, mnz] = md.min, [mxx, mxy, mxz] = md.max;
+    for (const pt of md.parts) { const q = un(pt.p); for (let k = 0; k + 2 < q.length; k += 3) { const gi = Math.min(N - 1, Math.floor(q[k] / 65536 * N)), gj = Math.min(N - 1, Math.floor(q[k + 2] / 65536 * N)), y = q[k + 1] / 65535 * (mxy - mny); if (y > g[gj * N + gi]) g[gj * N + gi] = y; } }
+    // huecos (rejilla más fina que la malla): relleno con el máximo de los vecinos
+    for (let it = 0; it < 2; it++) { const c = g.slice(); for (let j = 1; j < N - 1; j++) for (let i = 1; i < N - 1; i++) if (c[j * N + i] === 0) { const m = Math.max(c[j * N + i - 1], c[j * N + i + 1], c[(j - 1) * N + i], c[(j + 1) * N + i]); if (m > 0) g[j * N + i] = m * 0.92; } }
+    HG = { g, N, mnx, mxx, mnz, mxz };
+  } catch { HG = false; }
+  return HG;
+}
+export function groundZ(terr, x, y) {
+  if (!terr) return 0;
+  let best = 0;
+  for (const tr of terr) {
+    if (tr.kind !== 'hill' || tr.vx) continue;
+    const sx = tr.w / 7.62 * 1.15, sz = tr.h / 8.74 * 1.15, mx = (x - tr.x) / sx, mz = (y - tr.y) / sz; // mismas escalas con que se dibuja la malla
+    const H = hillGrid(); if (!H) return 0;
+    const fi = (mx - H.mnx) / (H.mxx - H.mnx) * H.N - 0.5, fj = (mz - H.mnz) / (H.mxz - H.mnz) * H.N - 0.5;
+    if (fi < -1 || fj < -1 || fi > H.N || fj > H.N) continue;
+    const i0 = Math.floor(fi), j0 = Math.floor(fj), tx = fi - i0, tz = fj - j0, at = (i, j) => (i < 0 || j < 0 || i >= H.N || j >= H.N ? 0 : H.g[j * H.N + i]);
+    const h = (at(i0, j0) * (1 - tx) + at(i0 + 1, j0) * tx) * (1 - tz) + (at(i0, j0 + 1) * (1 - tx) + at(i0 + 1, j0 + 1) * tx) * tz;
+    if (h > best) best = h;
+  }
+  return best;
+}
 function t3gl(s, UI, t) {
   const B = new Map();
   const add = (id, x, y, z, yaw, sx, sy, sz, a, tint, mix) => { let o = B.get(id); if (!o) { o = []; B.set(id, o); } o.push(x, y, z, yaw, sx, sy, sz, a, tint[0], tint[1], tint[2], mix); };
@@ -257,6 +289,7 @@ function t3gl(s, UI, t) {
   }
   const act = alive(s);
   const flagFor = (u) => { for (const t of [u.type, FIG_ALIAS[u.type]]) if (t && glHas('flag_' + t)) return 'm:flag_' + t; return u.owner >= 0 && s.factions[u.owner] === 'empire' ? 'm:flag_state_halberds' : 'm:flag_orc_boyz'; }; // estandartes propios del mod por unidad; si no hay, genérico del ejército
+  const gS0 = solid.length, gA0 = new Map([...alphaB].map(([k, v]) => [k, v.length])), gL0 = new Map([...lateB].map(([k, v]) => [k, v.length]));
   for (const u of act) {
     const f = col(s, u.owner), tint = hex3(f.color), data0 = D(u); const data = data0; let { d, ranks, files, sp } = dims(u); sp = sp || 0;
     const bw = u.baseW / 25.4, bd = u.baseD / 25.4, c = Math.cos(u.face), sn = Math.sin(u.face);
@@ -302,6 +335,10 @@ function t3gl(s, UI, t) {
         }
       }
     }
+  }
+  if (s.terrain?.some((t) => t.kind === 'hill' && !t.vx)) { // v934: las figuras, peanas y sombras de las unidades suben a la superficie de la colina
+    for (let i = gS0; i < solid.length; i++) { const r = solid[i]; r[3] += groundZ(s.terrain, r[1], r[2]); }
+    for (const [mp, m0] of [[alphaB, gA0], [lateB, gL0]]) for (const [id, arr] of mp) for (let k = m0.get(id) || 0; k + 2 < arr.length; k += 12) arr[k + 2] += groundZ(s.terrain, arr[k], arr[k + 1]);
   }
   const draws = [];
   const push = (id, arr, alpha) => { if (arr.length) draws.push({ id, list: new Float32Array(arr), n: arr.length / 12, alpha }); };
@@ -420,7 +457,7 @@ export const FRONT_TABLE = {
   wolf_riders_amb: [0, 'G', 'gob_bigboss_wolf', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
   boar_boyz: [0, 'G', 'boar_riders', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
   boar_bigs: [0, 'M', 'boar_bigs', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
-  trolls: [0, 'M', 'trolls', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
+  trolls: [-1.5708, 'M', 'trolls', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
   rock_lobber: [0, 'C', 'convención', 'convención: máquina de lanzamiento: frente de diseño'],
   bolt_throwa: [0, 'M', 'bolt_throwa', 'boca del arma/máquina hacia el frente'],
   we_lord: [0, 'M', 'we_lord', 'cara del modelo hacia el frente'],
@@ -570,7 +607,7 @@ export const FRONT_TABLE = {
   woc_chosen: [0, 'M', 'woc_chosen', 'cara del modelo hacia el frente'],
   woc_chosen_knights: [0, 'M', 'woc_chosen_knights', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
   woc_ogres: [3.1416, 'M', 'woc_ogres', 'Ogros del Caos: con la flecha hacia la cámara se ven las espaldas lisas; con la flecha alejándose se ve el vientre y la cara -> giro 180°'],
-  woc_trolls: [0, 'M', 'woc_trolls', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
+  woc_trolls: [-1.5708, 'M', 'woc_trolls', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
   tk_king_dragon: [0, 'C', 'convención', 'convención: perfil ambiguo'],
   tk_hpriest_dragon: [0, 'C', 'convención', 'convención: perfil ambiguo'],
   tk_warriors_ph: [0, 'G', 'tk_warriors', 'cara del modelo hacia el frente'],
@@ -1049,7 +1086,7 @@ export const FRONT_TABLE = {
   woc_chieftain_horse: [0, 'M', 'woc_chieftain_horse', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
   woc_huscarls: [0, 'G', 'woc_horsemen', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
   bm_centigors_sons: [0, 'G', 'bm_centigors', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
-  woc_skinwolves: [0, 'G', 'woc_trolls', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
+  woc_skinwolves: [-1.5708, 'G', 'woc_trolls', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
   woc_chosen_chariot: [0, 'M', 'woc_chosen_chariot', 'cabeza del caballo de tiro a la derecha en perfil: frente = flecha'],
   woc_marauders_amb: [0, 'G', 'woc_marauders', 'cara del modelo hacia el frente'],
   woc_marauders_gw_amb: [0, 'G', 'woc_marauders', 'cara del modelo hacia el frente'],
@@ -1257,7 +1294,7 @@ const REALM = { de_deathhag_cauldron: { id: 'de_deathhag_cauldron', size: 3.3 },
   great_cannon: { id: 'great_cannon', size: 2.2 }, bolt_throwa: { id: 'bolt_throwa', size: 3.0 }, br_squires: { id: 'br_squires', size: 1.15, by: 'h' }, br_prophetess: { id: 'br_prophetess', size: 1.15, by: 'h' },
   we_warhawks: { id: 'we_warhawks', size: 3.4 }, we_treekin: { id: 'we_treekin', size: 2.4, by: 'h' },
   we_treeman: { id: 'we_treeman', size: 3.6, by: 'h' }, we_ancient: { id: 'we_ancient', size: 3.9, by: 'h' }, we_branchwraith: { id: 'we_branchwraith', size: 1.6, by: 'h' }, we_lord_h: { id: 'we_lord_h', size: 2.6 },
-  empire_general_h: { id: 'empire_general_h', size: 2.4 }, empire_knights: { id: 'empire_knights', size: 2.2 }, br_duke: { id: 'br_duke', size: 2.4 }, br_baron: { id: 'br_baron', size: 2.3 }, br_paladin: { id: 'br_paladin', size: 2.3 },
+  empire_general_h: { id: 'empire_general_h', size: 2.4 }, empire_knights: { id: 'empire_knights', size: 2.2 }, br_duke: { id: 'br_paladin', size: 2.4 }, br_baron: { id: 'br_baron', size: 2.3 }, br_paladin: { id: 'br_paladin', size: 2.3 },
   tk_warriors: { id: 'tk_warriors', size: 1.15, by: 'h' }, tk_warriors_sp: { id: 'tk_warriors', size: 1.15, by: 'h' }, 
   woc_lord: { id: 'woc_lord', size: 1.6, by: 'h' }, woc_lord_steed: { id: 'woc_lord_steed', size: 2.5 }, woc_exalted: { id: 'woc_exalted', size: 1.6, by: 'h' }, woc_sorc_lord: { id: 'woc_sorc_lord', size: 1.6, by: 'h' }, woc_ex_sorc: { id: 'woc_ex_sorc', size: 1.8, by: 'h' }, woc_dprince: { id: 'woc_dprince', size: 2.8, by: 'h' },
   woc_warriors: { id: 'woc_warriors', size: 1.3, by: 'h' }, woc_warriors_hb: { id: 'woc_warriors', size: 1.3, by: 'h' }, woc_warriors_gw: { id: 'woc_warriors', size: 1.3, by: 'h' }, woc_chosen: { id: 'woc_chosen', size: 1.4, by: 'h' }, woc_marauders: { id: 'woc_marauders', size: 1.25, by: 'h' }, woc_marauders_gw: { id: 'woc_marauders', size: 1.25, by: 'h' }, woc_forsaken: { id: 'woc_forsaken', size: 1.3 },
@@ -1390,9 +1427,10 @@ function t3circle(ctx, x, y, r, color, lw, dash = null, fill = null, z = 0.02) {
   const N = 120, q = []; for (let i = 0; i <= N; i++) { const a = i / N * Math.PI * 2; q.push([x + Math.cos(a) * r, y + Math.sin(a) * r, z]); }
   t3poly(ctx, q, fill, color, lw, dash);
 }
+let TERR = null; // terreno de la partida en dibujo (alturas de colina para los recuadros)
 function t3rect(u, pad = 0, dw = null) {
   const { w, d } = dw || dims(u); const c = Math.cos(u.face), s = Math.sin(u.face);
-  return [[1, -1], [1, 1], [-1, 1], [-1, -1]].map(([f, l]) => [u.x + c * f * (d / 2 + pad) - s * l * (w / 2 + pad), u.y + s * f * (d / 2 + pad) + c * l * (w / 2 + pad), 0.03]);
+  return [[1, -1], [1, 1], [-1, 1], [-1, -1]].map(([f, l]) => { const x = u.x + c * f * (d / 2 + pad) - s * l * (w / 2 + pad), y = u.y + s * f * (d / 2 + pad) + c * l * (w / 2 + pad); return [x, y, 0.03 + (TERR ? groundZ(TERR, x, y) : 0)]; });
 }
 function t3arrow(ctx, a, b, color, lw, dash = null, z = 0.5, via = []) {
   let pa = t3p(a.x, a.y, z); const pb = t3p(b.x, b.y, z), pv = via.map((q) => t3p(q.x, q.y, z));
@@ -1458,13 +1496,17 @@ function t3horse(ctx, x, y, face, bd, bw, color, accent, alpha, u) {
   ctx.globalAlpha = 1;
   void accent; void u;
 }
+// v934: UN solo color por tipo de acción: lo usan la flecha y la posición inicial (el fantasma de partida) de esa misma acción
+const EVCOL = { move: '#ffcf5a', march: '#7fe0c4', charge: '#ff6a5a', chargeFail: '#ff9a8f', flee: '#9fb4ff' };
+function evCol(e) { return e.k === 'charge' ? (e.ok ? EVCOL.charge : EVCOL.chargeFail) : e.k === 'flee' ? EVCOL.flee : e.march ? EVCOL.march : EVCOL.move; }
+export const EV_LEGEND = [['#ffcf5a', 'Línea continua', 'Mover'], ['#7fe0c4', 'Línea continua', 'Marchar'], ['#ff6a5a', 'Línea continua', 'Cargar (resuelta)'], ['#ff9a8f', 'Línea discontinua', 'Cargar (fallida)'], ['#9fb4ff', 'Línea discontinua corta', 'Huir'], ['#ffd27a', 'Línea discontinua larga', 'Disparar / Lanzar (color según el efecto)']];
 function t3rivalG(ctx, s, UI, t) {
   if (!UI.showRival || !UI.rival) return;
   const amber = '#ffcf5a', rc = col(s, UI.rival.owner).color, touched = new Set();
   UI.rival.events.forEach((e) => {
     if (e.k === 'move' || e.k === 'charge') {
       const u = byId(s, e.id); if (!u) return; touched.add(u.id);
-      t3poly(ctx, t3rect({ ...u, x: e.from.x, y: e.from.y, face: e.from.face ?? u.face }), rc + '33', rc + 'aa', 1.2, [5, 4]);
+      const ec = evCol(e); t3poly(ctx, t3rect({ ...u, x: e.from.x, y: e.from.y, face: e.from.face ?? u.face }), ec + '33', ec, 1.6, [5, 4]);
     } else if (e.k === 'shoot' || e.k === 'cast') { const tu = byId(s, e.target); if (tu) touched.add(tu.id); }
     else if (e.k === 'flee') { const u = byId(s, e.id); if (u) touched.add(u.id); }
     else if (e.k === 'combat') t3circle(ctx, e.at.x, e.at.y, 2.4, '#ff6a5a', 2.2);
@@ -1477,7 +1519,7 @@ function t3rivalA(ctx, s, UI) {
   const amber = '#ffcf5a';
   UI.rival.events.forEach((e, idx) => {
     const lw = UI.focusEv === idx ? 0.5 : 0.3;
-    if (e.k === 'move' || e.k === 'charge') t3arrow(ctx, e.from, e.to, e.k === 'charge' ? (e.ok ? '#ff6a5a' : '#ff9a8f') : amber, lw, e.k === 'charge' && !e.ok ? [0.5, 0.5] : null);
+    if (e.k === 'move' || e.k === 'charge') t3arrow(ctx, e.from, e.to, evCol(e), lw, e.k === 'charge' && !e.ok ? [0.5, 0.5] : null);
     else if (e.k === 'shoot' || e.k === 'cast') { if (e.from) t3arrow(ctx, e.from, e.to, fxCol(e), lw, [0.7, 0.5], 1.2); }
     else if (e.k === 'flee') { const u = byId(s, e.id); if (u && e.from) t3arrow(ctx, e.from, { x: u.x, y: u.y }, '#9fb4ff', lw, [0.4, 0.4]); }
     else if (e.k === 'destroy') t3line(ctx, [[e.x - 1.4, e.y - 1.4, 0.1], [e.x + 1.4, e.y + 1.4, 0.1]], '#ff6a5a', 3), t3line(ctx, [[e.x + 1.4, e.y - 1.4, 0.1], [e.x - 1.4, e.y + 1.4, 0.1]], '#ff6a5a', 3);
@@ -1485,6 +1527,7 @@ function t3rivalA(ctx, s, UI) {
 }
 
 function t3draw(canvas, s, UI) {
+  TERR = s.terrain;
   const ctx = canvas.getContext('2d'); const t = performance.now();
   ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0); ctx.clearRect(0, 0, view.w, view.h);
   const useGL = gl3.ok && view.glOn;
@@ -1549,6 +1592,9 @@ function t3draw(canvas, s, UI) {
     if (BM === 'full') { t3poly(ctx, r, f.color + (useGL ? (u.fleeing ? '14' : '1e') : (u.fleeing ? '30' : '48')), f.accent, 1.4); t3line(ctx, [r[0], r[1]], f.accent, 3.5); }
     else if (BM === 'outline') { t3poly(ctx, r, null, f.accent, 1.1); t3line(ctx, [r[0], r[1]], f.accent, 2.2); }
     else if (BM === 'corners') { t3corners(ctx, r, f.accent, 2.4); t3line(ctx, [r[0], r[1]], f.accent, 2.2); }
+    { const r2 = t3rect(u); t3line(ctx, [r2[2], r2[3]], 'rgba(235,235,235,.8)', 1.6, [3, 4]); // v934: RETAGUARDIA = borde punteado gris; FRENTE = borde grueso del color del bando + punta de flecha blanca
+      const dm2 = dims(u), c2 = Math.cos(u.face), s2 = Math.sin(u.face), hx = u.x + c2 * dm2.d / 2, hy = u.y + s2 * dm2.d / 2, k2 = Math.min(0.5, Math.max(0.28, dm2.w * 0.08));
+      t3poly(ctx, [[hx + c2 * k2 * 1.2, hy + s2 * k2 * 1.2, 0.05], [hx - s2 * k2 - c2 * k2 * 0.2, hy + c2 * k2 - s2 * k2 * 0.2, 0.05], [hx + s2 * k2 - c2 * k2 * 0.2, hy - c2 * k2 - s2 * k2 * 0.2, 0.05]], '#ffffff', f.accent, 1.2); }
     const fw = { x: u.x + Math.cos(u.face) * (dims(u).d / 2 + 1.1), y: u.y + Math.sin(u.face) * (dims(u).d / 2 + 1.1) };
     t3line(ctx, [[u.x + Math.cos(u.face) * dims(u).d / 2, u.y + Math.sin(u.face) * dims(u).d / 2, 0.04], [fw.x, fw.y, 0.04]], f.accent, 2);
   }
@@ -1559,7 +1605,7 @@ function t3draw(canvas, s, UI) {
     else if (UI.hover === u.id) t3poly(ctx, t3rect(u, 0.4), null, 'rgba(255,255,255,.55)', 1.6);
     if (UI.targets && UI.targets.includes(u.id)) t3poly(ctx, t3rect(u, 0.6), null, UI.mode.k === 'cast' && UI.mode.friend ? '#8be28b' : '#ff5a4a', 3 + 1.2 * Math.sin(t / 220));
     { const ai = atkInfo(UI); if (ai) { if (ai.id === u.id) { t3poly(ctx, t3rect(u, 0.8), null, '#ffb347', 5); t3poly(ctx, t3rect(u, 1.1), null, '#fff6d6', 1.6, [5, 4]); } else if (ai.res && ai.tg.includes(u.id)) t3poly(ctx, t3rect(u, 0.6), null, '#ff5a4a', 3 + 1.2 * Math.sin(t / 220)); } }
-    if (s.phase !== 'deploy' && s.phase !== 'over' && u.owner === s.active && UI.canActIds?.has(u.id) && u.id !== UI.sel && UI.hints) t3poly(ctx, t3rect(u, 0.35), null, 'rgba(207,169,74,.8)', 1.4, [5, 4]);
+    if (s.phase !== 'deploy' && s.phase !== 'over' && u.owner === s.active && UI.canActIds?.has(u.id) && u.id !== UI.sel && UI.hints) { const pu = 0.5 + 0.5 * Math.sin(t / 380), ch = UI.canChargeIds?.has(u.id), hc = ch ? '255,106,90' : '240,200,90'; t3poly(ctx, t3rect(u, 0.35), `rgba(${hc},${0.10 + 0.08 * pu})`, `rgba(${hc},${0.75 + 0.25 * pu})`, ch ? 2.8 : 2.2, ch ? null : [6, 4]); } // v934: halo pulsante: dorado discontinuo = puede actuar en esta subfase; rojo continuo = puede declarar una carga
   }
   // fantasmas de colocación
   const ghostBlock = (gu, ok) => { const c = ok ? '#6cbf5a' : '#c24a3f'; t3poly(ctx, t3rect(gu), c + '66', c, 2.2); const r = t3rect(gu); t3line(ctx, [r[0], r[1]], c, 4); };

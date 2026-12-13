@@ -212,15 +212,19 @@ function rollSite(s, id, dice, th) {
 let RDICE = [];
 let rzD6 = (s, id, th) => { if (s.askMode?.ack) rollSite(s, id, 'D6', th); const v = r6(s); if (s.askMode?.ack) { RDICE.push([id, v]); if (RDICE.length > 4000) RDICE = RDICE.slice(-1000); } return v; };
 // groups: [rótulo, regex del sitio, valor necesario | null, tipo]; muestra cada dado con ✔/✘
+let LASTDR = null; // v934: últimas tiradas de herir/salvar (se repiten en el aviso de «Retirar bajas»)
 function ackDiceRes(s, ps, key, title, msg, groups, from, extra) {
   if (!s?.askMode?.ack) return;
-  const rolls = RDICE.slice(from), rows = [];
+  const rolls = RDICE.slice(from), rows = [], drows = [];
   for (const [lab, re, need, kind] of groups) {
     const d = rolls.filter(([id]) => re.test(id)).map(([, v]) => v); if (!d.length) continue;
     rows.push([`${lab}${need ? ` (necesitas ${need}+)` : ''}: ${d.length} dado${d.length > 1 ? 's' : ''}`, d.map((v) => need ? `${v}${v !== 1 && (v >= need || (kind === 'hit' && v === 6)) ? '✔' : '✘'}` : String(v)).join('  ')]);
+    drows.push({ lab: `${lab}${need ? ` (necesitas ${need}+)` : ''}`, dice: d.map((v) => ({ v, ok: need ? v !== 1 && (v >= need || (kind === 'hit' && v === 6)) : null })) });
   }
   if (!rows.length) return;
-  ackT(s, ps, key + ':' + (s.drN = (s.drN || 0) + 1), title, msg, [tbKV('Dados lanzados', rows, -1, null, '✔ = supera el valor necesario; ✘ = falla (un 1 natural siempre falla). Estos son los dados reales de la tirada.'), ...(extra || [])]);
+  if (/heridas/.test(title)) LASTDR = { t: title, rows: drows };
+  // v934: los dados reales se muestran como dados que ruedan (animación) y se detienen en su valor; verde = supera, rojo = falla
+  ackT(s, ps, key + ':' + (s.drN = (s.drN || 0) + 1), title, msg, [{ k: 'dice', cap: 'Dados lanzados', rows: drows, note: 'Verde ✔ = supera el valor necesario; rojo ✘ = falla (un 1 natural siempre falla). Estos son los dados reales de la tirada.' }, ...(extra || [])]);
 }
 let rzD3 = (s, id, th) => { if (s.askMode?.ack) rollSite(s, id, 'D3', th); return r3(s); };
 let rzD2 = (s, id, th) => { if (s.askMode?.ack) rollSite(s, id, '2D6', th); return r2(s); };
@@ -1576,7 +1580,7 @@ export let SEC_GROUPS = [['loc', 'loc2', 'loc4', 'riches'], ['feat', 'featm', 'f
 let FEAT_FAM = SEC_GROUPS[1], LOC_FAM = SEC_GROUPS[0];
 export let secList = (sec) => (Array.isArray(sec) ? sec : String(sec || 'none').split('+')).map((x) => String(x).trim()).filter((x) => x && x !== 'none');
 export let hasSec = (s, k) => (s.secs || secList(s.sec)).includes(k);
-export function createGame({ seed = 1, armies, factions = ['empire', 'orcs'], limit = 1000, scn = 'glory', tmode = 'classic', terrain = null, sec = 'none', secret = null, gend = null, lists = null, tsize = 'std', hap = 'none', raid = false, herdRepl = false, bagc = 0, rev = 0, zsw = 0, game = null, alt = false, tdd = 'diff', boon = null, fastW = false, prim = 'auto', doubles = false, comp = 'open', ackMap = null, ackAns = null, czones = null }) {
+export function createGame({ seed = 1, armies, factions = ['empire', 'orcs'], limit = 1000, scn = 'glory', tmode = 'classic', terrain = null, sec = 'none', secret = null, gend = null, lists = null, tsize = 'std', hap = 'none', raid = false, herdRepl = false, bagc = 0, rev = 0, zsw = 0, game = null, alt = false, tdd = 'diff', boon = null, fastW = false, prim = 'auto', doubles = false, comp = 'open', ackMap = null, ackAns = null, czones = null, cobjs = null }) {
   if (game && (game === 'bm') !== !!SCENARIOS[scn]?.bm) scn = game === 'bm' ? 'bm_pitched' : 'glory'; // el tipo de partida manda sobre el escenario
   armies = armies.map(normArmy);
   if (SCENARIOS[scn]?.bm && bagc) armies = armies.map((a, o) => (bagc === 3 || bagc === o + 1) ? [...a, { type: 'bm_cart', models: 1 }] : a); // Carros de equipaje (Battle March): 1 = jugador 1, 2 = jugador 2, 3 = ambos
@@ -1673,6 +1677,7 @@ export function createGame({ seed = 1, armies, factions = ['empire', 'orcs'], li
       s.locs.push(LOCK === 'riches' ? { ...best, rich: true } : best);
     }
   }
+  if (Array.isArray(cobjs)) for (const o of cobjs) s.locs.push({ x: Math.max(1, Math.min(tb.w - 1, +o.x)), y: Math.max(1, Math.min(tb.h - 1, +o.y)), vp: +o.vp || 30, custom: true }); // v934: objetivos colocados por el jugador en «Crear mi campo de batalla» (control a 6", como los Puntos estratégicos del Core)
   s.boon = ['gaze', 'art', 'vst', 'hdef'].includes(boon) ? boon : null; s.wildOn = !!SC.bm && (hap === 'wild' || hap === 'all'); s.raid = !!raid && !!SC.bm; s.hap = hap || 'none'; // Battle March: Sucesos aleatorios (weather | chaos | all)
   if (SC.bm && (s.hap === 'weather' || s.hap === 'all' || s.hap === 'weather+wild')) { const w = rzD6(s, 'createGame:1'); s.weather = w; if (w === 5) { const a0 = rnd(s) * Math.PI * 2, dd = rzD6(s, 'createGame:2') + rzD6(s, 'createGame:3'); s.dust = { x: Math.max(0, Math.min(tb.w, tb.w / 2 + Math.cos(a0) * dd)), y: Math.max(0, Math.min(tb.h, tb.h / 2 + Math.sin(a0) * dd)), r: 1.5 }; } s.log.push(`Clima: ${['', 'Aguacero (−1 M, sin Zancada veloz)', 'Vendaval (−6" alcance a proyectiles de F≤5)', 'Calor abrasador', 'Rayos', 'Remolino de polvo', 'Vientos helados'][w]}`); }
   if (SC.bm && !SC.axe) {  // Battle March: tesoros / punto estratégico (D6: 1-2 dos tesoros, 3-4 tres, 5-6 un punto estratégico); control a 3" por unidad de US 5+
@@ -2779,15 +2784,17 @@ function mgLose(s, u, n, shoot, foe = null) {
 function casEnd(s, u, M0, M1, F) {
   const n = M0 - M1; if (!s || n <= 0 || M1 <= 0 || F < 2) return;
   let choice = false, mk;
-  if (M0 <= F) { if (n % 2 === 0) return; choice = true; mk = (dir) => { const sh = ((u.baseW / 25.4 + (u.sp > 0 ? u.sp : 0)) / 2) * (dir === 'L' ? 1 : -1), lx = -Math.sin(u.face), ly = Math.cos(u.face); u.x += lx * sh; u.y += ly * sh; }; }
+  if (M0 <= F) { if (n % 2 === 0) return; choice = true; mk = (dir, t = u) => { const sh = ((t.baseW / 25.4 + (t.sp > 0 ? t.sp : 0)) / 2) * (dir === 'L' ? 1 : -1), lx = -Math.sin(t.face), ly = Math.cos(t.face); t.x += lx * sh; t.y += ly * sh; }; }
   else {
     const c0 = M0 % F || F, off0 = c0 < F && u.rrOff > 0 && u.rrOff + c0 <= F ? u.rrOff : 0;
-    if (n < c0) { choice = true; mk = (dir) => { u.rrOff = dir === 'L' ? off0 + n : off0; }; }
-    else { const r = (n - c0) % F; if (r > 0) { choice = true; mk = (dir) => { u.rrOff = dir === 'L' ? r : 0; }; } else u.rrOff = 0; }
+    if (n < c0) { choice = true; mk = (dir, t = u) => { t.rrOff = dir === 'L' ? off0 + n : off0; }; }
+    else { const r = (n - c0) % F; if (r > 0) { choice = true; mk = (dir, t = u) => { t.rrOff = dir === 'L' ? r : 0; }; } else u.rrOff = 0; }
   }
   if (!choice) return;
+  // v934: vista previa sobre el mapa de cómo queda la unidad según el extremo elegido (recuadros rojos = bajas; verdes = modelos que quedan)
+  let pvx; try { const mkT = (dir) => { const t = { ...u, models: M1 }; mk(dir, t); return skPvPts(modelPts(t)); }; pvx = { skPv: { uid: u.id, base: skPvPts(modelPts({ ...u, models: M0 })), mark: [], alts: { R: { pts: mkT('R'), hl: [] }, L: { pts: mkT('L'), hl: [] } } } }; if (LASTDR && s.askMode?.ack) pvx.tbls = [{ k: 'dice', cap: 'Dados que causaron estas bajas (' + LASTDR.t + ')', rows: LASTDR.rows, note: 'Verde = supera; rojo = falla.' }]; } catch { pvx = undefined; }
   const o = ['R', 'L'], dd = s.askMode?.[u.owner] || !APK.get(s) ? 'R' : aiPick(s, u.owner, 'casEnd', o);
-  const dir = !s.askMode?.[u.owner] && !APK.get(s) ? dd : askH(s, u.owner, 'casEnd' + u.id + ':' + (s.casN = (s.casN || 0) + 1), 'Retirar bajas', `${u.name}: ${n} baja${n > 1 ? 's' : ''}. Las bajas se retiran de la última fila por un extremo (Core p.102 «Removing Casualties From Units»), dejando a los modelos restantes contiguos${M0 <= F ? '; como solo hay una fila, se quitan a partes iguales de ambos extremos y la sobrante sale del extremo que elijas' : ''}. ¿Por qué extremo se retiran?`, [['R', 'Por la derecha de la fila'], ['L', 'Por la izquierda de la fila']], dd);
+  const dir = !s.askMode?.[u.owner] && !APK.get(s) ? dd : askH(s, u.owner, 'casEnd' + u.id + ':' + (s.casN = (s.casN || 0) + 1), 'Retirar bajas', `${u.name}: ${n} baja${n > 1 ? 's' : ''}. Las bajas se retiran de la última fila por un extremo (Core p.102 «Removing Casualties From Units»), dejando a los modelos restantes contiguos${M0 <= F ? '; como solo hay una fila, se quitan a partes iguales de ambos extremos y la sobrante sale del extremo que elijas' : ''}. ¿Por qué extremo se retiran?`, [['R', 'Por la derecha de la fila'], ['L', 'Por la izquierda de la fila']], dd, pvx);
   mk(dir);
 }
 // v890 (Core p.97 «Characteristics of Zero»: «If at any time a model's Strength, Toughness or Wounds characteristic is reduced to 0, it is slain and removed from play»): efectos {k:'chMod', ch:'S'|'T'|'W', v:-n} cuyo texto NO fija «mínimo de 1» (los que sí lo fijan —Maleficios, Mutación, Red…— se ajustan a 1 donde se calculan)
@@ -3717,7 +3724,7 @@ export function previewMove(s, id, dest, march = false, reserve = false) {
   const M = mvOf(u);
   // Maniobras del libro (una por movimiento): avance recto/giro de ala, girar 90/180°, atrás o de lado (mitad de M), reordenar filas (mitad de M, ±5) y reformar (todo el movimiento)
   const fwd = Math.cos(angDiff(Math.atan2(dy, dx), u.face)), lat = Math.abs(Math.sin(angDiff(Math.atan2(dy, dx), u.face)));
-  let mult = 1, wp = null, wpC = null; // wp: trayecto de «girar de ala» (Core p.124 + FAQ): avanzar y girar sobre una esquina delantera, alternando; coste = lo que recorre el modelo exterior
+  let mult = 1, wp = null, wpC = null, turnPre = 0; // wp: trayecto de «girar de ala» (Core p.124 + FAQ): avanzar y girar sobre una esquina delantera, alternando; coste = lo que recorre el modelo exterior
   const skirmM = has(u, 'skirmish') && !u.garrison; // Core p.184: cada modelo de Escaramuzadores mueve por separado; la unidad no gira, no vira ni maniobra
   if (!inPlace && !skirmM) {
     const bear = Math.atan2(dy, dx), ad = (a, b) => Math.abs(angDiff(a, b));
@@ -3725,6 +3732,7 @@ export function previewMove(s, id, dest, march = false, reserve = false) {
     if (straightOk && ad(bear, u.face) < 0.14) { /* avanzar recto */ }
     else if (straightOk && ad(bear, u.face + Math.PI) < 0.14) { if (march) return { ok: false, reason: 'Al marchar solo se puede avanzar y virar' }; mult = 2; } // atrás: mitad del Movimiento (Core p.125)
     else if (straightOk && (ad(bear, u.face + Math.PI / 2) < 0.14 || ad(bear, u.face - Math.PI / 2) < 0.14)) { if (march) return { ok: false, reason: 'Al marchar solo se puede avanzar y virar' }; mult = 2; } // de lado: mitad del Movimiento
+    else if (!march && !lf && !lChg && dFiles === 0 && (Math.abs(deg - 90) <= 8 || Math.abs(deg - 180) <= 8) && ad(bear, dest.face) < 0.14 && !u.lance) { turnPre = M / 4 * Math.round(deg / 90); cost += turnPre; } // v934 (Core p.124 «Turn»): girar sobre el sitio 90°/180° (¼ del Movimiento por cada 90°) y seguir avanzando con el Movimiento que quede: antes el giro previo gastaba todo el movimiento
     else {
       const dd = dims(u).d, ww = Math.max(dims(u).w, 0.05), fc = (x, y, f) => ({ x: x + Math.cos(f) * dd / 2, y: y + Math.sin(f) * dd / 2, f });
       const A = fc(u.x, u.y, u.face);
@@ -3768,7 +3776,7 @@ export function previewMove(s, id, dest, march = false, reserve = false) {
     for (let i = 1; i < q.length; i++) PS.push({ x: q[i].x - Math.cos(q[i].f) * wp.dd / 2, y: q[i].y - Math.sin(q[i].f) * wp.dd / 2, face: q[i].f });
     if (!PS.length || Math.abs(angDiff(wp.hf, dest.face)) > 1e-6 || Math.hypot(PS[PS.length - 1].x - dest.x, PS[PS.length - 1].y - dest.y) > 1e-3) PS.push({ x: dest.x, y: dest.y, face: dest.face });
     cost += wp.cost;
-  } else for (let i = 1; i <= steps; i++) { const t = i / steps; PS.push({ x: u.x + dx * t, y: u.y + dy * t, face: lerpFace(u.face, dest.face, t) }); }
+  } else for (let i = 1; i <= steps; i++) { const t = i / steps; PS.push({ x: u.x + dx * t, y: u.y + dy * t, face: turnPre ? dest.face : lerpFace(u.face, dest.face, t) }); }
   const NS = PS.length;
   // v843s: un giro de ala cuyo recorrido (modelo exterior) ya excede el Movimiento no es una maniobra legal: se dice eso (antes salía «Camino bloqueado» al barrer arcos enormes por unidades vecinas que no estaban en el camino real)
   if (wp && cost > limit + 1e-6) return { ok: false, reason: `Maniobra demasiado larga: para llegar ahí girando de ala el modelo exterior recorrería ${cost.toFixed(1)}" (Movimiento ${limit}"). Una unidad solo avanza en línea recta, gira de ala (Core p.124), va atrás o de lado a mitad de ritmo (Core p.125); no puede desplazarse en diagonal sin avanzar.`, cost, limit, tooLong: true };
@@ -3844,13 +3852,14 @@ export function labelName(s, u) {
         const types = new Set(g.map((x) => x.type));
         const nm = (x) => {
           if (types.size < 2) return b;
-          const n = x.name.replace(/ [B-Z]$/, '').replace(/\((?:mago )?n(?:ivel)? ?\d\)|\(N\d\)/i, '').trim(), par = /\(([^)]+)\)/.exec(n);
+          const n = x.name.replace(/ [A-Z]$/, '').replace(/\((?:mago )?n(?:ivel)? ?\d\)|\(N\d\)/i, '').trim(), par = /\(([^)]+)\)/.exec(n);
           const ws = n.replace(/\([^)]*\)/, '').trim().split(' ').filter((w) => !['de', 'del', 'la', 'las', 'los', 'el', 'en', 'a', 'con', 'y'].includes(w.toLowerCase()));
           if (par) { const w = par[1].trim().split(' ')[0], W = w[0].toUpperCase() + w.slice(1); const sh = par[1].trim().replace(/armas a dos manos/i, '2 manos').replace(/^dos /i, '2 ').split(' ').slice(0, 2).join(' ').replace(/ y$/, ''); return ws.length > 1 && ws[0] === 'Tropas' ? W : `${b} (${sh})`; }
           return ws.length > 1 ? `${b} ${ws[ws.length - 1]}` : b;
         };
         const seen = new Map();
-        for (const x of g) { let n = nm(x); const k = (seen.get(n) || 0) + 1; seen.set(n, k); _lnMap.set(x.id, k > 1 ? n + ' ' + String.fromCharCode(64 + k) : n); if (k > 1) _lnVar.set(x.id, String.fromCharCode(64 + k)); }
+        const tot = new Map(); for (const x of g) { const n = nm(x); tot.set(n, (tot.get(n) || 0) + 1); }
+        for (const x of g) { let n = nm(x); const k = (seen.get(n) || 0) + 1; seen.set(n, k); const rep = tot.get(n) > 1; _lnMap.set(x.id, rep ? n + ' ' + String.fromCharCode(64 + k) : n); if (rep) _lnVar.set(x.id, String.fromCharCode(64 + k)); } // v934: la primera unidad repetida también lleva «A» (antes solo B, C…): el registro distingue «Tropas Estatales A» de «Tropas Estatales B»
       }
     }
   }
@@ -3862,7 +3871,7 @@ let _avKey = '';
 export function assignVariantNames(s) {
   const k0 = [...s.units, ...(s.reserves || [])].map((x) => x.id).join(',') + '|' + (s.seed || 0); if (k0 === _avKey) return; _avKey = k0;
   _lnKey = ''; _lnVar = new Map(); if (!s.units?.length) return; labelName(s, s.units[0]);
-  for (const x of [...s.units, ...(s.reserves || [])]) { const L = _lnVar.get(x.id); if (L && !x.name.endsWith(' ' + L)) x.name = x.name.replace(/ [B-Z]$/, '') + ' ' + L; }
+  for (const x of [...s.units, ...(s.reserves || [])]) { const L = _lnVar.get(x.id); if (L && !x.name.endsWith(' ' + L)) x.name = x.name.replace(/ [A-Z]$/, '') + ' ' + L; }
 }
 // Texto exacto de la etiqueta del mapa: «Orcos B 15 ★» (nombre + sufijo de variante + nº de modelos + marcas). Si dos unidades siguen empatando, ordinal «(1.ª)».
 export function unitTag(s, u, o = {}) {
@@ -5630,7 +5639,22 @@ export function chargeWhy(s, u) {
   add(u.stupid, 'Estupidez: la unidad no puede declarar cargas.');
   add(isEngaged(s, u), 'Está trabada en combate: no puede declarar cargas.');
   if (!R.length) { const d = D(u); add(d.cat === 'mach' || has(u, 'nonCombatant'), 'Máquinas de guerra y no combatientes no pueden cargar.'); }
-  if (!R.length && !chargeTargets(s, u).length) R.push('Ningún enemigo cumple a la vez: estar dentro del alcance de carga (' + chargeReach(s, u) + '"), estar en el arco frontal de la unidad, tener línea de visión y no haber terreno impasable en medio (Core p.117/120).');
+  if (!R.length && !chargeTargets(s, u).length) { // v934: motivo concreto por cada unidad enemiga (alcance, arco frontal, línea de visión, terreno): así se ve exactamente por qué no se puede cargar a esa unidad
+    const reach0 = chargeReach(s, u);
+    for (const e of alive(s, 1 - u.owner)) {
+      const dd = unitDist(u, e); let why;
+      if (dd > reach0) why = `está a ${dd.toFixed(1)}" y el alcance de carga de esta unidad es ${reach0}" (distancia entre peanas más cercanas)`;
+      else if (e.garrison && s.terrain.some((t) => t.id === e.garrison && t.tower) && !(D(u).cat === 'inf' || (D(u).cat === 'char' && !D(u).mount) || has(u, 'flyer'))) why = 'ocupa una torre: solo la cargan infantería, personajes a pie o voladores';
+      else if (!chargePossible(s, u, e, reach0)) why = 'terreno impasable o espacio insuficiente en el recorrido (Core p.117: carga imposible)';
+      else if (!(wide360(u) || inFrontArc(u, e))) why = 'queda fuera del arco frontal de 90° de la unidad (gírala en otra subfase no es posible: las cargas se declaran antes de mover)';
+      else if (!losClear(s, u, e)) why = 'no hay línea de visión (la tapan terreno u otras unidades)';
+      else if (!skirmSeesHalf(s, u, e)) why = 'los Escaramuzadores no ven al menos la mitad del objetivo';
+      else why = 'no cumple las condiciones de carga';
+      R.push(`${labelName(s, e)}: ${why}.`);
+    }
+    if (!alive(s, 1 - u.owner).length) R.push('No hay unidades enemigas en la mesa.');
+  }
+  if (false) R.push('Ningún enemigo cumple a la vez: estar dentro del alcance de carga (' + chargeReach(s, u) + '"), estar en el arco frontal de la unidad, tener línea de visión y no haber terreno impasable en medio (Core p.117/120).');
   return { can: !R.length, why: R };
 }
 export function chargeTargets(s, u, declOnly = false) { // declOnly: solo para cargas OBLIGADAS (Frenesí/Impetuoso): Murallas de tierra no impide declarar, impide cargar (FAQ Core p.17: debe declarar, no se mueve y la carga fracasa)
@@ -6280,7 +6304,7 @@ function* doChargeG(s, u, t, ev, forced = false, opts = {}) {
       if (!aligned) u.disrupted = true; // Core p.159: si es imposible alinear las unidades y queda un hueco, la unidad cargadora queda Desorganizada
     }
     if (u.type === 'cd_ironDaemon') haulerTow(s, u, from, { x: u.x, y: u.y, face: u.face }, ev, true);
-    logE(ev, `${u.name} carga contra ${t.name} (distancia ${dist.toFixed(1)}", alcance ${total}")${forced ? ' (impetuosa)' : ''}`, { k: 'charge', id: u.id, target: t.id, owner: u.owner, ok: true, from, to: { x: u.x, y: u.y, face: u.face } });
+    logE(ev, `${u.name} carga contra ${t.name} (distancia ${dist.toFixed(1)}", alcance ${total}")${forced ? ' (impetuosa)' : ''}${opts.redirected ? ' · carga redirigida' : ''}: queda trabada; los Impactos de carga y el combate se resuelven en la fase de Combate`, { k: 'charge', id: u.id, target: t.id, owner: u.owner, ok: true, from, to: { x: u.x, y: u.y, face: u.face } });
     if (t.lance && !has(u, 'skirmish') && (sideAtDeclare === 'flank' || !(t.chargeOK && t.chargeTarget === u.id && t.ccKey === ccKey))) bluntLance(s, t, ev, 'cargada sin contracarga', u);
     if (u.lance && u.chargeDisordered) bluntLance(s, u, ev, 'carga desordenada', t);
     u.impactPend = { t: t.id, dist }; // se resuelven en el paso 1.1 de Elegir combate (resolveCombats)
@@ -8137,8 +8161,9 @@ function step11Weapons(s, g, ev) {
       { const dW = D(m), mw = dW.melee || {};
         const lastB = !!mw.last && !has(m, 'strikeLast'), shB = !!dW.avOpt?.shield && (mw.twoHands || mw.thrust || dW.spear) && (has(m, 'parry') || ['regInf', 'heavyInf'].includes(dW.tt));
         if (m.models > 0 && !ws.length && !mw.hw && !mw.maw && !mw.whip && !dW.meleeAlt && !UNITS[m.type]?.meleeChoice && !dW.lance && !(dW.slots || []).length && (lastB || shB))
-          m.hwOn = ask(m, 'hw', 'Arma de combate', `${m.name} (contra ${vs}): ¿combate con su arma${mw.twoHands ? ' a dos manos' : dW.spear || mw.thrust ? ' (lanza)' : ''} o con su arma de mano${shB ? ' y el escudo (Parada)' : ''}${lastB ? ' (sin Atacar el último)' : ''}?`, [['w', 'Su arma'], ['h', 'Arma de mano' + (shB ? ' y escudo' : '')]], 'w', 'handW') === 'h';
-        if (m.hwOn) logE(ev, `${m.name} combate con su arma de mano`, { k: 'hold', id: m.id, owner: m.owner });
+          m.hwOn = ask(m, 'hw', 'Arma de combate', `${m.name} (contra ${vs}): ¿combate con su arma${mw.twoHands ? ' a dos manos' : dW.spear || mw.thrust ? ' (lanza)' : ''} o con su arma de mano${shB ? ' y el escudo (Parada)' : ''}${lastB ? ' (sin Atacar el último)' : ''}?\n\n${foes[0] ? wpnPros(dW, mw, 'Opción «Su arma»' + (mw.twoHands ? ' (a dos manos)' : dW.spear || mw.thrust ? ' (lanza)' : ''), foes[0]) : ''}\n\nOpción «Arma de mano${shB ? ' y escudo' : ''}»\n  Ventajas: ${[lastB ? 'golpea en su turno normal de Iniciativa (sin «Atacar el último»)' : null, shB ? 'el escudo da +1 a la tirada de salvación por armadura y la regla Parada (Core: Escudo)' : null].filter(Boolean).join('; ') || 'ninguna adicional'}.\n  Desventajas: pierde las bonificaciones de su arma${mw.twoHands ? ' (la Fuerza extra del arma a dos manos)' : dW.spear || mw.thrust ? ' (Estocada / ataques de la segunda fila)' : ''}.`, [['w', 'Su arma'], ['h', 'Arma de mano' + (shB ? ' y escudo' : '')]], 'w', 'handW') === 'h';
+        if (m.hwOn) logE(ev, `${m.name} combate con su arma de mano${shB ? ' y el escudo (Parada)' : ''}${s.askMode?.[m.owner] ? ' (elegido por su jugador)' : ''}`, { k: 'hold', id: m.id, owner: m.owner });
+        else if (m.models > 0 && !ws.length && !mw.hw && !mw.maw && !mw.whip && !dW.meleeAlt && !UNITS[m.type]?.meleeChoice && !dW.lance && !(dW.slots || []).length && (lastB || shB)) logE(ev, `${m.name} combate con su arma${s.askMode?.[m.owner] ? ' (elegido por su jugador)' : ''}`, { k: 'hold', id: m.id, owner: m.owner });
       }
       // v835 Aguijón venenoso (Escorpión de la Tumba rh.txt:6210-6212, Necroesfinge rh.txt:6328-6330, Esfinge de Guerra con la opción, rh.txt:6155/6166-6168) y Oleada de veneno (Arachnarok rh.txt:1522-1528): «In combat, this model may choose to make one of its attacks each turn with this weapon» → popup por turno; IA aiPick 'slotOpt'
       if (m === u && (d.slots || []).some((x) => x.opt)) { const off = []; for (const sl of d.slots.filter((x) => x.opt)) if (ask(u, 'so' + sl.opt + ':', sl.optName || 'Arma', `${u.name} (contra ${vs}): ¿hace uno de sus ataques de este turno con ${sl.optName || 'esta arma'}${sl.optTxt ? ' (' + sl.optTxt + ')' : ''}?`, [['y', 'Sí, un ataque con ' + (sl.optName || 'esta arma')], ['n', 'No']], 'y', 'slotOpt') === 'n') off.push(sl.opt); u.slotOff = off; }
@@ -11364,6 +11389,14 @@ function apply0(s, a) {
     s.log.push(...ev.map((e) => e.msg));
     return { ok: true, events: ev };
   }
+  if (a.t === 'endCharges') { // v934: cierra explícitamente la subfase de cargas (Core p.118: «completa una subfase antes de pasar a la siguiente») y abre Movimientos obligatorios → restantes
+    if (s.phase !== 'move') return fail('Sólo en la fase de movimiento');
+    if (s.movesBegun === s.turn + ':' + s.active) return fail('Las cargas ya se cerraron en este turno');
+    s.movesBegun = s.turn + ':' + s.active; announce(s, ev, 'Fin de las cargas: comienzan los Movimientos obligatorios y después los Movimientos restantes (ya no se pueden declarar más cargas este turno)', { k: 'hold', owner: s.active });
+    supportCharges(s, ev); compulsoryMoves(s, ev);
+    s.log.push(...ev.map((e) => e.msg));
+    return { ok: true, events: ev };
+  }
   if (a.t === 'garrison' || a.t === 'ungarrison') {
     if (s.phase !== 'move' || u0(s, a)?.owner !== s.active) return fail('Sólo en tu fase de movimiento');
     const g = u0(s, a);
@@ -11854,6 +11887,16 @@ export function shootBlocked(s, u) {
   if (!rangedOf(u)) return [];
   return alive(s, 1 - u.owner).map((e) => ({ e, why: shootCheck(s, u, e) })).filter((x) => x.why && /^Sin línea de visión: /.test(x.why)).map((x) => ({ target: x.e, blocker: (losBlocker(s, u, x.e) || {}).id, why: x.why }));
 }
+// v934: informe de línea de visión: por cada unidad enemiga a alcance, si puede ser objetivo y cuántos modelos de la unidad que dispara la ven (los amigos delante pueden tapar)
+export function shootReport(s, u) {
+  const rg = rangedOf(u); if (!rg) return [];
+  const R = unitModelRects(u), idx = R.coarse ? [] : R.rects.map((q, i) => i).filter((i) => i < R.n);
+  return alive(s, 1 - u.owner).map((e) => {
+    const dist = unitDist(u, e), why = shootCheck(s, u, e); let seen = null;
+    if (idx.length && dist <= (rg.range || 0) + 0.01) { try { seen = losModels(s, u, e, idx).filter(Boolean).length; } catch { seen = null; } }
+    return { id: e.id, name: labelName(s, e), dist, inRange: dist <= (rg.range || 0) + 0.01, ok: !why, why: why || '', seen, total: idx.length || u.models, blocker: (!why ? null : (losBlocker(s, u, e) || {}).id) || null };
+  }).filter((r) => r.inRange || r.ok).sort((a, b) => a.dist - b.dist);
+}
 export function legalShootTargets(s, u) {
   if (!rangedOf(u)) return [];
   return [...alive(s, 1 - u.owner), ...fanTargets(s, u)].filter((e) => !shootCheck(s, u, e));
@@ -11869,6 +11912,17 @@ export let fanById = (s, id) => typeof id === 'string' && id.startsWith(FAN_PREF
 function fanSlain(s, pu, ev, by) {
   const F = (s.fanatics || []).find((f) => FAN_PREFIX + f.id === pu.id); if (!F) return;
   F.dead = true; announce(CUR, ev, `¡${by.name} abate a un Fanático! Se retira como baja`, { k: 'hold', id: by.id, owner: by.owner });
+}
+// v934: subfase actual de la fase en curso (Core p.97-133): los nombres y el orden son los del reglamento
+export function subPhase(s) {
+  const key = s.turn + ':' + s.active;
+  const L = { strategy: ['Inicio de turno', 'Mando', 'Conjuración (Encantamientos y Maleficios)', 'Reagrupar tropas en huida'], move: ['Declarar cargas y reacciones', 'Movimientos de carga', 'Movimientos obligatorios', 'Movimientos restantes'], shoot: ['Disparo y proyectiles mágicos'], combat: ['Combates, resultado y rotura'] }[s.phase];
+  if (!L) return null;
+  let i = 0;
+  if (s.phase === 'move') i = s.movesBegun === key ? 3 : (s.units.some((x) => x.owner === s.active && x.charged) ? 1 : 0);
+  if (s.phase === 'strategy') i = 2;
+  const note = { strategy: 'Al terminar la fase se reagrupan las tropas en huida.', move: i < 2 ? 'Primero se declaran TODAS las cargas, luego se mueven las unidades que cargan. Al mover cualquier otra unidad se cierran las cargas.' : 'Las cargas ya no pueden declararse este turno; mueve el resto de unidades.', shoot: '', combat: '' }[s.phase];
+  return { phase: s.phase, list: L, i, name: L[i], note };
 }
 export function canAct(s, u) {
   if (u.models <= 0 || u.owner !== s.active) return false;
@@ -12528,7 +12582,7 @@ Object.assign(SITETBL, {
 });
 // SITES>>
 
-export { sideOfS, arc90, wide360, gmap, mapAxis, mapRect, scaleScn, d6, d3, roll2d6, r6, roll3Best, rollExpr, tagOpts, askH, YN, WCTX, MODL, modT, modRows, tbBreak, sgn, modWhy, WSA, wsTxt, ACKHL, ackNeed, ackT, ackA, ackOwners, hash8, N10, tbHit, tbShoot, tbWound, tbKV, tbLd, tbList, TB_MISCAST, TB_MISFIRE, TB_ART, TB_SCAT, ackD, own, FACES, tbFaces, tbD6N, tbD6U, tbMods, SITE, RCTX, D6C, siteTable, PAIR_SKIP, rollSite, RDICE, rzD6, ackDiceRes, rzD3, rzD2, rzD3b, rzExpr, RFN, ROLLCHK, RSKIP, siteOf, roll2d6q, rollLd, swiftD6, swiftFlee, useNeg, focusFoe, usePos, GZ, gazeRoll, impLd, gazeD, peekDie, rewardRows, chaosRewards, DV, MXV, mixView, GRB, galrD, CRS, curseD, CULTD, cultD, ctHas, ctDarkMajor, BSV, bsDefView, VETV, vetD, vetRRuse, vetCredit, monTT, cavTT, infTT, frontN, cmdN, PLC, mpSig, planKey, buildPlan, rankSlots, rearCandsP, rearDflt, pickRear, pickSlot, askNeat, JOIN_PASS, bannersOf, nulnGuns, LG, stDark, regPsy, has_, phantasmNear, has1, LUMB, has0, CUR, crZeal, luckOK, luckTry, gainBless, earnSpurs, reliqNear, ripLive, WF_FX, fx, facName, ALIGN_RE, alignOf, ALIGN_FOE, announce, locusFor, daemonicInstability, crewWOf, machCrewMode, R_, bmGeom, s_pfKey, ssOf, turnKey, ptIdx, fupPrev, SFEAT, SFEAT_CORE, cx, CLASSIC, rectGap, scnPost, TERR_MAX, ocDist, objsAt, objOK, bmCtl, dustTouch, dustHit, segPtD, WILD, rrFaces, wildDiscover, wildHeal, edgeSpots, spawnEdge, RO, glassHas, glassMod, pName, peekRollOff, rollOffWhy, rollOffAck, rollOff, clashDuel, clashStep, hieroGone, hieroInit, hieroSync, hieroPhaseEnd, necroHeal, startBattle, AI_DECIDER, APK, aiSide, CUR_EV, IN_SPELL, aiPick, smOf, firstRollAck, blessArmy, reapOpts, preyOpts, warOpts, mistsOpts, pnTasks, pnOpts, pnStep, ambChars, ambIssue, khazidAmbush, preStep, chaosCart, chaosMercs, wildTroll, SC_BM, smallVP, pointPolyDist, ptInPoly, segD, axeClear, axeSetup, dwMerc, FEAT_FAM, ownPts, flankIssue, herdGap, hasWiz, chalonsIssue, STIR_Z, stirInit, stirLeft, stirElig, stirCan, stirCanChar, stirAdvance, stirPick, stirChar, stirAuto, stirEntryPos, placeIn, autoFlank, ALT_RULE, ZONE_CHOICE, FIRST_WIN, swapZones, altKind, timelyInit, altInit, altSplit, altEnd, altStart, altLeft, d_altLeft, altNext, altPlace, altDoZone, altDoFlankOk, altDoFirst, altDoPick, altDoDone, altDoAuto, placeDetOne, detToReserve, detArrive, logRaw, EFF_RES, effectNote, logE, logE0, inForest, u0, bldOcc, bldCap, bldFoot, enterBuilding, leaveBuilding, bagRect, bagTouch, hitsRuin, haulerTow, pathInForest, chargeFootInTerrain, chargeTerr, mcAll, inDifficult, applyWindMod, vxNear, SKWT, wtParent, untrustX, psyLd, rectDist, DRAGON_BOW, VAUL, ARQUEBUS, RGI, NOXBR, BREATHW, FLIGHT, bwItem, BWP, bpGun, unityHarm, BLASTC, minerCartNear, rangedOf0, RG_OVR, CRWC, crewMix, rangedOf1, itemUsed, LASTLD, bestSave, ensorcOn, bnWard, hostBn, SV_MELEE, bugmanM, mortisNear, dragM, murdOk, slowM, mvOf, mvC, bileOn, scribeOn, acqV, mrOf, mrItems0, LADY_SP, staffResolve, mgOf, mgLbl, mgFl, ctrOut, mgCmdIdx, mgLayout, mgDefOrder, mgSync, mgAsk, mgStr, mgParse, mgCands, mgArrange, mgFightIdx, fmCan, fmBest, fmArrange, mgArrive, mgRemap, contactIdx, mgHole, MG_REAR, mgLose, casEnd, zeroSweep, chXof, chW0, chApply, HIT_TBL, TSLAIN, tMM, cFail, thCF, thLd, clamp10, meleeHitNeed, woundNeed, shootBase, HR1, HR6N, HRR, hitRoll, herdIssue, leerIssue, mineIssue, autoMines, WOUND1, sameTTc, ackWound, towerAdj, woundAndSave0, lerpFace, gkFeat, gkAwaken, placeHerdstones, featCtl, monumentOf, herdBM, herdNear, herdCast, herdCast0, PLACE_BLK, placeWhy, nearEnemy8, CHAR_CHARIOT, chMarkGate, runnersMaj, skinkScr, nudgeSkinks, lumberRoll, skirmBottleneck, skirmUnformed, skSpan, skRectAt, footPolys, skInPoly, skObstacles, skBlocked, skPreview, skSafeRemove, skPvPts, skDrop, skOrder, skEdgeRow, skAdd, skLocal, roadMarchOK, _lnKey, _lnVar, _avKey, targetInArc, LOS_FIRST, MR, unitSig, unitModelRects, losRad, segPtDist, losFront, LOS_K, inFoot, losAround, is360, losBlockers, LOS_STAT, losEval, losTerrainSeg, losClear, losClearPt, losModels, mantleSafe, standBackSafe, isLone, loneProtected, wtProtected, lootBag, shootCheck1, cannonRisk, ogreMisfire, misfire, ART, artDie, hellRR, artDieM, artMaster, baseTouchN, charRect, unitRects, rectToUnit, cmdIn, ptCmdDist, slotRect, sideOfC, champFileOf, withP, nearOnPoly, CGC, rearSlotLegacy, bodies, champIdx, baseRectAt, segPolyHit, champContacts, contactModels, shooterMask, frontShooters, frontShootIdx, bldTplHits, flameAimPt, flameExp, FLAME_K, flameAsk, flameHits, hitChampion, blastCount, tplCenter, tplExtras, circleFrac, coverMod, vanguardMoves, mixShoot, harpoonSel, crewWpnSel, crewGrpSel, pigeonBomb, ATTU, resolveShot_, resolveShot1, glitterUse, crystalUse, resolveShot0, flyOverCount, FLY_K, flyAttacks, flyHit, hiddenDie, hideCands, destroy, orcOnly, waaaghOn, isGobbo, immuneToPanic, undisc, isBSB, sameForce, uneasyAlly, susX, notFriendX, bsbNear, kingNear, gleamRR, lion, rollPsy, inGateZ, doWaaagh, bldCtl, isGB, PANIC_WILL, passPanicW, passPanic, musOk, passPanic0, nearestFoe, panicFlee, panicFromLosses, UNION_BOTH, unionHit, unionWound, friendsPanicDestroyed, runAway, ptInZone, winterEscape, fleeSafeCheck, pushAway, skirmSeesHalf, chargePossible, skObstructs, inFrontArc, chargeArcOff, jointCharges, placeCharge, fearLd, despairOf, despair, causesFear, gloamF, darkBld, darkAura, darkImm, terrorTo, isElf, fervour, flamFear, causesFearU, bluntLance, supportCharges, formUpSk, formUpSkLoss, skApplyLoss, SK_SEP, reSpreadSk, natAb, chargeImpacts, doCharge, wpnPros, boundIts, spellKeys0, yyW, windSp, famItem, famPos, cookRng, cookCands, cookSpell, spellTargets0, isMonsterTT, isMonster, covenMates, covenMiscast, nearWay, miscast, miscast1, pickFoe, nearForest, DFROM, DTGT, wizArmOK, wizArmoured, puppetNear, puppetUse, tryDispel, vortexClear, applySpell, retireLoseSelfSpells, removeRip, dispelRipOne, WITHIN_EPS, summonUnit, applySpell0, phantasmPanic, giveDir, pushAwayStep, drainPen, ashPen, warpPen, cloudPen, nullPen, doCast, wyrdTake, doCast0, doppelLast, autoAssail, engageGroups, dualItem, dualHeur, dualTwo, wpnFilter, magicBlocksExtra, isBeh, hatesChars, rfLine, attackProfile0, disWin, restrains, royalG, tgCmd, duelKey, duelEligible, duelPower, duelRefOk, duelTarget, assailDuel, duelOn, duelKeep, mustAcc, mustDuel, setupDuels, endlessBonus, engaged4, handWin, handAlloc, handStrike, side0, handSwing, champGear, slotsOf, stompDuel, stompTw, champFC, champDiff, champView, mountOwn, mountStepOf, charGroups, wsPenOf, dswBack, scyChoice, joinedStrike, throughRanks, mountOnlyPass, ldBreak, ackLd, ACKSRC, a_b_why, ackBreak, ackCast, dispList, castModsList, ackDispel, ackMelee, ackShoot, duelSwing, COMBAT_EV, mathIre, attackAlloc, ONEH_RULES, step11Weapons, authTest, sideScore, usAfter, abominableAttack, motherlyAttack, bonegrinderAttack, giantAttack, zzzzap, resolveCombats, shrinkClose, movePursuer, movePursuer0, ptUnitDist, inPoly, flowAng, beginStrategy, impetuousTests, beginMove, rallyTest, cmdLd, isGenChar, roarUse, toadPlace, falconFor, falconUse, rallyingCry, rallyFleeing, randomMoves, featController, proxCtlU, proxController, towerCtlU, towerController, centerCtlU, bldCan, bldTrapped, trophy, stdsCaptured, deadOrFled, secretDone, kralDead, modelsWithin, forceSec, isTheGeneral, genVP, bsbVP, quarterLeft, RES_COLS, RES_TBL, checkEnd, bagCtlU, bagCtl, finish, diffFrac, straddlesLow, terrainDisrupted, vortexMoveHits, vortexMoveHits0, terrainEffects, bastionTest, dangerTest, doJoin, expelExtraChars, doLeave, clashOpts, nomSetup, applyTop, applyTop0, apply1, apply0, fanSlain, PHASE_WHY };
+export { sideOfS, arc90, wide360, gmap, mapAxis, mapRect, scaleScn, d6, d3, roll2d6, r6, roll3Best, rollExpr, tagOpts, askH, YN, WCTX, MODL, modT, modRows, tbBreak, sgn, modWhy, WSA, wsTxt, ACKHL, ackNeed, ackT, ackA, ackOwners, hash8, N10, tbHit, tbShoot, tbWound, tbKV, tbLd, tbList, TB_MISCAST, TB_MISFIRE, TB_ART, TB_SCAT, ackD, own, FACES, tbFaces, tbD6N, tbD6U, tbMods, SITE, RCTX, D6C, siteTable, PAIR_SKIP, rollSite, RDICE, rzD6, LASTDR, ackDiceRes, rzD3, rzD2, rzD3b, rzExpr, RFN, ROLLCHK, RSKIP, siteOf, roll2d6q, rollLd, swiftD6, swiftFlee, useNeg, focusFoe, usePos, GZ, gazeRoll, impLd, gazeD, peekDie, rewardRows, chaosRewards, DV, MXV, mixView, GRB, galrD, CRS, curseD, CULTD, cultD, ctHas, ctDarkMajor, BSV, bsDefView, VETV, vetD, vetRRuse, vetCredit, monTT, cavTT, infTT, frontN, cmdN, PLC, mpSig, planKey, buildPlan, rankSlots, rearCandsP, rearDflt, pickRear, pickSlot, askNeat, JOIN_PASS, bannersOf, nulnGuns, LG, stDark, regPsy, has_, phantasmNear, has1, LUMB, has0, CUR, crZeal, luckOK, luckTry, gainBless, earnSpurs, reliqNear, ripLive, WF_FX, fx, facName, ALIGN_RE, alignOf, ALIGN_FOE, announce, locusFor, daemonicInstability, crewWOf, machCrewMode, R_, bmGeom, s_pfKey, ssOf, turnKey, ptIdx, fupPrev, SFEAT, SFEAT_CORE, cx, CLASSIC, rectGap, scnPost, TERR_MAX, ocDist, objsAt, objOK, bmCtl, dustTouch, dustHit, segPtD, WILD, rrFaces, wildDiscover, wildHeal, edgeSpots, spawnEdge, RO, glassHas, glassMod, pName, peekRollOff, rollOffWhy, rollOffAck, rollOff, clashDuel, clashStep, hieroGone, hieroInit, hieroSync, hieroPhaseEnd, necroHeal, startBattle, AI_DECIDER, APK, aiSide, CUR_EV, IN_SPELL, aiPick, smOf, firstRollAck, blessArmy, reapOpts, preyOpts, warOpts, mistsOpts, pnTasks, pnOpts, pnStep, ambChars, ambIssue, khazidAmbush, preStep, chaosCart, chaosMercs, wildTroll, SC_BM, smallVP, pointPolyDist, ptInPoly, segD, axeClear, axeSetup, dwMerc, FEAT_FAM, ownPts, flankIssue, herdGap, hasWiz, chalonsIssue, STIR_Z, stirInit, stirLeft, stirElig, stirCan, stirCanChar, stirAdvance, stirPick, stirChar, stirAuto, stirEntryPos, placeIn, autoFlank, ALT_RULE, ZONE_CHOICE, FIRST_WIN, swapZones, altKind, timelyInit, altInit, altSplit, altEnd, altStart, altLeft, d_altLeft, altNext, altPlace, altDoZone, altDoFlankOk, altDoFirst, altDoPick, altDoDone, altDoAuto, placeDetOne, detToReserve, detArrive, logRaw, EFF_RES, effectNote, logE, logE0, inForest, u0, bldOcc, bldCap, bldFoot, enterBuilding, leaveBuilding, bagRect, bagTouch, hitsRuin, haulerTow, pathInForest, chargeFootInTerrain, chargeTerr, mcAll, inDifficult, applyWindMod, vxNear, SKWT, wtParent, untrustX, psyLd, rectDist, DRAGON_BOW, VAUL, ARQUEBUS, RGI, NOXBR, BREATHW, FLIGHT, bwItem, BWP, bpGun, unityHarm, BLASTC, minerCartNear, rangedOf0, RG_OVR, CRWC, crewMix, rangedOf1, itemUsed, LASTLD, bestSave, ensorcOn, bnWard, hostBn, SV_MELEE, bugmanM, mortisNear, dragM, murdOk, slowM, mvOf, mvC, bileOn, scribeOn, acqV, mrOf, mrItems0, LADY_SP, staffResolve, mgOf, mgLbl, mgFl, ctrOut, mgCmdIdx, mgLayout, mgDefOrder, mgSync, mgAsk, mgStr, mgParse, mgCands, mgArrange, mgFightIdx, fmCan, fmBest, fmArrange, mgArrive, mgRemap, contactIdx, mgHole, MG_REAR, mgLose, casEnd, zeroSweep, chXof, chW0, chApply, HIT_TBL, TSLAIN, tMM, cFail, thCF, thLd, clamp10, meleeHitNeed, woundNeed, shootBase, HR1, HR6N, HRR, hitRoll, herdIssue, leerIssue, mineIssue, autoMines, WOUND1, sameTTc, ackWound, towerAdj, woundAndSave0, lerpFace, gkFeat, gkAwaken, placeHerdstones, featCtl, monumentOf, herdBM, herdNear, herdCast, herdCast0, PLACE_BLK, placeWhy, nearEnemy8, CHAR_CHARIOT, chMarkGate, runnersMaj, skinkScr, nudgeSkinks, lumberRoll, skirmBottleneck, skirmUnformed, skSpan, skRectAt, footPolys, skInPoly, skObstacles, skBlocked, skPreview, skSafeRemove, skPvPts, skDrop, skOrder, skEdgeRow, skAdd, skLocal, roadMarchOK, _lnKey, _lnVar, _avKey, targetInArc, LOS_FIRST, MR, unitSig, unitModelRects, losRad, segPtDist, losFront, LOS_K, inFoot, losAround, is360, losBlockers, LOS_STAT, losEval, losTerrainSeg, losClear, losClearPt, losModels, mantleSafe, standBackSafe, isLone, loneProtected, wtProtected, lootBag, shootCheck1, cannonRisk, ogreMisfire, misfire, ART, artDie, hellRR, artDieM, artMaster, baseTouchN, charRect, unitRects, rectToUnit, cmdIn, ptCmdDist, slotRect, sideOfC, champFileOf, withP, nearOnPoly, CGC, rearSlotLegacy, bodies, champIdx, baseRectAt, segPolyHit, champContacts, contactModels, shooterMask, frontShooters, frontShootIdx, bldTplHits, flameAimPt, flameExp, FLAME_K, flameAsk, flameHits, hitChampion, blastCount, tplCenter, tplExtras, circleFrac, coverMod, vanguardMoves, mixShoot, harpoonSel, crewWpnSel, crewGrpSel, pigeonBomb, ATTU, resolveShot_, resolveShot1, glitterUse, crystalUse, resolveShot0, flyOverCount, FLY_K, flyAttacks, flyHit, hiddenDie, hideCands, destroy, orcOnly, waaaghOn, isGobbo, immuneToPanic, undisc, isBSB, sameForce, uneasyAlly, susX, notFriendX, bsbNear, kingNear, gleamRR, lion, rollPsy, inGateZ, doWaaagh, bldCtl, isGB, PANIC_WILL, passPanicW, passPanic, musOk, passPanic0, nearestFoe, panicFlee, panicFromLosses, UNION_BOTH, unionHit, unionWound, friendsPanicDestroyed, runAway, ptInZone, winterEscape, fleeSafeCheck, pushAway, skirmSeesHalf, chargePossible, skObstructs, inFrontArc, chargeArcOff, jointCharges, placeCharge, fearLd, despairOf, despair, causesFear, gloamF, darkBld, darkAura, darkImm, terrorTo, isElf, fervour, flamFear, causesFearU, bluntLance, supportCharges, formUpSk, formUpSkLoss, skApplyLoss, SK_SEP, reSpreadSk, natAb, chargeImpacts, doCharge, wpnPros, boundIts, spellKeys0, yyW, windSp, famItem, famPos, cookRng, cookCands, cookSpell, spellTargets0, isMonsterTT, isMonster, covenMates, covenMiscast, nearWay, miscast, miscast1, pickFoe, nearForest, DFROM, DTGT, wizArmOK, wizArmoured, puppetNear, puppetUse, tryDispel, vortexClear, applySpell, retireLoseSelfSpells, removeRip, dispelRipOne, WITHIN_EPS, summonUnit, applySpell0, phantasmPanic, giveDir, pushAwayStep, drainPen, ashPen, warpPen, cloudPen, nullPen, doCast, wyrdTake, doCast0, doppelLast, autoAssail, engageGroups, dualItem, dualHeur, dualTwo, wpnFilter, magicBlocksExtra, isBeh, hatesChars, rfLine, attackProfile0, disWin, restrains, royalG, tgCmd, duelKey, duelEligible, duelPower, duelRefOk, duelTarget, assailDuel, duelOn, duelKeep, mustAcc, mustDuel, setupDuels, endlessBonus, engaged4, handWin, handAlloc, handStrike, side0, handSwing, champGear, slotsOf, stompDuel, stompTw, champFC, champDiff, champView, mountOwn, mountStepOf, charGroups, wsPenOf, dswBack, scyChoice, joinedStrike, throughRanks, mountOnlyPass, ldBreak, ackLd, ACKSRC, a_b_why, ackBreak, ackCast, dispList, castModsList, ackDispel, ackMelee, ackShoot, duelSwing, COMBAT_EV, mathIre, attackAlloc, ONEH_RULES, step11Weapons, authTest, sideScore, usAfter, abominableAttack, motherlyAttack, bonegrinderAttack, giantAttack, zzzzap, resolveCombats, shrinkClose, movePursuer, movePursuer0, ptUnitDist, inPoly, flowAng, beginStrategy, impetuousTests, beginMove, rallyTest, cmdLd, isGenChar, roarUse, toadPlace, falconFor, falconUse, rallyingCry, rallyFleeing, randomMoves, featController, proxCtlU, proxController, towerCtlU, towerController, centerCtlU, bldCan, bldTrapped, trophy, stdsCaptured, deadOrFled, secretDone, kralDead, modelsWithin, forceSec, isTheGeneral, genVP, bsbVP, quarterLeft, RES_COLS, RES_TBL, checkEnd, bagCtlU, bagCtl, finish, diffFrac, straddlesLow, terrainDisrupted, vortexMoveHits, vortexMoveHits0, terrainEffects, bastionTest, dangerTest, doJoin, expelExtraChars, doLeave, clashOpts, nomSetup, applyTop, applyTop0, apply1, apply0, fanSlain, PHASE_WHY };
 export let __setCUR = (s) => { CUR = s; CUR_EV = null; };
 
 export const __ev = (s) => eval(s);

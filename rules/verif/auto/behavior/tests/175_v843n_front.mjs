@@ -24,7 +24,7 @@ T('v843n-front-render', 'render.js: figYaw()', 'El dibujado 3D aplica FRONT_TABL
   ok(/const ya = u\.face \+ figYaw\(ut, RM\)/.test(RSRC), 'la malla no usa figYaw');
   ok(/putF\(fid, x, y, 0\.13, u\.face \+ figYaw\(ut, null\)/.test(RSRC), 'la figura procedural no usa figYaw');
   ok(!/u\.face \+ \(RM\.yaw \|\| 0\)/.test(RSRC), 'queda un yaw que no pasa por la tabla');
-  ok(/function t3rect\(u[^)]*\) \{\s*const \{ w, d \} = dw \|\| dims\(u\); const c = Math\.cos\(u\.face\), s = Math\.sin\(u\.face\);\s*return \[\[1, -1\], \[1, 1\], \[-1, 1\], \[-1, -1\]\]\.map\(\(\[f, l\]\) => \[u\.x \+ c \* f \* \(d \/ 2/.test(RSRC), 'el frente de la peana 3D no está en +x local de u.face');
+  ok(/function t3rect\(u[^)]*\) \{\s*const \{ w, d \} = dw \|\| dims\(u\); const c = Math\.cos\(u\.face\), s = Math\.sin\(u\.face\);\s*return \[\[1, -1\], \[1, 1\], \[-1, 1\], \[-1, -1\]\]\.map\(\(\[f, l\]\) => \{ const x = u\.x \+ c \* f \* \(d \/ 2/.test(RSRC), 'el frente de la peana 3D no está en +x local de u.face');
 });
 // el frente de la figura en el mundo = u.face + yaw + (frente nativo de la malla = −yaw, medido); las reglas usan u.face: los dos coinciden
 const dimsOf = (id) => { const d = REAL[id]; const models = Math.max(1, d.min || 1); return { x: 0, y: 0, face: 0, baseW: d.baseW, baseD: d.baseD, models, files: Math.max(1, Math.min(d.files || 1, models)), type: id }; };
