@@ -11946,6 +11946,7 @@ export function phaseInfo(s, u) {
     if (eng) return { can: false, txt: 'Trabada en combate: no puede mover' };
     if (base) return { can: false, txt: base };
     if (u.moved && !canAct(s, u)) return { can: false, txt: u.charged ? 'Ya ha cargado' : u.marched ? 'Ya ha marchado' : 'Ya ha movido' };
+    { const sp = subPhase(s); if (sp && sp.i === 0 && chargeTargets(s, u).length === 0) return { can: false, txt: 'Sin objetivo de carga: no puede declarar cargas (podrá mover en «Movimientos restantes»)' }; } // v940: en la subfase «Declarar cargas» solo participan las unidades que pueden declarar alguna carga
     return { can: true, txt: 'Puede mover, marchar o cargar' };
   }
   if (s.phase === 'shoot') {
@@ -11983,6 +11984,7 @@ let PHASE_WHY = [
   [/^No lanza hechizos/, 'Solo los Magos (unidades con Nivel de Magia) lanzan hechizos en la fase de Estrategia (Core p.106 «Magia»).'],
   [/^No puede lanzar más hechizos/, 'El Mago ya ha lanzado tantos hechizos como su Nivel de Magia permite o ha sufrido un efecto (Pifia) que se lo impide este turno (Core p.107-109).'],
   [/^Sin hechizos que lanzar/, 'Ningún hechizo conocido tiene un objetivo o condición válidos ahora (Core p.106-108: alcance, línea de visión, hechizos ya lanzados este turno).'],
+  [/^Sin objetivo de carga/, 'En la subfase 1 de la fase de Movimiento (Declarar cargas y reacciones, Core p.118) solo pueden declarar cargas las unidades con al menos un enemigo al que puedan cargar (a la vista y dentro del alcance de carga, sin estar trabadas, sin huir y sin otro impedimento). Pulsa ⓘ junto a «No puedes cargar» en la ficha de la unidad para ver el motivo exacto. Esta unidad podrá mover o marchar en la subfase «Movimientos restantes».'],
   [/^Sin enemigos a tiro|^Sin línea de visión|^Fuera de alcance/, 'Para disparar hace falta un objetivo con línea de visión y a alcance (Core p.136-137 «Check Line of Sight», «Range»). Detalle: '],
 ];
 export function phaseWhy(s, u) {
