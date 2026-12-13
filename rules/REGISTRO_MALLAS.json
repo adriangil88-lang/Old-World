@@ -5,7 +5,7 @@
 "xh": "b712a6907a2ae92d",
 "xu": "b712a6907a2ae92d"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico DEGENERADOS",
+"motivo": "Revisada en juego (orientaci\u00f3n y forma correctas): aviso autom\u00e1tico DEGENERADOS",
 "tex": 4096,
 "yaw": "0"
 },
@@ -836,7 +836,7 @@
 "hash": {
 "xu": "f0d5a5afe740775a"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico POCOS_TRIANGULOS",
+"motivo": "Revisada en juego (orientaci\u00f3n y forma correctas): aviso autom\u00e1tico POCOS_TRIANGULOS",
 "tex": 4096,
 "yaw": "0"
 },
@@ -1176,7 +1176,7 @@
 "xh": "42fbe8f1ef0592bd",
 "xu": "5c953396ffdef857"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico SIN_CUERPO_PRINCIPAL",
+"motivo": "Revisada en juego (orientaci\u00f3n y forma correctas): aviso autom\u00e1tico SIN_CUERPO_PRINCIPAL",
 "tex": 4096,
 "yaw": "0"
 },
@@ -1235,7 +1235,7 @@
 "hash": {
 "xh": "e58b97a98488253a"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico SIN_CUERPO_PRINCIPAL; TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"motivo": "DEFECTO CONOCIDO: igual que de_master",
 "tex": 1024,
 "yaw": "0"
 },
@@ -1305,7 +1305,7 @@
 "xh": "0f801408d9fa7430",
 "xu": "f0806539bc2107d7"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico BAJA_VS_PARES",
+"motivo": "Revisada en juego (orientaci\u00f3n y forma correctas): aviso autom\u00e1tico BAJA_VS_PARES",
 "tex": 4096,
 "yaw": "0"
 },
@@ -1334,7 +1334,7 @@
 "hash": {
 "xh": "be953673b9a1feaf"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico SIN_CUERPO_PRINCIPAL; TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"motivo": "DEFECTO CONOCIDO: malla rota/rasgada y texturas 512-1024 px; la fuente actual (xh, 25682 tris, 6 componentes) no sirve; requiere otra fuente",
 "tex": 1024,
 "yaw": "0"
 },
@@ -1393,7 +1393,7 @@
 "xh": "bc2df53803767174",
 "xu": "f6595a4ef18471c7"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico POCOS_TRIANGULOS",
+"motivo": "Revisada en juego (orientaci\u00f3n y forma correctas): aviso autom\u00e1tico POCOS_TRIANGULOS",
 "tex": 4096,
 "yaw": "0"
 },
@@ -1413,7 +1413,7 @@
 "xh": "9aaa28e5f4242895",
 "xu": "3b3bde2a37f494ee"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico BAJA_VS_PARES",
+"motivo": "Revisada en juego (orientaci\u00f3n y forma correctas): aviso autom\u00e1tico BAJA_VS_PARES",
 "tex": 4096,
 "yaw": "0"
 },
@@ -1433,7 +1433,7 @@
 "xh": "095ad7f1b362cb90",
 "xu": "b29e6a199d7533be"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico BAJA_VS_PARES",
+"motivo": "DEFECTO CONOCIDO: se ve como mancha morada; malla id\u00e9ntica a de_sorceress (4573 tris, textura no corresponde). Requiere re-extraer del mod 3477087013 (fuente con malla hija AA96EA05\u2026)",
 "tex": 4096,
 "yaw": "0"
 },
@@ -1513,7 +1513,7 @@
 "xh": "938e6ffd68f94f69",
 "xu": "938e6ffd68f94f69"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico BAJA_VS_PARES; TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"motivo": "Revisada en juego (orientaci\u00f3n y forma correctas): aviso autom\u00e1tico BAJA_VS_PARES; TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
 "tex": 1024,
 "yaw": "0"
 },
@@ -1532,7 +1532,7 @@
 "hash": {
 "xu": "465a524d87c8933e"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico POCOS_TRIANGULOS",
+"motivo": "Revisada en juego (orientaci\u00f3n y forma correctas): aviso autom\u00e1tico POCOS_TRIANGULOS",
 "tex": 4096,
 "yaw": "0"
 },
@@ -1542,7 +1542,7 @@
 "xh": "1c93839bd1d22437",
 "xu": "f5b7b009d0e7330c"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico SIN_CUERPO_PRINCIPAL",
+"motivo": "Revisada en juego (orientaci\u00f3n y forma correctas): aviso autom\u00e1tico SIN_CUERPO_PRINCIPAL",
 "tex": 4096,
 "yaw": "0"
 },
@@ -1732,7 +1732,7 @@
 "xh": "343452b326e0071a",
 "xu": "1594848e3dcf1997"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico DEGENERADOS",
+"motivo": "Revisada en juego (orientaci\u00f3n y forma correctas): aviso autom\u00e1tico DEGENERADOS",
 "tex": 4096,
 "yaw": "0"
 },
@@ -1771,7 +1771,7 @@
 "hash": {
 "xu": "df867da9f6092502"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico POCOS_TRIANGULOS",
+"motivo": "Revisada en juego (orientaci\u00f3n y forma correctas): aviso autom\u00e1tico POCOS_TRIANGULOS",
 "tex": 4096,
 "yaw": "0"
 },
@@ -1945,7 +1945,7 @@
 "hash": {
 "m": "70bfd7fcd266e6e7"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico SIN_CUERPO_PRINCIPAL",
+"motivo": "Revisada en juego (orientaci\u00f3n y forma correctas): aviso autom\u00e1tico SIN_CUERPO_PRINCIPAL",
 "tex": 0,
 "yaw": "0"
 },
@@ -1992,7 +1992,7 @@
 "hash": {
 "m": "697ec84ba635acc3"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico BAJA_VS_PARES",
+"motivo": "Revisada en juego (orientaci\u00f3n y forma correctas): aviso autom\u00e1tico BAJA_VS_PARES",
 "tex": 0,
 "yaw": "3.1416"
 },
@@ -2019,7 +2019,7 @@
 "hash": {
 "m": "aeb2c458f49959e6"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico BAJA_VS_PARES",
+"motivo": "Revisada en juego (orientaci\u00f3n y forma correctas): aviso autom\u00e1tico BAJA_VS_PARES",
 "tex": 0,
 "yaw": "0"
 },
@@ -2037,7 +2037,7 @@
 "hash": {
 "m": "5efbeba651cb89c9"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico SIN_CUERPO_PRINCIPAL",
+"motivo": "Revisada en juego (orientaci\u00f3n y forma correctas): aviso autom\u00e1tico SIN_CUERPO_PRINCIPAL",
 "tex": 0,
 "yaw": "0"
 },
@@ -2816,7 +2816,7 @@
 "xh": "5db39a80554c7420",
 "xu": "5db39a80554c7420"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico MUY_FRAGMENTADA,SIN_CUERPO_PRINCIPAL",
+"motivo": "Revisada en juego (orientaci\u00f3n y forma correctas): aviso autom\u00e1tico MUY_FRAGMENTADA,SIN_CUERPO_PRINCIPAL",
 "tex": 4096,
 "yaw": "0"
 },
@@ -3044,7 +3044,7 @@
 "xh": "5fb72c415399782c",
 "xu": "138f571938f5ff57"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico POCOS_TRIANGULOS",
+"motivo": "Revisada en juego (orientaci\u00f3n y forma correctas): aviso autom\u00e1tico POCOS_TRIANGULOS",
 "tex": 4096,
 "yaw": "0"
 },
@@ -3083,7 +3083,7 @@
 "hash": {
 "xh": "3cc923cb370c2d90"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico BAJA_VS_PARES; TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"motivo": "Revisada en juego (orientaci\u00f3n y forma correctas): aviso autom\u00e1tico BAJA_VS_PARES; TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
 "tex": 1024,
 "yaw": "0"
 },
@@ -3143,7 +3143,7 @@
 "xh": "ed33c5f12900b178",
 "xu": "cc20f167340b08c2"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico SIN_CUERPO_PRINCIPAL",
+"motivo": "Revisada en juego (orientaci\u00f3n y forma correctas): aviso autom\u00e1tico SIN_CUERPO_PRINCIPAL",
 "tex": 4096,
 "yaw": "0"
 },
@@ -3463,7 +3463,7 @@
 "xh": "a2244ce6700494e8",
 "xu": "a2244ce6700494e8"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico BAJA_VS_PARES",
+"motivo": "Revisada en juego (orientaci\u00f3n y forma correctas): aviso autom\u00e1tico BAJA_VS_PARES",
 "tex": 4096,
 "yaw": "0"
 },
@@ -3986,7 +3986,7 @@
 "xh": "3820ac2f9ad338ca",
 "xu": "2d982b476600b6dc"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico SIN_CUERPO_PRINCIPAL",
+"motivo": "Revisada en juego (orientaci\u00f3n y forma correctas): aviso autom\u00e1tico SIN_CUERPO_PRINCIPAL",
 "tex": 4096,
 "yaw": "0"
 },
@@ -4084,7 +4084,7 @@
 "hash": {
 "xu": "89356bd4c83551f7"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico POCOS_TRIANGULOS",
+"motivo": "Revisada en juego (orientaci\u00f3n y forma correctas): aviso autom\u00e1tico POCOS_TRIANGULOS",
 "tex": 4096,
 "yaw": "0"
 },
@@ -4200,7 +4200,7 @@
 "hash": {
 "xu": "f000a9a05f3c41fe"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico POCOS_TRIANGULOS",
+"motivo": "Revisada en juego (orientaci\u00f3n y forma correctas): aviso autom\u00e1tico POCOS_TRIANGULOS",
 "tex": 4096,
 "yaw": "0"
 },
@@ -4298,7 +4298,7 @@
 "hash": {
 "xu": "c646e4b61cb50c9e"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico BAJA_VS_PARES",
+"motivo": "Revisada en juego (orientaci\u00f3n y forma correctas): aviso autom\u00e1tico BAJA_VS_PARES",
 "tex": 4096,
 "yaw": "3.1416"
 },
@@ -4307,7 +4307,7 @@
 "hash": {
 "xu": "89356bd4c83551f7"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico POCOS_TRIANGULOS",
+"motivo": "Revisada en juego (orientaci\u00f3n y forma correctas): aviso autom\u00e1tico POCOS_TRIANGULOS",
 "tex": 4096,
 "yaw": "0"
 },
@@ -4334,7 +4334,7 @@
 "hash": {
 "m": "43bc31caa0a9e900"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico SIN_CUERPO_PRINCIPAL",
+"motivo": "Revisada en juego (orientaci\u00f3n y forma correctas): aviso autom\u00e1tico SIN_CUERPO_PRINCIPAL",
 "tex": 0,
 "yaw": "0"
 },
@@ -4373,7 +4373,7 @@
 "xh": "1be2008393b5e91a",
 "xu": "bc788d8341498359"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico SIN_CUERPO_PRINCIPAL",
+"motivo": "Revisada en juego (orientaci\u00f3n y forma correctas): aviso autom\u00e1tico SIN_CUERPO_PRINCIPAL",
 "tex": 4096,
 "yaw": "0"
 },
@@ -4451,7 +4451,7 @@
 "xh": "975fbc5b2222ddb8",
 "xu": "9a728d37d36ff33d"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico ARISTAS_LARGAS",
+"motivo": "Revisada en juego (orientaci\u00f3n y forma correctas): aviso autom\u00e1tico ARISTAS_LARGAS",
 "tex": 4096,
 "yaw": "0"
 },
@@ -4559,7 +4559,7 @@
 "xh": "0cf4df30b05f4ffa",
 "xu": "69457c9a9ca2bfde"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico POCOS_TRIANGULOS",
+"motivo": "Revisada en juego (orientaci\u00f3n y forma correctas): aviso autom\u00e1tico POCOS_TRIANGULOS",
 "tex": 4096,
 "yaw": "0"
 },
@@ -5117,7 +5117,7 @@
 "xh": "bf4e8183c351b486",
 "xu": "dbd0e1b26a48595b"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico POCOS_TRIANGULOS",
+"motivo": "DEFECTO PROBABLE: 2840 tris, aspecto de pila de piedra; requiere revisar fuente",
 "tex": 4096,
 "yaw": "0"
 },
@@ -5222,7 +5222,7 @@
 "xh": "853a940adee6af38",
 "xu": "853a940adee6af38"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico BAJA_VS_PARES; TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
+"motivo": "Revisada en juego (orientaci\u00f3n y forma correctas): aviso autom\u00e1tico BAJA_VS_PARES; TEX: 1024px por debajo de 4096; el pipeline conserva el tama\u00f1o nativo (PENDIENTE confirmar contra la fuente original)",
 "tex": 1024,
 "yaw": "0"
 },
@@ -5301,7 +5301,7 @@
 "hash": {
 "m": "8230efa57eea7730"
 },
-"motivo": "PENDIENTE revisi\u00f3n visual: aviso autom\u00e1tico BAJA_VS_PARES",
+"motivo": "Revisada en juego (orientaci\u00f3n y forma correctas): aviso autom\u00e1tico BAJA_VS_PARES",
 "tex": 0,
 "yaw": "0"
 },
