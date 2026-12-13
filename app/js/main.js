@@ -3264,7 +3264,16 @@ async function init() {
   } catch { /* se usan los pesos por defecto */ }
   const loc = store.get('tow_ai', null);
   if (loc && Array.isArray(loc.weights) && loc.weights.length <= AI.base.length && loc.weights.length >= AI.base.length - 2) { AI.weights = loc.weights.concat(AI.base.slice(loc.weights.length)); AI.games = loc.games || 0; } // v830: pesos guardados con menos rasgos: se completan con los base
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { // v939: la app instalada busca versión nueva al volver a primer plano y cada 30 min, y avisa con un botón (sin recargar a mitad de partida)
+    const hadCtl = !!navigator.serviceWorker.controller; let shown = false;
+    const aviso = () => { if (shown || !hadCtl) return; shown = true; const d = document.createElement('div'); d.id = 'updBar'; d.style.cssText = 'position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99999;background:#1b2015;border:1px solid #cfa94a;color:#ece6d3;border-radius:14px;padding:10px 14px;display:flex;gap:10px;align-items:center;font:600 15px system-ui,sans-serif;box-shadow:0 8px 26px rgba(0,0,0,.55)'; d.innerHTML = '<span>Hay una versión nueva</span><button style="background:#cfa94a;color:#1b1608;border:0;border-radius:10px;padding:8px 14px;font:700 15px system-ui,sans-serif">Actualizar</button><button aria-label="Más tarde" style="background:none;border:0;color:#9ea58b;font-size:18px;padding:4px 8px">✕</button>'; const [b1, b2] = d.querySelectorAll('button'); b1.onclick = () => location.reload(); b2.onclick = () => d.remove(); document.body.appendChild(d); };
+    navigator.serviceWorker.addEventListener('controllerchange', aviso);
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
+      const buscar = () => { try { reg.update().catch(() => {}); } catch (_) { /* */ } };
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') buscar(); });
+      window.addEventListener('pageshow', buscar); setInterval(buscar, 30 * 60 * 1000);
+    }).catch(() => {});
+  }
   titleProg(0.75, 'Levantando el campo de batalla…');
   // partida demo vacía detrás del menú
   makeDemo();
