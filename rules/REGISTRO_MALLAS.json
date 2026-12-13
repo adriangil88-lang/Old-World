@@ -364,7 +364,7 @@
   "hash": {
    "m": "6501719b28971b22"
   },
-  "motivo": "PENDIENTE revisión visual: aviso automático MUY_FRAGMENTADA,SIN_CUERPO_PRINCIPAL",
+  "motivo": "Revisada con hoja de 4 ángulos (v936): frente +z (la ballesta apunta a +z), yaw 0. Limitación de fuente: malla sin textura en el mod (gris plano)",
   "tex": 0,
   "yaw": "0"
  },
@@ -441,9 +441,9 @@
    "xh": "eaf08155ebf9f5ff",
    "xu": "eaf08155ebf9f5ff"
   },
-  "motivo": "",
+  "motivo": "Revisada en juego (v936): yaw 0 (antes -π/2 dejaba el unicornio de perfil); frente a cámara",
   "tex": 4096,
-  "yaw": "-1.5708"
+  "yaw": "0"
  },
  "br_green_knight": {
   "avisos": "",
@@ -1246,7 +1246,7 @@
    "xh": "5b80db670d99fb84",
    "xu": "5b80db670d99fb84"
   },
-  "motivo": "PENDIENTE revisión visual: aviso automático SIN_CUERPO_PRINCIPAL",
+  "motivo": "Revisada con hoja de 4 ángulos (v936): carro con púas delante (+z), yaw 0",
   "tex": 4096,
   "yaw": "0"
  },
@@ -3335,7 +3335,7 @@
    "xh": "fd219e2893dfcd1f",
    "xu": "fd219e2893dfcd1f"
   },
-  "motivo": "",
+  "motivo": "Revisada con hoja de 4 ángulos (v936): frente +z, yaw 0",
   "tex": 4096,
   "yaw": "0"
  },
@@ -3750,7 +3750,7 @@
    "xh": "ddc74d86ea67d7c7",
    "xu": "90de5b0b0448d11d"
   },
-  "motivo": "",
+  "motivo": "Revisada con hoja de 4 ángulos (v936): frente +z, yaw 0",
   "tex": 4096,
   "yaw": "0"
  },
@@ -3988,7 +3988,7 @@
    "xh": "5b90d8f2c6519b33",
    "xu": "5b90d8f2c6519b33"
   },
-  "motivo": "",
+  "motivo": "Revisada con hoja de 4 ángulos (v936): frente +z, yaw 0",
   "tex": 4096,
   "yaw": "0"
  },
@@ -4018,7 +4018,7 @@
    "xh": "545886244cf79cfc",
    "xu": "545886244cf79cfc"
   },
-  "motivo": "PENDIENTE revisión visual: aviso automático POCOS_TRIANGULOS",
+  "motivo": "Revisada (v936): figura procedural sin malla en el mod (araña de bloques con jinete); frente +z; limitación de fuente",
   "tex": 4096,
   "yaw": "0"
  },
@@ -4125,9 +4125,9 @@
   "hash": {
    "xu": "18680774b810e9db"
   },
-  "motivo": "",
+  "motivo": "Revisada en juego (v936): yaw π, el sacerdote mira a -z según hoja de perfil",
   "tex": 4096,
-  "yaw": "0"
+  "yaw": "3.1416"
  },
  "tk_catapult": {
   "avisos": "",
@@ -4232,9 +4232,9 @@
    "xh": "c818aee53a8ffd39",
    "xu": "c818aee53a8ffd39"
   },
-  "motivo": "",
+  "motivo": "Revisada en juego (v936): comparte malla con tk_king_dragon, yaw π",
   "tex": 4096,
-  "yaw": "0"
+  "yaw": "3.1416"
  },
  "tk_king": {
   "avisos": "",
@@ -4262,9 +4262,9 @@
    "xh": "c818aee53a8ffd39",
    "xu": "c818aee53a8ffd39"
   },
-  "motivo": "",
+  "motivo": "Revisada en juego (v936): yaw π, cabeza a -z según hoja de perfil; verificado en despliegue",
   "tex": 4096,
-  "yaw": "0"
+  "yaw": "3.1416"
  },
  "tk_mpriest": {
   "avisos": "",
@@ -4291,7 +4291,7 @@
    "xh": "b5096166cd1bf644",
    "xu": "b5096166cd1bf644"
   },
-  "motivo": "",
+  "motivo": "Revisada en juego (v936): cabeza a +z según hoja de perfil, yaw 0 correcto",
   "tex": 4096,
   "yaw": "0"
  },
@@ -4710,7 +4710,7 @@
   "hash": {
    "xh": "e2e88d6cb81195f5"
   },
-  "motivo": "PENDIENTE revisión visual: aviso automático ARISTAS_LARGAS",
+  "motivo": "Revisada con hoja de 4 ángulos (v936): malla fantasmal íntegra, frente +z; aristas largas propias del efecto",
   "tex": 4096,
   "yaw": "0"
  },
@@ -5401,7 +5401,7 @@
   "hash": {
    "m": "b7ab7c3e475e14c0"
   },
-  "motivo": "PENDIENTE revisión visual: aviso automático BAJA_VS_PARES",
+  "motivo": "Revisada en juego (v936): ogros con textura HD, frente a cámara, yaw 0",
   "tex": 0,
   "yaw": "3.1416"
  },
