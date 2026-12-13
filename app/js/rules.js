@@ -11946,7 +11946,8 @@ export function phaseInfo(s, u) {
     if (eng) return { can: false, txt: 'Trabada en combate: no puede mover' };
     if (base) return { can: false, txt: base };
     if (u.moved && !canAct(s, u)) return { can: false, txt: u.charged ? 'Ya ha cargado' : u.marched ? 'Ya ha marchado' : 'Ya ha movido' };
-    { const sp = subPhase(s); if (sp && sp.i === 0 && chargeTargets(s, u).length === 0) return { can: false, txt: 'Sin objetivo de carga: no puede declarar cargas (podrá mover en «Movimientos restantes»)' }; } // v940: en la subfase «Declarar cargas» solo participan las unidades que pueden declarar alguna carga
+    { const sp = subPhase(s); if (sp && sp.i <= 1 && chargeTargets(s, u).length === 0) return { can: false, txt: 'Sin objetivo de carga: no puede declarar cargas (podrá mover en «Movimientos restantes»)' }; } // v940: en la subfase «Declarar cargas» solo participan las unidades que pueden declarar alguna carga
+    { const sp = subPhase(s); if (sp && sp.i <= 1) return { can: true, txt: 'Puede declarar una carga' }; if (sp) return { can: true, txt: 'Puede mover o marchar (las cargas ya se cerraron)' }; }
     return { can: true, txt: 'Puede mover, marchar o cargar' };
   }
   if (s.phase === 'shoot') {
