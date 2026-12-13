@@ -25,7 +25,7 @@ T('v914-alzar-no-puede-cargar', SRC, '«This unit cannot declare a charge during
 });
 // «not within 1" of any enemy models»: «within 1"» incluye exactamente 1" (a X" o menos) → a 1,00" del enemigo NO es legal; a más de 1" sí.
 T('v914-alzar-exactamente-1-pulgada-no-es-legal', SRC, 'Manual: a 1" o menos del enemigo la colocación se rechaza («within 1"» = 1" o menos); a más de 1" se acepta', () => {
-  const { s, n, e } = mk({ x: 36, y: 22 }); put(n, 36, 31); cur(s); s.manualReloc = [true, false]; dice(6, 6, 2, 3); diceAll(6); cast(s, n); const z = risen(s)[0]; ok(!!z, 'sin unidad'); if (!z) return;
+  const { s, n, e } = mk({ x: 36, y: 22 }); put(n, 36, 31); cur(s); s.manualReloc = [true, false]; dice(6, 6, 2, 3); diceAll(6); cast(s, n); const z = risen(s)[0]; ok(!!z, 'sin unidad'); if (!z) throw new Error('sin unidad');
   const dist = (y) => GEOM.unitDist({ ...z, x: 36, y, face: z.face }, e);
   let lo = 22, hi = 36; for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (dist(m) > 1) hi = m; else lo = m; } // hi: primera y con distancia > 1; lo: última con distancia ≤ 1 (justo 1,00")
   ok(Math.abs(dist(lo) - 1) < 1e-6, 'montaje: distancia exacta 1,00": ' + dist(lo));
@@ -34,7 +34,7 @@ T('v914-alzar-exactamente-1-pulgada-no-es-legal', SRC, 'Manual: a 1" o menos del
 });
 T('v914-alzar-auto-a-justo-1-pulgada-se-descarta', SRC, 'Colocación automática: el primer hueco candidato a justo 1,00" del enemigo se descarta y la unidad queda a más de 1"', () => {
   const run = (enemyY) => { const { s, n, e } = mk({ x: 36, y: enemyY }); dice(6, 6, 2, 3); diceAll(6); cast(s, n); return { s, n, e, z: risen(s)[0] }; };
-  const a = run(5); ok(!!a.z, 'sin unidad (control)'); if (!a.z) return; const P = { x: a.z.x, y: a.z.y, face: a.z.face };
+  const a = run(5); ok(!!a.z, 'sin unidad (control)'); if (!a.z) throw new Error('sin unidad (control)'); const P = { x: a.z.x, y: a.z.y, face: a.z.face };
   // coloca al enemigo (peana por el eje y) a distancia exacta 1" de la unidad en P
   const probe = mk({ x: 36, y: 5 }); const zz = { ...a.z, ...P }; const ee = probe.e; let lo = P.y - 20, hi = P.y; // enemigo por debajo de P en y
   const dd = (ey) => GEOM.unitDist(zz, { ...ee, x: P.x, y: ey }); for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (dd(m) > 1) lo = m; else hi = m; }

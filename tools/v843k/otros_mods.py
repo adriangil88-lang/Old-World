@@ -47,6 +47,9 @@ T = {
  'he_ishaya': ('he', '3843250251', r'^Ishaya Vess', 0, 4500),
  'br_elisse': ('bret', '3843248970', r'^Lady .lisse Duchaard\s*$', 0, 4500),
  'bm_harpies': ('bm', '2944179483', r'^Harp$', 0, 3000),
+  'bm_razorgors': ('bm', '3141810581', r'^Razorgor Herds', 0, 4500),
+ 'br_baron': ('bret', '3477087013', r'^Baron on Bretonnian Warhorse$', 0, 4500),
+ 'woc_chariot': ('woc', '3352713596', r'^Chaos Chariot$', 0, 4500),
 }
 def urls(o, out):
     if isinstance(o, dict):
