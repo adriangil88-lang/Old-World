@@ -57,8 +57,10 @@ export function rnd(s) {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 }
 // v843j: los tres dados primitivos NO avisan (el aviso lo da cada sitio de tirada: rzD6/rzD3/rzD2/rzExpr/rzD3b con su identificador, las ventanas ackD/ackT/ackLd/rollLd o las de acciones concretas); una prueba estática (rules/verif/auto/behavior/tests/171_v843j_inventario.mjs) exige que no quede ninguna llamada directa fuera de estos ayudantes.
-const d6 = (s) => 1 + Math.floor(rnd(s) * 6);
-const d3 = (s) => 1 + Math.floor(rnd(s) * 3);
+// v943: registro de los dados tirados en la acción en curso (solo en partida con avisos, askMode): la interfaz los enseña rodando sobre el campo de batalla
+let RLOG = []; export const rollLog = () => RLOG;
+const d6 = (s) => { const v = 1 + Math.floor(rnd(s) * 6); if (s.askMode) RLOG.push(v); return v; };
+const d3 = (s) => { const v = 1 + Math.floor(rnd(s) * 3); if (s.askMode) RLOG.push(v); return v; };
 const roll2d6 = (s) => [d6(s), d6(s)];
 // tiradas sin ventana propia (ya avisadas, o internas de los ayudantes)
 const r6 = (s) => d6(s), r3 = (s) => d3(s), r2 = (s) => roll2d6(s);
@@ -9244,7 +9246,7 @@ function resolveCombats(s, ev, only = null) {
           if (hitE) { const g2 = engagedWith(s, hitE).some((x) => x.id !== w.id) ? pend.find((gx) => gx.some((x) => x.id === hitE.id) && cmbLive(gx)) : null; // Core p.157 «Pursuit into a New Combat»: si el enemigo estaba trabado al empezar la fase y ese combate aún no se ha resuelto, el perseguidor luchará otra vez cuando se resuelva (y cuenta como que ha cargado), no persigue de nuevo y se contiene y reforma sin chequeo
             if (g2) { if (!g2.includes(w)) g2.push(w); const dd = Math.hypot(w.x - pq.x, w.y - pq.y); w.chargeOK = true; w.chargeDist = dd; w.chargeSide = sideOfS(hitE, w); w.chargeTarget = hitE.id; w.pursuitCatch = hitE.id; w.impactPend = { t: hitE.id, dist: dd }; w.rrFree = true; logE(ev, `${w.name} persigue hasta un combate aún no resuelto (${hitE.name}): volverá a luchar cuando se resuelva, contando como que ha cargado; no persigue de nuevo y se contiene y reforma sin chequeo (Core p.157)`, { k: 'hold', id: w.id, owner: w.owner }); } (s.pursuitCharges = s.pursuitCharges || []).push({ id: w.id, target: hitE.id, d: Math.hypot(w.x - pq.x, w.y - pq.y) }); logE(ev, `${w.name} persigue hasta chocar con ${hitE.name}: cuenta como carga`, { k: 'charge', id: w.id, target: hitE.id, owner: w.owner, ok: true, from: { x: w.x, y: w.y, face: w.face }, to: { x: w.x, y: w.y, face: w.face } }); }
         }
-        if (!w.lockFace) w.face = normAng(ang); w.lockFace = false;
+        if (!w.lockFace) { const nf = normAng(ang); if (!checkPlacement(s, w, { x: w.x, y: w.y, face: nf }, { enemyGap: 0 })) w.face = nf; } w.lockFace = false; // v943: no se gira hacia la presa si el giro solaparía otra unidad
         if (w.models > 0 && !w.fleeing && vxNear(s, w, 'shaden', 3)) { // 'Neath la Sombra del Bosque: también al acabar una persecución a 3" de la plantilla
           if (!passPanic(s, w)) panicFlee(s, w, nearestFoe(s, w), ev, "'Neath la Sombra del Bosque");
           else logE(ev, `${w.name} supera el pánico de 'Neath la Sombra del Bosque`, { k: 'hold', id: w.id, owner: w.owner });
@@ -9271,7 +9273,7 @@ function shrinkClose(s, pairs) {
     const nmf = () => { (a.nmf = a.nmf || []).push(b.id); (b.nmf = b.nmf || []).push(a.id); }; // v889 C4-049 (Core p.158 «No More Foes»): sin contacto posible, la unidad sigue siendo parte del combate hasta el final del turno (resultado y Prueba de Rotura de este turno)
     if (others(mv)) { if (others(ot)) { nmf(); continue; } [mv, ot] = [ot, mv]; }
     if (mv.garrison || D(mv).cat === 'mach' && D(ot).cat !== 'mach' && !others(ot)) { if (mv.garrison) { nmf(); continue; } }
-    for (let k = 0; k < 6 && d >= 0.12; k++) { const dx = ot.x - mv.x, dy = ot.y - mv.y, L = Math.hypot(dx, dy) || 1; const st = Math.max(0.02, d - 0.03); mv.x += dx / L * st; mv.y += dy / L * st; d = unitDist(mv, ot); }
+    for (let k = 0; k < 6 && d >= 0.12; k++) { const dx = ot.x - mv.x, dy = ot.y - mv.y, L = Math.hypot(dx, dy) || 1; const st = Math.max(0.02, d - 0.03); const nx = mv.x + dx / L * st, ny = mv.y + dy / L * st; if (checkPlacement(s, mv, { x: nx, y: ny, face: mv.face }, { ignore: [ot.id], enemyGap: 0 })) break; /* v943: nunca se solapa con otra unidad al recuperar el contacto */ mv.x = nx; mv.y = ny; d = unitDist(mv, ot); }
     if (d >= 0.12) nmf();
   }
 }
@@ -9287,7 +9289,7 @@ function movePursuer(s, p, ang, dist) {
 function movePursuer0(s, p, ang, dist) {
   let moved = 0;
   while (moved + 0.25 <= dist) {
-    const q = { x: p.x + Math.cos(ang) * 0.25, y: p.y + Math.sin(ang) * 0.25, face: p.face };
+    const q = { x: p.x + Math.cos(ang) * 0.25, y: p.y + Math.sin(ang) * 0.25, face: p.lockFace ? p.face : normAng(ang) }; // v943: la peana se comprueba con el frente con el que terminará (se encara hacia la presa); antes se comprobaba con el frente antiguo y al girar podía solaparse con otra unidad
     if (s.winter && p.owner === 1 && p.models > 0 && !p.escaped && corners({ ...p, ...q }).some((c) => c.x >= TABLE_W - 0.05)) { const ev0 = []; if (winterEscape(s, p, ev0)) { s.log.push(...ev0.map((x) => x.msg)); return null; } }
     if (!inTable({ ...p, ...q }, TABLE_W, TABLE_H) && !s.block) { // Core p.156: persecución fuera de la mesa: sale del juego sin ser destruida y vuelve en Movimientos obligatorios como refuerzo
       s.offPursuit = s.offPursuit || []; p.offAt = { x: p.x, y: p.y, face: p.face }; s.units = s.units.filter((o) => o !== p); s.offPursuit.push(p); p.lockFace = false;
@@ -10707,7 +10709,7 @@ export function apply(s, a) {
   return applyTop(s, a);
 }
 function applyTop(s, a) {
-  const wSv = WCTX, lwSv = LASTWIN; WCTX = null; LASTWIN = null; MODL = null; LASTMODS = null; // v843i: contexto atacante→objetivo de los avisos de esta acción
+  RLOG = []; const wSv = WCTX, lwSv = LASTWIN; WCTX = null; LASTWIN = null; MODL = null; LASTMODS = null; // v843i: contexto atacante→objetivo de los avisos de esta acción
   try { return applyTop0(s, a); } finally { WCTX = wSv; LASTWIN = lwSv; if (s.ackN) delete s.ackN; }
 }
 function applyTop0(s, a) {

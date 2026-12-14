@@ -3,7 +3,7 @@ import { modelPts, skChampPos, inZone, skShape, skMoveCheck, skReach, skLinks, s
 import { XMODELS, HDMESH, SPELLCARDS } from './hdmap.js';
 import { savedListNotes, TROOP, mixMinOf, champBudgetSpec, champEligible, champIssues, champItemsOf, SCN_REQ, scnIssues, scnFit, setItemCut, itemFacOk, bmFit, optList, normArmy, handN, FIG_PROC, FIG_GENERIC, FIG_BORROW, FIG_ALIAS, catsOf, compOf, MARKS, marksFor, cmdAllowed, WIZ_LORES, LORE_NAME, UNITS, SPELLS, LORES, yyOptions, FACTIONS, ARMIES, PRESETS, EXAMPLES, unitCost, armyIssues, LISTS, listAllows, mercsFor, RULES, ITEMS, ARROWS, hasBow, arrowCost, itemBudget, bannerBudget, itemsCost, spiteBudget } from './data.js';
 import { RULE_SRC } from './rulesrc.js';
-import { subPhase, shootReport, unitTag, assignVariantNames, has, moveLimits, phaseWhy, unitScore, chargePreview, chargeOdds, chargeWhy } from './rules.js';
+import { rollLog, subPhase, shootReport, unitTag, assignVariantNames, has, moveLimits, phaseWhy, unitScore, chargePreview, chargeOdds, chargeWhy } from './rules.js';
 import { unitChip, unitChipURL, labelName } from './render.js';
 const toggleTab4k = () => { // v917: texturas de 4096 px en la tableta por niveles: no → 8 → 16 → todas; usa mucha memoria de vídeo (64 MB por textura)
   const cur = gfxTab4k(); const nxt = cur === 0 ? 8 : cur === 8 ? 16 : cur === 16 ? 999 : 0;
@@ -257,13 +257,46 @@ function rollDice3(root) {
 (function wirePopMin() {
   const POPS = ['reactPop', 'noticePop', 'spellPop'];
   const pill = () => { let b = document.getElementById('popPill'); if (!b) { b = document.createElement('button'); b.id = 'popPill'; b.type = 'button'; b.hidden = true; b.textContent = '▲ Mostrar ventana'; b.addEventListener('click', () => { for (const id of POPS) document.getElementById(id)?.classList.remove('pmini'); b.hidden = true; }); document.body.appendChild(b); } return b; };
+  // v943: ventanas movibles y redimensionables; la letra escala con el ancho (zoom). La posición y el tamaño se recuerdan por tipo de ventana.
+  const GEO = (() => { try { return JSON.parse(localStorage.getItem('tow_popgeo') || '{}') || {}; } catch { return {}; } })();
+  const saveGeo = () => { try { localStorage.setItem('tow_popgeo', JSON.stringify(GEO)); } catch { /* sin almacenamiento */ } };
+  const gkey = (id, card) => id + ':' + (card.classList.contains('tbcard') ? 'tb' : card.classList.contains('ncard') ? 'n' : 'c');
+  const applyGeo = (el, card, id) => {
+    const g = GEO[gkey(id, card)]; if (!g) return; const z = g.z || 1;
+    card.style.zoom = z === 1 ? '' : String(z);
+    if (g.w) { card.style.width = g.w + 'px'; card.style.maxWidth = 'none'; }
+    if (g.h && card.querySelector('.tbscroll')) { card.style.height = g.h + 'px'; card.style.maxHeight = 'none'; }
+    card.style.position = 'relative'; card.style.left = (g.dx || 0) / z + 'px'; card.style.top = (g.dy || 0) / z + 'px';
+    el.classList.toggle('pmoved', !!(g.dx || g.dy));
+  };
+  const wireGeom = (el, card, id) => {
+    const key = gkey(id, card), cur = () => (GEO[key] ||= { z: 1, dx: 0, dy: 0 });
+    const dr = document.createElement('div'); dr.className = 'pdrag'; dr.title = 'Arrastra para mover la ventana (doble toque: colocarla como al principio)'; dr.textContent = '⋮⋮⋮';
+    const rz = document.createElement('div'); rz.className = 'presz'; rz.title = 'Arrastra para cambiar el tamaño: la letra se adapta'; rz.textContent = '◢';
+    card.append(dr, rz);
+    const drag = (h, onMove) => h.addEventListener('pointerdown', (e) => {
+      e.preventDefault(); e.stopPropagation(); try { h.setPointerCapture(e.pointerId); } catch { /* */ }
+      const mv = onMove(e), mm = (ev) => mv(ev), up = () => { h.removeEventListener('pointermove', mm); h.removeEventListener('pointerup', up); h.removeEventListener('pointercancel', up); saveGeo(); };
+      h.addEventListener('pointermove', mm); h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up);
+    });
+    drag(dr, (e) => { const g = cur(), x0 = e.clientX, y0 = e.clientY, dx0 = g.dx || 0, dy0 = g.dy || 0; return (ev) => { g.dx = Math.max(-innerWidth * 0.9, Math.min(innerWidth * 0.9, dx0 + ev.clientX - x0)); g.dy = Math.max(-innerHeight * 0.9, Math.min(innerHeight * 0.9, dy0 + ev.clientY - y0)); applyGeo(el, card, id); }; });
+    drag(rz, (e) => {
+      const g = cur(), z0 = g.z || 1, r = card.getBoundingClientRect(), W0 = g.w ? g.w * z0 : r.width, H0 = g.h ? g.h * z0 : r.height, x0 = e.clientX, y0 = e.clientY, dx0 = g.dx || 0, dy0 = g.dy || 0;
+      return (ev) => {
+        const Ws = Math.max(240, W0 + ev.clientX - x0), Hs = Math.max(150, H0 + ev.clientY - y0), z = Math.max(0.6, Math.min(2.6, z0 * Ws / W0));
+        g.z = z; g.w = Ws / z; g.h = Hs / z; g.dx = dx0 + (Ws - W0) / 2; g.dy = dy0 + (Hs - H0) / 2; applyGeo(el, card, id);
+      };
+    });
+    dr.addEventListener('dblclick', () => { delete GEO[key]; saveGeo(); for (const k of ['zoom', 'width', 'maxWidth', 'height', 'maxHeight', 'position', 'left', 'top']) card.style[k] = ''; el.classList.remove('pmoved'); });
+    applyGeo(el, card, id);
+  };
   const sync = () => {
     let anyMin = false;
     for (const id of POPS) {
       const el = document.getElementById(id); if (!el) continue;
       if (el.hidden) { el.classList.remove('pmini'); continue; }
       const card = el.querySelector('.card');
-      if (card && !card.querySelector('.pmin')) { card.classList.add('hasmin'); const b = document.createElement('button'); b.type = 'button'; b.className = 'pmin'; b.title = 'Minimizar la ventana para ver el campo de batalla'; b.setAttribute('aria-label', 'Minimizar'); b.textContent = '▁'; b.addEventListener('click', (e) => { e.stopPropagation(); el.classList.add('pmini'); pill().hidden = false; }); b.addEventListener('pointerdown', (e) => e.stopPropagation()); card.appendChild(b); }
+      if (card && !card.querySelector('.pmin')) { card.classList.add('hasmin'); const b = document.createElement('button'); b.type = 'button'; b.className = 'pmin'; b.title = 'Minimizar la ventana para ver el campo de batalla'; b.setAttribute('aria-label', 'Minimizar'); b.textContent = '▁'; b.addEventListener('click', (e) => { e.stopPropagation(); el.classList.add('pmini'); pill().hidden = false; }); b.addEventListener('pointerdown', (e) => e.stopPropagation()); card.appendChild(b); wireGeom(el, card, id); }
       if (el.classList.contains('pmini')) anyMin = true;
     }
     if (!anyMin) { const b = document.getElementById('popPill'); if (b && !b.hidden) b.hidden = true; }
@@ -348,11 +381,11 @@ function pickSkPv(need) {
 }
 // v934: el resultado de los dados (cuadro «#dice») debe aceptarse con OK antes de que salga la ventana siguiente
 function waitDiceOk() {
-  const box = $('dice'); if (!box || box.hidden || !box.querySelector('#diceOk')) return Promise.resolve();
-  return new Promise((res) => { const iv = setInterval(() => { if (box.hidden || !box.querySelector('#diceOk')) { clearInterval(iv); res(); } }, 120); });
+  const box = $('dice'); if (!box || box.hidden) return Promise.resolve(); // v943: también mientras los dados ruedan (aún sin OK)
+  return new Promise((res) => { const iv = setInterval(() => { if (box.hidden) { clearInterval(iv); res(); } }, 120); });
 }
 function pickChoice(need) {
-  if (!$('dice')?.hidden && $('dice')?.querySelector('#diceOk')) return waitDiceOk().then(() => pickChoice(need));
+  if ($('dice') && !$('dice').hidden) return waitDiceOk().then(() => pickChoice(need));
   if (need.ack) return pickAck(need);
   if (need.skPv) return pickSkPv(need);
   if (need.num) return pickNum(need);
@@ -451,7 +484,20 @@ function renderUndo() {
   b.classList.toggle('off', !!why); b.setAttribute('aria-disabled', why ? 'true' : 'false');
   b.title = why ? `Deshacer — ${why}` : `Deshacer la última acción (${G.undo[G.undo.length - 1].label}); quedan ${n} paso${n === 1 ? '' : 's'}`;
 }
+// v943: seguimiento de los dados de la acción en curso (se repite la acción tras cada ventana): rs.n = dados ya enseñados, rs.title = ventana contestada más reciente (describe la tirada siguiente)
+const rsFor = (a) => { const k = a.t + ':' + (a.id ?? a.caster ?? '') + ':' + (a.target ?? '') + ':' + G.s.turn + ':' + G.s.phase; return G._rs && G._rs.key === k ? G._rs : (G._rs = { key: k, n: 0, title: null }); };
+function showRollBox(title, vals, note, auto) {
+  const box = $('dice'); if (!box || !G || G.demo || G.pbReplay || !vals.length || vals.length > 12) return;
+  clearTimeout(diceTm); clearInterval(diceIv); box.hidden = false; let n = 0;
+  const sum = vals.reduce((x, y) => x + y, 0), mx = Math.max(...vals);
+  const draw = (settled) => {
+    box.innerHTML = `<div class="dt"><b>${esc(title)}</b></div><div class="dr">${vals.map((v) => `<span class="die ${settled ? 'hit' : 'roll'}">${settled ? v : 1 + Math.floor(Math.random() * 6)}</span>`).join('')}</div>${settled ? `${vals.length === 2 ? `<div class="dsum"><span>Suma <b>${sum}</b></span><span>Mayor <b>${mx}</b></span></div>` : ''}${note ? `<div class="dt">${esc(note)}</div>` : ''}<button class="btn primary" id="diceOk" type="button">OK</button>` : ''}`;
+    if (settled) { const ok = $('diceOk'); if (ok) ok.onclick = () => { clearTimeout(diceTm); box.hidden = true; }; }
+  };
+  draw(false); diceIv = setInterval(() => { if (++n > 9) { clearInterval(diceIv); draw(true); } else draw(false); }, 75);
+}
 function dispatch(a, popt) {
+  const rs = rsFor(a); // v943: clave de seguimiento de dados con el estado ANTERIOR a la acción
   const wasHuman = G.mode === 'ai' && a.t === 'endPhase' && G.s.active === 0 && G.s.phase === 'shoot';
   const am = G.replaying ? null : G.mode === 'ai' ? { 0: true } : G.mode === 'hot' || G.mode === 'code' ? { 0: true, 1: true } : null; // v832: el modo por código usa los mismos popups
   if (am && !window.__TOW_NOACK) am.ack = G.mode === 'ai' ? { 0: true } : G.mode === 'hot' ? { 0: true, 1: true } : { [G.myOwner]: true }; // v843i: avisos y tablas ANTES de la acción (popup + OK) para el/los humano(s) de este dispositivo; window.__TOW_NOACK desactiva, window.__TOW_AUTOACK los confirma solos (pruebas)
@@ -463,6 +509,7 @@ function dispatch(a, popt) {
     G.s.askMode = null;
     if (!e.need) throw e;
     G.s = snap;
+    { const rl = rollLog(), fresh = rl.slice(rs.n); rs.n = rl.length; if (fresh.length) showRollBox(rs.title || 'Tirada de dados', fresh, null, G.mode === 'ai' && G.s.active === 1); rs.title = e.need.title; } // v943: los dados tirados desde el aviso anterior ruedan sobre el campo de batalla ANTES de la ventana siguiente
     const vsMe = !!(e.need.ack && e.need.hl && e.need.hl.tgt && (anyById(G.s, e.need.hl.tgt)?.owner === G.myOwner || (G.mode === 'ai' && anyById(G.s, e.need.hl.tgt)?.owner === 0))); // v843s: cuando el humano es el OBJETIVO (disparo, herir, salvaciones, combate) el aviso con la tabla sale como popup antes de las tiradas, también en el turno de la IA
     if (popt && popt.silentAck && e.need.ack && !vsMe) { popt.sink.push({ title: e.need.title, msg: e.need.msg, tbls: e.need.tbls, hl: e.need.hl }); return dispatch({ ...a, ans: { ...(a.ans || {}), [e.need.k]: 'ok' } }, popt); } // v843q: los avisos informativos de la IA no bloquean: se guardan en el paso (panel de tablas) y se contestan solos; no consumen dados
     if (G.mode === 'code' && e.need.p !== G.myOwner) { G.pend = { a: { ...a }, need: e.need }; G.waiting = true; save(); renderAll(); showCodeModal('pend'); return { ok: false, silent: true }; } // v832: decisión del rival en mitad de la acción: se le pasa por código y la acción sigue con su respuesta
@@ -475,6 +522,7 @@ function dispatch(a, popt) {
   if (!r.ok) { toast(r.error, 'bad'); if (r.blocker && UI) { UI.atkHi = { atk: a.id, tgt: r.blocker, role: 'Dispara', tgRole: 'Bloquea' }; dirty = true; } return r; }
   G.actions.push(a);
   undoEnd(a, U0, r);
+  { const rl = rollLog(), fresh = rl.slice(rs.n); G._rs = null; if (fresh.length && !r.events.some((x) => (x.k === 'shoot' && x.hits !== undefined) || (x.k === 'combat' && x.ra !== undefined))) { const ce = [...r.events].reverse().find((x) => x.k === 'charge' || x.k === 'flee' || x.k === 'panic'); showRollBox(rs.title || (ce && ce.msg ? ce.msg.split(/[:(]/)[0] : 'Tirada de dados'), fresh, ce && ce.msg ? ce.msg : null, G.mode === 'ai' && G.s.active === 1); } }
   G._hold = snap; handleEvents(r.events, false); G._hold = null; // v843w: el resumen del combate congela el tablero en el estado anterior hasta «Continuar»
   afterChange();
   save();

@@ -13,10 +13,10 @@ fs.mkdirSync(ENG, { recursive: true });
 for (const f of fs.readdirSync(APP)) if (f.endsWith('.js') && !f.startsWith('_tmp')) {
   let src = fs.readFileSync(path.join(APP, f), 'utf8');
   if (f === 'rules.js') {
-    const d6 = 'const d6 = (s) => 1 + Math.floor(rnd(s) * 6);', d3 = 'const d3 = (s) => 1 + Math.floor(rnd(s) * 3);';
+    const d6 = 'const d6 = (s) => { const v = 1 + Math.floor(rnd(s) * 6); if (s.askMode) RLOG.push(v); return v; };', d3 = 'const d3 = (s) => { const v = 1 + Math.floor(rnd(s) * 3); if (s.askMode) RLOG.push(v); return v; };';
     if (!src.includes(d6) || !src.includes(d3)) throw new Error('engine.mjs: no se encuentran d6/d3 en rules.js');
-    src = src.replace(d6, 'const d6 = (s) => { const q = globalThis.__DQ; const v = q && q.length ? q.shift() : globalThis.__DF ? globalThis.__DF(6) : 1 + Math.floor(rnd(s) * 6); (globalThis.__DLOG ||= []).push(["d6", v]); return v; };')
-      .replace(d3, 'const d3 = (s) => { const q = globalThis.__DQ; const v = q && q.length ? q.shift() : globalThis.__DF ? Math.min(3, globalThis.__DF(3)) : 1 + Math.floor(rnd(s) * 3); (globalThis.__DLOG ||= []).push(["d3", v]); return v; };');
+    src = src.replace(d6, 'const d6 = (s) => { const q = globalThis.__DQ; const v = q && q.length ? q.shift() : globalThis.__DF ? globalThis.__DF(6) : 1 + Math.floor(rnd(s) * 6); if (s.askMode) RLOG.push(v); (globalThis.__DLOG ||= []).push(["d6", v]); return v; };')
+      .replace(d3, 'const d3 = (s) => { const q = globalThis.__DQ; const v = q && q.length ? q.shift() : globalThis.__DF ? Math.min(3, globalThis.__DF(3)) : 1 + Math.floor(rnd(s) * 3); if (s.askMode) RLOG.push(v); (globalThis.__DLOG ||= []).push(["d3", v]); return v; };');
     // v842 (modo --mutation): inversión de dados (7−d6, 4−d3) y neutralización de una regla en has()
     src = src.replace('(globalThis.__DLOG ||= []).push(["d6", v]); return v; };', 'const w = globalThis.__DINV ? 7 - v : v; (globalThis.__DLOG ||= []).push(["d6", w]); return w; };').replace('(globalThis.__DLOG ||= []).push(["d3", v]); return v; };', 'const w = globalThis.__DINV ? 4 - v : v; (globalThis.__DLOG ||= []).push(["d3", w]); return w; };');
     if (!src.includes('const has = (u, r) => { let v = has_(u, r);')) throw new Error('engine.mjs: no se encuentra has() en rules.js');
