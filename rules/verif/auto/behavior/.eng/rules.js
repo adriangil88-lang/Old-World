@@ -1595,6 +1595,7 @@ export function createGame({ seed = 1, armies, factions = ['empire', 'orcs'], li
     log: [], vp: [0, 0], winner: null, tw: tb.w, th: tb.h, tsize, factions, limit, first: 0, counter: 0, broken: [false, false], result: null,
     stats: { shots: 0, charges: 0, combats: 0, spells: 0 }, lists: Array.isArray(lists) ? lists.map((l) => l || 'grand') : ['grand', 'grand'],
   };
+  if (ackMap) RLOG = []; // v943: dados de la preparación, para enseñarlos rodando
   if (ackMap) { s.askMode = { ack: ackMap }; s.ans = ackAns || {}; } // v843l: las tiradas de preparación (clima, hito, despliegue…) también muestran su ventana ANTES de tirar (main.js repite createGame con la respuesta; sin ackMap nada cambia)
   s.allyInfo = armies.map((a, o) => { const k = a.find((e) => e.ally && e.models)?.ally; return k ? { key: k, kind: allyKindOf(factions[o], s.lists[o], k, scn, o, !!doubles), name: allyName(k) } : null; }); s.allyKind = s.allyInfo.map((x) => x && x.kind); // Contingentes aliados (Core p.280): un único contingente por jugador, con su tipo de alianza
   if (doubles) { s.doubles = true; s.prim = [0, 0]; } // Dobles (Matched Play Guide): cada bando son dos listas, la primaria (fuerza 0) y la secundaria del compañero (fuerza 1, tratada como contingente aliado)

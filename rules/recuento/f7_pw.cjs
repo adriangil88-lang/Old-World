@@ -5,18 +5,19 @@ const OUT = path.resolve(__dirname, '../../shots/v902'), DIST = 'file://' + path
   const res = { errors: [], steps: {} };
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 393, height: 852 }, deviceScaleFactor: 2 });
   p.on('pageerror', (e) => res.errors.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') res.errors.push(m.text()); });
-  await p.addInitScript(() => { window.__TOW_AUTOACK = false; });
+  await p.addInitScript(() => { window.__TOW_AUTOACK = false; setInterval(() => { const d = document.getElementById('diceOk'); if (d) d.click(); }, 350); }); // v943: los dados rodando sobre el campo piden OK
   await p.goto(DIST); await p.waitForTimeout(2500);
   const pop = () => p.evaluate(() => { const e = document.getElementById('reactPop'); return e && !e.hidden && e.innerText ? e.innerText : ''; });
   const shot = (n) => p.screenshot({ path: OUT + '/f_' + n + '.png' });
-  const clickOk = async () => { await p.evaluate(() => { const ok = document.getElementById('ackOk'); if (ok) ok.click(); }); await p.waitForTimeout(500); };
+  const clickOk = async () => { await p.evaluate(() => { const d = document.getElementById('diceOk'); if (d) d.click(); const ok = document.getElementById('ackOk'); if (ok) ok.click(); }); await p.waitForTimeout(900); };
   try {
     // 1) Arma Darkforged: tabla del libro antes de tirar (y resultado tras el OK)
     await p.evaluate(() => { const T = window.__TOW; Object.assign(T.setup, { scn: 'glory', comp: 'melee' }); T.newGame({ mode: 'hot', level: 'easy', side: 'cd', opp: 'empire', limit: 3000, armiesBy: [[{ type: 'cd_castellan', models: 1, opts: ['dk'] }, { type: 'cd_ironDaemon', models: 1 }, { type: 'cd_magma', models: 1, opts: ['sc'] }, { type: 'cd_ironsworn', models: 20 }], [{ type: 'state_troops', models: 20 }, { type: 'empire_general', models: 1 }]] }); });
     await p.waitForTimeout(2500);
     let t1 = await pop(); res.steps.darkforgedTexto = t1.slice(0, 400); await shot('darkforged_antes');
     res.steps.darkforgedTabla = /Darkforged/i.test(t1) && /Hoja infernal/.test(t1) && /Malignidad/.test(t1);
-    for (let k = 0; k < 6 && (await pop()); k++) { await clickOk(); }
+    for (let k = 0; k < 20; k++) { if (await p.evaluate(() => { const s = window.__TOW.G && window.__TOW.G.s; return s && [...s.units, ...(s.pend || [])].some((x) => x.type === 'cd_castellan'); })) break; if (await pop()) await clickOk(); else await p.waitForTimeout(600); } // v943: tras cada aviso pueden salir los dados rodando (se aceptan solos)
+    try { await p.waitForFunction(() => { const s = window.__TOW.G && window.__TOW.G.s; return s && [...s.units, ...(s.pend || [])].some((x) => x.type === 'cd_castellan'); }, null, { timeout: 20000 }); } catch (e) { /* se informa abajo */ } // v943: la partida se crea tras aceptar los dados de la preparación
     res.steps.partidaCreada = await p.evaluate(() => !!(window.__TOW.G && window.__TOW.G.s)); res.steps.tipos = await p.evaluate(() => { const s = window.__TOW.G.s; return [s.units.map((x) => x.type + ':' + x.owner).join(), (s.pend || []).map((x) => x.type).join(), (s.reserves || []).map((x) => x.type).join()]; });
     res.steps.darkforgedAtributo = await p.evaluate(() => { const s = window.__TOW.G.s; const u = s.units.find((x) => x.type === 'cd_castellan'); return u ? (u.opts || []).filter((o) => /^dk\d$/.test(o)) : null; });
     // 2) Carriage Hauler: popup al mover el Demonio de Hierro con una máquina con Carro de Vapor en el arco trasero

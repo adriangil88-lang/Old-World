@@ -178,12 +178,14 @@ function newGame(opts) {
   // v843l: tiradas de preparación con ventana previa (clima, hito, despliegue…): createGame se repite con la respuesta hasta que no pida más (misma semilla = mismo resultado)
   const ackM = window.__TOW_NOACK ? null : mode === 'ai' ? { 0: true } : mode === 'hot' ? { 0: true, 1: true } : mode === 'code' ? { [myOwner]: true } : null;
   const build = (ans) => {
-    let s0; try { s0 = createGame({ seed, armies, factions, limit, ...tcfg, ackMap: ackM, ackAns: ans }); } catch (e) { if (!e.need) throw e; return pickAck(e.need).then(() => build({ ...ans, [e.need.k]: 'ok' })); }
-    return Promise.resolve(s0);
+    let s0; try { s0 = createGame({ seed, armies, factions, limit, ...tcfg, ackMap: ackM, ackAns: ans }); } catch (e) { if (!e.need) throw e; setupRolls(); SETUPT = e.need.title; return waitDiceOk().then(() => pickAck(e.need)).then(() => build({ ...ans, [e.need.k]: 'ok' })); }
+    setupRolls();
+    return waitDiceOk().then(() => s0);
   };
+  SETUPN = 0; SETUPT = null;
   const first = (() => { try { return { s: createGame({ seed, armies, factions, limit, ...tcfg, ackMap: ackM, ackAns: {} }) }; } catch (e) { if (!e.need) throw e; return { e }; } })();
-  if (first.e) { const ans = { [first.e.need.k]: 'ok' }; pickAck(first.e.need).then(() => build(ans)).then((s1) => startNew(s1)); return; }
-  startNew(first.s);
+  if (first.e) { const ans = { [first.e.need.k]: 'ok' }; setupRolls(); SETUPT = first.e.need.title; waitDiceOk().then(() => pickAck(first.e.need)).then(() => build(ans)).then((s1) => startNew(s1)); return; }
+  setupRolls(); waitDiceOk().then(() => startNew(first.s));
   function startNew(s) {
   s.manualReloc = mode === 'ai' ? [true, false] : [true, true]; s.aiP = mode === 'ai' ? { 1: true } : {}; syncTable(s);
   G = { s, mode, level, limit, seed, factions, armies, tcfg, myOwner, aiv: 833, actions: [], synced: 0, log: [], cur: [], curOwner: undefined, deployPlayer: 0, aiBusy: false, curtain: false, waiting: false, record: [], recordH: [], lastCode: '', over: false };
@@ -486,16 +488,20 @@ function renderUndo() {
 }
 // v943: seguimiento de los dados de la acción en curso (se repite la acción tras cada ventana): rs.n = dados ya enseñados, rs.title = ventana contestada más reciente (describe la tirada siguiente)
 const rsFor = (a) => { const k = a.t + ':' + (a.id ?? a.caster ?? '') + ':' + (a.target ?? '') + ':' + G.s.turn + ':' + G.s.phase; return G._rs && G._rs.key === k ? G._rs : (G._rs = { key: k, n: 0, title: null }); };
-function showRollBox(title, vals, note, auto) {
-  const box = $('dice'); if (!box || !G || G.demo || G.pbReplay || !vals.length || vals.length > 12) return;
-  clearTimeout(diceTm); clearInterval(diceIv); box.hidden = false; let n = 0;
-  const sum = vals.reduce((x, y) => x + y, 0), mx = Math.max(...vals);
+function showRollBox(title, vals, note, auto, force) {
+  const box = $('dice'); if (!box || !G || (G.demo && !force) || G.pbReplay || !vals.length) return;
+  clearTimeout(diceTm); clearInterval(diceIv); box.hidden = false; let n = 0; // v943: TODAS las tiradas se enseñan rodando (también las del rival); se cierra solo con OK
+  const sum = vals.reduce((x, y) => x + y, 0), mx = Math.max(...vals), CAP = 150, vs = vals.slice(0, CAP), more = vals.length - vs.length;
   const draw = (settled) => {
-    box.innerHTML = `<div class="dt"><b>${esc(title)}</b></div><div class="dr">${vals.map((v) => `<span class="die ${settled ? 'hit' : 'roll'}">${settled ? v : 1 + Math.floor(Math.random() * 6)}</span>`).join('')}</div>${settled ? `${vals.length === 2 ? `<div class="dsum"><span>Suma <b>${sum}</b></span><span>Mayor <b>${mx}</b></span></div>` : ''}${note ? `<div class="dt">${esc(note)}</div>` : ''}<button class="btn primary" id="diceOk" type="button">OK</button>` : ''}`;
+    box.innerHTML = `<div class="dt"><b>${esc(title)}</b> · ${vals.length} dado${vals.length > 1 ? 's' : ''}</div><div class="dr dscroll">${vs.map((v) => `<span class="die ${settled ? 'hit' : 'roll'}">${settled ? v : 1 + Math.floor(Math.random() * 6)}</span>`).join('')}${more > 0 ? `<span class="dt">+${more} más</span>` : ''}</div>${settled ? `${vals.length === 2 ? `<div class="dsum"><span>Suma <b>${sum}</b></span><span>Mayor <b>${mx}</b></span></div>` : ''}${note ? `<div class="dt">${esc(note)}</div>` : ''}<button class="btn primary" id="diceOk" type="button">OK</button>` : ''}`;
     if (settled) { const ok = $('diceOk'); if (ok) ok.onclick = () => { clearTimeout(diceTm); box.hidden = true; }; }
   };
   draw(false); diceIv = setInterval(() => { if (++n > 9) { clearInterval(diceIv); draw(true); } else draw(false); }, 75);
+  return true;
 }
+let ROLLSHOWN = false, SETUPN = 0, SETUPT = null;
+// v943: dados de la preparación de la partida (clima, quién despliega primero…): se repite createGame tras cada aviso, así que solo se enseñan los nuevos
+function setupRolls() { const rl = rollLog(), fresh = rl.slice(SETUPN); SETUPN = rl.length; if (fresh.length) showRollBox(SETUPT || 'Tirada de preparación', fresh, null, false, true); }
 function dispatch(a, popt) {
   const rs = rsFor(a); // v943: clave de seguimiento de dados con el estado ANTERIOR a la acción
   const wasHuman = G.mode === 'ai' && a.t === 'endPhase' && G.s.active === 0 && G.s.phase === 'shoot';
@@ -509,7 +515,7 @@ function dispatch(a, popt) {
     G.s.askMode = null;
     if (!e.need) throw e;
     G.s = snap;
-    { const rl = rollLog(), fresh = rl.slice(rs.n); rs.n = rl.length; if (fresh.length) showRollBox(rs.title || 'Tirada de dados', fresh, null, G.mode === 'ai' && G.s.active === 1); rs.title = e.need.title; } // v943: los dados tirados desde el aviso anterior ruedan sobre el campo de batalla ANTES de la ventana siguiente
+    { const rl = rollLog(), fresh = rl.slice(rs.n); rs.n = rl.length; if (fresh.length) showRollBox(rs.title || 'Tirada de dados', fresh, null, false); rs.title = e.need.title; } // v943: los dados tirados desde el aviso anterior ruedan sobre el campo de batalla ANTES de la ventana siguiente
     const vsMe = !!(e.need.ack && e.need.hl && e.need.hl.tgt && (anyById(G.s, e.need.hl.tgt)?.owner === G.myOwner || (G.mode === 'ai' && anyById(G.s, e.need.hl.tgt)?.owner === 0))); // v843s: cuando el humano es el OBJETIVO (disparo, herir, salvaciones, combate) el aviso con la tabla sale como popup antes de las tiradas, también en el turno de la IA
     if (popt && popt.silentAck && e.need.ack && !vsMe) { popt.sink.push({ title: e.need.title, msg: e.need.msg, tbls: e.need.tbls, hl: e.need.hl }); return dispatch({ ...a, ans: { ...(a.ans || {}), [e.need.k]: 'ok' } }, popt); } // v843q: los avisos informativos de la IA no bloquean: se guardan en el paso (panel de tablas) y se contestan solos; no consumen dados
     if (G.mode === 'code' && e.need.p !== G.myOwner) { G.pend = { a: { ...a }, need: e.need }; G.waiting = true; save(); renderAll(); showCodeModal('pend'); return { ok: false, silent: true }; } // v832: decisión del rival en mitad de la acción: se le pasa por código y la acción sigue con su respuesta
@@ -522,7 +528,7 @@ function dispatch(a, popt) {
   if (!r.ok) { toast(r.error, 'bad'); if (r.blocker && UI) { UI.atkHi = { atk: a.id, tgt: r.blocker, role: 'Dispara', tgRole: 'Bloquea' }; dirty = true; } return r; }
   G.actions.push(a);
   undoEnd(a, U0, r);
-  { const rl = rollLog(), fresh = rl.slice(rs.n); G._rs = null; if (fresh.length && !r.events.some((x) => (x.k === 'shoot' && x.hits !== undefined) || (x.k === 'combat' && x.ra !== undefined))) { const ce = [...r.events].reverse().find((x) => x.k === 'charge' || x.k === 'flee' || x.k === 'panic'); showRollBox(rs.title || (ce && ce.msg ? ce.msg.split(/[:(]/)[0] : 'Tirada de dados'), fresh, ce && ce.msg ? ce.msg : null, G.mode === 'ai' && G.s.active === 1); } }
+  { const rl = rollLog(), fresh = rl.slice(rs.n); G._rs = null; ROLLSHOWN = false; if (fresh.length) { const se = [...r.events].reverse().find((x) => (x.k === 'shoot' && x.hits !== undefined) || (x.k === 'combat' && x.ra !== undefined)), ce = [...r.events].reverse().find((x) => x.k === 'charge' || x.k === 'flee' || x.k === 'panic'); const note = se ? (se.k === 'shoot' ? `Impactos ${se.hits || 0} · Heridas ${se.wounds || 0} · Bajas ${se.kills || 0}` : `${FNAME[G.s.factions[0]]} ${se.ra} – ${se.rb} ${FNAME[G.s.factions[1]]}`) : ce && ce.msg ? ce.msg : null; ROLLSHOWN = !!showRollBox(rs.title || (se ? (se.k === 'shoot' ? String(se.msg || 'Disparo').split(':')[0] : 'Resolución del combate') : ce && ce.msg ? ce.msg.split(/[:(]/)[0] : 'Tirada de dados'), fresh, note, false); } }
   G._hold = snap; handleEvents(r.events, false); G._hold = null; // v843w: el resumen del combate congela el tablero en el estado anterior hasta «Continuar»
   afterChange();
   save();
@@ -2520,6 +2526,7 @@ function floatFx(e, now) {
 let diceTm = null, diceIv = null;
 function diceFor(events) {
   const box = $('dice'); if (!box || G.demo) return;
+  if (ROLLSHOWN) { ROLLSHOWN = false; return; } // v943: ya se han enseñado los dados reales de esta acción
   const e = [...events].reverse().find((x) => (x.k === 'shoot' && x.hits !== undefined) || (x.k === 'combat' && x.ra !== undefined));
   if (!e) return;
   clearTimeout(diceTm); clearInterval(diceIv);
