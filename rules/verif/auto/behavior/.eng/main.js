@@ -2660,7 +2660,7 @@ function renderChargeQueue(pb) {
   UI.chargeQ = (UI.chargeQ || []).filter((x) => { const u = byId(s, x.id), t = byId(s, x.target); return u && t && u.models > 0 && t.models > 0 && u.owner === s.active; });
   if (!UI.chargeQ.length || s.phase !== 'move') { UI.chargeQ = []; return false; }
   pb.hidden = false;
-  pb.innerHTML = `<div class="msg good">Cargas declaradas: ${UI.chargeQ.map((x, i) => `${i + 1}. ${UC(byId(s, x.id))} → ${UC(byId(s, x.target))}`).join(' · ')}</div><div class="pbrow"><button class="btn primary" id="pbCgo">Resolver cargas</button><button class="btn" id="pbCclr">Borrar</button></div>`;
+  pb.innerHTML = `<div class="msg good chq"><div class="chqh">Cargas declaradas</div>${UI.chargeQ.map((x, i) => `<div class="chqr">${i + 1}. ${UC(byId(s, x.id))} → ${UC(byId(s, x.target))}</div>`).join('')}</div><div class="pbrow"><button class="btn primary" id="pbCgo">Resolver cargas</button><button class="btn" id="pbCclr">Borrar</button></div>`;
   $('pbCgo').onclick = async () => { const q = UI.chargeQ; UI.chargeQ = []; const act = { t: 'chargeAll', id: q[0].id, list: q }, rst = await askReactions(act); dispatch(act); for (const x of rst) dispatch(x); renderPlacebar(); renderPanel(); dirty = true; };
   $('pbCclr').onclick = () => { UI.chargeQ = []; renderPlacebar(); dirty = true; };
   return true;

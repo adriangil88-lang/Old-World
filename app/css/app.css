@@ -538,3 +538,5 @@ input[type=range] { touch-action: pan-y; } button, .btn, [data-act] { touch-acti
 #title .tmenu .btn { min-height: 46px; font-size: 15px; padding: 6px 8px; }
 #title .tmenu #tCont, #title .tmenu #tNew { grid-column: 1 / -1; min-height: 54px; }
 #title .tlogo { width: 64px; height: 64px; font-size: 36px; border-radius: 18px; flex: 0 0 auto; }
+
+#placebar .msg.chq { text-align: left; display: flex; flex-direction: column; gap: 3px; max-height: 38vh; overflow-y: auto; } #placebar .chqh { font-weight: 700; opacity: .85; } #placebar .chqr { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; padding: 2px 0; border-top: 1px solid rgba(169,227,155,.18); }
