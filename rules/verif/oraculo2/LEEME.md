@@ -22,3 +22,27 @@ Segundo oráculo de reglas, escrito aparte del motor y de las pruebas de comport
 - Unidad que recupera modelos sin hueco libre a su alrededor (todo ocupado): no hay regla en el libro sobre dónde van; se deja el bloque solapado (1 caso).
 - El oráculo no recalcula todavía moral/ruptura, resultado de combate, puntos de victoria ni magia; cubre tablas de impactar/herir, salvaciones y geometría/movimiento.
 - Los dos solapes residuales (lanza embotada y modelos recuperados sin hueco) no se arreglan sin romper el contacto de peana con el enemigo; hace falta decidir una regla de diseño.
+
+## combate.mjs (v947) — resultado de combate y prueba de ruptura
+- Monta combates reales (Tropas Estatales con estandarte contra Orcos; frente/flanco/retaguardia; 10–30 modelos) con todos los impactos fallados, así que el marcador es puramente el de bonificaciones estáticas.
+- Marcador recalculado sin usar `sideScore`: Bonificación por filas (tabla de tipos p.105: mín. modelos por fila, máx. +2, +1 Horda; no en Disrupción), Estandarte +1, Flanco +1 / Retaguardia +2, Orden de combate +1 (FAQ p.101: FU ≥ 10), Infantería masiva +1 (FAQ p.190: mayor FU) y Disrupción por flanco/retaguardia con FU ≥ 5 (p.101).
+- Ruptura (p.154): 2.268 combinaciones Ld 4–10 × 36 tiradas × escenarios, comparadas con el registro del motor (natural > Ld rompe; natural ≤ Ld pero natural + diferencia > Ld retrocede en buen orden, o rompe si la FU ganadora es más del doble; doble 1 cede terreno).
+- La Banda de guerra (+filas al Ld, correcta) se neutraliza en el escenario para auditar el Ld puro.
+- Mutaciones comprobadas: `>=` en vez de `>` (150 fallos), quitar Infantería masiva (6) y quitar Disrupción (3).
+- No cubre aún: puntos de victoria, Pánico/Terror/Miedo, reagrupar y magia.
+
+## moral.mjs (v947) — Reagrupar
+- 7.776 combinaciones: Ld 2–10 × 12 proporciones de bajas × con/sin músico × 36 tiradas. 2D6 ≤ Ld, doble 6 siempre falla, doble 1 siempre pasa, −1 Ld por debajo de la mitad, solo un doble 1 por debajo de un cuarto, +1 Ld con músico (Ritmo estable, máx. 10).
+- Mutaciones: `<=` en lugar de `<` en la mitad (134 fallos) y en el cuarto (474 fallos).
+- Excluidos a propósito: el campeón (la unidad usa el Ld más alto) y la Banda de guerra.
+
+## vp.mjs (v947) — Puntos de victoria
+- Destruida 100 %, huyendo 50 % (arriba), 25 % o menos de su FU 50 % (FAQ Core p.286), El Rey ha muerto +100, victoria con ≥100 PV más, aplastante con el doble (357 comprobaciones).
+- Mutaciones: destruida al 50 % (3 fallos), umbral de aplastante (126), bono del General (1).
+- No cubre: trofeos de guerra, Portaestandarte de batalla, objetivos de escenario.
+
+## magia.mjs (v947) — Lanzar y dispersar
+- Lanzamiento: 2D6 + Nivel÷2 (arriba, FAQ Core p.108, que sustituye al «+ Nivel» del libro) ≥ valor de lanzamiento (leído del libro: Bola de Fuego 8+); doble 6 = invocación perfecta; doble 1 = pifia (144 combinaciones).
+- Dispersión: tirada + Nivel÷2 > resultado; doble 6 desata; doble 1 supera en el Arte; invocación perfecta no dispersable (720 combinaciones).
+- Mutaciones: `>=` en la dispersión (64 fallos) y quitar «la invocación perfecta no se dispersa» (716).
+- No cubre: los valores de lanzamiento del resto de hechizos, resistencia a la magia, dispersión del destino, Pánico/Miedo/Terror.
