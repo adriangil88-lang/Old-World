@@ -96,3 +96,7 @@ Escenario ausente del motor, implementado a partir del PDF de 3 páginas (sin ca
 ## v958 — mapas de la Guía de juego igualado
 `escenarios3.mjs` (26 comprobaciones; mutaciones K/C/O detectadas): las zonas de despliegue de los 6 escenarios de la Guía (Field of Glory, King of the Hill, Drawn Battlelines, Close Quarters, A Chance Encounter, Encirclement) y de The Old Outpost (dobles) se leyeron de las imágenes del PDF (p.20-26 y p.40) y coinciden con el motor (el círculo de Chance Encounter es de 18", la banda del Old Outpost de 9" a cada lado). Sin cambios en el motor.
 Siguen sin mapa localizable (los libros solo dicen «as shown on the map» y no hay PDF con la imagen): The Battle of Châlons (AJ Altos Elfos), A Timely Arrival y Assault on Leonen (Dawn of the Storm Dragon). Las zonas del motor para esos tres se basan en el texto; para cerrarlo hace falta el PDF o una captura del mapa.
+
+### v958 (2) — PV de Winter's Teeth y Piedra Lunar
+- `vpwinter.mjs` (8 comprobaciones; MUT=W detectada): defensor +100 por carro que escapa y +100 si escapa el Ingeniero; atacante +100 por carro destruido (más los PV normales) y +100 si Kiknik mata al Ingeniero. Mapa del AJ Orcos p.18 contrastado con la imagen: atacante 9" arriba y abajo, defensor 12" de fondo con 12" de margen lateral y 9" libres; los carros laterales aparecen sin cota exacta en la imagen (el motor los pone a 18" del central).
+- `items8.mjs`: la Piedra Lunar ya se ejercita (dos bosques, portador silvano dentro de uno): 43 comprobaciones, 0 fallos. Los dos pergaminos de Battle March ya se ejercitaban.

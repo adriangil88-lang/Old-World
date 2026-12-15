@@ -24,7 +24,8 @@ for (const it of Object.keys(I).filter((k) => I[k].single && I[k].cmdUse)) {
 import { wearAny } from '../auto/behavior/tests/_items.mjs';
 for (const it of Object.keys(I).filter((k) => I[k].single && I[k].boundSpell && (I[k].boundPL || I[k].scrollBM))) {
   reset(); let w; try { w = wearAny(it); } catch (e) { sinCtx.push(it + ' (' + e.message.slice(0, 40) + ')'); continue; }
-  const { s, u, e } = w; e.x = 21; e.y = 24; e.face = 0; u.x = 30; u.y = 24; u.face = Math.PI; u.engagedWith = null; e.engagedWith = null; s.phase = 'magic'; s.active = 0; u.casted = []; u.pw = 9; u.dice = 9; diceAll(5); cur(s);
+  const { s, u, e } = w; if (it === 'moonstone') { /* Caminante del Bosque: personaje élfico silvano dentro de un bosque, otro bosque libre a >6" de enemigos */ s.terrain = [{ id: 'fw1', kind: 'forest', x: 12, y: 24, w: 12, h: 12 }, { id: 'fw2', kind: 'forest', x: 60, y: 8, w: 12, h: 12 }]; e.x = 36; e.y = 40; }
+  if (it === 'moonstone') { u.x = 12; u.y = 24; } e.x = it === 'moonstone' ? 36 : 21; e.y = it === 'moonstone' ? 40 : 24; e.face = 0; u.x = it === 'moonstone' ? 12 : 30; u.y = 24; u.face = Math.PI; u.engagedWith = null; e.engagedWith = null; s.phase = 'magic'; s.active = 0; u.casted = []; u.pw = 9; u.dice = 9; diceAll(5); cur(s);
   n++; const antes = R.spellKeys(u).includes(I[it].boundSpell);
   if (!antes) { bad(`${it}: el portador no dispone del hechizo atado`); continue; }
   let why = '', ok1 = false; for (const ph of ['strategy', 'shoot', 'move', 'magic']) for (const t of [e, u]) { if (ok1) break; s.phase = ph; const r = R.apply(s, { t: 'cast', id: u.id, spell: I[it].boundSpell, target: t.id }); if (r.ok) { ok1 = true; } else why += '[' + ph + ':' + (r.reason || r.error) + ']'; }
