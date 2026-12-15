@@ -52,5 +52,16 @@ for (const e of escenarios) {
 }
 console.log(`Marcadores comprobados: ${nm}`);
 DATA.UNITS.orc_boyz.sr = SR0;
+
+// ── Terror (Core p.168/180): si el bando ganador incluye una unidad que causa Terror, cada unidad perdedora aplica −1 a su Liderazgo en la prueba de ruptura ──
+{ const dW = DATA.UNITS.state_troops, srW = dW.sr; dW.sr = [...srW, 'terror']; let nt = 0;
+  try { for (const ld of [4, 6, 8, 10]) for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) {
+    const e = escenarios[0]; let K = -1;
+    for (let k = 0; k <= 80 && K < 0; k++) { const { s: s2 } = montar(e, 7); cur(s2); dice(...Array(k).fill(1), 3, 4); diceAll(1); if (/ruptura 7\+/.test(msgs(fight(s2)))) K = k; }
+    const { s } = montar(e, ld); cur(s); dice(...Array(K).fill(1), a, b); diceAll(1); const t = msgs(fight(s)), m = /Combate: .*? (\d+) – (\d+) /.exec(t), r = /ruptura (\d+)\+(-?\d+) contra Ld (\d+)/.exec(t);
+    if (!m || !r || +m[1] <= +m[2]) { vacios++; continue; }
+    nt++; n++; const esp = esperado(a, b, ld - 1, +m[1] - +m[2], e[0], e[3]); if (+r[3] !== ld - 1 || esp !== motor(t)) bad(`Terror Ld ${ld} dados ${a}+${b}: libro Ld ${ld - 1} ${esp}, motor Ld ${r[3]} ${motor(t)}`);
+  } } finally { dW.sr = srW; }
+  console.log(`Terror en la ruptura: ${nt} casos comprobados`); }
 console.log(`Rupturas comprobadas: ${n} · fallan ${fallos} · sin leer ${vacios}`);
 if (fallos || n < 500) process.exit(1);

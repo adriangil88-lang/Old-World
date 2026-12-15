@@ -46,3 +46,12 @@ Segundo oráculo de reglas, escrito aparte del motor y de las pruebas de comport
 - Dispersión: tirada + Nivel÷2 > resultado; doble 6 desata; doble 1 supera en el Arte; invocación perfecta no dispersable (720 combinaciones).
 - Mutaciones: `>=` en la dispersión (64 fallos) y quitar «la invocación perfecta no se dispersa» (716).
 - No cubre: los valores de lanzamiento del resto de hechizos, resistencia a la magia, dispersión del destino, Pánico/Miedo/Terror.
+
+## v948 — segunda tanda (Pánico, hechizos, trofeos, combates múltiples, terreno elevado)
+- **panico.mjs** (671 comprobaciones): bajas graves (>25 % de la FU al empezar la fase; retrocede si queda más de la mitad de los modelos iniciales, huye si queda la mitad o menos), amigo destruido o que rompe (FU ≥ 5, a 6", no trabadas ni en huida), Miedo al cargar, Terror al ser cargado, Terror −1 Ld en la ruptura (combate.mjs).
+- **hechizos.mjs** (96 hechizos): valor de lanzamiento de cada hechizo del motor comparado con el texto de los libros/listas (títulos por columna) y las erratas FAQ «Change the spell’s Casting Value». 62 hechizos del motor no se pudieron emparejar con un título (nombre distinto) y no se comparan. Excepción documentada: Velo de Penumbra (el PDF de Westerland intercala columnas).
+- **magia.mjs**: + Resistencia a la magia (−1/−2/−3), no acumulable, incluida la de un personaje unido (576 casos).
+- **trofeos.mjs**: estandarte capturado solo al destruir en combate (no por disparos); Portaestandarte de batalla.
+- **combate2.mjs** (468): combates múltiples (solo la mayor bonificación por filas, un estandarte, flanco/retaguardia una vez por unidad enemiga, Orden de combate por unidad, Disrupción) y terreno elevado (barrido de 450 posiciones de colina).
+- **Fallos reales del motor corregidos**: (1) `magRes3` no pasaba de un personaje unido a su unidad (JOIN_PASS); (2) la bonificación de terreno elevado nunca se concedía en un combate 1 contra 1 (se medía en la línea de contacto, idéntica para los dos bandos; ahora se mide en el centro de los modelos de la fila de combate y gana la fila estrictamente más alta).
+- Pendiente sin cubrir: Pánico por «atravesado por unidad en huida», perseguir/alcanzar al huir (trofeo por alcance), objetivos de escenario, los 62 hechizos sin título emparejado.

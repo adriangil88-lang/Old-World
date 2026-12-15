@@ -651,7 +651,7 @@ export function ensureRear(s) {
   syncJoined(s);
 }
 // reglas de un personaje unido que afectan a toda la unidad ("una unidad que incluye uno o más modelos con...")
-const JOIN_PASS = new Set(['impetuous', 'frenzy', 'stupidity', 'magRes', 'magRes2', 'holdLine', 'forgefire']); // Core p.168/180: Miedo y Terror no pasan a la unidad
+const JOIN_PASS = new Set(['impetuous', 'frenzy', 'stupidity', 'magRes', 'magRes2', 'magRes3', 'holdLine', 'forgefire']); // Core p.168/180: Miedo y Terror no pasan a la unidad
 const bannersOf = (u) => [u.banner, ...(u.joined || []).filter((j) => j.models > 0).map((j) => j.banner)].filter(Boolean).map((b) => ITEMS[b]).filter(Boolean);
 const nulnGuns = (u) => !!CUR && (u.allyList ?? CUR.lists?.[u.owner]) === 'nuln' && u.models > 0 && [u, ...joinedLive(u)].some((m) => m.models > 0 && /^emp_engineer/.test(m.type)) && CUR.units.some((g) => g.owner === u.owner && g.models > 0 && D(g).cat === 'mach' && unitDist(g, u) <= 12); // Las grandes armas no conocen el miedo (Nuln)
 const LG = { blood: { impetuous: ['bm_doombull', 'bm_gorebull', 'bm_minotaurs', 'bm_minotaurs_gw', 'bm_gor', 'bm_gor_aw'] } }; // reglas de lista que conceden reglas especiales (Manada de Sangre: Matanza y Carnicería)
@@ -8822,12 +8822,12 @@ function sideScore(s, g, side, wounds) {
   const onHill = (u) => {
     if (u.models <= 0) return 0;
     const e = engagedWith(s, u).find((x) => x.models > 0); let p = { x: u.x, y: u.y };
-    if (e) { const dm = dims(u), dx = e.x - u.x, dy = e.y - u.y, L = Math.hypot(dx, dy) || 1, cf = Math.cos(u.face), sf = Math.sin(u.face), lx = Math.abs((dx * cf + dy * sf) / L), ly = Math.abs((-dx * sf + dy * cf) / L), k = Math.min(lx > 1e-6 ? dm.d / 2 / lx : 1e9, ly > 1e-6 ? dm.w / 2 / ly : 1e9); p = { x: u.x + (dx / L) * k, y: u.y + (dy / L) * k }; }
+    if (e) { const dm = dims(u), dx = e.x - u.x, dy = e.y - u.y, L = Math.hypot(dx, dy) || 1, cf = Math.cos(u.face), sf = Math.sin(u.face), lx = Math.abs((dx * cf + dy * sf) / L), ly = Math.abs((-dx * sf + dy * cf) / L), k = Math.min(lx > 1e-6 ? dm.d / 2 / lx : 1e9, ly > 1e-6 ? dm.w / 2 / ly : 1e9); p = { x: u.x + (dx / L) * k, y: u.y + (dy / L) * k }; /* Core p.152 (La altura): la fila de combate son los modelos en contacto, cuyo centro queda media peana por detrás de la línea de contacto (en los dos bandos el punto de contacto es el mismo y nunca habría diferencia de altura): se mide en el centro de los modelos de esa fila */ const bd = (u.baseD || 25) / 25.4 / 2, ux = u.x - p.x, uy = u.y - p.y, ul = Math.hypot(ux, uy) || 1; p = { x: p.x + (ux / ul) * bd, y: p.y + (uy / ul) * bd }; }
     // Core p.152 (La altura): gana el +1 quien tiene la fila de combate en una posición más alta; en la misma colina, la más cercana a la cima (centro)
     let h = 0; for (const t of s.terrain) if (t.kind === 'hill' && inRect(p, t)) { const dx = (p.x - t.x) / Math.max(0.1, t.w / 2), dy = (p.y - t.y) / Math.max(0.1, t.h / 2); h = Math.max(h, 2 - Math.min(1, Math.max(Math.abs(dx), Math.abs(dy)))); }
     return h;
   };
-  if (Math.max(0, ...mine.map(onHill)) > Math.max(0, ...g.filter((u) => u.owner !== side).map(onHill)) + 0.25) co += 1; // en la misma colina solo cuenta una diferencia de altura clara // (sumado a co: bsbPt se reasigna más abajo con el Portaestandarte de Batalla)
+  if (Math.max(0, ...mine.map(onHill)) > Math.max(0, ...g.filter((u) => u.owner !== side).map(onHill)) + 0.01) co += 1; // gana quien tiene la fila de combate estrictamente más alta (si es la misma altura se anulan) // (sumado a co: bsbPt se reasigna más abajo con el Portaestandarte de Batalla)
   for (const u of mine) {
     score += wounds.get(u.id) || 0;
     if (u.sasWounds && false) score += 0;
