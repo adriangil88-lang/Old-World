@@ -364,3 +364,55 @@ export function timelyMap(rng, W, H, tdd) {
   T.push(...timelyTents(W, H));
   return T;
 }
+
+// ---------- Mapas impresos de Asalto a Leonen (p.36) y Reclamación de Hollum (p.38), mesa de 72"x48" ----------
+// Medidos sobre las imágenes del PDF «Dawn of the Storm Dragon» (rejilla de 6", v959). Atacante abajo (y 36-48), defensor arriba.
+// Arroyo (rasgo lineal) con elementos de 3" cada 12": el libro deja a los jugadores elegir vado o rápidos; se alternan vado y rápidos.
+function streamLine(add, pts, w, id, label, elemAt) {
+  const segs = []; let L = 0;
+  for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1], len = Math.hypot(b.x - a.x, b.y - a.y); segs.push({ a, b, len, s0: L }); L += len; }
+  const els = []; for (let k = 0; (k + 1) * 12 <= L + 1e-9; k++) { const c = k * 12 + 6; els.push({ f: c - 1.5, t: c + 1.5, k }); }
+  let n = 0;
+  segs.forEach((sg, i) => {
+    const ux = (sg.b.x - sg.a.x) / sg.len, uy = (sg.b.y - sg.a.y) / sg.len, cuts = [0, sg.len];
+    for (const e of els) for (const g of [e.f, e.t]) if (g > sg.s0 + 1e-9 && g < sg.s0 + sg.len - 1e-9) cuts.push(g - sg.s0);
+    cuts.sort((p, q) => p - q);
+    for (let j = 0; j < cuts.length - 1; j++) {
+      const f = cuts[j], t = cuts[j + 1]; if (t - f < 1e-6) continue;
+      const mid = sg.s0 + (f + t) / 2, el = els.find((e) => mid > e.f && mid < e.t), e0 = i && f === 0 ? w * 0.35 : 0, e1 = i < segs.length - 1 && Math.abs(t - sg.len) < 1e-9 ? w * 0.35 : 0;
+      const A = { x: sg.a.x + ux * f, y: sg.a.y + uy * f }, B = { x: sg.a.x + ux * t, y: sg.a.y + uy * t }, r = pathPieces(A, B, w, e0, e1);
+      const fl = el ? (elemAt(el.k) === 'ford' ? { look: 'ford', ford: true } : { danger: true, look: 'rapids' }) : {};
+      add({ id: el ? id + 'x' + (n++) : id, kind: 'ground', ...r, lin: id, label, look: 'stream', diff: true, ...fl });
+    }
+  });
+  return L;
+}
+// Ruinas encantadas: un solo edificio (hasta 6") y un recinto (hasta 12") con al menos dos bordes con obstáculo lineal bajo. El mapa solo dibuja la huella (recinto): edificio centrado y muros en el borde sur y en el borde que mira al centro de la mesa.
+function hauntedRuin(add, id, x, y, w, h, side) {
+  const t = 0.6, lab = 'Ruinas encantadas';
+  add(P('wall', x, y + h / 2 - t / 2, w, t, { id: id + '_ws', label: lab }));
+  add(P('wall', x + side * (w / 2 - t / 2), y, t, h, { id: id + '_wx', label: lab }));
+  add(P('building', x, y - 0.5, Math.min(3, w - 1.6), 2.5, { id: id + '_b', label: lab }));
+}
+export function leonenMap(W, H) {
+  void W; void H;
+  const T = [], add = (p) => T.push({ ...p });
+  add({ id: 'lhill', kind: 'hill', x: 49.5, y: 12.5, w: 12, h: 15, label: 'Colina' });
+  add({ id: 'lroad', kind: 'deco', piece: 'road', road: 'v', x: 60, y: 24, w: 6, h: 48, label: 'Camino' });
+  add({ id: 'lmarsh', kind: 'ground', x: 10.7, y: 21.5, w: 15, h: 11.5, diff: true, look: 'marsh', label: 'Marisma' });
+  streamLine(add, [{ x: 0, y: 10.3 }, { x: 9.9, y: 11.3 }, { x: 15.1, y: 13.3 }, { x: 19.3, y: 16.9 }, { x: 23, y: 20.5 }, { x: 26.1, y: 24.1 }, { x: 29.2, y: 28.8 }, { x: 31.3, y: 33.4 }, { x: 33.4, y: 37.5 }, { x: 36.5, y: 41.6 }, { x: 40.2, y: 46.3 }, { x: 41.2, y: 48 }], 2.5, 'l_stream', 'Arroyo poco profundo', (k) => (k % 2 ? 'rapids' : 'ford'));
+  const vx = 24, vy = 39.5; // aldea de pescadores: recinto de 9" con tres bordes con muro bajo y un edificio de hasta 6"
+  add(P('building', vx, vy, 4.5, 3, { id: 'l_house', label: 'Aldea de pescadores' }));
+  add(P('wall', vx, vy - 2.7, 9, 0.6, { id: 'l_w1', label: 'Aldea de pescadores' })); add(P('wall', vx, vy + 2.7, 9, 0.6, { id: 'l_w2', label: 'Aldea de pescadores' })); add(P('wall', vx - 4.2, vy, 0.6, 5.4, { id: 'l_w3', label: 'Aldea de pescadores' }));
+  [[26, 7], [34, 6.5], [40, 3]].forEach(([x, y], i) => add(P('building', x, y, 4, 3, { id: 'l_ruin' + i, label: 'Casa en ruinas' }))); // «a number of ruined houses» en la zona del defensor (el libro no fija cuántas: 3)
+  return T;
+}
+export function hollumMap(W, H) {
+  void W; void H;
+  const T = [], add = (p) => T.push({ ...p });
+  add({ id: 'hroad', kind: 'deco', piece: 'road', road: 'v', x: 60, y: 24, w: 6, h: 48, label: 'Camino' });
+  add({ id: 'hshard', kind: 'ground', x: 36, y: 13.5, w: 19, h: 13, danger: true, diff: true, mishap: 3, look: 'shard', label: 'Tierras fracturadas' });
+  [['h_r1', 11.8, 10.9, 6, 5, 1], ['h_r2', 53.2, 9.2, 5, 5, 1], ['h_r3', 66.7, 10.6, 5, 6, -1], ['h_r4', 66.2, 25.2, 4, 5, -1], ['h_r5', 66.6, 34.4, 4, 5, -1]].forEach(([id, x, y, w, h, sd]) => hauntedRuin(add, id, x, y, w, h, sd));
+  [[8.9, 32.9, 4, 3.6], [12.3, 32.1, 2.4, 3.1], [16.5, 32.6, 3.7, 3.1], [8.1, 36.6, 5.2, 3.9], [13.0, 36.2, 4.2, 4.2], [12.1, 40.0, 4.2, 3.6], [17.9, 38.0, 2.9, 2.6]].forEach(([x, y, w, h], i) => add(P('forest', x, y, w, h, { id: 'h_wood' + i, danger: true, diff: true, mishap: 2, label: 'Bosque denso' })));
+  return T;
+}

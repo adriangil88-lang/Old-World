@@ -112,6 +112,15 @@ Los PDFs del Arcane Journal de Altos Elfos y de «Dawn of the Storm Dragon» est
 - **Leonen** (Dawn p.36): zonas triangulares opuestas (catetos 72"/24"), no franjas de 12"; añadidos colina y camino; los +50 PV usan `ptInZone` con las esquinas. Corregido.
 - **Hollum** (Dawn p.38): el Monumento de Frydaal está centrado sobre el límite de la zona del defensor (y=12). Corregido.
 - **Timely** (Dawn p.34): verificado, sin cambios.
-- No modelado: marisma, arroyo, aldea de pescadores, ruinas y bosques de Leonen/Hollum (solo colina y camino de Leonen).
+- (Cerrado en v959, ver abajo.)
 - `escenarios3.mjs`: 42 comprobaciones (MUT=L/F/S); `vpescn.mjs` y sondas C8 (DR-152, DR-156/157/158) y c6b_a actualizadas.
 - Suite 8629/8629, SMOKE OK, MALLAS OK 0. Release tow-v958.
+
+## v959 — Terreno impreso de Leonen y Hollum + margen de Drazgog
+
+Mapas medidos sobre las imágenes del PDF con rejilla de 6" (la medición está en `escenarios3.mjs`, independiente del motor; MUT=T desplaza elementos y el oráculo falla).
+- **Leonen (p.36):** colina (centro 49,5·12,5; 12"×15"), camino de 6" en x=60, marisma (difícil; blob dibujado ≈ 15"×11,5"), arroyo poco profundo con 11 puntos de línea central medidos (2,5" de ancho; cada 12" un elemento de 3": vado o rápidos peligrosos, alternados porque el libro deja la elección a los jugadores), aldea de pescadores (edificio ≤6" + recinto de 9" con 3 muros bajos) y 3 casas en ruinas en la zona del defensor («a number of ruined houses»: el libro no fija la cifra).
+- **Hollum (p.38):** Tierras fracturadas (peligroso, contratiempo 1-3) en el recuadro x 26,5–45,5 · y 7–20 alrededor del Monumento; bosque denso (peligroso, contratiempo 1-2) con 7 manchas medidas; 5 ruinas encantadas (huella del mapa = recinto, 2 muros bajos y un edificio de ≤6"); camino de 6".
+- Los iconos del mapa solo marcan huellas: la colocación interior de edificios/muros (ruinas, aldea) es la única elección no fijada por el libro.
+- **Drazgog's Raiders:** el margen de 10" está IMPRESO en el mapa (flecha «10"»), no medido a ojo.
+- Con el generador Wasteland/Shadowlands elegido en el menú sigue saliendo el terreno aleatorio; el mapa impreso es el modo por defecto (72"×48").
