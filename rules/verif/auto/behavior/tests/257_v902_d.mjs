@@ -51,12 +51,12 @@ T('v902-d-svb-yelmo-escudo', 'Core p.340 «Magic Armour» + Bedazzling Helm', 'U
   ok(mk(['bm_helm']) === base - 1, 'Yelmo del Valor se suma: ' + mk(['bm_helm']));
 });
 // Hueco C8 (c): la mesa de las Piedras crece también en anchura (sc_waystones.txt:32-34 «If possible, the width … should also be increased … each side’s deployment zone extended accordingly»)
-T('v902-d-mesa-piedras', 'sc_waystones.txt:26-34', 'Piedras con 4.000 puntos: mesa de 108"x72" (3:2) y zonas de despliegue de 18" de fondo; con 2.000 puntos sigue 72"x48" con zonas de 12".', () => {
+T('v902-d-mesa-piedras', 'sc_waystones.txt:26-34', 'Piedras con 4.000 puntos: mesa de 108"x72" (3:2) y zonas proporcionales al mapa (atacante 18" a todo lo ancho; defensor 27" de fondo con 9" de margen lateral); con 2.000 puntos sigue 72"x48" (atacante 12" a todo lo ancho; defensor 18" de fondo y 6" de margen: mapa del PDF).', () => {
   const A = (t, n) => ({ type: t, models: n, items: [], opts: [] });
   const g = (limit) => R.createGame({ seed: 3, armies: [[A('he_spearmen', 10)], [A('woc_warriors', 10)]], factions: ['he', 'woc'], limit, scn: 'waystones' });
   const a = g(4000), b = g(2000);
-  ok(a.tw === 108 && a.th === 72 && a.zones.every((z) => Math.abs(z.y1 - z.y0 - 18) < 0.01 && z.x0 === 0 && z.x1 === 108), JSON.stringify([a.tw, a.th, a.zones]));
-  ok(b.tw === 72 && b.th === 48 && b.zones.every((z) => Math.abs(z.y1 - z.y0 - 12) < 0.01), JSON.stringify([b.tw, b.th, b.zones]));
+  ok(a.tw === 108 && a.th === 72 && (Math.abs(a.zones[0].y1 - a.zones[0].y0 - 18) < 0.01 && a.zones[0].x0 === 0 && a.zones[0].x1 === 108 && Math.abs(a.zones[1].y1 - a.zones[1].y0 - 27) < 0.01 && a.zones[1].x0 === 9 && a.zones[1].x1 === 99), JSON.stringify([a.tw, a.th, a.zones]));
+  ok(b.tw === 72 && b.th === 48 && (Math.abs(b.zones[0].y1 - b.zones[0].y0 - 12) < 0.01 && b.zones[0].x0 === 0 && b.zones[0].x1 === 72 && Math.abs(b.zones[1].y1 - b.zones[1].y0 - 18) < 0.01 && b.zones[1].x0 === 6 && b.zones[1].x1 === 66), JSON.stringify([b.tw, b.th, b.zones]));
   ok(a.ways.every((w) => w.y === a.th / 2), 'las piedras siguen en la línea central');
 });
 for (const r of rows.filter((x) => ['OK', 'DEFECTO', 'PARCIAL', 'DEFECTO_ABIERTO'].includes(x.veredicto))) T(`v902-d-${r.id}`, r.motor, r.entrada.slice(0, 190), () => { ok(r.veredicto === 'OK' || r.veredicto === 'DEFECTO' || r.veredicto === 'PARCIAL', `${r.id}: ${r.veredicto} ${r.nota.slice(-150)}`); });
