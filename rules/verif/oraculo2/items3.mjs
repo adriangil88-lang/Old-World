@@ -43,7 +43,7 @@ import { wearAny } from '../auto/behavior/tests/_items.mjs';
 let nw = 0, cw = 0, fw = 0;
 const umbral = (key) => { for (let v = 2; v <= 6; v++) { const w = wearAny(key); cur(w.s); diceAll(v); const r = R.woundAndSave(w.s, w.u, 1, 10, 10, { noArmour: true, noRegen: true, auto: true }); if (r.through === 0) return v; } return 7; };
 for (const [k, it] of Object.entries(DATA.ITEMS)) {
-  if (it.scr || it.cat === 's') continue;
+  if (it.scr || k === '__plain') continue;
   const ln = +(/:(\d+)$/.exec(itemLine(k))?.[1] || 0), pref = prefFiles(ln), rx = EN[k] || (AUTO[k] ? AUTO[k].replace(/ +/g, '\\s+') : null); if (!rx) continue;
   const h = L.locate(rx, [...pref, ...SRC_FILES.filter((f) => !pref.includes(f))], it.cost); if (!h) continue;
   const t0 = block(h.f, h.line, 14, h.idx).split('\n'); const fin = t0.findIndex((l, j) => j > 1 && /\.{4,}\s*\d+\s*points/i.test(l)); const b = (fin > 0 ? t0.slice(0, fin) : t0).join(' ').replace(/\s+/g, ' ');
@@ -53,6 +53,21 @@ for (const [k, it] of Object.entries(DATA.ITEMS)) {
   n++; const esp = +m[1] + (MUT === 'WARD' ? 1 : 0); if (got !== esp) { fw++; bad(`${k} (${it.name}): salvación especial ${got}+ en el motor, libro ${m[1]}+ [${h.f}:${h.line}]`); }
 }
 console.log(`Salvaciones especiales: ${nw} objetos con «Ward Save» en el libro, ${cw} sin condiciones comparados, ${fw} fallos`);
+
+// ── Armas de disparo de objetos (rangedI): alcance, F y FP desde la fila «Ranged N" S AP» / «N" S AP» del texto inglés ──
+let nr = 0, cr_ = 0;
+for (const [k, it] of Object.entries(DATA.ITEMS)) {
+  if (!it.rangedI || it.scr) continue;
+  const ln = +(/:(\d+)$/.exec(itemLine(k))?.[1] || 0), pref = prefFiles(ln), rx = EN[k] || (AUTO[k] ? AUTO[k].replace(/ +/g, '\\s+') : null); if (!rx) continue;
+  const h = L.locate(rx, [...pref, ...SRC_FILES.filter((f) => !pref.includes(f))], it.cost); if (!h) continue; nr++;
+  const t0 = block(h.f, h.line, 26, h.idx).split('\n'); const fin = t0.findIndex((l, j) => j > 1 && /\.{4,}\s*\d+\s*points/i.test(l)); const b = (fin > 0 ? t0.slice(0, fin) : t0).join('\n');
+  const m = /(?:Ranged|Missile|Shooting)?\s*(\d{1,2})["”″']{1,2}\s+(\d+)\s+([-−–]|[-−–]?\d)\s/.exec(b); if (!m) continue; cr_++;
+  const rg = it.rangedI; n += 3;
+  if (rg.range !== +m[1] + (MUT === 'RNG' ? 1 : 0)) bad(`${k} (${it.name}): alcance ${rg.range}" en el motor, libro ${m[1]}" [${h.f}:${h.line}]`);
+  if (rg.s !== +m[2]) bad(`${k} (${it.name}): F de disparo ${rg.s}, libro ${m[2]} [${h.f}:${h.line}]`);
+  const ap = /^[-−–]$/.test(m[3]) ? 0 : Math.abs(+m[3].replace('−', '-')); if ((rg.ap || 0) !== ap) bad(`${k} (${it.name}): FP de disparo ${rg.ap || 0}, libro ${ap} [${h.f}:${h.line}]`);
+}
+console.log(`Armas de disparo de objetos: ${nr} localizadas, ${cr_} con fila legible`);
 console.log(`Armas mágicas: ${comparados} armas comparadas (${omitidos} sin tabla legible), ${n} comprobaciones, ${fallos} fallos`);
 if (process.env.MUT) process.exit(fallos ? 1 : 0);
 if (fallos || comparados < 60 || cw < 10) process.exit(1);
