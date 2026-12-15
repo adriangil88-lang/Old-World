@@ -1,0 +1,6 @@
+// v952 — oráculo 2: runas enanas acumulables («For each Rune of X…») y coherencia texto inglés ↔ motor de todos los objetos (un solo uso, restricciones de portador, objetos arcanos solo para Magos)
+import { execFileSync } from 'node:child_process';
+import { T, ok } from '../lib.mjs';
+const run = (f) => { try { return { out: execFileSync('node', [new URL('../../../oraculo2/' + f, import.meta.url).pathname], { encoding: 'utf8', timeout: 240000 }), code: 0 }; } catch (e) { return { out: String(e.stdout || e.message), code: e.status ?? 1 }; } };
+T('oraculo2-runas', 'Forjadas en Fuego: Weapon/Armour/Talismanic Runes', 'Las runas enanas se acumulan por runa (F, FP, Ataques, HA, I, R, salvación de escudo) y las maestras dan su valor fijo', () => { const r = run('runas.mjs'); ok(r.code === 0 && /Runas enanas: \d+ comprobaciones, 0 fallos/.test(r.out), r.out.slice(-500)); });
+T('oraculo2-objetos-coherencia', 'Core p.209-211 + Arcane Journals', 'Todos los objetos: «Single use» ↔ un solo uso, «infantry only», «General/BSB only» y «Only Wizards can purchase Arcane Items» coinciden con el motor', () => { const r = run('items5.mjs'); ok(r.code === 0 && /Coherencia de objetos: \d+ comprobaciones, 0 fallos/.test(r.out), r.out.slice(-500)); });
