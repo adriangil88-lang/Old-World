@@ -4304,7 +4304,7 @@ function growRear(s, h) {
     let done = false;
     for (const sg of dW > 1e-6 ? [0, 1, -1] : [0]) { const q = { x: x0 - c * dD / 2 - sn * sg * dW / 2 * -1 * -1, y: y0 - sn * dD / 2 + c * sg * dW / 2 }; q.x = x0 - c * dD / 2 + (-sn) * sg * dW / 2; q.y = y0 - sn * dD / 2 + c * sg * dW / 2; if (!bad(q)) { h.x = q.x; h.y = q.y; done = true; break; } }
     if (!done && f0 < h.models) for (let extra = 1; extra <= 12 && !done; extra++) { h.files = Math.min(h.models, f0 + extra); const d1 = dims(h), q = { x: x0 - c * Math.max(0, d1.d - k.d) / 2, y: y0 - sn * Math.max(0, d1.d - k.d) / 2 }; if (!bad(q)) { h.x = q.x; h.y = q.y; done = true; } }
-    if (!done) { h.files = f0; h.x = x0 - c * dD / 2; h.y = y0 - sn * dD / 2; }
+    if (!done) { h.files = f0; h.x = x0 - c * dD / 2; h.y = y0 - sn * dD / 2; const ev9 = []; nudgeFriends(s, h, ev9); s.log.push(...ev9.map((e) => e.msg)); }
   }
   const d2 = dims(h); h._gd = { d: d2.d, w: d2.w, x: h.x, y: h.y, m: h.models };
 }
@@ -5857,6 +5857,20 @@ const causesFearU = (e) => causesFear(e) || joinedLive(e).some((j) => causesFear
 export const fearUS = (e) => { const ch = joinedLive(e).filter((j) => causesFear(j)); if (!(e.joined || []).some((j) => j.models > 0) || (!causesFear(e) && !ch.length)) return usOf(e); return (causesFear(e) ? e.models * D(e).us : 0) + ch.reduce((t, j) => t + D(j).us, 0); };
 export const fearsFrom = (u, e) => !fervour(u) && !darkImm(u) && (causesFearU(e) || gloamF(e, u) || (has(u, 'fearElves') && isElf(e)) || (['warBeasts', 'swarm'].includes(D(u).tt) && !has(u, 'runPack') && (has(e, 'flaming') || itemsOf(e).some((i) => i.flaming)))); // Ataques flamígeros: Miedo a bestias y enjambres (Core p.168)
 
+// v949 (decisión del jugador tras consultar Core p.178 «Shrinking Units», p.131 Contacto accidental, p.126 Chariot Runner): si la reforma de una unidad (Lanza embotada, modelos recuperados) la deja SOBRE una unidad amiga, se mantiene el contacto con el enemigo y la unidad amiga no trabada se aparta por la MÍNIMA distancia posible; solo si no hay hueco queda un solape mínimo (aviso)
+function nudgeFriends(s, x, ev) {
+  for (const o of s.units.filter((q) => q !== x && q.models > 0 && q.owner === x.owner && !q.garrison && footOverlap(x, q, 0.01))) {
+    if (isEngaged(s, o)) { logE(ev, `${x.name} solapa con ${o.name}, que está trabada en combate y no puede apartarse: queda un solape mínimo`, { k: 'hold', id: x.id, owner: x.owner }); continue; }
+    const a0 = Math.atan2(o.y - x.y, o.x - x.x); let best = null;
+    for (let d = 0.25; d <= 8 && !best; d += 0.25) for (const da of [0, Math.PI / 8, -Math.PI / 8, Math.PI / 4, -Math.PI / 4, Math.PI * 3 / 8, -Math.PI * 3 / 8, Math.PI / 2, -Math.PI / 2, Math.PI * 5 / 8, -Math.PI * 5 / 8, Math.PI * 3 / 4, -Math.PI * 3 / 4, Math.PI]) {
+      const q = { x: o.x + Math.cos(a0 + da) * d, y: o.y + Math.sin(a0 + da) * d, face: o.face };
+      if (!checkPlacement(s, o, q, { ignore: [o.id], enemyGap: 1 }) && !footOverlap({ ...o, ...q }, x, 0.01)) { best = { ...q, d }; break; }
+    }
+    if (!best) { logE(ev, `${x.name} solapa con ${o.name} y no hay hueco para apartarla: queda un solape mínimo`, { k: 'hold', id: x.id, owner: x.owner }); continue; }
+    announce(s, ev, `${o.name} se aparta ${best.d.toFixed(2)}" (la mínima distancia posible) para no solaparse con ${x.name}, que mantiene el contacto con el enemigo`, { k: 'hold', id: o.id, owner: o.owner });
+    o.x = best.x; o.y = best.y;
+  }
+}
 // Lanza embotada (FoF p.110): se reforma de inmediato en Orden cerrado con tantos modelos al frente como rangos completos tenía
 function bluntLance(s, x, ev, why, foe) {
   if (!x.lance || x.models < 3) return;
@@ -5865,6 +5879,7 @@ function bluntLance(s, x, ev, why, foe) {
   x.lance = false; x.files = Math.max(2, Math.min(x.models, full));
   const nw = dims(x), sh = (old.d - nw.d) / 2 * (rearC ? -1 : 1); x.x += Math.cos(x.face) * sh; x.y += Math.sin(x.face) * sh;
   logE(ev, `${x.name}: la Lanza se embota (${why}) y se reforma en Orden cerrado`, { k: 'hold', id: x.id, owner: x.owner });
+  nudgeFriends(s, x, ev);
 }
 // Carga de apoyo: al final de los movimientos de carga, el destacamento que la declaró carga fuera de secuencia a la unidad que cargó a su unidad regimental
 function supportCharges(s, ev) {
