@@ -1,0 +1,6 @@
+// v945 — oráculo 2: las tablas de impactar y herir (leídas del texto de core.txt) y las salvaciones (armadura con AP y especial, Core p.142/149-150) coinciden con el motor
+import { execFileSync } from 'node:child_process';
+import { T, ok } from '../lib.mjs';
+const run = (f) => { try { return { out: execFileSync('node', [new URL('../../../oraculo2/' + f, import.meta.url).pathname], { encoding: 'utf8', timeout: 120000 }), code: 0 }; } catch (e) { return { out: String(e.stdout || e.message), code: e.status ?? 1 }; } };
+T('oraculo2-tablas-libro', 'Core p.148-149 (tablas de impactar y herir)', '200 celdas leídas del texto del libro: HA×HA para impactar y F×R para herir (un 1 natural falla; «demasiado resistente» = imposible)', () => { const r = run('tablas.mjs'); ok(r.code === 0 && /200 celdas comprobadas, 0 fallos/.test(r.out), r.out.slice(-300)); });
+T('oraculo2-salvaciones-libro', 'Core p.142 / p.149-150 (salvaciones)', 'armadura 2+…6+ con AP 0…−6 y salvación especial 2+…6+ (nunca modificada por AP), todos los resultados del dado; un 1 natural siempre falla', () => { const r = run('salvaciones.mjs'); ok(r.code === 0 && /420 combinaciones, 0 fallos/.test(r.out), r.out.slice(-300)); });
