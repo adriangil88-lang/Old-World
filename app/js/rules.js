@@ -2560,7 +2560,7 @@ function ldOf(s, u, noWb = false, rule = false) { // rule=true: chequeo exigido 
 // Lamento de Desesperanzas (Duendes del Bosque): −1 Ld a los chequeos de Miedo, Pánico y Terror a 6" del portador
 const psyLd = (s, u) => { const b = ldOf(s, u), a1 = herdBM(s).some((x) => x.c.owner !== u.owner && polyDist(corners(u), terrainPoly(x.H)) <= 12 + 1e-6) ? 1 : 0, a2 = s.units.some((e) => e.models > 0 && e.owner !== u.owner && !e.fleeing && auraNear(e, u, (b) => b.weijin, 12)) ? 1 : 0, a3 = !has(u, 'boldest') && s.units.some((e) => e.models > 0 && e.owner !== u.owner && !e.fleeing && auraNear(e, u, (i) => i.lament, 6)) ? 1 : 0; if (LASTLD && LASTLD.id === u.id) { if (a1) LASTLD.rows.push(['Piedra de la Manada enemiga a 12"', -a1]); if (a2) LASTLD.rows.push(['Estandarte Weijin enemigo a 12"', -a2]); if (a3) LASTLD.rows.push(['Lamento enemigo a 6"', -a3]); } return Math.max(2, b - a1 - a2 - a3); }; // v843l: igual que antes, anotando cada resta
 const rectDist = (p, t) => pointRectDist(p, t);
-const DRAGON_BOW = { range: 36, s: 6, ap: 2, shots: 1, ab: 0, dmg: '2', sr: [] };
+const DRAGON_BOW = { range: 36, s: 6, ap: 2, shots: 1, ab: 0, dmg: '2', magical: true, sr: [] }; // fof.txt:3076: Magical Attacks
 const VAUL = (u) => ({ range: 32, s: Math.min(10, D(u).S + 1), ap: 2, ab: 0, shots: 1, dmg: '2', flaming: true, magical: true, sr: [] });
 const ARQUEBUS = { range: 36, s: 5, ap: 2, shots: 1, ab: 1, dmg: 'D3', magical: true, sr: [] }; // FAQ: Ataques mágicos
 const RGI = (u) => { const i = itemsOf(u).find((x) => x.rangedI), r = i.rangedI; return { ...r, s: r.sOwn ? D(u).S : r.s }; }; // arma a distancia de objeto (Tomador de Vidas, Diente de Hidra)

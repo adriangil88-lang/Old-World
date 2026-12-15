@@ -1,0 +1,6 @@
+// v954 — oráculo 2: las 44 armas de tabla OCR ilegible (transcritas a mano) y los 18 objetos de bloque ambiguo (fuente exacta) frente al motor
+import { execFileSync } from 'node:child_process';
+import { T, ok } from '../lib.mjs';
+const run = (f) => { try { return { out: execFileSync('node', [new URL('../../../oraculo2/' + f, import.meta.url).pathname], { encoding: 'utf8', timeout: 240000 }), code: 0 }; } catch (e) { return { out: String(e.stdout || e.message), code: e.status ?? 1 }; } };
+T('oraculo2-armas-ilegibles', 'Core p.211 + Forjadas en Fuego + Arcane Journals + FAQ Cathay', 'Las 44 armas con tabla ilegible por OCR (runas, Espada Demoníaca, arcos, Cathay, runas de ingeniero…) coinciden con el texto inglés', () => { const r = run('items6.mjs'); ok(r.code === 0 && /Armas ilegibles \(a mano\): \d+ armas, \d+ comprobaciones, 0 fallos/.test(r.out), r.out.slice(-500)); });
+T('oraculo2-objetos-ambiguos', 'Core p.209-211 + Arcane Journals + FAQ', 'Los 18 objetos de bloque OCR ambiguo, con fuente exacta, coinciden con el motor (un solo uso por FAQ, Disipación, Escupespinas…)', () => { const r = run('items7.mjs'); ok(r.code === 0 && /Objetos de bloque ambiguo \(fuente exacta\): \d+ comprobaciones, 0 fallos/.test(r.out), r.out.slice(-500)); });

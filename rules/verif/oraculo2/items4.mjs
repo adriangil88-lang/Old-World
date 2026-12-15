@@ -14,7 +14,7 @@ const STAT = { Movement: 'M', 'Weapon Skill': 'WS', Strength: 'S', Toughness: 'T
 function texto(k, it) {
   const ln = +(/:(\d+)$/.exec(itemLine(k))?.[1] || 0), pref = prefFiles(ln), rx = EN[k] || (AUTO[k] ? AUTO[k].replace(/ +/g, '\\s+') : null); if (!rx) return null;
   const h = L.locate(rx, [...pref, ...SRC_FILES.filter((f) => !pref.includes(f))], it.cost); if (!h) return null;
-  const t0 = block(h.f, h.line, 22, h.idx).split('\n'); const fin = t0.findIndex((l, j) => j > 1 && /\.{4,}\s*\d+\s*points/i.test(l));
+  const t0 = block(h.f, h.line, 22, h.idx).split('\n'); const fin = t0.findIndex((l, j) => j > 1 && (/\.{4,}\s*\d+\s*points/i.test(l) || /^[A-ZÆ‘’][^.]{3,70}\s\.{8,}/.test(l.trim())));
   return { h, b: (fin > 0 ? t0.slice(0, fin) : t0).join(' ').replace(/\s+/g, ' ') };
 }
 const frases = (b) => b.split(/(?<=[.!?])\s+/);

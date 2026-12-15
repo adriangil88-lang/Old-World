@@ -23,7 +23,7 @@ for (const [k, it] of Object.entries(DATA.ITEMS)) {
   if (it.scr || k === '__plain') continue;
   const ln = +(/:(\d+)$/.exec(itemLine(k))?.[1] || 0), pref = prefFiles(ln), rx = EN[k] || (AUTO[k] ? AUTO[k].replace(/ +/g, '\\s+') : null); if (!rx) { sin++; continue; }
   const h = L.locate(rx, [...pref, ...SRC_FILES.filter((f) => !pref.includes(f))], it.cost); if (!h) { sin++; continue; }
-  const t0 = block(h.f, h.line, 22, h.idx).split('\n'); const fin = t0.findIndex((l, j) => j > 1 && /\.{4,}\s*\d+\s*points/i.test(l)); const b = (fin > 0 ? t0.slice(0, fin) : t0).join(' ').replace(/\s+/g, ' ');
+  const t0 = block(h.f, h.line, 22, h.idx).split('\n'); const fin = t0.findIndex((l, j) => j > 1 && (/\.{4,}\s*\d+\s*points/i.test(l) || /^[A-ZÆ‘’][^.]{3,70}\s\.{8,}/.test(l.trim()))); const b = (fin > 0 ? t0.slice(0, fin) : t0).join(' ').replace(/\s+/g, ' ');
   const frases = b.split(/(?<=[.!?])\s+/);
   // (a) un solo uso: «Single use.» como frase propia o «once per game»
   const unico = frases.slice(0, 5).some((f) => /^\s*Single use\b/i.test(f) || /\bonce per game\b/i.test(f) || /\bone use only\b/i.test(f)); if (unico || ONCE_F(it, k)) {
