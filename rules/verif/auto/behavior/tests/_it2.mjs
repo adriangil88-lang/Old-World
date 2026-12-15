@@ -5,10 +5,11 @@ const { ITEMS, UNITS } = DATA;
 const STD = { empire: 'state_troops', orcs: 'orc_boyz', wood: 'we_glade_guard', bm: 'bm_gor', bret: 'br_men_at_arms', woc: 'woc_warriors', tk: 'tk_warriors', he: 'he_spearmen', dw: 'dw_warriors', de: 'de_warriors', lm: 'lm_saurus', sk: 'sk_clanrats', vc: 'vc_skeletons', dm: 'dm_plaguebearers', ok: 'ok_gnoblars', cd: 'cd_guard', ct: 'ct_jade' };
 export const FILE = 'app/js/data.js (ITEMS: texto del objeto)';
 // el portador (objeto o estandarte) como jugador 1 frente a un rival estándar del jugador 0
+if (!ITEMS.__plain) ITEMS.__plain = { name: 'arma mágica lisa (prueba)', cat: 'w', cost: 0, scr: true, text: 'Arma mágica lisa (solo para pruebas).' }; // el arma mágica sustituye a la de mano: el portador de referencia lleva una sin bonos
 export function bearer(key, o = {}) {
   const it = key ? ITEMS[key] : ITEMS[o.like]; const std = it.cat === 's' || !!it.bn; const type = o.type || (std ? (o.stdType || STD[it.fac || 'empire'] || 'state_troops') : carrierOf(it)); const fac = UNITS[type].faction === 'merc' ? 'empire' : UNITS[type].faction;
   const sh = (o.phase ?? 'shoot') === 'shoot'; const foe = o.foe || (sh ? (fac === 'empire' ? 'we_glade_guard' : 'handgunners') : (fac === 'empire' ? 'orc_boyz' : 'handgunners')); const ff = F(foe);
-  const s = game([{ type: foe, models: o.foeN || 10 }], [std ? { type, models: o.n || 20, std: true } : { type, models: 1, items: key ? [key] : [] }], { f: [ff, fac], phase: o.phase || 'shoot', ...(o.g || {}) });
+  const s = game([{ type: foe, models: o.foeN || 10 }], [std ? { type, models: o.n || 20, std: true } : { type, models: 1, items: key ? [key] : (!o.bare && o.like && ITEMS[o.like]?.cat === 'w' && !ITEMS[o.like].rangedI ? ['__plain'] : []) }], { f: [ff, fac], phase: o.phase || 'shoot', ...(o.g || {}) });
   const t = U(s, type, 1), a = U(s, foe, 0); if (std && key) t.banner = key; put(a, 36, 40); put(t, 36, 26, Math.PI / 2); if (o.near) { put(t, 36, 24, Math.PI / 2); put(a, 36, 24 + (o.near)); }
   cur(s); return { s, a, t, type, foe };
 }
@@ -45,7 +46,7 @@ export function meleeHits(key, o = {}) {
 export const meleeThr = (key, o = {}) => { for (let v = 2; v <= 6; v++) { const r = meleeHits(key, { ...o, v }); if (r.h > 0) return v; } return 7; };
 // perfil de ataque (attackProfile) del portador contra un rival estándar; o.charge: el portador ha cargado este turno; o.foe: tipo del rival; o.like: control sin objeto
 export function profOf(key, o = {}) {
-  const b = bearer(key, { like: o.like, type: o.type, foe: o.foe, stdType: o.stdType, foeN: o.foeN || 5, phase: 'combat' }); put(b.t, 36, 24, -Math.PI / 2); engage(b.s, b.a, b.t); b.s.phase = 'combat'; b.s.active = 1; if (o.charge) { b.t.chargeOK = true; b.t.charged = true; b.t.chargeTarget = b.a.id; b.t.chargeSide = 'front'; b.t.chargeDist = 5; b.t.hasCharged = true; b.t.moved = true; }
+  const b = bearer(key, { like: o.like, type: o.type, foe: o.foe, stdType: o.stdType, foeN: o.foeN || 5, phase: 'combat', bare: o.bare }); put(b.t, 36, 24, -Math.PI / 2); engage(b.s, b.a, b.t); b.s.phase = 'combat'; b.s.active = 1; if (o.charge) { b.t.chargeOK = true; b.t.charged = true; b.t.chargeTarget = b.a.id; b.t.chargeSide = 'front'; b.t.chargeDist = 5; b.t.hasCharged = true; b.t.moved = true; }
   if (o.setup) o.setup(b); cur(b.s); return { ...b, P: R.attackProfile(b.t, b.a) };
 }
 // impactos de carga del portador (chargeImpacts) contra el rival estándar; devuelve {n impactos, w llamada a woundAndSave}

@@ -6,7 +6,7 @@ import { castThr, c5, sf5, setBook5, srcRefIn, bl, R, DATA, UN, game, U, put, cu
 import { melee } from './c7_h.mjs';
 import { shootNeed } from './c7_h.mjs';
 import { OCR, aref } from './c7_al1.mjs';
-const IT = DATA.ITEMS;
+const IT = DATA.ITEMS; if (!IT.__plain) IT.__plain = { name: 'arma mágica lisa (prueba)', cat: 'w', cost: 0, scr: true, text: 'Arma mágica lisa (solo para pruebas).' }; // el arma mágica sustituye a la de mano: referencia = arma mágica sin bonos
 const XT = (rx) => srcRefIn('rules/aj_westerland.txt', rx);
 const IS = (t, items, banner = null) => DATA.itemIssues(t, items, banner, false, 'grand');
 const bad = (t, k, rx, banner) => IS(t, banner ? [] : [k], banner ? k : null).some((x) => rx.test(x));
@@ -22,17 +22,17 @@ export function items() {
   // ---------------- armas
   { const k = 'aj_cackling', nm = 'Hoja Cacareante', r = A(/Cackling Blade|Cacklimg Blade/);
     c5(`${nm}: coste 65 pts`, r, () => cst(k, 65), dl(/aj_cackling: \{/));
-    c5(`${nm}: arma mágica: +1 Fuerza, −1 Perforación, Ataques mágicos (perfil de combate)`, A(/Cackling Blade © Combat/), () => { const a = P([]).p, b = P([k]).p; return b.S === a.S + 1 && b.ap === a.ap + 1 && IT[k].cat === 'w' || `S ${a.S}→${b.S} ap ${a.ap}→${b.ap}`; }, dl(/aj_cackling: \{/));
+    c5(`${nm}: arma mágica: +1 Fuerza, −1 Perforación, Ataques mágicos (perfil de combate)`, A(/Cackling Blade © Combat/), () => { const a = P(['__plain']).p, b = P([k]).p; return b.S === a.S + 1 && b.ap === a.ap + 1 && IT[k].cat === 'w' || `S ${a.S}→${b.S} ap ${a.ap}→${b.ap}`; }, dl(/aj_cackling: \{/));
     c5(`${nm}: Ataques extra (+D6): el portador suma el D6 (dados 3: 5 → 8 ataques)`, A(/Extra Attacks \(\+D6\), Magical Attacks/), () => { const f = (q) => { const r2 = melee('woc_lord', 1, 'state_troops', 10, { ax: { items: [k], gen: true }, q, d: 1 }); const m = /^Señor del Caos golpea a .*?\((\d+) ataques/m.exec(String(r2.m)); return { n: m ? +m[1] : -1, w: r2.a.wounds }; }; const a = f([3]); return a.n === 8 || `ataques ${a.n}`; }, rl(/cackleD6/));
     c5(`${nm}: si el D6 de Ataques extra saca un 6 natural, el portador pierde una Herida (11 ataques y Heridas 4 → 3)`, A(/If a natural 6 is rolled for the Extra Attacks/), () => { const f = (q) => { const r2 = melee('woc_lord', 1, 'state_troops', 10, { ax: { items: [k], gen: true }, q, d: 1 }); return r2.a.wounds; }; const a = f([6]), b = f([3]); return a === b - 1 || `Heridas con 6: ${a}; con 3: ${b}`; }, rl(/cackleD6/)); }
   { const k = 'aj_meteor', nm = 'Martillo Meteoro', r = A(/Meteor Hammer/);
     c5(`${nm}: coste 50 pts`, r, () => cst(k, 50), dl(/aj_meteor: \{/));
-    c5(`${nm}: Fuerza S (la del portador), Perforación −3, Ataques mágicos y Requiere dos manos`, A(/Meteor Hammer Combat S -3/), () => { const a = P([]).p, b = P([k]).p; return b.S === a.S && b.ap === 4 && IT[k].twoH === true || `S ${b.S} ap ${b.ap}`; }, dl(/aj_meteor: \{/));
+    c5(`${nm}: Fuerza S (la del portador), Perforación −3, Ataques mágicos y Requiere dos manos`, A(/Meteor Hammer Combat S -3/), () => { const a = P(['__plain']).p, b = P([k]).p; return b.S === a.S && b.ap === 3 && IT[k].twoH === true || `S ${b.S} ap ${b.ap}`; }, dl(/aj_meteor: \{/));
     c5(`${nm}: al herir, un 3+ siempre tiene éxito sea cual sea la Resistencia (contra R 10 se hiere con 3+; sin el martillo, con 5+)`, A(/a roll of a 3\+ is always a success/), () => { const f = (it) => { const r2 = melee('woc_lord', 1, 'tk_king_dragon', 1, { ax: { items: it }, d: 3 }); return /para herir (\d)\+/.exec(String(r2.m))?.[1]; }; return f([k]) === '3' && f([]) === '5' || `${f([k])} / ${f([])}`; }, rl(/wnd/));
-    c5(`${nm}: Requiere dos manos: el arma del motor la marca (twoH) y el escudo normal del portador no se usa con ella; el Escudo Levitante sí (ver Escudo Levitante)`, A(/Requires Two Hands/), () => IT[k].twoH === true && P([k]).p.ap === P([]).p.ap + 3 || 'twoH', rl(/twoH/)); }
+    c5(`${nm}: Requiere dos manos: el arma del motor la marca (twoH) y el escudo normal del portador no se usa con ella; el Escudo Levitante sí (ver Escudo Levitante)`, A(/Requires Two Hands/), () => IT[k].twoH === true && P([k]).p.ap === P(['__plain']).p.ap + 3 || 'twoH', rl(/twoH/)); }
   { const k = 'aj_hellaxe', nm = 'Hacha Forjada en el Infierno', r = A(/Hell-Forged Axe|Hell-forged Axe/);
     c5(`${nm}: coste 30 pts`, r, () => cst(k, 30), dl(/aj_hellaxe: \{/));
-    c5(`${nm}: +1 Fuerza, −1 Perforación, Perforante (3), Ataques flamígeros, Ataques mágicos`, A(/Hell-forged Axe Combat S\+1/), () => { const a = P([]).p, b = P([k]).p; return b.S === a.S + 1 && b.ap === a.ap + 1 && b.ab === 3 && b.flaming === true || `S ${b.S} ap ${b.ap} ab ${b.ab} flam ${b.flaming}`; }, dl(/aj_hellaxe: \{/)); }
+    c5(`${nm}: +1 Fuerza, −1 Perforación, Perforante (3), Ataques flamígeros, Ataques mágicos`, A(/Hell-forged Axe Combat S\+1/), () => { const a = P(['__plain']).p, b = P([k]).p; return b.S === a.S + 1 && b.ap === a.ap + 1 && b.ab === 3 && b.flaming === true || `S ${b.S} ap ${b.ap} ab ${b.ab} flam ${b.flaming}`; }, dl(/aj_hellaxe: \{/)); }
   { const k = 'aj_sorrow', nm = 'Espada del Pesar', r = A(/Sorrow/);
     c5(`${nm}: coste 30 pts`, r, () => cst(k, 30), dl(/aj_sorrow: \{/));
     c5(`${nm}: arma de proyectil: 30", F5, Perforación −1, Perforante (2), Ataques mágicos, Heridas múltiples (2)`, A(/Sword of Sorrow 30/), () => { const q = IT[k].rangedI; return q && q.range === 30 && q.s === 5 && q.ap === 1 && q.ab === 2 && q.dmg === 2 && q.magical === true || JSON.stringify(q); }, dl(/aj_sorrow: \{/));

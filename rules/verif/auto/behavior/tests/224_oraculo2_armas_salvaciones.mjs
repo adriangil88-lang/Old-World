@@ -1,0 +1,5 @@
+// v951 — oráculo 2: armas mágicas (F, FP, Perforante, flamígeras, Ataques adicionales) y salvaciones especiales de los objetos, recalculados desde las tablas INGLESAS de los libros
+import { execFileSync } from 'node:child_process';
+import { T, ok } from '../lib.mjs';
+const run = (f) => { try { return { out: execFileSync('node', [new URL('../../../oraculo2/' + f, import.meta.url).pathname], { encoding: 'utf8', timeout: 240000 }), code: 0 }; } catch (e) { return { out: String(e.stdout || e.message), code: e.status ?? 1 }; } };
+T('oraculo2-items-armas', 'Core p.211 Magic Weapons / RH Ensorcelled Weapons / tablas de objetos', 'El perfil real del portador (F, FP, Perforante, flamígera, Ataques adicionales) coincide con la tabla inglesa del arma mágica; el arma mágica sustituye a la de mano (FP de Armas hechizadas/Khopesh/Hojas de obsidiana no se suma)', () => { const r = run('items3.mjs'); ok(r.code === 0 && /Armas mágicas: \d+ armas comparadas.*, 0 fallos/.test(r.out) && /Salvaciones especiales: .* 0 fallos/.test(r.out), r.out.slice(-600)); });

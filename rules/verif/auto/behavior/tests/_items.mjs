@@ -14,9 +14,10 @@ export function carrierOf(it) {
 }
 // v843: portador sin armadura propia (copia del perfil con armadura 'none'): la prueba de una armadura mágica no es vacua cuando el portador ya llevaba una igual o mejor
 export function nakedType(type) { const id = type + '__nk'; if (!UNITS[id]) UNITS[id] = { ...UNITS[type], id, sr: [...UNITS[type].sr], arm: 'none', Sv: 7, avOpt: {} }; return id; }
+if (!ITEMS.__plain) ITEMS.__plain = { name: 'arma mágica lisa (prueba)', cat: 'w', cost: 0, scr: true, text: 'Arma mágica lisa (solo para pruebas).' };
 export function wearItem(key, o = {}) {
   const it = key ? ITEMS[key] : ITEMS[o.like.key]; const type = o.like ? o.like.type : o.naked ? nakedType(carrierOf(it)) : carrierOf(it); const fac = UNITS[type].faction;
-  const s = game([{ type, models: 1, items: key ? [key] : [] }], [{ type: o.foe || 'state_troops', models: 20 }], { f: [fac === 'merc' ? 'empire' : fac, fac === 'empire' ? 'orcs' : 'empire'] });
+  const s = game([{ type, models: 1, items: key ? [key] : (o.like && ITEMS[o.like.key]?.cat === 'w' && !ITEMS[o.like.key].rangedI ? ['__plain'] : []) }], [{ type: o.foe || 'state_troops', models: 20 }], { f: [fac === 'merc' ? 'empire' : fac, fac === 'empire' ? 'orcs' : 'empire'] });
   const u = U(s, type, 0), e = U(s, o.foe || 'state_troops', 1); engage(s, u, e); cur(s); if (o.charge) { u.chargeOK = true; u.chargeTarget = e.id; u.chargeSide = 'front'; }
   const P = R.attackProfile(u, e); return { s, u, e, P, type, key };
 }
