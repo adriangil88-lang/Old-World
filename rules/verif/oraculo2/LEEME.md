@@ -100,3 +100,7 @@ Siguen sin mapa localizable (los libros solo dicen «as shown on the map» y no 
 ### v958 (2) — PV de Winter's Teeth y Piedra Lunar
 - `vpwinter.mjs` (8 comprobaciones; MUT=W detectada): defensor +100 por carro que escapa y +100 si escapa el Ingeniero; atacante +100 por carro destruido (más los PV normales) y +100 si Kiknik mata al Ingeniero. Mapa del AJ Orcos p.18 contrastado con la imagen: atacante 9" arriba y abajo, defensor 12" de fondo con 12" de margen lateral y 9" libres; los carros laterales aparecen sin cota exacta en la imagen (el motor los pone a 18" del central).
 - `items8.mjs`: la Piedra Lunar ya se ejercita (dos bosques, portador silvano dentro de uno): 43 comprobaciones, 0 fallos. Los dos pergaminos de Battle March ya se ejercitaban.
+
+### v958 (3) — mapas del Core y de Battle March
+`escenarios4.mjs` (43 comprobaciones; mutaciones D/M/P detectadas): zonas de despliegue leídas de las imágenes del Core (p.288-313 del PDF) y del Battle March General's Companion (p.14-19 y 26-27). Todo coincide con el motor. Notas: en Gemelwald el mapa dibuja el pueblo hacia el lado del atacante pero el texto dice «en la mitad del defensor»; el motor sigue el texto (decisión ya documentada). En Drazgog's Raiders la cota del lateral (10") se mide a ojo sobre la imagen y la zona queda centrada (10..34).
+Siguen sin fuente de mapa: Châlons (AJ Altos Elfos), A Timely Arrival y Assault on Leonen (Dawn of the Storm Dragon): esos PDF ya no están en el entorno y el texto extraído no trae cotas.
