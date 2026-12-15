@@ -798,6 +798,9 @@ vc_necro_mortis	x_vc_mortis	0	M	vc_necro_mortis	bestias de tiro delante, tripula
 vc_acolyte_mortis	x_vc_mortis	0	G	vc_necro_mortis	bestias de tiro delante, tripulación detrás
 vc_acolyte_nightmare	x_vc_necro_nightmare	0	G	vc_necro_nightmare	cabeza de la montura/monstruo (y jinete) hacia el frente
 bm_wtroll	procedural	0	C	proc	cabeza de la montura/monstruo (y jinete) hacia el frente
+bm_occ_snot	procedural	0	C	proc	cara del modelo hacia el frente
+bm_occ_troll	procedural	0	C	proc	cara del modelo hacia el frente
+bm_occ_ogre	procedural	0	C	proc	cara del modelo hacia el frente
 bm_wmerc_hw	procedural	0	C	proc	cara del modelo hacia el frente
 bm_wmerc_sb	procedural	0	C	proc	cara del modelo hacia el frente
 bm_cart	procedural	0	C	proc	bestias de tiro delante, tripulación detrás

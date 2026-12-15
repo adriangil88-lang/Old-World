@@ -795,6 +795,7 @@ export const SCENARIOS = {
   shores: { name: 'Upon Shrouded Shores (Infamy)', desc: 'Atacante (jugador 0) en 12" del borde superior; defensor despliega primero y juega el primer turno. Dos marcadores de playa (+50 PV cada uno) y uno de guarnición (+100 PV) puntuables al final de cada turno por una unidad básica con US 10+ a 6". Duración aleatoria desde la ronda 4 (4+D6 ≥ 9 termina).', z: [R_(0, 36, 72, 48), R_(0, 0, 72, 12)], f: [-Math.PI / 2, Math.PI / 2], first: 1, forceG: true, gend: 'random', rndFrom: 4, rndSum: 9, marks: [{ x: 18, y: 36, vp: 50 }, { x: 54, y: 36, vp: 50 }, { x: 36, y: 12, vp: 100 }] },
   waystones: { name: 'The Toppling of the Waystones (Infamy)', desc: 'Piedra de los elfos (rasgo especial) en el centro. Conductos arcanos: +1 a lanzar a 12" (−2 en la tabla de disfunciones). Niebla densa: −1 a impactar a unidades a 12". Seis rondas o punto de ruptura (25 % de la US). +250 PV por piedra controlada al final. El defensor juega primero.', z: [R_(0, 36, 72, 48), R_(6, 0, 66, 18)], f: [-Math.PI / 2, Math.PI / 2], first: 1, forceG: true, gend: 'break', turns: 6, way: true, feat: { id: 'tf', kind: 'ruin', x: 36, y: 24, w: 6, h: 6 }, obj: { at: 'end', vp: 250, rad: 6, way: true } },
   seize: { name: 'Seize the Tower (Infamy, 500 pts)', desc: 'Mesa de 44"x30" y listas de 500 puntos. Dos franjas de 36,5"x7,5" (A arriba hasta 7,5" del borde derecho; B abajo desde 7,5" del borde izquierdo), 7,5" libres hasta la línea central. Cinco rondas. Torre en el centro: +100 PV a quien la controle al final; +50 PV por matar o hacer huir al General; +25 PV por estandarte capturado.', zf: (W, H) => ({ z: [{ x0: 0, y0: 0, x1: W - 7.5, y1: 7.5 }, { x0: 7.5, y0: H - 7.5, x1: W, y1: H }], f: [Math.PI / 2, -Math.PI / 2] }), z: [R_(0, 0, 36.5, 7.5), R_(7.5, 22.5, 44, 30)], f: [Math.PI / 2, -Math.PI / 2], tbl: { w: 44, h: 30 }, turns: 5, feat: { id: 'tf', kind: 'building', tower: true, x: 36, y: 24, w: 5, h: 5 }, obj: { at: 'end', vp: 100, rad: 6, tower: true } },
+  bm_reclaim: { bm: true, native: true, noObj: true, name: 'Battle March: Reclaim the Tower', desc: 'Mesa de 44"x30", listas Battle March de 600 puntos con cualquier ejército. El ganador de la tirada decide quién ataca y quién defiende; el defensor despliega primero y el ganador elige quién juega el primer turno. Dos franjas de 36,5"x7,5" (A arriba hasta 7,5" del borde derecho; B abajo desde 7,5" del borde izquierdo). Torre (máx. 5") en el centro, Ubicación estratégica ocupable por cualquier unidad de infantería o personaje de cualquier tamaño. Al intentar entrar por primera vez hay un Ocupante descontento (D6: 1 Enjambre de Snotlings, 2-3 Troll durmiente, 4-5 Ogro hambriento, 6 Mago dudoso). +100 PV a quien controle la torre al final. Cinco rondas.', zf: (W, H) => ({ z: [{ x0: 0, y0: 0, x1: W - 7.5, y1: 7.5 }, { x0: 7.5, y0: H - 7.5, x1: W, y1: H }], f: [Math.PI / 2, -Math.PI / 2] }), z: [R_(0, 0, 36.5, 7.5), R_(7.5, 22.5, 44, 30)], f: [Math.PI / 2, -Math.PI / 2], tbl: { w: 44, h: 30 }, turns: 5, feat: { id: 'tf', kind: 'building', tower: true, reclaim: true, x: 36, y: 24, w: 5, h: 5 }, obj: { at: 'end', vp: 100, rad: 6, tower: true } },
   timely: { two: true, dawnMap: true, name: 'A Timely Arrival (Dawn of the Storm Dragon I)', desc: 'Atacante (Caos, 2.500 pts) en zona de 12" del borde inferior; el defensor escribe DOS listas: la Guarnición (Imperio, 1.000 pts, general Capitán) que despliega en la zona A (24"x9", centrada, a 12" de la zona del atacante) y la Fuerza de socorro (Flota de Jade, 1.500 pts) que despliega en la zona B (12" del borde superior). Orden: guarnición, luego el atacante entero, luego el socorro. El atacante juega primero; seis rondas o rendición. Atacante: +100 PV por cada personaje enemigo muerto; defensor: +100 PV por cada personaje de la Guarnición vivo al final. Terreno: mapa del libro o generador Wasteland.', z: [R_(0, 36, 72, 48), R_(0, 0, 72, 12)], f: [-Math.PI / 2, Math.PI / 2], first: 0, turns: 6, gend: 'fixed', forceG: true },
   leonen: { name: 'Assault on Leonen (Dawn of the Storm Dragon II)', desc: 'Ruinas de Leonen. Atacante (Jade, 3.000) juega primero. Seis rondas. Atacante: +50 PV por unidad con US 10+ entera en la zona enemiga; defensor: +50 PV por cada máquina de guerra enemiga destruida.', z: [R_(0, 36, 72, 48), R_(0, 0, 72, 12)], f: [-Math.PI / 2, Math.PI / 2], first: 0, turns: 6, gend: 'fixed', forceG: true },
   ruins: { name: 'The Ruins of Hollum (Arcane Journal Caos)', desc: 'Monumento de Frydaal (monolito arcano y monumento de gloria) sobre el borde de la zona del defensor (a 12" del borde norte, centrado). El defensor despliega en 12" del borde norte a todo lo ancho; el atacante, en una zona de 12" a 6" del borde sur y 6" de los laterales. Atacante (Gran Ejército del Imperio, 2.500) juega primero, seis rondas. Defensor: Lobos del Mar con Frydaal de General; sus personajes repiten la Mirada de los Dioses (Juicio de los Dioses). Los Emboscadores del atacante entran por el borde sur. Defensor: +50 PV por personaje atacante muerto en desafío; atacante: +50 PV por personaje vivo y sin huir.', z: [R_(6, 30, 66, 42), R_(0, 0, 72, 12)], f: [-Math.PI / 2, Math.PI / 2], first: 0, turns: 6, gend: 'fixed', forceG: true, feat: { id: 'tf', kind: 'ruin', x: 36, y: 12, w: 6, h: 6, special: true, monolith: true, monument: true, scnFeat: true } },
@@ -847,6 +848,7 @@ export const modeOf = (scn) => (SCENARIOS[scn]?.bm ? 'bm' : 'normal');
 function bmGeom(id, W, H) {
   const P = Math.PI, mx = W / 2, my = H / 2;
   switch (id) {
+    case 'bm_reclaim': return SCENARIOS.bm_reclaim.zf(W, H); // Reclaim the Tower: franjas de 36,5"x7,5" (mapa del escenario)
     case 'bm_close': return { z: [{ x0: 0, y0: 0, x1: mx, y1: my, excl: { x: mx, y: my, r: 7.5 } }, { x0: mx, y0: my, x1: W, y1: H, excl: { x: mx, y: my, r: 7.5 } }], f: [0, P] };
     case 'bm_opposed': return { z: [{ x0: 0, y0: 0, x1: W, y1: H - 18, poly: [{ x: 0, y: 0 }, { x: W, y: 0 }, { x: 0, y: H - 18 }] }, { x0: 0, y0: 18, x1: W, y1: H, poly: [{ x: 0, y: H }, { x: W, y: H }, { x: W, y: 18 }] }], f: [0, P] };
     case 'bm_meeting': return { z: [{ x0: 0, y0: 0, x1: W - 11, y1: 7.5 }, { x0: 11, y0: H - 7.5, x1: W, y1: H }], f: [P / 2, -P / 2] };
@@ -1127,7 +1129,7 @@ function spawnEdge(s, owner, type, n, name, ev, extra = {}, pt = null) { // pt: 
 // Primer turno por tirada (libros): [+1 a quien termina de desplegar primero, el ganador ELIGE quién juega primero (si no, el ganador juega primero)]
 // Core p.285-286 (Upon the Field of Glory, Odo Todmeyer, Gisoreux Gap, Lonely Tower, Drakwald Forest Incident): gana y juega primero, +1; Pine Crags: gana y juega primero, sin +1.
 // Matched Play Guide p.28: gana y elige, +1. Seize the Tower (Infamy) y Battle March (mapas, p.28): gana y elige, sin +1. Battle March, Sturdham: gana y juega primero. Drawn Battlelines (Matched Play Guide, sin párrafo de primer turno propio): regla general de la guía, el ganador elige y +1.
-const RO = { shadow: [0, 1], hallow: [0, 1], monolith: [1, 0], surprise: [1, 0], glory: [1, 0], odo: [1, 0], gisoreux: [1, 0], tower: [1, 0], meet: [1, 0], drawn: [1, 1], flank: [0, 0], koth: [1, 1], close: [1, 1], encircle: [1, 1], chance: [1, 1], seize: [0, 1], bm_pitched: [0, 1], bm_random: [0, 1], bm_close: [0, 1], bm_opposed: [0, 1], bm_meeting: [0, 1], bm_pass: [0, 1], bm_outflank: [0, 1], bm_sturdham: [0, 0] };
+const RO = { shadow: [0, 1], hallow: [0, 1], monolith: [1, 0], surprise: [1, 0], glory: [1, 0], odo: [1, 0], gisoreux: [1, 0], tower: [1, 0], meet: [1, 0], drawn: [1, 1], flank: [0, 0], koth: [1, 1], close: [1, 1], encircle: [1, 1], chance: [1, 1], seize: [0, 1], bm_reclaim: [0, 1], bm_pitched: [0, 1], bm_random: [0, 1], bm_close: [0, 1], bm_opposed: [0, 1], bm_meeting: [0, 1], bm_pass: [0, 1], bm_outflank: [0, 1], bm_sturdham: [0, 0] };
 // El Catalejo del Montaraz (Battle March): +1 a la tirada del primer turno si el General lo lleva; si ambos Generales lo llevan, una tirada enfrentada decide cuál es auténtico
 const glassHas = (s, o) => s.units.some((u) => u.owner === o && [u, ...(u.joined || [])].some((m) => m.models > 0 && D(m).general && (m.items || []).includes('bm_glass')));
 function glassMod(s, o) {
@@ -1154,6 +1156,7 @@ function rollOffWhy(s, why) {
     else if (zc) { purpose = `Decide quién elige la zona de despliegue; el ganador además coloca la primera unidad en «${nm}».`; gets.push(['Zona de despliegue', quad ? 'Elige una zona (A1, A2, B1 o B2); el rival ocupa la opuesta de la misma letra' : 'Elige la suya (A o B); el rival tendrá la otra'], ['Primera unidad', 'La coloca el ganador (lo fija el escenario)']); }
     else if (fw) { purpose = `Decide quién coloca la primera unidad en «${nm}» (la zona de cada bando la fija el mapa).`; gets.push(['Primera unidad', 'La coloca el ganador (lo fija el escenario)']); }
     else { purpose = `Decide quién coloca la primera unidad en «${nm}» (despliegue alterno por unidades; la zona de cada bando la fija el mapa).`; gets.push(['Primera unidad', 'Elige quién la coloca: él mismo o el rival']); }
+    if (R[1] === 'zdef') { purpose = `Decide quién ataca y quién defiende en «${nm}»: el ganador elige su zona (A: atacante, B: defensor); el defensor despliega la primera unidad.`; gets.length = 0; gets.push(['Atacante o defensor', 'El ganador elige su zona de despliegue (A o B) y con ella su papel'], ['Primera unidad', 'La coloca el defensor (Core p.285: «empezando por el defensor»)']); }
     gets.push(['Después', 'Los dos se turnan colocando una unidad que no sea personaje cada vez (máquinas de guerra juntas); los personajes, al final, y luego los Exploradores (Core p.285)'], ['Lo que NO decide', 'Quién juega el primer turno: eso se tira aparte al terminar el despliegue (Core p.288 «First Turn»: gana una tirada enfrentada; con +1 para quien termine antes de desplegar si el escenario lo dice)']);
     const book = `Por qué se tira: el libro lo manda así. ${zc && !fw ? 'Texto del escenario (Core p.288-298): «el ganador de una tirada enfrentada elige qué jugador desplegará la primera unidad; ese mismo jugador debe elegir también su zona de despliegue (A o B)».' : zc ? 'Texto del escenario: el ganador de la tirada elige su zona de despliegue y despliega la primera unidad (Matched Play Guide / Seize the Tower / Pine Crags).' : 'Texto del escenario: «el ganador de una tirada enfrentada despliega la primera unidad»; luego se despliega por unidades alternas (Core p.285).'} Fuente: ${src}.`;
     return { title: 'Tirada enfrentada de despliegue', purpose, book, gets, after: (w, hum) => zc ? (hum ? `Ahora eliges tú: ${quad ? 'tu zona (A1, A2, B1 o B2)' : 'tu zona de despliegue (A o B)'}${fw ? '' : ' y quién coloca la primera unidad'}; los botones aparecen en el panel de despliegue. Si no cambias de zona, te quedas con la que ves sombreada.` : `El rival (IA) elige ahora su zona${fw ? '' : ' y quién coloca la primera unidad'}; lo verás en el registro y el panel.`) : fw ? (hum ? 'Tú colocas la primera unidad (después se turnan).' : 'El rival (IA) coloca la primera unidad; después os turnáis.') : (hum ? 'Ahora eliges tú quién coloca la primera unidad (botones en el panel de despliegue).' : 'El rival (IA) elige ahora quién coloca la primera unidad; lo verás en el registro y el panel.') };
@@ -1490,6 +1493,50 @@ function wildTroll(s, u, t, ev) { // Guarida de Troll: el Troll aparece en conta
   for (const x of s.units) if (x.engagedWith) x.engagedWith = null;
   logE(ev, t.troll ? `El Troll regresa a su guarida` : `El Troll es derrotado: su guarida queda vacía`, { k: 'hold', id: u.id, owner: u.owner });
 }
+
+// «Reclaim the Tower» (Battle March, escenario): Ocupante descontento. La primera vez que una unidad intenta entrar se tira un D6 en la tabla; el ocupante sigue ahí (con sus heridas) hasta que una unidad lo derrote o, si es el Mago dudoso, supere el chequeo
+const OCC_TBL = [['1', 'Enjambre de Snotlings', 'bm_occ_snot'], ['2-3', 'Troll durmiente', 'bm_occ_troll'], ['4-5', 'Ogro hambriento', 'bm_occ_ogre'], ['6', 'Mago dudoso', null]];
+export const occKind = (d6) => (d6 <= 1 ? 0 : d6 <= 3 ? 1 : d6 <= 5 ? 2 : 3);
+function reclaimEnter(s, g, b, ev) { // true: la unidad puede ocupar la torre ahora
+  if (!b.reclaim || b.occEmpty) return true;
+  if (b.occD6 == null) {
+    ackD(s, own(g), 'occ:' + b.id, '¡Ocupada!', () => [`${g.name} intenta entrar en la torre por primera vez: debe afrontar al ocupante actual. Se tira un D6 en la tabla de Ocupante descontento.`, [tbList('Ocupante descontento (Reclaim the Tower)', 'D6', OCC_TBL.map(([r, n]) => [r, n]), -1, 'El resultado queda fijado: el ocupante sigue en la torre hasta que lo derroten.')]]);
+    b.occD6 = rzD6(s, 'reclaimEnter:1');
+  }
+  const k = occKind(b.occD6), nm = OCC_TBL[k][1];
+  logE(ev, `¡Ocupada!: ${g.name} se topa con ${k === 3 ? 'un' : 'un'} ${nm} (D6 ${b.occD6})`, { k: 'hold', id: g.id, owner: g.owner });
+  if (k === 3) { // Mago dudoso: sin combate; un modelo de la unidad supera un chequeo de Liderazgo sin modificar (su propio Liderazgo)
+    const ld = D(g).Ld;
+    const [a, c] = rollLd(s, g, ld, { why: 'Mago dudoso de la torre: un modelo debe superar un chequeo de Liderazgo sin modificar (su propio Liderazgo) para convencerlo de que se marche' }), pass = (a === 1 && c === 1) || (a + c <= ld && !(a === 6 && c === 6));
+    if (pass) { b.occEmpty = true; logE(ev, `${g.name} supera el chequeo: el Mago dudoso abandona la torre y se desvanece`, { k: 'hold', id: g.id, owner: g.owner }); return true; }
+    const T = { x: b.x, y: b.y }; applyWounds(g, D(g).W || 1); pushAwayStep(s, g, Math.atan2(g.y - T.y, g.x - T.x), 2);
+    logE(ev, `${g.name} falla el chequeo: cede terreno 2" directamente en dirección contraria a la torre y ese modelo desaparece`, { k: 'hold', id: g.id, owner: g.owner });
+    if (g.models <= 0) destroy(s, g, ev);
+    return false;
+  }
+  return reclaimFight(s, g, b, OCC_TBL[k][2], ev);
+}
+function reclaimFight(s, g, b, type, ev) { // el ocupante cuenta como cargador a 1": combate inmediato; vence la unidad si el ocupante cae o huye
+  if (g.models <= 0 || g.wildTrollBusy) return false;
+  const z0 = { id: 'tmp', type, models: 1, x: 0, y: 0, face: 0, files: 1, baseW: 40, baseD: 40 }, dm = dims(g);
+  let placed = null;
+  for (let k = 0; k < 24 && !placed; k++) { const dA = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 0.25, a = g.face + dA, dist = dm.d / 2 + dims(z0).d / 2 + 0.02, pos = { x: g.x + Math.cos(a) * dist, y: g.y + Math.sin(a) * dist, face: a + Math.PI }; if (!checkPlacement(s, z0, pos, { enemyGap: 0, ignore: [g.id] })) placed = pos; }
+  if (!placed) { logE(ev, `Ocupante descontento: no hay sitio para colocar al ocupante`, { k: 'hold', id: g.id, owner: g.owner }); return false; }
+  const d = UNITS[type], oc = { id: `p${1 - g.owner}o${(s.raisedN = (s.raisedN || 0) + 1)}`, owner: 1 - g.owner, type, items: [], banner: null, arrows: null, std: false, mus: false, champ: false, name: d.name, models: 1, startModels: 1, wounds: b.occW ?? d.W,
+    files: 1, baseW: 40, baseD: 40, ...placed, fleeing: false, moved: true, marched: false, shot: true, charged: true, chargeOK: true, noCharge: true, rallied: false, fx: [], casted: [], mark: null, used: {}, wildTroll: true, occ: true, occT: b.id };
+  oc.models = Math.ceil(oc.wounds / d.W); s.units.push(oc);
+  logE(ev, `¡${d.name} defiende la torre y ataca a ${g.name}!`, { k: 'charge', id: oc.id, owner: oc.owner, ok: true, from: { x: oc.x, y: oc.y }, to: { x: oc.x, y: oc.y, face: oc.face } });
+  s.wildFight = { unit: g.id, troll: oc.id };
+  g.wildTrollBusy = true; const ph0 = s.phase;
+  resolveCombats(s, ev, new Set([g.id, oc.id]));
+  g.wildTrollBusy = false; s.wildFightSc = s.wildFight.sc || null; s.wildFight = null; s.phase = ph0;
+  const sc = s.wildFightSc; const won = oc.models <= 0 || oc.fleeing || (sc && sc[g.owner] > sc[oc.owner]); // la unidad vence si gana el combate (Reclaim the Tower: «if the unit wins, the occupant is removed»)
+  if (won) b.occEmpty = true; else b.occW = oc.wounds;
+  s.units = s.units.filter((x) => x.id !== oc.id);
+  for (const x of s.units) if (x.engagedWith) x.engagedWith = null;
+  logE(ev, won ? `${d.name} es derrotado: la guarida queda vacía` : `${d.name} resiste y se queda a defender la torre (no persigue)`, { k: 'hold', id: g.id, owner: g.owner });
+  return won && g.models > 0 && !g.fleeing;
+}
 const SC_BM = (s) => !!SCENARIOS[s.scn]?.bm;
 const smallVP = (s) => s.scn === 'seize' || s.scn === 'shadow' || !!SCENARIOS[s.scn]?.bm;
 const pointPolyDist = (p, V) => (ptInPoly(p, V) ? 0 : Math.min(...V.map((a, i) => segD(p, a, V[(i + 1) % V.length]))));
@@ -1685,7 +1732,7 @@ export function createGame({ seed = 1, armies, factions = ['empire', 'orcs'], li
   if (Array.isArray(cobjs)) for (const o of cobjs) s.locs.push({ x: Math.max(1, Math.min(tb.w - 1, +o.x)), y: Math.max(1, Math.min(tb.h - 1, +o.y)), vp: +o.vp || 30, custom: true }); // v934: objetivos colocados por el jugador en «Crear mi campo de batalla» (control a 6", como los Puntos estratégicos del Core)
   s.boon = ['gaze', 'art', 'vst', 'hdef'].includes(boon) ? boon : null; s.wildOn = !!SC.bm && (hap === 'wild' || hap === 'all'); s.raid = !!raid && !!SC.bm; s.hap = hap || 'none'; // Battle March: Sucesos aleatorios (weather | chaos | all)
   if (SC.bm && (s.hap === 'weather' || s.hap === 'all' || s.hap === 'weather+wild')) { const w = rzD6(s, 'createGame:1'); s.weather = w; if (w === 5) { const a0 = rnd(s) * Math.PI * 2, dd = rzD6(s, 'createGame:2') + rzD6(s, 'createGame:3'); s.dust = { x: Math.max(0, Math.min(tb.w, tb.w / 2 + Math.cos(a0) * dd)), y: Math.max(0, Math.min(tb.h, tb.h / 2 + Math.sin(a0) * dd)), r: 1.5 }; } s.log.push(`Clima: ${['', 'Aguacero (−1 M, sin Zancada veloz)', 'Vendaval (−6" alcance a proyectiles de F≤5)', 'Calor abrasador', 'Rayos', 'Remolino de polvo', 'Vientos helados'][w]}`); }
-  if (SC.bm && !SC.axe) {  // Battle March: tesoros / punto estratégico (D6: 1-2 dos tesoros, 3-4 tres, 5-6 un punto estratégico); control a 3" por unidad de US 5+
+  if (SC.bm && !SC.axe && !SC.noObj) {  // Battle March: tesoros / punto estratégico (D6: 1-2 dos tesoros, 3-4 tres, 5-6 un punto estratégico); control a 3" por unidad de US 5+
     const mx = tb.w / 2, my = tb.h / 2, r = rzD6(s, 'createGame:4');
     const spots = r <= 2 ? [{ x: mx, y: my - 7.5 }, { x: mx, y: my + 7.5 }] : r <= 4 ? [{ x: mx - 11, y: my }, { x: mx, y: my }, { x: mx + 11, y: my }] : [{ x: mx, y: my }];
     const land = r >= 5;
@@ -1917,7 +1964,7 @@ export function createGame({ seed = 1, armies, factions = ['empire', 'orcs'], li
   placeDetachments(s);
   s.herdRepl = !!herdRepl; placeHerdstones(s);
   if (SC.stir) { let f0 = SC.first ?? 0; if (SC.rollDep) { let r0 = 0, r1 = 0; do { r0 = rzD6(s, 'createGame:10'); r1 = rzD6(s, 'createGame:11'); } while (r0 === r1); f0 = r0 < r1 ? 0 : 1; s.log.push(`Tirada de despliegue: ${r0} contra ${r1}; despliega primero el perdedor`); } stirInit(s, f0); }
-  else if ((alt || ['shores', 'waystones', 'leonen', 'hollum', 'ruins', 'laststand', 'loot'].includes(s.scn))) s.altWant = true; // el texto del escenario impone el orden: el defensor despliega todo su ejército y después el atacante
+  else if ((alt || ['shores', 'waystones', 'leonen', 'hollum', 'ruins', 'laststand', 'loot', 'bm_reclaim'].includes(s.scn))) s.altWant = true; // el texto del escenario impone el orden: el defensor despliega todo su ejército y después el atacante
   if (s.scn === 'chalons') { // despliegue automático: un Mago junto a la Piedra de las Manadas
     const f = s.terrain.find((t) => t.id === 'tf'), Z = s.zones[1];
     const w = f && s.units.filter((u) => u.owner === 1 && u.models > 0 && hasWiz(u)).sort((a, b) => unitPts(a) - unitPts(b))[0];
@@ -2072,11 +2119,11 @@ function autoFlank(s) {
 // Gana la tirada quien elige quién despliega la primera unidad (salvo que el escenario lo fije); se turnan una unidad que no sea personaje cada vez
 // (las máquinas de guerra, todas a la vez; los personajes, al final y todos a la vez; los Exploradores, después de todo lo demás y de uno en uno).
 // Escenarios «ejército entero»: un bando despliega todo y luego el otro.
-const ALT_RULE = { loot: ['whole', 'def'], winter: ['whole', 'def'], laststand: ['whole', 'def'], timely: ['whole', 'def'], shores: ['whole', 'def'], waystones: ['whole', 'def'], leonen: ['whole', 'def'], hollum: ['whole', 'def'], ruins: ['whole', 'def'], flank: ['alt', 'win'], bm_weisnicht: ['alt', 'atk'], bm_belcedas: ['whole', 'def'], bm_raiders: ['alt', 'def'], bm_karak: ['alt', 'atk'], bm_sturdham: ['whole', 'def'], bm_gemelwald: ['whole', 'def'] };
+const ALT_RULE = { loot: ['whole', 'def'], winter: ['whole', 'def'], laststand: ['whole', 'def'], timely: ['whole', 'def'], shores: ['whole', 'def'], waystones: ['whole', 'def'], leonen: ['whole', 'def'], hollum: ['whole', 'def'], ruins: ['whole', 'def'], flank: ['alt', 'win'], bm_weisnicht: ['alt', 'atk'], bm_belcedas: ['whole', 'def'], bm_raiders: ['alt', 'def'], bm_karak: ['alt', 'atk'], bm_sturdham: ['whole', 'def'], bm_gemelwald: ['whole', 'def'], bm_reclaim: ['alt', 'zdef'] };
 // Elección de zona de despliegue por el ganador de la tirada y quién despliega la primera unidad (texto de cada escenario):
 // Core (Open Battle, Odo Todmeyer, Gisoreux Gap, Lonely Tower): el ganador elige la zona (A o B) y quién despliega primero. Pine Crags: zona A/B y, en el texto de despliegue de las fuerzas, empieza el ganador.
 // Matched Play Guide y Seize the Tower (Infamy): el ganador elige la zona y despliega la primera unidad. Mapas de Battle March (p.28): la zona la elige el rival de quien eligió el mapa (zsw) y el ganador despliega la primera unidad.
-const ZONE_CHOICE = new Set(['shadow', 'hallow', 'glory', 'odo', 'gisoreux', 'tower', 'monolith', 'flank', 'koth', 'drawn', 'close', 'encircle', 'chance', 'outpost', 'dbl_env', 'dbl_fwd', 'seize']);
+const ZONE_CHOICE = new Set(['shadow', 'hallow', 'glory', 'odo', 'gisoreux', 'tower', 'monolith', 'flank', 'koth', 'drawn', 'close', 'encircle', 'chance', 'outpost', 'dbl_env', 'dbl_fwd', 'seize', 'bm_reclaim']);
 const FIRST_WIN = new Set(['flank', 'koth', 'drawn', 'close', 'encircle', 'chance', 'outpost', 'dbl_env', 'dbl_fwd', 'seize', 'bm_pitched', 'bm_random', 'bm_close', 'bm_opposed', 'bm_meeting', 'bm_pass', 'bm_outflank']);
 function swapZones(s) { // el ganador elige la otra zona: las zonas son simétricas por rotación de 180° respecto al centro de la mesa
   const W = s.tw, H = s.th, rot = (p) => { if (!p) return; p.x = W - p.x; p.y = H - p.y; p.face = (p.face ?? 0) + Math.PI; };
@@ -2187,6 +2234,7 @@ function altDoZone(s, a, ev) {
     if (a.swap) swapZones(s);
     logE(ev, `${facName(s, d.win)} gana la tirada y elige la zona de despliegue ${a.swap ? 'contraria' : 'actual'}`, { k: 'hold', owner: d.win });
   }
+  if (ALT_RULE[s.scn]?.[1] === 'zdef') d.first = s.zoneSwapped ? 0 : 1; // Reclaim the Tower: el defensor (dueño de la zona B) despliega primero (Core p.285)
   d.phase = 'first'; if (d.first !== null) altStart(s);
   return null;
 }
@@ -2386,7 +2434,7 @@ function inForest(s, p) { return s.terrain.some((t) => t.kind === 'forest' && in
 const u0 = (s, a) => byId(s, a.id);
 // Edificios de Dawn of the Storm Dragon (p.): ocupables si miden 4" o más en su punto más ancho (o son una torre especial); infantería con US 20 o menos (torre: US 10 o menos, o un personaje de infantería)
 const bldOcc = (b) => !!b.tower || !!b.dark || Math.max(b.w || 0, b.h || 0) >= 4 - 1e-6;
-const bldCap = (b) => (b.tower ? 10 : 20);
+const bldCap = (b) => (b.tower ? (b.reclaim ? Infinity : 10) : 20); // Reclaim the Tower, «Repurposed Structure»: cualquier tamaño de unidad
 const bldFoot = (u) => D(u).cat === 'inf' || (D(u).cat === 'char' && !D(u).mount && !has(u, 'large'));
 export function garrisonOpts(s, u) {
   if (!u || u.models <= 0 || u.garrison || u.moved || u.charged || u.fleeing || isEngaged(s, u)) return [];
@@ -9114,6 +9162,7 @@ function resolveCombats(s, ev, only = null) {
     shrinkClose(s, cPairs);
     const at = { x: g.reduce((t, u) => t + u.x, 0) / g.length, y: g.reduce((t, u) => t + u.y, 0) / g.length };
     logE(ev, `Combate: ${facName(s, 0)} ${sc[0]} – ${sc[1]} ${facName(s, 1)}`, { k: 'combat', owner: s.active, ra: sc[0], rb: sc[1], at, ids: g.map((u) => u.id) });
+    if (s.wildFight && g.some((u) => u.id === s.wildFight.troll)) s.wildFight.sc = [sc[0], sc[1]]; // Reclaim the Tower: resultado del combate contra el ocupante
     results.push({ g, sc, alive0, alive1 });
     finishG({ g, sc, alive0, alive1 }); // v889 C4-045 (Core p.155-157): cada combate se cierra (resultado, rotura, seguimiento/persecución) ANTES de elegir el siguiente: una persecución puede dar a un combate aún sin resolver
   }
@@ -11474,7 +11523,7 @@ function apply0(s, a) {
   if (a.t === 'garrison' || a.t === 'ungarrison') {
     if (s.phase !== 'move' || u0(s, a)?.owner !== s.active) return fail('Sólo en tu fase de movimiento');
     const g = u0(s, a);
-    if (a.t === 'garrison') { const b = garrisonOpts(s, g).find((x) => x.id === a.bid); if (!b) return fail('No puede ocupar ese edificio'); enterBuilding(s, g, b); logE(ev, `${g.name} ocupa el edificio`, { k: 'move', id: g.id, owner: g.owner, from: { x: g.x, y: g.y, face: g.face }, to: { x: g.x, y: g.y, face: g.face } }); }
+    if (a.t === 'garrison') { const b = garrisonOpts(s, g).find((x) => x.id === a.bid); if (!b) return fail('No puede ocupar ese edificio'); if (!reclaimEnter(s, g, b, ev)) g.moved = true; else { enterBuilding(s, g, b); logE(ev, `${g.name} ocupa el edificio`, { k: 'move', id: g.id, owner: g.owner, from: { x: g.x, y: g.y, face: g.face }, to: { x: g.x, y: g.y, face: g.face } }); } }
     else { if (!g.garrison || g.moved || g.fleeing || isEngaged(s, g)) return fail('No puede salir ahora'); if (!leaveBuilding(s, g, true)) return fail('No hay sitio para salir'); g.moved = true; announce(CUR, ev, `${g.name} sale del edificio`, { k: 'move', id: g.id, owner: g.owner, from: { x: g.x, y: g.y, face: g.face }, to: { x: g.x, y: g.y, face: g.face } }); }
     s.movesBegun = s.turn + ':' + s.active; supportCharges(s, ev); compulsoryMoves(s, ev);
     s.log.push(...ev.map((e) => e.msg));
@@ -12087,6 +12136,7 @@ Object.assign(SITE, {
 'gazeRoll:4': ['C', ''],
 'gazeRoll:5': ['C', ''],
 'daemonicInstability:1': ['G', '…: Inestabilidad Demoníaca, doble 6 natural: la unidad es arrastrada de vuelta al éter y se retira del juego'],
+'reclaimEnter:1': ['C', ''],
 'wildDiscover:1': ['C', ''],
 'wildDiscover:2': ['C', ''],
 'wildDiscover:3': ['C', ''],

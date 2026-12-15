@@ -6611,6 +6611,16 @@ for (const k of ['de_dreadlord_cold', 'de_master_cold', 'de_supreme_cold', 'de_s
   d.avOpt = { ...(d.avOpt || {}), hide: 1 }; d.Sv = av(d.arm || 'none', d.avOpt);
 }
 // Battle March: unidades especiales de las reglas de sucesos aleatorios y carros de equipaje (no seleccionables en listas)
+// «Reclaim the Tower» (Battle March, escenario): Ocupantes descontentos de la torre (perfil del escenario; unidad de 1 modelo, peana 40x40)
+UNITS.bm_occ_snot = u({ id: 'bm_occ_snot', hidden: true, faction: 'orcs', name: 'Enjambre de Snotlings (ocupante)', cat: 'inf', tt: 'swarm', comp: 'special', ppm: 0, min: 1, max: 1, files: 1,
+  M: 0, WS: 2, BS: 2, S: 2, T: 2, W: 6, I: 3, A: 4, Ld: 4, arm: 'none', sr: ['immunePsy', 'skirmish', 'openOrder', 'noPursue'], baseW: 40, baseD: 40,
+  blurb: 'Ocupante descontento de la torre (Reclaim the Tower).' });
+UNITS.bm_occ_troll = u({ id: 'bm_occ_troll', hidden: true, faction: 'orcs', name: 'Troll durmiente (ocupante)', cat: 'inf', tt: 'monInf', comp: 'special', ppm: 0, min: 1, max: 1, files: 1,
+  M: 0, WS: 2, BS: 1, S: 5, T: 4, W: 3, I: 1, A: 3, Ld: 5, arm: 'light', melee: { sb: 2, ap: 2, ab: 1, twoHands: true, last: true }, regen: 5, sr: ['fear', 'flammable', 'regen', 'skirmish', 'openOrder', 'noPursue'], baseW: 40, baseD: 40,
+  blurb: 'Ocupante descontento de la torre (Reclaim the Tower): arma a dos manos y piel callosa (armadura ligera).' });
+UNITS.bm_occ_ogre = u({ id: 'bm_occ_ogre', hidden: true, faction: 'orcs', name: 'Ogro hambriento (ocupante)', cat: 'inf', tt: 'monInf', comp: 'special', ppm: 0, min: 1, max: 1, files: 1,
+  M: 0, WS: 3, BS: 2, S: 4, T: 4, W: 3, I: 5, A: 4, Ld: 7, arm: 'heavy', melee: { ab: 1 }, stompN: 'D3', sr: ['fear', 'skirmish', 'openOrder', 'stomp', 'noPursue'], baseW: 40, baseD: 40,
+  blurb: 'Ocupante descontento de la torre (Reclaim the Tower): arma de mano y armadura pesada.' });
 UNITS.bm_wtroll = u({ id: 'bm_wtroll', hidden: true, faction: 'orcs', name: 'Troll furioso', cat: 'inf', tt: 'monInf', comp: 'special', ppm: 0, min: 1, max: 1, files: 1,
   M: 6, WS: 3, BS: 1, S: 5, T: 4, W: 3, I: 10, A: 3, Ld: 5, arm: 'light', melee: { ab: 1 }, regen: 5, sr: ['fear', 'flammable', 'regen', 'skirmish', 'openOrder', 'trollVomit', 'noPursue'], baseW: 40, baseD: 40,
   blurb: 'Troll de la Guarida (Battle March): Iniciativa 10 al aparecer.' });
