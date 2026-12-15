@@ -15,7 +15,7 @@ const vp = (s, mut) => { s.phase = 'over'; mut?.(s); cur(s); return [R.scoreVP(s
   const AA = [{ type: genT, models: 1, gen: true }, { type: infT, models: DATA.UNITS[infT].min >= 10 ? DATA.UNITS[infT].min : 10 }, { type: machT, models: 1 }];
   const s0 = mk('leonen', AA, B, 'ct', 'woc', 3000); const Z = s0.zones[1]; const inf = s0.units.find((u) => u.owner === 0 && u.type === infT), mach = s0.units.find((u) => u.owner === 0 && u.type === machT);
   const base = vp(s0, (s) => { put(inf, (Z.x0 + Z.x1) / 2, Z.y0 - 6); }); // fuera de la zona del defensor
-  const dentro = vp(s0, (s) => { put(inf, (Z.x0 + Z.x1) / 2, (Z.y0 + Z.y1) / 2); });
+  const dentro = vp(s0, (s) => { put(inf, 14, 4); }); // dentro del triángulo del defensor (mapa p.36: (0,0)-(72,0)-(0,24))
   eq('leonen: atacante +50 por unidad (FU ≥ 10) entera en la zona del defensor', 50 + (MUT === 'A' ? 1 : 0), dentro[0] - base[0]); eq('leonen: el defensor no cobra por eso', 0, dentro[1] - base[1]);
   const pts = R.unitPts(mach); const muerta = vp(s0, (s) => { put(inf, (Z.x0 + Z.x1) / 2, Z.y0 - 6); mach.models = 0; mach.wounds = 0; });
   eq('leonen: defensor +50 por máquina muerta (además de los PV normales por destruir la unidad)', 50 + pts, muerta[1] - base[1]); eq('leonen: el atacante no cobra por su propia máquina muerta', 0, muerta[0] - base[0]);

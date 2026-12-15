@@ -104,3 +104,14 @@ Siguen sin mapa localizable (los libros solo dicen «as shown on the map» y no 
 ### v958 (3) — mapas del Core y de Battle March
 `escenarios4.mjs` (43 comprobaciones; mutaciones D/M/P detectadas): zonas de despliegue leídas de las imágenes del Core (p.288-313 del PDF) y del Battle March General's Companion (p.14-19 y 26-27). Todo coincide con el motor. Notas: en Gemelwald el mapa dibuja el pueblo hacia el lado del atacante pero el texto dice «en la mitad del defensor»; el motor sigue el texto (decisión ya documentada). En Drazgog's Raiders la cota del lateral (10") se mide a ojo sobre la imagen y la zona queda centrada (10..34).
 Siguen sin fuente de mapa: Châlons (AJ Altos Elfos), A Timely Arrival y Assault on Leonen (Dawn of the Storm Dragon): esos PDF ya no están en el entorno y el texto extraído no trae cotas.
+
+## v958 (4) — PDFs hallados dentro del .7z del mod TTS
+
+Los PDFs del Arcane Journal de Altos Elfos y de «Dawn of the Storm Dragon» estaban dentro del archivo .7z del mod. Contrastados los mapas con imágenes de página:
+- **Châlons** (AJ Altos Elfos p.18–21): zonas de 12" de fondo en los bordes largos (y 0–12 / 36–48) con hueco de 24"; la Piedra de los Elfos queda FUERA de la zona del defensor (centro a 4" del borde). Corregido.
+- **Leonen** (Dawn p.36): zonas triangulares opuestas (catetos 72"/24"), no franjas de 12"; añadidos colina y camino; los +50 PV usan `ptInZone` con las esquinas. Corregido.
+- **Hollum** (Dawn p.38): el Monumento de Frydaal está centrado sobre el límite de la zona del defensor (y=12). Corregido.
+- **Timely** (Dawn p.34): verificado, sin cambios.
+- No modelado: marisma, arroyo, aldea de pescadores, ruinas y bosques de Leonen/Hollum (solo colina y camino de Leonen).
+- `escenarios3.mjs`: 42 comprobaciones (MUT=L/F/S); `vpescn.mjs` y sondas C8 (DR-152, DR-156/157/158) y c6b_a actualizadas.
+- Suite 8629/8629, SMOKE OK, MALLAS OK 0. Release tow-v958.
