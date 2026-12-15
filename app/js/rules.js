@@ -2249,6 +2249,18 @@ export function altRun(s) { // resuelve todo el despliegue alterno automáticame
     const r = apply(s, { t: 'altAuto', player: d.turn }); if (!r.ok) break;
   }
 }
+// busca un hueco libre dentro de una zona de despliegue (rejilla de 1"), ensanchando el frente si hace falta
+function spotIn(s, u, ign, Z, owner, fa) {
+  for (const files of [u.files, Math.min(u.models, (u.files || 1) + 3), Math.min(u.models, (u.files || 1) + 6)]) {
+    const f0 = u.files; u.files = files; const d = dims(u);
+    for (let y = Z.y0 + d.d / 2; y <= Z.y1 - d.d / 2 + 1e-6; y += 1) for (let x = Z.x0 + d.w / 2; x <= Z.x1 - d.w / 2 + 1e-6; x += 1) {
+      const pos = { x, y, face: fa };
+      if (!checkPlacement(s, u, pos, { ignore: ign, enemyGap: 1 }) && inZone(s, owner, corners({ ...u, ...pos }), u)) { Object.assign(u, pos); return true; }
+    }
+    u.files = f0;
+  }
+  return false;
+}
 export function autoDeploy(s) {
   for (const owner of [0, 1]) {
     const mine = s.units.filter((u) => u.owner === owner && !u.flank && u.type !== 'goods_cart');
@@ -2294,20 +2306,21 @@ export function autoDeploy(s) {
       t = back + md / 2 + 0.5;
     }
     // Lo que no cabe en la zona (ejército grande en zona poco profunda): busca hueco libre en la zona; si no hay, queda en reserva
+    const findSpot = (u, ign) => spotIn(s, u, ign, Z, owner, fa);
     const bad = mine.filter((u) => !inZone(s, owner, corners(u), u));
     const ign = bad.map((b) => b.id);
     for (const u of bad.sort((a, b) => unitPts(b) - unitPts(a))) {
-      let ok = false;
-      for (const files of [u.files, Math.min(u.models, (u.files || 1) + 3), Math.min(u.models, (u.files || 1) + 6)]) {
-        u.files = files; const d = dims(u);
-        for (let y = Z.y0 + d.d / 2; y <= Z.y1 - d.d / 2 + 1e-6 && !ok; y += 1) for (let x = Z.x0 + d.w / 2; x <= Z.x1 - d.w / 2 + 1e-6 && !ok; x += 1) {
-          const pos = { x, y, face: fa };
-          if (!checkPlacement(s, u, pos, { ignore: ign, enemyGap: 1 }) && inZone(s, owner, corners({ ...u, ...pos }), u)) { Object.assign(u, pos); ok = true; }
-        }
-        if (ok) break;
-      }
-      if (ok) { ign.splice(ign.indexOf(u.id), 1); continue; }
-      s.units.splice(s.units.indexOf(u), 1); u.stirRes = false; (s.reserves ||= []).push(u); ign.splice(ign.indexOf(u.id), 1);
+      const ok = findSpot(u, ign);
+      ign.splice(ign.indexOf(u.id), 1);
+      if (ok) continue;
+      s.units.splice(s.units.indexOf(u), 1); u.stirRes = false; (s.reserves ||= []).push(u);
+      s.log.push(`${u.name} no cabe en la zona de despliegue y queda en reserva`);
+    }
+    // v945 (oráculo 2): red de seguridad: si el reparto en filas dejó dos unidades solapadas (ejército grande en mesa pequeña), la más barata busca otro hueco o pasa a reserva (Core p.125: ninguna unidad puede solaparse con otra)
+    for (const u of mine.slice().sort((a, b) => unitPts(a) - unitPts(b))) {
+      if (!s.units.includes(u) || !/Solapa/.test(checkPlacement(s, u, { x: u.x, y: u.y, face: u.face }, { ignore: [u.id], enemyGap: 0 }) || '')) continue;
+      if (findSpot(u, [u.id])) continue;
+      s.units.splice(s.units.indexOf(u), 1); u.stirRes = false; (s.reserves ||= []).push(u);
       s.log.push(`${u.name} no cabe en la zona de despliegue y queda en reserva`);
     }
   }
@@ -4279,6 +4292,20 @@ export function frontLayout(u) {
   return L;
 }
 // Tras cada acción: la rejilla de cada unidad con personajes (casillas ocupadas, rango extra, flanco) y la posición real de cada personaje. El borde delantero no se mueve: la tropa desplazada va detrás
+// v945 (oráculo 2): cuando una unidad GANA modelos sin moverse (Levantaos, Corona de Reyes…), los modelos nuevos van detrás: el borde delantero no se mueve y el bloque crece hacia atrás; si ahí pisa a otra unidad, se ensancha la fila (más columnas) hasta que no solape. Sin esto el bloque crecía por los dos lados desde el centro y se montaba sobre la unidad vecina.
+function growRear(s, h) {
+  if (h.models <= 0 || h.mp || h.gW) { delete h._gd; return; }
+  const dd = dims(h), k = h._gd, c = Math.cos(h.face), sn = Math.sin(h.face), bad = (q) => checkPlacement(s, h, { x: q.x, y: q.y, face: h.face }, { ignore: [h.id], enemyGap: 0, noTable: true });
+  if (k && h.models > k.m && (dd.d > k.d + 1e-6 || dd.w > (k.w ?? 0) + 1e-6) && Math.abs(h.x - k.x) < 1e-6 && Math.abs(h.y - k.y) < 1e-6) {
+    const f0 = h.files, x0 = h.x, y0 = h.y, dD = Math.max(0, dd.d - k.d), dW = Math.max(0, dd.w - (k.w ?? dd.w));
+    // los modelos nuevos van detrás y/o a un lado: el frente no avanza; se prueba detrás, y si ahí pisa a otra unidad, hacia cada lado
+    let done = false;
+    for (const sg of dW > 1e-6 ? [0, 1, -1] : [0]) { const q = { x: x0 - c * dD / 2 - sn * sg * dW / 2 * -1 * -1, y: y0 - sn * dD / 2 + c * sg * dW / 2 }; q.x = x0 - c * dD / 2 + (-sn) * sg * dW / 2; q.y = y0 - sn * dD / 2 + c * sg * dW / 2; if (!bad(q)) { h.x = q.x; h.y = q.y; done = true; break; } }
+    if (!done && f0 < h.models) for (let extra = 1; extra <= 12 && !done; extra++) { h.files = Math.min(h.models, f0 + extra); const d1 = dims(h), q = { x: x0 - c * Math.max(0, d1.d - k.d) / 2, y: y0 - sn * Math.max(0, d1.d - k.d) / 2 }; if (!bad(q)) { h.x = q.x; h.y = q.y; done = true; } }
+    if (!done) { h.files = f0; h.x = x0 - c * dD / 2; h.y = y0 - sn * dD / 2; }
+  }
+  const d2 = dims(h); h._gd = { d: d2.d, w: d2.w, x: h.x, y: h.y, m: h.models };
+}
 export const syncJoined = (s) => {
   for (const h of s.units) {
     if (h.mp && h.models > 1 && h.sp > 0 && h.mp.length === h.models && !skCoherent(h, modelPts(h))) { // Core p.184: «Should it ever occur that a unit of Skirmishers has lost its coherency, you must remove models from play as casualties until only a single, coherent group remains»
@@ -4286,9 +4313,10 @@ export const syncJoined = (s) => {
     }
     if (h.mp) { if (h.models <= 1 || !(h.sp > 0)) { delete h.mp; delete h.skCh; } else if (h.mp.length > h.models) skCasualties(s, h, h.mp.length, h.models, null, true); else if (h.mp.length < h.models && !skAdd(s, h)) delete h.mp; } // v908: posiciones por modelo siempre al día con el nº de modelos
     const js = h.joined || [];
-    if (!js.length && !h.dsp) continue;
+    if (!js.length && !h.dsp) { growRear(s, h); continue; }
     const P = h.models > 0 ? bodyPlan(h) : null, d0 = dims(h).d, ds = P && !P.legacy ? P.dsp : 0;
     if ((h.dsp || 0) !== ds) { h.dsp = ds; const d1 = dims(h).d; if (Math.abs(d1 - d0) > 1e-9) { h.x -= Math.cos(h.face) * (d1 - d0) / 2; h.y -= Math.sin(h.face) * (d1 - d0) / 2; } }
+    growRear(s, h);
     if (P && !P.legacy) h.occ = P.occ; else delete h.occ;
     if (!ds) delete h.dsp;
     for (const j of js) if (j.thru && !engagedWith(s, h).some((x) => x.id === j.thru.e && x.models > 0)) delete j.thru; // Core p.208: al dejar de estar trabada la unidad, vuelve a su posición
@@ -5980,6 +6008,12 @@ function* doChargeG(s, u, t, ev, forced = false, opts = {}) {
   const skSnapU = skPre ? skGeo(u) : null, skSnapT = t.sp > 0 && t.models > 1 ? { ...skGeo(t), wd: skWd(t) } : null; // v909 H4: los Escaramuzadores solo forman al hacer contacto: si la carga falla, vuelven a su formación suelta
   formUpSk(u, null);
   if (skPre) { const sh = unitDist(u, t) - skPre.dTrue; if (sh > 0.01) { const an = Math.atan2(t.y - u.y, t.x - u.x); u.x += Math.cos(an) * sh; u.y += Math.sin(an) * sh; } } // el bloque formado queda con su borde donde estaba el modelo más cercano
+  if (skPre && checkPlacement(s, u, { x: u.x, y: u.y, face: u.face }, { ignore: [t.id], enemyGap: 0, noTable: true })) { // v945 (oráculo 2): al formarse en bloque, la unidad no puede quedar sobre otra unidad (amiga ni enemiga distinta del objetivo): busca el punto de contacto libre más cercano
+    const an = Math.atan2(t.y - u.y, t.x - u.x), tx = -Math.sin(an), ty = Math.cos(an); let hit = null;
+    for (let bk = 0; bk <= 12 && !hit; bk++) for (let k = 0; k <= 16 && !hit; k++) for (const sg of (k ? [1, -1] : [1])) { const q = { x: u.x - Math.cos(an) * bk * 0.25 + tx * sg * k * 0.25, y: u.y - Math.sin(an) * bk * 0.25 + ty * sg * k * 0.25, face: u.face }; if (!checkPlacement(s, u, q, { ignore: [t.id], enemyGap: 0, noTable: true }) && unitDist({ ...u, ...q }, t) <= 0.5) { hit = q; break; } }
+    if (!hit && (t.models <= 0 || t.fleeing)) for (let bk = 0; bk <= 24 && !hit; bk++) for (let k = 0; k <= 16 && !hit; k++) for (const sg of (k ? [1, -1] : [1])) { const q = { x: u.x - Math.cos(an) * bk * 0.25 + tx * sg * k * 0.25, y: u.y - Math.sin(an) * bk * 0.25 + ty * sg * k * 0.25, face: u.face }; if (!checkPlacement(s, u, q, { ignore: [t.id], enemyGap: 0, noTable: true })) { hit = q; break; } } // el objetivo ya no está (huyó o murió): basta un sitio libre cerca
+    if (hit) { u.x = hit.x; u.y = hit.y; } else if ((t.models <= 0 || t.fleeing) && skSnapU) Object.assign(u, skSnapU); // sin hueco y sin objetivo: vuelve a su formación suelta
+  }
   const skTLoss = formUpSkLoss(s, t, u, ev, true); u.spPref = u.spPref || 0; const skTFormed = skSnapT ? { x: t.x, y: t.y, w: t.wounds } : null;
   let dist = unitDist(u, t);
   const sideAtDeclare = t.garrison ? 'front' : sideOfC(t, u);
@@ -6031,7 +6065,7 @@ function* doChargeG(s, u, t, ev, forced = false, opts = {}) {
       if (checkPlacement(s, t, p, { enemyGap: 1 })) break;
       t.x = p.x; t.y = p.y; t.face = ang0; mv += 0.5;
     }
-    t.face = ang0;
+    if (mv > 0 || !checkPlacement(s, t, { x: t.x, y: t.y, face: ang0 }, { ignore: [u.id], enemyGap: 0 })) t.face = ang0; // v945 (oráculo 2): sin avance, el giro en el sitio solo si no pisa a una unidad amiga
     logE(ev, `${t.name} contracarga y avanza ${mv}"`, { k: 'charge', id: t.id, target: u.id, owner: t.owner, ok: true, from: { x: t.x - Math.cos(ang0) * mv, y: t.y - Math.sin(ang0) * mv, face: ang0 }, to: { x: t.x, y: t.y, face: ang0 } });
     t.chargeOK = true; t.chargeDist = mv; t.chargeSide = 'front'; t.chargeTarget = u.id;
   }
@@ -6193,7 +6227,7 @@ function* doChargeG(s, u, t, ev, forced = false, opts = {}) {
           if (!k && !bk && !da) continue;
           const q = { x: pos.x - nx0 * bk * 0.1 + tx0 * sg * k * 0.25, y: pos.y - ny0 * bk * 0.1 + ty0 * sg * k * 0.25, face: pos.face + da };
           if (checkPlacement(s, u, q, { ignore: [t.id], enemyGap: 0 })) continue;
-          if (unitDist({ ...u, ...q }, t) > 0.12) continue;
+          if (unitDist({ ...u, ...q }, t) > 0.12 || footOverlap({ ...u, ...q }, t, 0.01)) continue; // v945 (oráculo 2): al girar para trabarse sin alinear, las peanas no pueden pisar a la unidad cargada (Core p.128: «simplemente deja un hueco»)
           const w2 = Math.abs(angDiff(q.face, u.face)) * dims(u).w / 2, need2 = Math.max(dist, Math.hypot(q.x - u.x, q.y - u.y)) + (w2 > 0.3 ? w2 : 0);
           if (need2 > total + 1e-6) continue;
           best = q; break;
@@ -10687,6 +10721,21 @@ export function autoJoin(s) {
       s.units = s.units.filter((x) => x.id !== ch.id); host.joined = [ch]; ch.hostId = host.id;
     }
   }
+  // v945 (oráculo 2): el personaje ocupa una casilla de la tropa (rango extra) y el bloque crece hacia atrás; si ahora pisa a una unidad amiga de detrás, se adelanta lo mínimo (Core p.207: ninguna unidad puede solaparse con otra)
+  syncJoined(s);
+  for (const h of s.units.filter((u) => (u.joined || []).length && u.dsp > 0)) {
+    if (!checkPlacement(s, h, { x: h.x, y: h.y, face: h.face }, { ignore: [h.id], enemyGap: 0 })) continue;
+    const z = s.zones?.[h.owner], c = Math.cos(h.face), sn = Math.sin(h.face);
+    let moved = false; for (let k = 1; k <= 40; k++) { const pos = { x: h.x + c * k * 0.1, y: h.y + sn * k * 0.1, face: h.face }; if (checkPlacement(s, h, pos, { ignore: [h.id], enemyGap: 0 })) continue; if (z && !inZone(s, h.owner, corners({ ...h, ...pos }), h)) break; h.x = pos.x; h.y = pos.y; moved = true; break; }
+    if (!checkPlacement(s, h, { x: h.x, y: h.y, face: h.face }, { ignore: [h.id], enemyGap: 0 })) { syncJoined(s); continue; }
+    for (const extra of [1, 2, 3]) { // sin sitio delante: una columna más ancha quita el rango extra (el borde delantero no se mueve)
+      const f0 = h.files, d0 = dims(h).d; h.files = Math.min(h.models, f0 + extra); const d1 = dims(h).d, x0 = h.x, y0 = h.y; h.x -= c * (d1 - d0) / 2; h.y -= sn * (d1 - d0) / 2;
+      if (!checkPlacement(s, h, { x: h.x, y: h.y, face: h.face }, { ignore: [h.id], enemyGap: 0 }) && (!z || inZone(s, h.owner, corners(h), h))) break;
+      h.files = f0; h.x = x0; h.y = y0;
+    }
+    if (checkPlacement(s, h, { x: h.x, y: h.y, face: h.face }, { ignore: [h.id], enemyGap: 0 }) && z) { const f0 = h.files, ox = h.x, oy = h.y; if (!spotIn(s, h, [h.id], z, h.owner, h.face)) { h.files = f0; h.x = ox; h.y = oy; } else for (const j of h.joined || []) { j.x = h.x; j.y = h.y; } } // último recurso: la tropa busca otro hueco de su zona
+    syncJoined(s);
+  }
 }
 
 // Nominaciones secretas (Explorar la zona / Resistir al enemigo): al comenzar la partida; la IA nomina sola, el jugador elige (s.nomPick)
@@ -11673,10 +11722,18 @@ function apply0(s, a) {
       // v900 C7 (aj_wood2.txt «Fighting to Safety»): con Kralmaw muerto, una unidad atacante que mueva EN CONTACTO con un borde o más allá lo abandona sin ser destruida (la posición pedida se ajusta para quedar justo en el borde)
       if (u && s.phase === 'move' && !a.reserve && kralDead(s, u) && a.x != null) { const cs = corners({ ...u, x: a.x, y: a.y, face: a.face, files: a.files ?? u.files }), mnx = Math.min(...cs.map((q) => q.x)), mxx = Math.max(...cs.map((q) => q.x)), mny = Math.min(...cs.map((q) => q.y)), mxy = Math.max(...cs.map((q) => q.y)); a.x += mnx < 0.01 ? 0.01 - mnx : mxx > TABLE_W - 0.01 ? TABLE_W - 0.01 - mxx : 0; a.y += mny < 0.01 ? 0.01 - mny : mxy > TABLE_H - 0.01 ? TABLE_H - 0.01 - mxy : 0; }
       if (a.mp && u && Array.isArray(a.mp)) { const ps = skPoseOf(u, a.mp); a.x = ps.x; a.y = ps.y; a.face = u.face; } // v908: movimiento modelo a modelo (Core p.184): la unidad no gira; su centro lo dan las peanas
-      const p = previewMove(s, a.id, { x: a.x, y: a.y, face: a.face, files: a.files, sp: a.sp, mp: a.mp }, !!a.march, !!a.reserve);
+      let p = previewMove(s, a.id, { x: a.x, y: a.y, face: a.face, files: a.files, sp: a.sp, mp: a.mp }, !!a.march, !!a.reserve);
       if (!p.ok) return fail(p.reason);
       u.everMoved = true;
-      if (s.phase === 'move' && !a.reserve) { s.movesBegun = s.turn + ':' + s.active; supportCharges(s, ev); compulsoryMoves(s, ev); } // Core p.118: primero se declaran y mueven las cargas; después, el resto de movimientos
+      if (s.phase === 'move' && !a.reserve) {
+        const first = s.movesBegun !== s.turn + ':' + s.active;
+        s.movesBegun = s.turn + ':' + s.active; supportCharges(s, ev); compulsoryMoves(s, ev); // Core p.118: primero se declaran y mueven las cargas; después, el resto de movimientos
+        if (first) { // v945 (oráculo 2): los movimientos obligatorios (huidas, persecuciones) cambian la mesa DESPUÉS de validar el destino; se valida de nuevo y, si ya no cabe, el jugador elige otro (sin esto la unidad acababa encima de otra)
+          const p2 = u.models > 0 && !u.fleeing ? previewMove(s, a.id, { x: a.x, y: a.y, face: a.face, files: a.files, sp: a.sp, mp: a.mp }, !!a.march, !!a.reserve) : { ok: false, reason: 'la unidad ya no puede mover' };
+          if (!p2.ok) { logE(ev, `${u.name}: tras los movimientos obligatorios el destino pedido ya no es válido (${p2.reason}); elige otro`, { k: 'hold', id: u.id, owner: u.owner }); return { ok: true, events: ev }; }
+          p = p2;
+        }
+      }
       if (a.reserve) u.reserved = true;
       const from = { x: u.x, y: u.y, face: u.face };
       let dest = { x: a.x, y: a.y, face: a.face };
