@@ -7132,11 +7132,12 @@ function giveDir(s, l, main) {
 }
 function pushAwayStep(s, u, ang, dist) {
   const x0 = u.x, y0 = u.y, eng = engagedWith(s, u).map((e) => e.id); // Core p.134: Ceder terreno se detiene al contactar otra unidad/terreno o a menos de 1" de otro enemigo (distinto de aquellos con los que estaba trabada)
-  for (let d = 0.5; d <= dist; d += 0.5) {
-    const p = { x: x0 + Math.cos(ang) * d, y: y0 + Math.sin(ang) * d };
-    if (checkPlacement(s, u, p, { enemyGap: 0 }) || checkPlacement(s, u, p, { enemyGap: 1, ignore: eng })) break;
-    u.x = p.x; u.y = p.y;
-  }
+  const blk = (d) => { const p = { x: x0 + Math.cos(ang) * d, y: y0 + Math.sin(ang) * d }; return checkPlacement(s, u, p, { enemyGap: 0 }) || checkPlacement(s, u, p, { enemyGap: 1, ignore: eng }); };
+  let good = 0, bad = null;
+  for (let d = 0.5; d <= dist + 1e-9; d += 0.5) { if (blk(d)) { bad = d; break; } good = d; }
+  if (bad === null && good < dist - 1e-9) { if (blk(dist)) bad = dist; else good = dist; }
+  if (bad !== null) { let lo = good, hi = bad; for (let i = 0; i < 14; i++) { const m = (lo + hi) / 2; if (blk(m)) hi = m; else lo = m; } good = lo; } // v967: se detiene EXACTAMENTE en el contacto / a 1" del enemigo (antes paraba hasta 0,5" antes)
+  if (good > 0) { u.x = x0 + Math.cos(ang) * good; u.y = y0 + Math.sin(ang) * good; }
 }
 
 // Drenar Magia (Alta Magia): +2 al valor de lanzamiento de los Magos enemigos a 24" del lanzador
