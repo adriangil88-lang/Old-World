@@ -184,3 +184,6 @@ Las partidas del oráculo (72 partidas: 3 escenarios × 3 semillas × 8, 0 viola
 - **`shrinkClose`** (recuperar el contacto tras bajas) avanzaba la distancia entre cascos a lo largo de la línea de centros, lo que puede solapar; ahora busca por bisección el primer contacto exacto.
 - **Bloque formado de Escaramuzadores** (semilla 3006): al formarse, el bloque puede sobresalir de la huella de los modelos sueltos y solapar al enemigo; se aparta la traslación mínima exacta (ejes separadores) y se recorta por bisección hasta el contacto de peana.
 
+## v972 — Lanza embotada sobre otro enemigo (semilla 6000, 2000 pts)
+Al embotarse la Lanza, la reforma en Orden cerrado es más profunda y podía acabar sobre un tercer enemigo (Caballeros de la Búsqueda sobre un Cañón Grande). Nueva función `ejectFoes` (traslación mínima exacta por ejes separadores + bisección hasta el contacto de peana), usada por `bluntLance` y por el bloque formado de Escaramuzadores. Partidas: 0 violaciones en 3 escenarios × semillas 5000/6000 × 1000/2000 pts.
+

@@ -5972,6 +5972,7 @@ function bluntLance(s, x, ev, why, foe) {
   const nw = dims(x), sh = (old.d - nw.d) / 2 * (rearC ? -1 : 1); x.x += Math.cos(x.face) * sh; x.y += Math.sin(x.face) * sh;
   logE(ev, `${x.name}: la Lanza se embota (${why}) y se reforma en Orden cerrado`, { k: 'hold', id: x.id, owner: x.owner });
   nudgeFriends(s, x, ev);
+  ejectFoes(s, x); // v971: la reforma más profunda no puede acabar sobre otro enemigo
 }
 // Carga de apoyo: al final de los movimientos de carga, el destacamento que la declaró carga fuera de secuencia a la unidad que cargó a su unidad regimental
 function supportCharges(s, ev) {
@@ -5983,6 +5984,21 @@ function supportCharges(s, ev) {
     logE(ev, `${g.name} realiza su Carga de apoyo contra ${e.name}`, { k: 'hold', id: g.id, owner: g.owner });
     doCharge(s, g, e, ev);
     if (g.models <= 0) destroy(s, g, ev);
+  }
+}
+// Aparta la unidad LO MÍNIMO exacto de los enemigos que solapa tras reformarse/formarse (nunca se solapan peanas): v971
+function ejectFoes(s, u, ig = []) {
+  /* v971 (oráculo 2, partidas IA, semillas 3006 y 6000): una reforma o formación puede sobresalir de la huella de los modelos sueltos y solapar al enemigo con el que está trabado. Se aparta lo MÍNIMO exacto (teorema de ejes separadores: la traslación mínima es perpendicular a un lado) hasta quedar en contacto de peana, nunca más */
+  for (const e of s.units.filter((q) => q !== u && q.models > 0 && q.owner !== u.owner && !q.garrison && !ig.includes(q.id) && footOverlap(u, q, CONTACT))) {
+    if (!footOverlap(u, e, CONTACT)) continue;
+    const A = corners(u), B = corners(e), cand = [];
+    for (const P of [A, B]) for (let i = 0; i < 4; i++) { const ed = { x: P[(i + 1) % 4].x - P[i].x, y: P[(i + 1) % 4].y - P[i].y }, L = Math.hypot(ed.x, ed.y) || 1, nn = { x: -ed.y / L, y: ed.x / L };
+      const pr = (Q) => Q.map((q) => q.x * nn.x + q.y * nn.y), pa = pr(A), pb = pr(B), a0 = Math.min(...pa), a1 = Math.max(...pa), b0 = Math.min(...pb), b1 = Math.max(...pb);
+      cand.push({ d: b1 - a0, n: nn }, { d: a1 - b0, n: { x: -nn.x, y: -nn.y } }); }
+    cand.sort((p, q) => p.d - q.d);
+    for (const c of cand) { if (!(c.d > 0)) continue; /* el signo: se traslada u en la dirección que lo aleja de e */
+      for (const sg of [1, -1]) { const qx = u.x + sg * c.n.x * c.d, qy = u.y + sg * c.n.y * c.d, pos = { x: qx, y: qy, face: u.face }; if (!footOverlap({ ...u, ...pos }, e, CONTACT) && !checkPlacement(s, u, pos, { enemyGap: 0, ignore: [e.id], noTable: true })) { /* contacto exacto: se recorta hasta el primer contacto por bisección */ let lo = 0, hi = 1; for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; if (footOverlap({ ...u, x: u.x + sg * c.n.x * c.d * m, y: u.y + sg * c.n.y * c.d * m }, e, CONTACT)) lo = m; else hi = m; } u.x += sg * c.n.x * c.d * hi; u.y += sg * c.n.y * c.d * hi; cand.length = 0; break; } }
+      if (!cand.length) break; }
   }
 }
 // Escaramuzadores (Core p.184): al trabarse en combate se juntan en contacto de peana ("forman"); al acabar el combate vuelven a su separación elegida
@@ -5997,18 +6013,7 @@ function formUpSk(u, toward) {
     const bad = (f) => !!CUR && !!checkPlacement(CUR, u, { x: x0 + cs * f, y: y0 + sn * f, face: u.face }, { enemyGap: 0, ignore: toward && toward.id ? [toward.id] : [], noTable: true });
     let f = 1; if (bad(1)) { if (bad(0)) f = 0; else { let lo = 0, hi = 1; for (let i = 0; i < 50; i++) { const md = (lo + hi) / 2; if (bad(md)) hi = md; else lo = md; } f = lo; } }
     u.x = x0 + cs * f; u.y = y0 + sn * f; }
-  /* v971 (oráculo 2, partidas IA, semilla 3006): el bloque formado puede sobresalir de la huella de los modelos sueltos y solapar al enemigo con el que está trabado. Se aparta lo MÍNIMO exacto (teorema de ejes separadores: la traslación mínima es perpendicular a un lado) hasta quedar en contacto de peana, nunca más */
-  if (CUR) for (const e of CUR.units.filter((q) => q !== u && q.models > 0 && q.owner !== u.owner && !q.garrison && footOverlap(u, q, CONTACT))) {
-    if (!footOverlap(u, e, CONTACT)) continue;
-    const A = corners(u), B = corners(e), cand = [];
-    for (const P of [A, B]) for (let i = 0; i < 4; i++) { const ed = { x: P[(i + 1) % 4].x - P[i].x, y: P[(i + 1) % 4].y - P[i].y }, L = Math.hypot(ed.x, ed.y) || 1, nn = { x: -ed.y / L, y: ed.x / L };
-      const pr = (Q) => Q.map((q) => q.x * nn.x + q.y * nn.y), pa = pr(A), pb = pr(B), a0 = Math.min(...pa), a1 = Math.max(...pa), b0 = Math.min(...pb), b1 = Math.max(...pb);
-      cand.push({ d: b1 - a0, n: nn }, { d: a1 - b0, n: { x: -nn.x, y: -nn.y } }); }
-    cand.sort((p, q) => p.d - q.d);
-    for (const c of cand) { if (!(c.d > 0)) continue; /* el signo: se traslada u en la dirección que lo aleja de e */
-      for (const sg of [1, -1]) { const qx = u.x + sg * c.n.x * c.d, qy = u.y + sg * c.n.y * c.d, pos = { x: qx, y: qy, face: u.face }; if (!footOverlap({ ...u, ...pos }, e, CONTACT) && !checkPlacement(CUR, u, pos, { enemyGap: 0, ignore: [e.id], noTable: true })) { /* contacto exacto: se recorta hasta el primer contacto por bisección */ let lo = 0, hi = 1; for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; if (footOverlap({ ...u, x: u.x + sg * c.n.x * c.d * m, y: u.y + sg * c.n.y * c.d * m }, e, CONTACT)) lo = m; else hi = m; } u.x += sg * c.n.x * c.d * hi; u.y += sg * c.n.y * c.d * hi; cand.length = 0; break; } }
-      if (!cand.length) break; }
-  }
+  if (CUR) ejectFoes(CUR, u);
 }
 // FAQ Core p.13 + Core p.186-187: al formar frente al que carga, ningún modelo del Escaramuzador cargado se mueve más que su Movimiento; los que no llegan pierden la coherencia y se retiran como bajas
 function formUpSkLoss(s, t, from, ev, defer = false) {
