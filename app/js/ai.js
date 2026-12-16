@@ -1,7 +1,7 @@
 // IA: valoración lineal de estados (pesos aprendidos) + búsqueda de una jugada con muestreo de dados.
 // Aprende por autojuego (entrenamiento ES en Node) y online tras cada partida (regresión logística sobre el resultado).
 import { modelPts, skCands, dblEdge, nearWall, vgStep, gsFor, ripPairs, animusSources, altRun, setAIDecider, firstRoll, gkJumpSpot, gkCanJump, engagedWith, commandRange, TABLE_W, TABLE_H, garrisonOpts, reinforcePos, ambushPos, checkPlacement, rangedOf, centerController, alive, clone, apply, previewMove, chargeTargets, legalShootTargets, spellTargets, castCheck, D, unitPts, curPts, isEngaged, canAct, scoreVP, usOf, spellKeys } from './rules.js';
-import { unitDist, sideOf, dims, inRect } from './geom.js';
+import { CONTACT, unitDist, sideOf, dims, inRect } from './geom.js';
 import { SPELLS, ITEMS, UNITS, LORES } from './data.js';
 import { frydGen, FRYD_RE, ctlObjects, ctAll, setReplay, PREF_ASK } from './rules.js';
 import { optList } from './data.js';
@@ -55,7 +55,7 @@ export function features(s, p) {
   }
   let flank = 0;
   for (const u of me) for (const e of en) {
-    if (unitDist(u, e) < 0.12) {
+    if (unitDist(u, e) < CONTACT) {
       const sa = sideOf(e, u); if (sa !== 'front') flank += sa === 'rear' ? 1.5 : 1;
       const sb = sideOf(u, e); if (sb !== 'front') flank -= sb === 'rear' ? 1.5 : 1;
     }
@@ -90,13 +90,13 @@ export function features(s, p) {
   const fr = (u) => Math.max(0, Math.min(1, u.wounds / Math.max(1, u.startModels * D(u).W)));
   const reach = (u) => (D(u).M || 4) + 7;
   const nearest = (u, foes) => { let b = null, m = 99; for (const e of foes) { const d = unitDist(u, e); if (d < m) { m = d; b = e; } } return { e: b, d: m }; };
-  const pin = (list, foes) => { let v = 0; for (const u of list) { if (D(u).cat === 'mach') continue; let best = 0; for (const e of foes) if (unitDist(u, e) < 0.12) best = Math.max(best, curPts(e) - curPts(u)); v += best; } return v; };
+  const pin = (list, foes) => { let v = 0; for (const u of list) { if (D(u).cat === 'mach') continue; let best = 0; for (const e of foes) if (unitDist(u, e) < CONTACT) best = Math.max(best, curPts(e) - curPts(u)); v += best; } return v; };
   f[11] = Math.max(-2, Math.min(2, (pin(me, en) - pin(en, me)) / tot * 4)); // unidades baratas que traban a enemigas más caras valen más que su coste
   const safeHurt = (list, foes) => { let v = 0; for (const u of list) { const h = fr(u); if (h >= 0.6 || D(u).cat === 'mach') continue; const { d } = nearest(u, foes); v += curPts(u) * (1 - h) * (d > 14 ? 1 : d < 0.12 ? -0.3 : -1); } return v; };
   f[12] = Math.max(-2, Math.min(2, (safeHurt(me, en) - safeHurt(en, me)) / tot * 4));
   const screen = (list, foes) => { let v = 0; if (list.length < 2) return 0; for (const u of list) { if (D(u).cat === 'mach' || curPts(u) < 80) continue; const { e, d } = nearest(u, foes); if (!e) continue; if (list.some((w2) => w2 !== u && curPts(w2) <= 0.5 * curPts(u) && unitDist(u, w2) <= 10 && unitDist(w2, e) < d)) v += curPts(u); } return v; };
   f[13] = Math.max(-2, Math.min(2, (screen(me, en) - screen(en, me)) / tot * 3));
-  const flankReach = (list, foes) => { let v = 0; for (const e of foes) { if (D(e).cat === 'mach') continue; for (const u of list) { if (D(u).cat === 'mach' || D(u).cat === 'char' || unitDist(u, e) > reach(u) || unitDist(u, e) < 0.12) continue; if (sideOf(e, u) !== 'front') { v += curPts(e); break; } } } return v; };
+  const flankReach = (list, foes) => { let v = 0; for (const e of foes) { if (D(e).cat === 'mach') continue; for (const u of list) { if (D(u).cat === 'mach' || D(u).cat === 'char' || unitDist(u, e) > reach(u) || unitDist(u, e) < CONTACT) continue; if (sideOf(e, u) !== 'front') { v += curPts(e); break; } } } return v; };
   f[14] = Math.max(-2, Math.min(2, (flankReach(me, en) - flankReach(en, me)) / tot * 2));
   // --- Objetivos (ataque y defensa) y terreno defendible ---
   { const op = objPts(s, p);

@@ -10,7 +10,7 @@ function garrisonScene(t, n) {
   const s = H.game([{ type: t, models: n }], [{ type: ft, models: 10 }, { type: ft, models: 10 }], { f: [fa, fb], phase: 'move', terrain: [{ id: 'tw1', kind: 'building', tower: true, w: 5, h: 4, x: 36, y: 24, label: 'Torre' }] });
   const g = U(s, t, 0), [b, c] = s.units.filter((u) => u.type === ft && u.owner === 1);
   put(g, 36, 30, -Math.PI / 2); cur(s); R.enterBuilding(s, g, s.terrain[0]);
-  if (c.name === b.name) c.name += ' B'; const db = GEOM.dims(b); put(b, 36 - 2.5 - db.d / 2 - 0.02, 24, 0); put(c, 36 + 2.5 + db.d / 2 + 0.02, 24, Math.PI);
+  if (c.name === b.name) c.name += ' B'; const db = GEOM.dims(b); put(b, 36 - 2.5 - db.d / 2, 24, 0); put(c, 36 + 2.5 + db.d / 2, 24, Math.PI);
   R.syncJoined(s); cur(s); s.phase = 'combat'; return { s, g, b, c };
 }
 export function run() {

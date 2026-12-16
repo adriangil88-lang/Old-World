@@ -19,7 +19,7 @@ export function twoFoes(aT, aX, foeT = 'state_troops', o = {}) {
   const s = game([{ type: aT, models: aX.models ?? (DATA.UNITS[aT].min || 1), ...aX }], [{ type: ft, models: 10 }, { type: ft, models: 10 }], { f: [fa, fb], phase: 'combat', ...(o.g || {}) });
   const a = U(s, aT, 0), [b, c] = s.units.filter((u) => u.type === ft && u.owner === 1);
   put(a, 36, 30, -Math.PI / 2); const da = GEOM.dims(a), db = GEOM.dims(b), edge = 30 - da.d / 2;
-  put(b, 36 - db.w / 2 + 0.2, edge - db.d / 2 - 0.02, Math.PI / 2); put(c, 36 + db.w / 2 + 0.2, edge - db.d / 2 - 0.02, Math.PI / 2);
+  put(b, 36 - db.w / 2 + 0.2, edge - db.d / 2, Math.PI / 2); put(c, 36 + db.w / 2 + 0.2, edge - db.d / 2, Math.PI / 2);
   if (c.name === b.name) c.name += ' B'; o.setup?.(s, a, b, c); R.syncJoined(s); cur(s); return { s, a, b, c };
 }
 // resuelve la fase de combate; ans(n) elige la respuesta de cada popup (por defecto, la opción por defecto); devuelve {o, win} con win = popup «Reparto de los ataques» (el primero)

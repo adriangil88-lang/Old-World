@@ -4,7 +4,7 @@ const scene = (nB = 6, nC = 6) => {
   const s = game([{ type: 'state_troops', models: 10 }], [{ type: 'orc_boyz', models: nB, files: 3 }, { type: 'orc_boyz', models: nC, files: 3 }], { f: ['empire', 'orcs'], phase: 'combat' });
   const a = put(U(s, 'state_troops', 0), 36, 40, -Math.PI / 2), [b, c] = s.units.filter((u) => u.type === 'orc_boyz');
   const dA = GEOM.dims(a), db = GEOM.dims(b), edge = 40 - dA.d / 2; // el frente de A mira hacia −y
-  put(b, 36 - db.w / 2 - 0.01, edge - db.d / 2 - 0.02, Math.PI / 2); put(c, 36 + GEOM.dims(c).w / 2 + 0.01, edge - GEOM.dims(c).d / 2 - 0.02, Math.PI / 2);
+  put(b, 36 - db.w / 2 - 0.01, edge - db.d / 2, Math.PI / 2); put(c, 36 + GEOM.dims(c).w / 2 + 0.01, edge - GEOM.dims(c).d / 2, Math.PI / 2);
   R.syncJoined(s); cur(s); return { s, a, b, c };
 };
 const run = (ans, extra) => { const { s, a, b, c } = scene(); diceAll(4); const o = asks(s, (z) => fight(z), [0, 1], (n) => (n.num ? (ans ?? undefined) : undefined)); return { o, a, b, c, ev: o.r }; };

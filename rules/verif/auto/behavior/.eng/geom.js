@@ -122,6 +122,8 @@ export function flankRects(u) {
   }
   return out || [];
 }
+/* Contacto de peana exacto: dos unidades están trabadas solo si sus peanas se tocan (hueco 0). 1e-6" absorbe únicamente el error de coma flotante */
+export let CONTACT = 1e-6;
 export let unitDist = (a, b) => {
   let m = polyDist(corners(a), corners(b));
   if (m <= 0 || !((a.joined && a.joined.length) || (b.joined && b.joined.length))) return m;

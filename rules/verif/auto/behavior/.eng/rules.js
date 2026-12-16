@@ -1,7 +1,7 @@
 // Motor de reglas determinista (RNG sembrado). Funciona en Node y navegador.
 // Basado en Warhammer: The Old World (Core Rulebook). Ver /rules/spec_*.md para las fuentes.
 import { CHAOS_REWARDS, RUIN_IDS, rewardRolls, mixMinOf, ctInfCav, ctInf, champItemsOf, FACTIONS, marksFor, cmdAllowed, WIZ_LORES, yyOptions, YY_SPELLS, UNITS, SPELLS, LORES, ITEMS, RULES, ARROWS, hasBow, baseOf, unitCost, optView, optList, normArmy, itemsCost, handN, generalType, compOf, allyKindOf, allyName } from './data.js';
-import { baseFrac, modelWithin, skActive, mpRects, losSweep, losEdge, circPolyDist, wheelPath, wheelPoses, polyDist, dims, lanceK, lanceRanks, arcFrame, modelLocal, cellsLocal, flankRects, footOverlap, corners, polysOverlap, unitDist, terrainPoly, inRect, inTable, sideOf, angDiff, normAng, segHitsRect, pointRectDist, rectRectDist } from './geom.js';
+import { CONTACT, baseFrac, modelWithin, skActive, mpRects, losSweep, losEdge, circPolyDist, wheelPath, wheelPoses, polyDist, dims, lanceK, lanceRanks, arcFrame, modelLocal, cellsLocal, flankRects, footOverlap, corners, polysOverlap, unitDist, terrainPoly, inRect, inTable, sideOf, angDiff, normAng, segHitsRect, pointRectDist, rectRectDist } from './geom.js';
 // FAQ Core p.14: los Escaramuzadores no tienen arcos de flanco ni retaguardia (todos los arcos son frontales), tampoco trabados en combate
 let sideOfS = (t, f) => (t && t.skirm !== false && t.type && UNITS[t.type] && has(t, 'skirmish') && !arc90(t) ? 'front' : sideOf(t, f));
 // v907 FAQ 1.5.3 (FoF p.56, p.90, p.98 «Dispersed Formation»): «unlike most Skirmishers, models with this special rule do not have a 360° vision arc; they instead have a 90° vision arc, corresponding to their front arc» (Formación dispersa; personajes en Pegaso / Pegaso con barda)
@@ -758,7 +758,7 @@ function daemonicInstability(s, l, ev, diff) {
 }
 // Core p.197 (Perfil dividido de las máquinas): Heridas de la dotación (crewW) distintas de las de la máquina (W)
 let crewWOf = (d) => d.crewW ?? d.W ?? 1;
-let machCrewMode = (u) => D(u).cat === 'mach' && !!CUR && u.models > 0 && CUR.units.some((e) => e.models > 0 && e.owner !== u.owner && unitDist(u, e) < 0.12); // en combate (trabada) valen la R y las H de la dotación; fuera de combate, las de la máquina
+let machCrewMode = (u) => D(u).cat === 'mach' && !!CUR && u.models > 0 && CUR.units.some((e) => e.models > 0 && e.owner !== u.owner && unitDist(u, e) < CONTACT); // en combate (trabada) valen la R y las H de la dotación; fuera de combate, las de la máquina
 export function usOf(u) {
   const d = D(u);
   if (d.cat === 'mach') return (u.models > 0 ? (u.startModels || u.models) * crewWOf(d) : 0) + (u.joined || []).filter((j) => j.models > 0).reduce((t, j) => t + D(j).us, 0);
@@ -1184,7 +1184,7 @@ function clashDuel(s, ev) {
     return { src, champ: !!ch, tmp: { id: 'clash' + o, owner: o, type: src.type, items: [...(src.items || [])], opts: [...(src.opts || [])], banner: null, arrows: null, std: false, mus: false, champ: !!ch, name: ch ? `Campeón de ${src.name}` : `Modelo de ${src.name}`, models: 1, startModels: 1, wounds: 1, files: 1, baseW: src.baseW, baseD: src.baseD, x: 0, y: 0, face: 0, fleeing: false, moved: true, marched: false, shot: true, charged: false, noCharge: true, rallied: false, fx: [], casted: [], mark: src.mark, used: {}, clash: true, mix: 0 } }; };
   const A = mkT(0, s.clashNom[0]), B = mkT(1, s.clashNom[1]); if (!A || !B) return null;
   const cx = TABLE_W / 2, cy = TABLE_H / 2, dA = dims(A.tmp).d, dB = dims(B.tmp).d;
-  Object.assign(A.tmp, { x: cx, y: cy - dA / 2 - 0.01, face: Math.PI / 2 }); Object.assign(B.tmp, { x: cx, y: cy + dB / 2 + 0.01, face: -Math.PI / 2 });
+  Object.assign(A.tmp, { x: cx, y: cy - dA / 2, face: Math.PI / 2 }); Object.assign(B.tmp, { x: cx, y: cy + dB / 2, face: -Math.PI / 2 });
   logE(ev, `${s.duelName || 'Clash of Steel'}: ${A.tmp.name} (${facName(s, 0)}) y ${B.tmp.name} (${facName(s, 1)}) se baten en duelo${s.duelName ? '' : ' en el centro del puente'}`, { k: 'hold', owner: 0 });
   const ph0 = s.phase, ac0 = s.active; s.units.push(A.tmp, B.tmp); s.phase = 'combat';
   let g = 0; while (A.tmp.models > 0 && B.tmp.models > 0 && g++ < 40) { A.tmp.charged = B.tmp.charged = false; resolveCombats(s, ev, new Set(['clash0', 'clash1'])); }
@@ -2415,7 +2415,7 @@ function detArrive(s, par) {
 
 // ---------- Ayudas ----------
 export function engagedWith(s, u) {
-  return s.units.filter((e) => e.models > 0 && e.owner !== u.owner && unitDist(u, e) < 0.12);
+  return s.units.filter((e) => e.models > 0 && e.owner !== u.owner && unitDist(u, e) < CONTACT);
 }
 export let isEngaged = (s, u) => engagedWith(s, u).length > 0;
 let logRaw = (ev, msg, extra = {}) => { const e = { msg, ...extra }; ev.push(e); return e; };
@@ -2650,7 +2650,7 @@ export let wardOf = (u) => bestSave(D(u).ward || 0, u.dance === 'coil' ? 4 : 0, 
 let SV_MELEE = false; // v829: salvación calculada para un ataque de combate (Variopinto: armadura de la fila de combate)
 export function svOf(u) {
   let sv = (u.champ && u.models === 1 && D(u).champWpn ? D({ ...u, champ: false, opts: [...(u.opts || []), D(u).champWpn] }) : D(u)).Sv, fixed = false; // v871: sin tropa, el campeón solo usa la armadura de su propio equipo (Barbaférrea sin escudo)
-  if (D(u).xS) { const mg = mgOf(u), xo = D(u).xSo, foe = mg && xo && SV_MELEE && CUR && u.mgP ? CUR.units.find((e) => e.models > 0 && e.owner !== u.owner && unitDist(u, e) < 0.12) : null, fi = foe ? mgFightIdx(u, foe) : null; // Tripulación variopinta (core.txt:5650-5655; FAQ: empate → la mejor): en combate, la armadura de la mayoría de la FILA DE COMBATE; contra disparos, la de la mayoría de la unidad (puños de hierro = escudo)
+  if (D(u).xS) { const mg = mgOf(u), xo = D(u).xSo, foe = mg && xo && SV_MELEE && CUR && u.mgP ? CUR.units.find((e) => e.models > 0 && e.owner !== u.owner && unitDist(u, e) < CONTACT) : null, fi = foe ? mgFightIdx(u, foe) : null; // Tripulación variopinta (core.txt:5650-5655; FAQ: empate → la mejor): en combate, la armadura de la mayoría de la FILA DE COMBATE; contra disparos, la de la mayoría de la unidad (puños de hierro = escudo)
     const nX = fi ? fi.filter((i) => xo.includes(u.mgP[i])).length : mg && xo ? xo.reduce((t, k) => t + (u.mg[k] || 0), 0) : D(u).xS, tot = fi ? fi.length : u.models; if (nX * 2 >= tot) sv = Math.max(2, sv - 1); }
   if (D(u).ifist && magicBlocksExtra(u) && sv < 7) sv += 1; // v895 C3c: el Puño de hierro no mejora la armadura junto a un arma mágica
   { const ao = D(u).avOpt || {}, adj = (ao.shield || 0) + (ao.barding || 0) + (ao.hide || 0); /* v900 C7 (aj_orcs2.txt:1444-1446 «full plate armour»): la armadura mágica con valor propio sustituye a la ARMADURA, no a los extras que se suman (escudo, barda, Piel acorazada, montura): armadura completa + escudo = 3+ */
@@ -2892,7 +2892,7 @@ export function applyWounds(u, n, shoot = false) {
   }
   // trabado en combate: al perder filas el bloque conserva el borde de contacto (no se separan del enemigo)
   let foe = null, d0 = 0;
-  if (CUR && u.models > 0 && n > 0) { foe = CUR.units.find((e) => e.models > 0 && e.owner !== u.owner && unitDist(u, e) < 0.12) || null; if (foe) d0 = dims(u).d; }
+  if (CUR && u.models > 0 && n > 0) { foe = CUR.units.find((e) => e.models > 0 && e.owner !== u.owner && unitDist(u, e) < CONTACT) || null; if (foe) d0 = dims(u).d; }
   // Collar de Shapesh (Reyes Funerarios): un solo uso; al perder la última Herida, con 4+ no la pierde y muere en su lugar un modelo amigo en su alcance de mando
   if (CUR && n > 0 && u.wounds - n <= 0 && (u.items || []).includes('collar_shapesh')) {
     const hu = hostOf(CUR, u) || u;
@@ -3103,7 +3103,7 @@ function ackWound(s, def, hits, S, ap, need, Tn, o) {
   ACKHL = cx ? { atk: cx.id, tgt: def.id, an: cx.name, tn: def.name, role: 'Atacante' } : null;
   try { ackT(s, ps, 'w:' + (o.auto ? 'a:' : '') + (cx ? cx.id : 'x') + ':' + def.id + ':' + S + ':' + ap + ':' + need + ':' + hits + ':' + (o.magical ? 'm' : '') + (o.ranged ? 'r' : ''), o.auto ? 'Salvaciones (heridas automáticas)' : 'Tirada para herir', o.auto ? `${who}: ${hits} herida${hits > 1 ? 's' : ''} automática${hits > 1 ? 's' : ''} con Fuerza ${S}${ap ? ' y FP −' + ap : ''}: no se tira para herir; el objetivo hace sus salvaciones.` : `${who}: ${hits} impacto${hits > 1 ? 's' : ''} con Fuerza ${S}${ap ? ' y FP −' + ap : ''} contra Resistencia ${Tn || '—'}. Para herir necesitas ${need}+ en cada D6.`, tbls); } finally { ACKHL = null; }
 }
-let towerAdj = (def, dd, ranged) => { if (!dd.avOpt?.tower || !dd.avOpt?.shield) return 0; let a = ATTU && ATTU.owner !== def.owner && ATTU.models > 0 && (ranged || unitDist(def, ATTU) < 0.12) ? ATTU : null; if (!a && !ranged && CUR) { const fs = CUR.units.filter((x) => x.models > 0 && x.owner !== def.owner && unitDist(def, x) < 0.12); a = fs.find((x) => sideOfS(def, x) === 'front') || fs[0] || null; } return !a || sideOfS(def, a) === 'front' ? -2 : 1; }; // Escudo torre (tower-shields): +3 en lugar del +1 del escudo contra el arco frontal; contra flanco/retaguardia no protege
+let towerAdj = (def, dd, ranged) => { if (!dd.avOpt?.tower || !dd.avOpt?.shield) return 0; let a = ATTU && ATTU.owner !== def.owner && ATTU.models > 0 && (ranged || unitDist(def, ATTU) < CONTACT) ? ATTU : null; if (!a && !ranged && CUR) { const fs = CUR.units.filter((x) => x.models > 0 && x.owner !== def.owner && unitDist(def, x) < CONTACT); a = fs.find((x) => sideOfS(def, x) === 'front') || fs[0] || null; } return !a || sideOfS(def, a) === 'front' ? -2 : 1; }; // Escudo torre (tower-shields): +3 en lugar del +1 del escudo contra el arco frontal; contra flanco/retaguardia no protege
 function woundAndSave0(s, def, hits, S, ap, { fixNeed = 0, alwaysW = 0, pav = false, kb5 = false, cleave = false, cleaveAll = false, spellDmg = false, ab = 0, noArmour = false, flaming = false, rerollOnes = false, dmg = 0, magical = false, kb = false, ranged = false, wnd = 7, rrw = false, auto = false, noRegen = false, missile = false, vsI = false, rrSv = false, bk = null, noWard = false, bz6 = false, tmpl = false, wmod = 0, fearAtk = false, msb = false, luckF = null, whipOn = false } = {}) {
   // Protector jurado (Heraldo Real): puede recibir los impactos dirigidos a un Monarca a 3" o menos
   if (CUR && hits > 0 && D(def).sr.includes('myWill') && !def.swornX) {
@@ -5366,7 +5366,7 @@ function destroy(s, u, ev) {
   }
   if (has(u, 'infested') && !u.demiseDone) { // Infestado (Terrorgheist): al perder su última Herida, toda unidad en contacto de peana (amiga o enemiga) sufre D6 impactos F2 FP −1
     u.demiseDone = true;
-    for (const e of s.units.filter((x) => x.models > 0 && x.id !== u.id && unitDist(u, x) < 0.12)) { const n = rzD6(s, 'destroy:3'), b0 = e.models, rs = woundAndSave(s, e, n, 2, 1, {}); applyWounds(e, rs.through); logE(ev, `Infestado: ${e.name} sufre ${n} impactos F2 → ${b0 - e.models} bajas`, { k: 'hit', id: u.id, target: e.id, owner: u.owner, wounds: rs.through, at: { x: e.x, y: e.y } }); if (e.models <= 0) destroy(s, e, ev); }
+    for (const e of s.units.filter((x) => x.models > 0 && x.id !== u.id && unitDist(u, x) < CONTACT)) { const n = rzD6(s, 'destroy:3'), b0 = e.models, rs = woundAndSave(s, e, n, 2, 1, {}); applyWounds(e, rs.through); logE(ev, `Infestado: ${e.name} sufre ${n} impactos F2 → ${b0 - e.models} bajas`, { k: 'hit', id: u.id, target: e.id, owner: u.owner, wounds: rs.through, at: { x: e.x, y: e.y } }); if (e.models <= 0) destroy(s, e, ev); }
   }
   if (has(u, 'explosiveDemise') && !u.demiseDone) { // Final explosivo (Dragón Warpfire)
     u.demiseDone = true;
@@ -5383,7 +5383,7 @@ function destroy(s, u, ev) {
   // Runa Maestra de Inmolación: el cañón caído en combate estalla contra las unidades en contacto
   if (s.phase === 'combat' && D(u).cat === 'mach' && itemsOf(u).some((i) => i.immol) && !u.immolDone) {
     u.immolDone = true;
-    for (const e of s.units.filter((x) => x.models > 0 && x.owner !== u.owner && unitDist(u, x) < 0.12)) { const n = rzD6(s, 'destroy:11'), b0 = e.models, rs = woundAndSave(s, e, n, 5, 2, { magical: true }); applyWounds(e, rs.through); logE(ev, `¡${u.name} estalla (Runa de Inmolación)! ${e.name} sufre ${n} impactos → ${b0 - e.models} bajas`, { k: 'hit', id: u.id, target: e.id, owner: u.owner, wounds: rs.through, at: { x: e.x, y: e.y } }); if (e.models <= 0) destroy(s, e, ev); }
+    for (const e of s.units.filter((x) => x.models > 0 && x.owner !== u.owner && unitDist(u, x) < CONTACT)) { const n = rzD6(s, 'destroy:11'), b0 = e.models, rs = woundAndSave(s, e, n, 5, 2, { magical: true }); applyWounds(e, rs.through); logE(ev, `¡${u.name} estalla (Runa de Inmolación)! ${e.name} sufre ${n} impactos → ${b0 - e.models} bajas`, { k: 'hit', id: u.id, target: e.id, owner: u.owner, wounds: rs.through, at: { x: e.x, y: e.y } }); if (e.models <= 0) destroy(s, e, ev); }
   }
   if (has(u, 'unboundSpirits') && !u.spiritsDone) {
     u.spiritsDone = true;
@@ -5399,7 +5399,7 @@ function destroy(s, u, ev) {
   }
   if ((has(u, 'timber') || has(u, 'timmberr')) && u.models <= 0) { // Centinela cathayano: ¡Timmm-berrr! (cathay_aj L2139)
     // v831 (Core p.180 «Timmm-berrr!»): «the winner of a roll-off chooses one of its arcs (front, flank or rear) … Any units that are within the chosen arc and in base contact with this model suffer D6 hits» → el ganador elige el arco (popup; antes lo elegía el motor) y lo sufren TODAS las unidades en contacto en ese arco (también las amigas)
-    const foes = alive(s).filter((e) => e !== u && e.models > 0 && unitDist(u, e) <= 0.1);
+    const foes = alive(s).filter((e) => e !== u && e.models > 0 && unitDist(u, e) <= CONTACT);
     if (foes.length) {
       const arcOf = (e) => { const a = angDiff(Math.atan2(e.y - u.y, e.x - u.x), u.face), b = Math.abs(a); return b <= Math.PI / 4 ? 'front' : b >= Math.PI * 0.75 ? 'rear' : a > 0 ? 'right' : 'left'; };
       const wp = rollOff(s, { k: 'timber', o: u.owner, n: u.name }), mine = wp === u.owner ? 1 : 0, theirs = 1 - mine;
@@ -5813,7 +5813,7 @@ function placeCharge(s, c, t, offX = null) {
   if (c.jointOff != null) off = Math.max(-lim, Math.min(lim, c.jointOff)); // Core p.130: cargas simultáneas contra el mismo arco (reparto conjunto del frente)
   if (offX != null && offX !== 'lim') off = Math.max(-lim, Math.min(lim, +offX)); // v843w: trayectoria elegida por el jugador (punto de contacto a lo largo del frente enemigo)
   if (offX === 'lim') return { lim, tg, ht, base: off };
-  return { x: t.x + n.x * (hn + C.d / 2 + 0.03) + tg.x * off, y: t.y + n.y * (hn + C.d / 2 + 0.03) + tg.y * off, face };
+  return { x: t.x + n.x * (hn + C.d / 2) + tg.x * off, y: t.y + n.y * (hn + C.d / 2) + tg.y * off, face };
 }
 
 // v843x — TRAYECTORIA DE LA CARGA LIBRE (Core p.121-130 «Charge Move»: giro de carga + recorrido en línea recta; la distancia no puede superar el alcance tirado; no se atraviesa a otra unidad; el borde delantero queda en contacto y alineado con el borde enemigo).
@@ -6225,7 +6225,7 @@ function* doChargeG(s, u, t, ev, forced = false, opts = {}) {
   // Cargas a varios objetivos (Core p.117 y p.130): si no puede cargar a su objetivo sin tocar a otras unidades enemigas, la carga se declara también contra todas ellas y cada una resuelve su reacción
   if (!opts.reactOnly && !opts.redirected && !t.fleeing && u.models > 0 && t.models > 0 && !has(u, 'flyer')) {
     const p0 = placeCharge(s, u, t), q0 = { ...u, ...p0 }, c0 = corners(q0);
-    const extra = s.units.filter((o) => o.models > 0 && o.owner !== u.owner && o.id !== t.id && !o.fleeing && !o.garrison && (polysOverlap(c0, corners(o), 0.01) || unitDist(q0, o) < 0.12));
+    const extra = s.units.filter((o) => o.models > 0 && o.owner !== u.owner && o.id !== t.id && !o.fleeing && !o.garrison && (polysOverlap(c0, corners(o), 0.01) || unitDist(q0, o) < CONTACT));
     for (const e of extra) { if (u.models <= 0 || e.models <= 0) break; const gg = doChargeG(s, u, e, ev, false, { reactOnly: true, ssVs: opts.ssVs, fleeFrom: opts.fleeFrom }); gg.next(); }
   }
   yield; // fin de las reacciones: los movimientos de carga se resuelven después de TODAS las reacciones
@@ -6309,7 +6309,7 @@ function* doChargeG(s, u, t, ev, forced = false, opts = {}) {
           if (!k && !bk && !da) continue;
           const q = { x: pos.x - nx0 * bk * 0.1 + tx0 * sg * k * 0.25, y: pos.y - ny0 * bk * 0.1 + ty0 * sg * k * 0.25, face: pos.face + da };
           if (checkPlacement(s, u, q, { ignore: [t.id], enemyGap: 0 })) continue;
-          if (unitDist({ ...u, ...q }, t) > 0.12 || footOverlap({ ...u, ...q }, t, 0.01)) continue; // v945 (oráculo 2): al girar para trabarse sin alinear, las peanas no pueden pisar a la unidad cargada (Core p.128: «simplemente deja un hueco»)
+          if (unitDist({ ...u, ...q }, t) > CONTACT || footOverlap({ ...u, ...q }, t, 0.01)) continue; // v945 (oráculo 2): al girar para trabarse sin alinear, las peanas no pueden pisar a la unidad cargada (Core p.128: «simplemente deja un hueco»)
           const w2 = Math.abs(angDiff(q.face, u.face)) * dims(u).w / 2, need2 = Math.max(dist, Math.hypot(q.x - u.x, q.y - u.y)) + (w2 > 0.3 ? w2 : 0);
           if (need2 > total + 1e-6) continue;
           best = q; break;
@@ -6324,10 +6324,10 @@ function* doChargeG(s, u, t, ev, forced = false, opts = {}) {
         outer: for (let k = 1; k <= 40; k++) for (const sg of [1, -1]) {
           const q = { x: pos.x + tx * sg * k * 0.1, y: pos.y + ty * sg * k * 0.1, face: pos.face };
           const qu = { ...u, ...q };
-          if (unitDist(qu, t) > 0.12) continue;
+          if (unitDist(qu, t) > CONTACT) continue;
           if (Math.hypot(q.x - u.x, q.y - u.y) > total + 1e-6) continue;
           if (checkPlacement(s, u, q, { ignore: [t.id], enemyGap: 0 })) continue;
-          pos = q; ok = true; extraT = s.units.filter((o) => o.models > 0 && o.owner !== u.owner && o.id !== t.id && unitDist(qu, o) < 0.12); break outer;
+          pos = q; ok = true; extraT = s.units.filter((o) => o.models > 0 && o.owner !== u.owner && o.id !== t.id && unitDist(qu, o) < CONTACT); break outer;
         }
       }
       }
@@ -6417,7 +6417,7 @@ function* doChargeG(s, u, t, ev, forced = false, opts = {}) {
       let aligned = false;
       if (!engagedWith(s, t).some((x) => x.id !== u.id)) {
         const nf = u.face + Math.PI, q = { x: t.x, y: t.y, face: nf };
-        if (!checkPlacement(s, t, q, { ignore: [u.id], enemyGap: 0 }) && !footOverlap({ ...t, ...q }, u, 0.01) && unitDist({ ...t, ...q }, u) <= 0.12) { t.face = nf; aligned = true; }
+        if (!checkPlacement(s, t, q, { ignore: [u.id], enemyGap: 0 }) && !footOverlap({ ...t, ...q }, u, 0.01) && unitDist({ ...t, ...q }, u) <= CONTACT) { t.face = nf; aligned = true; }
       }
       logE(ev, `${u.name} no puede alinearse con ${t.name} (algo lo impide): ${aligned ? `${t.name} se alinea contra ella` : 'queda un hueco y la unidad cargadora queda Desorganizada'}; carga desordenada (sin bonificador de Iniciativa por cargar)`, { k: 'hold', id: u.id, owner: u.owner });
       if (!aligned) u.disrupted = true; // Core p.159: si es imposible alinear las unidades y queda un hueco, la unidad cargadora queda Desorganizada
@@ -9155,7 +9155,7 @@ function resolveCombats(s, ev, only = null) {
   for (let g = nextGroup(); g; g = nextGroup()) {
     if (!only) impPend(g);
     throughRanks(s, g, ev); // Core p.208-209: al elegir el combate (paso 1.1), los personajes fuera de la fila de combate pueden moverse por las filas
-    const cPairs = []; for (const a of g) for (const b of g) if (a.id < b.id && a.owner !== b.owner && a.models > 0 && b.models > 0 && unitDist(a, b) < 0.12) cPairs.push([a, b, a.models, b.models]); // Core p.147 (Shrinking Units): contactos previos al combate
+    const cPairs = []; for (const a of g) for (const b of g) if (a.id < b.id && a.owner !== b.owner && a.models > 0 && b.models > 0 && unitDist(a, b) < CONTACT) cPairs.push([a, b, a.models, b.models]); // Core p.147 (Shrinking Units): contactos previos al combate
     // el jugador activo elige el orden; aquí: orden determinista por id
     const live = g.filter((u) => u.models > 0);
     if (!live.some((u) => u.owner === 0) || !live.some((u) => u.owner === 1)) continue;
@@ -9328,7 +9328,7 @@ function resolveCombats(s, ev, only = null) {
           if (rsd(w)) { disWin(s, w, l, ev); continue; }
           // seguir: avanzar hasta recuperar contacto
           const dd = unitDist(w, target);
-          if (dd > 0.12 && dd <= 3) {
+          if (dd > CONTACT && dd <= 3) {
             const pos = placeCharge(s, w, target);
             if (!checkPlacement(s, w, pos, { ignore: [target.id], enemyGap: 0 })) { w.x = pos.x; w.y = pos.y; w.face = pos.face; }
             w.fupPT = ptIdx(s); // movimiento de seguimiento
@@ -9387,15 +9387,15 @@ function resolveCombats(s, ev, only = null) {
 function shrinkClose(s, pairs) {
   for (const [a, b, ma, mb] of pairs) {
     if (a.models <= 0 || b.models <= 0) continue;
-    let d = unitDist(a, b); if (d < 0.12 || d > 8) continue;
-    const others = (x) => s.units.some((e) => e.models > 0 && e.owner !== x.owner && e.id !== (x === a ? b : a).id && unitDist(x, e) < 0.12);
+    let d = unitDist(a, b); if (d < CONTACT || d > 8) continue;
+    const others = (x) => s.units.some((e) => e.models > 0 && e.owner !== x.owner && e.id !== (x === a ? b : a).id && unitDist(x, e) < CONTACT);
     const la = ma ? (ma - a.models) / ma : 0, lb = mb ? (mb - b.models) / mb : 0;
     let mv = la >= lb ? a : b, ot = mv === a ? b : a;
     const nmf = () => { (a.nmf = a.nmf || []).push(b.id); (b.nmf = b.nmf || []).push(a.id); }; // v889 C4-049 (Core p.158 «No More Foes»): sin contacto posible, la unidad sigue siendo parte del combate hasta el final del turno (resultado y Prueba de Rotura de este turno)
     if (others(mv)) { if (others(ot)) { nmf(); continue; } [mv, ot] = [ot, mv]; }
     if (mv.garrison || D(mv).cat === 'mach' && D(ot).cat !== 'mach' && !others(ot)) { if (mv.garrison) { nmf(); continue; } }
-    for (let k = 0; k < 6 && d >= 0.12; k++) { const dx = ot.x - mv.x, dy = ot.y - mv.y, L = Math.hypot(dx, dy) || 1; const st = Math.max(0.02, d - 0.03); const nx = mv.x + dx / L * st, ny = mv.y + dy / L * st; if (checkPlacement(s, mv, { x: nx, y: ny, face: mv.face }, { ignore: [ot.id], enemyGap: 0 })) break; /* v943: nunca se solapa con otra unidad al recuperar el contacto */ mv.x = nx; mv.y = ny; d = unitDist(mv, ot); }
-    if (d >= 0.12) nmf();
+    for (let k = 0; k < 6 && d >= CONTACT; k++) { const dx = ot.x - mv.x, dy = ot.y - mv.y, L = Math.hypot(dx, dy) || 1; const st = d; const nx = mv.x + dx / L * st, ny = mv.y + dy / L * st; if (checkPlacement(s, mv, { x: nx, y: ny, face: mv.face }, { ignore: [ot.id], enemyGap: 0 })) break; /* v943: nunca se solapa con otra unidad al recuperar el contacto */ mv.x = nx; mv.y = ny; d = unitDist(mv, ot); }
+    if (d >= CONTACT) nmf();
   }
 }
 function movePursuer(s, p, ang, dist) {
@@ -9420,7 +9420,7 @@ function movePursuer0(s, p, ang, dist) {
     }
     if (checkPlacement(s, p, q, { enemyGap: 0 })) {
       // choca con una unidad enemiga nueva: se coloca en contacto y cuenta como carga (Core p.158)
-      const e = s.units.find((o) => o.models > 0 && o.owner !== p.owner && unitDist({ ...p, ...q }, o) < 0.3);
+      const e = s.units.find((o) => o.models > 0 && o.owner !== p.owner && unitDist({ ...p, ...q }, o) <= CONTACT);
       // Evasión (Core p.206): un personaje solitario, que no huya ni esté trabado, puede esquivar al perseguidor con un chequeo de Iniciativa y moverse hasta su M alejándose
       if (e && !e.fleeing && isLone(e) && !e.joined?.length && !engagedWith(s, e).some((x) => x.id !== p.id) /* v886: el propio perseguidor, ya a <0,12" tras el último paso de 0,25", no cuenta como «trabado»: antes ~48 % de las veces no se ofrecía Esquivar */ && !e.evadedK) {
         e.evadedK = true;
@@ -9439,7 +9439,7 @@ function movePursuer0(s, p, ang, dist) {
           let sel = cand[0];
           if (cand.length > 1) { const v = askH(s, e.owner, 'evp' + e.id + ':' + s.evdN, 'Esquivar: ¿hacia dónde?', `${e.name} supera el chequeo de Iniciativa y puede moverse hasta ${D(e).M}" alejándose de las unidades enemigas (sin acabar más cerca de ninguna que antes). ¿Hacia dónde?`, cand.map((c) => [String(c.k), `${LB[c.k]} (${c.m}")`]), String(cand[0].k)); sel = cand.find((c) => String(c.k) === String(v)) || cand[0]; }
           if (sel) { Object.assign(e, sel.pos); s.log.push(`${e.name} esquiva al perseguidor (Evasión)`); }
-          if (unitDist({ ...p, ...q }, e) >= 0.3) { p.x = q.x; p.y = q.y; moved += st; continue; }
+          if (unitDist({ ...p, ...q }, e) > CONTACT) { p.x = q.x; p.y = q.y; moved += st; continue; }
         }
       }
       if (e && e.fleeing) { // Core p.156: la persecución que alcanza a una unidad en huida distinta la aniquila como si la hubiera alcanzado una carga; después puede intentar reformar (Liderazgo)
