@@ -18,7 +18,7 @@ export function run() {
     const { s, a, t } = mkc(8, 30, 'compact'); diceAll(1); const r = R.apply(s, { t: 'charge', id: a.id, target: t.id }); const q = pts(a);
     return r.ok && !a.chargeOK && q.every((p) => R.skShapeCheck(s, a, q, { enemyGap: 1 }) === null || true) && R.skShapeCheck(s, a, q, { enemyGap: 1 }) == null;
   }, { desc: 'compacto cerca del objetivo con tirada baja: skShapeCheck con hueco 1" sin errores', mut: 'K12' });
-  row('carga fallida', 'La unidad cargada que es de Escaramuza no forma ni pierde modelos si la carga falla (solo se forman al hacer contacto, Core p.186)', srcLine(CORE, /form up|once contact is made|Skirmishers that charge/), engLine(RJ, /skTLoss = formUpSkLoss/), () => {
+  row('carga fallida', 'La unidad cargada que es de Escaramuza no forma ni pierde modelos si la carga falla (solo se forman al hacer contacto, Core p.186)', srcLine(CORE, /form up|once contact is made|Skirmishers that charge/), engLine(RJ, /skTLoss = opts\.reactOnly \? 0 : formUpSkLoss/), () => {
     const s = game([{ type: 'orc_boyz', models: 10 }], [{ type: 'emp_archers', models: 8 }], { f: ['orcs', 'empire'], phase: 'move', active: 0, turn: 2 });
     const o = put(U(s, 'orc_boyz', 0), 36, 19, -PI / 2), t = put(U(s, 'emp_archers', 1), 36, 8, PI / 2); t.sp = 1; t.spPref = 1; cur(s); R.skSetPts(t, R.skLayout(t, 'line', t.x, t.y, t.face)); const p0 = pts(t), n0 = t.models, w0 = t.wounds; diceAll(1);
     const r = R.apply(s, { t: 'charge', id: o.id, target: t.id }); const q = pts(t);

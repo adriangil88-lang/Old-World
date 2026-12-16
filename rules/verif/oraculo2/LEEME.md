@@ -178,3 +178,9 @@ Mapas medidos sobre las imágenes del PDF con rejilla de 6" (la medición está 
 - Tolerancia de solape: `footOverlap/polysOverlap` pasan de 0,01" a `CONTACT` (1e-6").
 - Aproximaciones que QUEDAN (no son reglas sino búsqueda de huecos/IA o muestreos con garantía rigurosa): despliegue automático de la IA (pasos de 0,05"/0,25"), comprobación del camino de la carga y de la vista previa (muestras de 0,75" que no pueden saltarse una peana de ≥ 0,79"), rejilla de ofertas de punto de contacto de 0,25" en la interfaz.
 
+## v971 — solapes en combate de Escaramuzadores (partidas IA vs IA)
+Las partidas del oráculo (72 partidas: 3 escenarios × 3 semillas × 8, 0 violaciones) encontraron tres fallos reales de geometría, corregidos de forma exacta:
+- **Furias sobre Matatrolls** (semilla 2002): una carga múltiple `reactOnly` formaba al objetivo secundario escaramuzador sin completar la carga; ahora no se forma (`doChargeG`), y el desplazamiento de formación se limita al máximo legal por bisección (`formUpSk`).
+- **`shrinkClose`** (recuperar el contacto tras bajas) avanzaba la distancia entre cascos a lo largo de la línea de centros, lo que puede solapar; ahora busca por bisección el primer contacto exacto.
+- **Bloque formado de Escaramuzadores** (semilla 3006): al formarse, el bloque puede sobresalir de la huella de los modelos sueltos y solapar al enemigo; se aparta la traslación mínima exacta (ejes separadores) y se recorta por bisección hasta el contacto de peana.
+

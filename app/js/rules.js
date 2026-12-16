@@ -5992,7 +5992,23 @@ function formUpSk(u, toward) {
   const o = dims(u); u.sp = 0; delete u.mp; delete u.skCh; const n = dims(u);
   const ext = (dm) => Math.abs(Math.cos(ang0 - u.face)) * dm.d / 2 + Math.abs(Math.sin(ang0 - u.face)) * dm.w / 2; // v908: con modelos sueltos el bloque formado queda con su borde donde estaba el borde del grupo hacia el que carga (proyección sobre la dirección de la carga)
   const sh = skA ? ext(o) - ext(n) : toward ? Math.max(o.d - n.d, o.w - n.w, 0) / 2 : Math.max(o.d - n.d, 0) / 2;
-  if (skA ? Math.abs(sh) > 1e-6 : sh > 0) { const ang = toward ? Math.atan2(toward.y - u.y, toward.x - u.x) : u.face; u.x += Math.cos(ang) * sh; u.y += Math.sin(ang) * sh; }
+  if (skA ? Math.abs(sh) > 1e-6 : sh > 0) { const ang = toward ? Math.atan2(toward.y - u.y, toward.x - u.x) : u.face, x0 = u.x, y0 = u.y, cs = Math.cos(ang) * sh, sn = Math.sin(ang) * sh;
+    // v970 (oráculo 2, partidas IA): el bloque formado nunca puede acabar sobre otra unidad: si el desplazamiento completo la solapa, se aplica el MÁXIMO desplazamiento legal (bisección)
+    const bad = (f) => !!CUR && !!checkPlacement(CUR, u, { x: x0 + cs * f, y: y0 + sn * f, face: u.face }, { enemyGap: 0, ignore: toward && toward.id ? [toward.id] : [], noTable: true });
+    let f = 1; if (bad(1)) { if (bad(0)) f = 0; else { let lo = 0, hi = 1; for (let i = 0; i < 50; i++) { const md = (lo + hi) / 2; if (bad(md)) hi = md; else lo = md; } f = lo; } }
+    u.x = x0 + cs * f; u.y = y0 + sn * f; }
+  /* v971 (oráculo 2, partidas IA, semilla 3006): el bloque formado puede sobresalir de la huella de los modelos sueltos y solapar al enemigo con el que está trabado. Se aparta lo MÍNIMO exacto (teorema de ejes separadores: la traslación mínima es perpendicular a un lado) hasta quedar en contacto de peana, nunca más */
+  if (CUR) for (const e of CUR.units.filter((q) => q !== u && q.models > 0 && q.owner !== u.owner && !q.garrison && footOverlap(u, q, CONTACT))) {
+    if (!footOverlap(u, e, CONTACT)) continue;
+    const A = corners(u), B = corners(e), cand = [];
+    for (const P of [A, B]) for (let i = 0; i < 4; i++) { const ed = { x: P[(i + 1) % 4].x - P[i].x, y: P[(i + 1) % 4].y - P[i].y }, L = Math.hypot(ed.x, ed.y) || 1, nn = { x: -ed.y / L, y: ed.x / L };
+      const pr = (Q) => Q.map((q) => q.x * nn.x + q.y * nn.y), pa = pr(A), pb = pr(B), a0 = Math.min(...pa), a1 = Math.max(...pa), b0 = Math.min(...pb), b1 = Math.max(...pb);
+      cand.push({ d: b1 - a0, n: nn }, { d: a1 - b0, n: { x: -nn.x, y: -nn.y } }); }
+    cand.sort((p, q) => p.d - q.d);
+    for (const c of cand) { if (!(c.d > 0)) continue; /* el signo: se traslada u en la dirección que lo aleja de e */
+      for (const sg of [1, -1]) { const qx = u.x + sg * c.n.x * c.d, qy = u.y + sg * c.n.y * c.d, pos = { x: qx, y: qy, face: u.face }; if (!footOverlap({ ...u, ...pos }, e, CONTACT) && !checkPlacement(CUR, u, pos, { enemyGap: 0, ignore: [e.id], noTable: true })) { /* contacto exacto: se recorta hasta el primer contacto por bisección */ let lo = 0, hi = 1; for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; if (footOverlap({ ...u, x: u.x + sg * c.n.x * c.d * m, y: u.y + sg * c.n.y * c.d * m }, e, CONTACT)) lo = m; else hi = m; } u.x += sg * c.n.x * c.d * hi; u.y += sg * c.n.y * c.d * hi; cand.length = 0; break; } }
+      if (!cand.length) break; }
+  }
 }
 // FAQ Core p.13 + Core p.186-187: al formar frente al que carga, ningún modelo del Escaramuzador cargado se mueve más que su Movimiento; los que no llegan pierden la coherencia y se retiran como bajas
 function formUpSkLoss(s, t, from, ev, defer = false) {
@@ -6115,7 +6131,7 @@ function* doChargeG(s, u, t, ev, forced = false, opts = {}) {
   const skPre = skActive(u) ? { A: modelPts(u), dTrue: unitDist(u, t), T: { x: t.x, y: t.y } } : null;
   const skGeo = (x) => ({ x: x.x, y: x.y, face: x.face, sp: x.sp, spPref: x.spPref, mp: x.mp ? structuredClone(x.mp) : undefined, skCh: x.skCh }), skWd = (x) => ({ wounds: x.wounds, models: x.models, champ: x.champ, std: x.std, mus: x.mus, banner: x.banner, files: x.files, chX: x.chX, champW: x.champW, mix: x.mix, mixPend: x.mixPend });
   const skSnapU = skPre ? skGeo(u) : null, skSnapT = t.sp > 0 && t.models > 1 ? { ...skGeo(t), wd: skWd(t) } : null; // v909 H4: los Escaramuzadores solo forman al hacer contacto: si la carga falla, vuelven a su formación suelta
-  formUpSk(u, null);
+  if (!opts.reactOnly) formUpSk(u, null); // v970: la unidad que solo reacciona/declara (reactOnly) todavía no se ha movido ni trabado: no forma
   if (skPre) { const sh = unitDist(u, t) - skPre.dTrue; if (sh > 0.01) { const an = Math.atan2(t.y - u.y, t.x - u.x); u.x += Math.cos(an) * sh; u.y += Math.sin(an) * sh; } } // el bloque formado queda con su borde donde estaba el modelo más cercano
   if (skPre && checkPlacement(s, u, { x: u.x, y: u.y, face: u.face }, { ignore: [t.id], enemyGap: 0, noTable: true })) { // v945 (oráculo 2): al formarse en bloque, la unidad no puede quedar sobre otra unidad (amiga ni enemiga distinta del objetivo): busca el punto de contacto libre más cercano
     const an = Math.atan2(t.y - u.y, t.x - u.x), tx = -Math.sin(an), ty = Math.cos(an); let hit = null;
@@ -6123,7 +6139,7 @@ function* doChargeG(s, u, t, ev, forced = false, opts = {}) {
     if (!hit && (t.models <= 0 || t.fleeing)) for (let bk = 0; bk <= 24 && !hit; bk++) for (let k = 0; k <= 16 && !hit; k++) for (const sg of (k ? [1, -1] : [1])) { const q = { x: u.x - Math.cos(an) * bk * 0.25 + tx * sg * k * 0.25, y: u.y - Math.sin(an) * bk * 0.25 + ty * sg * k * 0.25, face: u.face }; if (!checkPlacement(s, u, q, { ignore: [t.id], enemyGap: 0, noTable: true })) { hit = q; break; } } // el objetivo ya no está (huyó o murió): basta un sitio libre cerca
     if (hit) { u.x = hit.x; u.y = hit.y; } else if ((t.models <= 0 || t.fleeing) && skSnapU) Object.assign(u, skSnapU); // sin hueco y sin objetivo: vuelve a su formación suelta
   }
-  const skTLoss = formUpSkLoss(s, t, u, ev, true); u.spPref = u.spPref || 0; const skTFormed = skSnapT ? { x: t.x, y: t.y, w: t.wounds } : null;
+  const skTLoss = opts.reactOnly ? 0 : formUpSkLoss(s, t, u, ev, true) /* v970 (oráculo 2, partidas IA): la reacción de una carga múltiple no hace «formar» al objetivo secundario: antes quedaba formado (y solapado con la unidad vecina) aunque esa carga no se resolviera */; u.spPref = u.spPref || 0; const skTFormed = skSnapT ? { x: t.x, y: t.y, w: t.wounds } : null;
   let dist = unitDist(u, t);
   const sideAtDeclare = t.garrison ? 'front' : sideOfC(t, u);
   u.charged = true; u.moved = true; t.wasCharged = s.turn; t.wasChargedK = s.turn + ':' + s.active;
@@ -9410,7 +9426,7 @@ function shrinkClose(s, pairs) {
     const nmf = () => { (a.nmf = a.nmf || []).push(b.id); (b.nmf = b.nmf || []).push(a.id); }; // v889 C4-049 (Core p.158 «No More Foes»): sin contacto posible, la unidad sigue siendo parte del combate hasta el final del turno (resultado y Prueba de Rotura de este turno)
     if (others(mv)) { if (others(ot)) { nmf(); continue; } [mv, ot] = [ot, mv]; }
     if (mv.garrison || D(mv).cat === 'mach' && D(ot).cat !== 'mach' && !others(ot)) { if (mv.garrison) { nmf(); continue; } }
-    for (let k = 0; k < 6 && d >= CONTACT; k++) { const dx = ot.x - mv.x, dy = ot.y - mv.y, L = Math.hypot(dx, dy) || 1; const st = d; const nx = mv.x + dx / L * st, ny = mv.y + dy / L * st; if (checkPlacement(s, mv, { x: nx, y: ny, face: mv.face }, { ignore: [ot.id], enemyGap: 0 })) break; /* v943: nunca se solapa con otra unidad al recuperar el contacto */ mv.x = nx; mv.y = ny; d = unitDist(mv, ot); }
+    for (let k = 0; k < 6 && d >= CONTACT; k++) { const dx = ot.x - mv.x, dy = ot.y - mv.y, L = Math.hypot(dx, dy) || 1; const st = d; const x0 = mv.x, y0 = mv.y, ux = dx / L, uy = dy / L; let tt = st; /* v971: la distancia es la mínima entre cascos, no la de centros; avanzar d por la línea de centros puede solapar. Se busca por bisección el primer contacto exacto */ mv.x = x0 + ux * tt; mv.y = y0 + uy * tt; if (unitDist(mv, ot) < CONTACT) { let lo = 0, hi = tt; for (let it = 0; it < 60; it++) { const m = (lo + hi) / 2; mv.x = x0 + ux * m; mv.y = y0 + uy * m; if (unitDist(mv, ot) < CONTACT) hi = m; else lo = m; } tt = hi; } const nx = x0 + ux * tt, ny = y0 + uy * tt; mv.x = x0; mv.y = y0; if (checkPlacement(s, mv, { x: nx, y: ny, face: mv.face }, { ignore: [ot.id], enemyGap: 0 })) break; /* v943: nunca se solapa con otra unidad al recuperar el contacto */ mv.x = nx; mv.y = ny; d = unitDist(mv, ot); }
     if (d >= CONTACT) nmf();
   }
 }
