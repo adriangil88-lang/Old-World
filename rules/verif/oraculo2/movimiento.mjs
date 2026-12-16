@@ -1,7 +1,7 @@
 // Oráculo 2 — Movimiento (Core p.122-125 «Basic Movement», «Marching», «Enemy Sighted», maniobras «Turn», «Move Backwards/Sideways»).
 // Independiente del motor: los valores esperados salen del TEXTO (avance ≤ M; marcha ≤ 2M, columna 3M, solo avanzar/virar; atrás y de lado a mitad de M;
 // girar 90° gasta ¼ de M y se sigue avanzando; «Enemy Sighted»: enemigo (no huido) a ≤ 8" al empezar a marchar → prueba de Ld).
-// MUT=F|M|B|T|E|H: cambia la expectativa del oráculo (avance / marcha ×2 / atrás-lado / giro / avistado / huido) → debe discrepar el motor.
+// MUT=F|M|B|T|E|H|K: cambia la expectativa del oráculo (avance / marcha ×2 / atrás-lado / giro / avistado / huido) → debe discrepar el motor.
 import { R, DATA, game, U, put, cur } from '../auto/behavior/lib3.mjs';
 const MUT = process.env.MUT || '';
 let n = 0, fallos = 0; const bad = (m) => { if (fallos++ < 12) console.log('FALLO', m); };
@@ -32,6 +32,14 @@ for (const type of ['state_troops', 'orc_boyz', 'crossbowmen']) {
     if (ok.ok !== expOk) bad(`${type}: girar 90° y avanzar ${rest - 0.2}" no permitido (${ok.reason})`);
     if (bg.ok !== expBig) bad(`${type}: girar 90° y avanzar ${rest + 0.4}" permitido ok=${bg.ok} (debería exceder ¾ M)`);
   }
+}
+// Marching Column (Core p.101/123): unidad de orden cerrado más profunda que ancha triplica M al marchar y no puede declarar carga; en orden de combate solo ×2
+for (const [files, col] of [[2, true], [3, true], [5, false], [10, false]]) {
+  const { s, a } = mk('state_troops', 2); a.files = files; cur(s); const M = DATA.UNITS.state_troops.M; const deeper = Math.ceil(10 / files) > files; n++;
+  if (deeper !== col) bad(`oráculo: ${files} filas de frente`);
+  const lim = (col && MUT !== 'K' ? 3 : 2) * M; const okIn = pm(s, a, 0, -(lim - 0.4), a.face, true).ok, okOut = pm(s, a, 0, -(lim + 0.4), a.face, true).ok;
+  if (!okIn || okOut) bad(`${files} modelos de frente (${col ? 'columna' : 'combate'}): marcha ${lim - 0.4}" ok=${okIn} / ${lim + 0.4}" ok=${okOut}`);
+  const ct = R.chargeTargets(s, a); void ct;
 }
 // Enemy Sighted: enemigo no huido a ≤ 8" (hueco entre peanas) → prueba de Ld al marchar; a > 8" o huido → sin prueba
 for (const gapW of [3, 7.5, 9, 12]) for (const fl of [false, true]) {

@@ -130,8 +130,12 @@ Mapas medidos sobre las imágenes del PDF con rejilla de 6" (la medición está 
 - Primera partida en Leonen (seed 101): el Duque de Bretonia, unido a los Caballeros del Reino, quedaba **solo y solapado sobre una unidad amiga** cuando su unidad huía fuera de la mesa. Core p.206 («Fleeing units»: el personaje huye con la unidad) y p.132: el personaje sale con ella. Corregido en `rules.js` (las dos ramas de «huye fuera de la mesa»). Oráculo `huida_pj.mjs` (MUT=P) y tests `oraculo2-huida-personaje-unido` y `oraculo2-terreno-leonen-hollum`.
 - Segundo fallo (Leonen, seed 205): el **giro del Movimiento aleatorio** hacia el enemigo más cercano dejaba a los Centigors solapados con los Minotauros amigos. Ahora gira todo lo que pueda sin solaparse (`huida_pj.mjs`, 4 comprobaciones; deshabilitando el arreglo, el oráculo falla). Release tow-v960.
 
-## v961 — Auditoría frase a frase: disparo, armas y movimiento
+## v961-v962 — Auditoría frase a frase: disparo, armas y movimiento
 - `disparo.mjs`: tirada para impactar (Core p.138-139) simulada disparo a disparo con la misma secuencia de dados que el motor: 1440 disparos, 0 discrepancias. Mutaciones M/L/C/R/P/Q detectadas.
 - `armas.mjs`: las 12 filas de la tabla de armas de proyectiles del Core existen en los datos con los mismos valores. MUT=S detectada.
 - `movimiento.mjs`: avance, marcha ×2, atrás/lado a mitad, giro 90° (¼ M) y «Enemy Sighted» (≤ 8", no huido), 3 unidades × límites ±: 47 comprobaciones, 0 discrepancias. Mutaciones F/M/B/T/E/H detectadas.
+- `cargas.mjs` (251): alcance M + dado mayor, terreno difícil (dado MENOR y M−1), máximo M+6, carga fallida, objetivo que huye, columna, Stand & Shoot (hueco ≥ M del cargador, −1 a impactar, sin largo alcance). Mutaciones A/F/X/S/P/K/D detectadas.
+- `terreno.mjs` (18): difícil −1 M, Alterada ≥25 %, peligroso D6 por modelo. Mutaciones D/Q/W detectadas.
+- **Fallo real corregido (cargas.mjs):** una carga contra un objetivo que huye y no llega avanzaba en pasos de 0,5" y se quedaba hasta 0,55" corta; ahora avanza todo su alcance de carga hasta dejar justo 1" (Core p.126 y regla de 1").
+- Aproximación documentada: el recuento de modelos «dentro» de terreno difícil usa una rejilla de 5×5 puntos sobre la unidad; el libro no define «dentro» para bases a caballo del borde.
 - Sin verificar aún: Stand & Shoot, cobertura total por geometría, columna de marcha ×3, perfiles de armas propios de cada libro de ejército.

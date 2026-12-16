@@ -6427,6 +6427,8 @@ function* doChargeG(s, u, t, ev, forced = false, opts = {}) {
       if (checkPlacement(s, u, p, { enemyGap: 1 })) break;
       u.x = p.x; u.y = p.y; u.face = ang; moved += 0.5;
     }
+    // v961 (oráculo 2, cargas.mjs): Core p.130 «la unidad mueve todo su alcance de carga» y p.119 (regla de 1": se separa lo MÍNIMO); el avance iba en pasos de 0,5" y perdía hasta 0,55" respecto al máximo legal
+    if (!skActive(u) || !skSnapU) { const full = colFail ? 0 : Math.min(t.fleeing ? total : roll, Math.max(0, dist - 1.0)); for (let rem = Math.min(full - moved, 0.6), k = 0; rem > 0.005 && k < 70; rem -= 0.01, k++) { const p = { x: u.x + Math.cos(ang) * rem, y: u.y + Math.sin(ang) * rem, face: ang }; if (!checkPlacement(s, u, p, { enemyGap: 1 })) { u.x = p.x; u.y = p.y; u.face = ang; moved += rem; break; } } }
     logE(ev, `${u.name} falla la carga contra ${t.name} (distancia ${dist.toFixed(1)}", alcance ${total}")`, { k: 'charge', id: u.id, target: t.id, owner: u.owner, ok: false, from, to: { x: u.x, y: u.y, face: u.face } });
   }
 }
