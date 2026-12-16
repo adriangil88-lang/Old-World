@@ -1,7 +1,7 @@
 // Motor de reglas determinista (RNG sembrado). Funciona en Node y navegador.
 // Basado en Warhammer: The Old World (Core Rulebook). Ver /rules/spec_*.md para las fuentes.
 import { CHAOS_REWARDS, RUIN_IDS, rewardRolls, mixMinOf, ctInfCav, ctInf, champItemsOf, FACTIONS, marksFor, cmdAllowed, WIZ_LORES, yyOptions, YY_SPELLS, UNITS, SPELLS, LORES, ITEMS, RULES, ARROWS, hasBow, baseOf, unitCost, optView, optList, normArmy, itemsCost, handN, generalType, compOf, allyKindOf, allyName } from './data.js';
-import { CONTACT, segClipRect, baseFrac, modelWithin, skActive, mpRects, losSweep, losEdge, circPolyDist, wheelPath, wheelPoses, polyDist, dims, lanceK, lanceRanks, arcFrame, modelLocal, cellsLocal, flankRects, footOverlap, corners, polysOverlap, unitDist, terrainPoly, inRect, inTable, sideOf, angDiff, normAng, segHitsRect, pointRectDist, rectRectDist } from './geom.js';
+import { CONTACT, segDist, segClipRect, baseFrac, modelWithin, skActive, mpRects, losSweep, losEdge, circPolyDist, wheelPath, wheelPoses, wheelPosesX, polyDist, dims, lanceK, lanceRanks, arcFrame, modelLocal, cellsLocal, flankRects, footOverlap, corners, polysOverlap, unitDist, terrainPoly, inRect, inTable, sideOf, angDiff, normAng, segHitsRect, pointRectDist, rectRectDist } from './geom.js';
 // FAQ Core p.14: los Escaramuzadores no tienen arcos de flanco ni retaguardia (todos los arcos son frontales), tampoco trabados en combate
 let sideOfS = (t, f) => (t && t.skirm !== false && t.type && UNITS[t.type] && has(t, 'skirmish') && !arc90(t) ? 'front' : sideOf(t, f));
 // v907 FAQ 1.5.3 (FoF p.56, p.90, p.98 «Dispersed Formation»): «unlike most Skirmishers, models with this special rule do not have a 360° vision arc; they instead have a 90° vision arc, corresponding to their front arc» (Formación dispersa; personajes en Pegaso / Pegaso con barda)
@@ -917,6 +917,30 @@ let CLASSIC = [
   { id: 't8', kind: 'swamp', x: 26, y: 18, w: 6, h: 5 }, { id: 't9', kind: 'swamp', x: 46, y: 30, w: 6, h: 5 },
 ];
 function rectGap(a, b) { return rectRectDist(a, b); }
+// punto factible más cercano a p0: candidatos = proyecciones sobre cada recta/circunferencia + todas las intersecciones por pares, filtrados por feas(x,y)
+function nearestFeasible(p0, L, C, feas) {
+  const cand = [];
+  const projL = (l) => { const n = l.a * l.a + l.b * l.b, k = (l.c - l.a * p0.x - l.b * p0.y) / n; return { x: p0.x + l.a * k, y: p0.y + l.b * k }; };
+  const projC = (c) => { const dx = p0.x - c.x, dy = p0.y - c.y, d = Math.hypot(dx, dy) || 1; return { x: c.x + dx / d * c.r, y: c.y + dy / d * c.r }; };
+  for (const l of L) cand.push(projL(l)); for (const c of C) cand.push(projC(c));
+  for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const d = L[i].a * L[j].b - L[i].b * L[j].a; if (Math.abs(d) > 1e-12) cand.push({ x: (L[i].c * L[j].b - L[j].c * L[i].b) / d, y: (L[i].a * L[j].c - L[j].a * L[i].c) / d }); }
+  for (const l of L) for (const c of C) { const n = Math.hypot(l.a, l.b), dist = (l.a * c.x + l.b * c.y - l.c) / n; if (Math.abs(dist) > c.r) continue; const fx = c.x - l.a / n * dist, fy = c.y - l.b / n * dist, h = Math.sqrt(Math.max(0, c.r * c.r - dist * dist)); cand.push({ x: fx - l.b / n * h, y: fy + l.a / n * h }, { x: fx + l.b / n * h, y: fy - l.a / n * h }); }
+  for (let i = 0; i < C.length; i++) for (let j = i + 1; j < C.length; j++) { const dx = C[j].x - C[i].x, dy = C[j].y - C[i].y, d = Math.hypot(dx, dy); if (d < 1e-12 || d > C[i].r + C[j].r || d < Math.abs(C[i].r - C[j].r)) continue; const a = (C[i].r * C[i].r - C[j].r * C[j].r + d * d) / (2 * d), h = Math.sqrt(Math.max(0, C[i].r * C[i].r - a * a)), mx = C[i].x + dx * a / d, my = C[i].y + dy * a / d; cand.push({ x: mx - dy / d * h, y: my + dx / d * h }, { x: mx + dy / d * h, y: my - dx / d * h }); }
+  let best = null; for (const q of cand) { if (!isFinite(q.x) || !isFinite(q.y)) continue; const d = Math.hypot(q.x - p0.x, q.y - p0.y); if ((!best || d < best.d) && feas(q.x, q.y)) best = { x: q.x, y: q.y, d }; }
+  return best;
+}
+// v971 — «se aparta el terreno la mínima distancia posible» EXACTO: antes solo en 4 direcciones y en pasos de 0,05"/0,25". La región prohibida de cada obstáculo es un rectángulo con las esquinas redondeadas (suma de Minkowski con el hueco exigido);
+// el punto factible más cercano está en la frontera: proyecciones del punto sobre cada recta/circunferencia candidata y todas las intersecciones por pares (recta–recta, recta–círculo, círculo–círculo), filtradas por factibilidad exacta.
+export function minMoveClear(t, obs, tb) {
+  const lo = { x: t.w / 2, y: t.h / 2 }, hi = { x: tb.w - t.w / 2, y: tb.h - t.h / 2 };
+  const feas = (x, y) => x >= lo.x - 1e-9 && x <= hi.x + 1e-9 && y >= lo.y - 1e-9 && y <= hi.y + 1e-9 && obs.every((o) => rectGap({ ...t, x, y }, o) >= o.gap - 1e-6);
+  if (feas(t.x, t.y)) return { x: t.x, y: t.y, d: 0 };
+  const L = [], C = []; // rectas {a,b,c: ax+by=c}, circunferencias {x,y,r}
+  L.push({ a: 1, b: 0, c: lo.x }, { a: 1, b: 0, c: hi.x }, { a: 0, b: 1, c: lo.y }, { a: 0, b: 1, c: hi.y });
+  for (const o of obs) { const A = o.w / 2 + t.w / 2, B = o.h / 2 + t.h / 2, g = o.gap;
+    for (const sg of [1, -1]) { L.push({ a: 1, b: 0, c: o.x + sg * (A + g) }, { a: 0, b: 1, c: o.y + sg * (B + g) }); for (const sh of [1, -1]) if (g > 0) C.push({ x: o.x + sg * A, y: o.y + sh * B, r: g }); } }
+  return nearestFeasible(t, L, C, feas);
+}
 // v885 Core p.268 «Placing Terrain» (la forma recomendada): un elemento por cada 12" del lado largo; cada jugador elige elementos; el ganador de una tirada enfrentada pone el primero y se alternan; no a menos de 12" de un elemento puesto por el rival ni a menos de 12" del centro (salvo los rasgos especiales, que van a 12" o menos del centro).
 // «The Size Of Things»: un elemento mide entre 2" y 12" en su lado mayor; de 2" a 8" cuenta como uno, de 8" a 12" como dos y de más de 12" como tres.
 export let TERRAIN_ALT = {
@@ -977,12 +1001,7 @@ function scnPost(s, SC, seed, tb) {
       if (t.id === 'tf') continue;
       const gap = (a) => rectRectDist({ x: mx, y: my, w: 0, h: 0 }, a);
       if (gap(t) >= R - 1e-6) continue;
-      let best = null;
-      for (let step = 0.25; step <= 14 && !best; step += 0.25) for (let k = 0; k < 16; k++) {
-        const an = k * Math.PI / 8, c = { ...t, x: Math.round((t.x + Math.cos(an) * step) * 4) / 4, y: Math.round((t.y + Math.sin(an) * step) * 4) / 4 }; // v901 C8: se redondea ANTES de medir (el redondeo posterior podía dejar el elemento a menos de 3" del marcador)
-        if (c.x - c.w / 2 < 0 || c.x + c.w / 2 > tb.w || c.y - c.h / 2 < 0 || c.y + c.h / 2 > tb.h) continue;
-        if (gap(c) >= R - 1e-6 && !s.terrain.some((o) => o !== t && rectGap(c, o) < 0.5)) { best = c; break; }
-      }
+      const best = minMoveClear(t, [{ x: mx, y: my, w: 0, h: 0, gap: R }, ...s.terrain.filter((o) => o !== t).map((o) => ({ ...o, gap: 0.5 }))], tb);
       if (best) { t.x = best.x; t.y = best.y; }
     }
   }
@@ -1071,7 +1090,7 @@ function bmCtl(s, L, noUsTie = false) {
   const mx = Math.max(...c.map(usOf)), top = c.filter((x) => usOf(x) === mx);
   return top.length === 1 || !top.some((x) => x.owner !== top[0].owner) ? top[0] : null;
 }
-let dustTouch = (s, c, u) => polyDist(corners(u), [{ x: c.x - 0.001, y: c.y - 0.001 }, { x: c.x + 0.001, y: c.y - 0.001 }, { x: c.x + 0.001, y: c.y + 0.001 }, { x: c.x - 0.001, y: c.y + 0.001 }]) <= (s.dust?.r || 1.5);
+let dustTouch = (s, c, u) => pointPolyDist(c, corners(u)) <= (s.dust?.r || 1.5); // v971: distancia exacta del centro a la peana (antes un cuadradito de 0,002")
 let dustHit = (s, u, ev) => { if (u.models <= 0 || fx(u, 'dust')) return; u.fx = (u.fx || []).filter((f) => f.k !== 'dust'); u.fx.push({ k: 'dust', by: 0 }); logE(ev, `El remolino de polvo alcanza a ${u.name}: −1 HA y −1 HP hasta el próximo inicio de turno`, { k: 'hold', id: u.id, owner: u.owner }); };
 let segPtD = (a, b, p) => { const dx = b.x - a.x, dy = b.y - a.y, l = dx * dx + dy * dy, q = l ? Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / l)) : 0; return Math.hypot(p.x - a.x - q * dx, p.y - a.y - q * dy); };
 // Terreno salvaje (Battle March): las unidades que acaban su movimiento en un elemento natural, o se despliegan en él, tiran para descubrir sus propiedades
@@ -1103,7 +1122,7 @@ function wildHeal(s, t, p, ev) { // Hierbas curativas: un solo modelo dentro del
 }
 // Punto de entrada por el borde: los vértices que tocan el borde de la mesa no pueden estar en ninguna zona de despliegue
 export let edgeOk = (s, poly) => {
-  const e = 0.05, onE = poly.filter((p) => p.x <= e || p.x >= TABLE_W - e || p.y <= e || p.y >= TABLE_H - e);
+  const e = CONTACT, onE = poly.filter((p) => p.x <= e || p.x >= TABLE_W - e || p.y <= e || p.y >= TABLE_H - e);
   return onE.length > 0 && !onE.some((p) => s.zones.some((Zn) => ptInZone(Zn, { x: Math.max(0, Math.min(TABLE_W, p.x)), y: Math.max(0, Math.min(TABLE_H, p.y)) })));
 };
 function edgeSpots(s, z, anyZone = false) {
@@ -1562,12 +1581,7 @@ function axeClear(s, tb, obs, gap) {
   for (let pass = 0; pass < 6; pass++) for (const tt of s.terrain) {
     if (tt.axe || tt.kind === 'deco') continue;
     if (obs.every((o) => rectGap(o, tt) >= gap - 1e-6)) continue;
-    let best = null;
-    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) for (let d = 0.05; d <= 40; d += 0.05) {
-      const nt = { ...tt, x: tt.x + dx * d, y: tt.y + dy * d };
-      if (nt.x - nt.w / 2 < 0 || nt.x + nt.w / 2 > tb.w || nt.y - nt.h / 2 < 0 || nt.y + nt.h / 2 > tb.h) break;
-      if (obs.every((o) => rectGap(o, nt) >= gap - 1e-6)) { if (!best || d < best.d) best = { d, x: nt.x, y: nt.y }; break; }
-    }
+    const best = minMoveClear(tt, obs.map((o) => ({ ...o, gap })), tb);
     if (best) { tt.x = best.x; tt.y = best.y; }
   }
 }
@@ -1742,12 +1756,7 @@ export function createGame({ seed = 1, armies, factions = ['empire', 'orcs'], li
     for (let pass = 0; pass < 6; pass++) for (const tt of s.terrain) {
       if (tt.kind === 'deco' || tt.id === 'lmk') continue;
       if (ob.every((o) => rectGap(o, tt) >= 3 - 1e-6)) continue;
-      let best = null;
-      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) for (let d = 0.05; d <= 40; d += 0.05) {
-        const nt = { ...tt, x: tt.x + dx * d, y: tt.y + dy * d };
-        if (nt.x - nt.w / 2 < 0 || nt.x + nt.w / 2 > tb.w || nt.y - nt.h / 2 < 0 || nt.y + nt.h / 2 > tb.h) break;
-        if (ob.every((o) => rectGap(o, nt) >= 3 - 1e-6)) { if (!best || d < best.d) best = { d, x: nt.x, y: nt.y }; break; }
-      }
+      const best = minMoveClear(tt, ob.map((o) => ({ ...o, gap: 3 })), tb);
       if (best) { tt.x = best.x; tt.y = best.y; }
     }
     for (const base of spots) {
@@ -3276,17 +3285,27 @@ export function reinforcePos(s, u, x) {
   const cx = Math.max(Z.x0 + d.w / 2, Math.min(Z.x1 - d.w / 2, x ?? (Z.x0 + Z.x1) / 2));
   return { x: cx, y, face: y > TABLE_H / 2 ? -Math.PI / 2 : Math.PI / 2 };
 }
+// v971: el Caballero Verde reaparece en el punto del terreno natural MÁS CERCANO al enemigo. Antes se probaba una rejilla de 5×5 (pasos de 0,175 del lado); ahora cada punto factible de la rejilla se afina por
+// búsqueda de patrón (paso hasta 1e-9") sobre la posición continua y se conserva el óptimo. feas(pos) = encaja completo en el terreno y es legal.
+function gkRefine(t, g, foes, face0, feas) {
+  const mk = (x, y) => { const pos = { x, y, face: face0 }; const foe = [...foes].sort((e1, e2) => Math.hypot(e1.x - x, e1.y - y) - Math.hypot(e2.x - x, e2.y - y))[0]; if (foe) pos.face = Math.atan2(foe.y - y, foe.x - x); return { pos, dd: foe ? Math.hypot(foe.x - x, foe.y - y) : 99 }; };
+  let best = null;
+  for (let fx0 = -0.35; fx0 <= 0.351; fx0 += 0.175) for (let fy0 = -0.35; fy0 <= 0.351; fy0 += 0.175) {
+    let c = mk(t.x + fx0 * t.w, t.y + fy0 * t.h); if (!feas(c.pos)) continue;
+    for (let st = 0.175 * Math.max(t.w, t.h); st > 1e-9; st /= 2) for (let it = 0; it < 40; it++) { let moved = false;
+      for (let k = 0; k < 8; k++) { const an = k * Math.PI / 4, n = mk(c.pos.x + Math.cos(an) * st, c.pos.y + Math.sin(an) * st); if (n.dd < c.dd - 1e-12 && feas(n.pos)) { c = n; moved = true; break; } }
+      if (!moved) break; }
+    if (!best || c.dd < best.dd) best = c;
+  }
+  return best;
+}
 // Guardián de los Lugares Sagrados (Remaining Moves): terreno natural en el que está el Caballero Verde (completamente dentro) o null
 let gkFeat = (s, g) => s.terrain.find((t) => (t.kind === 'forest' || t.kind === 'swamp') && !t.vx && !t.temp && !t.column && corners(g).every((c) => inRect(c, t))) || null; // v835 FAQ FoF AJ Bretonia p.37 (Guardián de los Lugares Sagrados): «It does not include magical vortexes, open ground or hills, or any constructions» → las plantillas de vórtice (terreno temporal) no cuentan como terreno natural
 export function gkJumpSpot(s, g) {
   const cur = gkFeat(s, g), foes = alive(s, 1 - g.owner); let best = null;
-  for (const t of s.terrain.filter((x) => (x.kind === 'forest' || x.kind === 'swamp') && !x.vx && !x.temp && !x.column && x !== cur)) for (let fx0 = -0.35; fx0 <= 0.351; fx0 += 0.175) for (let fy0 = -0.35; fy0 <= 0.351; fy0 += 0.175) {
-    const pos = { x: t.x + fx0 * t.w, y: t.y + fy0 * t.h, face: g.face };
-    const foe = [...foes].sort((e1, e2) => Math.hypot(e1.x - pos.x, e1.y - pos.y) - Math.hypot(e2.x - pos.x, e2.y - pos.y))[0]; if (foe) pos.face = Math.atan2(foe.y - pos.y, foe.x - pos.x);
-    if (!corners({ ...g, ...pos }).every((c) => inRect(c, t))) continue;
-    if (checkPlacement(s, g, pos, { enemyGap: 1, ignore: [g.id] })) continue;
-    const dd = foe ? Math.hypot(foe.x - pos.x, foe.y - pos.y) : 99;
-    if (!best || dd < best.dd) best = { pos, dd };
+  for (const t of s.terrain.filter((x) => (x.kind === 'forest' || x.kind === 'swamp') && !x.vx && !x.temp && !x.column && x !== cur)) {
+    const c = gkRefine(t, g, foes, g.face, (pos) => corners({ ...g, ...pos }).every((q) => inRect(q, t)) && !checkPlacement(s, g, pos, { enemyGap: 1, ignore: [g.id] }));
+    if (c && (!best || c.dd < best.dd)) best = c;
   }
   return best && best.pos;
 }
@@ -3295,13 +3314,9 @@ export let gkCanJump = (s, g) => g.type === 'br_green_knight' && g.models > 0 &&
 function gkAwaken(s, g, ev) {
   const dm = dims(g), feats = s.terrain.filter((t) => t.kind === 'forest' || t.kind === 'swamp');
   const foes = alive(s, 1 - g.owner); let best = null;
-  for (const t of feats) for (let fx0 = -0.35; fx0 <= 0.351 && true; fx0 += 0.175) for (let fy0 = -0.35; fy0 <= 0.351; fy0 += 0.175) {
-    const pos = { x: t.x + fx0 * t.w, y: t.y + fy0 * t.h, face: g.owner === 0 ? -Math.PI / 2 : Math.PI / 2 };
-    const foe = foes.sort((e1, e2) => Math.hypot(e1.x - pos.x, e1.y - pos.y) - Math.hypot(e2.x - pos.x, e2.y - pos.y))[0]; if (foe) pos.face = Math.atan2(foe.y - pos.y, foe.x - pos.x);
-    if (!corners({ ...g, ...pos }).every((c) => inRect(c, t))) continue;
-    if (checkPlacement(s, g, pos, { enemyGap: 1 })) continue;
-    const dd = foe ? Math.hypot(foe.x - pos.x, foe.y - pos.y) : 99;
-    if (!best || dd < best.dd) best = { pos, dd };
+  for (const t of feats) {
+    const c = gkRefine(t, g, foes, g.owner === 0 ? -Math.PI / 2 : Math.PI / 2, (pos) => corners({ ...g, ...pos }).every((q) => inRect(q, t)) && !checkPlacement(s, g, pos, { enemyGap: 1 }));
+    if (c && (!best || c.dd < best.dd)) best = c;
   }
   if (!best) { logE(ev, `${g.name}: no hay terreno natural libre; entra por el borde de la mesa`, { k: 'hold', id: g.id, owner: g.owner }); return; }
   s.reserves.splice(s.reserves.indexOf(g), 1); Object.assign(g, best.pos); g.ambushOK = true; g.moved = true; g.noCharge = false; g.casted = []; g.shot = g.marched = g.charged = false; s.units.push(g); mgArrive(s, g);
@@ -3817,6 +3832,12 @@ export function previewMove(s, id, dest, march = false, reserve = false) {
         const pth = wheelPath(A, fc(dest.x, dest.y, hf), ww); if (!pth) continue;
         if (!wp || pth.cost < wp.cost - 1e-9) { wp = pth; wpC = hf; }
       }
+      if (qt && wp) { /* v971: el rumbo previo al pivote libre (hasta 90° sobre el centro, FAQ p.183) es continuo: antes solo se probaban múltiplos de 15°; se barre cada 1° y se afina el mejor por sección áurea */
+        const lo0 = dest.face - Math.PI / 2, hi0 = dest.face + Math.PI / 2, costAt = (hf) => { const q = wheelPath(A, fc(dest.x, dest.y, hf), ww); return q ? q.cost : Infinity; };
+        let bh = wpC, bc = wp.cost; for (let k = 0; k <= 180; k++) { const hf = lo0 + k * Math.PI / 180, c = costAt(hf); if (c < bc - 1e-9) { bc = c; bh = hf; } }
+        let a0 = Math.max(lo0, bh - Math.PI / 180), b0 = Math.min(hi0, bh + Math.PI / 180); for (let i = 0; i < 60; i++) { const m1 = a0 + (b0 - a0) / 3, m2 = b0 - (b0 - a0) / 3; if (costAt(m1) < costAt(m2)) b0 = m2; else a0 = m1; } const hm = (a0 + b0) / 2; if (costAt(hm) < bc - 1e-12) { bc = costAt(hm); bh = hm; }
+        if (bc < wp.cost - 1e-9) { wp = wheelPath(A, fc(dest.x, dest.y, bh), ww); wpC = bh; }
+      }
       if (!wp) return { ok: false, reason: 'Maniobra no permitida: ese destino no se alcanza avanzando y girando de ala (una sola maniobra por movimiento)' };
       if (dFiles !== 0) return { ok: false, reason: 'Una sola maniobra por movimiento (no se puede girar de ala y reordenar filas)' };
       wp.hf = wpC; wp.A = A; wp.dd = dd;
@@ -3846,7 +3867,7 @@ export function previewMove(s, id, dest, march = false, reserve = false) {
   if (vxNear(s, u, 'gloom', 6) || vxNear(s, { ...u, x: dest.x, y: dest.y }, 'gloom', 6)) feats.add('gloom'); // Primordial Gloom: el terreno abierto cuenta como difícil
   const PS = []; // poses del centro de la unidad a lo largo del camino
   if (wp) { // girar de ala: el camino real avanza/gira sobre esquinas delanteras; el pivote final gratis (giro rápido) cierra el rumbo
-    const q = wheelPoses(wp.A, wp, 0.1); // v843v: barrido fino (0,1") del giro de ala: antes cada 0,75" y una unidad delgada podía quedar sin ver
+    const obsW = [...s.units.filter((o) => o !== u && o.models > 0 && !o.garrison && !(u.joined || []).includes(o) && o.hostId !== u.id).flatMap((o) => [corners(o), ...flankRects(o)]), ...s.terrain.filter((t) => !t.temp).map((t) => terrainPoly(t))], q = wheelPosesX(wp.A, wp, 0.1, wp.dd, Math.max(dims(u).w, 0.05), obsW); /* v971: además del muestreo, las poses EXACTAS de contacto (esquina↔arista) y los puntos medios entre ellas */ // v843v: barrido fino (0,1") del giro de ala: antes cada 0,75" y una unidad delgada podía quedar sin ver
     for (let i = 1; i < q.length; i++) PS.push({ x: q[i].x - Math.cos(q[i].f) * wp.dd / 2, y: q[i].y - Math.sin(q[i].f) * wp.dd / 2, face: q[i].f });
     if (!PS.length || Math.abs(angDiff(wp.hf, dest.face)) > 1e-6 || Math.hypot(PS[PS.length - 1].x - dest.x, PS[PS.length - 1].y - dest.y) > 1e-3) PS.push({ x: dest.x, y: dest.y, face: dest.face });
     cost += wp.cost;
@@ -5595,7 +5616,7 @@ function runAway(s, u, dirAng, kind, ev) {
   return alive_;
 }
 
-let ptInZone = (z, p) => z.poly ? ptInPoly(p, z.poly) || z.poly.some((a, i) => segD(p, a, z.poly[(i + 1) % z.poly.length]) < 0.05) : p.x >= z.x0 - 0.05 && p.x <= z.x1 + 0.05 && p.y >= z.y0 - 0.05 && p.y <= z.y1 + 0.05;
+let ptInZone = (z, p) => z.poly ? ptInPoly(p, z.poly) || z.poly.some((a, i) => segD(p, a, z.poly[(i + 1) % z.poly.length]) < CONTACT) : p.x >= z.x0 - CONTACT && p.x <= z.x1 + CONTACT && p.y >= z.y0 - CONTACT && p.y <= z.y1 + CONTACT; // v971: tolerancia de coma flotante (antes 0,05")
 // v900 C7 (aj_orcs2.txt:510-515, Winter's Teeth «Fleeing to Safety»): cualquier parte de una unidad de la fuerza defensora (o un Carro de mercancías) que toca o cruza el borde ESTE sale de juego sin ser destruida: vale al moverse, al huir/retroceder y al perseguir
 function winterEscape(s, u, ev) {
   if (!s.winter || u.owner !== 1 || u.models <= 0 || u.escaped) return false;
@@ -5607,7 +5628,7 @@ function winterEscape(s, u, ev) {
 function fleeSafeCheck(s, u, ev, out = null) {
   if (!has(u, 'fleeSafe') || u.models <= 0 || u.escaped) return false;
   const Zn = s.zones[1 - u.owner]; if (!Zn) return false;
-  const cs = out || corners(u), e = 0.05;
+  const cs = out || corners(u), e = CONTACT;
   const hit = cs.some((p) => (p.x <= e || p.x >= TABLE_W - e || p.y <= e || p.y >= TABLE_H - e) && ptInZone(Zn, { x: Math.max(0, Math.min(TABLE_W, p.x)), y: Math.max(0, Math.min(TABLE_H, p.y)) }));
   if (!hit) return false;
   u.escaped = true; u.models = 0; u.wounds = 0; u.fleeing = false;
@@ -6755,11 +6776,17 @@ function tryDispel(s, caster, total, perfect, ev, spType = null, boundPL = 0, no
 }
 
 // Vórtice mágico (Core p.107-108 y FAQ p.107): la plantilla se coloca sin tocar peanas; si acaba su movimiento sobre una unidad, se desplaza lo mínimo para no tocarlas
-function vortexClear(s, x, y, R) {
-  const bad = (px, py) => s.units.some((e) => { if (e.models <= 0 || e.fleeing && false) return false; const dm = dims(e), dx = px - e.x, dy = py - e.y, c = Math.cos(e.face), sn = Math.sin(e.face), f = Math.abs(dx * c + dy * sn) - dm.d / 2, l = Math.abs(-dx * sn + dy * c) - dm.w / 2; return Math.hypot(Math.max(0, f), Math.max(0, l)) < R; });
+export function vortexClear(s, x, y, R) { const q = clearCircle(s, x, y, R, (e) => e.models > 0); return q || { x, y }; }
+// punto más cercano a (x,y) donde un círculo de radio R no toca ninguna peana (distancia peana–centro ≥ R) y cabe en la mesa; null si no existe (v971: exacto, antes anillos de 0,25"/0,1" y 24/120 direcciones)
+function clearCircle(s, x, y, R, pick, mb = R) {
+  const us = s.units.filter(pick);
+  const bad = (px, py, tol = 0) => us.some((e) => { const dm = dims(e), dx = px - e.x, dy = py - e.y, c = Math.cos(e.face), sn = Math.sin(e.face), f = Math.abs(dx * c + dy * sn) - dm.d / 2, l = Math.abs(-dx * sn + dy * c) - dm.w / 2; return Math.hypot(Math.max(0, f), Math.max(0, l)) < R - tol; });
   if (!bad(x, y)) return { x, y };
-  for (let r = 0.25; r <= 40; r += 0.25) for (let k = 0; k < 24; k++) { const a = k * Math.PI / 12, px = Math.max(R, Math.min(TABLE_W - R, x + Math.cos(a) * r)), py = Math.max(R, Math.min(TABLE_H - R, y + Math.sin(a) * r)); if (!bad(px, py)) return { x: px, y: py }; }
-  return { x, y };
+  const L = [{ a: 1, b: 0, c: mb }, { a: 1, b: 0, c: TABLE_W - mb }, { a: 0, b: 1, c: mb }, { a: 0, b: 1, c: TABLE_H - mb }], C = [];
+  for (const e of us) { const dm = dims(e), c = Math.cos(e.face), sn = Math.sin(e.face);
+    for (const [ux, uy, h] of [[c, sn, dm.d / 2], [-sn, c, dm.w / 2]]) for (const sg of [1, -1]) L.push({ a: ux, b: uy, c: ux * e.x + uy * e.y + sg * (h + R) });
+    for (const [f, l] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) C.push({ x: e.x + c * f * dm.d / 2 - sn * l * dm.w / 2, y: e.y + sn * f * dm.d / 2 + c * l * dm.w / 2, r: R }); }
+  return nearestFeasible({ x, y }, L, C, (px, py) => px >= mb - 1e-9 && px <= TABLE_W - mb + 1e-9 && py >= mb - 1e-9 && py <= TABLE_H - mb + 1e-9 && !bad(px, py, 1e-6));
 }
 function applySpell(s, u, key, t, ev) {
   if (t && ['enchant', 'hex', 'conveyance'].includes(SPELLS[key]?.type)) { if (s.castLogK !== turnKey(s)) { s.castLogK = turnKey(s); s.castLog = []; } s.castLog.push(key + '|' + t.id); } // Core p.108: el mismo hechizo sobre la misma unidad no tiene efecto adicional
@@ -9555,7 +9582,7 @@ function beginStrategy(s, ev) {
       const old = { x: s.dust.x, y: s.dust.y }, a0 = rnd(s) * Math.PI * 2, dd = rzD6(s, 'beginStrategy:1');
       let nx = Math.max(0, Math.min(TABLE_W, old.x + Math.cos(a0) * dd)), ny = Math.max(0, Math.min(TABLE_H, old.y + Math.sin(a0) * dd));
       for (const u of alive(s)) if (segPtD(old, { x: nx, y: ny }, u) <= s.dust.r + Math.max(dims(u).w, dims(u).d) / 2 || dustTouch(s, { x: nx, y: ny }, u)) dustHit(s, u, ev);
-      if (alive(s).some((u) => dustTouch(s, { x: nx, y: ny }, u))) { let best = null; for (let rho = 0.1; rho <= 30 && !best; rho += 0.1) for (let k = 0; k < 120; k++) { const an = (k / 120) * Math.PI * 2, c = { x: nx + Math.cos(an) * rho, y: ny + Math.sin(an) * rho }; if (c.x < 0 || c.y < 0 || c.x > TABLE_W || c.y > TABLE_H) continue; if (!alive(s).some((u) => dustTouch(s, c, u))) { best = c; break; } } if (best) { nx = best.x; ny = best.y; } }
+      if (alive(s).some((u) => dustTouch(s, { x: nx, y: ny }, u))) { const best = clearCircle(s, nx, ny, (s.dust?.r || 1.5) + CONTACT, (u) => u.models > 0, 0); if (best) { nx = best.x; ny = best.y; } } // v971: desplazamiento mínimo exacto
       s.dust.x = nx; s.dust.y = ny; logE(ev, `El remolino de polvo se desplaza ${dd}"`, { k: 'hold', owner: s.active });
     }
   });
@@ -10364,7 +10391,12 @@ function secretDone(s, p) {
     case 'colours': { const n = stdsCaptured(s, p); return n >= 4 ? 150 : n === 3 ? 100 : n === 2 ? 50 : 0; }
     case 'firepower': return q.firepower ? 75 : 0;
     case 'artillery': return q.artillery ? 100 : 0;
-    case 'bm_recon': { const pts = []; for (let x = 0; x <= TABLE_W; x += 0.25) pts.push({ x, y: 0 }, { x, y: TABLE_H }); for (let y = 0; y <= TABLE_H; y += 0.25) pts.push({ x: 0, y }, { x: TABLE_W, y }); const ep = pts.filter((q0) => ptInZone(Z, q0)); return mine.some((u) => usOf(u) >= 5 && ep.some((q0) => polyDist(corners(u), [{ x: q0.x - 0.001, y: q0.y - 0.001 }, { x: q0.x + 0.001, y: q0.y - 0.001 }, { x: q0.x + 0.001, y: q0.y + 0.001 }, { x: q0.x - 0.001, y: q0.y + 0.001 }]) <= 3)) ? 20 : 0; }
+    case 'bm_recon': { /* v971: distancia EXACTA de la unidad a los trozos del borde de mesa que caen dentro de la zona de despliegue enemiga (antes: puntos cada 0,25" y 0,05" de holgura en la zona) */
+      const edges = [[{ x: 0, y: 0 }, { x: TABLE_W, y: 0 }], [{ x: 0, y: TABLE_H }, { x: TABLE_W, y: TABLE_H }], [{ x: 0, y: 0 }, { x: 0, y: TABLE_H }], [{ x: TABLE_W, y: 0 }, { x: TABLE_W, y: TABLE_H }]];
+      const inZ = (p) => Z.poly ? ptInPoly(p, Z.poly) || Z.poly.some((a, i) => segD(p, a, Z.poly[(i + 1) % Z.poly.length]) < 1e-9) : p.x >= Z.x0 - 1e-9 && p.x <= Z.x1 + 1e-9 && p.y >= Z.y0 - 1e-9 && p.y <= Z.y1 + 1e-9;
+      const pieces = []; for (const [a, b] of edges) { const ts = new Set([0, 1]); if (Z.poly) { for (let i = 0; i < Z.poly.length; i++) { const c = Z.poly[i], d = Z.poly[(i + 1) % Z.poly.length], ex = b.x - a.x, ey = b.y - a.y, fx = d.x - c.x, fy = d.y - c.y, den = ex * fy - ey * fx; if (Math.abs(den) < 1e-12) continue; const t = ((c.x - a.x) * fy - (c.y - a.y) * fx) / den, u = ((c.x - a.x) * ey - (c.y - a.y) * ex) / den; if (t > 0 && t < 1 && u >= 0 && u <= 1) ts.add(t); } } else { for (const [lo, hi, a0, d0] of [[Z.x0, Z.x1, a.x, b.x - a.x], [Z.y0, Z.y1, a.y, b.y - a.y]]) if (Math.abs(d0) > 1e-12) for (const v of [lo, hi]) { const t = (v - a0) / d0; if (t > 0 && t < 1) ts.add(t); } }
+        const T = [...ts].sort((x, y) => x - y); for (let i = 0; i + 1 < T.length; i++) { const m = (T[i] + T[i + 1]) / 2; if (inZ({ x: a.x + (b.x - a.x) * m, y: a.y + (b.y - a.y) * m })) pieces.push([{ x: a.x + (b.x - a.x) * T[i], y: a.y + (b.y - a.y) * T[i] }, { x: a.x + (b.x - a.x) * T[i + 1], y: a.y + (b.y - a.y) * T[i + 1] }]); } }
+      return mine.some((u) => { if (usOf(u) < 5) return false; const C = corners(u); return pieces.some(([a, b]) => ptInPoly(a, C) || C.some((c, i) => segDist(a, b, c, C[(i + 1) % C.length]) <= 3)); }) ? 20 : 0; }
     case 'bm_flour': return q.flour || 0;
     case 'bm_ambush': return q.ambush ? 20 : 0;
     case 'bm_scout': { const f = s.terrain.find((t) => t.id === s.nom?.[p]); return f && alive(s, p).some((u) => usOf(u) >= 5 && corners(u).every((c) => inRect(c, f))) ? 25 : 0; }
@@ -12782,7 +12814,7 @@ Object.assign(SITETBL, {
 });
 // SITES>>
 
-export { sideOfS, arc90, wide360, gmap, mapAxis, mapRect, scaleScn, RLOG, d6, d3, roll2d6, r6, roll3Best, rollExpr, tagOpts, askH, YN, WCTX, MODL, modT, modRows, tbBreak, sgn, modWhy, WSA, wsTxt, ACKHL, ackNeed, ackT, ackA, ackOwners, hash8, N10, tbHit, tbShoot, tbWound, tbKV, tbLd, tbList, TB_MISCAST, TB_MISFIRE, TB_ART, TB_SCAT, ackD, own, FACES, tbFaces, tbD6N, tbD6U, tbMods, SITE, RCTX, D6C, siteTable, PAIR_SKIP, rollSite, RDICE, rzD6, LASTDR, ackDiceRes, rzD3, rzD2, rzD3b, rzExpr, RFN, ROLLCHK, RSKIP, siteOf, roll2d6q, rollLd, swiftD6, swiftFlee, useNeg, focusFoe, usePos, GZ, gazeRoll, impLd, gazeD, peekDie, rewardRows, chaosRewards, DV, MXV, mixView, GRB, galrD, CRS, curseD, CULTD, cultD, ctHas, ctDarkMajor, BSV, bsDefView, VETV, vetD, vetRRuse, vetCredit, monTT, cavTT, infTT, frontN, cmdN, PLC, mpSig, planKey, buildPlan, rankSlots, rearCandsP, rearDflt, pickRear, pickSlot, askNeat, JOIN_PASS, bannersOf, nulnGuns, LG, stDark, regPsy, has_, phantasmNear, has1, LUMB, has0, CUR, crZeal, luckOK, luckTry, gainBless, earnSpurs, reliqNear, ripLive, WF_FX, fx, facName, ALIGN_RE, alignOf, ALIGN_FOE, announce, locusFor, daemonicInstability, crewWOf, machCrewMode, R_, bmGeom, s_pfKey, ssOf, turnKey, ptIdx, fupPrev, SFEAT, SFEAT_CORE, cx, CLASSIC, rectGap, scnPost, TERR_MAX, ocDist, scnFeatSame, objsAt, objOK, bmCtl, dustTouch, dustHit, segPtD, WILD, rrFaces, wildDiscover, wildHeal, edgeSpots, spawnEdge, RO, glassHas, glassMod, pName, peekRollOff, rollOffWhy, rollOffAck, rollOff, clashDuel, clashStep, hieroGone, hieroInit, hieroSync, hieroPhaseEnd, necroHeal, startBattle, AI_DECIDER, APK, aiSide, CUR_EV, IN_SPELL, aiPick, smOf, firstRollAck, blessArmy, reapOpts, preyOpts, warOpts, mistsOpts, pnTasks, pnOpts, pnStep, ambChars, ambIssue, khazidAmbush, preStep, chaosCart, chaosMercs, wildTroll, OCC_TBL, reclaimEnter, reclaimFight, SC_BM, smallVP, pointPolyDist, ptInPoly, segD, axeClear, axeSetup, dwMerc, FEAT_FAM, ownPts, flankIssue, herdGap, hasWiz, chalonsIssue, STIR_Z, stirInit, stirLeft, stirElig, stirCan, stirCanChar, stirAdvance, stirPick, stirChar, stirAuto, stirEntryPos, placeIn, autoFlank, ALT_RULE, ZONE_CHOICE, FIRST_WIN, swapZones, altKind, timelyInit, altInit, altSplit, altEnd, altStart, altLeft, d_altLeft, altNext, altPlace, altDoZone, altDoFlankOk, altDoFirst, altDoPick, altDoDone, altDoAuto, spotIn, placeDetOne, detToReserve, detArrive, logRaw, EFF_RES, effectNote, logE, logE0, inForest, u0, bldOcc, bldCap, bldFoot, enterBuilding, leaveBuilding, bagRect, bagTouch, hitsRuin, haulerTow, pathInForest, chargeFootInTerrain, chargeTerr, mcAll, inDifficult, applyWindMod, vxNear, SKWT, wtParent, untrustX, psyLd, rectDist, DRAGON_BOW, VAUL, ARQUEBUS, RGI, NOXBR, BREATHW, FLIGHT, bwItem, BWP, bpGun, unityHarm, BLASTC, minerCartNear, rangedOf0, RG_OVR, CRWC, crewMix, rangedOf1, itemUsed, LASTLD, bestSave, ensorcOn, bnWard, hostBn, SV_MELEE, bugmanM, mortisNear, dragM, murdOk, slowM, mvOf, mvC, bileOn, scribeOn, acqV, mrOf, mrItems0, LADY_SP, staffResolve, mgOf, mgLbl, mgFl, ctrOut, mgCmdIdx, mgLayout, mgDefOrder, mgSync, mgAsk, mgStr, mgParse, mgCands, mgArrange, mgFightIdx, fmCan, fmBest, fmArrange, mgArrive, mgRemap, contactIdx, mgHole, MG_REAR, mgLose, casEnd, zeroSweep, chXof, chW0, chApply, HIT_TBL, TSLAIN, tMM, cFail, thCF, thLd, clamp10, meleeHitNeed, woundNeed, shootBase, HR1, HR6N, HRR, hitRoll, herdIssue, leerIssue, mineIssue, autoMines, WOUND1, sameTTc, ackWound, towerAdj, woundAndSave0, lerpFace, gkFeat, gkAwaken, placeHerdstones, featCtl, monumentOf, herdBM, herdNear, herdCast, herdCast0, PLACE_BLK, placeWhy, nearEnemy8, CHAR_CHARIOT, chMarkGate, runnersMaj, skinkScr, nudgeSkinks, lumberRoll, skirmBottleneck, skirmUnformed, skSpan, skRectAt, footPolys, skInPoly, skObstacles, skBlocked, skPreview, skSafeRemove, skPvPts, skDrop, skOrder, skEdgeRow, skAdd, skLocal, roadMarchOK, _lnKey, _lnVar, _avKey, targetInArc, LOS_FIRST, MR, unitSig, unitModelRects, losRad, segPtDist, losFront, LOS_K, inFoot, losAround, is360, losBlockers, LOS_STAT, losEval, losTerrainSeg, losClear, losClearPt, losModels, mantleSafe, standBackSafe, isLone, loneProtected, wtProtected, lootBag, shootCheck1, cannonRisk, ogreMisfire, misfire, ART, artDie, hellRR, artDieM, artMaster, baseTouchN, charRect, unitRects, rectToUnit, cmdIn, ptCmdDist, slotRect, sideOfC, champFileOf, withP, nearOnPoly, CGC, rearSlotLegacy, bodies, champIdx, growRear, baseRectAt, segPolyHit, champContacts, contactModels, shooterMask, frontShooters, frontShootIdx, bldTplHits, flameAimPt, flameExp, FLAME_K, flameAsk, flameHits, hitChampion, blastCount, tplCenter, tplExtras, circleFrac, vanguardMoves, mixShoot, harpoonSel, crewWpnSel, crewGrpSel, pigeonBomb, ATTU, resolveShot_, resolveShot1, glitterUse, crystalUse, resolveShot0, flyOverCount, FLY_K, flyAttacks, flyHit, hiddenDie, hideCands, destroy, orcOnly, waaaghOn, isGobbo, immuneToPanic, undisc, isBSB, sameForce, uneasyAlly, susX, notFriendX, bsbNear, kingNear, gleamRR, lion, rollPsy, inGateZ, doWaaagh, bldCtl, isGB, PANIC_WILL, passPanicW, passPanic, musOk, passPanic0, nearestFoe, panicFlee, panicFromLosses, UNION_BOTH, unionHit, unionWound, friendsPanicDestroyed, runAway, ptInZone, winterEscape, fleeSafeCheck, advanceTo, pushAway, skirmSeesHalf, chargePossible, skObstructs, inFrontArc, chargeArcOff, jointCharges, placeCharge, fearLd, despairOf, despair, causesFear, gloamF, darkBld, darkAura, darkImm, terrorTo, isElf, fervour, flamFear, causesFearU, fitGrown, nudgeFriends, bluntLance, supportCharges, ejectFoes, formUpSk, formUpSkLoss, skApplyLoss, SK_SEP, reSpreadSk, natAb, chargeImpacts, doCharge, wpnPros, boundIts, spellKeys0, yyW, windSp, famItem, famPos, cookRng, cookCands, cookSpell, spellTargets0, isMonsterTT, isMonster, covenMates, covenMiscast, nearWay, miscast, miscast1, pickFoe, nearForest, DFROM, DTGT, wizArmOK, wizArmoured, puppetNear, puppetUse, tryDispel, vortexClear, applySpell, retireLoseSelfSpells, removeRip, dispelRipOne, WITHIN_EPS, summonUnit, applySpell0, phantasmPanic, giveDir, pushAwayStep, drainPen, ashPen, warpPen, cloudPen, nullPen, doCast, wyrdTake, doCast0, doppelLast, autoAssail, engageGroups, dualItem, dualHeur, dualTwo, wpnFilter, magicBlocksExtra, isBeh, hatesChars, rfLine, attackProfile0, disWin, restrains, royalG, tgCmd, duelKey, duelEligible, duelPower, duelRefOk, duelTarget, assailDuel, duelOn, duelKeep, mustAcc, mustDuel, setupDuels, endlessBonus, engaged4, handWin, handAlloc, handStrike, side0, handSwing, champGear, slotsOf, stompDuel, stompTw, champFC, champDiff, champView, mountOwn, mountStepOf, charGroups, wsPenOf, dswBack, scyChoice, joinedStrike, throughRanks, mountOnlyPass, ldBreak, ackLd, ACKSRC, a_b_why, ackBreak, ackCast, dispList, castModsList, ackDispel, ackMelee, ackShoot, duelSwing, COMBAT_EV, mathIre, attackAlloc, ONEH_RULES, step11Weapons, authTest, sideScore, usAfter, abominableAttack, motherlyAttack, bonegrinderAttack, giantAttack, zzzzap, resolveCombats, shrinkClose, movePursuer, movePursuer0, ptUnitDist, inPoly, flowAng, beginStrategy, impetuousTests, beginMove, rallyTest, cmdLd, isGenChar, roarUse, toadPlace, falconFor, falconUse, rallyingCry, rallyFleeing, randomMoves, featController, proxCtlU, proxController, towerCtlU, towerController, centerCtlU, bldCan, bldTrapped, claimTrophy, trophy, stdsCaptured, deadOrFled, secretDone, kralDead, modelsWithin, forceSec, isTheGeneral, genVP, bsbVP, quarterLeft, RES_COLS, RES_TBL, checkEnd, bagCtlU, bagCtl, finish, straddlesLow, vortexMoveHits, vortexMoveHits0, terrainEffects, bastionTest, dangerTest, doJoin, expelExtraChars, doLeave, clashOpts, nomSetup, applyTop, applyTop0, apply1, apply0, fanSlain, PHASE_WHY };
+export { sideOfS, arc90, wide360, gmap, mapAxis, mapRect, scaleScn, RLOG, d6, d3, roll2d6, r6, roll3Best, rollExpr, tagOpts, askH, YN, WCTX, MODL, modT, modRows, tbBreak, sgn, modWhy, WSA, wsTxt, ACKHL, ackNeed, ackT, ackA, ackOwners, hash8, N10, tbHit, tbShoot, tbWound, tbKV, tbLd, tbList, TB_MISCAST, TB_MISFIRE, TB_ART, TB_SCAT, ackD, own, FACES, tbFaces, tbD6N, tbD6U, tbMods, SITE, RCTX, D6C, siteTable, PAIR_SKIP, rollSite, RDICE, rzD6, LASTDR, ackDiceRes, rzD3, rzD2, rzD3b, rzExpr, RFN, ROLLCHK, RSKIP, siteOf, roll2d6q, rollLd, swiftD6, swiftFlee, useNeg, focusFoe, usePos, GZ, gazeRoll, impLd, gazeD, peekDie, rewardRows, chaosRewards, DV, MXV, mixView, GRB, galrD, CRS, curseD, CULTD, cultD, ctHas, ctDarkMajor, BSV, bsDefView, VETV, vetD, vetRRuse, vetCredit, monTT, cavTT, infTT, frontN, cmdN, PLC, mpSig, planKey, buildPlan, rankSlots, rearCandsP, rearDflt, pickRear, pickSlot, askNeat, JOIN_PASS, bannersOf, nulnGuns, LG, stDark, regPsy, has_, phantasmNear, has1, LUMB, has0, CUR, crZeal, luckOK, luckTry, gainBless, earnSpurs, reliqNear, ripLive, WF_FX, fx, facName, ALIGN_RE, alignOf, ALIGN_FOE, announce, locusFor, daemonicInstability, crewWOf, machCrewMode, R_, bmGeom, s_pfKey, ssOf, turnKey, ptIdx, fupPrev, SFEAT, SFEAT_CORE, cx, CLASSIC, rectGap, nearestFeasible, scnPost, TERR_MAX, ocDist, scnFeatSame, objsAt, objOK, bmCtl, dustTouch, dustHit, segPtD, WILD, rrFaces, wildDiscover, wildHeal, edgeSpots, spawnEdge, RO, glassHas, glassMod, pName, peekRollOff, rollOffWhy, rollOffAck, rollOff, clashDuel, clashStep, hieroGone, hieroInit, hieroSync, hieroPhaseEnd, necroHeal, startBattle, AI_DECIDER, APK, aiSide, CUR_EV, IN_SPELL, aiPick, smOf, firstRollAck, blessArmy, reapOpts, preyOpts, warOpts, mistsOpts, pnTasks, pnOpts, pnStep, ambChars, ambIssue, khazidAmbush, preStep, chaosCart, chaosMercs, wildTroll, OCC_TBL, reclaimEnter, reclaimFight, SC_BM, smallVP, pointPolyDist, ptInPoly, segD, axeClear, axeSetup, dwMerc, FEAT_FAM, ownPts, flankIssue, herdGap, hasWiz, chalonsIssue, STIR_Z, stirInit, stirLeft, stirElig, stirCan, stirCanChar, stirAdvance, stirPick, stirChar, stirAuto, stirEntryPos, placeIn, autoFlank, ALT_RULE, ZONE_CHOICE, FIRST_WIN, swapZones, altKind, timelyInit, altInit, altSplit, altEnd, altStart, altLeft, d_altLeft, altNext, altPlace, altDoZone, altDoFlankOk, altDoFirst, altDoPick, altDoDone, altDoAuto, spotIn, placeDetOne, detToReserve, detArrive, logRaw, EFF_RES, effectNote, logE, logE0, inForest, u0, bldOcc, bldCap, bldFoot, enterBuilding, leaveBuilding, bagRect, bagTouch, hitsRuin, haulerTow, pathInForest, chargeFootInTerrain, chargeTerr, mcAll, inDifficult, applyWindMod, vxNear, SKWT, wtParent, untrustX, psyLd, rectDist, DRAGON_BOW, VAUL, ARQUEBUS, RGI, NOXBR, BREATHW, FLIGHT, bwItem, BWP, bpGun, unityHarm, BLASTC, minerCartNear, rangedOf0, RG_OVR, CRWC, crewMix, rangedOf1, itemUsed, LASTLD, bestSave, ensorcOn, bnWard, hostBn, SV_MELEE, bugmanM, mortisNear, dragM, murdOk, slowM, mvOf, mvC, bileOn, scribeOn, acqV, mrOf, mrItems0, LADY_SP, staffResolve, mgOf, mgLbl, mgFl, ctrOut, mgCmdIdx, mgLayout, mgDefOrder, mgSync, mgAsk, mgStr, mgParse, mgCands, mgArrange, mgFightIdx, fmCan, fmBest, fmArrange, mgArrive, mgRemap, contactIdx, mgHole, MG_REAR, mgLose, casEnd, zeroSweep, chXof, chW0, chApply, HIT_TBL, TSLAIN, tMM, cFail, thCF, thLd, clamp10, meleeHitNeed, woundNeed, shootBase, HR1, HR6N, HRR, hitRoll, herdIssue, leerIssue, mineIssue, autoMines, WOUND1, sameTTc, ackWound, towerAdj, woundAndSave0, lerpFace, gkRefine, gkFeat, gkAwaken, placeHerdstones, featCtl, monumentOf, herdBM, herdNear, herdCast, herdCast0, PLACE_BLK, placeWhy, nearEnemy8, CHAR_CHARIOT, chMarkGate, runnersMaj, skinkScr, nudgeSkinks, lumberRoll, skirmBottleneck, skirmUnformed, skSpan, skRectAt, footPolys, skInPoly, skObstacles, skBlocked, skPreview, skSafeRemove, skPvPts, skDrop, skOrder, skEdgeRow, skAdd, skLocal, roadMarchOK, _lnKey, _lnVar, _avKey, targetInArc, LOS_FIRST, MR, unitSig, unitModelRects, losRad, segPtDist, losFront, LOS_K, inFoot, losAround, is360, losBlockers, LOS_STAT, losEval, losTerrainSeg, losClear, losClearPt, losModels, mantleSafe, standBackSafe, isLone, loneProtected, wtProtected, lootBag, shootCheck1, cannonRisk, ogreMisfire, misfire, ART, artDie, hellRR, artDieM, artMaster, baseTouchN, charRect, unitRects, rectToUnit, cmdIn, ptCmdDist, slotRect, sideOfC, champFileOf, withP, nearOnPoly, CGC, rearSlotLegacy, bodies, champIdx, growRear, baseRectAt, segPolyHit, champContacts, contactModels, shooterMask, frontShooters, frontShootIdx, bldTplHits, flameAimPt, flameExp, FLAME_K, flameAsk, flameHits, hitChampion, blastCount, tplCenter, tplExtras, circleFrac, vanguardMoves, mixShoot, harpoonSel, crewWpnSel, crewGrpSel, pigeonBomb, ATTU, resolveShot_, resolveShot1, glitterUse, crystalUse, resolveShot0, flyOverCount, FLY_K, flyAttacks, flyHit, hiddenDie, hideCands, destroy, orcOnly, waaaghOn, isGobbo, immuneToPanic, undisc, isBSB, sameForce, uneasyAlly, susX, notFriendX, bsbNear, kingNear, gleamRR, lion, rollPsy, inGateZ, doWaaagh, bldCtl, isGB, PANIC_WILL, passPanicW, passPanic, musOk, passPanic0, nearestFoe, panicFlee, panicFromLosses, UNION_BOTH, unionHit, unionWound, friendsPanicDestroyed, runAway, ptInZone, winterEscape, fleeSafeCheck, advanceTo, pushAway, skirmSeesHalf, chargePossible, skObstructs, inFrontArc, chargeArcOff, jointCharges, placeCharge, fearLd, despairOf, despair, causesFear, gloamF, darkBld, darkAura, darkImm, terrorTo, isElf, fervour, flamFear, causesFearU, fitGrown, nudgeFriends, bluntLance, supportCharges, ejectFoes, formUpSk, formUpSkLoss, skApplyLoss, SK_SEP, reSpreadSk, natAb, chargeImpacts, doCharge, wpnPros, boundIts, spellKeys0, yyW, windSp, famItem, famPos, cookRng, cookCands, cookSpell, spellTargets0, isMonsterTT, isMonster, covenMates, covenMiscast, nearWay, miscast, miscast1, pickFoe, nearForest, DFROM, DTGT, wizArmOK, wizArmoured, puppetNear, puppetUse, tryDispel, clearCircle, applySpell, retireLoseSelfSpells, removeRip, dispelRipOne, WITHIN_EPS, summonUnit, applySpell0, phantasmPanic, giveDir, pushAwayStep, drainPen, ashPen, warpPen, cloudPen, nullPen, doCast, wyrdTake, doCast0, doppelLast, autoAssail, engageGroups, dualItem, dualHeur, dualTwo, wpnFilter, magicBlocksExtra, isBeh, hatesChars, rfLine, attackProfile0, disWin, restrains, royalG, tgCmd, duelKey, duelEligible, duelPower, duelRefOk, duelTarget, assailDuel, duelOn, duelKeep, mustAcc, mustDuel, setupDuels, endlessBonus, engaged4, handWin, handAlloc, handStrike, side0, handSwing, champGear, slotsOf, stompDuel, stompTw, champFC, champDiff, champView, mountOwn, mountStepOf, charGroups, wsPenOf, dswBack, scyChoice, joinedStrike, throughRanks, mountOnlyPass, ldBreak, ackLd, ACKSRC, a_b_why, ackBreak, ackCast, dispList, castModsList, ackDispel, ackMelee, ackShoot, duelSwing, COMBAT_EV, mathIre, attackAlloc, ONEH_RULES, step11Weapons, authTest, sideScore, usAfter, abominableAttack, motherlyAttack, bonegrinderAttack, giantAttack, zzzzap, resolveCombats, shrinkClose, movePursuer, movePursuer0, ptUnitDist, inPoly, flowAng, beginStrategy, impetuousTests, beginMove, rallyTest, cmdLd, isGenChar, roarUse, toadPlace, falconFor, falconUse, rallyingCry, rallyFleeing, randomMoves, featController, proxCtlU, proxController, towerCtlU, towerController, centerCtlU, bldCan, bldTrapped, claimTrophy, trophy, stdsCaptured, deadOrFled, secretDone, kralDead, modelsWithin, forceSec, isTheGeneral, genVP, bsbVP, quarterLeft, RES_COLS, RES_TBL, checkEnd, bagCtlU, bagCtl, finish, straddlesLow, vortexMoveHits, vortexMoveHits0, terrainEffects, bastionTest, dangerTest, doJoin, expelExtraChars, doLeave, clashOpts, nomSetup, applyTop, applyTop0, apply1, apply0, fanSlain, PHASE_WHY };
 export let __setCUR = (s) => { CUR = s; CUR_EV = null; };
 
 export const __ev = (s) => eval(s);

@@ -20,8 +20,8 @@ T('v843v-mover-esquina-trasera', 'FAQ Core p.21: «el borde delantero no puede a
   const P = GEOM.corners(a)[1], rot = (t) => { const cx = a.x - P.x, cy = a.y - P.y, c = Math.cos(t), sn = Math.sin(t); return { x: P.x + c * cx - sn * cy, y: P.y + sn * cx + c * cy, face: a.face + t }; }, th = 0.8, dest = rot(th);
   let tot = 0, rear = 0, front = 0, bad = [];
   for (let x = 26; x <= 48; x += 0.5) for (let y = 30; y <= 50; y += 0.5) {
-    put(b, x, y, a.face); const pb = GEOM.corners(b); R.__setCUR(s); if (GEOM.polysOverlap(GEOM.corners(a), pb, 0.01) || GEOM.polysOverlap(GEOM.corners({ ...a, ...dest }), pb, 0.01)) continue;
-    let fr = false, rr = false; for (let t = 0.01; t < th; t += 0.01) { const q = { ...a, ...rot(t) }, fp = GEOM.corners(q); if (!GEOM.polysOverlap(fp, pb, 0.01)) continue; const fx = Math.cos(q.face) * 0.1, fy = Math.sin(q.face) * 0.1, edge = [fp[0], fp[1], { x: fp[1].x - fx, y: fp[1].y - fy }, { x: fp[0].x - fx, y: fp[0].y - fy }]; if (GEOM.polysOverlap(edge, pb, 0.01)) fr = true; else rr = true; }
+    put(b, x, y, a.face); const pb = GEOM.corners(b); R.__setCUR(s); if (GEOM.polysOverlap(GEOM.corners(a), pb, GEOM.CONTACT) || GEOM.polysOverlap(GEOM.corners({ ...a, ...dest }), pb, GEOM.CONTACT)) continue;
+    let fr = false, rr = false; for (let t = 0.0005; t < th; t += 0.0005) { const q = { ...a, ...rot(t) }, fp = GEOM.corners(q); if (!GEOM.polysOverlap(fp, pb, GEOM.CONTACT)) continue; /* v971: contacto exacto (antes 0,01" y barrido cada 0,01 rad) */ const fx = Math.cos(q.face) * 0.1, fy = Math.sin(q.face) * 0.1, edge = [fp[0], fp[1], { x: fp[1].x - fx, y: fp[1].y - fy }, { x: fp[0].x - fx, y: fp[0].y - fy }]; if (GEOM.polysOverlap(edge, pb, 0.01)) fr = true; else rr = true; }
     const r = R.previewMove(s, a.id, dest); if (!r.ok && !/Camino bloqueado|Solapa/.test(r.reason || '')) continue; tot++; if (fr) front++; else if (rr) rear++;
     if (r.ok === fr) bad.push({ x, y, fr, rr, why: r.reason }); }
   ok(tot > 100 && front > 0 && rear > 0, `montajes ${tot} (borde delantero ${front}, sólo esquina trasera ${rear})`); ok(!bad.length, 'veredictos distintos al barrido fino: ' + JSON.stringify(bad.slice(0, 3)));

@@ -18,3 +18,4 @@ for (const [A, B] of [['state_troops', 'orc_boyz'], ['orc_boyz', 'state_troops']
   const h = (u) => DATA.UNITS[u.type].baseD / 25.4; b.y = a.y - h(a) - h(b) - 0.05; n++;
   if (R.engagedWith(s, a).length) bad('a 0,05" el motor da por trabadas dos unidades que no se tocan'); b.y = a.y - h(a) - h(b); n++; if (!R.engagedWith(s, a).length && unitDist(a, b) <= 1e-6) bad('en contacto exacto el motor no las da por trabadas'); }
 console.log(`contactoexacto: ${n} comprobaciones, ${fallos} discrepancias`);
+process.exit(fallos ? 1 : 0);

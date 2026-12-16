@@ -29,3 +29,4 @@ for (const [a1, a2] of [[1, 2], [3, 4], [5, 6], [2, 6], [4, 1], [6, 6]]) for (co
   if (!F.dead && ptRect(F, rect) <= RF - 1e-6 && ptRect(F, rect) >= 0) bad(`el Fanático acaba tocando la unidad (${ptRect(F, rect).toFixed(3)}")`);
 }
 console.log(`fanatico: ${n} comprobaciones, ${fallos} discrepancias`);
+process.exit(fallos ? 1 : 0);

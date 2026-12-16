@@ -89,7 +89,7 @@ export function polysOverlap(A, B, eps = 0) {
   }
   return true;
 }
-function segDist(p, q, r, s) {
+export function segDist(p, q, r, s) {
   // distancia mínima entre segmentos pq y rs
   const d = (a, b, c) => {
     const vx = c.x - b.x, vy = c.y - b.y, l2 = vx * vx + vy * vy;
@@ -314,6 +314,48 @@ export function wheelPoses(a, path, step = 0.75) {
   return out;
 }
 
+// v971 — barrido EXACTO del giro de ala: la huella rígida (dd de fondo × w de ancho, centro = borde delantero − dd/2) gira sobre una esquina o avanza; el solape con un polígono convexo solo puede cambiar
+// en los ángulos/longitudes en que una esquina de la huella toca una arista del obstáculo o un vértice del obstáculo toca una arista de la huella (círculo∩segmento o rayo∩segmento). Se añaden a la lista de
+// poses esas poses de evento y los puntos medios entre ellas, de modo que no queda ningún intervalo de solape sin comprobar (antes: solo muestreo cada 0,1").
+function circSeg(C, rho, A, B) { // puntos de la circunferencia (C,rho) sobre el segmento AB
+  const dx = B.x - A.x, dy = B.y - A.y, fx = A.x - C.x, fy = A.y - C.y, a = dx * dx + dy * dy; if (a < 1e-18) return [];
+  const b = 2 * (fx * dx + fy * dy), c = fx * fx + fy * fy - rho * rho, D = b * b - 4 * a * c; if (D < 0) return [];
+  const sq = Math.sqrt(D), out = []; for (const t of D === 0 ? [-b / (2 * a)] : [(-b - sq) / (2 * a), (-b + sq) / (2 * a)]) if (t >= -1e-12 && t <= 1 + 1e-12) out.push({ x: A.x + dx * t, y: A.y + dy * t });
+  return out;
+}
+function rayHitSeg(P, d, A, B) { // s ≥ 0 tal que P + s·d está sobre el segmento AB
+  const ex = B.x - A.x, ey = B.y - A.y, den = d.x * ey - d.y * ex; if (Math.abs(den) < 1e-14) return null;
+  const wx = A.x - P.x, wy = A.y - P.y, s = (wx * ey - wy * ex) / den, t = (wx * d.y - wy * d.x) / den;
+  return s >= -1e-12 && t >= -1e-12 && t <= 1 + 1e-12 ? s : null;
+}
+export let wpSimX = (a, k, v, r) => wpSim(a, [[k, v]], r);
+export function wheelPosesX(a, path, step, dd, w, obs) {
+  const out = [{ ...a }]; let cur = { ...a }; const r = path.r;
+  const rectOf = (F) => { const c = Math.cos(F.f), sn = Math.sin(F.f), cx = F.x - c * dd / 2, cy = F.y - sn * dd / 2, hf = dd / 2, hl = w / 2; return [[hf, -hl], [hf, hl], [-hf, hl], [-hf, -hl]].map(([f, l]) => ({ x: cx + c * f - sn * l, y: cy + sn * f + c * l })); };
+  const edges = (P) => P.map((p, i) => [p, P[(i + 1) % P.length]]);
+  for (const [k, v] of path.segs) {
+    const len = v * r, n = Math.max(1, Math.ceil(len / step)), vals = new Set([v]);
+    for (let i = 1; i <= n; i++) vals.add(v * i / n);
+    if (obs && obs.length && v > 1e-9) {
+      const R0 = rectOf(cur), RE = edges(R0), ev = [];
+      if (k === 'S') {
+        const d = { x: Math.cos(cur.f), y: Math.sin(cur.f) };
+        for (const O of obs) { for (const p of R0) for (const [A, B] of edges(O)) { const sx = rayHitSeg(p, d, A, B); if (sx !== null && sx <= len) ev.push(sx / r); }
+          for (const q of O) for (const [A, B] of RE) { const sx = rayHitSeg(q, { x: -d.x, y: -d.y }, A, B); if (sx !== null && sx <= len) ev.push(sx / r); } }
+      } else {
+        const sg = k === 'L' ? 1 : -1, C = k === 'L' ? { x: cur.x - r * Math.sin(cur.f), y: cur.y + r * Math.cos(cur.f) } : { x: cur.x + r * Math.sin(cur.f), y: cur.y - r * Math.cos(cur.f) };
+        const nrm = (ang) => { let x = (sg * ang) % TAU; if (x < 0) x += TAU; return x; };
+        for (const O of obs) { for (const p of R0) { const rho = Math.hypot(p.x - C.x, p.y - C.y); if (rho < 1e-9) continue; const ap = Math.atan2(p.y - C.y, p.x - C.x); for (const [A, B] of edges(O)) for (const q of circSeg(C, rho, A, B)) { const ps = nrm(Math.atan2(q.y - C.y, q.x - C.x) - ap); if (ps <= v + 1e-12) ev.push(ps); } }
+          for (const q of O) { const rho = Math.hypot(q.x - C.x, q.y - C.y); if (rho < 1e-9) continue; const aq = Math.atan2(q.y - C.y, q.x - C.x); for (const [A, B] of RE) for (const z of circSeg(C, rho, A, B)) { const ps = nrm(aq - Math.atan2(z.y - C.y, z.x - C.x)); if (ps <= v + 1e-12) ev.push(ps); } } }
+      }
+      const E = [0, ...ev.filter((x) => x > 1e-12 && x < v - 1e-12), v].sort((x, y) => x - y);
+      for (let i = 0; i + 1 < E.length; i++) { if (E[i + 1] - E[i] > 1e-12) { vals.add(E[i]); vals.add((E[i] + E[i + 1]) / 2); } vals.add(E[i + 1]); }
+    }
+    for (const x of [...vals].filter((x) => x > 1e-12).sort((x, y) => x - y)) out.push(wpSim(cur, [[k, x]], r));
+    cur = wpSim(cur, [[k, v]], r);
+  }
+  return out;
+}
 // v843s: giro de ala de 15° (Core p.124): el borde delantero pivota sobre su esquina delantera izquierda ('L') o derecha ('R'). IZQUIERDA = antihorario visto desde arriba con la unidad mirando al frente (la izquierda de la unidad, no de la pantalla): con el eje y de la mesa hacia abajo, el rumbo DISMINUYE. Devuelve la nueva pose y el pivote.
 export let WHEEL_STEP = 0.2618;
 export function wheelPivot(g, dm, side) {

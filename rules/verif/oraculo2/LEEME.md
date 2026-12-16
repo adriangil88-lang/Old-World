@@ -187,3 +187,12 @@ Las partidas del oráculo (72 partidas: 3 escenarios × 3 semillas × 8, 0 viola
 ## v972 — Lanza embotada sobre otro enemigo (semilla 6000, 2000 pts)
 Al embotarse la Lanza, la reforma en Orden cerrado es más profunda y podía acabar sobre un tercer enemigo (Caballeros de la Búsqueda sobre un Cañón Grande). Nueva función `ejectFoes` (traslación mínima exacta por ejes separadores + bisección hasta el contacto de peana), usada por `bluntLance` y por el bloque formado de Escaramuzadores. Partidas: 0 violaciones en 3 escenarios × semillas 5000/6000 × 1000/2000 pts.
 
+## v973 — más aproximaciones eliminadas
+- **Giro de ala** (`wheelPosesX`, geom.js): además del muestreo cada 0,1", se añaden las poses EXACTAS de contacto (esquina↔arista y vértice↔arista: círculo∩segmento o rayo∩segmento) y los puntos medios entre ellas; el rumbo previo al pivote libre se optimiza de forma continua (barrido de 1° + sección áurea; antes múltiplos de 15°). Oráculo `giroala.mjs` (barrido denso independiente; MUT=J con muestreo grueso detectado).
+- **«Mínima distancia posible»** (`minMoveClear`/`nearestFeasible`/`clearCircle`): terreno desplazado por marcadores de objetivo, Axe Bite Pass y Battle March, plantilla de Vórtice y Remolino de polvo. Punto factible MÁS CERCANO exacto (proyecciones + intersecciones recta/círculo; antes 4 direcciones o anillos de 0,05"/0,1"/0,25"). Oráculo `terrenomin.mjs` (MUT=K reproduce la versión de 4 direcciones y se detecta).
+- **Caballero Verde**: la rejilla de 5×5 se afina por búsqueda de patrón hasta 1e-9".
+- **Reconocimiento (Battle March)**: distancia exacta a los trozos de borde dentro de la zona enemiga; `ptInZone` y los bordes de entrada/huida usan CONTACT (antes 0,05").
+- **Remolino de polvo**: toque por distancia exacta centro–peana.
+- Pruebas v843v-mover-esquina-trasera: referencia exacta (CONTACT, barrido de 0,0005 rad).
+Quedan (listadas): colocación de la IA en despliegue (rejilla de 1": es una elección de la IA, no una regla), regreso a la mesa tras perseguir fuera (rejilla de 1"/16 direcciones), búsqueda del mago de Châlons (rejilla de 1"), rejilla de contacto de la interfaz (0,25").
+
