@@ -7,18 +7,18 @@ import * as GG from '../../../app/js/geom.js';
 import { game, U, put } from '../auto/behavior/lib3.mjs';
 const MUT = process.env.MUT || '';
 if (MUT === 'D') globalThis.__MUT_DETOUR = Math.PI / 12;
-let n = 0, nf = 0, fallos = 0; const bad = (m) => { if (fallos++ < 12) console.log('FALLO', m); };
+let n = 0, nf = 0, ns = 0, nfine = 0, fallos = 0; const bad = (m) => { if (fallos++ < 12) console.log('FALLO', m); };
 let sd = 4242; const rnd = () => (sd = (sd * 1664525 + 1013904223) >>> 0) / 4294967296;
 const rectAt = (u, F) => { const c = Math.cos(F.f), sn = Math.sin(F.f); return { ...u, x: F.x - c * GG.dims(u).d / 2, y: F.y - sn * GG.dims(u).d / 2, face: F.f }; };
-for (let rep = 0; rep < 120; rep++) {
-  const s = game([{ type: 'state_troops', models: 10 }, { type: 'state_troops', models: 2 + Math.floor(rnd() * 3) }], [{ type: 'orc_boyz', models: 10 }], { f: ['empire', 'orcs'], phase: 'charge', active: 0 });
-  const [u, b, t] = s.units; const D = 7 + rnd() * 6;
-  put(u, 20, 24, 0); put(t, 20 + D + 2, 24, Math.PI); put(b, 20 + 2.5 + rnd() * (D - 3.5), 24 + (rnd() < 0.5 ? 1 : -1) * (rnd() * 3), rnd() * 6.28);
+for (let rep = 0; rep < 450; rep++) {
+  const LANCE = rep % 3 === 2; const s = game([{ type: LANCE ? 'br_realm' : 'state_troops', models: LANCE ? 6 + Math.floor(rnd() * 10) : 10 }, { type: 'state_troops', models: 2 + Math.floor(rnd() * 3) }], [{ type: 'orc_boyz', models: 30 }], { f: [LANCE ? 'bret' : 'empire', 'orcs'], phase: 'charge', active: 0 });
+  const [u, b, t] = s.units; const D = 7 + rnd() * 6; if (LANCE) u.lance = true;
+  put(u, 20, 24, 0); put(t, 20 + D + 2, 24, Math.PI); put(b, 20 + 2.5 + rnd() * 3, 24 + (rnd() < 0.5 ? 1 : -1) * (1 + rnd() * 3), rnd() * 0.8 - 0.4);
   if (GG.polysOverlap(GG.corners(u), GG.corners(b), 0) || GG.polysOverlap(GG.corners(b), GG.corners(t), 0)) continue;
   const dist = GG.unitDist(u, t), total = dist + 2 + rnd() * 9;
-  const pv0 = R.chargePreview(s, u.id, t.id, (rnd() - 0.5) * 8); if (!pv0) continue; const pos = pv0.to;
-  const got = R.chargeDetour(s, u, t, pos, [t.id], dist, total); n++;
-  const dm = GG.dims(u), d = dm.d, w = dm.w, tp = GG.corners(t), obs = [GG.corners(b)];
+  const pv0 = R.chargePreview(s, u.id, t.id, (rnd() - 0.5) * 16); if (!pv0) continue; const pos = pv0.to;
+  const mut0 = globalThis.__MUT_DETOUR; delete globalThis.__MUT_DETOUR; const scr = R.chargeDetour(s, u, t, pos, [t.id], dist, total); if (mut0) globalThis.__MUT_DETOUR = mut0; if (!mut0) { globalThis.__MUT_DETOUR = 0.00035; const fin = R.chargeDetour(s, u, t, pos, [t.id], dist, total); delete globalThis.__MUT_DETOUR; nfine++; if (fin && !scr) bad(`rep ${rep}: con paso de θ de 0,02° hay rodeo (coste ${fin.cost.toFixed(3)}") y con 0,5° no: ventana estrecha perdida`); } if (scr ? ns >= 24 : n - ns >= 14) continue; if (scr) ns++; const got = mut0 ? R.chargeDetour(s, u, t, pos, [t.id], dist, total) : scr; n++;
+  const dm = GG.dims(u), d = dm.d, w = dm.lance ? u.baseW / 25.4 : dm.w, tp = GG.corners(t), obs = [GG.corners(b)];
   const cp = Math.cos(pos.face), sp = Math.sin(pos.face);
   const legal = (q) => !obs.some((o) => GG.polysOverlap(GG.corners({ ...u, ...q }), o, 1e-6)) && q.x - 0 > -1 && true;
   const sim = (a, th, sg, bb, cb) => { // devuelve poses densas del centro: recto a, giro, recto bb

@@ -94,7 +94,7 @@ T('fof-qa-024', F, 'Lanza que carga y ve su avance cerrado por una unidad enemig
   // 2) seguir adelante: la carga se redirige contra la unidad que cierra el paso (Contacto accidental)
   const g = run(3.8, 'go'); ok(/choca con .* \(contacto accidental\) y redirige su carga/.test(g.m), 'seguir adelante: redirige la carga contra la unidad que cierra el paso: ' + g.m.slice(0, 200));
   // 3) con una sola unidad al flanco y espacio para virar: debe virar para esquivarla y completar la carga
-  const w = run(3.8, 'halt', true); ok(/vira para esquivar/.test(w.m) && !w.pop, 'si la Lanza puede rodear a la unidad enemiga, debe hacerlo: ' + w.m.slice(0, 160));
+  const w = run(3.8, 'halt', true); ok(!w.pop && (/vira para esquivar/.test(w.m) || /queda trabada/.test(w.m)) && !/bloqueada|choca con|detiene su carga/.test(w.m) && w.es.every((e) => !GEOM.polysOverlap(GEOM.corners(w.a2), GEOM.corners(e), 1e-6)), 'si la Lanza puede rodear a la unidad enemiga, debe hacerlo (con el giro de ala único exacto el contacto se desplaza al punto alcanzable más cercano, sin popup y sin solapar): ' + w.m.slice(0, 160));
 });
 T('fof-qa-025', F, 'Lanzavirotes contra una Lanza: tantos impactos como filas (1-2-3 = 3)', () => {
   const s = game([{ type: 'emp_bolt', models: 1 }].filter((x) => UNITS[x.type]).concat(UNITS.emp_bolt ? [] : [{ type: 'dw_bolt', models: 1 }]), [{ type: 'br_realm', models: 6 }], { f: [UNITS.emp_bolt ? 'empire' : 'dw', 'bret'], phase: 'shoot' }); const a = s.units.find((x) => x.owner === 0); put(a, 36, 44); const t = put(U(s, 'br_realm'), 36, 24, -Math.PI / 2); t.lance = true; cur(s);

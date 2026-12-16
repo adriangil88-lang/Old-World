@@ -330,8 +330,8 @@ function rayHitSeg(P, d, A, B) { // s ≥ 0 tal que P + s·d está sobre el segm
 }
 export let wpSimX = (a, k, v, r) => wpSim(a, [[k, v]], r);
 export function wheelPosesX(a, path, step, dd, w, obs) {
-  const out = [{ ...a }]; let cur = { ...a }; const r = path.r;
-  const rectOf = (F) => { const c = Math.cos(F.f), sn = Math.sin(F.f), cx = F.x - c * dd / 2, cy = F.y - sn * dd / 2, hf = dd / 2, hl = w / 2; return [[hf, -hl], [hf, hl], [-hf, hl], [-hf, -hl]].map(([f, l]) => ({ x: cx + c * f - sn * l, y: cy + sn * f + c * l })); };
+  const out = [{ ...a, _s: 0 }]; let cur = { ...a }; const r = path.r; let sAcc = 0;
+  const rectOf = (F) => { const c = Math.cos(F.f), sn = Math.sin(F.f), cx = F.x - c * dd / 2, cy = F.y - sn * dd / 2, hf = dd / 2, hl = (Array.isArray(w) ? 0 : w) / 2; return (Array.isArray(w) ? w : [[hf, -hl], [hf, hl], [-hf, hl], [-hf, -hl]]).map(([f, l]) => ({ x: cx + c * f - sn * l, y: cy + sn * f + c * l })); };
   const edges = (P) => P.map((p, i) => [p, P[(i + 1) % P.length]]);
   for (const [k, v] of path.segs) {
     const len = v * r, n = Math.max(1, Math.ceil(len / step)), vals = new Set([v]);
@@ -351,7 +351,8 @@ export function wheelPosesX(a, path, step, dd, w, obs) {
       const E = [0, ...ev.filter((x) => x > 1e-12 && x < v - 1e-12), v].sort((x, y) => x - y);
       for (let i = 0; i + 1 < E.length; i++) { if (E[i + 1] - E[i] > 1e-12) { vals.add(E[i]); vals.add((E[i] + E[i + 1]) / 2); } vals.add(E[i + 1]); }
     }
-    for (const x of [...vals].filter((x) => x > 1e-12).sort((x, y) => x - y)) out.push(wpSim(cur, [[k, x]], r));
+    for (const x of [...vals].filter((x) => x > 1e-12).sort((x, y) => x - y)) { const q = wpSim(cur, [[k, x]], r); q._s = sAcc + (k === 'S' ? x * r : x * 2 * r); out.push(q); } // _s: coste acumulado del recorrido (recto = longitud; giro = arco exterior θ·ancho)
+    sAcc += k === 'S' ? v * r : v * 2 * r;
     cur = wpSim(cur, [[k, v]], r);
   }
   return out;
