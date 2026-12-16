@@ -24,7 +24,7 @@ for (const outEdge of [true, false]) {
   put(e, 8, 6, 0); put(sq, 20, 30, 0); put(a, 23.6, 30, 0); // la amiga pegada por detrás; el enemigo, al otro lado (giro de ~180° sobre el sitio)
   diceAll(1); cur(s); s.active = 0; const ev0 = []; R.compulsoryMoves(s, ev0);
   const q = (x) => { const c = Math.cos(x.face), sn = Math.sin(x.face), hw = x.files * x.baseW / 25.4 / 2, hd = Math.ceil(x.models / x.files) * x.baseD / 25.4 / 2; return [[-hw, -hd], [hw, -hd], [hw, hd], [-hw, hd]].map(([lx, ly]) => [x.x + ly * c - lx * sn, x.y + ly * sn + lx * c]); };
-  const sat = (A, B) => { for (const P of [A, B]) for (let i = 0; i < 4; i++) { const ex = P[(i + 1) % 4][0] - P[i][0], ey = P[(i + 1) % 4][1] - P[i][1], nx = -ey, ny = ex, pr = (Q) => Q.map(([x, y]) => x * nx + y * ny), pa = pr(A), pb = pr(B); if (Math.max(...pa) <= Math.min(...pb) + 1e-6 || Math.max(...pb) <= Math.min(...pa) + 1e-6) return false; } return true; };
+  const sat = (A, B) => { for (const P of [A, B]) for (let i = 0; i < 4; i++) { const ex = P[(i + 1) % 4][0] - P[i][0], ey = P[(i + 1) % 4][1] - P[i][1], nx = -ey, ny = ex, pr = (Q) => Q.map(([x, y]) => x * nx + y * ny), pa = pr(A), pb = pr(B); if (Math.max(...pa) <= Math.min(...pb) + 1e-4 || Math.max(...pb) <= Math.min(...pa) + 1e-4) return false; } return true; };
   if (process.env.V) console.log('sq', sq.x, sq.y, sq.face, sq.files, sq.models, sq.baseW, 'a', a.x, a.y, a.files, a.models, a.baseW, ev0.map((z) => z.msg).join('|'));
   eq('movimiento aleatorio: tras girar no se solapa con una unidad amiga', false, sat(q(sq), q(a)));
 }

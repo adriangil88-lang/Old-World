@@ -158,6 +158,7 @@ Mapas medidos sobre las imágenes del PDF con rejilla de 6" (la medición está 
 - `exploradores.mjs` (81): Exploradores — despliegue solo a más de 12" del enemigo fuera de la zona, sin cargas el turno 1 (sí el 2). Mutaciones D/C detectadas.
 - `escaramuzadores.mjs` (108): coherencia de Escaramuzadores (≤ 1" entre peanas, un solo grupo), bajas sin romper la coherencia, ataque dirigido al campeón sustituido por otro modelo (FAQ p.13). Mutaciones G/Q/C detectadas.
 - `granobjetivo.mjs` (12): Objetivo grande — sin cobertura, fila extra de disparo (se suma a colina) y LdV por encima de unidades no grandes y viceversa. Mutaciones R/C/L/H detectadas.
+- `fanatico.mjs` (480): recorrido del Fanático **exacto (v970)**: antes barría en pasos de 0,5" con un margen cuadrado de 0,5"; ahora círculo de 25 mm contra la huella (primer contacto por búsqueda ternaria + bisección, salida exacta). Mutación H detectada.
 - `contactoexacto.mjs` (50): contacto de peana EXACTO. **Aproximaciones eliminadas (v969)**: el motor daba por «trabadas» las unidades a menos de 0,12" y la carga/seguimiento/duelo dejaban un hueco de 0,03"/0,01"; ahora el contacto es hueco 0 (tolerancia 1e-6" solo de coma flotante, constante CONTACT en geom.js). Mutación G detectada.
 - `dentroterreno.mjs` (186): «dentro del terreno» exacto. **Aproximaciones eliminadas (v968)**: la Alteración por terreno medía una rejilla 5×5 de la huella y la cobertura contaba el centro de la peana y como mucho 48 modelos; ahora cuenta cada modelo cuya peana está MÁS DE LA MITAD dentro (FAQ Core p.270; área exacta por recorte de polígonos). También la Vanguardia ya no pierde fracciones de 0,5" al frenarse. Mutaciones H/Q/C detectadas.
 - Corrección de método (v968): los oráculos medían el hueco entre unidades con `R.ocDist`, que es la distancia al centro menos 0,79" (de los objetivos de escenario): de ahí la «holgura de 0,193"». Ahora usan `unitDist` (hueco real entre peanas, 0 en contacto); el motor no tenía esa holgura.
@@ -166,3 +167,14 @@ Mapas medidos sobre las imágenes del PDF con rejilla de 6" (la medición está 
 - Fallos reales del motor corregidos: v962 carga fallida contra unidad en huida (se detenía hasta 0,55" antes), v964 Pisotón del Arachnarok y la Esfinge de Guerra (F de la dotación en vez de F5), v965 Overkill de personajes en desafío (nunca se contaba), v966 persecución (perdía hasta 0,25").
 - Partidas IA contra IA tras los cambios (estándar, Leonen, Hollum; 5 cada una, semillas 1000+): 0 violaciones.
 - Cubiertos ya (v967): coherencia de Escaramuzadores, Exploradores, Estupidez, Gran Objetivo/LDV, Ceder terreno/Seguimiento y Reagrupar. Sin aproximaciones de geometría pendientes (v968).
+
+## v970 — más aproximaciones eliminadas
+- Fanáticos: recorrido exacto (círculo de 25 mm, primer contacto por búsqueda ternaria + bisección; antes pasos de 0,5" con margen cuadrado).
+- Persecución: punto de choque exacto por bisección (antes pasos de 0,25"); si otra unidad amiga se lo impide no se mueve (FAQ Core, faq_core.txt:551).
+- Carga detenida por contacto accidental: se para exactamente a 1" del bloqueador (antes en una muestra de 0,75"). Carga fallida, contracarga y movimiento aleatorio: avance máximo legal exacto (`advanceTo`; antes pasos de 0,5" y de 0,01").
+- Huida contra terreno impasable: contacto exacto y giro mínimo exacto (antes giros discretos de 15° desde la muestra anterior); terreno peligroso cruzado por segmento exacto.
+- Carretera: el recorrido completo se comprueba con intervalos exactos de segmento–rectángulo (antes muestras de 0,5").
+- Apartar unidades amigas (Lanza embotada, modelos recuperados, Pantalla de escaramuzadores): desplazamiento mínimo exacto por ejes separadores (antes búsqueda de 0,25" en 14 direcciones).
+- Tolerancia de solape: `footOverlap/polysOverlap` pasan de 0,01" a `CONTACT` (1e-6").
+- Aproximaciones que QUEDAN (no son reglas sino búsqueda de huecos/IA o muestreos con garantía rigurosa): despliegue automático de la IA (pasos de 0,05"/0,25"), comprobación del camino de la carga y de la vista previa (muestras de 0,75" que no pueden saltarse una peana de ≥ 0,79"), rejilla de ofertas de punto de contacto de 0,25" en la interfaz.
+

@@ -1,7 +1,7 @@
 // Motor de reglas determinista (RNG sembrado). Funciona en Node y navegador.
 // Basado en Warhammer: The Old World (Core Rulebook). Ver /rules/spec_*.md para las fuentes.
 import { CHAOS_REWARDS, RUIN_IDS, rewardRolls, mixMinOf, ctInfCav, ctInf, champItemsOf, FACTIONS, marksFor, cmdAllowed, WIZ_LORES, yyOptions, YY_SPELLS, UNITS, SPELLS, LORES, ITEMS, RULES, ARROWS, hasBow, baseOf, unitCost, optView, optList, normArmy, itemsCost, handN, generalType, compOf, allyKindOf, allyName } from './data.js';
-import { CONTACT, baseFrac, modelWithin, skActive, mpRects, losSweep, losEdge, circPolyDist, wheelPath, wheelPoses, polyDist, dims, lanceK, lanceRanks, arcFrame, modelLocal, cellsLocal, flankRects, footOverlap, corners, polysOverlap, unitDist, terrainPoly, inRect, inTable, sideOf, angDiff, normAng, segHitsRect, pointRectDist, rectRectDist } from './geom.js';
+import { CONTACT, segClipRect, baseFrac, modelWithin, skActive, mpRects, losSweep, losEdge, circPolyDist, wheelPath, wheelPoses, polyDist, dims, lanceK, lanceRanks, arcFrame, modelLocal, cellsLocal, flankRects, footOverlap, corners, polysOverlap, unitDist, terrainPoly, inRect, inTable, sideOf, angDiff, normAng, segHitsRect, pointRectDist, rectRectDist } from './geom.js';
 // FAQ Core p.14: los Escaramuzadores no tienen arcos de flanco ni retaguardia (todos los arcos son frontales), tampoco trabados en combate
 let sideOfS = (t, f) => (t && t.skirm !== false && t.type && UNITS[t.type] && has(t, 'skirmish') && !arc90(t) ? 'front' : sideOf(t, f));
 // v907 FAQ 1.5.3 (FoF p.56, p.90, p.98 «Dispersed Formation»): «unlike most Skirmishers, models with this special rule do not have a 360° vision arc; they instead have a 90° vision arc, corresponding to their front arc» (Formación dispersa; personajes en Pegaso / Pegaso con barda)
@@ -1080,7 +1080,7 @@ let WILD = ['', 'Zarzal', 'Posición defensiva', 'Esporas tóxicas', 'Magia pers
 let rrFaces = (s, m, k) => { const h = hostOf(s, m) || m; return `${h[k] || ''}${m === h ? '' : m[k] || ''}`; };
 function wildDiscover(s, u, moved, ev) {
   u.wildSeen = true;
-  const mine = (t) => ['forest', 'hill', 'swamp'].includes(t.kind) && !t.vx && !t.temp && polysOverlap(corners(u), terrainPoly(t), 0.01);
+  const mine = (t) => ['forest', 'hill', 'swamp'].includes(t.kind) && !t.vx && !t.temp && polysOverlap(corners(u), terrainPoly(t), CONTACT);
   for (const t of s.terrain) {
     if (!mine(t)) continue;
     if (!t.wild) {
@@ -2461,7 +2461,7 @@ function leaveBuilding(s, u, check) {
 // Trenes de bagaje (Matched Play Guide + FAQ): base 60x100 mm, terreno impasable para el movimiento e ignorados para la línea de visión
 let bagRect = (b) => ({ x: b.x, y: b.y, w: 3.94, h: 2.36 });
 let bagTouch = (s, u) => (s.bags || []).filter((b) => !b.dead && b.owner !== u.owner && polyDist(corners(u), terrainPoly(bagRect(b))) <= 0.25);
-function hitsRuin(s, poly) { return s.terrain.some((t) => (t.kind === 'ruin' || t.kind === 'building' || t.imp || (t.kind === 'wall' && t.high)) /* Core p.135: los obstáculos lineales altos (≥2") son impasables */ && (t.round ? circPolyDist(poly, { x: t.x, y: t.y, r: t.w / 2 }) < -0.01 : polysOverlap(poly, terrainPoly(t), 0.01))) || (s.bags || []).some((b) => !b.dead && polysOverlap(poly, terrainPoly(bagRect(b)), 0.01)); }
+function hitsRuin(s, poly) { return s.terrain.some((t) => (t.kind === 'ruin' || t.kind === 'building' || t.imp || (t.kind === 'wall' && t.high)) /* Core p.135: los obstáculos lineales altos (≥2") son impasables */ && (t.round ? circPolyDist(poly, { x: t.x, y: t.y, r: t.w / 2 }) < -0.01 : polysOverlap(poly, terrainPoly(t), CONTACT))) || (s.bags || []).some((b) => !b.dead && polysOverlap(poly, terrainPoly(bagRect(b)), CONTACT)); }
 // Carriage Hauler (leg_chaosdwarfs.txt:431-440): «up to two friendly war machines with the Steam Carriage upgrade that are completely within this model's rear arc and within 8" of its base ... CAN be moved when this model moves» y deben acabar completamente en el arco trasero y a 8". Es opcional (el jugador decide cuáles, hasta dos): popup en el momento; la IA, con su decisor aprendido.
 // Si el Demonio de Hierro mueve con Destrucción desmedida o hace una carga, las máquinas remolcadas SÍ cuentan como movidas.
 function haulerTow(s, u, from, dest, ev, chg) {
@@ -2488,7 +2488,7 @@ function chargeFootInTerrain(s, u, t) {
   const p = placeCharge(s, u, t), len = Math.hypot(p.x - u.x, p.y - u.y), N = Math.max(1, Math.ceil(len / 0.4));
   for (let k = 0; k <= N; k++) {
     const f = k / N, q = { ...u, x: u.x + (p.x - u.x) * f, y: u.y + (p.y - u.y) * f, face: lerpFace(u.face, p.face, f) }, poly = corners(q);
-    for (const x of tr) if (x.round ? circPolyDist(poly, { x: x.x, y: x.y, r: x.w / 2 }) < -0.01 : polysOverlap(poly, terrainPoly(x), 0.01)) return true;
+    for (const x of tr) if (x.round ? circPolyDist(poly, { x: x.x, y: x.y, r: x.w / 2 }) < -0.01 : polysOverlap(poly, terrainPoly(x), CONTACT)) return true;
   }
   return false;
 }
@@ -2981,7 +2981,7 @@ function herdIssue(s, o, x, y) { // AJ Bestias p.43: en cualquier punto fuera de
   if (x < 3 || x > TABLE_W - 3 || y < 3 || y > TABLE_H - 3) return 'Fuera de la mesa';
   if (Math.hypot(x - TABLE_W / 2, y - TABLE_H / 2) < 6 + 3 * Math.SQRT2) return 'A más de 6" del centro de la mesa';
   if (rectGap(H, foeR) <= 0) return 'No dentro de la zona de despliegue enemiga';
-  if (s.terrain.some((t) => t !== H0 && rectGap(t, H) < 1) || s.units.some((u) => u.models > 0 && polysOverlap(corners(u), terrainPoly(H), 0.01))) return 'Hay terreno o unidades en ese lugar';
+  if (s.terrain.some((t) => t !== H0 && rectGap(t, H) < 1) || s.units.some((u) => u.models > 0 && polysOverlap(corners(u), terrainPoly(H), CONTACT))) return 'Hay terreno o unidades en ese lugar';
   return '';
 }
 function leerIssue(s, u, x, y) { // Espíritu Mirón: en cualquier punto de la mesa que no esté a 8" o menos de una unidad enemiga
@@ -3328,7 +3328,7 @@ function placeHerdstones(s) {
       const H = { id: 'hs' + h.owner, kind: 'ruin', x, y, w: 6, h: 6, herd: true, owner: h.owner };
       if (Math.hypot(x - TABLE_W / 2, y - TABLE_H / 2) < 6 + 3 * Math.SQRT2) continue; // a más de 6" del centro (con el lado de 6")
       if (rectGap(H, foeR) <= 0) continue;
-      if (s.terrain.some((t) => rectGap(t, H) < 1) || s.units.some((u) => u.models > 0 && polysOverlap(corners(u), terrainPoly(H), 0.01))) continue;
+      if (s.terrain.some((t) => rectGap(t, H) < 1) || s.units.some((u) => u.models > 0 && polysOverlap(corners(u), terrainPoly(H), CONTACT))) continue;
       best = H; break;
     }
     if (best) s.terrain.push(best);
@@ -3367,12 +3367,12 @@ export function checkPlacement(s, u, pos, { ignore = [], enemyGap = 1, noTable =
     if (skT) { // v908: unidad con modelos colocados uno a uno: cada peana contra la huella de las demás (las demás unidades, también las sueltas, no se atraviesan por sus huecos: Core p.184)
       if (polyDist(poly, corners(o)) > Math.max(enemyGap, 0) + 0.05) continue;
       const A = footPolys(t), B = [corners(o)]; let pd = Infinity, ov = false;
-      for (const P of A) for (const Q of B) { if (polysOverlap(P, Q, 0.01)) ov = true; pd = Math.min(pd, polyDist(P, Q)); }
+      for (const P of A) for (const Q of B) { if (polysOverlap(P, Q, CONTACT)) ov = true; pd = Math.min(pd, polyDist(P, Q)); }
       if (ov) { PLACE_BLK = o; return 'Solapa con otra unidad'; }
       if (o.owner !== u.owner && enemyGap > 0 && pd < enemyGap) { PLACE_BLK = o; return 'A menos de 1" del enemigo'; }
       continue;
     }
-    if (footOverlap(t, o, 0.01)) { PLACE_BLK = o; return 'Solapa con otra unidad'; }
+    if (footOverlap(t, o, CONTACT)) { PLACE_BLK = o; return 'Solapa con otra unidad'; }
     if (o.owner !== u.owner && enemyGap > 0 && unitDist(t, o) < enemyGap) { PLACE_BLK = o; return 'A menos de 1" del enemigo'; }
   }
   return null;
@@ -3402,11 +3402,19 @@ let runnersMaj = (o) => has(o, 'chariotRun') && o.models > joinedLive(o).reduce(
 let skinkScr = (s, u) => (has(u, 'skirmScreen') || has(u, 'chariot')) ? s.units.filter((o) => o.owner === u.owner && o.id !== u.id && o.models > 0 && !o.fleeing && ((has(u, 'skirmScreen') && o.type === 'lm_skirmishers') || (has(u, 'chariot') && runnersMaj(o) && has(o, 'skirmish') && o.skirm !== false))) : []; // + Corredores de carro (Core): los carros atraviesan Corredores de carro amigos en formación de escaramuzadores
 function nudgeSkinks(s, u, ev) { // si acaba "encima" de un Escaramuzador Skink amigo, este se aparta la mínima distancia posible
   for (const o of skinkScr(s, u)) {
-    if (!footOverlap(u, o, 0.01)) continue;
-    const base = Math.atan2(o.y - u.y, o.x - u.x); let done = false;
+    if (!footOverlap(u, o, CONTACT)) continue;
+    let done = false;
+    { // v970: desplazamiento mínimo EXACTO (ejes separadores): se prueba cada eje con su profundidad de penetración, de menor a mayor
+      const A = corners(u), B = corners(o), cand = [];
+      for (const P of [A, B]) for (let i = 0; i < 4; i++) { const e = { x: P[(i + 1) % 4].x - P[i].x, y: P[(i + 1) % 4].y - P[i].y }, L = Math.hypot(e.x, e.y) || 1, n = { x: -e.y / L, y: e.x / L }, pr = (Q) => Q.map((q) => q.x * n.x + q.y * n.y), pa = pr(A), pb = pr(B);
+        cand.push({ d: Math.max(...pa) - Math.min(...pb) + CONTACT, n }, { d: Math.max(...pb) - Math.min(...pa) + CONTACT, n: { x: -n.x, y: -n.y } }); }
+      cand.sort((p, q) => p.d - q.d);
+      for (const c of cand) { if (!(c.d > 0)) continue; const q = { x: o.x + c.n.x * c.d, y: o.y + c.n.y * c.d, face: o.face, files: o.files }; if (footOverlap({ ...o, ...q }, u, CONTACT) || checkPlacement(s, o, q, { enemyGap: 0, ignore: [u.id] })) continue; o.x = q.x; o.y = q.y; done = true; logE(ev, `${o.name} se aparta para dejar paso a ${u.name} (Pantalla de escaramuzadores)`, { k: 'hold', id: o.id, owner: o.owner }); break; }
+    }
+    const base = Math.atan2(o.y - u.y, o.x - u.x);
     for (let st = 1; st <= 40 && !done; st++) for (const da of [0, 0.5, -0.5, 1, -1, 1.57, -1.57]) {
       const ang = base + da, q = { x: o.x + Math.cos(ang) * st * 0.25, y: o.y + Math.sin(ang) * st * 0.25, face: o.face, files: o.files };
-      if (footOverlap({ ...o, ...q }, u, 0.01)) continue;
+      if (footOverlap({ ...o, ...q }, u, CONTACT)) continue;
       if (checkPlacement(s, o, q, { enemyGap: 0, ignore: [u.id] })) continue;
       o.x = q.x; o.y = q.y; done = true; logE(ev, `${o.name} se aparta para dejar paso a ${u.name} (Pantalla de escaramuzadores)`, { k: 'hold', id: o.id, owner: o.owner }); break;
     }
@@ -3477,7 +3485,7 @@ function skObstacles(s, u) {
 let skBlocked = (a, b, w, polys) => {
   const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy); if (L < 1e-6) return false;
   const nx = -dy / L * w / 2, ny = dx / L * w / 2, sw = [{ x: a.x + nx, y: a.y + ny }, { x: b.x + nx, y: b.y + ny }, { x: b.x - nx, y: b.y - ny }, { x: a.x - nx, y: a.y - ny }];
-  return polys.some((P) => polysOverlap(sw, P, 0.01));
+  return polys.some((P) => polysOverlap(sw, P, CONTACT));
 };
 // ruta más corta de un modelo (línea recta o rodeando obstáculos por sus esquinas; grafo de visibilidad): {len, via} o null
 export function skRoute(a, b, w, polys, maxLen = 99) {
@@ -3500,11 +3508,11 @@ export function skShapeCheck(s, u, pts, { enemyGap = 1 } = {}) {
   if (pts.length !== u.models) return { reason: `Hay que colocar ${u.models} modelos (se han dado ${pts.length})`, bad: [] };
   const R = pts.map((p) => skRectAt(u, p.x, p.y)), bad = new Set(); let reason = null; const why = (r, i) => { if (!reason) reason = r; if (i != null) bad.add(i); };
   R.forEach((P, i) => { if (P.some((q) => q.x < -0.01 || q.y < -0.01 || q.x > TABLE_W + 0.01 || q.y > TABLE_H + 0.01)) why('Un modelo queda fuera de la mesa', i); else if (hitsRuin(s, P)) why('Un modelo queda sobre terreno impasable', i); });
-  for (let i = 0; i < R.length; i++) for (let j = i + 1; j < R.length; j++) if (polysOverlap(R[i], R[j], 0.01)) { why('Dos modelos se solapan', i); bad.add(j); }
+  for (let i = 0; i < R.length; i++) for (let j = i + 1; j < R.length; j++) if (polysOverlap(R[i], R[j], CONTACT)) { why('Dos modelos se solapan', i); bad.add(j); }
   const hu = corners({ ...u, x: pts.reduce((t, p) => t + p.x, 0) / pts.length, y: pts.reduce((t, p) => t + p.y, 0) / pts.length }); void hu;
   for (const o of s.units) {
     if (o.models <= 0 || o.id === u.id) continue; const OP = [corners(o)], en = o.owner !== u.owner;
-    R.forEach((P, i) => { for (const Q of OP) { const dd = polyDist(P, Q); if (dd > Math.max(enemyGap, 0) + 0.02) continue; if (polysOverlap(P, Q, 0.01)) { why(`Un modelo solapa con «${o.name}»`, i); break; } if (en && enemyGap > 0 && dd < enemyGap) { why(`Un modelo queda a menos de ${enemyGap}" de «${o.name}» (enemigo)`, i); break; } } });
+    R.forEach((P, i) => { for (const Q of OP) { const dd = polyDist(P, Q); if (dd > Math.max(enemyGap, 0) + 0.02) continue; if (polysOverlap(P, Q, CONTACT)) { why(`Un modelo solapa con «${o.name}»`, i); break; } if (en && enemyGap > 0 && dd < enemyGap) { why(`Un modelo queda a menos de ${enemyGap}" de «${o.name}» (enemigo)`, i); break; } } });
   }
   const G = skGroups(u, pts);
   if (G.length > 1) { why(`Pierde la coherencia: ${G.length} grupos separados (cada modelo debe estar a ${skSpan(u)}" o menos de otro y todos formar un único grupo; Core p.184)`); for (const g of G.slice(1)) for (const i of g) bad.add(i); }
@@ -3517,7 +3525,7 @@ function skPreview(s, u, dest, o) {
   if (!Array.isArray(pts) || pts.length !== n || pts.some((p) => !p || !isFinite(p.x) || !isFinite(p.y))) return { ok: false, reason: `Hay que dar la posición de los ${n} modelos` };
   const from = modelPts(u), w = Math.max(u.baseW, u.baseD) / 25.4, obs = skObstacles(s, u), feats = new Set();
   const hard = (tt) => tt.kind === 'forest' || (tt.kind === 'swamp' && !has(u, 'aquatic')) || (tt.kind === 'wall' && !(has(u, 'grindWheels') && !tt.high && (tt.h || 0) < 2)) || tt.diff || tt.wild === 1 || (tt.danger && !(has(u, 'aquatic') && tt.kind === 'swamp'));
-  pts.forEach((p, i) => { for (const tt of s.terrain) if (hard(tt) && (inRect(from[i], tt) || inRect(p, tt) || segHitsRect(from[i], p, tt) || polysOverlap(skRectAt(u, p.x, p.y), terrainPoly(tt), 0.01))) feats.add(tt.id); });
+  pts.forEach((p, i) => { for (const tt of s.terrain) if (hard(tt) && (inRect(from[i], tt) || inRect(p, tt) || segHitsRect(from[i], p, tt) || polysOverlap(skRectAt(u, p.x, p.y), terrainPoly(tt), CONTACT))) feats.add(tt.id); });
   let limit = o.limit; if (feats.size && !(has(u, 'mtCover') && joinedLive(u).every((j) => has(j, 'mtCover'))) && !has(u, 'flyer') && !has(u, 'ethereal')) limit = Math.max(1, mvOf(u) - 1) * o.mm;
   const bad = [], routes = []; let cost = 0;
   pts.forEach((p, i) => { const r = Math.hypot(p.x - from[i].x, p.y - from[i].y) < 0.005 ? { len: 0, via: [] } : skRoute(from[i], p, w, obs, limit + 0.5); routes[i] = r; const len = r ? r.len : Infinity; if (len > cost) cost = len; if (len > limit + 1e-6) bad.push(i); });
@@ -3735,9 +3743,7 @@ function roadMarchOK(s, u, dest, files, spN) {
   for (const id of new Set(rd.map((t) => t.lin))) {
     const ps = rd.filter((t) => t.lin === id), on = (pts) => pts.length > 0 && pts.filter((q) => ps.some((t) => inRect(q, t))).length * 2 >= pts.length;
     if (!on(p0) || !on(p1)) continue;
-    const n = Math.max(1, Math.ceil(Math.hypot(dest.x - u.x, dest.y - u.y) / 0.5)); let ok = true;
-    for (let i = 0; i <= n && ok; i++) { const c = { x: u.x + (dest.x - u.x) * i / n, y: u.y + (dest.y - u.y) * i / n }; ok = ps.some((t) => inRect(c, t)); }
-    if (ok) return true;
+    { const iv = ps.map((t) => segClipRect({ x: u.x, y: u.y }, dest, t)).filter(Boolean).sort((p, q) => p[0] - q[0]); let cov = 0; for (const [a0, a1] of iv) { if (a0 > cov + 1e-12) break; cov = Math.max(cov, a1); } if (cov >= 1 - 1e-12) return true; } // v970: el recorrido entero (segmento exacto) debe estar sobre la carretera; antes se muestreaba cada 0,5"
   }
   return false;
 }
@@ -3850,15 +3856,15 @@ export function previewMove(s, id, dest, march = false, reserve = false) {
   if (wp && cost > limit + 1e-6) return { ok: false, reason: `Maniobra demasiado larga: para llegar ahí girando de ala el modelo exterior recorrería ${cost.toFixed(1)}" (Movimiento ${limit}"). Una unidad solo avanza en línea recta, gira de ala (Core p.124), va atrás o de lado a mitad de ritmo (Core p.125); no puede desplazarse en diagonal sin avanzar.`, cost, limit, tooLong: true };
   for (let i = 1; i <= NS; i++) {
     const p = { ...PS[i - 1], files: i === NS ? files : u.files, sp: i === NS ? spN : (u.sp || 0), lance: i === NS ? lf : u.lance };
-    for (const tt of s.terrain) if ((tt.kind === 'forest' || (tt.kind === 'swamp' && !has(u, 'aquatic')) || (tt.kind === 'wall' && !(has(u, 'grindWheels') && !tt.high && (tt.h || 0) < 2)) || tt.diff || tt.wild === 1 || (tt.danger && !(has(u, 'aquatic') && tt.kind === 'swamp'))) && (inRect(p, tt) || segHitsRect(u, p, tt) || polysOverlap(corners({ ...u, ...p }), terrainPoly(tt), 0.01))) feats.add(tt.id); // Core p.270: basta que cualquier parte de la unidad toque el terreno // los muros bajos son terreno difícil al cruzarlos (Core p.270)
+    for (const tt of s.terrain) if ((tt.kind === 'forest' || (tt.kind === 'swamp' && !has(u, 'aquatic')) || (tt.kind === 'wall' && !(has(u, 'grindWheels') && !tt.high && (tt.h || 0) < 2)) || tt.diff || tt.wild === 1 || (tt.danger && !(has(u, 'aquatic') && tt.kind === 'swamp'))) && (inRect(p, tt) || segHitsRect(u, p, tt) || polysOverlap(corners({ ...u, ...p }), terrainPoly(tt), CONTACT))) feats.add(tt.id); // Core p.270: basta que cualquier parte de la unidad toque el terreno // los muros bajos son terreno difícil al cruzarlos (Core p.270)
     if (has(u, 'chariot') && !has(u, 'flyer') && s.terrain.some((tt) => tt.kind === 'wall' && !(has(u, 'crushWeight') && !tt.high && (tt.h || 0) < 2) && (inRect(p, tt) || segHitsRect(u, p, tt)))) return { ok: false, reason: 'Ruedas herradas (Core p.194): los obstáculos lineales son terreno impasable para los carros', cost };
     if (!wp) cost += (dist / NS) * mult;
     if (i < NS && !has(u, 'flyer') && !has(u, 'ethereal')) { // Vuelo (Core p.170): pasa por encima de unidades y terreno
       const fp = corners({ ...u, ...p });
-      const scr = skinkScr(s, u).filter((o) => polysOverlap(fp, corners(o), 0.01)).map((o) => o.id); // Pantalla de escaramuzadores
+      const scr = skinkScr(s, u).filter((o) => polysOverlap(fp, corners(o), CONTACT)).map((o) => o.id); // Pantalla de escaramuzadores
       if (wp) { // FAQ Core p.21: el borde delantero no puede atravesar otra unidad al maniobrar, pero una esquina trasera sí puede al girar de ala (siempre que no acabe encima ni a menos de 1" de un enemigo)
         const fx_ = Math.cos(p.face) * 0.1, fy_ = Math.sin(p.face) * 0.1, edge = [fp[0], fp[1], { x: fp[1].x - fx_, y: fp[1].y - fy_ }, { x: fp[0].x - fx_, y: fp[0].y - fy_ }];
-        for (const o of s.units) { if (o.models <= 0 || o.id === u.id || scr.includes(o.id)) continue; const oc = corners(o); if (!polysOverlap(fp, oc, 0.01)) continue; if (polysOverlap(edge, oc, 0.01)) return { ok: false, reason: `Camino bloqueado: al girar de ala, el borde delantero de ${u.name} atravesaría a «${o.name}»${o.owner === u.owner ? ' (unidad amiga)' : ''}. FAQ Core p.21: el borde delantero no puede atravesar otra unidad al maniobrar (solo una esquina trasera puede cruzar al girar de ala).`, cost, blocker: o.id }; scr.push(o.id); }
+        for (const o of s.units) { if (o.models <= 0 || o.id === u.id || scr.includes(o.id)) continue; const oc = corners(o); if (!polysOverlap(fp, oc, CONTACT)) continue; if (polysOverlap(edge, oc, CONTACT)) return { ok: false, reason: `Camino bloqueado: al girar de ala, el borde delantero de ${u.name} atravesaría a «${o.name}»${o.owner === u.owner ? ' (unidad amiga)' : ''}. FAQ Core p.21: el borde delantero no puede atravesar otra unidad al maniobrar (solo una esquina trasera puede cruzar al girar de ala).`, cost, blocker: o.id }; scr.push(o.id); }
       }
       const r = checkPlacement(s, u, p, { enemyGap: 0, ignore: scr, noTable: !!wp || i < NS }); // Core p.125 (Los confines del mundo): una esquina puede cruzar el borde durante la maniobra si la unidad acaba totalmente en la mesa
       if (r) return { ok: false, ...placeWhy(s, u, r, true), cost };
@@ -5281,7 +5287,7 @@ function flyOverCount(s, u, from, dest) {
     for (let i = 0; i <= 12; i++) {
       const t = i / 12, face = from.face + dF * t, c = Math.cos(face), sn = Math.sin(face);
       const q = { x: from.x + (dest.x - from.x) * t + c * fwd - sn * lat, y: from.y + (dest.y - from.y) * t + sn * fwd + c * lat, face, models: 1, files: 1, baseW: u.baseW, baseD: u.baseD };
-      for (const o of s.units) if (o.owner !== u.owner && o.models > 0 && !seen.has(o.id) && footOverlap(q, o, 0.01)) seen.add(o.id);
+      for (const o of s.units) if (o.owner !== u.owner && o.models > 0 && !seen.has(o.id) && footOverlap(q, o, CONTACT)) seen.add(o.id);
     }
     for (const id of seen) cnt.set(id, (cnt.get(id) || 0) + 1);
   }
@@ -5608,6 +5614,12 @@ function fleeSafeCheck(s, u, ev, out = null) {
   logE(ev, `${u.name} huye a un lugar seguro y abandona la mesa (+25 PV)`, { k: 'hold', id: u.id, owner: u.owner }); hiddenDie(s, u, ev);
   return true;
 }
+// v970: avance en línea recta EXACTO hasta el máximo legal: devuelve la distancia máxima ≤ maxStep a la que la unidad (con la orientación `face`) queda en un sitio legal con `gap` pulgadas al enemigo; contacto/1" hallado por bisección (antes pasos de 0,5" y de 0,01")
+function advanceTo(s, u, ang, maxStep, face, gap = 1) {
+  if (!(maxStep > 0)) return 0; const x0 = u.x, y0 = u.y, cx = Math.cos(ang), cy = Math.sin(ang), blk = (d) => !!checkPlacement(s, u, { x: x0 + cx * d, y: y0 + cy * d, face }, { enemyGap: gap });
+  let good = 0, bad = null; for (let d = 0.5; d < maxStep; d += 0.5) { if (blk(d)) { bad = d; break; } good = d; } /* con peanas de ≥ 1" de fondo, ningún obstáculo cabe entre dos muestras separadas 0,5" */ if (bad === null) { if (!blk(maxStep)) return maxStep; bad = maxStep; }
+  for (let i = 0; i < 60; i++) { const m = (good + bad) / 2; if (blk(m)) bad = m; else good = m; } return good;
+}
 function pushAway(s, u, dirAng, dist, ev) {
   if (dist <= 0) return true; // Core p.133 (Límites de resistencia): la segunda huida de la fase no gira y recorre 0"
   u.face = normAng(dirAng);
@@ -5618,11 +5630,17 @@ function pushAway(s, u, dirAng, dist, ev) {
     u.x += dx; u.y += dy;
     if (!has(u, 'flyer') && !has(u, 'ethereal') && hitsRuin(s, corners(u))) { // Core p.133: al tocar terreno impasable, la unidad en huida gira sobre su centro para rodearlo por la ruta más corta
       u.x -= dx; u.y -= dy; const h0 = Math.atan2(dy, dx); let found = false;
-      for (let k = 1; k <= 12 && !found; k++) for (const sg of [1, -1]) { const h = h0 + sg * k * Math.PI / 12; u.x += Math.cos(h) * sl; u.y += Math.sin(h) * sl; if (!hitsRuin(s, corners(u))) { dx = Math.cos(h) * sl; dy = Math.sin(h) * sl; u.face = normAng(h); found = true; break; } u.x -= Math.cos(h) * sl; u.y -= Math.sin(h) * sl; }
+      // v970: se avanza EXACTAMENTE hasta el contacto con el terreno impasable (bisección) y se gira sobre el centro el ángulo MÍNIMO (bisección entre el último giro bloqueado y el primero libre); el resto del paso sigue en el nuevo rumbo, así la huida recorre la distancia tirada completa
+      const px0 = u.x, py0 = u.y, freeP = (x, y) => !hitsRuin(s, corners({ ...u, x, y }));
+      let c0 = 0; { let lo = 0, hi = sl; for (let i = 0; i < 50; i++) { const md = (lo + hi) / 2; if (freeP(px0 + Math.cos(h0) * md, py0 + Math.sin(h0) * md)) lo = md; else hi = md; } c0 = lo; }
+      const cx = px0 + Math.cos(h0) * c0, cy = py0 + Math.sin(h0) * c0, okH = (h) => freeP(cx + Math.cos(h) * sl, cy + Math.sin(h) * sl);
+      const minAng = (sg) => { for (let k = 1; k <= 12; k++) if (okH(h0 + sg * k * Math.PI / 12)) { let lo = (k - 1) * Math.PI / 12, hi = k * Math.PI / 12; for (let i = 0; i < 50; i++) { const md = (lo + hi) / 2; if (okH(h0 + sg * md)) hi = md; else lo = md; } return hi; } return null; };
+      let hs = null; { const aP = minAng(1), aN = minAng(-1); if (aP !== null && (aN === null || aP <= aN)) hs = h0 + aP; else if (aN !== null) hs = h0 - aN; }
+      if (hs !== null) { u.x = cx + Math.cos(hs) * (sl - c0); u.y = cy + Math.sin(hs) * (sl - c0); dx = Math.cos(hs) * sl; dy = Math.sin(hs) * sl; u.face = normAng(hs); found = true; } else { u.x = cx; u.y = cy; }
       if (!found) break;
     }
-    if (u.fleeing) for (const o of s.units) if (o.models > 0 && o.id !== u.id && !passed.has(o.id) && footOverlap(u, o, 0.01)) { if (o.owner === u.owner && !susX(u, o)) passed.add(o.id); else { foesX.add(o.id); const set = peril.get(o.id) || new Set(); peril.set(o.id, set); const dm = dims(u), bw = u.baseW / 25.4, bd = u.baseD / 25.4, fa = u.face, co = corners(o); for (let m = 0; m < u.models; m++) { const col = m % dm.files, row = Math.floor(m / dm.files), inRow = Math.min(dm.files, u.models - row * dm.files), lx = (col - (inRow - 1) / 2) * bw, ly = dm.d / 2 - (row + 0.5) * bd; const px = u.x + Math.cos(fa) * ly - Math.sin(fa) * lx, py = u.y + Math.sin(fa) * ly + Math.cos(fa) * lx; if (polysOverlap([{ x: px - bw / 2, y: py - bd / 2 }, { x: px + bw / 2, y: py - bd / 2 }, { x: px + bw / 2, y: py + bd / 2 }, { x: px - bw / 2, y: py + bd / 2 }], co, 0.01)) set.add(m); } } }
-    for (const t of s.terrain) if ((t.kind === 'swamp' || t.danger || t.briar || t.wild === 1 || (t.temp && t.owner !== u.owner && !t.column && !t.diff)) && inRect(u, t)) crossed.add(t.id); // Zarzal (terreno salvaje): huir lo trata como peligroso
+    if (u.fleeing) for (const o of s.units) if (o.models > 0 && o.id !== u.id && !passed.has(o.id) && footOverlap(u, o, CONTACT)) { if (o.owner === u.owner && !susX(u, o)) passed.add(o.id); else { foesX.add(o.id); const set = peril.get(o.id) || new Set(); peril.set(o.id, set); const dm = dims(u), bw = u.baseW / 25.4, bd = u.baseD / 25.4, fa = u.face, co = corners(o); for (let m = 0; m < u.models; m++) { const col = m % dm.files, row = Math.floor(m / dm.files), inRow = Math.min(dm.files, u.models - row * dm.files), lx = (col - (inRow - 1) / 2) * bw, ly = dm.d / 2 - (row + 0.5) * bd; const px = u.x + Math.cos(fa) * ly - Math.sin(fa) * lx, py = u.y + Math.sin(fa) * ly + Math.cos(fa) * lx; if (polysOverlap([{ x: px - bw / 2, y: py - bd / 2 }, { x: px + bw / 2, y: py - bd / 2 }, { x: px + bw / 2, y: py + bd / 2 }, { x: px - bw / 2, y: py + bd / 2 }], co, CONTACT)) set.add(m); } } }
+    for (const t of s.terrain) if ((t.kind === 'swamp' || t.danger || t.briar || t.wild === 1 || (t.temp && t.owner !== u.owner && !t.column && !t.diff)) && (inRect(u, t) || segHitsRect({ x: u.x - dx, y: u.y - dy }, u, t))) crossed.add(t.id); // Zarzal (terreno salvaje): huir lo trata como peligroso
     if (!inTable(u, TABLE_W, TABLE_H)) {
       if (s.block && !has(u, 'flyer') && !has(u, 'ethereal')) { // Cuello de botella: salvo Etéreos o con Volar, nadie sale por los bordes infranqueables
         const cs = corners(u), oy = cs.some((p) => p.y < 0 || p.y > TABLE_H), ox = cs.some((p) => p.x < 0 || p.x > TABLE_W);
@@ -5653,7 +5671,7 @@ function pushAway(s, u, dirAng, dist, ev) {
   if (crossed.size && u.fleeing && !has(u, 'flyer') && !has(u, 'ethereal')) { dangerTest(s, u, [...crossed], ev); if (u.models <= 0) return false; }
   // separar de otras unidades (amigas se atraviesan; el resto del recorrido continúa hasta despejar)
   let guard = 0;
-  while (guard++ < 60 && s.units.some((o) => o.models > 0 && o.id !== u.id && (footOverlap(u, o, 0.01) || (u.fleeing && foesX.has(o.id) && polyDist(corners(u), corners(o)) < 0.999)))) { // Core p.133: si acabaría sobre un enemigo o a menos de 1" sigue hasta quedar a 1"
+  while (guard++ < 60 && s.units.some((o) => o.models > 0 && o.id !== u.id && (footOverlap(u, o, CONTACT) || (u.fleeing && foesX.has(o.id) && polyDist(corners(u), corners(o)) < 0.999)))) { // Core p.133: si acabaría sobre un enemigo o a menos de 1" sigue hasta quedar a 1"
     u.x += Math.cos(dirAng) * 0.5; u.y += Math.sin(dirAng) * 0.5;
     if (!inTable(u, TABLE_W, TABLE_H)) {
       if (s.block && !has(u, 'flyer') && !has(u, 'ethereal')) { u.x -= Math.cos(dirAng) * 0.5; u.y -= Math.sin(dirAng) * 0.5; break; }
@@ -5917,19 +5935,28 @@ export let fearsFrom = (u, e) => !fervour(u) && !darkImm(u) && (causesFearU(e) |
 
 // v968 (oráculo 2, partidas IA): una unidad que RECUPERA modelos (¡Levantaos!, Corona de Reyes, invocar Heridas) crece; los modelos nuevos solo pueden colocarse donde caben: nunca solapan a una unidad enemiga (Core p.125: ninguna unidad puede superponerse). Se conservan solo los modelos que caben y las Heridas sobrantes no se recuperan; si la unidad amiga queda solapada, se aparta la mínima distancia (nudgeFriends)
 function fitGrown(s, u, b0, ev) {
-  const W = D(u).W, enemyOv = () => s.units.some((o) => o !== u && o.models > 0 && o.owner !== u.owner && !o.garrison && footOverlap(u, o, 0.01));
+  const W = D(u).W, enemyOv = () => s.units.some((o) => o !== u && o.models > 0 && o.owner !== u.owner && !o.garrison && footOverlap(u, o, CONTACT));
   let cut = 0; while (u.models > b0 && enemyOv()) { u.models--; u.wounds = Math.min(u.wounds, u.models * W); cut++; }
   if (cut) logE(ev, `${u.name}: ${cut} modelo(s) recuperado(s) no caben (la peana solaparía a una unidad enemiga) y no se colocan`, { k: 'hold', id: u.id, owner: u.owner });
   if (u.models > b0) nudgeFriends(s, u, ev);
 }
 // v949 (decisión del jugador tras consultar Core p.178 «Shrinking Units», p.131 Contacto accidental, p.126 Chariot Runner): si la reforma de una unidad (Lanza embotada, modelos recuperados) la deja SOBRE una unidad amiga, se mantiene el contacto con el enemigo y la unidad amiga no trabada se aparta por la MÍNIMA distancia posible; solo si no hay hueco queda un solape mínimo (aviso)
 function nudgeFriends(s, x, ev) {
-  for (const o of s.units.filter((q) => q !== x && q.models > 0 && q.owner === x.owner && !q.garrison && footOverlap(x, q, 0.01))) {
+  for (const o of s.units.filter((q) => q !== x && q.models > 0 && q.owner === x.owner && !q.garrison && footOverlap(x, q, CONTACT))) {
     if (isEngaged(s, o)) { logE(ev, `${x.name} solapa con ${o.name}, que está trabada en combate y no puede apartarse: queda un solape mínimo`, { k: 'hold', id: x.id, owner: x.owner }); continue; }
-    const a0 = Math.atan2(o.y - x.y, o.x - x.x); let best = null;
+    let best = null;
+    { // v970: desplazamiento MÍNIMO exacto: el vector de traslación mínima de dos rectángulos es perpendicular a uno de sus lados (teorema de ejes separadores): se prueba cada eje con su profundidad de penetración exacta, de menor a mayor
+      const A = corners(x), B = corners(o), cand = [];
+      for (const P of [A, B]) for (let i = 0; i < 4; i++) { const e = { x: P[(i + 1) % 4].x - P[i].x, y: P[(i + 1) % 4].y - P[i].y }, L = Math.hypot(e.x, e.y) || 1, n = { x: -e.y / L, y: e.x / L };
+        const pr = (Q) => Q.map((q) => q.x * n.x + q.y * n.y), pa = pr(A), pb = pr(B), a0 = Math.min(...pa), a1 = Math.max(...pa), b0 = Math.min(...pb), b1 = Math.max(...pb);
+        cand.push({ d: a1 - b0 + CONTACT, n }, { d: b1 - a0 + CONTACT, n: { x: -n.x, y: -n.y } }); }
+      cand.sort((p, q) => p.d - q.d);
+      for (const c of cand) { if (!(c.d > 0)) continue; const q = { x: o.x + c.n.x * c.d, y: o.y + c.n.y * c.d, face: o.face }; if (!checkPlacement(s, o, q, { ignore: [o.id], enemyGap: 1 }) && !footOverlap({ ...o, ...q }, x, CONTACT)) { best = { ...q, d: c.d }; break; } }
+    }
+    const a0 = Math.atan2(o.y - x.y, o.x - x.x);
     for (let d = 0.25; d <= 8 && !best; d += 0.25) for (const da of [0, Math.PI / 8, -Math.PI / 8, Math.PI / 4, -Math.PI / 4, Math.PI * 3 / 8, -Math.PI * 3 / 8, Math.PI / 2, -Math.PI / 2, Math.PI * 5 / 8, -Math.PI * 5 / 8, Math.PI * 3 / 4, -Math.PI * 3 / 4, Math.PI]) {
       const q = { x: o.x + Math.cos(a0 + da) * d, y: o.y + Math.sin(a0 + da) * d, face: o.face };
-      if (!checkPlacement(s, o, q, { ignore: [o.id], enemyGap: 1 }) && !footOverlap({ ...o, ...q }, x, 0.01)) { best = { ...q, d }; break; }
+      if (!checkPlacement(s, o, q, { ignore: [o.id], enemyGap: 1 }) && !footOverlap({ ...o, ...q }, x, CONTACT)) { best = { ...q, d }; break; }
     }
     if (!best) { logE(ev, `${x.name} solapa con ${o.name} y no hay hueco para apartarla: queda un solape mínimo`, { k: 'hold', id: x.id, owner: x.owner }); continue; }
     announce(s, ev, `${o.name} se aparta ${best.d.toFixed(2)}" (la mínima distancia posible) para no solaparse con ${x.name}, que mantiene el contacto con el enemigo`, { k: 'hold', id: o.id, owner: o.owner });
@@ -6140,13 +6167,8 @@ function* doChargeG(s, u, t, ev, forced = false, opts = {}) {
   if (has(t, 'counterCharge') && !t.stupid && joinedLive(t).every((m) => has(m, 'counterCharge')) && !fx(t, 'ramparts') && t.ccKey !== ccKey && !t.fleeing && !isEngaged(s, t) && sideAtDeclare === 'front' && (cavTT(u) || ['heavyChar', 'lightChar', 'monCreature', 'behemoth'].includes(d.tt)) /* v831 Contracarga (Core p.167): «enemy unit whose troop type is ‘cavalry,’ ‘chariot’ or ‘monster’» (antes por categoría interna: no contaba monstruos, personajes montados ni carros de personaje) */ && dist >= mvOf(u) && useNeg(s, t, 'noCounter', 'cc' + t.id, 'Contracarga', `${u.name} carga a ${t.name}. ¿Contracarga?`)) {
     t.ccKey = ccKey;
     const ang0 = Math.atan2(u.y - t.y, u.x - t.x);
-    const maxStep = Math.min(rzD3(s, 'doCharge:1') + 1, Math.max(0, unitDist(u, t) - 1.05));
-    let mv = 0;
-    while (mv + 0.5 <= maxStep) {
-      const p = { x: t.x + Math.cos(ang0) * 0.5, y: t.y + Math.sin(ang0) * 0.5, face: ang0 };
-      if (checkPlacement(s, t, p, { enemyGap: 1 })) break;
-      t.x = p.x; t.y = p.y; t.face = ang0; mv += 0.5;
-    }
+    const maxStep = Math.min(rzD3(s, 'doCharge:1') + 1, Math.max(0, unitDist(u, t) - 1));
+    let mv = advanceTo(s, t, ang0, maxStep, ang0, 1); if (mv > 0) { t.x += Math.cos(ang0) * mv; t.y += Math.sin(ang0) * mv; t.face = ang0; }
     if (mv > 0 || !checkPlacement(s, t, { x: t.x, y: t.y, face: ang0 }, { ignore: [u.id], enemyGap: 0 })) t.face = ang0; // v945 (oráculo 2): sin avance, el giro en el sitio solo si no pisa a una unidad amiga
     logE(ev, `${t.name} contracarga y avanza ${mv}"`, { k: 'charge', id: t.id, target: u.id, owner: t.owner, ok: true, from: { x: t.x - Math.cos(ang0) * mv, y: t.y - Math.sin(ang0) * mv, face: ang0 }, to: { x: t.x, y: t.y, face: ang0 } });
     t.chargeOK = true; t.chargeDist = mv; t.chargeSide = 'front'; t.chargeTarget = u.id;
@@ -6225,7 +6247,7 @@ function* doChargeG(s, u, t, ev, forced = false, opts = {}) {
   // Cargas a varios objetivos (Core p.117 y p.130): si no puede cargar a su objetivo sin tocar a otras unidades enemigas, la carga se declara también contra todas ellas y cada una resuelve su reacción
   if (!opts.reactOnly && !opts.redirected && !t.fleeing && u.models > 0 && t.models > 0 && !has(u, 'flyer')) {
     const p0 = placeCharge(s, u, t), q0 = { ...u, ...p0 }, c0 = corners(q0);
-    const extra = s.units.filter((o) => o.models > 0 && o.owner !== u.owner && o.id !== t.id && !o.fleeing && !o.garrison && (polysOverlap(c0, corners(o), 0.01) || unitDist(q0, o) < CONTACT));
+    const extra = s.units.filter((o) => o.models > 0 && o.owner !== u.owner && o.id !== t.id && !o.fleeing && !o.garrison && (polysOverlap(c0, corners(o), CONTACT) || unitDist(q0, o) < CONTACT));
     for (const e of extra) { if (u.models <= 0 || e.models <= 0) break; const gg = doChargeG(s, u, e, ev, false, { reactOnly: true, ssVs: opts.ssVs, fleeFrom: opts.fleeFrom }); gg.next(); }
   }
   yield; // fin de las reacciones: los movimientos de carga se resuelven después de TODAS las reacciones
@@ -6309,7 +6331,7 @@ function* doChargeG(s, u, t, ev, forced = false, opts = {}) {
           if (!k && !bk && !da) continue;
           const q = { x: pos.x - nx0 * bk * 0.1 + tx0 * sg * k * 0.25, y: pos.y - ny0 * bk * 0.1 + ty0 * sg * k * 0.25, face: pos.face + da };
           if (checkPlacement(s, u, q, { ignore: [t.id], enemyGap: 0 })) continue;
-          if (unitDist({ ...u, ...q }, t) > CONTACT || footOverlap({ ...u, ...q }, t, 0.01)) continue; // v945 (oráculo 2): al girar para trabarse sin alinear, las peanas no pueden pisar a la unidad cargada (Core p.128: «simplemente deja un hueco»)
+          if (unitDist({ ...u, ...q }, t) > CONTACT || footOverlap({ ...u, ...q }, t, CONTACT)) continue; // v945 (oráculo 2): al girar para trabarse sin alinear, las peanas no pueden pisar a la unidad cargada (Core p.128: «simplemente deja un hueco»)
           const w2 = Math.abs(angDiff(q.face, u.face)) * dims(u).w / 2, need2 = Math.max(dist, Math.hypot(q.x - u.x, q.y - u.y)) + (w2 > 0.3 ? w2 : 0);
           if (need2 > total + 1e-6) continue;
           best = q; break;
@@ -6318,7 +6340,7 @@ function* doChargeG(s, u, t, ev, forced = false, opts = {}) {
       }
       if (!ok) {
       // Varios objetivos (Core p.130): si otro enemigo estorba, se desliza la unidad a lo largo del frente del objetivo hasta tocarlo sin solapar; ese enemigo queda trabado también
-      const blk = s.units.filter((o) => o.models > 0 && o.owner !== u.owner && o.id !== t.id && !o.fleeing && footOverlap({ ...u, ...pos }, o, 0.01));
+      const blk = s.units.filter((o) => o.models > 0 && o.owner !== u.owner && o.id !== t.id && !o.fleeing && footOverlap({ ...u, ...pos }, o, CONTACT));
       if (blk.length && r === 'Solapa con otra unidad') {
         const tx = -Math.sin(pos.face), ty = Math.cos(pos.face);
         outer: for (let k = 1; k <= 40; k++) for (const sg of [1, -1]) {
@@ -6340,7 +6362,7 @@ function* doChargeG(s, u, t, ev, forced = false, opts = {}) {
     const k0 = blocked(0);
     if (k0) {
       ok = false;
-      const q0 = qAt(k0), bu = s.units.find((o) => o.models > 0 && o.owner !== u.owner && !ign.includes(o.id) && footOverlap({ ...u, ...q0 }, o, 0.01));
+      const q0 = qAt(k0), bu = s.units.find((o) => o.models > 0 && o.owner !== u.owner && !ign.includes(o.id) && footOverlap({ ...u, ...q0 }, o, CONTACT));
       // Contacto accidental en una carga (Core p.131): si puede virar para esquivar y completar la carga, debe hacerlo
       if (bu) {
         const L = Math.hypot(pos.x - u.x, pos.y - u.y);
@@ -6357,8 +6379,9 @@ function* doChargeG(s, u, t, ev, forced = false, opts = {}) {
   if (!ok && accBlock && !opts.accident) { // el camino lo estorba otra unidad enemiga: detener la carga a 1" o continuar (lo elige el jugador)
     const { bu } = accBlock, N2 = Math.max(2, Math.ceil(Math.hypot(pos.x - u.x, pos.y - u.y) / 0.75));
     if (u.accHalt ?? (askH(s, u.owner, 'ah' + u.id, 'Carga bloqueada', `${bu.name} le cierra el paso a ${u.name} y no puede esquivarla (Core p.131).`, [['go', 'Seguir adelante'], ['halt', 'Detener la carga a 1"']], 'go') === 'halt')) {
-      let last = null;
-      for (let k = 1; k < N2; k++) { const f = k / N2, q = { x: u.x + (pos.x - u.x) * f, y: u.y + (pos.y - u.y) * f, face: lerpFace(u.face, pos.face, f) }; if (checkPlacement(s, u, q, { ignore: [t.id], enemyGap: 1 })) break; last = q; }
+      let last = null, fLast = 0, fBad = null; const qF = (f) => ({ x: u.x + (pos.x - u.x) * f, y: u.y + (pos.y - u.y) * f, face: lerpFace(u.face, pos.face, f) });
+      for (let k = 1; k < N2; k++) { const f = k / N2, q = qF(f); if (checkPlacement(s, u, q, { ignore: [t.id], enemyGap: 1 })) { fBad = f; break; } last = q; fLast = f; }
+      if (fBad !== null) { let lo = fLast, hi = fBad; for (let i = 0; i < 60; i++) { const md = (lo + hi) / 2; if (checkPlacement(s, u, qF(md), { ignore: [t.id], enemyGap: 1 })) hi = md; else lo = md; } if (lo > 0) last = qF(lo); } // v970: se detiene EXACTAMENTE a 1" del que le cierra el paso (antes en la última muestra de 0,75")
       if (last) { u.x = last.x; u.y = last.y; u.face = last.face; }
       logE(ev, `${u.name} detiene su carga a 1" de ${bu.name}, que le cierra el paso (contacto accidental; no es una carga fallida)`, { k: 'hold', id: u.id, owner: u.owner });
       return;
@@ -6376,7 +6399,7 @@ function* doChargeG(s, u, t, ev, forced = false, opts = {}) {
   if (!ok) pos = null;
   if (ok) {
     u.chargeOK = true; u.chargeDist = Math.max(dist, Math.min(need, total)); /* Core p.146 + p.124: +1 de Iniciativa por pulgada completa MOVIDA antes del contacto; con una rueda, todos los modelos cuentan como si hubieran movido lo que el modelo exterior (antes solo contaba la distancia en línea recta) */ u.chargeSide = sideAtDeclare; u.chargeTarget = t.id; u.chargedIds = [t.id, ...extraT.map((o) => o.id)]; if (has(u, 'danceDeath') && CUR) t.dod = turnKey(CUR); // Danza de la muerte: −1 al Rango máximo del objetivo hasta el final de la fase de Combate
-    u.chargeDisordered = (sideAtDeclare === 'front' && (bannersOf(t).some((b) => b.confuse) || (has(t, 'stakes') && !t.everMoved))) || !!fx(t, 'ramparts') || (s.wildOn && s.terrain.some((w) => w.wild === 2 && polysOverlap(corners(t), terrainPoly(w), 0.01))) || alignFail || (!has(u, 'flyer') && s.terrain.some((w) => w.kind === 'wall' && rectDist(t, w) <= dims(t).d / 2 + 0.35 && segHitsRect(from, t, w)) && (askH(s, t.owner, 'do' + t.id, 'Defender el obstáculo', `${u.name} carga a ${t.name}, que está tras un obstáculo lineal bajo. ¿La fila delantera defiende el obstáculo? (quien carga lo hace en desorden; Core p.271)`, YN, 'y') === 'y')) || (!has(u, 'flyer') && !!t.entrenched && sideAtDeclare === 'front') || (!has(u, 'flyer') && darkBld(t)); // obstáculo defendido (Core p.271); Ruinas oscuras: siempre tras un obstáculo lineal bajo defendido (Core p.271); una unidad Atrincherada defiende un obstáculo lineal bajo // Runa de Confusión / estacas: carga desordenada
+    u.chargeDisordered = (sideAtDeclare === 'front' && (bannersOf(t).some((b) => b.confuse) || (has(t, 'stakes') && !t.everMoved))) || !!fx(t, 'ramparts') || (s.wildOn && s.terrain.some((w) => w.wild === 2 && polysOverlap(corners(t), terrainPoly(w), CONTACT))) || alignFail || (!has(u, 'flyer') && s.terrain.some((w) => w.kind === 'wall' && rectDist(t, w) <= dims(t).d / 2 + 0.35 && segHitsRect(from, t, w)) && (askH(s, t.owner, 'do' + t.id, 'Defender el obstáculo', `${u.name} carga a ${t.name}, que está tras un obstáculo lineal bajo. ¿La fila delantera defiende el obstáculo? (quien carga lo hace en desorden; Core p.271)`, YN, 'y') === 'y')) || (!has(u, 'flyer') && !!t.entrenched && sideAtDeclare === 'front') || (!has(u, 'flyer') && darkBld(t)); // obstáculo defendido (Core p.271); Ruinas oscuras: siempre tras un obstáculo lineal bajo defendido (Core p.271); una unidad Atrincherada defiende un obstáculo lineal bajo // Runa de Confusión / estacas: carga desordenada
     u.chargeObsK = skObsPre || (!has(u, 'flyer') && s.terrain.some((w) => (w.kind === 'wall' || w.stakes) && rectDist(t, w) <= dims(t).d / 2 + (w.stakes ? 1 : 0.35) && segHitsRect(from, t, w))) || (sideAtDeclare === 'front' && has(t, 'stakes') && !t.everMoved) || (!has(u, 'flyer') && !!t.entrenched && sideAtDeclare === 'front') || (!has(u, 'flyer') && darkBld(t)) || (!has(u, 'flyer') && !!fx(t, 'ramparts')) ? turnKey(s) : null; // Murallas de tierra (FAQ Core p.16): cuenta como defender un obstáculo lineal bajo al ser cargada; Atrincherada = defiende un obstáculo lineal bajo
     if (sideAtDeclare === 'front' && has(t, 'stakes') && !t.everMoved && (D(u).cat === 'cav' || D(u).sr.includes('chariot'))) { let w = 0; for (let k = 0; k < Math.min(u.models, dims(u).files); k++) if (rzD6(s, 'doCharge:17') === 1) w++; if (w) { applyWounds(u, w); logE(ev, `${u.name} se ensarta en las estacas (${w} herida${w > 1 ? 's' : ''})`, { k: 'hold', id: u.id, owner: u.owner }); } }
     if (has(u, 'skirmish') && !u.garrison && u.models > 1) { // FAQ Core p.186 (FQ1-050): si algún escaramuzador no puede formar, la unidad pierde la coherencia (p.184) y se retiran bajas hasta recuperarla
@@ -6417,7 +6440,7 @@ function* doChargeG(s, u, t, ev, forced = false, opts = {}) {
       let aligned = false;
       if (!engagedWith(s, t).some((x) => x.id !== u.id)) {
         const nf = u.face + Math.PI, q = { x: t.x, y: t.y, face: nf };
-        if (!checkPlacement(s, t, q, { ignore: [u.id], enemyGap: 0 }) && !footOverlap({ ...t, ...q }, u, 0.01) && unitDist({ ...t, ...q }, u) <= CONTACT) { t.face = nf; aligned = true; }
+        if (!checkPlacement(s, t, q, { ignore: [u.id], enemyGap: 0 }) && !footOverlap({ ...t, ...q }, u, CONTACT) && unitDist({ ...t, ...q }, u) <= CONTACT) { t.face = nf; aligned = true; }
       }
       logE(ev, `${u.name} no puede alinearse con ${t.name} (algo lo impide): ${aligned ? `${t.name} se alinea contra ella` : 'queda un hueco y la unidad cargadora queda Desorganizada'}; carga desordenada (sin bonificador de Iniciativa por cargar)`, { k: 'hold', id: u.id, owner: u.owner });
       if (!aligned) u.disrupted = true; // Core p.159: si es imposible alinear las unidades y queda un hueco, la unidad cargadora queda Desorganizada
@@ -6433,16 +6456,9 @@ function* doChargeG(s, u, t, ev, forced = false, opts = {}) {
     if (skSnapU && !skSnapU.mp) delete u.mp; if (skSnapU && skSnapU.skCh == null) delete u.skCh;
     if (skSnapT && !t.fleeing && t.x === skTFormed.x && t.y === skTFormed.y) { const { wd, ...g0 } = skSnapT; Object.assign(t, g0, { mp: g0.mp ? structuredClone(g0.mp) : undefined }); if (!g0.mp) delete t.mp; if (g0.skCh == null) delete t.skCh; if (t.wounds === skTFormed.w) Object.assign(t, wd); }
     const ang = Math.atan2(t.y - u.y, t.x - u.x);
-    const maxStep = colFail ? 0 : Math.min(t.fleeing ? total : roll, Math.max(0, dist - 1.05)); // contra una unidad que huye, mueve todo su alcance de carga (Core p.130)
+    const maxStep = colFail ? 0 : Math.min(t.fleeing ? total : roll, Math.max(0, dist - 1)); // contra una unidad que huye, mueve todo su alcance de carga (Core p.130)
     let moved = 0;
-    if (skSnapU && skActive(u)) { if (!colFail) skFailedMove(s, u, t, t.fleeing ? total : roll); } else
-    while (moved + 0.5 <= maxStep) {
-      const p = { x: u.x + Math.cos(ang) * 0.5, y: u.y + Math.sin(ang) * 0.5, face: ang };
-      if (checkPlacement(s, u, p, { enemyGap: 1 })) break;
-      u.x = p.x; u.y = p.y; u.face = ang; moved += 0.5;
-    }
-    // v961 (oráculo 2, cargas.mjs): Core p.130 «la unidad mueve todo su alcance de carga» y p.119 (regla de 1": se separa lo MÍNIMO); el avance iba en pasos de 0,5" y perdía hasta 0,55" respecto al máximo legal
-    if (!skActive(u) || !skSnapU) { const full = colFail ? 0 : Math.min(t.fleeing ? total : roll, Math.max(0, dist - 1.0)); for (let rem = Math.min(full - moved, 0.6), k = 0; rem > 0.005 && k < 70; rem -= 0.01, k++) { const p = { x: u.x + Math.cos(ang) * rem, y: u.y + Math.sin(ang) * rem, face: ang }; if (!checkPlacement(s, u, p, { enemyGap: 1 })) { u.x = p.x; u.y = p.y; u.face = ang; moved += rem; break; } } }
+    if (skSnapU && skActive(u)) { if (!colFail) skFailedMove(s, u, t, t.fleeing ? total : roll); } else { moved = advanceTo(s, u, ang, maxStep, ang, 1); if (moved > 0) { u.x += Math.cos(ang) * moved; u.y += Math.sin(ang) * moved; u.face = ang; } }
     logE(ev, `${u.name} falla la carga contra ${t.name} (distancia ${dist.toFixed(1)}", alcance ${total}")`, { k: 'charge', id: u.id, target: t.id, owner: u.owner, ok: false, from, to: { x: u.x, y: u.y, face: u.face } });
   }
 }
@@ -9408,7 +9424,7 @@ function movePursuer(s, p, ang, dist) {
   return r;
 }
 function movePursuer0(s, p, ang, dist) {
-  let moved = 0;
+  let moved = 0; const sx0 = p.x, sy0 = p.y;
   while (dist - moved > 0.004) { // v965 (oráculo 2, persecucion.mjs): Core p.156 «the distance in inches that the pursuing unit moves»: pasos de 0,25" y un último paso con el resto exacto (antes se perdían hasta 0,25")
     const st = Math.min(0.25, dist - moved);
     const q = { x: p.x + Math.cos(ang) * st, y: p.y + Math.sin(ang) * st, face: p.lockFace ? p.face : normAng(ang) }; // v943: la peana se comprueba con el frente con el que terminará (se encara hacia la presa); antes se comprobaba con el frente antiguo y al girar podía solaparse con otra unidad
@@ -9419,6 +9435,9 @@ function movePursuer0(s, p, ang, dist) {
       return null;
     }
     if (checkPlacement(s, p, q, { enemyGap: 0 })) {
+      // v970: el punto de choque es EXACTO: bisección entre la última posición libre y la bloqueada (antes quedaba hasta 0,25" antes del obstáculo)
+      { const x0 = p.x, y0 = p.y, cx = Math.cos(ang), cy = Math.sin(ang); let lo = 0, hi = st; for (let i = 0; i < 60; i++) { const md = (lo + hi) / 2; if (checkPlacement(s, p, { x: x0 + cx * md, y: y0 + cy * md, face: q.face }, { enemyGap: 0 })) hi = md; else lo = md; }
+        q.x = x0 + cx * hi; q.y = y0 + cy * hi; p.x = x0 + cx * lo; p.y = y0 + cy * lo; moved += lo; }
       // choca con una unidad enemiga nueva: se coloca en contacto y cuenta como carga (Core p.158)
       const e = s.units.find((o) => o.models > 0 && o.owner !== p.owner && unitDist({ ...p, ...q }, o) <= CONTACT);
       // Evasión (Core p.206): un personaje solitario, que no huya ni esté trabado, puede esquivar al perseguidor con un chequeo de Iniciativa y moverse hasta su M alejándose
@@ -9449,6 +9468,7 @@ function movePursuer0(s, p, ang, dist) {
         s.log.push(...ev2.map((x) => x.msg)); return null;
       }
       if (e && !e.fleeing) { const pos = placeCharge(s, p, e); if (!checkPlacement(s, p, pos, { ignore: [e.id], enemyGap: 0 })) { Object.assign(p, pos); p.lockFace = true; return e; } }
+      if (!e) { p.x = sx0; p.y = sy0; moved = 0; } // FAQ Core (faq_core.txt:551) «What happens if a unit that wishes to make a pursuit or overrun move cannot move due to the presence of other units?»: si no puede moverse sin acabar «encima» de otra unidad, no se mueve (pero cuenta como haber perseguido)
       break;
     }
     p.x = q.x; p.y = q.y; moved += st;
@@ -9477,21 +9497,27 @@ export function fanPlace(s, u, ang) {
 let inPoly = (P, c) => { let pos = 0, neg = 0; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length], q = (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x); if (q > 1e-9) pos++; else if (q < -1e-9) neg++; } return !(pos && neg); };
 export function fanaticMove(s, F, ang, ev) {
   const a = rzD6(s, 'fanaticMove:1'), b = rzD6(s, 'fanaticMove:2'), dist = a + b, hit = new Set();
-  const inU = (t, p) => { const dm = dims(t), c = Math.cos(t.face), sn = Math.sin(t.face), dx = p.x - t.x, dy = p.y - t.y; return Math.abs(dx * c + dy * sn) <= dm.d / 2 + 0.5 && Math.abs(-dx * sn + dy * c) <= dm.w / 2 + 0.5; };
-  let x = F.x, y = F.y;
-  // FAQ 1.5.3 (7-jul-2026) «Death of a Fanatic»: si choca con otro Fanático, ambos mueren enredados en sus cadenas; si toca terreno difícil, peligroso o infranqueable, o un obstáculo lineal, se detiene en seco y muere. Se barre el recorrido completo en pasos de media pulgada.
-  let lim = dist * 2, termK = null;
-  for (let k = 1; k <= dist * 2 && !termK; k++) { const px = F.x + Math.cos(ang) * k / 2, py = F.y + Math.sin(ang) * k / 2; const o = (s.fanatics || []).find((f) => f !== F && !f.dead && Math.hypot(f.x - px, f.y - py) < 1); if (o) termK = { k, other: o }; else if (s.terrain.some((tt) => tt.kind !== 'hill' && tt.kind !== 'deco' && [0, 0.25].some((b) => inRect({ x: px - Math.cos(ang) * b, y: py - Math.sin(ang) * b }, tt)))) termK = { k, terrain: true }; }
-  if (termK) lim = termK.k;
+  // v970: recorrido EXACTO del Fanático (peana de 25 mm = círculo de radio RF). La distancia de un punto a un convexo es convexa a lo largo de la recta, así que el primer contacto se halla exactamente (búsqueda ternaria del mínimo + bisección), sin pasos de media pulgada
+  const RF = 12.5 / 25.4, EPS = CONTACT, cs = Math.cos(ang), sn = Math.sin(ang), at = (t) => ({ x: F.x + cs * t, y: F.y + sn * t });
+  const first = (fn, thr, t0, t1) => { if (fn(at(t0)) <= thr) return t0; let lo = t0, hi = t1; for (let i = 0; i < 80; i++) { const m1 = lo + (hi - lo) / 3, m2 = hi - (hi - lo) / 3; if (fn(at(m1)) < fn(at(m2))) hi = m2; else lo = m1; } const tm = (lo + hi) / 2; if (fn(at(tm)) > thr) return null; lo = t0; hi = tm; for (let i = 0; i < 80; i++) { const md = (lo + hi) / 2; if (fn(at(md)) <= thr) hi = md; else lo = md; } return hi; };
+  const touchU = (t) => (p) => ptUnitDist(p, t);
+  let x = F.x, y = F.y, lim = dist, termK = null;
+  { let tf = null, of = null; for (const f of (s.fanatics || [])) if (f !== F && !f.dead) { const t0 = first((p) => Math.hypot(p.x - f.x, p.y - f.y), 2 * RF + EPS, 0, dist); if (t0 !== null && (tf === null || t0 < tf)) { tf = t0; of = f; } }
+    let tt = null; for (const t of s.terrain) if (t.kind !== 'hill' && t.kind !== 'deco') { const t0 = first((p) => pointRectDist(p, t), RF + EPS, 0, dist); if (t0 !== null && (tt === null || t0 < tt)) tt = t0; }
+    if (tf !== null && (tt === null || tf <= tt)) termK = { k: tf, other: of }; else if (tt !== null) termK = { k: tt, terrain: true };
+    if (termK) lim = termK.k; }
   let stakeU = null; // FAQ RH: las estacas defensivas funcionan como terreno lineal: el Fanático se detiene en seco y se retira como baja
-  for (let k = 1; k <= lim && !stakeU; k++) { x = F.x + Math.cos(ang) * k / 2; y = F.y + Math.sin(ang) * k / 2; for (const t of s.units) if (t.models > 0 && inU(t, { x, y })) { if (has(t, 'stakes') && !t.everMoved && !t.fleeing) { stakeU = t; break; } if (!hit.has(t.id)) hit.add(t.id); } }
-  // RH p.26: «If a Fanatic's movement brings it into contact with a unit (friend or foe), it moves through that unit. Continue to move it in the same direction until it can be placed on the battlefield with its base not touching the bases of any other models»
-  for (let k = 0; k < 80 && !stakeU && !termK && x > 0.5 && y > 0.5 && x < TABLE_W - 0.5 && y < TABLE_H - 0.5 && s.units.some((t) => t.models > 0 && inU(t, { x, y })); k++) { x += Math.cos(ang) * 0.5; y += Math.sin(ang) * 0.5; for (const t of s.units) if (t.models > 0 && inU(t, { x, y })) { if (has(t, 'stakes') && !t.everMoved && !t.fleeing) { stakeU = t; break; } hit.add(t.id); } }
-  F.x = Math.max(0.5, Math.min(TABLE_W - 0.5, x)); F.y = Math.max(0.5, Math.min(TABLE_H - 0.5, y));
+  { const hs = []; for (const t of s.units) if (t.models > 0) { const t0 = first(touchU(t), RF + EPS, 0, lim); if (t0 !== null) hs.push([t0, t]); } hs.sort((p, q) => p[0] - q[0]); for (const [, t] of hs) { if (has(t, 'stakes') && !t.everMoved && !t.fleeing) { stakeU = t; break; } hit.add(t.id); } }
+  if (termK) { const p = at(lim); x = p.x; y = p.y; } else if (!stakeU) {
+    // RH p.26: «If a Fanatic's movement brings it into contact with a unit (friend or foe), it moves through that unit. Continue to move it in the same direction until it can be placed on the battlefield with its base not touching the bases of any other models»
+    let tc = dist; for (let k = 0; k < 80; k++) { const p = at(tc); if (p.x <= RF || p.y <= RF || p.x >= TABLE_W - RF || p.y >= TABLE_H - RF) break; const bl = s.units.filter((t) => t.models > 0 && ptUnitDist(p, t) <= RF + EPS); if (!bl.length) break; let adv = tc; for (const t of bl) { let lo = tc, hi = tc + 200; for (let i = 0; i < 80; i++) { const md = (lo + hi) / 2; if (ptUnitDist(at(md), t) > RF + EPS) hi = md; else lo = md; } adv = Math.max(adv, hi); } adv += EPS; let stk = null;
+      for (const t of s.units) if (t.models > 0) { const t0 = first(touchU(t), RF + EPS, tc, adv); if (t0 !== null) { if (has(t, 'stakes') && !t.everMoved && !t.fleeing) { stk = t; break; } hit.add(t.id); } } if (stk) { stakeU = stk; break; } tc = adv; }
+    const p = at(tc); x = p.x; y = p.y; }
+  F.x = Math.max(RF, Math.min(TABLE_W - RF, x)); F.y = Math.max(RF, Math.min(TABLE_H - RF, y));
   for (const id of hit) { const t = byId(s, id); if (!t || t.models <= 0) continue; const n = rzD6(s, 'fanaticMove:3'), b0 = t.models, rs = woundAndSave(s, t, n, 5, 3, {}); applyWounds(t, rs.through); announce(CUR, ev, `¡Un Fanático atraviesa a ${t.name}! ${n} impactos → ${b0 - t.models} bajas`, { k: 'hit', id: t.id, target: t.id, owner: F.owner, wounds: rs.through, at: { x: t.x, y: t.y } }); if (t.models <= 0) { destroy(s, t, ev); friendsPanicDestroyed(s, t, ev); } }
   if (termK) { F.dead = true; if (termK.other) { termK.other.dead = true; announce(CUR, ev, 'Dos Fanáticos chocan: se enredan en sus cadenas y ambos mueren', { k: 'hold', owner: F.owner }); } else announce(CUR, ev, 'El Fanático toca terreno difícil, peligroso o un obstáculo, se detiene en seco y muere', { k: 'hold', owner: F.owner }); return; }
   if (stakeU) { F.dead = true; announce(CUR, ev, `El Fanático choca con las estacas defensivas de ${stakeU.name} y muere`, { k: 'hold', owner: F.owner }); return; }
-  if (a === b || F.x <= 0.5 || F.y <= 0.5 || F.x >= TABLE_W - 0.5 || F.y >= TABLE_H - 0.5 || s.terrain.some((t) => t.kind !== 'hill' && t.kind !== 'deco' && inRect(F, t))) { F.dead = true; announce(CUR, ev, `El Fanático se estrella (${a}+${b})`, { k: 'hold', owner: F.owner }); }
+  if (a === b || F.x <= RF || F.y <= RF || F.x >= TABLE_W - RF || F.y >= TABLE_H - RF || s.terrain.some((t) => t.kind !== 'hill' && t.kind !== 'deco' && inRect(F, t))) { F.dead = true; announce(CUR, ev, `El Fanático se estrella (${a}+${b})`, { k: 'hold', owner: F.owner }); }
   else if (s.units.some((g) => g.owner !== F.owner && g.models > 0 && !g.fleeing && !isEngaged(s, g) && [g, ...joinedLive(g)].some((m) => m.models > 0 && D(m).sr.includes('hostileTerrain') && !m.fleeing && ptCmdDist(F, g, m) <= commandRange(m)))) { // FAQ RH: termina su movimiento a alcance de mando de Terreno hostil → test de Terreno Peligroso (1 en D6 = muere)
     const r = rzD6(s, 'fanaticMove:4'); announce(CUR, ev, `El Fanático termina en Terreno hostil: test de Terreno Peligroso (${r})`, { k: 'hold', owner: F.owner }); if (r === 1) { F.dead = true; announce(CUR, ev, 'El Fanático cae en una trampa y muere', { k: 'hold', owner: F.owner }); }
   }
@@ -10094,8 +10120,7 @@ function randomMoves(s, ev, only = null) {
     } else {
       const from = { x: u.x, y: u.y, face: u.face }, ta = Math.atan2(t.y - u.y, t.x - u.x), dA = normAng(ta - from.face); u.face = ta;
       for (let f = 11; checkPlacement(s, u, { x: u.x, y: u.y, face: u.face }, { enemyGap: 1 }) && f >= 0; f--) u.face = from.face + dA * f / 12; // v959: el giro sobre el sitio no puede dejar a la unidad solapada con una amiga ni con el borde; gira todo lo que pueda (Core p.123: el giro y el movimiento son legales)
-      let moved = 0;
-      while (moved + 0.5 <= dist0) { const q = { x: u.x + Math.cos(u.face) * 0.5, y: u.y + Math.sin(u.face) * 0.5, face: u.face }; if (checkPlacement(s, u, q, { enemyGap: 1 })) break; u.x = q.x; u.y = q.y; moved += 0.5; }
+      const moved = advanceTo(s, u, u.face, dist0, u.face, 1); if (moved > 0) { u.x += Math.cos(u.face) * moved; u.y += Math.sin(u.face) * moved; }
       logE(ev, `${u.name} avanza dando tumbos ${moved.toFixed(1)}" (movimiento aleatorio ${dist0}")`, { k: 'move', id: u.id, owner: p, from, to: { x: u.x, y: u.y, face: u.face } });
     }
     u.moved = true; u.marched = true; u.noCharge = true;
@@ -10672,7 +10697,7 @@ function diffFrac(s, u) {
   return inside / pts.length;
 }
 // ¿La unidad acaba a horcajadas de un obstáculo lineal bajo (muro, seto)?
-let straddlesLow = (s, u) => s.terrain.some((w) => w.kind === 'wall' && !w.high && (w.h || 0) < 2 && polysOverlap(corners(u), terrainPoly(w), 0.01));
+let straddlesLow = (s, u) => s.terrain.some((w) => w.kind === 'wall' && !w.high && (w.h || 0) < 2 && polysOverlap(corners(u), terrainPoly(w), CONTACT));
 // Alterada por terreno: mientras ≥25% esté en terreno difícil (no voladores ni orden abierto/escaramuza)
 let terrainDisrupted = (s, u) => u.models > 0 && !has(u, 'ethereal') && !has(u, 'skirmish') && has(u, 'closeOrder') && (diffFrac(s, u) >= 0.25 || (straddlesLow(s, u) && !has(u, 'grindWheels'))); // Ruedas trituradoras: los obstáculos lineales bajos cuentan como terreno abierto
 // Terreno: Alterado si ≥25% de los modelos acaban en terreno difícil; test de terreno peligroso por modelo y elemento (1 = pierde una Herida)
@@ -10705,7 +10730,7 @@ function terrainEffects(s, u, feats, ev, mv = null) {
     if (dv.length && u.models > 0) dangerTest(s, u, dv, ev);
     if (!flyEnd || u.models <= 0) return;
     const fp = corners(u);
-    feats = feats.filter((id) => { const t = s.terrain.find((x) => x.id === id); return !!t && !dv.includes(id) && polysOverlap(fp, terrainPoly(t), 0.01); });
+    feats = feats.filter((id) => { const t = s.terrain.find((x) => x.id === id); return !!t && !dv.includes(id) && polysOverlap(fp, terrainPoly(t), CONTACT); });
     mv = { from: { x: u.x, y: u.y, face: u.face } };
   }
   const dm = dims(u);
@@ -11674,7 +11699,7 @@ function apply0(s, a) {
     if (rectGap(nf, zr) < 0.5) return fail('No puede estar en la zona de despliegue rival');
     if (m[1] === 'amb' && rectGap(nf, { x: TABLE_W / 2, y: TABLE_H / 2, w: 0, h: 0 }) < (TABLE_W < 72 ? 6 : 12)) return fail('Debe quedar a 12" o más del centro de la mesa');
     if (s.terrain.some((o2) => o2 !== f && rectGap(nf, o2) < (m[1] === 'amb' ? 3 : 2)) ) return fail('Demasiado cerca de otro elemento de terreno');
-    if (s.units.some((u2) => u2.models > 0 && polysOverlap(corners(u2), terrainPoly(nf), 0.01))) return fail('Hay una unidad encima');
+    if (s.units.some((u2) => u2.models > 0 && polysOverlap(corners(u2), terrainPoly(nf), CONTACT))) return fail('Hay una unidad encima');
     Object.assign(f, { x, y, w, h });
     return { ok: true, events: ev };
   }
@@ -11873,7 +11898,7 @@ function apply0(s, a) {
       // Capa de las Dunas (Ravening Hordes p.151): cada unidad enemiga sobrevolada sufre D6 impactos de F2, FP −1
       if (!a.reserve && s.phase === 'move' && itemsOf(u).some((i) => i.dunes) && has(u, 'flyer')) {
         const over = new Set();
-        for (let i = 1; i < 12; i++) { const t = i / 12, q = { ...u, x: from.x + (dest.x - from.x) * t, y: from.y + (dest.y - from.y) * t, face: dest.face }; for (const o of s.units) if (o.owner !== u.owner && o.models > 0 && !over.has(o.id) && footOverlap(q, o, 0.01)) over.add(o.id); }
+        for (let i = 1; i < 12; i++) { const t = i / 12, q = { ...u, x: from.x + (dest.x - from.x) * t, y: from.y + (dest.y - from.y) * t, face: dest.face }; for (const o of s.units) if (o.owner !== u.owner && o.models > 0 && !over.has(o.id) && footOverlap(q, o, CONTACT)) over.add(o.id); }
         for (const id of over) { const foe = byId(s, id); if (!foe || foe.models <= 0) continue; const n = rzD6(s, 'apply0:25'), b0 = foe.models, rs = woundAndSave(s, foe, n, 2, 1, {}); applyWounds(foe, rs.through);
           announce(s, ev, `${u.name} pasa como una tormenta de arena sobre ${foe.name}: ${n} impactos de F2 → ${b0 - foe.models} bajas`, { k: 'hit', id: u.id, target: foe.id, owner: u.owner, wounds: rs.through, at: { x: foe.x, y: foe.y } });
           if (foe.models <= 0) { destroy(s, foe, ev); friendsPanicDestroyed(s, foe, ev); } }
@@ -12736,7 +12761,7 @@ Object.assign(SITETBL, {
 });
 // SITES>>
 
-export { sideOfS, arc90, wide360, gmap, mapAxis, mapRect, scaleScn, RLOG, d6, d3, roll2d6, r6, roll3Best, rollExpr, tagOpts, askH, YN, WCTX, MODL, modT, modRows, tbBreak, sgn, modWhy, WSA, wsTxt, ACKHL, ackNeed, ackT, ackA, ackOwners, hash8, N10, tbHit, tbShoot, tbWound, tbKV, tbLd, tbList, TB_MISCAST, TB_MISFIRE, TB_ART, TB_SCAT, ackD, own, FACES, tbFaces, tbD6N, tbD6U, tbMods, SITE, RCTX, D6C, siteTable, PAIR_SKIP, rollSite, RDICE, rzD6, LASTDR, ackDiceRes, rzD3, rzD2, rzD3b, rzExpr, RFN, ROLLCHK, RSKIP, siteOf, roll2d6q, rollLd, swiftD6, swiftFlee, useNeg, focusFoe, usePos, GZ, gazeRoll, impLd, gazeD, peekDie, rewardRows, chaosRewards, DV, MXV, mixView, GRB, galrD, CRS, curseD, CULTD, cultD, ctHas, ctDarkMajor, BSV, bsDefView, VETV, vetD, vetRRuse, vetCredit, monTT, cavTT, infTT, frontN, cmdN, PLC, mpSig, planKey, buildPlan, rankSlots, rearCandsP, rearDflt, pickRear, pickSlot, askNeat, JOIN_PASS, bannersOf, nulnGuns, LG, stDark, regPsy, has_, phantasmNear, has1, LUMB, has0, CUR, crZeal, luckOK, luckTry, gainBless, earnSpurs, reliqNear, ripLive, WF_FX, fx, facName, ALIGN_RE, alignOf, ALIGN_FOE, announce, locusFor, daemonicInstability, crewWOf, machCrewMode, R_, bmGeom, s_pfKey, ssOf, turnKey, ptIdx, fupPrev, SFEAT, SFEAT_CORE, cx, CLASSIC, rectGap, scnPost, TERR_MAX, ocDist, scnFeatSame, objsAt, objOK, bmCtl, dustTouch, dustHit, segPtD, WILD, rrFaces, wildDiscover, wildHeal, edgeSpots, spawnEdge, RO, glassHas, glassMod, pName, peekRollOff, rollOffWhy, rollOffAck, rollOff, clashDuel, clashStep, hieroGone, hieroInit, hieroSync, hieroPhaseEnd, necroHeal, startBattle, AI_DECIDER, APK, aiSide, CUR_EV, IN_SPELL, aiPick, smOf, firstRollAck, blessArmy, reapOpts, preyOpts, warOpts, mistsOpts, pnTasks, pnOpts, pnStep, ambChars, ambIssue, khazidAmbush, preStep, chaosCart, chaosMercs, wildTroll, OCC_TBL, reclaimEnter, reclaimFight, SC_BM, smallVP, pointPolyDist, ptInPoly, segD, axeClear, axeSetup, dwMerc, FEAT_FAM, ownPts, flankIssue, herdGap, hasWiz, chalonsIssue, STIR_Z, stirInit, stirLeft, stirElig, stirCan, stirCanChar, stirAdvance, stirPick, stirChar, stirAuto, stirEntryPos, placeIn, autoFlank, ALT_RULE, ZONE_CHOICE, FIRST_WIN, swapZones, altKind, timelyInit, altInit, altSplit, altEnd, altStart, altLeft, d_altLeft, altNext, altPlace, altDoZone, altDoFlankOk, altDoFirst, altDoPick, altDoDone, altDoAuto, spotIn, placeDetOne, detToReserve, detArrive, logRaw, EFF_RES, effectNote, logE, logE0, inForest, u0, bldOcc, bldCap, bldFoot, enterBuilding, leaveBuilding, bagRect, bagTouch, hitsRuin, haulerTow, pathInForest, chargeFootInTerrain, chargeTerr, mcAll, inDifficult, applyWindMod, vxNear, SKWT, wtParent, untrustX, psyLd, rectDist, DRAGON_BOW, VAUL, ARQUEBUS, RGI, NOXBR, BREATHW, FLIGHT, bwItem, BWP, bpGun, unityHarm, BLASTC, minerCartNear, rangedOf0, RG_OVR, CRWC, crewMix, rangedOf1, itemUsed, LASTLD, bestSave, ensorcOn, bnWard, hostBn, SV_MELEE, bugmanM, mortisNear, dragM, murdOk, slowM, mvOf, mvC, bileOn, scribeOn, acqV, mrOf, mrItems0, LADY_SP, staffResolve, mgOf, mgLbl, mgFl, ctrOut, mgCmdIdx, mgLayout, mgDefOrder, mgSync, mgAsk, mgStr, mgParse, mgCands, mgArrange, mgFightIdx, fmCan, fmBest, fmArrange, mgArrive, mgRemap, contactIdx, mgHole, MG_REAR, mgLose, casEnd, zeroSweep, chXof, chW0, chApply, HIT_TBL, TSLAIN, tMM, cFail, thCF, thLd, clamp10, meleeHitNeed, woundNeed, shootBase, HR1, HR6N, HRR, hitRoll, herdIssue, leerIssue, mineIssue, autoMines, WOUND1, sameTTc, ackWound, towerAdj, woundAndSave0, lerpFace, gkFeat, gkAwaken, placeHerdstones, featCtl, monumentOf, herdBM, herdNear, herdCast, herdCast0, PLACE_BLK, placeWhy, nearEnemy8, CHAR_CHARIOT, chMarkGate, runnersMaj, skinkScr, nudgeSkinks, lumberRoll, skirmBottleneck, skirmUnformed, skSpan, skRectAt, footPolys, skInPoly, skObstacles, skBlocked, skPreview, skSafeRemove, skPvPts, skDrop, skOrder, skEdgeRow, skAdd, skLocal, roadMarchOK, _lnKey, _lnVar, _avKey, targetInArc, LOS_FIRST, MR, unitSig, unitModelRects, losRad, segPtDist, losFront, LOS_K, inFoot, losAround, is360, losBlockers, LOS_STAT, losEval, losTerrainSeg, losClear, losClearPt, losModels, mantleSafe, standBackSafe, isLone, loneProtected, wtProtected, lootBag, shootCheck1, cannonRisk, ogreMisfire, misfire, ART, artDie, hellRR, artDieM, artMaster, baseTouchN, charRect, unitRects, rectToUnit, cmdIn, ptCmdDist, slotRect, sideOfC, champFileOf, withP, nearOnPoly, CGC, rearSlotLegacy, bodies, champIdx, growRear, baseRectAt, segPolyHit, champContacts, contactModels, shooterMask, frontShooters, frontShootIdx, bldTplHits, flameAimPt, flameExp, FLAME_K, flameAsk, flameHits, hitChampion, blastCount, tplCenter, tplExtras, circleFrac, vanguardMoves, mixShoot, harpoonSel, crewWpnSel, crewGrpSel, pigeonBomb, ATTU, resolveShot_, resolveShot1, glitterUse, crystalUse, resolveShot0, flyOverCount, FLY_K, flyAttacks, flyHit, hiddenDie, hideCands, destroy, orcOnly, waaaghOn, isGobbo, immuneToPanic, undisc, isBSB, sameForce, uneasyAlly, susX, notFriendX, bsbNear, kingNear, gleamRR, lion, rollPsy, inGateZ, doWaaagh, bldCtl, isGB, PANIC_WILL, passPanicW, passPanic, musOk, passPanic0, nearestFoe, panicFlee, panicFromLosses, UNION_BOTH, unionHit, unionWound, friendsPanicDestroyed, runAway, ptInZone, winterEscape, fleeSafeCheck, pushAway, skirmSeesHalf, chargePossible, skObstructs, inFrontArc, chargeArcOff, jointCharges, placeCharge, fearLd, despairOf, despair, causesFear, gloamF, darkBld, darkAura, darkImm, terrorTo, isElf, fervour, flamFear, causesFearU, fitGrown, nudgeFriends, bluntLance, supportCharges, formUpSk, formUpSkLoss, skApplyLoss, SK_SEP, reSpreadSk, natAb, chargeImpacts, doCharge, wpnPros, boundIts, spellKeys0, yyW, windSp, famItem, famPos, cookRng, cookCands, cookSpell, spellTargets0, isMonsterTT, isMonster, covenMates, covenMiscast, nearWay, miscast, miscast1, pickFoe, nearForest, DFROM, DTGT, wizArmOK, wizArmoured, puppetNear, puppetUse, tryDispel, vortexClear, applySpell, retireLoseSelfSpells, removeRip, dispelRipOne, WITHIN_EPS, summonUnit, applySpell0, phantasmPanic, giveDir, pushAwayStep, drainPen, ashPen, warpPen, cloudPen, nullPen, doCast, wyrdTake, doCast0, doppelLast, autoAssail, engageGroups, dualItem, dualHeur, dualTwo, wpnFilter, magicBlocksExtra, isBeh, hatesChars, rfLine, attackProfile0, disWin, restrains, royalG, tgCmd, duelKey, duelEligible, duelPower, duelRefOk, duelTarget, assailDuel, duelOn, duelKeep, mustAcc, mustDuel, setupDuels, endlessBonus, engaged4, handWin, handAlloc, handStrike, side0, handSwing, champGear, slotsOf, stompDuel, stompTw, champFC, champDiff, champView, mountOwn, mountStepOf, charGroups, wsPenOf, dswBack, scyChoice, joinedStrike, throughRanks, mountOnlyPass, ldBreak, ackLd, ACKSRC, a_b_why, ackBreak, ackCast, dispList, castModsList, ackDispel, ackMelee, ackShoot, duelSwing, COMBAT_EV, mathIre, attackAlloc, ONEH_RULES, step11Weapons, authTest, sideScore, usAfter, abominableAttack, motherlyAttack, bonegrinderAttack, giantAttack, zzzzap, resolveCombats, shrinkClose, movePursuer, movePursuer0, ptUnitDist, inPoly, flowAng, beginStrategy, impetuousTests, beginMove, rallyTest, cmdLd, isGenChar, roarUse, toadPlace, falconFor, falconUse, rallyingCry, rallyFleeing, randomMoves, featController, proxCtlU, proxController, towerCtlU, towerController, centerCtlU, bldCan, bldTrapped, claimTrophy, trophy, stdsCaptured, deadOrFled, secretDone, kralDead, modelsWithin, forceSec, isTheGeneral, genVP, bsbVP, quarterLeft, RES_COLS, RES_TBL, checkEnd, bagCtlU, bagCtl, finish, straddlesLow, vortexMoveHits, vortexMoveHits0, terrainEffects, bastionTest, dangerTest, doJoin, expelExtraChars, doLeave, clashOpts, nomSetup, applyTop, applyTop0, apply1, apply0, fanSlain, PHASE_WHY };
+export { sideOfS, arc90, wide360, gmap, mapAxis, mapRect, scaleScn, RLOG, d6, d3, roll2d6, r6, roll3Best, rollExpr, tagOpts, askH, YN, WCTX, MODL, modT, modRows, tbBreak, sgn, modWhy, WSA, wsTxt, ACKHL, ackNeed, ackT, ackA, ackOwners, hash8, N10, tbHit, tbShoot, tbWound, tbKV, tbLd, tbList, TB_MISCAST, TB_MISFIRE, TB_ART, TB_SCAT, ackD, own, FACES, tbFaces, tbD6N, tbD6U, tbMods, SITE, RCTX, D6C, siteTable, PAIR_SKIP, rollSite, RDICE, rzD6, LASTDR, ackDiceRes, rzD3, rzD2, rzD3b, rzExpr, RFN, ROLLCHK, RSKIP, siteOf, roll2d6q, rollLd, swiftD6, swiftFlee, useNeg, focusFoe, usePos, GZ, gazeRoll, impLd, gazeD, peekDie, rewardRows, chaosRewards, DV, MXV, mixView, GRB, galrD, CRS, curseD, CULTD, cultD, ctHas, ctDarkMajor, BSV, bsDefView, VETV, vetD, vetRRuse, vetCredit, monTT, cavTT, infTT, frontN, cmdN, PLC, mpSig, planKey, buildPlan, rankSlots, rearCandsP, rearDflt, pickRear, pickSlot, askNeat, JOIN_PASS, bannersOf, nulnGuns, LG, stDark, regPsy, has_, phantasmNear, has1, LUMB, has0, CUR, crZeal, luckOK, luckTry, gainBless, earnSpurs, reliqNear, ripLive, WF_FX, fx, facName, ALIGN_RE, alignOf, ALIGN_FOE, announce, locusFor, daemonicInstability, crewWOf, machCrewMode, R_, bmGeom, s_pfKey, ssOf, turnKey, ptIdx, fupPrev, SFEAT, SFEAT_CORE, cx, CLASSIC, rectGap, scnPost, TERR_MAX, ocDist, scnFeatSame, objsAt, objOK, bmCtl, dustTouch, dustHit, segPtD, WILD, rrFaces, wildDiscover, wildHeal, edgeSpots, spawnEdge, RO, glassHas, glassMod, pName, peekRollOff, rollOffWhy, rollOffAck, rollOff, clashDuel, clashStep, hieroGone, hieroInit, hieroSync, hieroPhaseEnd, necroHeal, startBattle, AI_DECIDER, APK, aiSide, CUR_EV, IN_SPELL, aiPick, smOf, firstRollAck, blessArmy, reapOpts, preyOpts, warOpts, mistsOpts, pnTasks, pnOpts, pnStep, ambChars, ambIssue, khazidAmbush, preStep, chaosCart, chaosMercs, wildTroll, OCC_TBL, reclaimEnter, reclaimFight, SC_BM, smallVP, pointPolyDist, ptInPoly, segD, axeClear, axeSetup, dwMerc, FEAT_FAM, ownPts, flankIssue, herdGap, hasWiz, chalonsIssue, STIR_Z, stirInit, stirLeft, stirElig, stirCan, stirCanChar, stirAdvance, stirPick, stirChar, stirAuto, stirEntryPos, placeIn, autoFlank, ALT_RULE, ZONE_CHOICE, FIRST_WIN, swapZones, altKind, timelyInit, altInit, altSplit, altEnd, altStart, altLeft, d_altLeft, altNext, altPlace, altDoZone, altDoFlankOk, altDoFirst, altDoPick, altDoDone, altDoAuto, spotIn, placeDetOne, detToReserve, detArrive, logRaw, EFF_RES, effectNote, logE, logE0, inForest, u0, bldOcc, bldCap, bldFoot, enterBuilding, leaveBuilding, bagRect, bagTouch, hitsRuin, haulerTow, pathInForest, chargeFootInTerrain, chargeTerr, mcAll, inDifficult, applyWindMod, vxNear, SKWT, wtParent, untrustX, psyLd, rectDist, DRAGON_BOW, VAUL, ARQUEBUS, RGI, NOXBR, BREATHW, FLIGHT, bwItem, BWP, bpGun, unityHarm, BLASTC, minerCartNear, rangedOf0, RG_OVR, CRWC, crewMix, rangedOf1, itemUsed, LASTLD, bestSave, ensorcOn, bnWard, hostBn, SV_MELEE, bugmanM, mortisNear, dragM, murdOk, slowM, mvOf, mvC, bileOn, scribeOn, acqV, mrOf, mrItems0, LADY_SP, staffResolve, mgOf, mgLbl, mgFl, ctrOut, mgCmdIdx, mgLayout, mgDefOrder, mgSync, mgAsk, mgStr, mgParse, mgCands, mgArrange, mgFightIdx, fmCan, fmBest, fmArrange, mgArrive, mgRemap, contactIdx, mgHole, MG_REAR, mgLose, casEnd, zeroSweep, chXof, chW0, chApply, HIT_TBL, TSLAIN, tMM, cFail, thCF, thLd, clamp10, meleeHitNeed, woundNeed, shootBase, HR1, HR6N, HRR, hitRoll, herdIssue, leerIssue, mineIssue, autoMines, WOUND1, sameTTc, ackWound, towerAdj, woundAndSave0, lerpFace, gkFeat, gkAwaken, placeHerdstones, featCtl, monumentOf, herdBM, herdNear, herdCast, herdCast0, PLACE_BLK, placeWhy, nearEnemy8, CHAR_CHARIOT, chMarkGate, runnersMaj, skinkScr, nudgeSkinks, lumberRoll, skirmBottleneck, skirmUnformed, skSpan, skRectAt, footPolys, skInPoly, skObstacles, skBlocked, skPreview, skSafeRemove, skPvPts, skDrop, skOrder, skEdgeRow, skAdd, skLocal, roadMarchOK, _lnKey, _lnVar, _avKey, targetInArc, LOS_FIRST, MR, unitSig, unitModelRects, losRad, segPtDist, losFront, LOS_K, inFoot, losAround, is360, losBlockers, LOS_STAT, losEval, losTerrainSeg, losClear, losClearPt, losModels, mantleSafe, standBackSafe, isLone, loneProtected, wtProtected, lootBag, shootCheck1, cannonRisk, ogreMisfire, misfire, ART, artDie, hellRR, artDieM, artMaster, baseTouchN, charRect, unitRects, rectToUnit, cmdIn, ptCmdDist, slotRect, sideOfC, champFileOf, withP, nearOnPoly, CGC, rearSlotLegacy, bodies, champIdx, growRear, baseRectAt, segPolyHit, champContacts, contactModels, shooterMask, frontShooters, frontShootIdx, bldTplHits, flameAimPt, flameExp, FLAME_K, flameAsk, flameHits, hitChampion, blastCount, tplCenter, tplExtras, circleFrac, vanguardMoves, mixShoot, harpoonSel, crewWpnSel, crewGrpSel, pigeonBomb, ATTU, resolveShot_, resolveShot1, glitterUse, crystalUse, resolveShot0, flyOverCount, FLY_K, flyAttacks, flyHit, hiddenDie, hideCands, destroy, orcOnly, waaaghOn, isGobbo, immuneToPanic, undisc, isBSB, sameForce, uneasyAlly, susX, notFriendX, bsbNear, kingNear, gleamRR, lion, rollPsy, inGateZ, doWaaagh, bldCtl, isGB, PANIC_WILL, passPanicW, passPanic, musOk, passPanic0, nearestFoe, panicFlee, panicFromLosses, UNION_BOTH, unionHit, unionWound, friendsPanicDestroyed, runAway, ptInZone, winterEscape, fleeSafeCheck, advanceTo, pushAway, skirmSeesHalf, chargePossible, skObstructs, inFrontArc, chargeArcOff, jointCharges, placeCharge, fearLd, despairOf, despair, causesFear, gloamF, darkBld, darkAura, darkImm, terrorTo, isElf, fervour, flamFear, causesFearU, fitGrown, nudgeFriends, bluntLance, supportCharges, formUpSk, formUpSkLoss, skApplyLoss, SK_SEP, reSpreadSk, natAb, chargeImpacts, doCharge, wpnPros, boundIts, spellKeys0, yyW, windSp, famItem, famPos, cookRng, cookCands, cookSpell, spellTargets0, isMonsterTT, isMonster, covenMates, covenMiscast, nearWay, miscast, miscast1, pickFoe, nearForest, DFROM, DTGT, wizArmOK, wizArmoured, puppetNear, puppetUse, tryDispel, vortexClear, applySpell, retireLoseSelfSpells, removeRip, dispelRipOne, WITHIN_EPS, summonUnit, applySpell0, phantasmPanic, giveDir, pushAwayStep, drainPen, ashPen, warpPen, cloudPen, nullPen, doCast, wyrdTake, doCast0, doppelLast, autoAssail, engageGroups, dualItem, dualHeur, dualTwo, wpnFilter, magicBlocksExtra, isBeh, hatesChars, rfLine, attackProfile0, disWin, restrains, royalG, tgCmd, duelKey, duelEligible, duelPower, duelRefOk, duelTarget, assailDuel, duelOn, duelKeep, mustAcc, mustDuel, setupDuels, endlessBonus, engaged4, handWin, handAlloc, handStrike, side0, handSwing, champGear, slotsOf, stompDuel, stompTw, champFC, champDiff, champView, mountOwn, mountStepOf, charGroups, wsPenOf, dswBack, scyChoice, joinedStrike, throughRanks, mountOnlyPass, ldBreak, ackLd, ACKSRC, a_b_why, ackBreak, ackCast, dispList, castModsList, ackDispel, ackMelee, ackShoot, duelSwing, COMBAT_EV, mathIre, attackAlloc, ONEH_RULES, step11Weapons, authTest, sideScore, usAfter, abominableAttack, motherlyAttack, bonegrinderAttack, giantAttack, zzzzap, resolveCombats, shrinkClose, movePursuer, movePursuer0, ptUnitDist, inPoly, flowAng, beginStrategy, impetuousTests, beginMove, rallyTest, cmdLd, isGenChar, roarUse, toadPlace, falconFor, falconUse, rallyingCry, rallyFleeing, randomMoves, featController, proxCtlU, proxController, towerCtlU, towerController, centerCtlU, bldCan, bldTrapped, claimTrophy, trophy, stdsCaptured, deadOrFled, secretDone, kralDead, modelsWithin, forceSec, isTheGeneral, genVP, bsbVP, quarterLeft, RES_COLS, RES_TBL, checkEnd, bagCtlU, bagCtl, finish, straddlesLow, vortexMoveHits, vortexMoveHits0, terrainEffects, bastionTest, dangerTest, doJoin, expelExtraChars, doLeave, clashOpts, nomSetup, applyTop, applyTop0, apply1, apply0, fanSlain, PHASE_WHY };
 export let __setCUR = (s) => { CUR = s; CUR_EV = null; };
 
 export const __ev = (s) => eval(s);

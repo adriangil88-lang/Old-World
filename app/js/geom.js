@@ -235,6 +235,15 @@ export function modelLocal(u) {
 }
 
 // Segmento intersecta rectángulo de terreno (LOS)
+export function segClipRect(a, b, t) { // intervalo [t0,t1] ⊂ [0,1] del segmento ab que queda dentro del rectángulo (null si no entra): exacto
+  if (t.rot) { a = rotP(t, a); b = rotP(t, b); }
+  const hw = t.w / 2, hh = t.h / 2, dx = b.x - a.x, dy = b.y - a.y; let t0 = 0, t1 = 1;
+  for (const [p, q, h, c] of [[a.x, dx, hw, t.x], [a.y, dy, hh, t.y]]) {
+    const pp = p - c; if (Math.abs(q) < 1e-12) { if (Math.abs(pp) > h) return null; continue; }
+    let ta = (-h - pp) / q, tb = (h - pp) / q; if (ta > tb) [ta, tb] = [tb, ta]; t0 = Math.max(t0, ta); t1 = Math.min(t1, tb); if (t0 > t1) return null;
+  }
+  return [t0, t1];
+}
 export function segHitsRect(a, b, t) { // v968: intersección exacta segmento–rectángulo (Liang–Barsky en el marco del terreno), antes 24 muestras
   if (t.rot) { a = rotP(t, a); b = rotP(t, b); }
   const hw = t.w / 2, hh = t.h / 2, dx = b.x - a.x, dy = b.y - a.y; let t0 = 0, t1 = 1;
