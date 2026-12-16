@@ -143,3 +143,4 @@ Mapas medidos sobre las imágenes del PDF con rejilla de 6" (la medición está 
 - `impacto.mjs` (8): Impactos de carga ≥3", automáticos. `especial.mjs` (115): Heridas múltiples (sin desbordar; modelo a modelo) y Golpe mortal (tipo de tropa, armadura/regeneración, Ward). `ataques.mjs` (11): Furious Charge (3"), Frenzy y Hatred (solo primera ronda). Todos con mutaciones detectadas.
 - `obstinado.mjs` (5): Stubborn solo la primera Prueba de Rotura, también con más del doble de FU. Mutaciones S/N detectadas.
 - `regeneracion.mjs` (16): Flammable/Warp-spawned vs Regeneración. `veneno.mjs` (4): Poisoned Attacks según la FAQ p.175 (+2 a herir con 6 natural, no herida automática). Mutaciones detectadas.
+- `zancada.mjs` (120): Swiftstride según FAQ p.176 (declarar hasta M+9, +D6 opcional a la tirada de carga con popup, el personaje sin la regla anula el bonus). Mutaciones C/J/O detectadas.
