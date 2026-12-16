@@ -3,6 +3,7 @@
 // girar 90° gasta ¼ de M y se sigue avanzando; «Enemy Sighted»: enemigo (no huido) a ≤ 8" al empezar a marchar → prueba de Ld).
 // MUT=F|M|B|T|E|H|K|V: cambia la expectativa del oráculo (avance / marcha ×2 / atrás-lado / giro / avistado / huido) → debe discrepar el motor.
 import { R, DATA, game, U, put, cur } from '../auto/behavior/lib3.mjs';
+import { unitDist } from '../../../app/js/geom.js';
 const MUT = process.env.MUT || '';
 let n = 0, fallos = 0; const bad = (m) => { if (fallos++ < 12) console.log('FALLO', m); };
 const eps = 0.15;
@@ -52,7 +53,7 @@ for (const [files, col] of [[2, true], [3, true], [5, false], [10, false]]) {
   DATA.UNITS.state_troops.sr = orig; }
 // Enemy Sighted: enemigo no huido a ≤ 8" (hueco entre peanas) → prueba de Ld al marchar; a > 8" o huido → sin prueba
 for (const gapW of [3, 7.5, 9, 12]) for (const fl of [false, true]) {
-  const { s, a } = mk('state_troops', 40 - gapW - 6, fl); const e = s.units.find((u) => u.owner === 1); const gap = R.ocDist(a, e); n++;
+  const { s, a } = mk('state_troops', 40 - gapW - 6, fl); const e = s.units.find((u) => u.owner === 1); const gap = unitDist(a, e); n++;
   const r = pm(s, a, 0, -1, a.face, true);
   const sighted = gap <= 8 && !fl; const want = MUT === 'E' ? !sighted : MUT === 'H' ? gap <= 8 : sighted;
   if (r.test !== want) bad(`Enemy Sighted hueco ${gap.toFixed(2)}" huido=${fl}: test=${r.test} esperado ${want}`);

@@ -140,6 +140,28 @@ export function footOverlap(a, b, eps = 0) {
   return false;
 }
 
+
+// v968 (FAQ Core p.270 «Woodland Boundaries»: «over half of the model … is within» el terreno): una peana está «dentro» de un elemento de terreno cuando MÁS DE LA MITAD de su superficie cae en él (área exacta de la intersección de rectángulos convexos, sin muestreo)
+export function polyArea(P) { let a = 0; for (let i = 0; i < P.length; i++) { const p = P[i], q = P[(i + 1) % P.length]; a += p.x * q.y - q.x * p.y; } return Math.abs(a) / 2; }
+export function clipConvex(S, C) { // Sutherland–Hodgman: polígono S recortado por el convexo C
+  let sg = 0; for (let i = 0; i < C.length; i++) { const a = C[i], b = C[(i + 1) % C.length], c = C[(i + 2) % C.length]; sg += (b.x - a.x) * (c.y - b.y) - (b.y - a.y) * (c.x - b.x); }
+  const k = sg >= 0 ? 1 : -1; let out = S;
+  for (let i = 0; i < C.length && out.length; i++) {
+    const a = C[i], b = C[(i + 1) % C.length], inside = (p) => k * ((b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x)) >= -1e-12, inter = (p, q) => { const d1 = (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x), d2 = (b.x - a.x) * (q.y - a.y) - (b.y - a.y) * (q.x - a.x), t = d1 / (d1 - d2); return { x: p.x + (q.x - p.x) * t, y: p.y + (q.y - p.y) * t }; };
+    const inp = out; out = [];
+    for (let j = 0; j < inp.length; j++) { const p = inp[j], q = inp[(j + 1) % inp.length], ip = inside(p), iq = inside(q); if (ip) { out.push(p); if (!iq) out.push(inter(p, q)); } else if (iq) out.push(inter(p, q)); }
+  }
+  return out;
+}
+// fracción de la superficie de la peana del modelo (centrada en p, orientada como la unidad) que cae dentro del elemento de terreno t
+export function baseFrac(u, p, t) {
+  const c = Math.cos(u.face), s = Math.sin(u.face), hf = u.baseD / 25.4 / 2, hl = u.baseW / 25.4 / 2;
+  const base = [[hf, -hl], [hf, hl], [-hf, hl], [-hf, -hl]].map(([a, b]) => ({ x: p.x + c * a - s * b, y: p.y + s * a + c * b }));
+  const cl = clipConvex(base, terrainPoly(t)); return cl.length < 3 ? 0 : polyArea(cl) / (4 * hf * hl);
+}
+// ¿está el modelo «dentro» del terreno (uno o varios elementos contiguos)? más de la mitad de su peana
+export function modelWithin(u, p, ts) { let f = 0; for (const t of ts) { f += baseFrac(u, p, t); if (f > 0.5 + 1e-9) return true; } return false; }
+
 // Terreno rectangular con giro opcional t.rot (radianes, sobre su centro): el eje local x es el lado w
 const rotP = (t, p) => { const c = Math.cos(t.rot), s = Math.sin(t.rot), dx = p.x - t.x, dy = p.y - t.y; return { x: t.x + dx * c + dy * s, y: t.y - dx * s + dy * c }; }; // al marco local (giro -rot)
 export function terrainPoly(t) {
@@ -211,13 +233,14 @@ export function modelLocal(u) {
 }
 
 // Segmento intersecta rectángulo de terreno (LOS)
-export function segHitsRect(a, b, t) {
-  const n = 24;
-  for (let i = 0; i <= n; i++) {
-    const p = { x: a.x + (b.x - a.x) * i / n, y: a.y + (b.y - a.y) * i / n };
-    if (inRect(p, t)) return true;
+export function segHitsRect(a, b, t) { // v968: intersección exacta segmento–rectángulo (Liang–Barsky en el marco del terreno), antes 24 muestras
+  if (t.rot) { a = rotP(t, a); b = rotP(t, b); }
+  const hw = t.w / 2, hh = t.h / 2, dx = b.x - a.x, dy = b.y - a.y; let t0 = 0, t1 = 1;
+  for (const [p, q, h, c] of [[a.x, dx, hw, t.x], [a.y, dy, hh, t.y]]) {
+    const pp = p - c; if (Math.abs(q) < 1e-12) { if (Math.abs(pp) > h) return false; continue; }
+    let ta = (-h - pp) / q, tb = (h - pp) / q; if (ta > tb) [ta, tb] = [tb, ta]; t0 = Math.max(t0, ta); t1 = Math.min(t1, tb); if (t0 > t1) return false;
   }
-  return false;
+  return true;
 }
 
 // ---------- Maniobra «Girar de ala» (Core p.124 y FAQ): el borde delantero avanza pivotando sobre una de sus esquinas delanteras;
