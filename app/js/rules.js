@@ -9395,8 +9395,9 @@ function movePursuer(s, p, ang, dist) {
 }
 function movePursuer0(s, p, ang, dist) {
   let moved = 0;
-  while (moved + 0.25 <= dist) {
-    const q = { x: p.x + Math.cos(ang) * 0.25, y: p.y + Math.sin(ang) * 0.25, face: p.lockFace ? p.face : normAng(ang) }; // v943: la peana se comprueba con el frente con el que terminará (se encara hacia la presa); antes se comprobaba con el frente antiguo y al girar podía solaparse con otra unidad
+  while (dist - moved > 0.004) { // v965 (oráculo 2, persecucion.mjs): Core p.156 «the distance in inches that the pursuing unit moves»: pasos de 0,25" y un último paso con el resto exacto (antes se perdían hasta 0,25")
+    const st = Math.min(0.25, dist - moved);
+    const q = { x: p.x + Math.cos(ang) * st, y: p.y + Math.sin(ang) * st, face: p.lockFace ? p.face : normAng(ang) }; // v943: la peana se comprueba con el frente con el que terminará (se encara hacia la presa); antes se comprobaba con el frente antiguo y al girar podía solaparse con otra unidad
     if (s.winter && p.owner === 1 && p.models > 0 && !p.escaped && corners({ ...p, ...q }).some((c) => c.x >= TABLE_W - 0.05)) { const ev0 = []; if (winterEscape(s, p, ev0)) { s.log.push(...ev0.map((x) => x.msg)); return null; } }
     if (!inTable({ ...p, ...q }, TABLE_W, TABLE_H) && !s.block) { // Core p.156: persecución fuera de la mesa: sale del juego sin ser destruida y vuelve en Movimientos obligatorios como refuerzo
       s.offPursuit = s.offPursuit || []; p.offAt = { x: p.x, y: p.y, face: p.face }; s.units = s.units.filter((o) => o !== p); s.offPursuit.push(p); p.lockFace = false;
@@ -9424,7 +9425,7 @@ function movePursuer0(s, p, ang, dist) {
           let sel = cand[0];
           if (cand.length > 1) { const v = askH(s, e.owner, 'evp' + e.id + ':' + s.evdN, 'Esquivar: ¿hacia dónde?', `${e.name} supera el chequeo de Iniciativa y puede moverse hasta ${D(e).M}" alejándose de las unidades enemigas (sin acabar más cerca de ninguna que antes). ¿Hacia dónde?`, cand.map((c) => [String(c.k), `${LB[c.k]} (${c.m}")`]), String(cand[0].k)); sel = cand.find((c) => String(c.k) === String(v)) || cand[0]; }
           if (sel) { Object.assign(e, sel.pos); s.log.push(`${e.name} esquiva al perseguidor (Evasión)`); }
-          if (unitDist({ ...p, ...q }, e) >= 0.3) { p.x = q.x; p.y = q.y; moved += 0.25; continue; }
+          if (unitDist({ ...p, ...q }, e) >= 0.3) { p.x = q.x; p.y = q.y; moved += st; continue; }
         }
       }
       if (e && e.fleeing) { // Core p.156: la persecución que alcanza a una unidad en huida distinta la aniquila como si la hubiera alcanzado una carga; después puede intentar reformar (Liderazgo)
@@ -9436,7 +9437,7 @@ function movePursuer0(s, p, ang, dist) {
       if (e && !e.fleeing) { const pos = placeCharge(s, p, e); if (!checkPlacement(s, p, pos, { ignore: [e.id], enemyGap: 0 })) { Object.assign(p, pos); p.lockFace = true; return e; } }
       break;
     }
-    p.x = q.x; p.y = q.y; moved += 0.25;
+    p.x = q.x; p.y = q.y; moved += st;
   }
   return null;
 }

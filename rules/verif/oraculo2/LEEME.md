@@ -149,3 +149,5 @@ Mapas medidos sobre las imágenes del PDF con rejilla de 6" (la medición está 
 - `desafios.mjs` (18): Overkill de personajes en desafío (+1 por herida sin salvar de más, máx. +5). **Fallo real corregido (v965)**: el motor recortaba las heridas a las que le quedaban al personaje y nunca contaba el exceso (solo los campeones lo contaban). Mutaciones C/N detectadas.
 - `aleatorio.mjs` (36): Random Movement — avanza exactamente la tirada (3D6, 2D6+1…) y el contacto cuenta como carga sin reacción. Mutación D detectada.
 - `disparayhuye.mjs` (72): Fire & Flee — solo si el hueco ≥ M del cargador; la huida es el mayor de 2D6 (descarta el menor). Mutaciones O/S detectadas.
+- `vanguardia.mjs` (20): Vanguard — avance ≤ M sin marcha, sin cargas en el turno 1 (FAQ p.180), Exploradores no hacen Vanguardia (FAQ p.13). Mutaciones M/C detectadas.
+- `persecucion.mjs` (29): persecución y arrollar (Core p.156). **Fallo real corregido (v966)**: la persecución avanzaba en pasos de 0,25\" y perdía el resto (hasta 0,25\") antes del contacto. Mutaciones P/C detectadas.
