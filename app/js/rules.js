@@ -5626,6 +5626,7 @@ function pushAway(s, u, dirAng, dist, ev) {
       if (s.winter && u.owner === 1 && corners(u).some((q) => q.x >= TABLE_W - 0.05) && winterEscape(s, u, ev)) return false;
       if (kralDead(s, u)) { u.escaped = true; logE(ev, `${u.name} se abre paso y escapa de la emboscada (+50 PV)`, { k: 'destroy', id: u.id, owner: u.owner, x: u.x, y: u.y }); u.models = 0; u.wounds = 0; return false; }
       logE(ev, `${u.name} huye fuera de la mesa y se dispersa`, { k: 'destroy', id: u.id, owner: u.owner, x: u.x, y: u.y });
+      for (const j of (u.joined || [])) if (j.models > 0) { logE(ev, `${j.name} huye fuera de la mesa con ${u.name} (Core p.206 «Fleeing units»: el personaje huye con la unidad)`, { k: 'destroy', id: j.id, owner: j.owner, x: u.x, y: u.y }); j.models = 0; j.wounds = 0; } // v959: el personaje unido sale con ella (antes quedaba solo y solapado sobre la mesa)
       u.models = 0; u.wounds = 0; return false;
     }
   }
@@ -5651,6 +5652,7 @@ function pushAway(s, u, dirAng, dist, ev) {
       if (s.block && !has(u, 'flyer') && !has(u, 'ethereal')) { u.x -= Math.cos(dirAng) * 0.5; u.y -= Math.sin(dirAng) * 0.5; break; }
       if (kralDead(s, u)) { u.escaped = true; logE(ev, `${u.name} se abre paso y escapa de la emboscada (+50 PV)`, { k: 'destroy', id: u.id, owner: u.owner, x: u.x, y: u.y }); u.models = 0; u.wounds = 0; return false; }
       logE(ev, `${u.name} huye fuera de la mesa y se dispersa`, { k: 'destroy', id: u.id, owner: u.owner, x: u.x, y: u.y });
+      for (const j of (u.joined || [])) if (j.models > 0) { logE(ev, `${j.name} huye fuera de la mesa con ${u.name} (Core p.206 «Fleeing units»: el personaje huye con la unidad)`, { k: 'destroy', id: j.id, owner: j.owner, x: u.x, y: u.y }); j.models = 0; j.wounds = 0; } // v959: el personaje unido sale con ella (antes quedaba solo y solapado sobre la mesa)
       u.models = 0; u.wounds = 0; return false;
     }
   }
@@ -10072,7 +10074,8 @@ function randomMoves(s, ev, only = null) {
       logE(ev, `${u.name} se lanza ${dist0}" sin control contra ${t.name}`, { k: 'hold', id: u.id, owner: p });
       u.randRoll = dist0; doCharge(s, u, t, ev, true); u.randRoll = null;
     } else {
-      const from = { x: u.x, y: u.y, face: u.face }; u.face = Math.atan2(t.y - u.y, t.x - u.x);
+      const from = { x: u.x, y: u.y, face: u.face }, ta = Math.atan2(t.y - u.y, t.x - u.x), dA = normAng(ta - from.face); u.face = ta;
+      for (let f = 11; checkPlacement(s, u, { x: u.x, y: u.y, face: u.face }, { enemyGap: 1 }) && f >= 0; f--) u.face = from.face + dA * f / 12; // v959: el giro sobre el sitio no puede dejar a la unidad solapada con una amiga ni con el borde; gira todo lo que pueda (Core p.123: el giro y el movimiento son legales)
       let moved = 0;
       while (moved + 0.5 <= dist0) { const q = { x: u.x + Math.cos(u.face) * 0.5, y: u.y + Math.sin(u.face) * 0.5, face: u.face }; if (checkPlacement(s, u, q, { enemyGap: 1 })) break; u.x = q.x; u.y = q.y; moved += 0.5; }
       logE(ev, `${u.name} avanza dando tumbos ${moved.toFixed(1)}" (movimiento aleatorio ${dist0}")`, { k: 'move', id: u.id, owner: p, from, to: { x: u.x, y: u.y, face: u.face } });

@@ -1,13 +1,13 @@
 // Oráculo 2: partidas IA vs IA con invariantes recalculados desde el reglamento (geometría y movimiento propios, sin reutilizar la lógica del motor).
 // uso: node partidas.mjs <partidas> <semilla0> [puntos]
 import fs from 'node:fs';
-import { createGame, apply, alive, D } from '../../../app/js/rules.js';
+import { createGame, apply, alive, D, altRun } from '../../../app/js/rules.js';
 import { PRESETS } from '../../../app/js/data.js';
 import { nextAction, mkRng, LEVELS } from '../../../app/js/ai.js';
 import * as G from '../../../app/js/geom.js';
 const w = JSON.parse(fs.readFileSync(new URL('../../../app/weights.json', import.meta.url))).weights;
 const N = +process.argv[2] || 10, S0 = +process.argv[3] || 1, PTS = +process.argv[4] || 1000;
-const FA = Object.keys(PRESETS), viol = {};
+const FA = Object.keys(PRESETS), viol = {}, SCN = process.env.SCN || undefined; // SCN=leonen|hollum|… juega ese escenario (mesa y terreno propios; despliegue alterno resuelto con altRun)
 const V = (id, g, step, msg) => { (viol[id] ||= []).push(`p${g} paso ${step}: ${msg}`); };
 // rectángulo orientado (peana de la unidad) y SAT propio
 // huella real de la unidad (polígono convexo: bloque, lanza o casco de escaramuzadores) y SAT propio sobre sus aristas
@@ -18,7 +18,8 @@ const overlap = (As, Bs, tol) => As.some((A) => Bs.some((B) => sat(A, B, tol)));
 let partidas = 0, pasos = 0;
 for (let g = 0; g < N; g++) {
   const seed = S0 + g, fa = FA[(seed * 3) % FA.length], fb = FA[(seed * 7 + 5) % FA.length];
-  let s; try { s = createGame({ seed, armies: [PRESETS[fa][PTS], PRESETS[fb][PTS]], factions: [fa, fb], limit: PTS, scn: undefined, tmode: 'random', sec: 'none', gend: 'fixed', tsize: 'min' }); } catch (e) { V('EXC', g, 0, `${fa}/${fb} createGame ${e.message}`); continue; }
+  let s; try { s = createGame({ seed, armies: [PRESETS[fa][PTS], PRESETS[fb][PTS]], factions: [fa, fb], limit: PTS, scn: SCN, tmode: 'random', sec: 'none', gend: 'fixed', ...(SCN ? {} : { tsize: 'min' }) }); } catch (e) { V('EXC', g, 0, `${fa}/${fb} createGame ${e.message}`); continue; }
+  if (s.alt) altRun(s);
   apply(s, { t: 'ready', player: 0 }); apply(s, { t: 'ready', player: 1 });
   const cf = [{ weights: w, level: LEVELS.medium, rng: mkRng(seed) }, { weights: w, level: LEVELS.medium, rng: mkRng(seed + 9) }]; const st = { done: new Set() }; let k = 0, last = -1;
   while (s.phase !== 'over' && k++ < 3000) {

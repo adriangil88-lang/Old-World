@@ -124,3 +124,8 @@ Mapas medidos sobre las imágenes del PDF con rejilla de 6" (la medición está 
 - Los iconos del mapa solo marcan huellas: la colocación interior de edificios/muros (ruinas, aldea) es la única elección no fijada por el libro.
 - **Drazgog's Raiders:** el margen de 10" está IMPRESO en el mapa (flecha «10"»), no medido a ojo.
 - Con el generador Wasteland/Shadowlands elegido en el menú sigue saliendo el terreno aleatorio; el mapa impreso es el modo por defecto (72"×48").
+
+### v959 (2) — Partidas IA vs IA en Leonen y Hollum reparadas
+- `partidas.mjs` se quedaba parado en la fase de despliegue en los escenarios con despliegue alterno (no llamaba a `altRun`). Ahora `SCN=leonen node partidas.mjs 8 100 2000` (o `hollum`, etc.) resuelve el despliegue alterno y juega la partida entera.
+- Primera partida en Leonen (seed 101): el Duque de Bretonia, unido a los Caballeros del Reino, quedaba **solo y solapado sobre una unidad amiga** cuando su unidad huía fuera de la mesa. Core p.206 («Fleeing units»: el personaje huye con la unidad) y p.132: el personaje sale con ella. Corregido en `rules.js` (las dos ramas de «huye fuera de la mesa»). Oráculo `huida_pj.mjs` (MUT=P) y tests `oraculo2-huida-personaje-unido` y `oraculo2-terreno-leonen-hollum`.
+- Segundo fallo (Leonen, seed 205): el **giro del Movimiento aleatorio** hacia el enemigo más cercano dejaba a los Centigors solapados con los Minotauros amigos. Ahora gira todo lo que pueda sin solaparse (`huida_pj.mjs`, 4 comprobaciones; deshabilitando el arreglo, el oráculo falla). Release tow-v960.
