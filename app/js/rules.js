@@ -919,6 +919,7 @@ const CLASSIC = [
 function rectGap(a, b) { return rectRectDist(a, b); }
 // punto factible más cercano a p0: candidatos = proyecciones sobre cada recta/circunferencia + todas las intersecciones por pares, filtrados por feas(x,y)
 function nearestFeasible(p0, L, C, feas) {
+  if (feas(p0.x, p0.y)) return { x: p0.x, y: p0.y, d: 0 };
   const cand = [];
   const projL = (l) => { const n = l.a * l.a + l.b * l.b, k = (l.c - l.a * p0.x - l.b * p0.y) / n; return { x: p0.x + l.a * k, y: p0.y + l.b * k }; };
   const projC = (c) => { const dx = p0.x - c.x, dy = p0.y - c.y, d = Math.hypot(dx, dy) || 1; return { x: c.x + dx / d * c.r, y: c.y + dy / d * c.r }; };
@@ -928,6 +929,27 @@ function nearestFeasible(p0, L, C, feas) {
   for (let i = 0; i < C.length; i++) for (let j = i + 1; j < C.length; j++) { const dx = C[j].x - C[i].x, dy = C[j].y - C[i].y, d = Math.hypot(dx, dy); if (d < 1e-12 || d > C[i].r + C[j].r || d < Math.abs(C[i].r - C[j].r)) continue; const a = (C[i].r * C[i].r - C[j].r * C[j].r + d * d) / (2 * d), h = Math.sqrt(Math.max(0, C[i].r * C[i].r - a * a)), mx = C[i].x + dx * a / d, my = C[i].y + dy * a / d; cand.push({ x: mx - dy / d * h, y: my + dx / d * h }, { x: mx + dy / d * h, y: my - dx / d * h }); }
   let best = null; for (const q of cand) { if (!isFinite(q.x) || !isFinite(q.y)) continue; const d = Math.hypot(q.x - p0.x, q.y - p0.y); if ((!best || d < best.d) && feas(q.x, q.y)) best = { x: q.x, y: q.y, d }; }
   return best;
+}
+// v971 — colocación «lo más cerca posible» de un punto, EXACTA: rectángulo de la unidad con rumbo fijo; las regiones prohibidas (otras unidades con su hueco, terreno, bordes de mesa) son polígonos de Minkowski con esquinas redondeadas;
+// el punto legal más cercano está en su frontera: rectas = ejes de separación (los 2 de cada rectángulo) desplazados por la suma de semiextensiones + hueco; circunferencias de radio = hueco en los vértices de la suma. La legalidad final la decide checkPlacement.
+// extra = {lines, circles, feas}: restricciones adicionales (zona de despliegue, distancia a un elemento…). Devuelve {x,y} o null.
+export function placeNearest(s, u, face, p0, { enemyGap = 1, extra = null } = {}) {
+  const dm = dims(u), cu = Math.cos(face), su = Math.sin(face), au = { x: cu, y: su }, bu = { x: -su, y: cu };
+  const ext = (a, b, d, w, n) => Math.abs(n.x * a.x + n.y * a.y) * d / 2 + Math.abs(n.x * b.x + n.y * b.y) * w / 2; // semiextensión de un rectángulo (ejes a,b; fondo d, ancho w) sobre la normal n
+  const L = [], C = [], hx = (Math.abs(cu) * dm.d + Math.abs(su) * dm.w) / 2, hy = (Math.abs(su) * dm.d + Math.abs(cu) * dm.w) / 2;
+  L.push({ a: 1, b: 0, c: hx }, { a: 1, b: 0, c: TABLE_W - hx }, { a: 0, b: 1, c: hy }, { a: 0, b: 1, c: TABLE_H - hy });
+  const cornersOf = (x, y, a, b, d, w) => [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([f, l]) => ({ x: x + a.x * f * d / 2 + b.x * l * w / 2, y: y + a.y * f * d / 2 + b.y * l * w / 2 }));
+  const uc = cornersOf(0, 0, au, bu, dm.d, dm.w);
+  const obst = []; // {x,y,a,b,d,w,g}
+  for (const e of s.units) { if (e.models <= 0 || e.id === u.id) continue; const de = dims(e); obst.push({ x: e.x, y: e.y, a: { x: Math.cos(e.face), y: Math.sin(e.face) }, b: { x: -Math.sin(e.face), y: Math.cos(e.face) }, d: de.d, w: de.w, g: e.owner !== u.owner ? enemyGap + 1e-9 : 1e-9 }); }
+  for (const t of s.terrain) { if (t.kind === 'deco') continue; obst.push({ x: t.x, y: t.y, a: { x: 1, y: 0 }, b: { x: 0, y: 1 }, d: t.w, w: t.h, g: 1e-9 }); }
+  for (const o of obst) {
+    for (const n of [o.a, o.b, au, bu]) for (const sg of [1, -1]) L.push({ a: n.x, b: n.y, c: n.x * o.x + n.y * o.y + sg * (ext(o.a, o.b, o.d, o.w, n) + ext(au, bu, dm.d, dm.w, n) + o.g) });
+    if (o.g > 1e-6) for (const oc of cornersOf(o.x, o.y, o.a, o.b, o.d, o.w)) for (const q of uc) C.push({ x: oc.x - q.x, y: oc.y - q.y, r: o.g });
+  }
+  if (extra?.lines) L.push(...extra.lines); if (extra?.circles) C.push(...extra.circles);
+  const feas = (x, y) => { const pos = { x, y, face }; return inTable({ ...u, ...pos }, TABLE_W, TABLE_H) && !checkPlacement(s, u, pos, { enemyGap }) && (!extra?.feas || extra.feas(x, y)); };
+  return nearestFeasible(p0, L, C, feas);
 }
 // v971 — «se aparta el terreno la mínima distancia posible» EXACTO: antes solo en 4 direcciones y en pasos de 0,05"/0,25". La región prohibida de cada obstáculo es un rectángulo con las esquinas redondeadas (suma de Minkowski con el hueco exigido);
 // el punto factible más cercano está en la frontera: proyecciones del punto sobre cada recta/circunferencia candidata y todas las intersecciones por pares (recta–recta, recta–círculo, círculo–círculo), filtradas por factibilidad exacta.
@@ -1979,7 +2001,16 @@ export function createGame({ seed = 1, armies, factions = ['empire', 'orcs'], li
     const f = s.terrain.find((t) => t.id === 'tf'), Z = s.zones[1];
     const w = f && s.units.filter((u) => u.owner === 1 && u.models > 0 && hasWiz(u)).sort((a, b) => unitPts(a) - unitPts(b))[0];
     if (w) { const old = { x: w.x, y: w.y, face: w.face }; let ok = false;
-      for (let y = Z.y0 + 1; y <= Z.y1 - 1 && !ok; y += 1) for (let x = f.x - 12; x <= f.x + 12 && !ok; x += 1) { const pos = { x, y, face: w.face }; if (!checkPlacement(s, w, pos, { ignore: [w.id], enemyGap: 1 })) { Object.assign(w, pos); if (herdGap(s, w) <= 3) ok = true; else Object.assign(w, old); } } if (!ok) s.chalonsSkip = true; }
+      { /* v971: «at least one Wizard within 3" of the Herdstone»: punto legal más cercano a la Piedra, dentro de la zona, con distancia peana–Piedra ≤ 3" (antes rejilla de 1") */
+        const zl = [{ a: 1, b: 0, c: Z.x0 }, { a: 1, b: 0, c: Z.x1 }, { a: 0, b: 1, c: Z.y0 }, { a: 0, b: 1, c: Z.y1 }], dm = dims(w), hx = (Math.abs(Math.cos(w.face)) * dm.d + Math.abs(Math.sin(w.face)) * dm.w) / 2, hy = (Math.abs(Math.sin(w.face)) * dm.d + Math.abs(Math.cos(w.face)) * dm.w) / 2;
+        const lines = [{ a: 1, b: 0, c: Z.x0 + hx }, { a: 1, b: 0, c: Z.x1 - hx }, { a: 0, b: 1, c: Z.y0 + hy }, { a: 0, b: 1, c: Z.y1 - hy }]; void zl;
+        const nearF = (x, y) => unitDistPoly(corners({ ...w, x, y }), terrainPoly(f)) <= 3 + 1e-9, inZ = (x, y) => x - hx >= Z.x0 - 1e-9 && x + hx <= Z.x1 + 1e-9 && y - hy >= Z.y0 - 1e-9 && y + hy <= Z.y1 + 1e-9;
+        // la frontera de «≤ 3"» es el rectángulo de la Piedra ensanchado 3" con esquinas redondeadas (Minkowski con la peana): rectas y círculos propios
+        const fa = { x: 1, y: 0 }, fb = { x: 0, y: 1 }, cw = Math.cos(w.face), sw = Math.sin(w.face), ext = (n) => Math.abs(n.x * cw + n.y * sw) * dm.d / 2 + Math.abs(-n.x * sw + n.y * cw) * dm.w / 2, circ = [], ln = [...lines];
+        for (const n of [fa, fb, { x: cw, y: sw }, { x: -sw, y: cw }]) for (const sg of [1, -1]) { const ef = Math.abs(n.x) * f.w / 2 + Math.abs(n.y) * f.h / 2; ln.push({ a: n.x, b: n.y, c: n.x * f.x + n.y * f.y + sg * (ef + ext(n) + 3) }); }
+        for (const sx of [1, -1]) for (const sy of [1, -1]) for (const [qf, ql] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) circ.push({ x: f.x + sx * f.w / 2 - (cw * qf * dm.d / 2 - sw * ql * dm.w / 2), y: f.y + sy * f.h / 2 - (sw * qf * dm.d / 2 + cw * ql * dm.w / 2), r: 3 });
+        const q = placeNearest(s, w, w.face, { x: f.x, y: f.y }, { enemyGap: 1, extra: { lines: ln, circles: circ, feas: (x, y) => inZ(x, y) && nearF(x, y) } });
+        if (q) { Object.assign(w, { x: q.x, y: q.y }); ok = true; } } if (!ok) s.chalonsSkip = true; }
   }
   if (!s.axeFirst) s.first = SC.laststand ? 1 - (s.atk ?? 0) : SC.first !== undefined ? SC.first : rnd(s) < 0.5 ? 0 : 1;
   s.rolloff = !!RO[s.scn]; s.bless = [null, null]; // ¿hay tirada para el primer turno? (Bendiciones de la Dama / Duelo del Guerrero)
@@ -2005,7 +2036,8 @@ function flankIssue(s, owner) {
   return null;
 }
 // Châlons: el defensor debe desplegar al menos un Mago a 3" de la Piedra de las Manadas
-const herdGap = (s, u) => { const f = (s.terrain || []).find((t) => t.id === 'tf'); if (!f) return 0; const d = dims(u), k = Math.min(d.w, d.d); return rectGap({ x: u.x, y: u.y, w: k, h: k }, f); };
+const unitDistPoly = (A, B) => polyDist(A, B);
+const herdGap = (s, u) => { const f = (s.terrain || []).find((t) => t.id === 'tf'); if (!f) return 0; return unitDistPoly(corners(u), terrainPoly(f)); }; // v971 (AJ Altos Elfos «Dark Shadows of Châlons», Despliegue: «within 3" of the Herdstone»): distancia exacta peana–Piedra (antes un cuadrado de lado min(ancho, fondo) en el centro de la unidad)
 const hasWiz = (u) => [u, ...joinedLive(u)].some((m) => m.models > 0 && D(m).wizard);
 function chalonsIssue(s, player) {
   if (s.scn !== 'chalons' || player !== 1 || s.chalonsSkip) return null;
@@ -5866,7 +5898,11 @@ export function chargeSpan(s, u, t, dist, total) {
     const ok = (o) => { const p = placeCharge(s, u, t, o), L = Math.hypot(p.x - u.x, p.y - u.y); if (Math.max(dist, L) > total + 1e-6) return false; if (checkPlacement(s, u, { x: p.x, y: p.y, face: p.face, files: u.files }, { ignore: [t.id], enemyGap: 0 })) return false;
       if (!blockedAt(p, 0)) return true; // camino recto libre; si no, Contacto accidental / obstáculo (Core p.131): la unidad debe virar para esquivar si puede y le alcanza el movimiento
       const w = wheelOf(p), need = Math.max(dist, L) + (w > 0.3 ? w : 0); for (const off of [0.5, -0.5, 1, -1, 1.5, -1.5, 2, -2, 3, -3, 4, -4, 6, -6]) if (!blockedAt(p, off) && need + Math.PI * Math.PI * off * off / (4 * Math.max(L, 1)) <= total + 1e-6) return true; return false; };
-    const n = Math.max(8, Math.ceil(2 * lim / 0.25)), xs = Array.from({ length: n + 1 }, (_, j) => -lim + 2 * lim * j / n), fl = xs.map(ok), ivs = [];
+    const n0 = Math.max(8, Math.ceil(2 * lim / 0.25)), xs0 = Array.from({ length: n0 + 1 }, (_, j) => -lim + 2 * lim * j / n0), fl0 = xs0.map(ok), ivs = [];
+    /* v971: una ventana válida más estrecha que la rejilla de 0,25" (hueco entre dos unidades casi justo del ancho de la unidad) pasaba inadvertida: entre dos muestras inválidas se afina a 0,05" (solo donde la pose final ya es legal, comprobación barata) */
+    const endOk = (o) => { const p = placeCharge(s, u, t, o), L = Math.hypot(p.x - u.x, p.y - u.y); return Math.max(dist, L) <= total + 1e-6 && !checkPlacement(s, u, { x: p.x, y: p.y, face: p.face, files: u.files }, { ignore: [t.id], enemyGap: 0 }); };
+    const xs = [], fl = []; for (let j = 0; j <= n0; j++) { xs.push(xs0[j]); fl.push(fl0[j]); if (j < n0 && !fl0[j] && !fl0[j + 1]) { const m = Math.round((xs0[j + 1] - xs0[j]) / 0.05); for (let q = 1; q < m; q++) { const x = xs0[j] + (xs0[j + 1] - xs0[j]) * q / m; xs.push(x); fl.push(endOk(x) && ok(x)); } } }
+    const n = xs.length - 1;
     const edge = (a, b) => { let lo = a, hi = b; const okA = ok(a); for (let k = 0; k < 14; k++) { const m = (lo + hi) / 2; if (ok(m) === okA) lo = m; else hi = m; } return okA ? lo : hi; }; // a: extremo que cumple; devuelve el límite exacto
     for (let j = 0; j <= n; j++) { if (!fl[j]) continue; let k = j; while (k + 1 <= n && fl[k + 1]) k++; const a = j === 0 ? xs[0] : edge(xs[j], xs[j - 1]), b = k === n ? xs[n] : edge(xs[k], xs[k + 1]); ivs.push([Math.min(a, b), Math.max(a, b)]); j = k; }
     return ivs.length ? { lim, ivs, od: pi.base } : null;
@@ -10190,7 +10226,7 @@ export function compulsoryMoves(s, ev) {
     if (k === 'off') {
       if (!(s.offPursuit || []).includes(u)) continue;
       const o = u.offAt || { x: u.x, y: u.y, face: u.face }; let placed = false;
-    for (let r = 0; r <= 24 && !placed; r += 1) for (let k = 0; k < (r ? 16 : 1) && !placed; k++) { const an = k * Math.PI / 8, pos = { x: Math.max(0, Math.min(TABLE_W, o.x + Math.cos(an) * r)), y: Math.max(0, Math.min(TABLE_H, o.y + Math.sin(an) * r)), face: o.face }; if (!inTable({ ...u, ...pos }, TABLE_W, TABLE_H) || checkPlacement(s, u, pos, { enemyGap: 1 })) continue; Object.assign(u, pos); placed = true; }
+    { const q = placeNearest(s, u, o.face, { x: Math.max(0, Math.min(TABLE_W, o.x)), y: Math.max(0, Math.min(TABLE_H, o.y)) }, { enemyGap: 1 }); if (q) { Object.assign(u, { x: q.x, y: q.y, face: o.face }); placed = true; } } // v971: Core p.157 «Pursuit off the Battlefield»: «as close as possible to the point at which it left»: punto legal más cercano EXACTO (antes anillos de 1" y 16 direcciones)
     if (!placed) continue;
     s.offPursuit = s.offPursuit.filter((x) => x !== u); s.units.push(u); u.moved = true; u.noMarch = true; u.reinfAt = { x: u.x, y: u.y, f: u.face }; u.offAt = null; u.pursued = false;
     logE(ev, `${u.name} vuelve a la mesa como refuerzo tras perseguir fuera de ella`, { k: 'move', id: u.id, owner: u.owner, from: { x: u.x, y: u.y, face: u.face }, to: { x: u.x, y: u.y, face: u.face } });

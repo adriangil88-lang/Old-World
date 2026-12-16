@@ -196,3 +196,9 @@ Al embotarse la Lanza, la reforma en Orden cerrado es más profunda y podía aca
 - Pruebas v843v-mover-esquina-trasera: referencia exacta (CONTACT, barrido de 0,0005 rad).
 Quedan (listadas): colocación de la IA en despliegue (rejilla de 1": es una elección de la IA, no una regla), regreso a la mesa tras perseguir fuera (rejilla de 1"/16 direcciones), búsqueda del mago de Châlons (rejilla de 1"), rejilla de contacto de la interfaz (0,25").
 
+## v974 — colocaciones «lo más cerca posible» exactas
+- **Regreso tras perseguir fuera de la mesa** (Core p.157): `placeNearest` (punto legal más cercano EXACTO con rumbo fijo: regiones de Minkowski con esquinas redondeadas + intersecciones; la legalidad final la decide `checkPlacement`). Antes: anillos de 1" y 16 direcciones. Oráculo en `terrenomin.mjs` (fuerza bruta con el propio predicado; 0 discrepancias).
+- **Châlons** (AJ Altos Elfos, Despliegue «within 3" of the Herdstone»): el Mago se coloca en el punto legal más cercano a la Piedra, dentro de la zona, con distancia peana–Piedra ≤ 3" exacta. `herdGap` medía un cuadrado de lado min(ancho, fondo) en el centro de la unidad: ahora es la distancia real de la peana (otra aproximación encontrada y eliminada).
+- **Contacto de la interfaz / `chargeSpan`**: una ventana válida más estrecha que la rejilla de 0,25" (hueco casi justo entre dos unidades) pasaba inadvertida; entre dos muestras inválidas se afina a 0,05" donde la pose final es legal.
+- Pendiente, no es una rejilla sino una decisión de modelado: el rodeo de la carga (Core p.131 «wheel to avoid») se modela como una sinusoide con coste π²·off²/(4L) y desplazamientos 0,5–6"; hacerlo exacto exige representar el recorrido como secuencia de giros de ala (recta + giro) en motor, IA e interfaz. El despliegue automático de la IA (rejilla de 1") es el conjunto de candidatos de una decisión de la IA, no una regla.
+

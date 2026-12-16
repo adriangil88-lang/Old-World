@@ -3,6 +3,9 @@
 // ni existir un punto factible más cercano. MUT=K: el motor se restringe a 4 direcciones (la versión anterior) → debe discrepar.
 import * as R from '../../../app/js/rules.js';
 import { dims as GD } from '../../../app/js/geom.js';
+import { createGame, alive } from '../../../app/js/rules.js';
+import { PRESETS } from '../../../app/js/data.js';
+import * as GG from '../../../app/js/geom.js';
 import { game, U, put } from '../auto/behavior/lib3.mjs';
 const MUT = process.env.MUT || '';
 let n = 0, fallos = 0; const bad = (m) => { if (fallos++ < 12) console.log('FALLO', m); };
@@ -35,6 +38,26 @@ for (let rep = 0; rep < 160; rep++) {
     let br = null; for (let r = 0; r <= 30 && !br; r += 0.01) for (let k = 0; k < 720; k++) { const x = x0 + Math.cos(k * Math.PI / 360) * r, y = y0 + Math.sin(k * Math.PI / 360) * r; if (inb(x, y) && !bad(x, y)) { br = { d: r }; break; } }
     const got = R.vortexClear(s, x0, y0, Rv); n++; if (!br) continue; const gd = Math.hypot(got.x - x0, got.y - y0);
     if (!inb(got.x, got.y) || bad(got.x, got.y)) bad('vórtice: la posición del motor toca una peana o sale de la mesa'); else if (gd > br.d + 1e-6) bad(`vórtice: el motor desplaza ${gd.toFixed(4)}" y hay punto libre a ${br.d.toFixed(4)}"`);
+  } }
+// Regreso tras perseguir fuera (Core p.157): la unidad se coloca LO MÁS CERCA POSIBLE del punto por el que salió. Referencia: fuerza bruta en anillos con el propio predicado de legalidad (checkPlacement).
+{ for (let rep = 0; rep < 30; rep++) {
+    const s = game([{ type: 'state_troops', models: 10 }, { type: 'crossbowmen', models: 10 }, { type: 'emp_archers', models: 5 }], [{ type: 'orc_boyz', models: 10 }, { type: 'orc_boyz', models: 10 }], { f: ['empire', 'orcs'], phase: 'move', active: 0 });
+    const us = s.units; const mover = us[0]; const px = 4 + rnd() * 60, py = 4 + rnd() * 40;
+    for (let i = 1; i < us.length; i++) put(us[i], px + (rnd() - 0.5) * 12, py + (rnd() - 0.5) * 12, rnd() * 6.28);
+    s.units = us.slice(1); const face = rnd() * 6.28, p0 = { x: px, y: py }, ok = (x, y) => !R.checkPlacement(s, mover, { x, y, face }, { enemyGap: 1 });
+    const got = R.placeNearest(s, mover, face, p0, { enemyGap: 1 }); n++;
+    let br = null; for (let r = 0; r <= 40 && !br; r += 0.02) for (let k = 0; k < 360; k++) { const x = px + Math.cos(k * Math.PI / 180) * r, y = py + Math.sin(k * Math.PI / 180) * r; if (ok(x, y)) { br = { d: r }; break; } }
+    if (!br) continue; if (!got) { bad(`regreso: existe punto legal a ${br.d.toFixed(2)}" y el motor no coloca`); continue; }
+    const gd = Math.hypot(got.x - px, got.y - py); if (!ok(got.x, got.y)) bad('regreso: posición ilegal'); else if (gd > br.d + 1e-6) bad(`regreso: ${gd.toFixed(4)}" frente a ${br.d.toFixed(4)}" de la fuerza bruta`);
+    { const r = gd - 0.004; let cl = false; if (r > 0) for (let k = 0; k < 7200 && !cl; k++) cl = ok(px + Math.cos(k * Math.PI / 3600) * r, py + Math.sin(k * Math.PI / 3600) * r); if (cl) bad(`regreso: hay punto legal a ${r.toFixed(3)}" < ${gd.toFixed(3)}"`); }
+  } }
+// Châlons (AJ Altos Elfos «Dark Shadows of Châlons»): el defensor despliega al menos un Mago a 3" de la Piedra (distancia peana–Piedra exacta) sin solapar peanas.
+{ for (let seed = 1; seed <= 10; seed++) for (const fb of ['he', 'empire', 'bret']) {
+    const s = createGame({ seed, armies: [PRESETS.empire[1000], PRESETS[fb][1000]], factions: ['empire', fb], limit: 1000, scn: 'chalons', tmode: 'random', sec: 'none', gend: 'fixed' });
+    const f = s.terrain.find((t) => t.id === 'tf'); if (!f) continue; const P = [{ x: f.x - f.w / 2, y: f.y - f.h / 2 }, { x: f.x + f.w / 2, y: f.y - f.h / 2 }, { x: f.x + f.w / 2, y: f.y + f.h / 2 }, { x: f.x - f.w / 2, y: f.y + f.h / 2 }];
+    const us = s.units.filter((u) => u.owner === 1 && u.models > 0); n++;
+    if (!us.some((u) => GG.polyDist(GG.corners(u), P) <= 3 + 1e-6)) bad(`Châlons seed ${seed} ${fb}: ninguna unidad del defensor a 3" de la Piedra`);
+    for (const a of us) for (const b of s.units.filter((x) => x !== a && x.models > 0)) if (GG.polysOverlap(GG.corners(a), GG.corners(b), 1e-6)) bad(`Châlons seed ${seed}: ${a.name} solapa a ${b.name}`);
   } }
 console.log(`terrenomin: ${n} comprobaciones, ${fallos} discrepancias`);
 process.exit(fallos ? 1 : 0);
