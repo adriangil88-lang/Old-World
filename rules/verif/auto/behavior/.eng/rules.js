@@ -3251,14 +3251,15 @@ function woundAndSave0(s, def, hits, S, ap, { fixNeed = 0, alwaysW = 0, pav = fa
     }
   }
   // FAQ Core p.11 (Principios): las heridas no salvadas se aplican de una en una y de modelo en modelo; primero las que dejan al modelo sin Heridas (Golpe letal, Matamonstruos), luego las de Heridas múltiples y, por último, las simples; el exceso sobre las Heridas del modelo se pierde
+  let over = 0;
   for (const x of [...ordK, ...ordM, ...ordS]) {
     const pool = (mOut ? Math.max(0, dd.W - (def.mDmg || 0)) : def.wounds) - through;
-    if (pool <= 0) break;
-    through += Math.min(x, ((pool - 1) % pW) + 1);
+    if (pool <= 0) { over += x; continue; } // v964 (oráculo 2, desafios.mjs): Core p.211 «Overkill»: las heridas sin salvar de más se cuentan (el exceso no pasa a otro modelo, pero puntúa en el desafío)
+    const ap = Math.min(x, ((pool - 1) % pW) + 1); through += ap; over += x - ap;
   }
   if (s?.askMode?.ack && !auto && hits > 0) { const nSv = wCnt - (ordK.length + ordM.length + ordS.length); ackDiceRes(s, [...new Set([def.owner, (WCTX?.att || def).owner])], 'wr:' + def.id, `Resultado: heridas y salvaciones contra ${def.name}`, `${hits} impacto${hits > 1 ? 's' : ''} → ${wCnt} herida${wCnt !== 1 ? 's' : ''} causada${wCnt !== 1 ? 's' : ''} → ${nSv} salvada${nSv !== 1 ? 's' : ''} → ${nSv < wCnt ? wCnt - nSv : 0} sin salvar (${Math.min(def.wounds, through)} Herida${through !== 1 ? 's' : ''} perdida${through !== 1 ? 's' : ''}).`, [['Dados para herir', /^woundAndSave0:[1-9]$/, need, 'wound'], ['Salvaciones (armadura)', /^woundAndSave0:1[123]$/, tSvLast, 'save'], ['Salvación especial / anulación', /^woundAndSave0:1[45]$/, null]], R0W); }
   WSLAST = { n: hits, w: wCnt, sv: wCnt - (ordK.length + ordM.length + ordS.length), need }; if (WSA) { WSA.n += hits; WSA.w += wCnt; WSA.sv += WSLAST.sv; WSA.need = need; }
-  return { through, regen: regenSaved };
+  return { through, regen: regenSaved, over };
 }
 
 // ---------- Movimiento ----------
@@ -8138,7 +8139,7 @@ function duelSwing(s, att, attUnit, p, n, T, eUnit, who) {
   if (dswD) dswBack(s, att, dswD, p, CUR_EV);
   let xT = 0, xR = 0;
   if (its.some((i) => i.endless) && attUnit.chargeOK && a.through + b.through > 0) { const xe = endlessBonus(s, T.k === 'c' ? eUnit : T.m, a.through + b.through, needG, o, p.S, p.ap, rr); xT = xe.through; xR = xe.regen || 0; }
-  return { u: attUnit, e: T.k === 'c' ? eUnit : T.m, through: a.through + b.through + xT, regen: a.regen + b.regen + xR, hits: hits + poison, n, who, att, duel: true, champT: T.k === 'c', cid: T.k === 'c' ? T.id : undefined };
+  return { u: attUnit, e: T.k === 'c' ? eUnit : T.m, through: a.through + b.through + xT, over: (a.over || 0) + (b.over || 0), regen: a.regen + b.regen + xR, hits: hits + poison, n, who, att, duel: true, champT: T.k === 'c', cid: T.k === 'c' ? T.id : undefined };
 }
 
 // Ejecuta una ronda de combate completa de un grupo. Devuelve {sideWounds, byUnit}
@@ -8766,7 +8767,7 @@ export function fightGroup(s, g, ev) {
       if (x.through > 0 && x.u) { const hh = x.att && x.att !== x.u && (x.u.joined || []).includes(x.att) ? x.att : x.u; hh.hungerDealt = (hh.hungerDealt || 0) + x.through; } // La Sed: heridas sin salvar causadas
       const real = Math.min(x.through, x.e.wounds), m0 = x.e.models;
       const eInfo = info.get(x.e.id);
-      if (x.duel && x.through > x.e.wounds && x.e.wounds > 0) { x.u.overkill = (x.u.overkill || 0) + (x.through - x.e.wounds); logE(ev, `Exceso de muertes en el desafío: +${Math.min(5, x.through - x.e.wounds)}`, { k: 'hold', id: x.u.id, owner: x.u.owner }); }
+      if (x.duel && x.over > 0 && x.through >= x.e.wounds && x.e.wounds > 0) { x.u.overkill = (x.u.overkill || 0) + x.over; logE(ev, `Exceso de muertes en el desafío: +${Math.min(5, x.over)}`, { k: 'hold', id: x.u.id, owner: x.u.owner }); }
       applyWounds(x.e, x.through); if (x.e.models <= 0) vetCredit(s, x.att || x.u, x.e);
       if (s.winter && x.e.models <= 0 && x.e.id === s.winterEngId && !x.e.escaped && /^gob_kiknik/.test((x.att || x.u)?.type || '')) { s.winterKik = true; logE(ev, `${(x.att || x.u).name} mata al Ingeniero Enano: +100 PV para el atacante`, { k: 'hold', id: x.u.id, owner: x.u.owner }); } // Winter's Teeth: Kiknik Toofsnatcha mata al Ingeniero
       { const og = x.att || x.u; if (og && og.type === 'orc_ogdruz' && og.models > 0 && real > 0 && !x.who) { const hl = Math.min(real, og.startModels * D(og).W - og.wounds); if (hl > 0) { og.wounds += hl; announce(CUR, ev, `Bastón de madera de pantano: ${og.name} recupera ${hl} Herida${hl > 1 ? 's' : ''} por las heridas sin salvar causadas`, { k: 'hold', id: og.id, owner: og.owner }); } } } // Bastón de madera de pantano (Ogdruz): por cada herida sin salvar causada con el arma puede recuperar una perdida
