@@ -1,7 +1,7 @@
 // Oráculo 2 — Movimiento (Core p.122-125 «Basic Movement», «Marching», «Enemy Sighted», maniobras «Turn», «Move Backwards/Sideways»).
 // Independiente del motor: los valores esperados salen del TEXTO (avance ≤ M; marcha ≤ 2M, columna 3M, solo avanzar/virar; atrás y de lado a mitad de M;
 // girar 90° gasta ¼ de M y se sigue avanzando; «Enemy Sighted»: enemigo (no huido) a ≤ 8" al empezar a marchar → prueba de Ld).
-// MUT=F|M|B|T|E|H|K: cambia la expectativa del oráculo (avance / marcha ×2 / atrás-lado / giro / avistado / huido) → debe discrepar el motor.
+// MUT=F|M|B|T|E|H|K|V: cambia la expectativa del oráculo (avance / marcha ×2 / atrás-lado / giro / avistado / huido) → debe discrepar el motor.
 import { R, DATA, game, U, put, cur } from '../auto/behavior/lib3.mjs';
 const MUT = process.env.MUT || '';
 let n = 0, fallos = 0; const bad = (m) => { if (fallos++ < 12) console.log('FALLO', m); };
@@ -41,6 +41,15 @@ for (const [files, col] of [[2, true], [3, true], [5, false], [10, false]]) {
   if (!okIn || okOut) bad(`${files} modelos de frente (${col ? 'columna' : 'combate'}): marcha ${lim - 0.4}" ok=${okIn} / ${lim + 0.4}" ok=${okOut}`);
   const ct = R.chargeTargets(s, a); void ct;
 }
+// Reserve Move (Core p.177): al final de la fase de Disparo, salvo que cargara, marchara o huyera en el Movimiento; mueve como en Movimiento básico (≤ M, maniobra normal), no marcha
+{ const M = DATA.UNITS.state_troops.M; const orig = DATA.UNITS.state_troops.sr; DATA.UNITS.state_troops.sr = [...orig, 'reserveMove'];
+  for (const [flag, can] of [['', true], ['marched', false], ['charged', false], ['fleeing', false]]) for (const ph of ['move', 'shoot']) {
+    const { s, a } = mk('state_troops', 2); s.phase = ph; if (flag) a[flag] = true; cur(s); n++;
+    const r = R.previewMove(s, a.id, { x: a.x, y: a.y - (M - 0.3), face: a.face }, false, true); const want = ph === 'shoot' && can && MUT !== 'V';
+    if (r.ok !== want) bad(`Reserve move fase ${ph} ${flag || 'sin banderas'}: ok=${r.ok}, libro ${want}`);
+    if (ph === 'shoot' && can) { const r2 = R.previewMove(s, a.id, { x: a.x, y: a.y - (M + 0.4), face: a.face }, false, true); n++; if (r2.ok) bad('Reserve move: avanzó más de M'); }
+  }
+  DATA.UNITS.state_troops.sr = orig; }
 // Enemy Sighted: enemigo no huido a ≤ 8" (hueco entre peanas) → prueba de Ld al marchar; a > 8" o huido → sin prueba
 for (const gapW of [3, 7.5, 9, 12]) for (const fl of [false, true]) {
   const { s, a } = mk('state_troops', 40 - gapW - 6, fl); const e = s.units.find((u) => u.owner === 1); const gap = R.ocDist(a, e); n++;
