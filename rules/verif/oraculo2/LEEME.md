@@ -151,3 +151,9 @@ Mapas medidos sobre las imágenes del PDF con rejilla de 6" (la medición está 
 - `disparayhuye.mjs` (72): Fire & Flee — solo si el hueco ≥ M del cargador; la huida es el mayor de 2D6 (descarta el menor). Mutaciones O/S detectadas.
 - `vanguardia.mjs` (20): Vanguard — avance ≤ M sin marcha, sin cargas en el turno 1 (FAQ p.180), Exploradores no hacen Vanguardia (FAQ p.13). Mutaciones M/C detectadas.
 - `persecucion.mjs` (29): persecución y arrollar (Core p.156). **Fallo real corregido (v966)**: la persecución avanzaba en pasos de 0,25\" y perdía el resto (hasta 0,25\") antes del contacto. Mutaciones P/C detectadas.
+
+### Cierre de la auditoría v961-v966
+- Reglas verificadas frase a frase contra el Core/FAQ: disparo (impactar y armas), movimiento (avanzar/marchar/columna/Reserve Move/Enemy Sighted), terreno, cargas (alcance, fallida, huida del objetivo, Defender y disparar, Zancada veloz), melé (iniciativa, impactos de carga, Golpe letal, Heridas múltiples, Furia/Frenesí/Odio, Obstinado), Regeneración, Veneno (FAQ), Inestable (FAQ), Pisotón, Overkill/desafíos, Movimiento aleatorio, Disparar y huir, Vanguardia, persecución y arrollar.
+- Fallos reales del motor corregidos: v962 carga fallida contra unidad en huida (se detenía hasta 0,55" antes), v964 Pisotón del Arachnarok y la Esfinge de Guerra (F de la dotación en vez de F5), v965 Overkill de personajes en desafío (nunca se contaba), v966 persecución (perdía hasta 0,25").
+- Partidas IA contra IA tras los cambios (estándar, Leonen, Hollum; 5 cada una, semillas 1000+): 0 violaciones.
+- Sin oráculo propio todavía: coherencia de Escaramuzadores (1"), Exploradores (despliegue a más de 12"), Estupidez, Gran Objetivo/LDV, Seguimiento (Give Ground), Rally.
