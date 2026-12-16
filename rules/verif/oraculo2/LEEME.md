@@ -144,3 +144,5 @@ Mapas medidos sobre las imágenes del PDF con rejilla de 6" (la medición está 
 - `obstinado.mjs` (5): Stubborn solo la primera Prueba de Rotura, también con más del doble de FU. Mutaciones S/N detectadas.
 - `regeneracion.mjs` (16): Flammable/Warp-spawned vs Regeneración. `veneno.mjs` (4): Poisoned Attacks según la FAQ p.175 (+2 a herir con 6 natural, no herida automática). Mutaciones detectadas.
 - `zancada.mjs` (120): Swiftstride según FAQ p.176 (declarar hasta M+9, +D6 opcional a la tirada de carga con popup, el personaje sin la regla anula el bonus). Mutaciones C/J/O detectadas.
+- `pisoton.mjs` (240): Stomp Attacks (X) — impactos automáticos, X con dados, F sin modificar, el último ataque, tabla de herir del Core p.149. **Fallo real corregido (v964)**: Arachnarok y Esfinge de Guerra pisoteaban con la F de su dotación (F3/F4) en vez de la suya (F5). Mutaciones S/N detectadas.
+- `inestable.mjs` (24): Unstable — pérdida de Heridas igual al margen de derrota (Guerreros Esqueleto) y sin regeneración (FAQ p.180). Mutación M detectada. Terror ya cubierto por panico.mjs y combate.mjs.
