@@ -1,7 +1,7 @@
 // Motor de reglas determinista (RNG sembrado). Funciona en Node y navegador.
 // Basado en Warhammer: The Old World (Core Rulebook). Ver /rules/spec_*.md para las fuentes.
 import { CHAOS_REWARDS, RUIN_IDS, rewardRolls, mixMinOf, ctInfCav, ctInf, champItemsOf, FACTIONS, marksFor, cmdAllowed, WIZ_LORES, yyOptions, YY_SPELLS, UNITS, SPELLS, LORES, ITEMS, RULES, ARROWS, hasBow, baseOf, unitCost, optView, optList, normArmy, itemsCost, handN, generalType, compOf, allyKindOf, allyName } from './data.js';
-import { CONTACT, segDist, segClipRect, baseFrac, modelWithin, skActive, mpRects, losSweep, losEdge, circPolyDist, wheelPath, wheelPoses, wheelPosesX, polyDist, dims, lanceK, lanceRanks, arcFrame, modelLocal, cellsLocal, flankRects, footOverlap, corners, polysOverlap, unitDist, terrainPoly, inRect, inTable, sideOf, angDiff, normAng, segHitsRect, pointRectDist, rectRectDist } from './geom.js';
+import { CONTACT, segDist, segClipRect, baseFrac, modelWithin, skActive, mpRects, losSweep, losEdge, circPolyDist, wheelPath, wheelPoses, wheelPosesX, wpSimX, polyDist, dims, lanceK, lanceRanks, arcFrame, modelLocal, cellsLocal, flankRects, footOverlap, corners, polysOverlap, unitDist, terrainPoly, inRect, inTable, sideOf, angDiff, normAng, segHitsRect, pointRectDist, rectRectDist } from './geom.js';
 // FAQ Core p.14: los Escaramuzadores no tienen arcos de flanco ni retaguardia (todos los arcos son frontales), tampoco trabados en combate
 const sideOfS = (t, f) => (t && t.skirm !== false && t.type && UNITS[t.type] && has(t, 'skirmish') && !arc90(t) ? 'front' : sideOf(t, f));
 // v907 FAQ 1.5.3 (FoF p.56, p.90, p.98 «Dispersed Formation»): «unlike most Skirmishers, models with this special rule do not have a 360° vision arc; they instead have a 90° vision arc, corresponding to their front arc» (Formación dispersa; personajes en Pegaso / Pegaso con barda)
@@ -933,7 +933,7 @@ function nearestFeasible(p0, L, C, feas) {
 // v971 — colocación «lo más cerca posible» de un punto, EXACTA: rectángulo de la unidad con rumbo fijo; las regiones prohibidas (otras unidades con su hueco, terreno, bordes de mesa) son polígonos de Minkowski con esquinas redondeadas;
 // el punto legal más cercano está en su frontera: rectas = ejes de separación (los 2 de cada rectángulo) desplazados por la suma de semiextensiones + hueco; circunferencias de radio = hueco en los vértices de la suma. La legalidad final la decide checkPlacement.
 // extra = {lines, circles, feas}: restricciones adicionales (zona de despliegue, distancia a un elemento…). Devuelve {x,y} o null.
-export function placeNearest(s, u, face, p0, { enemyGap = 1, extra = null } = {}) {
+export function placeNearest(s, u, face, p0, { enemyGap = 1, extra = null, ign = [] } = {}) {
   const dm = dims(u), cu = Math.cos(face), su = Math.sin(face), au = { x: cu, y: su }, bu = { x: -su, y: cu };
   const ext = (a, b, d, w, n) => Math.abs(n.x * a.x + n.y * a.y) * d / 2 + Math.abs(n.x * b.x + n.y * b.y) * w / 2; // semiextensión de un rectángulo (ejes a,b; fondo d, ancho w) sobre la normal n
   const L = [], C = [], hx = (Math.abs(cu) * dm.d + Math.abs(su) * dm.w) / 2, hy = (Math.abs(su) * dm.d + Math.abs(cu) * dm.w) / 2;
@@ -941,14 +941,14 @@ export function placeNearest(s, u, face, p0, { enemyGap = 1, extra = null } = {}
   const cornersOf = (x, y, a, b, d, w) => [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([f, l]) => ({ x: x + a.x * f * d / 2 + b.x * l * w / 2, y: y + a.y * f * d / 2 + b.y * l * w / 2 }));
   const uc = cornersOf(0, 0, au, bu, dm.d, dm.w);
   const obst = []; // {x,y,a,b,d,w,g}
-  for (const e of s.units) { if (e.models <= 0 || e.id === u.id) continue; const de = dims(e); obst.push({ x: e.x, y: e.y, a: { x: Math.cos(e.face), y: Math.sin(e.face) }, b: { x: -Math.sin(e.face), y: Math.cos(e.face) }, d: de.d, w: de.w, g: e.owner !== u.owner ? enemyGap + 1e-9 : 1e-9 }); }
+  for (const e of s.units) { if (e.models <= 0 || e.id === u.id || ign.includes(e.id)) continue; const de = dims(e); obst.push({ x: e.x, y: e.y, a: { x: Math.cos(e.face), y: Math.sin(e.face) }, b: { x: -Math.sin(e.face), y: Math.cos(e.face) }, d: de.d, w: de.w, g: e.owner !== u.owner ? enemyGap + 1e-9 : 1e-9 }); }
   for (const t of s.terrain) { if (t.kind === 'deco') continue; obst.push({ x: t.x, y: t.y, a: { x: 1, y: 0 }, b: { x: 0, y: 1 }, d: t.w, w: t.h, g: 1e-9 }); }
   for (const o of obst) {
     for (const n of [o.a, o.b, au, bu]) for (const sg of [1, -1]) L.push({ a: n.x, b: n.y, c: n.x * o.x + n.y * o.y + sg * (ext(o.a, o.b, o.d, o.w, n) + ext(au, bu, dm.d, dm.w, n) + o.g) });
     if (o.g > 1e-6) for (const oc of cornersOf(o.x, o.y, o.a, o.b, o.d, o.w)) for (const q of uc) C.push({ x: oc.x - q.x, y: oc.y - q.y, r: o.g });
   }
   if (extra?.lines) L.push(...extra.lines); if (extra?.circles) C.push(...extra.circles);
-  const feas = (x, y) => { const pos = { x, y, face }; return inTable({ ...u, ...pos }, TABLE_W, TABLE_H) && !checkPlacement(s, u, pos, { enemyGap }) && (!extra?.feas || extra.feas(x, y)); };
+  const feas = (x, y) => { const pos = { x, y, face }; return inTable({ ...u, ...pos }, TABLE_W, TABLE_H) && !checkPlacement(s, u, pos, { enemyGap, ignore: ign }) && (!extra?.feas || extra.feas(x, y)); };
   return nearestFeasible(p0, L, C, feas);
 }
 // v971 — «se aparta el terreno la mínima distancia posible» EXACTO: antes solo en 4 direcciones y en pasos de 0,05"/0,25". La región prohibida de cada obstáculo es un rectángulo con las esquinas redondeadas (suma de Minkowski con el hueco exigido);
@@ -2136,6 +2136,15 @@ function stirEntryPos(s, u, x) {
 }
 // v843q (punto 4): orientación FRONTAL de despliegue = hacia el enemigo / el centro de la mesa según la zona del jugador (s.fwd, definido por escenario); invierno: hacia el centro por la franja
 export function deployFace(s, u) { return s.winter && u.type === 'goods_cart' ? 0 : s.winter ? (((s.zones[u.owner].y0 + s.zones[u.owner].y1) / 2 < TABLE_H / 2) ? Math.PI / 2 : -Math.PI / 2) : s.fwd[u.owner]; }
+// v975 — despliegue automático EXACTO: la rejilla de 1" es solo la preferencia de la IA (primer hueco); si no encuentra hueco, la existencia de un emplazamiento legal se decide de forma continua
+// (placeNearest: el punto legal más cercano al centro de la zona, con las rectas de la zona como candidatos y la legalidad de la zona como filtro exacto).
+export function exactSpotIn(s, u, face, Z, inZ, ign = []) {
+  const dm = dims(u), cu = Math.cos(face), su = Math.sin(face), hx = (Math.abs(cu) * dm.d + Math.abs(su) * dm.w) / 2, hy = (Math.abs(su) * dm.d + Math.abs(cu) * dm.w) / 2;
+  const lines = [{ a: 1, b: 0, c: Z.x0 + hx }, { a: 1, b: 0, c: Z.x1 - hx }, { a: 0, b: 1, c: Z.y0 + hy }, { a: 0, b: 1, c: Z.y1 - hy }];
+  const feas = (x, y) => x - hx >= Z.x0 - 1e-9 && x + hx <= Z.x1 + 1e-9 && y - hy >= Z.y0 - 1e-9 && y + hy <= Z.y1 + 1e-9 && inZ({ x, y, face });
+  const r = placeNearest(s, u, face, { x: (Z.x0 + Z.x1) / 2, y: (Z.y0 + Z.y1) / 2 }, { enemyGap: 1, extra: { lines, feas }, ign });
+  return r ? { x: r.x, y: r.y, face } : null;
+}
 function placeIn(s, u, Z) {
   const d = dims(u);
   for (let y = Z.y0 + d.d / 2; y <= Z.y1 - d.d / 2 + 1e-6; y += 1) for (let x = Z.x0 + d.w / 2; x <= Z.x1 - d.w / 2 + 1e-6; x += 1) {
@@ -2143,6 +2152,7 @@ function placeIn(s, u, Z) {
     if ((Z.poly || Z.excl) && !zoneHas(Z, corners({ ...u, ...pos }))) continue;
     if (!checkPlacement(s, u, pos, { enemyGap: 1 })) { Object.assign(u, pos); return true; }
   }
+  { const face = s.winter && u.type === 'goods_cart' ? 0 : s.winter ? ((Z.y0 + Z.y1) / 2 < TABLE_H / 2 ? Math.PI / 2 : -Math.PI / 2) : s.fwd[u.owner]; const q = exactSpotIn(s, u, face, Z, (pp) => !(Z.poly || Z.excl) || zoneHas(Z, corners({ ...u, ...pp }))); if (q) { Object.assign(u, q); return true; } }
   return false;
 }
 function autoFlank(s) {
@@ -2349,6 +2359,7 @@ function spotIn(s, u, ign, Z, owner, fa) {
       const pos = { x, y, face: fa };
       if (!checkPlacement(s, u, pos, { ignore: ign, enemyGap: 1 }) && inZone(s, owner, corners({ ...u, ...pos }), u)) { Object.assign(u, pos); return true; }
     }
+    { const q = exactSpotIn(s, u, fa, Z, (pp) => inZone(s, owner, corners({ ...u, ...pp }), u), ign); if (q) { Object.assign(u, q); return true; } }
     u.files = f0;
   }
   return false;
@@ -5887,6 +5898,55 @@ function placeCharge(s, c, t, offX = null) {
   return { x: t.x + n.x * (hn + C.d / 2) + tg.x * off, y: t.y + n.y * (hn + C.d / 2) + tg.y * off, face };
 }
 
+// v975 — RODEO EXACTO de una carga bloqueada (Core p.126 «Manoeuvring During A Charge»: «a charging unit may wheel ONCE, at any point, during its move» y luego «moves straight ahead … and stops as soon as the two units touch»;
+// Core p.131: «if the charging unit is able to wheel to avoid the unit and complete its charge, it should»). Antes: una sinusoide con coste π²·off²/(4L) y desplazamientos fijos de 0,5" a 6".
+// Recorrido legal = recto a · un giro de ala θ (sobre la esquina delantera izquierda o derecha) · recto b hasta el PRIMER contacto con el objetivo con una esquina delantera sobre el punto X del borde enemigo; después viene el giro gratuito
+// de alineación (la pose final `pos` ya la fija placeCharge). Dado (lado, esquina, θ) el sistema a·dir(f0) + b·dir(f1) = F3 − F2(0) es lineal 2×2: a y b son EXACTOS (sin muestreo); θ se barre cada 0,5° y la mejor se afina por bisección hasta el borde de factibilidad.
+// Barrido: poses de wheelPosesX (cada 0,1" + poses exactas de contacto esquina↔arista) comprobadas con checkPlacement; antes de la última pose no puede haber contacto con el objetivo (si no, el primer contacto sería anterior).
+// Devuelve {cost, a, b, theta, side} con el mínimo coste legal, o null. Coste = a + b + θ·ancho (el modelo exterior de un giro recorre θ·ancho, Core p.123).
+export function chargeDetour(s, u, t, pos, ign, dist, total) {
+  const dm = dims(u), d = dm.d, w = dm.w, r = w / 2, f0 = u.face, d0 = { x: Math.cos(f0), y: Math.sin(f0) };
+  if (dm.lance) { // La Lanza no es un bloque rectangular (su huella es el casco de los rangos 1,2,3… y el texto de FoF no define el giro de ala de ese casco): conserva el rodeo lateral aproximado anterior (desviación sinusoidal)
+    const L = Math.hypot(pos.x - u.x, pos.y - u.y), wh = Math.abs(angDiff(pos.face, u.face)) * w / 2, need = Math.max(dist, L) + (wh > 0.3 ? wh : 0), N = Math.max(2, Math.ceil(L / 0.75)), tx = -Math.sin(pos.face), ty = Math.cos(pos.face);
+    for (const off of [0.5, -0.5, 1, -1, 1.5, -1.5, 2, -2, 3, -3, 4, -4, 6, -6]) {
+      if (need + Math.PI * Math.PI * off * off / (4 * Math.max(L, 1)) > total + 1e-6) continue;
+      let free = true; for (let k = 1; k < N && free; k++) { const f = k / N, q = { x: u.x + (pos.x - u.x) * f + tx * off * Math.sin(Math.PI * f), y: u.y + (pos.y - u.y) * f + ty * off * Math.sin(Math.PI * f), face: lerpFace(u.face, pos.face, f) }; if (checkPlacement(s, u, q, { ignore: ign, enemyGap: 0 }) && unitDist({ ...u, ...q }, t) > 0.6) free = false; }
+      if (free) return { cost: need, a: L, b: 0, theta: 0, side: 1, lance: true };
+    }
+    return null;
+  }
+  const F0 = { x: u.x + d0.x * d / 2, y: u.y + d0.y * d / 2, f: f0 }, tp = corners(t), cp = Math.cos(pos.face), sp = Math.sin(pos.face);
+  const obs = [...s.units.filter((o) => o.models > 0 && o.id !== u.id).flatMap((o) => [corners(o), ...flankRects(o)]), ...s.terrain.filter((q) => !q.temp).map((q) => terrainPoly(q))];
+  const rectAt = (F) => { const c = Math.cos(F.f), sn = Math.sin(F.f), x = F.x - c * d / 2, y = F.y - sn * d / 2; return { x, y, face: F.f }; };
+  const best = { v: null };
+  const tryPath = (X, sgC, sgW, th) => { // X: punto de contacto; sgC: esquina delantera (±1); sgW: giro a la izquierda (+1) o a la derecha (−1)
+    const f1 = f0 + sgW * th, c1 = Math.cos(f1), s1 = Math.sin(f1);
+    const cx = X.x - (c1 * d / 2 - s1 * sgC * w / 2), cy = X.y - (s1 * d / 2 + c1 * sgC * w / 2); // centro de la unidad en el primer contacto
+    const F3 = { x: cx + c1 * d / 2, y: cy + s1 * d / 2 }, F2 = wpSimX(F0, sgW > 0 ? 'L' : 'R', th, r);
+    const dx = F3.x - F2.x, dy = F3.y - F2.y, D = d0.x * s1 - d0.y * c1; if (Math.abs(D) < 1e-9) return null;
+    const a = (dx * s1 - dy * c1) / D, b = (d0.x * dy - d0.y * dx) / D; if (a < -1e-9 || b < -1e-9) return null;
+    const cost = a + b + th * w; if (Math.max(dist, cost) > total + 1e-6) return null;
+    if (best.v && cost >= best.v.cost - 1e-12) return null;
+    if (checkPlacement(s, u, { x: cx, y: cy, face: f1, files: u.files }, { ignore: ign, enemyGap: 0 })) return null;
+    if (polysOverlap(corners({ ...u, x: cx, y: cy, face: f1 }), tp, CONTACT)) return null; // solapa al objetivo: no es un contacto
+    const path = { r, segs: [['S', Math.max(0, a) / r], [sgW > 0 ? 'L' : 'R', th], ['S', Math.max(0, b) / r]] };
+    const poses = wheelPosesX(F0, path, 0.1, d, w, obs);
+    for (let i = 1; i < poses.length; i++) { const q = rectAt(poses[i]); if (checkPlacement(s, u, { ...q, files: u.files }, { ignore: ign, enemyGap: 0 })) return null; if (i < poses.length - 1 && polyDist(corners({ ...u, ...q }), tp) <= CONTACT) return null; }
+    best.v = { cost, a, b, theta: th, side: sgW, corner: sgC, X };
+    return best.v;
+  };
+  const Xs = [1, -1].map((sg) => ({ sg, X: { x: pos.x + cp * d / 2 - sp * sg * w / 2, y: pos.y + sp * d / 2 + cp * sg * w / 2 } }));
+  const STEP = globalThis.__MUT_DETOUR || Math.PI / 360; // 0,5° (la mutación del oráculo lo sube a 15°)
+  for (const { sg, X } of Xs) for (const sw of [1, -1]) {
+    let prevFeas = null;
+    for (let th = STEP; th <= Math.PI / 2 + 1e-9; th += STEP) {
+      const v = tryPath(X, sg, sw, th);
+      if (v && v.theta === th && !(prevFeas === th - STEP)) { /* refina hacia θ menor (más barato) hasta el borde de factibilidad */ let lo = Math.max(1e-6, th - STEP), hi = th; for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (tryPath(X, sg, sw, m)) hi = m; else lo = m; } }
+      if (v) prevFeas = th;
+    }
+  }
+  return best.v;
+}
 // v843x — TRAYECTORIA DE LA CARGA LIBRE (Core p.121-130 «Charge Move»: giro de carga + recorrido en línea recta; la distancia no puede superar el alcance tirado; no se atraviesa a otra unidad; el borde delantero queda en contacto y alineado con el borde enemigo).
 // El jugador elige el PUNTO DE CONTACTO a lo largo de todo el borde enemigo (continuo, no cuatro posiciones): offset o ∈ [−lim, +lim] desde el centro del borde. La carga es posible en o si (1) el recorrido real, max(distancia declarada, recta hasta el contacto) [+ rueda si no es opcional], no supera el alcance; (2) el sitio final es legal (checkPlacement); (3) el recorrido recto desde donde está no atraviesa a otra unidad ni terreno impasable.
 export function chargeSpan(s, u, t, dist, total) {
@@ -5897,7 +5957,7 @@ export function chargeSpan(s, u, t, dist, total) {
     const blockedAt = (p, off) => { const N = Math.max(2, Math.ceil(Math.hypot(p.x - u.x, p.y - u.y) / 0.75)), tx = -Math.sin(p.face), ty = Math.cos(p.face); for (let k = 1; k < N; k++) { const f = k / N, w = off * Math.sin(Math.PI * f), q = { x: u.x + (p.x - u.x) * f + tx * w, y: u.y + (p.y - u.y) * f + ty * w, face: lerpFace(u.face, p.face, f) }; if (checkPlacement(s, u, q, { ignore: [t.id], enemyGap: 0 }) && unitDist({ ...u, ...q }, t) > 0.6) return true; } return false; };
     const ok = (o) => { const p = placeCharge(s, u, t, o), L = Math.hypot(p.x - u.x, p.y - u.y); if (Math.max(dist, L) > total + 1e-6) return false; if (checkPlacement(s, u, { x: p.x, y: p.y, face: p.face, files: u.files }, { ignore: [t.id], enemyGap: 0 })) return false;
       if (!blockedAt(p, 0)) return true; // camino recto libre; si no, Contacto accidental / obstáculo (Core p.131): la unidad debe virar para esquivar si puede y le alcanza el movimiento
-      const w = wheelOf(p), need = Math.max(dist, L) + (w > 0.3 ? w : 0); for (const off of [0.5, -0.5, 1, -1, 1.5, -1.5, 2, -2, 3, -3, 4, -4, 6, -6]) if (!blockedAt(p, off) && need + Math.PI * Math.PI * off * off / (4 * Math.max(L, 1)) <= total + 1e-6) return true; return false; };
+      return !!chargeDetour(s, u, t, p, [t.id], dist, total); }; /* v975: rodeo exacto recto–giro de ala–recto (Core p.126/131) */
     const n0 = Math.max(8, Math.ceil(2 * lim / 0.25)), xs0 = Array.from({ length: n0 + 1 }, (_, j) => -lim + 2 * lim * j / n0), fl0 = xs0.map(ok), ivs = [];
     /* v971: una ventana válida más estrecha que la rejilla de 0,25" (hueco entre dos unidades casi justo del ancho de la unidad) pasaba inadvertida: entre dos muestras inválidas se afina a 0,05" (solo donde la pose final ya es legal, comprobación barata) */
     const endOk = (o) => { const p = placeCharge(s, u, t, o), L = Math.hypot(p.x - u.x, p.y - u.y); return Math.max(dist, L) <= total + 1e-6 && !checkPlacement(s, u, { x: p.x, y: p.y, face: p.face, files: u.files }, { ignore: [t.id], enemyGap: 0 }); };
@@ -6444,12 +6504,16 @@ function* doChargeG(s, u, t, ev, forced = false, opts = {}) {
       // Contacto accidental en una carga (Core p.131): si puede virar para esquivar y completar la carga, debe hacerlo
       if (bu) {
         const L = Math.hypot(pos.x - u.x, pos.y - u.y);
-        for (const off of [0.5, -0.5, 1, -1, 1.5, -1.5, 2, -2, 3, -3]) if (!blocked(off) && need + Math.PI * Math.PI * off * off / (4 * Math.max(L, 1)) <= total + 1e-6) { ok = true; logE(ev, `${u.name} vira para esquivar a ${bu.name} y completa la carga`, { k: 'hold', id: u.id, owner: u.owner }); break; }
+        if (chargeDetour(s, u, t, pos, ign, dist, total)) { ok = true; logE(ev, `${u.name} vira para esquivar a ${bu.name} y completa la carga`, { k: 'hold', id: u.id, owner: u.owner }); }
         if (!ok) accBlock = { bu, k0 };
       }
       if (!ok && !bu) { // Core p.126-129: la unidad que carga sigue el camino más corto posible; si una unidad amiga o terreno infranqueable lo cierra, rodea el obstáculo (se prueba un rodeo lateral) siempre que le alcance el movimiento
         const L = Math.hypot(pos.x - u.x, pos.y - u.y);
-        for (const off of [0.5, -0.5, 1, -1, 1.5, -1.5, 2, -2, 3, -3, 4, -4, 6, -6]) if (!blocked(off) && need + Math.PI * Math.PI * off * off / (4 * Math.max(L, 1)) <= total + 1e-6) { ok = true; logE(ev, `${u.name} rodea el obstáculo que le cierra el camino y completa la carga`, { k: 'hold', id: u.id, owner: u.owner }); break; }
+        if (chargeDetour(s, u, t, pos, ign, dist, total)) { ok = true; logE(ev, `${u.name} rodea el obstáculo que le cierra el camino y completa la carga`, { k: 'hold', id: u.id, owner: u.owner }); }
+      }
+      if (!ok && !accBlock && u.jointOff != null) { // v975: carga conjunta (Core p.130): si el hueco exacto que le toca ya no es alcanzable (la compañera ya está trabada y la unidad no puede deslizarse de lado), toma el punto de contacto alcanzable MÁS CERCANO a ese hueco
+        const j0 = u.jointOff; u.jointOff = null; let sp2 = null; try { sp2 = chargeSpan(s, u, t, dist, total); } finally { u.jointOff = j0; }
+        if (sp2) { const o2 = chargeSnap(sp2, Math.max(-sp2.lim, Math.min(sp2.lim, j0))); pos = placeCharge(s, u, t, o2); ok = true; logE(ev, `${u.name} no puede deslizarse hasta su hueco en el frente enemigo; trabará en el punto alcanzable más cercano`, { k: 'hold', id: u.id, owner: u.owner }); }
       }
       if (!ok && !accBlock) logE(ev, `${u.name}: el camino de la carga está bloqueado`, { k: 'hold', id: u.id, owner: u.owner });
     }
