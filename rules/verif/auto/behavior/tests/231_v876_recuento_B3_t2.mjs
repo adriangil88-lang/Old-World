@@ -44,7 +44,7 @@ T('v876-zancada-veloz-huida-opcional', SRC, 'Zancada veloz (FAQ Core p.176): el 
 });
 T('v876-iniciativa-de-carga-por-pulgadas-movidas', SRC, 'Iniciativa por cargar (Core p.146): +1 por pulgada completa MOVIDA antes del contacto; con una rueda cuenta lo que mueve el modelo exterior (p.124), no solo la distancia en línea recta', () => {
   const s = game([{ type: 'state_troops', models: 10 }], [{ type: 'state_troops', models: 10 }], { f: ['empire', 'empire'], phase: 'move' });
-  const u = put(U(s, 'state_troops', 0), 36, 40), t = put(U(s, 'state_troops', 1), 44, 33, Math.PI * 0.75); cur(s);
+  const u = put(U(s, 'state_troops', 0), 36, 39.3), t = put(U(s, 'state_troops', 1), 44, 33, Math.PI * 0.75); cur(s); // v977: con el coste exacto de la rueda (recto · giro · recto) el mínimo desde y=40 es 10,07" (> 4+6); se acerca la unidad 0,7" para que el alcance de 10" baste
   const gap = GEOM.unitDist(u, t); dice(6, 6); diceAll(1);
   const r = asks(s, (c) => { const ev = []; cur(c); R.doCharge(c, by(c, u), by(c, t), ev); return ev; }, [0, 1], (n) => (n.title.includes('Reacción') ? 'hold' : undefined));
   const q = by(r.s, u);
