@@ -224,3 +224,9 @@ Ver las notas v975b: rodeo de carga exacto también para la Lanza y con contacto
 - Contactos laterales: con un solo giro más recta, la fuerza bruta independiente (θ, a en rejilla fina) confirma que una unidad ancha no alcanza desplazamientos laterales mayores de ≈1" sobre un objetivo estrecho; el motor coincide.
 - Piedra de las Manadas y elementos «6" at its widest point» (Core p.272): se mantiene el cuadrado de 6". El Core mide los elementos rectangulares por sus lados («12" x 18" hill»), por lo que «widest point» se lee como la mayor dimensión transversal de lados, no como la diagonal. Si se prefiere la lectura de la diagonal (≈4,24" de lado), es un cambio de una constante (`HS`/`SC.herd`).
 - Verificación: oráculos cargas (251), contactoexacto (50), rodeocarga (18; MUT=D detecta), cargafallida (18), escaramuzadores (108), giroala (360): 0 discrepancias.
+
+## Oráculo «listas» (auditoría independiente de composición)
+`SEED=977 node listas.mjs` — 42.575 comprobaciones, 0 discrepancias; `MUT=B` (borde de básicas estricto) da 261 y lo detecta.
+Cubre: porcentajes de personajes/básicas/especiales/raras en el borde exacto (legal) y un punto más allá (ilegal) en todas las facciones; los 18 Ejércitos de Infamia con la tabla transcrita de los textos (aj_*.txt, cathay_dawn.txt, renegade_web.txt) y los máximos de mercenarios; mínimo 3 unidades de tropa; General; destacamentos (≥5 modelos, ≤ mitad, ≤2, sin mando); un solo portaestandarte; personajes con nombre únicos.
+Falsos positivos del oráculo resueltos: regla de Exploradores silvanos (0-1 por 1.000 pts pasa a Básica, correcta según FoF), clave regimental normalizada, mensajes «Especiales: máximo» / «Exiliados: Especiales máximo 33 %».
+No cubre: contingentes aliados (≤25 %), reglas de selección por General (promociones específicas de cada lista).
