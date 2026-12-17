@@ -5077,12 +5077,14 @@ export function catsOf(army, list = 'grand', limit = 2000) {
     if (list === 'wild') { const nc = army.filter((e) => e.models && (e.type === 'bm_centigor_chief' || e.type === 'bm_ghorros')).length; for (let i = 0; i < nc; i++) move(['bm_centigors', 'bm_centigors_sons'], 'special', 'core'); } // 0-1 Manada de Centigors como Básica por cada Jefe Centigor
     return cats;
   }
-  if (has(['bm_beastlord', 'bm_beastlord_tusk', 'bm_wargor'])) move(['bm_bestigor'], 'special', 'core');
-  if (has(['bm_doombull', 'bm_gorebull'])) { move(['bm_minotaurs', 'bm_minotaurs_gw'], 'special', 'core'); move(['bm_ghorgon'], 'rare', 'special'); }
-  if (has(['bm_gbs', 'bm_bs'])) move(['bm_jabberslythe', 'bm_cygor'], 'rare', 'special');
-  if (has(['dw_king', 'dw_king_shield'])) move(['dw_longbeards'], 'special', 'core');
+  const genT = generalOf(army)?.type || '', isGen = (ids) => ids.includes(genT); // v978: «If your General is a …» (rh.txt:3793-3806, fof.txt:329/6037, web_v910 W10-CATHAY): cuenta el General, no que el personaje esté en el ejército
+  if (isGen(['bm_beastlord', 'bm_beastlord_tusk', 'bm_wargor'])) move(['bm_bestigor'], 'special', 'core');
+  if (isGen(['bm_doombull', 'bm_gorebull'])) { move(['bm_minotaurs', 'bm_minotaurs_gw'], 'special', 'core'); move(['bm_ghorgon'], 'rare', 'special'); }
+  if (isGen(['bm_gbs', 'bm_bs'])) move(['bm_jabberslythe', 'bm_cygor'], 'rare', 'special');
+  if (isGen(['dw_king', 'dw_king_shield'])) move(['dw_longbeards'], 'special', 'core');
   move(['dw_rangers'], 'rare', 'core');
-  if (has(['he_handmaiden'])) move(['he_sisters'], 'rare', 'core');
+  if (isGen(['he_handmaiden'])) move(['he_sisters'], 'rare', 'core');
+  if (list === 'grand' && /^black_(warboss|bigboss)(_boar|_chariot)?$/.test(genT)) move(['black_orcs'], 'special', 'core'); // rh.txt:334: «If your General is a Black Orc Boss, 0-1 Black Orc Mob may be taken as a Core choice»
   if (list === 'nomad') { // ¡Waaagh! Nómada: Jinetes de Jabalí básicos con un Jefe orco; Carro de Orcos Negros básico con un Jefe Negro
     const gen = generalOf(army); // FAQ RH: Jinetes de Jabalí como Básica solo si el General es un Jefe de Guerra Orco
     if (gen && ['orc_warboss', 'orc_warboss_boar', 'orc_warboss_wyvern'].includes(gen.type)) move(['boar_riders'], 'special', 'core'); // FAQ RH: basta con que el General sea un Jefe de Guerra Orco (no se exige otro personaje montado)
@@ -5116,8 +5118,8 @@ export function catsOf(army, list = 'grand', limit = 2000) {
   if (list === 'grand' && army.some((e) => e.models && UNITS[e.type].faction === 'ct')) {
     const per = per1k(limit);
     { const gt = generalOf(army)?.type || ''; if (/^ct_(gatemaster|gatekeeper)/.test(gt)) move(['ct_lancers', 'ct_lancers_cdg'], 'special', 'core'); } // v910 H5 (lista actualizada, FAQ Cathay 1.5.2): solo si el General es un Maestro o un Guardián de la Puerta, 0-1 unidad de Lanceros de Jade como Básica (antes: una por cada 1.000 pts)
-    if (has(['ct_shugengan', 'ct_shugengan_gen'])) move(['ct_sentinel', 'ct_sentinel_jade', 'ct_sentinel_obsidian', 'ct_sentinel_granite', 'ct_sentinel_warpstone'], 'rare', 'special');
-    else if (has(['ct_magistrate', 'ct_magistrate_lantern', 'ct_strategist_gen', 'ct_strategist_lantern_gen'])) move(['ct_lanterns', 'ct_lanterns_amb', 'ct_lanterns_hail', 'ct_lanterns_amb_hail'], 'rare', 'special');
+    if (isGen(['ct_shugengan', 'ct_shugengan_gen'])) move(['ct_sentinel', 'ct_sentinel_jade', 'ct_sentinel_obsidian', 'ct_sentinel_granite', 'ct_sentinel_warpstone'], 'rare', 'special');
+    else if (isGen(['ct_magistrate', 'ct_magistrate_lantern', 'ct_strategist', 'ct_strategist_lantern', 'ct_strategist_gen', 'ct_strategist_lantern_gen'])) move(['ct_lanterns', 'ct_lanterns_amb', 'ct_lanterns_hail', 'ct_lanterns_amb_hail'], 'rare', 'special');
   }
   return cats;
 }
