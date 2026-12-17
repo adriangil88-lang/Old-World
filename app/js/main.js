@@ -2720,6 +2720,23 @@ function renderChargeQueue(pb) {
   $('pbCclr').onclick = () => { UI.chargeQ = []; renderPlacebar(); dirty = true; };
   return true;
 }
+// v980 — Probabilidad de llegar de la lista de objetivos de la carga: se calcula de forma INCREMENTAL (un objetivo por turno del navegador, con límite de tiempo y caché por situación) para que el botón «Cargar» responda al instante; antes se calculaba de golpe para todos los objetivos y, con objetivos tapados por otras unidades, la pantalla se quedaba colgada.
+const CHO = { fp: '', m: new Map(), q: [], busy: false };
+const chFp = () => G.s.units.map((x) => x.id + ':' + x.x.toFixed(2) + ',' + x.y.toFixed(2) + ',' + x.face.toFixed(3) + ',' + x.models).join('|') + '#' + G.s.terrain.length + '#' + G.s.turn + G.s.phase;
+function chargeOddsLazy(src, t) {
+  const fp = chFp(); if (CHO.fp !== fp) { CHO.fp = fp; CHO.m.clear(); CHO.q = []; }
+  const k = src.id + '>' + t.id; if (CHO.m.has(k)) return CHO.m.get(k);
+  if (!CHO.q.some((q) => q.k === k)) CHO.q.push({ k, sid: src.id, tid: t.id, src, fp });
+  if (!CHO.busy) { CHO.busy = true; setTimeout(chargeOddsStep, 30); }
+  return undefined;
+}
+function chargeOddsStep() {
+  const job = CHO.q.shift(); if (!job) { CHO.busy = false; return; }
+  let o = null; const same = job.fp === chFp();
+  if (same) { try { const s = G.s, a = byId(s, job.sid) || job.src, b = byId(s, job.tid) || anyById(s, job.tid); if (a && b) o = chargeOdds(s, a, b, { budgetMs: 600 }); } catch { o = null; } CHO.m.set(job.k, o); }
+  if (UI.mode && UI.mode.k === 'charge') { renderPlacebar(); dirty = true; }
+  setTimeout(chargeOddsStep, 0);
+}
 function renderPlacebar() {
   const pb = $('placebar'); const m = UI.mode;
   renderFab();
@@ -2740,7 +2757,7 @@ function renderPlacebar() {
     const odds = (t) => {
       if (!src) return '';
       const dist = unitDist(src, t);
-      if (m.k === 'charge') { let o = null; try { o = chargeOdds(G.s, byId(G.s, src.id) || src, t); } catch { o = null; } if (!o) return ` · ${dist.toFixed(1)}"`; const pc = o.p >= 1 ? '100' : o.p <= 0 ? '0' : (100 * o.p).toFixed(o.p * 100 < 10 || o.p * 100 > 90 ? 1 : 0); return ` · ${dist.toFixed(1)}" · ${pc}% de llegar (recorrido mínimo ${o.req.toFixed(1)}" de ${o.range}" + tirada)${o.exact ? '' : ' *'}`; } // v843y: probabilidad exacta (trayectoria mínima real + todos los modificadores y repeticiones del motor)
+      if (m.k === 'charge') { const o = chargeOddsLazy(src, t); if (o === undefined) return ` · ${dist.toFixed(1)}" · calculando la probabilidad…`; if (!o) return ` · ${dist.toFixed(1)}"`; const pc = o.p >= 1 ? '100' : o.p <= 0 ? '0' : (100 * o.p).toFixed(o.p * 100 < 10 || o.p * 100 > 90 ? 1 : 0); return ` · ${dist.toFixed(1)}" · ${pc}% de llegar (recorrido mínimo ${o.req.toFixed(1)}" de ${o.range}" + tirada)${o.exact ? '' : ' *'}`; } // v843y: probabilidad exacta (trayectoria mínima real + todos los modificadores y repeticiones del motor)
       if (m.k === 'shoot') { const rg = rangedOf(src); return ` · ${dist.toFixed(1)}"${rg ? ' / alcance ' + rg.range + '"' + (dist <= rg.range / 2 ? ' (corto)' : '') : ''}`; }
       return ` · ${dist.toFixed(1)}"`;
     };
