@@ -5564,7 +5564,7 @@ export function armyIssues(army, limit, comp = 'open', list = 'grand', xo = null
   { const once = {}; for (const e of army) if (e.models) for (const k of e.items || []) if (ITEMS[k]?.mut || ITEMS[k]?.gift || ITEMS[k]?.virtue || ITEMS[k]?.fspite) once[k] = (once[k] || 0) + 1; for (const k in once) if (once[k] > 1) out.push(`${ITEMS[k].name}: solo una vez por ejército`); }
   { const hm = army.filter((e) => e.models && UNITS[e.type]?.sr.includes('royalGuard')).length, kt = army.filter((e) => e.models && ['dw_king', 'dw_king_shield', 'dw_thane'].includes(e.type)).length; if (!INF[list] && hm > kt) out.push('Enanos: Guardia real — una unidad de Martilladores por cada Rey o Thane'); }
   const cannons = army.filter((e) => e.models && ['great_cannon', 'mortar'].includes(e.type)).length;
-  if (cannons > Math.floor(limit / 1000) * 3 + (limit < 1000 ? 1 : 0)) out.push('Imperio: demasiados Cañones y Morteros (0-3 por 1.000 pts)');
+  if (cannons > Math.floor(limit / 1000) * 3 + (limit < 1000 && !ALLY_ZERO ? 1 : 0)) out.push('Imperio: demasiados Cañones y Morteros (0-3 por 1.000 pts)'); // FAQ Core: un contingente aliado de menos de 1.000 pts no puede incluir unidades 0-X por 1.000 (ALLY_ZERO); v984: antes sumaba 1 también en el contingente
   if (army.some((e) => e.models && e.type === 'br_pilgrims_rel') && army.filter((e) => e.models && e.type === 'br_pilgrims_rel').length > army.filter((e) => e.models && UNITS[e.type].sr.includes('grailVow')).length) out.push('Bretonia: una Reliquia del Grial por cada personaje o unidad con Voto del Grial');
   if (own('bm') && army.some((e) => e.models && UNITS[e.type].faction === 'bm')) {
     const per = per1k(limit), n = (f) => army.filter((e) => e.models && f(e.type)).length;
