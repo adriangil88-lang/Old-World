@@ -1,7 +1,7 @@
 // Dibujo de la mesa en canvas (coordenadas del mundo en pulgadas).
 import { dims } from './geom.js';
 import { LOOKS as DLOOKS } from './dawn.js';
-import { D, alive, byId, rangedOf, shortName, labelName, unitTag, moveLimits, modelPts, charGeom, fanPU, sees360 } from './rules.js';
+import { D, alive, byId, rangedOf, shortName, labelName, unitTag, moveLimits, modelPts, charGeom, fanPU, sees360, shooterSight } from './rules.js';
 import { FACTIONS, FIG_ALIAS, FIG_PROC, SPELLS, UNITS } from './data.js';
 const CAST_COL = { missile: '#ff7ad9', hex: '#9b6bff', assail: '#ff9b4a', vortex: '#5ac8ff', enchant: '#7be38a', conveyance: '#ffd75a' }; // color del proyectil de magia según el tipo de hechizo
 const fxCol = (e) => (e.k === 'cast' ? CAST_COL[SPELLS[e.spell]?.type] || '#c79bff' : '#ff8a5a');
@@ -1586,6 +1586,8 @@ function t3draw(canvas, s, UI) {
       if (!sees360(sel)) { const dm = dims(sel), c = Math.cos(sel.face), sn = Math.sin(sel.face), px = -sn, py = c, hx = sel.x + c * dm.d / 2, hy = sel.y + sn * dm.d / 2, h = dm.w / 2, k = Math.SQRT1_2, L = r;
         const FL = [hx + px * h, hy + py * h], FR = [hx - px * h, hy - py * h], dL = [c * k + px * k, sn * k + py * k], dR = [c * k - px * k, sn * k - py * k];
         t3poly(ctx, [[FL[0], FL[1], 0.03], [FL[0] + dL[0] * L, FL[1] + dL[1] * L, 0.03], [hx + c * L * 1.0, hy + sn * L * 1.0, 0.03], [FR[0] + dR[0] * L, FR[1] + dR[1] * L, 0.03], [FR[0], FR[1], 0.03]], 'rgba(255,200,90,.10)', 'rgba(255,214,120,.9)', 1.6, [8, 5]); } }
+    if (UI.mode?.k === 'shoot' && UI.targets && UI.targets.length) { /* v984: qué modelos del tirador ven al objetivo (verde = ve, rojo = tapado); objetivo = el señalado o, si no hay, el más cercano */
+      try { const tid = UI.targets.includes(UI.hover) ? UI.hover : UI.targets[0], te = byId(s, tid); if (te && te.models > 0) { for (const m of shooterSight(s, sel, te)) t3poly(ctx, m.c.map((q) => [q.x, q.y, 0.08]), m.seen ? 'rgba(90,230,120,.45)' : 'rgba(235,70,60,.40)', m.seen ? '#7dff9a' : '#ff6a5a', 1.2); } } catch { /* sin vista */ } }
     if (UI.aimMark && (UI.mode?.k === 'shoot' || UI.mode?.k === 'cast')) { // v932: plantilla de 3"/5" visible en el punto de puntería (el diámetro de la plantilla; vórtice: tamaño del hechizo)
       const m9 = UI.mode, sp9 = m9.k === 'cast' ? SPELLS[m9.spell] : null, w9 = m9.k === 'shoot' ? rangedOf(sel) : null;
       const hf = sp9?.hitsFn || '', rad9 = sp9?.vx ? (sp9.vx.size || 3) / 2 : (hf === 'blast5' || hf === 'fist' || w9?.blast5) ? 2.5 : (/^blast3|^flame/.test(hf) || w9?.blast || w9?.blast3) ? 1.5 : 0;
@@ -1665,7 +1667,7 @@ function t3draw(canvas, s, UI) {
   for (const it of items) it.f();
   // flechas / efectos
   t3rivalA(ctx, s, UI);
-  if (UI.mode?.k === 'place' && UI.ghost && sel) t3arrow(ctx, { x: sel.x, y: sel.y }, { x: UI.ghost.x, y: UI.ghost.y }, 'rgba(255,255,255,.7)', 0.14, [0.4, 0.4], 0.5, viaOf(UI.ghost, UI.ghost));
+  if (UI.mode?.k === 'place' && UI.ghost && sel) t3arrow(ctx, { x: sel.x, y: sel.y }, { x: UI.ghost.x, y: UI.ghost.y }, 'rgba(255,255,255,.7)', 0.14, [0.4, 0.4], 0.5, UI.ghostPoses && UI.ghostPoses.length > 1 ? UI.ghostPoses : viaOf(UI.ghost, UI.ghost));
   UI.fx = (UI.fx || []).filter((f) => t - f.t0 < f.ttl);
   for (const f of UI.fx) {
     if (t < f.t0) continue;

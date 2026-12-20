@@ -2708,6 +2708,7 @@ function checkGhost() {
     UI.ghostOk = !!rl && !far && !bad; UI.ghostMsg = far ? 'Máximo 12" desde su posición original' : bad ? (bad.startsWith('A menos') ? 'No a 6" o menos del enemigo' : bad) : 'Colócala a 12" o menos del origen';
   } else if (m.k === 'place') {
     const r = previewMove(s, m.id, UI.ghost, m.march, m.reserve);
+    UI.ghostPoses = r.ok && r.poses && r.poses.length > 1 ? r.poses.filter((q, i) => i % Math.ceil(r.poses.length / 30) === 0).map((q) => ({ x: q.x, y: q.y })) : null; /* v984: el camino REAL (giro de ala + avance) que el motor valida, no la recta */
     UI.ghostOk = r.ok; UI.ghostMsg = r.ok ? `Coste ${r.cost.toFixed(1)}" de ${r.limit}"` : r.reason + (r.tooLong ? ' → Para girar en el sitio usa «⟲ 90°», «⟳ 90°» o «180°» (Turn, Core p.124: ¼ del Movimiento por cada 90°); cualquier otro ángulo es Reformar (todo el Movimiento, hasta 180°).' : '');
     if (r.blocker) UI.atkHi = { atk: m.id, tgt: r.blocker, role: 'Se mueve', tgRole: 'Bloquea' }; else if (UI.atkHi && UI.atkHi.tgRole === 'Bloquea') UI.atkHi = null; // v843s: se señala QUÉ unidad bloquea el giro de ala
     const mx = UI.maxDist && UI.ghost.mx; // v843q: modo «Distancia máxima»: el mensaje dice si se llega al máximo o se recorta, y por qué
