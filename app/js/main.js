@@ -230,7 +230,7 @@ function tblHTML(t) {
   const need = t.need ? `<div class="tbneed">${t.k === 'grid' && t.hr !== undefined && t.rows[t.hr] && String(t.rows[t.hr][t.hc]) !== String(t.need) ? `Número de la tabla (sin modificadores): <b>${esc(t.rows[t.hr][t.hc])}</b> · con TODOS los modificadores (ver el desglose): ` : 'Necesitas: '}<b>${esc(t.need)}</b></div>` : '';
   const note = t.note ? `<div class="tbnote">${esc(t.note)}</div>` : '';
   if (t.k === 'dice') { // v934: dados reales que ruedan y se detienen en su valor (la animación la lanza pickAck tras dibujar la ventana)
-    return `${cap}<div class="dicegrid">${t.rows.map((r) => `<div class="dgrow"><div class="dglab">${esc(r.lab)}: ${r.dice.length} dado${r.dice.length > 1 ? 's' : ''}</div><div class="dgdice">${r.dice.map((d, i) => `<span class="die3 ${d.ok === null ? '' : d.ok ? 'ok' : 'ko'}" data-v="${d.v}" style="--i:${i}">${d.v}</span>`).join('')}</div>${r.dice.some((d) => d.ok !== null) ? `<div class="dgsum">${r.dice.filter((d) => d.ok).length} superan · ${r.dice.filter((d) => d.ok === false).length} fallan</div>` : ''}</div>`).join('')}</div>${note}`;
+    return `${cap}<div class="dicegrid">${t.rows.map((r) => `<div class="dgrow"><div class="dglab">${esc(r.lab)}: ${esc(r.cnt || (r.dice.length + ' dado' + (r.dice.length > 1 ? 's' : '')))}</div><div class="dgdice">${r.dice.map((d, i) => `<span class="die3 ${d.sup ? 'sup' : d.ok === null ? '' : d.ok ? 'ok' : 'ko'}" ${d.sup ? 'title="Dado repetido (una regla permite repetirlo): cuenta el nuevo"' : ''} data-v="${d.v}" style="--i:${i}">${d.v}</span>`).join('')}</div>${r.dice.some((d) => d.ok !== null) ? `<div class="dgsum">${r.dice.filter((d) => d.ok && !d.sup).length} superan · ${r.dice.filter((d) => d.ok === false && !d.sup).length} fallan${r.dice.some((d) => d.sup) ? ' (los dados tachados se repitieron)' : ''}</div>` : ''}</div>`).join('')}</div>${note}`;
   }
   if (t.k === 'grid') {
     const head = `<tr><th class="tbc">${esc(t.rh || '')}</th>${t.cols.map((c, j) => `<th class="${j === t.hc ? 'tbh hh' : 'tbh'}">${esc(c)}</th>`).join('')}</tr>`;
@@ -515,7 +515,7 @@ function dispatch(a, popt) {
     G.s.askMode = null;
     if (!e.need) throw e;
     G.s = snap;
-    { const rl = rollLog(), fresh = rl.slice(rs.n); rs.n = rl.length; if (fresh.length) showRollBox(rs.title || 'Tirada de dados', fresh, null, false); rs.title = e.need.title; } // v943: los dados tirados desde el aviso anterior ruedan sobre el campo de batalla ANTES de la ventana siguiente
+    { const rl = rollLog(), fresh = rl.slice(rs.n); rs.n = rl.length; if (fresh.length && !(e.need.tbls || []).some((t) => t && t.k === 'dice')) showRollBox(rs.title || 'Tirada de dados', fresh, null, false); rs.title = e.need.title; /* v982: si la ventana que viene ya muestra estos dados reales (impactar/herir/salvaciones), no se enseña antes un cuadro genérico con otro rótulo y el total de todas las fases (p. ej. «Tirada para herir · 13 dados» = 7 heridas + 4 salvaciones + 2 especiales) */ } // v943: los dados tirados desde el aviso anterior ruedan sobre el campo de batalla ANTES de la ventana siguiente
     const vsMe = !!(e.need.ack && e.need.hl && e.need.hl.tgt && (anyById(G.s, e.need.hl.tgt)?.owner === G.myOwner || (G.mode === 'ai' && anyById(G.s, e.need.hl.tgt)?.owner === 0))); // v843s: cuando el humano es el OBJETIVO (disparo, herir, salvaciones, combate) el aviso con la tabla sale como popup antes de las tiradas, también en el turno de la IA
     if (popt && popt.silentAck && e.need.ack && !vsMe) { popt.sink.push({ title: e.need.title, msg: e.need.msg, tbls: e.need.tbls, hl: e.need.hl }); return dispatch({ ...a, ans: { ...(a.ans || {}), [e.need.k]: 'ok' } }, popt); } // v843q: los avisos informativos de la IA no bloquean: se guardan en el paso (panel de tablas) y se contestan solos; no consumen dados
     if (G.mode === 'code' && e.need.p !== G.myOwner) { G.pend = { a: { ...a }, need: e.need }; G.waiting = true; save(); renderAll(); showCodeModal('pend'); return { ok: false, silent: true }; } // v832: decisión del rival en mitad de la acción: se le pasa por código y la acción sigue con su respuesta
@@ -1955,9 +1955,27 @@ document.addEventListener('click', (e) => { // v843q: la razón de una casilla r
   const tb = c.closest('table.stats'), idx = [...c.parentNode.children].indexOf(c), key = tb.rows[0].cells[idx].textContent.trim();
   const u = G.s.units.find((x) => x.id === UI.sel); if (!u) return; const w = statWhy(u, key); if (w) toast(`${key}: ${w}`);
 });
+// v981: botón ⓘ junto a la fila de características: a qué aplica cada una (Core p.30-31 «Characteristics»; usos según las reglas de cada fase)
+const STAT_INFO = [
+  ['M', 'Movimiento', 'Pulgadas que la unidad avanza al mover; marchar lo duplica y cargar usa M más la tirada de carga. También cuenta para evadir, huir y perseguir.'],
+  ['HA', 'Habilidad de Armas', 'Impactar en combate cuerpo a cuerpo: se compara con la HA del enemigo para saber qué hace falta en 1D6 por cada ataque.'],
+  ['HP', 'Habilidad de Proyectiles', 'Impactar al disparar (y con armas de lanzamiento): el resultado necesario en 1D6 depende de la HP, sin comparar con el enemigo.'],
+  ['F', 'Fuerza', 'Herir: se compara con la Resistencia del objetivo para saber qué hace falta en 1D6 tras impactar. Una F alta también reduce la tirada de salvación (perforación).'],
+  ['R', 'Resistencia', 'Defensa al ser herido: se compara con la Fuerza del atacante para decidir qué hace falta para herirte.'],
+  ['H', 'Heridas', 'Heridas que aguanta cada modelo antes de caer; en personajes y monstruos se anotan heridas en vez de retirar modelos.'],
+  ['I', 'Iniciativa', 'Orden de ataque en combate: los modelos con mayor I golpean antes (la carga y otras reglas pueden dar prioridad). También cuenta en algunos chequeos.'],
+  ['A', 'Ataques', 'Cuántos dados de ataque tira cada modelo en combate cuerpo a cuerpo.'],
+  ['Ld', 'Liderazgo', 'Se tira 2D6 contra Ld en chequeos de Pánico, Miedo, Terror, Ruptura y reagrupar; el General da su Ld cercano a otras unidades.'],
+  ['Sv', 'Salvación', 'Tirada en 1D6 para anular una herida (armadura): hace falta sacar este valor o más. «—» indica que no tiene salvación por armadura.'],
+];
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('[data-statinfo]'); if (!b) return; e.stopPropagation();
+  openModal(`<div class="card spcard statsinfo"><h3>Características</h3><ul class="rw-eff">${STAT_INFO.map(([k, n, t]) => `<li><b>${k}</b> · ${esc(n)}: ${esc(t)}</li>`).join('')}</ul><div class="row"><button class="btn primary" id="siClose">Cerrar</button></div></div>`);
+  $('siClose').onclick = closeModal;
+});
 function statRow(d, hi = []) {
   const sv = d.Sv >= 7 ? '—' : d.Sv + '+', H = (k) => (hi.includes(k) ? ' class="hl"' : '');
-  return `<table class="stats"><tr>${['M', 'HA', 'HP', 'F', 'R', 'H', 'I', 'A', 'Ld', 'Sv'].map((h) => `<th${H(h)}>${h}</th>`).join('')}</tr><tr><td${H('M')}>${d.M}</td><td${H('HA')}>${d.WS}</td><td${H('HP')}>${d.BS}</td><td${H('F')}>${d.S}</td><td${H('R')}>${d.T}</td><td${H('H')}>${d.W}</td><td${H('I')}>${d.I}</td><td${H('A')}>${d.A}</td><td${H('Ld')}>${d.Ld}</td><td${H('Sv')}>${sv}</td></tr></table>`;
+  return `<div class="statsw"><table class="stats"><tr>${['M', 'HA', 'HP', 'F', 'R', 'H', 'I', 'A', 'Ld', 'Sv'].map((h) => `<th${H(h)}>${h}</th>`).join('')}</tr><tr><td${H('M')}>${d.M}</td><td${H('HA')}>${d.WS}</td><td${H('HP')}>${d.BS}</td><td${H('F')}>${d.S}</td><td${H('R')}>${d.T}</td><td${H('H')}>${d.W}</td><td${H('I')}>${d.I}</td><td${H('A')}>${d.A}</td><td${H('Ld')}>${d.Ld}</td><td${H('Sv')}>${sv}</td></tr></table><button class="statinfo" data-statinfo="1" title="Qué es cada característica" aria-label="Qué es cada característica">ⓘ</button></div>`;
 }
 
 function chipH(cls, label, tip, extra = '') { return `<span class="chip${cls ? ' ' + cls : ''}" title="${esc(tip)}">${label}${extra}</span>`; }

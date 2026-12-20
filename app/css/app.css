@@ -375,7 +375,9 @@ table.stats td.hl { border-color: #e2b934; box-shadow: 0 0 0 1px #e2b934, 0 0 10
 #reactPop table.tbl caption { font-size: 11px; opacity: .8; padding-bottom: 2px; caption-side: top; }
 #reactPop table.tbl th, #reactPop table.tbl td { border: 1px solid rgba(255,255,255,.18); padding: 3px 5px; text-align: center; min-width: 24px; }
 #reactPop table.tbl th.tbr, #reactPop table.tbl th.tbh, #reactPop table.tbl th.tbc { background: rgba(255,255,255,.08); font-weight: 700; }
-#reactPop table.tbl th.tbr, #reactPop table.tbl th.tbc { position: sticky; left: 0; background: #2b2e22; }
+#reactPop table.tbl th.tbr, #reactPop table.tbl th.tbc { background: #2b2e22; } /* v982: sin position:sticky (con la ventana ampliada/zoom, Safari de iPad pintaba la tabla encima del texto siguiente) */
+#reactPop .tbwrap { display: block; height: auto; overflow-y: hidden; position: relative; z-index: 0; isolation: isolate; contain: layout paint; }
+#reactPop .tbwrap + * { position: relative; z-index: 1; }
 #reactPop table.tbl td.hl { background: rgba(255,200,60,.14); }
 #reactPop table.tbl th.hh { background: rgba(255,200,60,.35); }
 #reactPop table.tbl td.hi { background: #e8b030; color: #1a1200; font-weight: 800; outline: 2px solid #fff; outline-offset: -2px; }
@@ -548,3 +550,9 @@ input[type=range] { touch-action: pan-y; } button, .btn, [data-act] { touch-acti
 .presz { position: absolute; right: 2px; bottom: 2px; width: 36px; height: 36px; cursor: nwse-resize; touch-action: none; color: #f3dfa6; opacity: .75; font-size: 20px; line-height: 36px; text-align: right; padding-right: 4px; z-index: 4; user-select: none; -webkit-user-select: none; }
 #reactPop.pmoved, #noticePop.pmoved, #spellPop.pmoved { background: rgba(6,8,4,.3); }
 #dice { max-height: 70vh; } #dice .dscroll { max-height: 42vh; overflow-y: auto; max-width: min(560px, 86vw); }
+/* v981: botón ⓘ junto a la fila de características */
+.statsw { display: flex; align-items: flex-end; gap: 4px; } .statsw table.stats { flex: 1; min-width: 0; }
+.statinfo { flex: none; width: 34px; height: 34px; margin: 0 0 10px; border-radius: 50%; border: 1px solid #343b27; background: #12150d; color: var(--muted, #b9b08f); font-size: 18px; line-height: 1; cursor: pointer; }
+.statinfo:active { background: #1d2314; }
+
+.die3.sup{opacity:.45;text-decoration:line-through;filter:grayscale(1)}

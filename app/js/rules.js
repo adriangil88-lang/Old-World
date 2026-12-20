@@ -6,6 +6,7 @@ import { CONTACT, segDist, segClipRect, baseFrac, modelWithin, skActive, mpRects
 const sideOfS = (t, f) => (t && t.skirm !== false && t.type && UNITS[t.type] && has(t, 'skirmish') && !arc90(t) ? 'front' : sideOf(t, f));
 // v907 FAQ 1.5.3 (FoF p.56, p.90, p.98 «Dispersed Formation»): «unlike most Skirmishers, models with this special rule do not have a 360° vision arc; they instead have a 90° vision arc, corresponding to their front arc» (Formación dispersa; personajes en Pegaso / Pegaso con barda)
 const arc90 = (u) => { const sr = u && u.type && UNITS[u.type] ? UNITS[u.type].sr : []; return sr.includes('dispersedFormation') || sr.includes('arc90') || (u && u.sr ? u.sr.includes('dispersedFormation') : false); };
+export const sees360 = (u) => wide360(u); // v982: la interfaz dibuja el arco de visión de 90° salvo en unidades de 360°
 const wide360 = (u) => (has(u, 'skirmish') || isLone(u)) && !arc90(u); // visión de 360° de Escaramuzadores y personajes Solitarios (salvo Formación dispersa / Pegaso)
 import { genDawn, timelyMap, leonenMap, hollumMap, timelyTents, TIMELY_ZONE_A, pickFlags, FEAT_NAME } from './dawn.js';
 
@@ -219,9 +220,15 @@ function ackDiceRes(s, ps, key, title, msg, groups, from, extra) {
   if (!s?.askMode?.ack) return;
   const rolls = RDICE.slice(from), rows = [], drows = [];
   for (const [lab, re, need, kind] of groups) {
-    const d = rolls.filter(([id]) => re.test(id)).map(([, v]) => v); if (!d.length) continue;
-    rows.push([`${lab}${need ? ` (necesitas ${need}+)` : ''}: ${d.length} dado${d.length > 1 ? 's' : ''}`, d.map((v) => need ? `${v}${v !== 1 && (v >= need || (kind === 'hit' && v === 6)) ? '✔' : '✘'}` : String(v)).join('  ')]);
-    drows.push({ lab: `${lab}${need ? ` (necesitas ${need}+)` : ''}`, dice: d.map((v) => ({ v, ok: need ? v !== 1 && (v >= need || (kind === 'hit' && v === 6)) : null })) });
+    const rr0 = rolls.filter(([id]) => re.test(id)); const d = rr0.map(([, v]) => v); if (!d.length) continue;
+    // v982: repeticiones (reglas que permiten repetir dados): el dado repetido queda tachado («repetido») y no cuenta; así los dados finales = ataques/impactos reales
+    const cnt = {}; for (const [id] of rr0) cnt[id] = (cnt[id] || 0) + 1; const prim = Object.keys(cnt).sort((x, y) => cnt[y] - cnt[x])[0];
+    const sup = rr0.map((_, i) => kind === 'hit' && /fightGroup/.test(re.source) && i + 1 < rr0.length && rr0[i][0] === prim && rr0[i + 1][0] !== prim);
+    const nSup = sup.filter(Boolean).length, nFin = d.length - nSup;
+    const okf = (v) => need ? v !== 1 && (v >= need || (kind === 'hit' && v === 6)) : null;
+    const cntTxt = nSup ? `${nFin} dado${nFin > 1 ? 's' : ''} + ${nSup} repetido${nSup > 1 ? 's' : ''}` : `${d.length} dado${d.length > 1 ? 's' : ''}`;
+    rows.push([`${lab}${need ? ` (necesitas ${need}+)` : ''}: ${cntTxt}`, d.map((v, i) => need ? `${v}${okf(v) ? '✔' : '✘'}${sup[i] ? '(repetido)' : ''}` : String(v)).join('  ')]);
+    drows.push({ lab: `${lab}${need ? ` (necesitas ${need}+)` : ''}`, cnt: cntTxt, dice: d.map((v, i) => ({ v, ok: okf(v), sup: !!sup[i] })) });
   }
   if (!rows.length) return;
   if (/heridas/.test(title)) LASTDR = { t: title, rows: drows };
@@ -12486,7 +12493,17 @@ export function phaseInfo(s, u) {
     if (eng) return { can: false, txt: 'Trabada en combate: no lanza' };
     if (base) return { can: false, txt: base };
     if (u.noMore) return { can: false, txt: 'No puede lanzar más hechizos' };
-    return canAct(s, u) ? { can: true, txt: 'Puede lanzar hechizos' } : { can: false, txt: 'Sin hechizos que lanzar ahora' };
+    if (canAct(s, u)) return { can: true, txt: 'Puede lanzar hechizos' };
+    { // v982: causa concreta por hechizo (antes solo «Sin hechizos que lanzar ahora»)
+      const why = (u.spells || []).map((k) => {
+        const sp = SPELLS[k]; if (!sp) return null;
+        if (sp.type === 'vortex' && (s.vortex || []).some((v) => v.src === u.id && v.spell === k)) return `${sp.name}: ya está en juego (su plantilla sigue en el campo; no se puede lanzar otra vez hasta que termine o se disipe)`;
+        let tg = []; try { tg = spellTargets(s, u, k); } catch { tg = []; }
+        if (!tg.length) return `${sp.name}: ningún objetivo válido ${sp.range > 0 ? `a ${sp.range}" y a la vista` : 'ahora'} (Core p.106-108)`;
+        return `${sp.name}: ya lanzado esta fase o sin dados de energía/vuelo suficientes`;
+      }).filter(Boolean);
+      return { can: false, txt: 'Sin hechizos que lanzar ahora' + (why.length ? ' — ' + why.join(' · ') : '') };
+    }
   }
   return null;
 }
