@@ -1667,7 +1667,7 @@ function t3draw(canvas, s, UI) {
   for (const it of items) it.f();
   // flechas / efectos
   t3rivalA(ctx, s, UI);
-  if (UI.mode?.k === 'place' && UI.ghost && sel) t3arrow(ctx, { x: sel.x, y: sel.y }, { x: UI.ghost.x, y: UI.ghost.y }, 'rgba(255,255,255,.7)', 0.14, [0.4, 0.4], 0.5, viaOf(UI.ghost, UI.ghost));
+  if (UI.mode?.k === 'place' && UI.ghost && sel) t3arrow(ctx, { x: sel.x, y: sel.y }, { x: UI.ghost.x, y: UI.ghost.y }, 'rgba(255,255,255,.7)', 0.14, [0.4, 0.4], 0.5, UI.ghostPoses && UI.ghostPoses.length > 1 ? UI.ghostPoses : viaOf(UI.ghost, UI.ghost));
   UI.fx = (UI.fx || []).filter((f) => t - f.t0 < f.ttl);
   for (const f of UI.fx) {
     if (t < f.t0) continue;

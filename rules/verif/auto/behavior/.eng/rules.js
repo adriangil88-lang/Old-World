@@ -3113,7 +3113,7 @@ export function woundAndSave(s, def, hits, S, ap, o = {}) { (globalThis.__WSL ||
     let hh = 0; if (hdR.motley) hh = Math.min(def.hand, Math.floor(hits / 2)); /* v896 C4 (Core p.174 Motley Crew «Casualty Removal»: contra el disparo, las bajas se reparten lo más equitativamente posible entre los distintos modelos; las Ratas Gigantes no tienen A salvo del daño) */ else for (let i = 0; i < hits; i++) if (rzD6(s, 'woundAndSave:3') >= 5) hh++;
     if (hh > 0) {
       const ps = { ...def, type: hdR.type, models: def.hand, startModels: def.hand, wounds: def.hand, hand: 0, mix: 0, items: [], banner: null, fx: [], joined: [], view: null };
-      const r = woundAndSave0(s, ps, hh, S, ap, o); def.hand = Math.max(0, def.hand - r.through);
+      const wsuK = WSU; WSU = null; let r; try { r = woundAndSave0(s, ps, hh, S, ap, o); } finally { WSU = wsuK; } /* v984: las heridas a los cuidadores se cuentan aparte */ def.hand = Math.max(0, def.hand - r.through);
       if (r.through > 0 && CUR) CUR.log.push(`${def.name}: ${r.through} ${UNITS[hdR.type].name}(s) abatido(s) por el disparo (${def.hand} restantes)`);
       hits -= hh;
     }
@@ -9181,7 +9181,7 @@ if (x.e.models < m0 && isMonster(x.e) && D(am).sr.includes('wyrmSlayer') && !am.
       wounds.set(x.u.id, wounds.get(x.u.id) + real + x.regen);
       { const am2 = x.att || x.u; if (real + x.regen > 0 && itemsOf(am2).some((i) => i.laurelsV)) { const dm = D(am2), sh = x.rd != null ? x.rd / Math.max(1, x.through + (x.regen || 0)) : dm.mountAtk ? Math.max(0, dm.A - dm.mountAtk.a) / Math.max(1, dm.A) : 1; wounds.set(x.u.id, wounds.get(x.u.id) + (real + x.regen) * Math.min(1, sh)); } } // Laureles de la Victoria: cada herida del portador (no de su montura) vale 2
       dmgTaken.set(x.e.id, (dmgTaken.get(x.e.id) || 0) + real);
-      logE(ev, `${x.duel && x.who ? x.who : x.u.name} golpea a ${x.e.name} (${x.n} ataques, ${x.hits} impactos${x.ws && x.ws.n > x.hits ? ` + ${x.ws.n - x.hits} de carga, montura o reglas especiales` : ''}): ${real} heridas${wsTxt(x.ws)}` /* v835: en un desafío se nombra al participante (antes, el personaje unido aparecía con el nombre de su unidad) */, { k: 'hit', id: x.u.id, target: x.e.id, owner: x.u.owner, wounds: real, at: { x: (x.u.x + x.e.x) / 2, y: (x.u.y + x.e.y) / 2 } });
+      logE(ev, `${x.duel && x.who ? x.who : x.u.name} golpea a ${x.e.name} (${x.n} ataques, ${x.hits} impactos): ${real} heridas${wsTxt(x.ws)}${x.ws && x.ws.n > x.hits ? ` [la tirada de herir incluye ${x.ws.n - x.hits} impactos más de carga, montura o reglas especiales]` : ''}` /* v835: en un desafío se nombra al participante (antes, el personaje unido aparecía con el nombre de su unidad) */, { k: 'hit', id: x.u.id, target: x.e.id, owner: x.u.owner, wounds: real, at: { x: (x.u.x + x.e.x) / 2, y: (x.u.y + x.e.y) / 2 } });
       const killed = m0 - Math.max(0, x.e.models);
       if (eInfo != null && eInfo < st && killed > 0) x.e.frontLost = (x.e.frontLost || 0) + killed; // bajas antes de que ataquen
       // Último golpe (Deathblow): cada modelo muerto causa un impacto de F3, FP −1 a la unidad atacante
