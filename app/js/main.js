@@ -3140,6 +3140,7 @@ function gameMenu() {
   openModal(`<div class="card home gmenu"><header class="hero"><div class="emblem">${IC.menu}</div><div><h1>Menú de la partida</h1><p class="lead">${esc(FNAME[G.factions[0]])} vs ${esc(FNAME[G.factions[1]])} · ${G.s.phase === 'deploy' ? 'despliegue' : over ? 'fin de la batalla' : 'turno ' + G.s.turn}</p></div><button class="hclose" id="gmX" aria-label="Volver a la partida">✕</button></header>
   <div class="hbody"><button class="btn primary" id="gmSlots">💾 Guardar y cargar partidas</button>
   <button class="btn" id="gmReplay" ${nh ? '' : 'disabled'}>🎞 Repetición del turno del rival${nh ? '' : ' (aún no hay turnos de la IA)'}</button>
+  <button class="btn" id="gmExport" title="Genera un archivo con la partida en curso (semilla, ejércitos y todas las acciones) para poder reproducir exactamente lo que ves">📤 Exportar partida en curso (para enviarla)</button>
   <button class="btn" id="gmUndo"${undoWhy() ? ' disabled' : ''} title="${esc(undoWhy() || 'Deshace la última acción que no haya dado información ni consumido azar')}">↶ Deshacer${undoWhy() ? ' — ' + esc(undoWhy().replace(/^No se puede deshacer:? ?/, 'no disponible: ').replace(/^No hay nada/, 'no hay nada')) : ' la última acción'}</button>
   <div class="lbl">Ajustes</div><div class="mrow"><button class="btn" id="gmSnd">${sndEnabled() ? '🔊 Sonido: sí' : '🔇 Sonido: no'}</button><button class="btn" id="gmGfx" title="Recarga la partida guardada con otros gráficos">Gráficos: ${esc(gfxMode())}</button>${gfxCanTab4k() ? `<button class="btn" id="gmTab4k" title="Texturas de 4096 px en la tableta">Texturas 4K: ${gfxTab4k() === 0 ? 'no' : gfxTab4k() === 999 ? 'todas' : gfxTab4k()}</button>` : ''}${gfxCanForceUltra() ? `<button class="btn" id="gmUltra" title="Recarga la partida guardada con Ultra móvil">Ultra móvil: ${gfxForcedUltra() ? 'sí' : 'no'}</button>` : ''}<button class="btn" id="gmMat">Tapete: ${esc(MAT_NAMES[glMat()])}</button><button class="btn" id="gmHow">Cómo se juega</button><button class="btn" id="gmStats">Estadísticas</button></div>
   ${!over && G.s.phase !== 'deploy' ? '<button class="btn danger" id="gmConcede" title="Core p.286: si te rindes, la victoria es de tu rival">Rendirse (la victoria es del rival)</button>' : ''}
@@ -3148,6 +3149,12 @@ function gameMenu() {
   $('gmX').onclick = $('gmBack').onclick = closeModal;
   $('gmSlots').onclick = () => slotsMenu(gameMenu);
   $('gmReplay').onclick = () => replayMenu();
+  $('gmExport').onclick = async () => { // v983: exporta el autoguardado (semilla + ejércitos + acciones) como archivo; en iPad abre «Compartir», si no lo descarga y copia el texto
+    try { save(); const txt = JSON.stringify(store.get('tow_save', null) || { ...saveCore(), meta: metaNow() }), name = 'partida-viejo-mundo-' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '') + '.json', f = new File([txt], name, { type: 'application/json' });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: 'Partida El Viejo Mundo' }); toast('Partida exportada'); return; }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+      try { await navigator.clipboard.writeText(txt); } catch { /* sin portapapeles */ } toast('Partida exportada (archivo descargado y copiada al portapapeles)');
+    } catch (e) { if (e && e.name !== 'AbortError') toast('No se pudo exportar: ' + (e.message || e)); } };
   $('gmUndo').onclick = () => { closeModal(); undoLast(); };
   $('gmSnd').onclick = () => { sndToggle(); sndPlay('turn'); gameMenu(); $('zSnd').innerHTML = sndEnabled() ? IC.snd : IC.mute; };
   if ($('gmTab4k')) $('gmTab4k').onclick = () => { save(); toggleTab4k(); };
