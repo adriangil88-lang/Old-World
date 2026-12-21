@@ -120,6 +120,32 @@ for (const [id, u] of Object.entries(UNITS)) {
   if (nivel) { NIVEL[nivel] = (NIVEL[nivel] || 0) + 1; mc++; } else { PEND.push(`${id}\t${u.faction}\t${u.name}\tM${st[0]} WS${st[1]} BS${st[2]} S${st[3]} T${st[4]} W${st[5]} I${st[6]} A${st[7]} Ld${st[8]}\t${motivo || 'sin principal compatible'}`); if (false) bad(`MULTIFILA ${id} «${u.name}» ${u.faction}: M${st[0]} WS${st[1]} BS${st[2]} S${st[3]} T${st[4]} W${st[5]} I${st[6]} A${st[7]} Ld${st[8]} — ${motivo || 'sin principal compatible'}`); }
 }
 // ───── Bloque B: COSTE exacto hacia arriba: puntos por modelo = fila (con errata) + suma de ≤3 de los «+N point(s) per model» del bloque de opciones que sigue a la tabla ─────
+
+// ───── Bloque A2: composición por búsqueda. Para las unidades que A no pudo emparejar por nombre: se buscan (jinete, montura/dotación) en las filas del libro de su facción tal que TODAS las características del motor salgan de la combinación (WS/BS/I/Ld del jinete; M, S, T de jinete o montura; W y A sumadas, con 1–3 dotaciones). «con nombre» = alguna fila comparte nombre con el id; «numérica» = solo coincidencia de números (confianza menor, se cuenta aparte). ─────
+const PIDS = new Set(PEND.map((x) => x.split('\t')[0])); let a2n = 0, a2m = 0, a2num = 0; const PEND2 = [];
+for (const id of PIDS) {
+  const u = UNITS[id]; const st = NM.map((k) => u[k] || 0); const pool = FF[u.faction]?.size ? rows.filter((r) => FF[u.faction].has(r.f)) : rows; const tk = toks(id, u.faction);
+  const fly = (u.sr || []).some((x) => /^fl(y|ier)/i.test(x)); let hit = null, named = false;
+  a2n++;
+  for (const r of pool) {
+    if (![1, 2, 6, 8].every((i) => st[i] === r.st[i] || st[i] === 0 || r.st[i] === 0)) continue;
+    for (const m of [null, ...pool]) {
+      const mm = m ? m.st : [0, 0, 0, 0, 0, 0, 0, 0, 0];
+      for (const k of m ? [1, 2, 3] : [1]) {
+        const okM = st[0] === 0 || fly || st[0] === r.st[0] || (m && st[0] === mm[0]); if (!okM) continue;
+        if (st[3] !== 0 && ![r.st[3], mm[3]].includes(st[3])) continue; if (st[4] !== 0 && ![r.st[4], mm[4]].includes(st[4])) continue;
+        const Ws = [r.st[5] + k * mm[5], r.st[5], mm[5]]; if (st[5] !== 0 && !Ws.includes(st[5])) continue;
+        const As = [r.st[7] + k * mm[7], r.st[7], mm[7], r.st[7] + mm[7]]; if (st[7] !== 0 && !As.includes(st[7])) continue;
+        const nm = tokHit(tk, wordsOf(r.name)) || (m && tokHit(tk, wordsOf(m.name))); if (!hit || (nm && !named)) { hit = { r, m, k }; named = !!nm; } if (named) break;
+      }
+      if (named) break;
+    }
+    if (named) break;
+  }
+  if (hit) { a2m++; if (!named) a2num++; } else PEND2.push(`${id}\t${u.faction}\t${u.name}\tM${st[0]} WS${st[1]} BS${st[2]} S${st[3]} T${st[4]} W${st[5]} I${st[6]} A${st[7]} Ld${st[8]}`);
+}
+console.log(`Composición por búsqueda (A2): ${a2n} unidades pendientes · ${a2m} explicadas por jinete+montura/dotación del libro (${a2m - a2num} con nombre, ${a2num} solo numéricas) · ${a2n - a2m} sin combinación`);
+if (process.env.PEND2) fs.writeFileSync(process.env.PEND2, PEND2.join('\n') + '\n');
 let ncost = 0, mcost = 0;
 for (const [id, u] of Object.entries(UNITS)) {
   if (EXENTOS[id] || u.variantOf || !u.faction || u.mount || u.cat === 'mach' || u.faction === 'ct' || SKIP.test(id) || u.ppm == null || u.ppm === 0) continue;
@@ -146,7 +172,7 @@ for (const [id, u] of Object.entries(UNITS)) {
   SRU.push({ id, u, rules, sr: new Set([...(u.sr || []), ...flags]), cita: `${r.f}:${r.l}` });
 }
 const nRule = {}, co = {}, totS = {}; for (const x of SRU) { for (const s of x.sr) totS[s] = (totS[s] || 0) + 1; for (const n of x.rules) { nRule[n] = (nRule[n] || 0) + 1; for (const s of x.sr) (co[n] ||= {})[s] = (co[n][s] || 0) + 1; } }
-const allS = new Set(SRU.flatMap((x) => [...x.sr])); const GLOS = {}; for (const [n, c] of Object.entries(nRule)) { const dir = [...allS].find((s) => nz(s.replace(/^f:/, '')) === n || (n.length >= 6 && nz(s.replace(/^f:/, '')).startsWith(n))); if (dir) { GLOS[n] = dir; continue; } if (c < 4) continue; const best = Object.entries(co[n]).map(([s, k]) => ({ s, k, ratio: k / c, spec: k / totS[s] })).sort((a, b) => b.ratio - a.ratio || b.spec - a.spec)[0]; if (best && ((c >= 4 && best.ratio >= 0.75 && best.spec >= 0.5) )) GLOS[n] = best.s; }
+const allS = new Set(SRU.flatMap((x) => [...x.sr])); const GLOS = {}; for (const [n, c] of Object.entries(nRule)) { const dir = [...allS].find((s) => nz(s.replace(/^f:/, '')) === n || (n.length >= 6 && nz(s.replace(/^f:/, '')).startsWith(n))); if (dir) { GLOS[n] = dir; continue; } if (c < 2) continue; const best = Object.entries(co[n]).map(([s, k]) => ({ s, k, ratio: k / c, spec: k / totS[s] })).sort((a, b) => b.ratio - a.ratio || b.spec - a.spec)[0]; if (best && ((c >= 4 && best.ratio >= 0.75 && best.spec >= 0.5) || (c < 4 && best.ratio === 1 && best.spec >= 0.5) )) GLOS[n] = best.s; }
 let nsr = 0, msr = 0;
 for (const x of SRU) for (const n of x.rules) { const s = GLOS[n]; if (!s) continue; nsr++; if (![...x.sr].some((q) => q === s || q.toLowerCase().startsWith(s.toLowerCase())) && !SRFAB.has(x.id + ':' + n)) { msr++; bad(`REGLA ${x.id} «${x.u.name}»: el libro (${x.cita}) da «${n}» (id aprendido «${s}», ${co[n][s]}/${nRule[n]} unidades) y el motor no la tiene`); } }
 console.log(`Reglas especiales: glosario aprendido de ${Object.keys(GLOS).length} reglas inglesas (de ${Object.keys(nRule).length}); ${nsr} reglas comparadas, ${msr} omisiones sospechosas`);
