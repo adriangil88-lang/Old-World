@@ -1943,6 +1943,14 @@ export function createGame({ seed = 1, armies, factions = ['empire', 'orcs'], li
     const hags = s.units.filter((x) => x.owner === o && x.type === 'troll_hag' && !x.ally && x.models > 0);
     if (hags.length && (hags.some((h) => h.markedGen) || !s.units.some((x) => x.owner === o && x.models > 0 && !x.ally && UNITS[x.type]?.general))) { const hg = hags.find((h) => h.markedGen) || hags[0]; hg.scnGen = true; }
   }
+  for (const o of [0, 1]) { // FAQ Core: sin ningún Señor que pueda ser el General, lo es el Héroe marcado o, si no, el de mayor Liderazgo (y coste); el motor liga «general» al tipo, así que se marca con scnGen
+    const mine = s.units.filter((x) => x.owner === o && x.models > 0 && !x.ally && !x.scnGen);
+    if (s.lists[o] !== 'mortuary' && !mine.some((x) => UNITS[x.type]?.general) && !s.units.some((x) => x.owner === o && x.scnGen && !x.ally)) {
+      const hs = mine.filter((x) => UNITS[x.type]?.cat === 'char' && UNITS[x.type].general !== false && !UNITS[x.type].sr.includes('loner') && !x.std && x.type !== 'troll_hag');
+      const hg = hs.find((x) => x.markedGen) || hs.sort((p, q) => UNITS[q.type].Ld - UNITS[p.type].Ld || unitPts(q) - unitPts(p))[0];
+      if (hg) hg.scnGen = true;
+    }
+  }
   for (const o of [0, 1]) if (s.lists[o] === 'mortuary') { // Autoridad del Hierofante (aj_tk2 L823): el Hierofante (un Liche Priest) es también el General, aunque no tenga el mayor Liderazgo
     hieroInit(s); const hid = s.hiero?.[o], hu = hid && s.units.find((x) => x.id === hid && x.owner === o);
     if (hu) { for (const x of s.units) if (x.owner === o && x !== hu && UNITS[x.type]?.general) x.scnNoGen = true; hu.scnGen = true; }

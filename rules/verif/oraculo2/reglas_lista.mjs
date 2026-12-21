@@ -25,18 +25,32 @@ const IFGEN = [
   ['leg_darkelves.txt:90 (ídem, Kharibdyss)', 'de', 'grand', ['de_beastmaster', 'de_beastmaster_manticore', 'de_beastmaster_chariot'], ['de_kharibdyss'], 'rare', 'special', 1],
   ['leg_vampires.txt:92 «If your General is a Strigoi Ghoul King, 0-1 unit of Vargheists … may be taken as a Special choice»', 'vc', 'grand', ['vc_ghoulking', 'vc_ghoulking_terror'], ['vc_vargheists'], 'rare', 'special', 1],
   ['leg_vampires.txt:92 «… or 0-1 Terrorgheist may be taken as a Special choice»', 'vc', 'grand', ['vc_ghoulking', 'vc_ghoulking_terror'], ['vc_terrorgheist'], 'rare', 'special', 1],
+  // Gran Cathay (web_v910 W10-CATHAY / FAQ Cathay 1.5.2): «si el General es Gate Master o Gate Keeper, 0-1 Jade Lancers Básica; Shugengan → 0-1 Sentinel Especial; Lord Magistrate o Strategist → 0-1 Sky Lantern Especial»
+  ['web_v910.txt:W10-CATHAY «Gate Master o Gate Keeper: 0-1 Jade Lancers como Básica»', 'ct', 'grand', ['ct_gatemaster', 'ct_gatemaster_horse', 'ct_gatekeeper', 'ct_gatekeeper_horse'], ['ct_lancers'], 'special', 'core', 1, ['ct_magistrate']],
+  ['web_v910.txt:W10-CATHAY «Shugengan Lord o Shugengan: 0-1 Cathayan Sentinel como Especial»', 'ct', 'grand', ['ct_shugengan', 'ct_shugengan_gen'], ['ct_sentinel'], 'rare', 'special', 1, ['ct_magistrate']],
+  ['web_v910.txt:W10-CATHAY «Lord Magistrate o Strategist: 0-1 Sky Lantern como Especial»', 'ct', 'grand', ['ct_magistrate', 'ct_magistrate_lantern', 'ct_strategist', 'ct_strategist_lantern'], ['ct_lanterns'], 'rare', 'special', 1, ['ct_shugengan']],
+  // Demonios (leg_daemons.txt:76-90): «If your General is a Daemon of Khorne/Nurgle/Slaanesh/Tzeentch, … may be taken as Core / Special choices» (sin límite 0-1)
+  ['leg_daemons.txt:76 Khorne: Bloodletters y Flesh Hounds Básicas', 'dm', 'grand', ['dm_herald_khorne', 'dm_bloodthirster'], ['dm_bloodletters', 'dm_fleshhounds'], 'special', 'core', 'all', ['dm_herald_nurgle']],
+  ['leg_daemons.txt:76 Nurgle: Plaguebearers y Nurglings Básicas', 'dm', 'grand', ['dm_herald_nurgle', 'dm_gud'], ['dm_plaguebearers', 'dm_nurglings'], 'special', 'core', 'all', ['dm_herald_khorne']],
+  ['leg_daemons.txt:76 Slaanesh: Daemonettes y Seekers Básicas', 'dm', 'grand', ['dm_herald_slaanesh', 'dm_keeper'], ['dm_daemonettes', 'dm_seekers'], 'special', 'core', 'all', ['dm_herald_khorne']],
+  ['leg_daemons.txt:76 Tzeentch: Pink/Blue/Brimstone Horrors Básicas', 'dm', 'grand', ['dm_herald_tzeentch', 'dm_lordchange'], ['dm_pinkhorrors', 'dm_bluehorrors', 'dm_brimstone'], 'special', 'core', 'all', ['dm_herald_khorne']],
+  ['leg_daemons.txt:84 Khorne: Bloodcrushers Especial', 'dm', 'grand', ['dm_herald_khorne', 'dm_bloodthirster'], ['dm_bloodcrushers'], 'rare', 'special', 'all', ['dm_herald_nurgle']],
+  ['leg_daemons.txt:85 Nurgle: Beasts of Nurgle y Plague Drones Especial', 'dm', 'grand', ['dm_herald_nurgle', 'dm_gud'], ['dm_beast', 'dm_plaguedrones'], 'rare', 'special', 'all', ['dm_herald_khorne']],
+  ['leg_daemons.txt:87 Slaanesh: Fiends, Hellflayers y Seeker Chariots Especial', 'dm', 'grand', ['dm_herald_slaanesh', 'dm_keeper'], ['dm_fiends', 'dm_hellflayer', 'dm_seekerchariot'], 'rare', 'special', 'all', ['dm_herald_khorne']],
+  ['leg_daemons.txt:89 Tzeentch: Flamers y Screamers Especial', 'dm', 'grand', ['dm_herald_tzeentch', 'dm_lordchange'], ['dm_flamers', 'dm_screamers'], 'rare', 'special', 'all', ['dm_herald_khorne']],
 ];
-for (const [cita, fac, list, Gt, U, from, to, N] of IFGEN) {
-  const gt = ok(Gt).filter((t) => UNITS[t].general), us = ok(U); if (!gt.length || !us.length) { noRes++; console.log('SIN RESOLVER', cita); continue; }
+for (const [cita, fac, list, Gt, U, from, to, N0, neutral] of IFGEN) {
+  const N = N0 === 'all' ? 3 : N0;
+  const gt = ok(Gt).filter((t) => UNITS[t].cat === 'char'), us = ok(U); if (!gt.length || !us.length) { noRes++; console.log('SIN RESOLVER', cita); continue; }
   const chars = Object.keys(UNITS).filter((t) => UNITS[t].faction === fac && UNITS[t].cat === 'char' && !UNITS[t].unique && UNITS[t].general && listAllows(t, list === 'grand' ? undefined : list) && !Gt.includes(t));
   const cats = (arr) => catsOf(arr, list, 2000);
   for (const u of us) {
-    const base = cats([mk(chars[0], 0, { gen: true }), mk(u), mk(u)]).slice(1);
+    const ng = neutral ? neutral[0] : chars[0], base = cats([mk(ng, 0, { gen: true }), mk(u), mk(u)]).slice(1);
     n++; if (base.some((c) => c !== from)) bad(`${cita}: sin el General, ${u} debería ser ${from} y es ${base}`);
     for (const g of gt) {
       const withG = cats([mk(g, 0, { gen: true }), mk(u), mk(u), mk(u)]).slice(1), moved = withG.filter((c) => c === to).length; n++;
       const exp = MUT === '1' ? N + 1 : N; if (moved !== exp) bad(`${cita}: con General ${g}, ${exp} ${u} debe(n) ser ${to} y son ${moved} (${withG})`);
-      const notGen = cats([mk(chars[0], 0, { gen: true }), mk(g), mk(u), mk(u)]).slice(2), m2 = notGen.filter((c) => c === to).length; n++;
+      const notGen = cats([mk(ng, 0, { gen: true }), mk(g), mk(u), mk(u)]).slice(2), m2 = notGen.filter((c) => c === to).length; n++;
       if (m2 !== 0) bad(`${cita}: ${g} en el ejército pero NO como General: ${u} no debe cambiar a ${to} y ${m2} cambian`);
     }
   }
@@ -86,5 +100,48 @@ for (const [cita, fac, list, ids, N] of GROUP) {
     }
   }
 }
-console.log(`Oráculo de reglas de lista (transcritas del texto): ${IFGEN.length} «If your General», ${PERTAKEN.length} «per … taken», ${GROUP.length} grupos por 1.000 · ${n} comprobaciones · ${noRes} sin resolver · ${fallos} discrepancias`);
+// ───────── D. FAQ Core p.20: «An army's General must be one of the characters listed in the 'characters' section» → un Héroe puede ser el General ─────────
+for (const [fac, t] of [['bm', 'bm_wargor'], ['bm', 'bm_bs'], ['orcs', 'orc_bigboss'], ['orcs', 'orc_weirdboy'], ['wood', 'we_waystalker'], ['dw', 'dw_thane']]) {
+  if (!UNITS[t]) { noRes++; continue; }
+  const a = [mk(t, 0, { gen: true }), ...ok(['bm_gor', 'goblins', 'we_glade_guard', 'dw_warriors']).filter((x) => UNITS[x].faction === fac).slice(0, 3).map((x) => mk(x))];
+  const sin = armyIssues(a, 1000, 'open', 'grand').filter((m) => /Necesitas un General/.test(m)); n++;
+  if (sin.length) bad(`FAQ Core p.20: un ${t} (personaje de la sección «characters») debe poder ser el General, y el motor dice «${sin[0]}»`);
+  if (generalOf(a)?.type !== t) bad(`FAQ Core p.20: generalOf no devuelve ${t} como General`);
+}
+// ───────── E. «X may only be taken by a model in a <lista> Army of Infamy» (objetos de las listas de Infamia) ─────────
+const { ITEMS } = DATA;
+const ONLYL = [ // [cita, lista, objeto]
+  ['aj_chaos2.txt:1603 Obsidian Dread-glaive', 'heralds', 'wocaj_glaive'], ['aj_chaos2.txt:1651 Banner of the Baying Hound', 'heralds', 'wocaj_hound'], ['aj_chaos2.txt:1705 Daemon-forged barding', 'heralds', 'wocaj_barding'],
+  ['aj_chaos2.txt:1621 Chieftain’s Blade', 'wolves', 'wocaj_chieftain'], ['aj_chaos2.txt:1653 Mighty Serpent’s Scalemail', 'wolves', 'wocaj_scalemail'], ['aj_chaos2.txt:1660 Sea Raider’s Crest', 'wolves', 'wocaj_crest'],
+  ['aj_empire2.txt:1605 Blade of Silvered Steel', 'knights', 'empaj_silvered'], ['aj_empire2.txt:1615 Von Trickschotte’s Arquebus', 'nuln', 'empaj_arquebus'], ['aj_empire2.txt:1670 Banner of the Free State of Nuln', 'nuln', 'empaj_nuln'], ['aj_empire2.txt:1684 Squintsoffen’s Magnifier', 'nuln', 'empaj_magnifier'],
+  ['aj_bretonnia.txt:1621 Crusader’s Lance', 'crusade', 'brsaj_lance'], ['aj_bretonnia.txt:1674 Crusader’s Tapestry', 'crusade', 'brsaj_tapestry'], ['aj_bretonnia.txt:1724 Crusader’s Clarion', 'crusade', 'brsaj_clarion'], ['aj_bretonnia.txt:1730 Diadem of Power', 'crusade', 'diadem_power'],
+  ['aj_bretonnia.txt:1635 Frontier Axe', 'exiles', 'brsaj_axe'], ['aj_bretonnia.txt:1678 Ironspike Shield', 'exiles', 'brsaj_ironspike'], ['aj_bretonnia.txt:1737 Wyrmbreath Vial', 'exiles', 'brsaj_wyrm'], ['aj_bretonnia.txt:1741 Flamestrike Wand', 'exiles', 'flamestrike'],
+  ['aj_highelves.txt:1670 Blade of Sea Gold', 'garrison', 'heaj_seagold'], ['aj_highelves.txt:1733 Amulet of the Tempest', 'garrison', 'heaj_tempest'], ['aj_highelves.txt:1638 Woodsman’s Axe', 'chracia', 'heaj_woodsman'], ['aj_highelves.txt:1748 Gem of Courage', 'chracia', 'heaj_courage'],
+  ['aj_wood2.txt:1601 Hunt Master’s Pride', 'owh', 'hunt_pride'], ['aj_wood2.txt:1650 Banner of the Wild Hunt', 'owh', 'b_wildhunt'],
+];
+const MUTE = MUT === '2';
+for (const [cita, lst, it] of ONLYL) {
+  const I = ITEMS[it]; if (!I) { noRes++; console.log('SIN RESOLVER', cita); continue; }
+  const nm = I.name, chars = Object.keys(UNITS).filter((t) => UNITS[t].faction === I.fac && UNITS[t].cat === 'char' && UNITS[t].general && !UNITS[t].unique);
+  const dentro = chars.find((t) => listAllows(t, lst)); if (!dentro) { noRes++; console.log('SIN PERSONAJE para', cita); continue; }
+  for (const [L, esperaOk] of [[lst, true], ['grand', false], ...Object.keys(LISTS[I.fac] || {}).filter((x) => x !== lst && x !== 'grand').slice(0, 6).map((x) => [x, x.startsWith(lst + '_')])]) { // las subórdenes (knights_*) son la misma lista de Infamia
+    const t = chars.find((c) => listAllows(c, L)); if (!t) continue;
+    const a = [mk(t, 0, { gen: true, items: [it] })], ms = armyIssues(a, 2000, 'open', L).filter((m) => m.includes(nm) && /solo en|solo la|solo el/.test(m) && !/caballería|magos/.test(m)); n++;
+    const exp = MUTE ? !esperaOk : esperaOk;
+    if ((ms.length === 0) !== exp) bad(`${cita}: en la lista «${L}» con ${t} ${exp ? 'debería aceptarse' : 'debería rechazarse (solo en ' + lst + ')'} y el motor ${ms.length ? 'dice «' + ms[0] + '»' : 'no avisa'}`);
+  }
+}
+// ───────── F. «1+ X per 1,000 points» (mínimos) ─────────
+const MINS = [['leg_skaven.txt:75 «1+ unit of Clanrats per 1,000 points»', 'sk', 'grand', 'sk_clanrats'], ['aj_bretonnia.txt:988 «1+ unit of Knights Errant per 1,000 points» (Errantry Crusade)', 'bret', 'crusade', 'br_errant']];
+for (const [cita, fac, list, u] of MINS) {
+  if (!UNITS[u]) { noRes++; continue; }
+  const G = pickG(fac, list, [u], []); if (!G) { noRes++; console.log('SIN GENERAL', cita); continue; }
+  for (const L of [1000, 1999, 2000, 3000]) for (const k of [0, 1, 2, 3]) {
+    const need = Math.floor(L / 1000), a = [mk(G, 0, { gen: true }), ...Array.from({ length: k }, () => mk(u))];
+    const warn = armyIssues(a, L, 'open', list).some((m) => (/1\+/.test(m) && /por cada 1\.000/.test(m)) || /al menos \d+ unidad\(es\) de (Caballeros Andantes|Ratas)/.test(m)); n++;
+    const exp = MUT === '3' ? k < need - 1 : k < need;
+    if (warn !== exp) bad(`${cita}: a ${L} pts con ${k} unidad(es): esperado ${exp ? 'aviso de mínimo' : 'sin aviso'} (mínimo ${need}) y el motor ${warn ? 'avisa' : 'no avisa'}`);
+  }
+}
+console.log(`Oráculo de reglas de lista (transcritas del texto): ${IFGEN.length} «If your General», ${PERTAKEN.length} «per … taken», ${GROUP.length} grupos por 1.000, ${ONLYL.length} objetos «may only be taken», ${MINS.length} mínimos «1+ per 1,000» · ${n} comprobaciones · ${noRes} sin resolver · ${fallos} discrepancias`);
 process.exit(fallos ? 1 : 0);

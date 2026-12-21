@@ -445,6 +445,10 @@ export function vetReport(s, owner) {
   }
   return out;
 }
+const GENW = new WeakMap(); // variantes «General» por objeto base (no por id: las pruebas modifican UNITS y una caché por id devolvería copias viejas)
+const GEN_K = ['Ld', 'M', 'WS', 'BS', 'S', 'T', 'W', 'I', 'A', 'Sv', 'ward', 'sr', 'melee', 'ppm'];
+const genVar = (b, g) => { const m = g ? GENW : GENW_N; let x = m.get(b); if (!x || GEN_K.some((k) => x[k] !== b[k])) { x = { ...b, general: g }; m.set(b, x); } return x; }; // la copia se revalida: el motor y las pruebas cambian a veces una característica del tipo de forma temporal
+const GENW_N = new WeakMap();
 export const D = (u) => {
   const b0 = u.opts?.length ? optView(UNITS[u.type], u.opts) : UNITS[u.type], gz = u.gz;
   let b = gz ? gazeD(b0, gz) : ((u.view === 'rear' || (u.mix > 0 && u.mix >= u.models)) && b0.mixRear ? mixView(b0, u.opts) : b0);
@@ -454,9 +458,9 @@ export const D = (u) => {
     if (um !== b.M) { const k = (b.oid || b.id) + b.name + 'M' + um; let x = MXV.get(k); if (!x) { x = { ...b, M: um }; MXV.set(k, x); } b = x; }
   }
   if (u.joined?.length && b.sr.includes('impetuous') && u.joined.some((j) => j.models > 0 && j.type === 'ok_hunter')) { const k = (b.oid || b.id) + '|noImp'; let x = MXV.get(k); if (!x) { x = { ...b, sr: b.sr.filter((r) => r !== 'impetuous') }; MXV.set(k, x); } b = x; } // Correr con la manada (Cazador ogro): los Colmillos de Sable pierden Impetuosos mientras el Cazador siga en la unidad
-  if (u.scnNoGen && b.general) { const k = (b.oid || b.id) + '|nogen'; let x = MXV.get(k); if (!x) { x = { ...b, general: false }; MXV.set(k, x); } b = x; } // Culto Mortuorio: solo el Hierofante es el General
+  if (u.scnNoGen && b.general) { b = genVar(b, false); } // Culto Mortuorio: solo el Hierofante es el General
   if (u.noQuell && b.sr.includes('quell')) { const k = (b.oid || b.id) + '|noQuell'; let x = MXV.get(k); if (!x) { x = { ...b, sr: b.sr.filter((r) => r !== 'quell') }; MXV.set(k, x); } b = x; } // v900 C7 (aj_orcs2.txt:696-697, Luchadores solitarios): los Jefes Orcos Negros de un ¡Waaagh! Nómada no están sujetos a Reprimir impetuosidad
-  if (u.scnGen && !b.general) { const k = (b.oid || b.id) + '|gen'; let x = MXV.get(k); if (!x) { x = { ...b, general: true }; MXV.set(k, x); } b = x; } // General impuesto por el escenario (Khazid Vosk: Burlok)
+  if (u.scnGen && !b.general) { b = genVar(b, true); } // General impuesto por el escenario (Khazid Vosk: Burlok)
   if (u.vet) b = vetD(b, u.vet); // AJ Westerland p.18-21 (Camino a la Gloria): Habilidades de veterano
   if (b.cult && u.fx?.some((f) => f.k === 'cult')) b = cultD(b); // Alabar a los dioses (Cultos Caóticos)
   if (u.curseT) b = curseD(b, u.curseT); // Maldición del Hechicero: +1 R por cada disfunción superada
@@ -1942,6 +1946,14 @@ export function createGame({ seed = 1, armies, factions = ['empire', 'orcs'], li
   for (const o of [0, 1]) if (s.lists[o] === 'trollh') { // FAQ RH (faq_rh.txt:225-228): una Bruja Troll puede ser el General de una Horda Troll (no del Ejército Grande); lo es si lo marca el jugador o si no hay otro personaje que pueda serlo
     const hags = s.units.filter((x) => x.owner === o && x.type === 'troll_hag' && !x.ally && x.models > 0);
     if (hags.length && (hags.some((h) => h.markedGen) || !s.units.some((x) => x.owner === o && x.models > 0 && !x.ally && UNITS[x.type]?.general))) { const hg = hags.find((h) => h.markedGen) || hags[0]; hg.scnGen = true; }
+  }
+  for (const o of [0, 1]) { // FAQ Core: sin ningún Señor que pueda ser el General, lo es el Héroe marcado o, si no, el de mayor Liderazgo (y coste); el motor liga «general» al tipo, así que se marca con scnGen
+    const mine = s.units.filter((x) => x.owner === o && x.models > 0 && !x.ally && !x.scnGen);
+    if (s.lists[o] !== 'mortuary' && !mine.some((x) => UNITS[x.type]?.general) && !s.units.some((x) => x.owner === o && x.scnGen && !x.ally)) {
+      const hs = mine.filter((x) => UNITS[x.type]?.cat === 'char' && UNITS[x.type].general !== false && !UNITS[x.type].sr.includes('loner') && !x.std && x.type !== 'troll_hag');
+      const hg = hs.find((x) => x.markedGen) || hs.sort((p, q) => UNITS[q.type].Ld - UNITS[p.type].Ld || unitPts(q) - unitPts(p))[0];
+      if (hg) hg.scnGen = true;
+    }
   }
   for (const o of [0, 1]) if (s.lists[o] === 'mortuary') { // Autoridad del Hierofante (aj_tk2 L823): el Hierofante (un Liche Priest) es también el General, aunque no tenga el mayor Liderazgo
     hieroInit(s); const hid = s.hiero?.[o], hu = hid && s.units.find((x) => x.id === hid && x.owner === o);

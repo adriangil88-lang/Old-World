@@ -5147,6 +5147,8 @@ export let ISSUE_HOOKS = []; // v828: comprobaciones de composición añadidas a
 ISSUE_HOOKS.push((army, list, out) => { const seenC = {}; for (const e of army) { const sc = (e.items || []).filter((k) => ITEMS[k]?.scr).sort(); if (!e.models || !sc.length) continue; const key = sc.join('+'); if (seenC[key]) out.push(`Pergaminos de Incantación: dos personajes no pueden llevar la misma combinación de pergaminos (${sc.map((k) => ITEMS[k].name.replace('*', '')).join(', ')})`); seenC[key] = 1; } }); // AJ Settra, «Using Incantations»: mismas combinaciones prohibidas
 // ¿Puede este tipo ser el General en esta lista? FAQ RH (faq_rh.txt:225-228): una Bruja Troll es una opción Rara del Ejército Grande y no puede ser su General; sí puede serlo de una Horda Troll
 let HERD_MSG = 'Piedra de Manada: 0-1 por ejército, también con un contingente aliado de Hombres Bestia (FAQ RH)';
+// FAQ Core (p.20): «An army's General must be one of the characters listed in the 'characters' section of the army composition list»: también un Héroe (Wargor, Chamán Bray, Gran Jefe…) puede ser el General si no hay un Señor; los Solitarios, el Portaestandarte y los mercenarios no (el motor liga «general» al tipo: createGame marca a ese Héroe con scnGen)
+let heroGen = (e) => !!e.models && UNITS[e.type]?.cat === 'char' && UNITS[e.type].general !== false && !UNITS[e.type].sr.includes('loner') && !e.std && !e.ally && !UNITS[e.type].hidden;
 let canGen = (t, list) => !!UNITS[t]?.general || (t === 'troll_hag' && list === 'trollh') || (t === 'bm_gorebull' && list === 'blood'); // v897 C5: el General de la Sangre de Minotauro es un Toro de la Perdición o un Gorebull (aj_beasts2.txt:762)
 // v904 (migración de listas guardadas): una partida guardada conserva su lista tal cual (el estado se rehace desde ella), pero si los límites actuales de composición (p. ej. los de Enanos del Caos: Demonio de Hierro 0-1 por cada 1.000 pts, Cañón de Llamas, etc.) ya no la admiten, se avisa al reanudarla con los motivos exactos. Devuelve [{ owner, fac, issues }]; excluye los «mínimos» (la lista a medias de un editor no cuenta).
 export function savedListNotes(armies, limit, comp = 'open', lists = [], factions = []) {
@@ -5316,7 +5318,7 @@ export function armyIssues(army, limit, comp = 'open', list = 'grand', xo = null
     else if (marked && marked.std && marked.type !== 'lm_slann') out.push(`${UNITS[marked.type].name}: el Portaestandarte de Batalla no puede ser el General`); // v893 C3: el Slann puede ser a la vez General y Portaestandarte de Batalla (leg_lizardmen.txt:87)
     else if (chs.some((e) => canGen(e.type, list)) && (marked ? !okGen(marked) : !chs.some(okGen))) out.push('El General debe ser el personaje de mayor Liderazgo del ejército (Core p.203)');
   }
-  if (gens < 1 && !(comp === 'bm' && army.some((e) => e.models && UNITS[e.type].cat === 'char'))) out.push('Necesitas un General'); // Battle March p.23: cualquier personaje puede ser el General
+  if (gens < 1 && !(comp === 'bm' && army.some((e) => e.models && UNITS[e.type].cat === 'char')) && !army.some(heroGen)) out.push('Necesitas un General'); // Battle March p.23: cualquier personaje puede ser el General
   { const sn = army.filter((e) => e.models && UNITS[e.type].needsKiknik).length; if (sn > 1) out.push('Todos sigilosos: sólo 0-1 unidad de Jinetes de Lobo'); if (sn && !army.some((e) => e.models && e.type === 'gob_kiknik')) out.push('Jinetes de Lobo de Kiknik: requieren a Kiknik Toofsnatcha'); }
   if (list === 'owh') { const n = army.filter((e) => e.models && UNITS[e.type].kurnousSpirit).length, mx = per1k(limit); if (n > mx) out.push(`El Espíritu de Kurnous: máximo ${mx} unidad(es) (0-1 por cada 1.000 pts)`); }
   if (list !== 'owh') { let k = list === 'talsyn' ? 1 : per1k(limit); for (const e of army) if (e.models && e.type === 'we_scouts' && k > 0) { k--; const c = unitCost(e.type, e.models, e.std, e.mus, e.champ, e.items, e.banner, e.arrows, e.mark, e.mix, e.opts); by.special -= c; by.core += c; } }
@@ -6852,6 +6854,7 @@ export let SCN_REQ = {
 // General de un ejército, igual que en createGame: el marcado o, si no, el personaje con más Liderazgo y coste
 export function generalOf(army) {
   let ch = army.filter((e) => e.models && UNITS[e.type]?.cat === 'char' && (UNITS[e.type].general || (e.type === 'troll_hag' && e.gen))); // FAQ RH: una Bruja Troll solo puede ser el General de una Horda Troll (la lista que lo permite la valida armyIssues)
+  if (!ch.length) ch = army.filter(heroGen); // sin Señores: el General es un Héroe (FAQ Core, p.20)
   if (!ch.some((e) => e.gen) && ch.some((e) => UNITS[e.type].faction === 'vc')) { // Condes Vampiro (Legacy): el General debe ser Mago; si solo hay un Mago, él es el General
     const isW = (e) => !!UNITS[e.type].wizard || (e.opts || []).some((o) => /^w[1-4]$/.test(o)), wz = army.filter((e) => e.models && UNITS[e.type]?.cat === 'char' && isW(e));
     ch = wz.length === 1 && UNITS[wz[0].type].general ? wz : (ch.filter(isW).length ? ch.filter(isW) : ch);
