@@ -1044,7 +1044,7 @@ export let UNITS = {
     M: 8, WS: 4, BS: 3, S: 4, T: 4, I: 2, A: 1, Ld: 6, champLd: 7, arm: 'none', avOpt: { shield: 1 }, sr: ['drunken', 'fastCav', 'horde', 'markUndivided', 'mtCover', 'primalFury', 'stomp', 'swiftstride', 'warband'], baseW: 30, baseD: 60,
     blurb: 'Hombres-bestia caballo, rápidos e imprevisibles (Borrachos).' }),
   bm_harpies: u({ id: 'bm_harpies', faction: 'bm', name: 'Arpías', tt: 'regInf', comp: 'special', ppm: 11, min: 5, max: 15, files: 5,
-    M: 5, WS: 3, BS: 0, S: 3, T: 3, I: 5, A: 2, Ld: 6, arm: 'none', sr: ['flyer', 'mtCover', 'skirmish', 'swiftstride', 'vanguard'], baseW: 25, baseD: 25,
+    M: 5, WS: 3, BS: 0, S: 3, T: 3, I: 5, A: 2, Ld: 6, arm: 'none', sr: ['flyer', 'mtCover', 'skirmish', 'swiftstride', 'scouts'], baseW: 25, baseD: 25,
     blurb: 'Voladoras (Vuelo 10) y escaramuzadoras: cazan máquinas y magos.' }),
   bm_dragon_ogres: u({ id: 'bm_dragon_ogres', faction: 'bm', name: 'Ogros Dragón', cat: 'cav', tt: 'monInf', comp: 'special', ppm: 59, min: 1, max: 9, files: 3,
     M: 7, WS: 4, BS: 2, S: 5, T: 4, W: 4, I: 2, A: 3, Ld: 8, arm: 'light', avOpt: { hide: 2 }, melee: { ab: 1, ap: 1 }, sr: ['closeOrder', 'fear', 'immunePsy', 'magical', 'quickening', 'stomp'], baseW: 50, baseD: 75,
