@@ -107,7 +107,7 @@ TT('tkaj_settra', 'solo en una lista con Settra o Nekaph: la unidad gana Odio (p
 // ——— Estandarte de los Vientos del Desierto (aj_tk2.txt:1436-1438) ———
 TT('tkaj_winds', 'solo infantería: la unidad gana Vanguardia y Movimiento de reserva', () => {
   gr('tkaj_winds', 'vanguard'); gr('tkaj_winds', 'reserveMove');
-  for (const t of ['tk_warriors', 'tk_necroknights']) eq(iss(t, [], 'tkaj_winds').filter((x) => /Vientos/.test(x)), [], t + ' (infantería, también monstruosa: subcategoría de infantería, core.txt:3118): permitido'); for (const t of ['tk_horsemen', 'tk_chariot']) ok(iss(t, [], 'tkaj_winds').some((x) => /solo para unidades de infantería/.test(x)), `${t}: rechazado`);
+  for (const t of ['tk_warriors', 'tk_ushabti']) eq(iss(t, [], 'tkaj_winds').filter((x) => /Vientos/.test(x)), [], t + ' (infantería, también monstruosa; Ushabti es infantería monstruosa: subcategoría de infantería, core.txt:3118): permitido'); for (const t of ['tk_horsemen', 'tk_chariot']) ok(iss(t, [], 'tkaj_winds').some((x) => /solo para unidades de infantería/.test(x)), `${t}: rechazado`);
 });
 // ——— Escamas de la Serpiente Poderosa (aj_chaos2.txt:1649-1657) ———
 TT('wocaj_scalemail', 'solo Lobos del Mar: armadura pesada y Ataca primero', () => {

@@ -292,6 +292,22 @@ function rollDice3(root) {
     dr.addEventListener('dblclick', () => { delete GEO[key]; saveGeo(); for (const k of ['zoom', 'width', 'maxWidth', 'height', 'maxHeight', 'position', 'left', 'top']) card.style[k] = ''; el.classList.remove('pmoved'); });
     applyGeo(el, card, id);
   };
+  // v992: la ventana SIEMPRE cabe en el área de juego (#stage): si por tamaño guardado, zoom o posición se sale (o tapa el panel lateral), se reduce y se recoloca para que el texto sea legible
+  const fit = (el, card, id) => {
+    const st = document.getElementById('stage'); if (!st || el.hidden) return;
+    const S = st.getBoundingClientRect(); if (S.width < 120 || S.height < 120) return;
+    const key = gkey(id, card), g = (GEO[key] ||= { z: 1, dx: 0, dy: 0 }), M = 8;
+    for (let it = 0; it < 4; it++) {
+      const r = card.getBoundingClientRect(); if (!r.width) return;
+      const mw = S.width - 2 * M, mh = S.height - 2 * M;
+      if (r.width > mw + 1 || r.height > mh + 1) { if (it === 0 && (g.w || g.h || (g.z || 1) !== 1)) { delete g.w; delete g.h; g.z = 1; for (const k of ['zoom', 'width', 'maxWidth', 'height', 'maxHeight']) card.style[k] = ''; applyGeo(el, card, id); continue; } const k = Math.min(mw / r.width, mh / r.height), z = g.z || 1; if (z * k >= 0.7) { g.z = z * k; applyGeo(el, card, id); } else { g.z = Math.max(0.7, z); applyGeo(el, card, id); card.style.maxHeight = Math.floor(mh / (g.z || 1)) + 'px'; card.style.maxWidth = Math.floor(mw / (g.z || 1)) + 'px'; } continue; }
+      let ddx = 0, ddy = 0;
+      if (r.left < S.left + M) ddx = S.left + M - r.left; else if (r.right > S.right - M) ddx = S.right - M - r.right;
+      if (r.top < S.top + M) ddy = S.top + M - r.top; else if (r.bottom > S.bottom - M) ddy = S.bottom - M - r.bottom;
+      if (!ddx && !ddy) return;
+      g.dx = (g.dx || 0) + ddx; g.dy = (g.dy || 0) + ddy; applyGeo(el, card, id);
+    }
+  };
   const sync = () => {
     let anyMin = false;
     for (const id of POPS) {
@@ -300,9 +316,11 @@ function rollDice3(root) {
       const card = el.querySelector('.card');
       if (card && !card.querySelector('.pmin')) { card.classList.add('hasmin'); const b = document.createElement('button'); b.type = 'button'; b.className = 'pmin'; b.title = 'Minimizar la ventana para ver el campo de batalla'; b.setAttribute('aria-label', 'Minimizar'); b.textContent = '▁'; b.addEventListener('click', (e) => { e.stopPropagation(); el.classList.add('pmini'); pill().hidden = false; }); b.addEventListener('pointerdown', (e) => e.stopPropagation()); card.appendChild(b); wireGeom(el, card, id); }
       if (el.classList.contains('pmini')) anyMin = true;
+      else if (card) fit(el, card, id);
     }
     if (!anyMin) { const b = document.getElementById('popPill'); if (b && !b.hidden) b.hidden = true; }
   };
+  addEventListener('resize', () => { for (const id of POPS) { const el = document.getElementById(id), card = el && el.querySelector('.card'); if (card && !el.hidden) fit(el, card, id); } });
   const start = () => { try { new MutationObserver(sync).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); } catch { /* sin observador */ } };
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();

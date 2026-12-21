@@ -533,7 +533,7 @@ export let UNITS = {
   inner_circle: u({ id: 'inner_circle', faction: 'empire', name: 'Caballeros del Círculo Interior', cat: 'cav', tt: 'heavyCav', comp: 'special', ppm: 30, min: 4, max: 12, files: 4,
     M: 7, WS: 4, S: 4, I: 4, A: 2, Ld: 9, arm: 'plate', avOpt: { shield: 1, barding: 1 }, lance: true, mountAtk: { a: 1, S: 3, ap: 0, ws: 3, i: 3 }, sr: ['closeOrder', 'counterCharge', 'drilled', 'firstCharge', 'innerCircle', 'swiftstride', 'veteran'], bnMax: 50, baseW: 30, baseD: 60,
     blurb: 'Élite de las órdenes (2+, lanzas): repiten los 1 al impactar. 0-1 por 1.000 pts.' }),
-  demigryph_knights: u({ id: 'demigryph_knights', faction: 'empire', name: 'Caballeros Demigrifo', cat: 'cav', tt: 'monInf', comp: 'special', ppm: 58, min: 2, max: 12, files: 3, us: 3,
+  demigryph_knights: u({ id: 'demigryph_knights', faction: 'empire', name: 'Caballeros Demigrifo', cat: 'cav', tt: 'monCav', comp: 'special', ppm: 58, min: 2, max: 12, files: 3, us: 3,
     M: 7, WS: 4, S: 4, T: 4, W: 3, I: 4, A: 4, Ld: 8, arm: 'heavy', avOpt: { shield: 1, barding: 1 }, lance: true, mountAtk: { a: 3, S: 5, ap: 2, ws: 4, i: 4 }, sr: ['closeOrder', 'counterCharge', 'fear', 'firstCharge', 'swiftstride'], bnMax: 50, baseW: 50, baseD: 75,
     blurb: 'Caballería monstruosa sobre demigrifos (garras F5 FP −2), lanzas. Miedo.' }),
   steam_tank: u({ id: 'steam_tank', faction: 'empire', name: 'Tanque de Vapor', cat: 'cav', tt: 'heavyChar', comp: 'rare', ppm: 265, min: 1, max: 1, files: 1,
@@ -684,13 +684,13 @@ export let UNITS = {
   we_wild_riders: u({ id: 'we_wild_riders', faction: 'wood', name: 'Jinetes Salvajes', cat: 'cav', tt: 'lightCav', comp: 'special', ppm: 26, min: 5, max: 12, files: 5,
     M: 9, WS: 5, BS: 4, S: 4, T: 3, W: 1, I: 5, A: 2, Ld: 9, arm: 'light', ward: 6, spear: true, spearAp: 2, spearAb: 1, sr: ['counterCharge', 'elvenRef', 'fastCav', 'fear', 'frenzy', 'furiousCharge', 'mtCover', 'swiftstride', 'fireFlee'], baseW: 30, baseD: 60,
     blurb: 'Seguidores de Orion: Miedo, frenesí y contracarga.' }),
-  we_warhawks: u({ id: 'we_warhawks', faction: 'wood', name: 'Jinetes de Halcón de Guerra', cat: 'cav', tt: 'heavyCav', comp: 'special', ppm: 44, min: 3, max: 8, files: 3,
+  we_warhawks: u({ id: 'we_warhawks', faction: 'wood', name: 'Jinetes de Halcón de Guerra', cat: 'cav', tt: 'monCav', comp: 'special', ppm: 44, min: 3, max: 8, files: 3,
     M: 10, WS: 4, BS: 4, S: 3, T: 4, W: 2, I: 4, A: 3, Ld: 8, arm: 'none', spear: true, mountAtk: { a: 2, S: 4, ap: 2, ws: 3, i: 4 }, ranged: { range: 32, s: 3, ap: 0, shots: 1, ab: 1, sr: ['volley'] }, sr: ['elvenRef', 'fireFlee', 'evasive', 'feigned', 'fear', 'flyer', 'skirmish', 'swiftstride'], baseW: 50, baseD: 50,
     blurb: 'Elfos sobre halcones gigantes: vuelo, Miedo y arco.' }),
   we_treekin: u({ id: 'we_treekin', spB: 25, faction: 'wood', name: 'Parientes del Árbol', cat: 'inf', tt: 'monInf', comp: 'special', ppm: 51, min: 2, max: 6, files: 3,
     M: 5, WS: 4, BS: 4, S: 4, T: 5, W: 3, I: 3, A: 3, Ld: 8, arm: 'heavy', melee: { ab: 2 }, regen: 5, sr: ['closeOrder', 'fear', 'immunePsy', 'stomp', 'stubborn', 'treeSpirit', 'mtCover', 'magical', 'flammable', 'treeWhack'], baseW: 50, baseD: 50,
     blurb: 'Gigantes del bosque: Miedo, Perforante (2), Resistencia 5.' }),
-  we_treeman: u({ id: 'we_treeman', spB: 50, faction: 'wood', name: 'Hombre Árbol', cat: 'inf', tt: 'monInf', comp: 'rare', ppm: 215, min: 1, max: 1, files: 1,
+  we_treeman: u({ id: 'we_treeman', spB: 50, faction: 'wood', name: 'Hombre Árbol', cat: 'inf', tt: 'behemoth', comp: 'rare', ppm: 215, min: 1, max: 1, files: 1,
     M: 5, WS: 6, BS: 4, S: 5, T: 6, W: 5, I: 2, A: 5, Ld: 9, arm: 'plate', regen: 5, melee: { ab: 1, ap: 2 }, ranged: { range: 12, s: 5, ap: 1, shots: 'D6+1', ab: 0, ms: true }, baseW: 50, baseD: 50,
     sr: ['closeOrder', 'terror', 'immunePsy', 'large', 'regen', 'stubborn', 'treeSpirit', 'stomp', 'mtCover', 'magical', 'flammable', 'treeWhack', 'timber'], blurb: 'Coloso del bosque: Terror, regeneración (5+), pisotones y raíces estranguladoras.' }),
 
@@ -1049,10 +1049,10 @@ export let UNITS = {
   bm_harpies: u({ id: 'bm_harpies', faction: 'bm', name: 'Arpías', tt: 'regInf', comp: 'special', ppm: 11, min: 5, max: 15, files: 5,
     M: 5, WS: 3, BS: 0, S: 3, T: 3, I: 5, A: 2, Ld: 6, arm: 'none', sr: ['flyer', 'mtCover', 'skirmish', 'swiftstride', 'scouts'], baseW: 25, baseD: 25,
     blurb: 'Voladoras (Vuelo 10) y escaramuzadoras: cazan máquinas y magos.' }),
-  bm_dragon_ogres: u({ id: 'bm_dragon_ogres', faction: 'bm', name: 'Ogros Dragón', cat: 'cav', tt: 'monInf', comp: 'special', ppm: 59, min: 1, max: 9, files: 3,
+  bm_dragon_ogres: u({ id: 'bm_dragon_ogres', faction: 'bm', name: 'Ogros Dragón', cat: 'cav', tt: 'monCav', comp: 'special', ppm: 59, min: 1, max: 9, files: 3,
     M: 7, WS: 4, BS: 2, S: 5, T: 4, W: 4, I: 2, A: 3, Ld: 8, arm: 'light', avOpt: { hide: 2 }, melee: { ab: 1, ap: 1 }, sr: ['closeOrder', 'fear', 'immunePsy', 'magical', 'quickening', 'stomp'], baseW: 50, baseD: 75,
     blurb: 'Antiguos y temibles: Miedo, piel acorazada (4+), armas encantadas.' }),
-  bm_ghorgon: u({ id: 'bm_ghorgon', faction: 'bm', name: 'Ghorgon', tt: 'monInf', comp: 'rare', ppm: 245, min: 1, max: 1, files: 1,
+  bm_ghorgon: u({ id: 'bm_ghorgon', faction: 'bm', name: 'Ghorgon', tt: 'behemoth', comp: 'rare', ppm: 245, min: 1, max: 1, files: 1,
     M: 7, WS: 4, BS: 0, S: 6, T: 6, W: 6, I: 4, A: 5, Ld: 9, arm: 'light', regen: 6, melee: { ap: 2 }, sr: ['bloodGreed', 'closeOrder', 'frenzy', 'killingBlow', 'large', 'primalFury', 'regen', 'stomp', 'stubborn', 'swallowWhole', 'terror', 'timber'], baseW: 60, baseD: 100,
     blurb: 'Monstruo devorador: Terror, Frenesí, Golpe mortal, regeneración (6+).' }),
 
@@ -1183,7 +1183,7 @@ export let UNITS = {
   tk_ushabti_bow: u({ id: 'tk_ushabti_bow', faction: 'tk', name: 'Ushabti (grandes arcos)', tt: 'monInf', comp: 'special', ppm: 49, min: 3, max: 12, files: 3,
     M: 5, WS: 4, BS: 3, S: 4, T: 4, W: 3, I: 2, A: 3, Ld: 8, arm: 'heavy', regen: 6, ranged: { range: 30, s: 6, ap: 1, shots: 1, ab: 2, dmg: 2, sr: ['khopesh', 'volley'] }, sr: ['undead', 'fear', 'immunePsy', 'unbreakable', 'unstable', 'asaph', 'closeOrder', 'indom1', 'khopesh', 'regen'], baseW: 40, baseD: 40,
     blurb: 'Grandes arcos: 30", F6, FP −1, Heridas múltiples (2).' }),
-  tk_necroknights: u({ id: 'tk_necroknights', faction: 'tk', name: 'Caballeros de la Necrópolis', cat: 'cav', tt: 'monInf', comp: 'special', ppm: 54, min: 2, max: 9, files: 3,
+  tk_necroknights: u({ id: 'tk_necroknights', faction: 'tk', name: 'Caballeros de la Necrópolis', cat: 'cav', tt: 'monCav', comp: 'special', ppm: 54, min: 2, max: 9, files: 3,
     M: 7, WS: 4, BS: 3, S: 4, T: 4, W: 3, I: 3, A: 2, Ld: 8, arm: 'light', avOpt: { shield: 1, hide: 1 }, regen: 6, spear: true, mountAtk: { a: 3, S: 5, ap: 0 }, impact: { n: '1', S: 4, ap: 0, perModel: true },
     sr: ['undead', 'fear', 'immunePsy', 'unbreakable', 'unstable', 'closeOrder', 'cleave', 'impact', 'indom1', 'regen', 'swiftstride'], baseW: 50, baseD: 100,
     blurb: 'Jinetes sobre necroserpientes: Golpe hendiente, impactos de carga, 4+.' }),
@@ -1288,7 +1288,7 @@ export let UNITS = {
   tk_swarm: u({ id: 'tk_swarm', faction: 'tk', name: 'Enjambres de la Tumba', tt: 'swarm', comp: 'core', ppm: 37, min: 2, max: 10, files: 3,
     M: 5, WS: 3, BS: 0, S: 2, T: 2, W: 5, I: 1, A: 5, Ld: 10, arm: 'none', regen: 6, sr: ['dryDust', 'fear', 'immunePsy', 'poisoned', 'regen', 'skirmish', 'undead', 'unbreakable', 'unstable'], baseW: 40, baseD: 40,
     blurb: 'Escarabajos y escorpiones: ataques envenenados, escaramuzadores.' }),
-  tk_stalkers: u({ id: 'tk_stalkers', faction: 'tk', name: 'Acechadores Sepulcrales', cat: 'cav', tt: 'monInf', comp: 'special', ppm: 52, min: 2, max: 6, files: 3,
+  tk_stalkers: u({ id: 'tk_stalkers', faction: 'tk', name: 'Acechadores Sepulcrales', cat: 'cav', tt: 'monCav', comp: 'special', ppm: 52, min: 2, max: 6, files: 3,
     M: 7, WS: 3, BS: 3, S: 4, T: 4, W: 3, I: 3, A: 2, Ld: 8, arm: 'heavy', regen: 6, melee: { sb: 1, ap: 1, ab: 1, apCharge: 1, twoHands: true }, ranged: { range: 18, s: 2, ap: 0, shots: 1, ab: 0, vsI: true, noArmour: true, magical: true, dmg: 'D3', sr: [] }, sr: ['swiftstride', 'closeOrder', 'fear', 'immunePsy', 'indom1', 'regen', 'undead', 'unbreakable', 'unstable'], baseW: 50, baseD: 100,
     blurb: 'Constructos serpentinos con alabardas y mirada petrificante (18", F2 contra la Iniciativa, sin salvación por armadura, Heridas múltiples D3). 0-1 como básica.' }),
   tk_stalkers_amb: u({ id: 'tk_stalkers_amb', faction: 'tk', name: 'Acechadores Sepulcrales (Emboscadores)', cat: 'cav', tt: 'monInf', comp: 'special', ppm: 54, min: 2, max: 6, files: 3,
@@ -1457,7 +1457,7 @@ export let UNITS = {
   dw_royalwarriors: u({ id: 'dw_royalwarriors', faction: 'dw', name: 'Guerreros del Clan Real', tt: 'heavyInf', comp: 'core', ppm: 10, min: 5, max: 40, files: 5, list: 'royal',
     M: 3, WS: 4, BS: 3, S: 3, T: 4, W: 1, I: 2, A: 1, Ld: 9, arm: 'heavy', avOpt: { shield: 1 }, sr: ['closeOrder', 'gromrilArm', 'gromrilW', 'hatredOrcs', 'magRes', 'resolute', 'shieldwall'], bnMax: 50, baseW: 25, baseD: 25,
     blurb: 'Guerreros del Clan Real (Veterano +6): armadura y armas de gromril, Resueltos, Muro de escudos. (Gran hacha de gromril: use la variante de Guerreros.)' }),
-  dw_gyro: u({ id: 'dw_gyro', faction: 'dw', name: 'Girocóptero', cat: 'cav', tt: 'monInf', comp: 'special', ppm: 60, min: 1, max: 6, files: 3, us: 3,
+  dw_gyro: u({ id: 'dw_gyro', faction: 'dw', name: 'Girocóptero', cat: 'cav', tt: 'monCav', comp: 'special', ppm: 60, min: 1, max: 6, files: 3, us: 3,
     M: 9, WS: 4, BS: 3, S: 4, T: 5, W: 3, I: 2, A: 2, Ld: 9, arm: 'plate', impact: { n: 'D3', S: 4, ap: 0 }, ranged: { range: 8, s: 3, ap: 1, shots: 1, breath: true, sr: [] },
     sr: ['diveBomb', 'fireFlee', 'flyer', 'impact', 'skirmish', 'swiftstride', 'vanguard'], baseW: 50, baseD: 50,
     blurb: 'Vuelo (9), cañón de vapor (arma de aliento F3, FP −1), Bombardeo en picado una vez por partida, impactos de carga D3.' }),
@@ -4705,6 +4705,9 @@ for (const [key, [id, name, fac, ppm, o, lists]] of Object.entries(NAMED)) {
   ARMIES[fac].push(id);
   for (const l of lists) if (INF[l] && !INF[l].allow.includes(id)) INF[l].allow.push(id);
 }
+// v993 (oráculo 4, fof.txt:721-727 y 2228-2240; leg_chaosdwarfs.txt:366): el Sv derivado quedó desfasado tras base() (borra avOpt) y las Tropas Estatales/Guerreros/Barbaslargas tenían el escudo gratis (el libro: «Hand weapons and heavy/light armour», escudos como opción); los Jinetes de Lobo llevan «light armour and shields» de serie
+for (const k of ['dw_warriors', 'dw_warriors_gw', 'dw_longbeards', 'state_troops']) if (UNITS[k]) UNITS[k].Sv = av(UNITS[k].arm || 'none', UNITS[k].avOpt || {});
+if (UNITS.cd_wolfriders) UNITS.cd_wolfriders.Sv = av('light', { shield: 1 });
 UNITS.dw_burlok.Sv = av('heavy', {}); // v898 C6 (aj_dwarfs2.txt:974): «Furnace hammer, rivet gun, and heavy armour» = 5+ (heredaba el 4+ del Rey Enano con armadura pesada y escudo)
 UNITS.emp_harald.Sv = av('plate', { barding: 1 }); // v898 C6 (aj_empire2.txt:1040-1041): «full plate armour» + «Barded Warhorse (barding)» = 3+ como el resto de caballería con arnés (el Sv quedó en 4 por heredar el perfil del Maestre sin armadura completa)
 UNITS.woc_frydaal.Sv = av('plate', { shield: 1 }); // v897 C5 (aj_chaos2.txt:1045): armadura completa y escudo = 3+ (heredaba el 4+ del Señor del Caos sin escudo)

@@ -31,7 +31,7 @@ const HB = () => [mk('woc_aspiring_steed', 1), mk('woc_knights', 5), mk('woc_kni
 const has_ = (d, k) => (d.sr || []).includes(k);
 
 // ---- Galrauch
-const ga = () => { const s = game([{ type: 'woc_galrauch', models: 1 }], [{ type: 'state_troops', models: 10 }], { f: ['woc', 'empire'], phase: 'shoot' }); const g = U(s, 'woc_galrauch', 0), t = U(s, 'state_troops', 1); put(g, 36, 40, -Math.PI / 2); put(t, 36, 36, Math.PI / 2); cur(s); return { s, g, t }; };
+const ga = () => { const s = game([{ type: 'woc_galrauch', models: 1 }], [{ type: 'state_troops', models: 10, opts: ['sh'] }], { f: ['woc', 'empire'], phase: 'shoot' }); const g = U(s, 'woc_galrauch', 0), t = U(s, 'state_troops', 1); put(g, 36, 40, -Math.PI / 2); put(t, 36, 36, Math.PI / 2); cur(s); return { s, g, t }; };
 export function galrauch() {
   setBook5('aj_chaos2', 'AC', F);
   P('woc_galrauch', 'Galrauch, el Gran Dragón', /Galrauch,\s+6\s+6\s+3\s+6\s+6\s+6\s+4\s+6\s+9\s+465/, [null, 6, 3, 6, 6, 6, 4, 6, 9], { pts: 465, base: [60, 100], rules: ['Close Order', 'Large Target', 'Stomp Attacks', 'Swiftstride', 'Terror', 'Breath of Change', 'Spirit of Galrauch', 'Two-headed Dragon'] });

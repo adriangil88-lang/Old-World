@@ -78,8 +78,8 @@ T('v836-sr-breathChange', 'rules/new/aj_chaos2.txt:1104-1115 (Breath of Change)'
 import { cloneType, nDice } from '../lib2.mjs';
 const impactKills = (aT, aX, bT, bX, fa, fb) => { const r = bout(aT, aX, bT, bX, { charge: 6, dice: 4, noFight: true, fa, fb }); const ev = []; cur(r.s); diceAll(4); R.resolveCombats(r.s, ev); const m = msgs(ev); const q = /Impactos de carga de .*?: (\d+) impactos → (\d+) bajas/.exec(m); return q ? { hits: +q[1], dead: +q[2] } : { hits: 0, dead: 0, m }; };
 T('v836-sr-bullCharge', 'rules/new/leg_ogres.txt:120-126 (Bull Charge)', 'Carga de toro: los Impactos de carga del modelo tienen FP −1 (con armadura 4+ y dado 4 solo hiere con la FP)', () => {
-  const k = 'ok_tyrant'; has(UNITS[k].sr, 'bullCharge'); eq(UNITS[k].impact.ap, 1, 'FP −1 en el perfil'); const a = impactKills(k, {}, 'dw_warriors', { models: 20 }, 'ok', 'dw'); ok(a.hits > 0 && a.dead > 0, 'los Impactos con FP −1 no matan a Sv 4+ con dado 4: ' + JSON.stringify(a));
-  const sv = UNITS[k].impact.ap; UNITS[k].impact.ap = 0; try { const b = impactKills(k, {}, 'dw_warriors', { models: 20 }, 'ok', 'dw'); ok(b.dead < a.dead, 'sin FP −1 mata igual: ' + JSON.stringify(b)); } finally { UNITS[k].impact.ap = sv; }
+  const k = 'ok_tyrant'; has(UNITS[k].sr, 'bullCharge'); eq(UNITS[k].impact.ap, 1, 'FP −1 en el perfil'); const a = impactKills(k, {}, 'dw_irondrakes', { models: 20 }, 'ok', 'dw'); ok(a.hits > 0 && a.dead > 0, 'los Impactos con FP −1 no matan a Sv 4+ con dado 4: ' + JSON.stringify(a));
+  const sv = UNITS[k].impact.ap; UNITS[k].impact.ap = 0; try { const b = impactKills(k, {}, 'dw_irondrakes', { models: 20 }, 'ok', 'dw'); ok(b.dead < a.dead, 'sin FP −1 mata igual: ' + JSON.stringify(b)); } finally { UNITS[k].impact.ap = sv; }
 });
 T('v836-sr-daemonicCharge', 'rules/new/leg_daemons.txt:114-118 (Daemonic Charge)', 'Carga daemónica: los Impactos del Sanguinario tienen FP −2', () => {
   const k = 'dm_bloodthirster'; eq(UNITS[k].impact.ap, 2, 'FP −2 en el perfil'); const a = impactKills(k, {}, 'dw_warriors', { models: 20 }, 'dm', 'dw'); ok(a.dead > 0, 'sin bajas: ' + JSON.stringify(a)); const sv = UNITS[k].impact.ap; UNITS[k].impact.ap = 1; try { const b = impactKills(k, {}, 'dw_warriors', { models: 20 }, 'dm', 'dw'); ok(b.dead === 0 || b.dead < a.dead || sv === 2, 'FP −1 mata igual'); } finally { UNITS[k].impact.ap = sv; }
@@ -185,6 +185,6 @@ T('v836-sr-cursedGods', 'rules/new/aj_chaos2.txt:1453 (Cursed by the Gods)', 'Ma
   const s = game([{ type: 'woc_gspawnt', models: 1 }], [{ type: 'state_troops', models: 10 }], { f: ['woc', 'empire'] }); const t = U(s, 'woc_gspawnt'); cur(s); ok(R.mrOf(t) === 2, 'Resistencia mágica −2: ' + R.mrOf(t));
 });
 T('v836-sr-foeRenderR', 'rules/new/aj_beasts2.txt:1260 + rh.txt (Razorgor Chariots, Foe-render)', 'Desgarrador de enemigos (Razorgor): con Furia primigenia, los colmillos del Razorgor tienen FP −2; la dotación no', () => {
-  const run = (q) => { const r = bout('bm_razorchariot', {}, 'dw_warriors', {}, { noFight: true, fa: 'bm', fb: 'dw' }); cur(r.s); dice(q); diceAll(4); const ev = fight(r.s); return blows(ev, r.a.name); };
+  const run = (q) => { const r = bout('bm_razorchariot', {}, 'dw_irondrakes', {}, { noFight: true, fa: 'bm', fb: 'dw' }); cur(r.s); dice(q); diceAll(4); const ev = fight(r.s); return blows(ev, r.a.name); };
   const w = run([1, 1]), n = run([6, 6]); const tus = (b) => b.find((x) => x.n === 4); eq(tus(w).w, 4, 'con Furia primigenia: 4 heridas de los colmillos (FP −2 contra Sv 4+ con dado 4)'); eq(tus(n).w, 0, 'sin Furia: sin heridas'); eq(w.filter((x) => x.n === 1).map((x) => x.w), [0, 0], 'la dotación no gana la FP');
 });
