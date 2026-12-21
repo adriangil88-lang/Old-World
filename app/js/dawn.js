@@ -209,8 +209,8 @@ function buildLinear(rng, key, n, ctx, tries = 400) {
 }
 
 // ---------- generador ----------
-const d6 = (rng) => 1 + Math.floor(rng() * 6);
-const roll2d6 = (rng) => d6(rng) + d6(rng);
+const dwD6 = (rng) => 1 + Math.floor(rng() * 6);
+const dwRoll2d6 = (rng) => dwD6(rng) + dwD6(rng);
 // Coloca un rasgo no lineal (piezas locales) en una posición aleatoria válida; devuelve el grupo o null
 function placeGroup(rng, local, ctx, relax = 0) {
   const bb = bbox(local), hx = (bb.x1 - bb.x0) / 2, hy = (bb.y1 - bb.y0) / 2, ox = -(bb.x0 + bb.x1) / 2, oy = -(bb.y0 + bb.y1) / 2;
@@ -240,7 +240,7 @@ export function genDawn(rng, opts) {
   for (const f of [opts.feat, ...(opts.extra || [])].filter(Boolean)) ctx.groups.push({ key: 'scn', pieces: [{ ...f, id: f.id || 'sc' + ++gid }], fixed: true });
   // 1. tiradas: cada sección de un rasgo lineal cuenta como un rasgo
   const rolls = [];
-  for (let i = 0; i < nFeat; i++) { const r = roll2d6(rng), key = table[r]; rolls.push({ r, key }); log.push(`${tname}: 2D6 = ${r} → ${nameOf(key)}`); }
+  for (let i = 0; i < nFeat; i++) { const r = dwRoll2d6(rng), key = table[r]; rolls.push({ r, key }); log.push(`${tname}: 2D6 = ${r} → ${nameOf(key)}`); }
   const order = [], cnt = {};
   for (const { key } of rolls) { cnt[key] = (cnt[key] || 0) + 1; }
   const seen = {};
@@ -303,7 +303,7 @@ export function genDawn(rng, opts) {
   const nScat = Math.min(movable.length, 1 + Math.floor(rng() * 3));
   const pool = movable.slice().sort(() => rng() - 0.5).slice(0, nScat);
   for (const g of pool) {
-    const dist = roll2d6(rng), hit = d6(rng) <= 2, ang = rng() * Math.PI * 2;
+    const dist = dwRoll2d6(rng), hit = dwD6(rng) <= 2, ang = rng() * Math.PI * 2;
     if (hit) { log.push(`Dispersión: ${nameOf(g.key)} — ¡Impacto!, no se mueve`); continue; }
     const others = ctx.groups.filter((o) => o !== g);
     let dx = 0, dy = 0, moved = 0;

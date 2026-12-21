@@ -1,6 +1,6 @@
 import re, json, os, zipfile, sys
 A='/home/claude/tow/app'
-order=['geom','data','rulesrc','rules','ai','team','models','terrain','scenery','hdmap','gl3d','audio','render','main']
+order=['geom','dawn','data','rulesrc','rules','ai','team','models','terrain','scenery','hdmap','gl3d','audio','render','main']
 seen={}
 bundle=[]
 for m in order:

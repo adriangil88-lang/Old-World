@@ -3,6 +3,7 @@ import { modelPts, skChampPos, inZone, skShape, skMoveCheck, skReach, skLinks, s
 import { XMODELS, HDMESH, SPELLCARDS } from './hdmap.js';
 import { savedListNotes, TROOP, mixMinOf, champBudgetSpec, champEligible, champIssues, champItemsOf, SCN_REQ, scnIssues, scnFit, setItemCut, itemFacOk, bmFit, optList, normArmy, handN, FIG_PROC, FIG_GENERIC, FIG_BORROW, FIG_ALIAS, catsOf, compOf, MARKS, marksFor, cmdAllowed, WIZ_LORES, LORE_NAME, UNITS, SPELLS, LORES, yyOptions, FACTIONS, ARMIES, PRESETS, EXAMPLES, unitCost, armyIssues, LISTS, listAllows, mercsFor, RULES, ITEMS, ARROWS, hasBow, arrowCost, itemBudget, bannerBudget, itemsCost, spiteBudget } from './data.js';
 import { RULE_SRC } from './rulesrc.js';
+import { resultLabel } from './rules.js';
 import { rollLog, subPhase, shootReport, unitTag, assignVariantNames, has, moveLimits, phaseWhy, unitScore, chargePreview, chargeOdds, chargeWhy } from './rules.js';
 import { unitChip, unitChipURL, labelName } from './render.js';
 const toggleTab4k = () => { // v917: texturas de 4096 px en la tableta por niveles: no → 8 → 16 → todas; usa mucha memoria de vídeo (64 MB por textura)
@@ -191,7 +192,7 @@ function newGame(opts) {
   G = { s, mode, level, limit, seed, factions, armies, tcfg, myOwner, aiv: 833, actions: [], synced: 0, log: [], cur: [], curOwner: undefined, deployPlayer: 0, aiBusy: false, curtain: false, waiting: false, record: [], recordH: [], lastCode: '', over: false };
   UI.sel = null; UI.mode = null; UI.rival = null; UI.targets = null; UI.ghost = null;
   if (mode === 'ai' && !s.stir && !s.alt) { const a1 = { t: 'ready', player: 1 }; apply(G.s, a1); G.actions.push(a1); } // v830: la misma acción (lleva las decisiones de la IA, a.aip)
-  orient(); afterChange();
+  orient(); afterChange(); showVictoryIntro();
   if (mode !== 'code' && s.units.flatMap((h) => [h, ...(h.joined || [])]).concat(s.reserves || [], (s.pend || []).flatMap((h) => [h, ...(h.joined || [])])).some((c) => c.owner === 0 && c.staffAlt?.pend)) setTimeout(() => dispatch({ t: 'staffPick', player: 0 }), 0); else setTimeout(() => spellGenFlow(mode === 'code' ? myOwner : 0).catch(() => {}), 0); // v843r: generación de hechizos con tabla previa (el Báculo de Élisse tiene su propio popup) // v829: Báculo de los Elementos: popup al generar los hechizos, antes de desplegar
   { // v906 H (MPG p.38, Double Envelopment): «a player may instead deploy their Secondary force war machines with the Primary force» → popup al jugador humano por cada máquina; la IA decide con su decisor aprendido (por defecto: reserva, como dicta la regla)
     const humans = mode === 'ai' ? [0] : mode === 'hot' ? [0, 1] : mode === 'code' ? [myOwner] : [];
@@ -201,6 +202,36 @@ function newGame(opts) {
   if (mode === 'code' && myOwner === 1 && !(s.alt && altWho(s.alt) === 1)) { G.waiting = true; showCodeModal('wait'); } // con despliegue alterno, el jugador 2 puede empezar si le toca
   save();
   }
+}
+
+// v994: al generar una partida nueva se explican las condiciones de victoria (PV, duración, objetivos del escenario y secretos, tabla de resultado)
+function victoryIntro(s, owner = 0) {
+  const SC = SCENARIOS[s.scn] || {}, cmp = s.cmp || 'open', matched = MATCHED_COMP.has(cmp), lim = s.limit || 1000;
+  const dur = s.gend === 'random' ? `Duración aleatoria: desde el final de la ronda ${s.rndFrom || 5} se tira 1D6 + el número de ronda al final de cada ronda; con 10 o más la batalla termina.` : s.gend === 'break' ? 'Sin límite de rondas: la batalla termina cuando un ejército queda por debajo del 25 % de su Fuerza de Unidad inicial (punto de ruptura) o se rinde. Si solo uno ha roto, el otro logra una victoria aplastante; si rompen ambos a la vez, cuentan los PV.' : `La batalla dura ${s.maxT || 6} rondas (cada una con un turno de cada jugador).`;
+  let res; if (matched) { const seg = []; let prev = null, from = 0; for (let d = 0; d <= 3200; d += 5) { const r = resultLabel(d, lim, cmp); if (r !== prev) { if (prev !== null) seg.push([prev, from, d - 5]); prev = r; from = d; } } seg.push([prev, from, null]); res = `<p>Resultado según la diferencia de PV (Guía de juego igualado, partida de ${lim} pts): ${seg.map(([r, a, b]) => `<b>${RES_NAME[r]}</b> ${b === null ? 'desde ' + a : a === b ? a : a + '–' + b}`).join(' · ')}.</p>`; }
+  else res = '<p>Gana quien saque al menos <b>100 PV más</b> que el rival. Si uno saca el <b>doble</b> de PV que el otro, es una <b>victoria aplastante</b>. Cualquier otro resultado es empate (Core p.285).</p>';
+  const secs = (s.secs || secList(s.sec)).map((k) => SEC_NOTE[k]).filter(Boolean);
+  const sk = Array.isArray(s.secret) ? s.secret[owner] : null, sd = sk && SECRETS[sk] ? SECRETS[sk] : null;
+  return `<div class="card home"><header class="hero"><div class="emblem">${IC.k_char}</div><div><h1>Condiciones de victoria</h1><p class="lead">${esc(SC.name || '')}</p></div></header><div class="hbody">
+    <h3>Cómo se gana</h3><p>Gana quien tenga más <b>puntos de victoria (PV)</b> al terminar la batalla.</p>
+    <p class="muted">Dan PV: unidad destruida o fuera de la mesa, el 100 % de sus puntos; unidad huyendo o con el 25 % o menos de su fuerza, el 50 %; General enemigo muerto o huyendo, +100; estandartes capturados y Portaestandarte de batalla enemigo caído, +50 cada uno; romper al ejército rival, +500 PV.</p>
+    ${res}
+    <h3>Cuándo termina</h3><p>${esc(dur)}</p>
+    ${SC.desc ? `<h3>Escenario</h3><p>${esc(SC.desc)}</p>` : ''}
+    ${secs.length ? `<h3>Objetivos que suman PV</h3>${secs.map((n) => `<p>${esc(n)}</p>`).join('')}` : ''}
+    ${sd ? `<h3>Tu objetivo secreto</h3><p><b>${esc(sd[0])}</b> (${sd[2]} PV): ${esc(sd[1])} El rival también tiene uno; ambos se revelan al final.</p>` : ''}
+    <p class="muted">Puedes volver a consultarlo en Reglas → Resumen del turno.</p></div>
+    <footer class="mfoot"><button class="btn primary cta" id="vcOk"><span>Entendido</span></button></footer></div>`;
+}
+function showVictoryIntro() {
+  if (window.__TOW_NOACK || !G || G.tutorial || G.demo) return;
+  const g0 = G; let n = 0; // espera a que no haya ventanas de preparación (tiradas, elecciones) abiertas: así no se tapan ni cierran entre sí
+  const t = setInterval(() => {
+    if (G !== g0 || ++n > 240) { clearInterval(t); return; }
+    if (document.querySelector('#reactPop .card, #noticePop .card, #askPop .card') || !$('modal').hidden) return;
+    clearInterval(t);
+    try { openModal(victoryIntro(G.s, G.myOwner || 0)); $('vcOk').onclick = closeModal; } catch (e) { console.error(e); }
+  }, 400);
 }
 function saveCore() { return { aiv: G.aiv, mode: G.mode, level: G.level, limit: G.limit, seed: G.seed, factions: G.factions, armies: G.armies, tcfg: G.tcfg, myOwner: G.myOwner, actions: G.actions, synced: G.synced, deployPlayer: G.deployPlayer, pend: G.pend || null }; }
 function save() {
@@ -1325,7 +1356,7 @@ function showMenu() {
     </div>
     <footer class="mfoot">
       <button class="btn primary cta" id="mStart">${IC.play}<span>${setup.mode === 'code' && setup.join ? 'Unirme' : 'Configurar ejército'}</span>${setup.mode === 'code' && setup.join ? '' : IC.next}</button>
-      <div class="mrow"><button class="btn" id="mPre" title="Descarga las miniaturas 3D de los dos ejércitos para jugar sin esperas">Precargar 3D</button></div>
+      <div class="mrow"><button class="btn" id="mAllRnd" title="Sortea todas las opciones de la partida (escenario, ejércitos, puntos, mesa, terreno, duración…)">🎲 Todo al azar</button><button class="btn" id="mPre" title="Descarga las miniaturas 3D de los dos ejércitos para jugar sin esperas">Precargar 3D</button></div>
     </footer>
   </div>`);
   { const ad = $('mAdv'); if (ad) ad.addEventListener('toggle', () => { UI.advOpen = ad.open; }); const cd = document.querySelector('#modal .hbody'); if (cd) { cd.scrollTop = UI.menuScroll || 0; cd.addEventListener('scroll', () => { UI.menuScroll = cd.scrollTop; }, { passive: true }); } }
@@ -1395,6 +1426,16 @@ function showMenu() {
   };
   if ($('mOff')) $('mOff').onclick = async () => { const b = $('mOff'); const reg = await navigator.serviceWorker?.getRegistration(); if (!reg || !reg.active) { b.textContent = 'Abre la app con conexión y recarga'; return; } navigator.serviceWorker.onmessage = (ev) => { const d = ev.data || {}; if (d.t !== 'hd') return; b.textContent = d.end ? (d.fail ? `Terminado (${d.fail} fallos)` : '✔ Listo sin conexión') : `Descargando… ${Math.round(100 * d.done / d.total)} %`; }; b.textContent = 'Descargando… 0 %'; reg.active.postMessage({ t: 'hd' }); };
   if ($('mResetAI')) $('mResetAI').onclick = () => { AI.weights = AI.base.slice(); AI.games = 0; store.del('tow_ai'); showMenu(); };
+  // v994: «Aleatorio» en cada grupo de opciones de la partida nueva y «Todo al azar» (sortea todas las opciones, una a una, como si se pulsaran)
+  if (!(setup.mode === 'code' && setup.join)) {
+    const SEGS = ['sLevel', 'sDoubles', 'sAiAlly', 'sTbl', 'sGame', 'sTer', 'sComp', 'sGend', 'sAlt', 'sSec', 'sFree', 'sRaid', 'sFastW', 'sHerd', 'sRev', 'sZsw', 'sBag', 'sHap'], SELS = ['sSide', 'sOpp', 'sLimit', 'sScn', 'sSecret', 'sItemCut', 'sTerrMax'];
+    const rndOne = (id) => { const el = document.getElementById(id); if (!el) return; const R_ = (n) => Math.floor(Math.random() * n);
+      if (el.tagName === 'SELECT') { const o = [...el.options]; if (!o.length) return; el.value = o[R_(o.length)].value; if (el.onchange) el.onchange(); }
+      else { const bs = [...el.querySelectorAll('button:not(.rnd)')].filter((b) => b.dataset.v !== 'custom'); if (bs.length) bs[R_(bs.length)].click(); } };
+    for (const id of SEGS) { const el = document.getElementById(id); if (!el || el.querySelector('.rnd')) continue; const b = document.createElement('button'); b.className = 'rnd'; b.type = 'button'; b.textContent = '🎲 Aleatorio'; b.title = 'Elige una opción al azar'; b.onclick = () => rndOne(id); el.appendChild(b); }
+    for (const id of SELS) { const el = document.getElementById(id); if (!el || el.nextElementSibling?.classList?.contains('rndrow')) continue; const d = document.createElement('div'); d.className = 'rndrow'; d.innerHTML = '<button type="button" class="btn small rnd">🎲 Aleatorio</button>'; d.firstChild.onclick = () => rndOne(id); el.insertAdjacentElement('afterend', d); }
+    if ($('mAllRnd')) $('mAllRnd').onclick = () => { for (const id of ['sGame', 'sScn', 'sSide', 'sOpp', 'sLimit', ...SEGS.filter((x) => x !== 'sGame'), ...SELS.filter((x) => !['sScn', 'sSide', 'sOpp', 'sLimit'].includes(x))]) rndOne(id); };
+  }
   $('mStart').onclick = () => { if (setup.mode === 'code' && setup.join) return startFromMenu(); startFlow(); };
 }
 

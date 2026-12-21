@@ -556,3 +556,6 @@ input[type=range] { touch-action: pan-y; } button, .btn, [data-act] { touch-acti
 .statinfo:active { background: #1d2314; }
 
 .die3.sup{opacity:.45;text-decoration:line-through;filter:grayscale(1)}
+/* v994: «Aleatorio» en cada grupo de opciones */
+.seg button.rnd { flex: 0 0 auto; border-style: dashed; color: var(--brass2); background: transparent; font-weight: 600; }
+.rndrow { margin: 4px 0 8px; } .rndrow .btn.rnd { border-style: dashed; color: var(--brass2); }
