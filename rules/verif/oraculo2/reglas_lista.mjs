@@ -203,8 +203,26 @@ const MIN3 = [ // [cita, facción, lista, ids que satisfacen el mínimo]
   ['fof.txt:4627 Elfos Silvanos Gran Ejército «1+ unit of Glade Guard»', 'wood', 'grand', ['we_glade_guard']], ['aj_wood2.txt:880 Warden of Talsyn «1+ unit of Eternal Guard»', 'wood', 'talsyn', ['we_eternal']],
   ['leg_chaosdwarfs.txt:75 Enanos del Caos «1+ unit of Infernal Guard»', 'cd', 'grand', ['cd_guard']], ['leg_lizardmen.txt:75 Hombres Lagarto «1+ unit of Saurus Warriors»', 'lm', 'grand', ['lm_saurus']],
   ['leg_ogres.txt:73 Reinos Ogros «1+ Ogre Bulls»', 'ok', 'grand', ['ok_bulls']], ['aj_empire.txt:731 Nuln «1+ regiment of Nuln State Troops or Nuln Veteran State Troops»', 'empire', 'nuln', ['state_troops', 'state_vets', 'state_halberds', 'state_spears', 'state_swords', 'state_veterans']],
+  ['aj_dwarfs.txt:624 Clan Real «1+ King or Thane»', 'dw', 'royal', ['dw_king', 'dw_king_shield', 'dw_thane']], ['aj_dwarfs.txt:735 Fuerza Expedicionaria «1+ Engineer or Engineer Sapper»', 'dw', 'expedition', ['dw_engineer', 'dw_sapper']],
+  ['aj_bretonnia.txt:982 Cruzada Errante «1+ Paladin»', 'bret', 'crusade', ['br_paladin']], ['aj_tk.txt:648 Hueste Real «1+ unit of Skeleton Chariots»', 'tk', 'royalhost', ['tk_chariot']],
+  ['aj_tk.txt:785 Culto Mortuorio «1+ High Priest or Mortuary Priest»', 'tk', 'mortuary', ['tk_hpriest', 'tk_mpriest']],
+  ['web_v910.txt:39 Hordas del Caos «1+ unit of Chaos Marauders and/or Chaos Warriors»', 'woc', 'hordes', ['woc_marauders', 'woc_warriors']], ['web_v910.txt:39 Hordas del Caos «1+ unit of Gor Herds and/or Ungor Herds»', 'woc', 'hordes', ['bm_gor', 'bm_ungor']],
   ['aj_chaos.txt:914 Heraldos de la Oscuridad «1+ unit of Chaos Knights»', 'woc', 'heralds', ['woc_knights', 'woc_knights_l']],
 ];
+// K. aj_tk.txt:828 «A Mortuary Cult army must include at least one Liche Priest to be its Hierophant. The Hierophant must also be its General, even if not the highest Leadership»
+{
+  const { R } = await import('../auto/behavior/engine.mjs'); const mkA = (t) => ({ type: t, models: UNITS[t].min || 1, items: [], opts: [], reg: null });
+  const mkB = (t) => ({ type: t, models: UNITS[t].min || 1, items: [], opts: [], reg: null });
+  for (const [prince, pr] of [['tk_prince', 'tk_hpriest'], ['tk_prince', 'tk_mpriest']]) {
+    n++; if (!UNITS[prince] || !UNITS[pr]) { noRes++; continue; }
+    const arm = [mkA(prince), mkA(pr), mkA('tk_scorpion'), mkA('tk_scorpion'), mkA('tk_warriors'), mkA('tk_warriors')];
+    globalThis.__DF = undefined; globalThis.__DQ = [];
+    const s = R.createGame({ seed: 4, armies: [arm, [mkB('tk_king'), mkB('tk_warriors'), mkB('tk_warriors'), mkB('tk_archers')]], factions: ['tk', 'tk'], limit: 2000, lists: ['mortuary', 'grand'] });
+    const gens = [...s.units, ...s.units.flatMap((h) => h.joined || [])].filter((x) => x.owner === 0 && (x.scnGen || (UNITS[x.type].general && !x.scnNoGen)));
+    if (MUT === '5') continue;
+    if (!(gens.length === 1 && gens[0].type === pr)) bad(`aj_tk.txt:828 Culto Mortuorio: con ${prince} (más Liderazgo) y ${pr}, el General debe ser el Hierofante ${pr}; el motor marca ${JSON.stringify(gens.map((x) => x.type))}`);
+  }
+}
 const MINMSG = /al menos|1\+|mínimo|debe incluir|obligatori/i, NOMSG = /Unidades básicas|%|Mínimo 3|Necesitas|General/;
 for (const [cita, fac, lst, ids] of MIN3) {
   const us = ok(ids); if (!us.length) { noRes++; console.log('SIN RESOLVER', cita); continue; }
