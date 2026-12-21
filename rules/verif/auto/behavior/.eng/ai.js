@@ -338,6 +338,7 @@ function optionGroups(s, p) {
       if (sr.includes('primRoar') && !c.roarUsed && !c.fleeing && !isEngaged(s, c)) G.push({ key: 'pr' + c.id, alts: [{ t: 'roar', id: c.id }] }); // Rugido Primigenio: opcional, valoración aprendida
       // v833: soulDir — se decide en el momento (aiPick en la regla), sin alternativa previa
       if (c.type === 'lm_temple') G.push({ key: 'ng' + c.id, alts: [{ t: 'pref', id: c.id, k: 'noGuard', v: !c.noGuard }] }); // Guardianes: transferir o no los impactos al Slann, valoración aprendida
+      if (sr.includes('brayhorn') && s.turn >= 2 && s.brayK !== s.turn + ':' + c.owner && (s.reserves || []).some((x) => x.owner === c.owner && x.ambusher && !x.ambushOK)) G.push({ key: 'bh' + c.id, alts: [{ t: 'brayhorn', id: c.id }] }); // Cuerno de bestias: solo si hay Emboscadores en reserva; momento elegido por la valoración aprendida
       if (D(c).hornIsha && !c.hornIshaUsed && !c.fleeing) G.push({ key: 'hi' + c.id, alts: [{ t: 'hornIsha', id: c.id }] }); // Cuerno de Isha (un solo uso): momento elegido por la valoración aprendida
       if (sr.includes('hornHunt') && !(c.used && c.used.horn)) G.push({ key: 'hn' + c.id, alts: [{ t: 'horn', id: c.id }] });
       if (sr.includes('skaryn')) G.push({ key: 'sk' + c.id, alts: alive(s, 1 - p).filter((e) => unitDist(h, e) <= 18).map((e) => ({ t: 'skaryn', id: c.id, target: e.id })) });

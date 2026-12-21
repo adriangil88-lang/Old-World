@@ -7696,6 +7696,7 @@ function doCast0(s, u, key, t, ev) {
   if (nearWay(s, u)) total += 1; // Conductos arcanos (Piedras élficas): +1 a lanzar a 12"
   if (s.spiteStone) total -= 2; // Piedra del Rencor: −2 a lanzar para todos los magos
   if (alignOf(u) === 'tzeentch' && D(u).wizard && !(a === 1 && b === 1)) total += 1; if (has(u, 'dkCast') && D(u).wizard && !(a === 1 && b === 1)) total += 1; // Darkforged «Forjado en hechizo»: +1 a lanzar // Daemons de Tzeentch: +1 a lanzar
+  { const hm = D(u).sr.includes('mobRule') ? hostOf(s, u) : null; if (hm && hm !== u && hm.models > 0 && usOf(hm) >= 10 && D(hm).faction === 'orcs' && D(hm).cat !== 'char' && /Orcos?\b/.test(D(hm).name) && !/Goblin|Snotling|Troll|Gigante/.test(D(hm).name) && !(a === 1 && b === 1)) total += 1; } // Dominio de la turba (rh.txt:472-482): Chamán Orco unido a una unidad compuesta solo por Orcos u Orcos Negros (montados o no) con Fuerza de Unidad 10+: +1 a la tirada de lanzamiento
   { const hz = u.mark === 'tzeentch' && D(u).wizard ? hostOf(s, u) : null; if (hz && hz.models > 0 && hz.mark === 'tzeentch' && usOf(hz) >= 10 && !(a === 1 && b === 1)) total += 1; } // RH p.82 Marca de Tzeentch: mago unido a una unidad con la Marca y US ≥ 10: +1 a lanzar
   if (covenMates(s, u)?.length) total += 1; // Aquelarre Oscuro (Dark Coven): +1 con otro mago amigo en alcance de mando
   // Maestría de los vientos elementales (Catay): 1/turno, un mago con la regla a 6" de otro mago amigo con la regla suma +1 al lanzamiento (no anula el doble 1)
@@ -11379,6 +11380,15 @@ function apply0(s, a) {
     logE(ev, `${anyById(s, a.src).name} termina voluntariamente ${SPELLS[a.spell].name}`, { k: 'hold', id: a.src, owner: pr.owner });
     return { ok: true, events: ev };
   }
+  if (a.t === 'brayhorn') { // Cuerno de bestias (RH p.~62, rh.txt:3845-3856): desde la ronda 2, en la subfase de Mando, si el General (Señor de las Bestias o Wargor) está en el campo, chequeo de Liderazgo; si lo supera, se tira de nuevo para cada unidad de Emboscadores del ejército en reserva que no llegó en el Inicio de turno
+    const c = anyById(s, a.id), p = s.active;
+    if (!c || c.models <= 0 || c.owner !== p || s.phase !== 'strategy' || !D(c).sr.includes('brayhorn') || !s.units.includes(hostOf(s, c) || c)) return fail('No disponible');
+    if (s.turn < 2) return fail('El cuerno de bestias solo suena desde la ronda 2'); if (!isGenChar(c)) return fail('Solo el General del ejército puede hacer sonar el cuerno de bestias'); if (s.brayK === s.turn + ':' + p) return fail('Ya se ha intentado este turno');
+    s.brayK = s.turn + ':' + p; const ld = ldOf(s, c), [r1, r2] = rollLd(s, c, ld), okL = (r1 === 1 && r2 === 1) || (!(r1 === 6 && r2 === 6) && r1 + r2 <= ld);
+    announce(s, ev, `${c.name} hace sonar el cuerno de bestias: chequeo de Liderazgo ${okL ? 'superado' : 'fallado'} (${r1 + r2} contra ${ld})`, { k: 'hold', id: c.id, owner: p });
+    if (okL) for (const u of (s.reserves || []).filter((x) => x.owner === p && x.ambusher && !x.ambushOK)) { const thr = u.lateAmb && s.turn === 2 ? 6 : 4, rr = Math.min(6, rzD6(s, 'brayhorn:1')); if (rr >= thr) { u.ambushOK = true; announce(s, ev, `${u.name} llegan por sorpresa (cuerno de bestias: ${rr})`, { k: 'hold', id: u.id, owner: u.owner }); } else logE(ev, `${u.name} sigue en reserva (cuerno de bestias: ${rr})`, { k: 'hold', id: u.id, owner: u.owner }); }
+    return { ok: true, events: ev };
+  }
   if (a.t === 'rallycry') { // «Rally Round»: en la subfase de Mando, un personaje con la regla puede llamar a reagruparse a una unidad amiga en huida a su alcance de mando
     const c = anyById(s, a.id), host = c && (hostOf(s, c) || c), tg = byId(s, a.target);
     if (!c || c.models <= 0 || c.owner !== s.active || s.phase !== 'strategy' || !D(c).sr.includes('rally') || host.fleeing || isEngaged(s, host)) return fail('No puede lanzar el Grito de reagrupamiento');
@@ -12555,6 +12565,7 @@ export function phaseWhy(s, u) {
 export { diffFrac, terrainDisrupted, coverMod, spellKeys, tplChampSplit, ldOf, tplPlan, effI, hollumBoon }; // v896 C4: tplChampSplit expuesta para la sonda ejecutada del Gnoblar vigía; v899 C6b: tplPlan para la sonda del hechizo de llama (campeón bajo la plantilla)
 // <<SITES (generado por rules/verif/auto/behavior/gensite.mjs; no editar a mano)
 Object.assign(SITE, {
+'brayhorn:1': ['G', '… hace sonar el cuerno de bestias: nueva tirada de llegada de … (llega con 4+)'],
 'swiftD6:1': ['G', 'Zancada veloz: se tira un D6 que se suma a la distancia (Core p.176); con el Cuerno de Plata podrás repetirlo'],
 'swiftD6:2': ['G', '…: el D6 de Zancada veloz (…) ha salido …. ¿Lo repite con el Cuerno de Plata?'],
 'gazeRoll:1': ['C', ''],
@@ -13051,6 +13062,7 @@ Object.assign(SITE, {
 'apply0:27': ['G', 'Ojo del Dragón / Maw Rúnico: 1D6 contra el umbral del objeto (4+ por defecto). Con el umbral o más el lanzador debe elegir otro objetivo; con menos puede lanzarlo.'],
 });
 Object.assign(FNLAB, {
+'brayhorn': 'Cuerno de bestias (nueva tirada de llegada de Emboscadores)',
 'stirEntryPos': 'Batalla sorpresa: zona de entrada de las reservas',
 'beginStrategy': 'Reglas de inicio de turno (fase de Estrategia)',
 'applySpell0': 'Efecto de hechizo',
