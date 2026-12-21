@@ -1640,9 +1640,76 @@ function terrainEditor() {
 
 const OPEN = new Set();
 let EDLIST = 'grand';
+// v995: informe 👁 de cada opción / objeto / hechizo (qué cambia, ventajas e inconvenientes) y secciones como en el editor de listas (Armas, Armadura, Opciones, Montura)
+const eyeBtn = (kind, type, id) => `<button class="btn small eye" data-t="${type}" data-d="inf" data-w="${kind}" data-k="${id}" title="Informe: ventajas e inconvenientes" aria-label="Informe" style="padding:1px 6px">👁</button>`;
+function optSecOf(o) {
+  const p = o.patch || {};
+  if (p.ranged || p.rangedAdd || p.ranged2 || p.rangedPri || o.group === 'r') return 'Disparo';
+  if (p.arm || o.group === 'a') return 'Armadura';
+  if (p.melee || p.meleeAlt || p.crewWpn || (p.set && p.set.lance) || o.group === 'w') return 'Armas';
+  if (p.mountAdd || p.dMountI) return 'Montura';
+  return 'Opciones';
+}
+function optSections(list, rowFn) {
+  const order = ['Armas', 'Disparo', 'Armadura', 'Opciones', 'Montura'], g = {};
+  for (const o of list) (g[optSecOf(o)] = g[optSecOf(o)] || []).push(rowFn(o));
+  return order.filter((k) => g[k]).map((k) => `<div style="margin-top:8px"><b>${k}:</b></div>${g[k].join('')}`).join('');
+}
+const ARM_TXT = { none: ['sin armadura', 7], light: ['armadura ligera', 6], heavy: ['armadura pesada', 5], plate: ['armadura completa', 4] };
+function describeOpt(o, u) {
+  const p = o.patch || {}, pro = [], con = [], cng = [], rl = (k) => RULES[k] ? `<b>${esc(RULES[k][0])}</b>: ${esc(RULES[k][1])}` : esc(k);
+  const m = p.melee;
+  if (m) {
+    if (m.extra) { cng.push('Segunda arma de mano: +1 Ataque con arma de mano (no se combina con arma a dos manos ni con escudo en cuerpo a cuerpo).'); }
+    if (m.sb) pro.push(`Fuerza +${m.sb} en combate cuerpo a cuerpo.`);
+    if (m.ap) pro.push(`Perforación de armadura −${m.ap}.`);
+    if (m.ab) pro.push(`Perforación (${m.ab}).`);
+    if (m.apCharge) pro.push(`Perforación de armadura −${m.apCharge} adicional al cargar.`);
+    if (m.abCharge) pro.push(`Perforación (${m.abCharge}) al cargar.`);
+    if (m.twoHands) con.push('Requiere las dos manos: no puede combinarse con escudo ni con otra arma.');
+    if (m.last) con.push('Golpea el último en cada ronda de combate (Iniciativa 0 efectiva).');
+    if (m.thrust) pro.push('Puede atacar desde la segunda fila (ataque de estocada) con la regla de la propia arma.');
+    if (m.flailF) pro.push('Maza de armas: +1 Fuerza y Perforación −1 solo en el turno en que carga.');
+  }
+  const r = p.ranged || p.rangedAdd || p.ranged2;
+  if (r) {
+    pro.push(`Disparo: alcance ${r.range}", Fuerza ${r.s}${r.ap ? `, PA −${r.ap}` : ''}, ${r.shots || 1} disparo${(r.shots || 1) > 1 ? 's' : ''}${r.magical ? ', mágico' : ''}.`);
+    for (const k of r.sr || []) (['ponderous', 'moveOrFire'].includes(k) ? con : pro).push(rl(k));
+  }
+  if (p.arm) { const [n, sv] = ARM_TXT[p.arm] || [p.arm, '?']; cng.push(`Cambia la armadura a ${n} (salvación base ${sv}+).`); const was = ARM_TXT[u.arm || 'none']; if (was) (sv < was[1] ? pro : con).push(sv < was[1] ? `Mejora la salvación de ${was[1]}+ a ${sv}+.` : `Empeora la salvación de ${was[1]}+ a ${sv}+.`); if (p.arm === 'plate' || p.arm === 'heavy') con.push('Una armadura mejor no tiene penalización de movimiento en este juego, pero cuesta puntos.'); }
+  if (p.avOpt) { if (p.avOpt.shield) { pro.push('Escudo: +1 a la tirada de salvación (mejora la salvación en 1).'); con.push('Ocupa una mano: no puede usarse con armas a dos manos.'); } for (const k of Object.keys(p.avOpt)) if (k !== 'shield') cng.push(`Modificador de armadura «${k}»: +${p.avOpt[k]}.`); }
+  if (p.ward) pro.push(`Salvación especial ${p.ward}+ contra cualquier herida.`);
+  for (const k of p.addSr || []) pro.push(rl(k));
+  for (const k of p.delSr || []) con.push(`Pierde la regla especial ${RULES[k] ? RULES[k][0] : k}.`);
+  for (const [k, n] of [['dA', 'Ataques'], ['dWS', 'Habilidad de Armas'], ['dS', 'Fuerza'], ['dBS', 'Habilidad de Proyectiles'], ['dLd', 'Liderazgo'], ['dM', 'Movimiento']]) if (p[k]) (p[k] > 0 ? pro : con).push(`${n} ${p[k] > 0 ? '+' : ''}${p[k]}.`);
+  if (p.set && p.set.lance) { pro.push('Lanza de caballería: bonificadores de carga de la lanza (Fuerza +2 y PA −1 en el turno de la carga, regla Lanza).'); con.push('Solo es útil montado; fuera de la carga no da ventaja.'); }
+  if (p.set && !p.set.lance) cng.push('Cambia características de la unidad: ' + esc(JSON.stringify(p.set)));
+  if (p.noRanged) con.push('Pierde su ataque a distancia.');
+  if (o.per1000) con.push('El coste se calcula por cada 1000 pts del ejército.');
+  if (o.req) cng.push('Requisito: ' + esc(typeof o.req === 'string' ? o.req : JSON.stringify(o.req)));
+  return { pro, con, cng };
+}
+function infoReport(title, cost, text, pro, con, cng, extra) {
+  const ul = (a) => a.length ? `<ul style="margin:2px 0 6px 18px;padding:0">${a.map((x) => `<li>${x}</li>`).join('')}</ul>` : '';
+  const sec = (h, a, c) => a.length ? `<div style="margin-top:6px"><b style="color:${c}">${h}</b>${ul(a)}</div>` : '';
+  openModal(`<div class="card spcard"><h3>${esc(title)}${cost != null ? ` <small class="muted">· ${cost} pts</small>` : ''}</h3>${text ? `<p style="line-height:1.4">${esc(text)}</p>` : ''}${sec('Qué cambia', cng, 'inherit')}${sec('Ventajas', pro, '#7fbf6a')}${sec('Inconvenientes', con, '#d98a6a')}${extra || ''}${!pro.length && !con.length && !cng.length && !text ? '<p class="muted">Sin detalles adicionales en el libro.</p>' : ''}<button class="btn primary" id="infClose">Cerrar</button></div>`);
+  $('infClose').onclick = closeModal;
+}
+function showInfo(kind, type, id) {
+  const u = UNITS[type] || {};
+  if (kind === 'o') { const o = optList(type).find((x) => x.id === id); if (!o) return; const { pro, con, cng } = describeOpt(o, u); infoReport(o.label, o.cost, o.text, pro, con, cng, o.per1000 ? '' : ''); return; }
+  if (kind === 'i') { const it = ITEMS[id]; if (!it) return; const pro = [], con = [], cng = [];
+    if (it.S) pro.push(`Fuerza +${it.S}.`); if (it.setS) pro.push(`Fuerza fija ${it.setS}.`); if (it.ap) pro.push(`Perforación de armadura −${it.ap}.`); if (it.A) pro.push(`Ataques +${it.A}.`); if (it.ab) pro.push(`Perforación (${it.ab}).`); if (it.mw) pro.push(`Heridas múltiples (${it.mw}).`);
+    if (it.ward) pro.push(`Salvación especial ${it.ward}+.`); if (it.sv) cng.push(`Da una salvación de armadura de ${it.sv}+.`); if (it.svb) pro.push(`+${it.svb} a la salvación de armadura.`); if (it.regen) pro.push(`Regeneración ${it.regen}+.`); if (it.mr) pro.push(`Resistencia mágica (−${it.mr}).`);
+    if (it.flaming) pro.push('Ataques flamígeros.'); if (it.shootMinus) pro.push(`Los disparos contra el portador sufren −${it.shootMinus} para impactar.`);
+    if (it.twoH) con.push('Requiere dos manos (sin escudo ni otra arma).'); if (it.slow) con.push('Golpea el último.'); if (it.star) con.push('Objeto único: solo uno igual en todo el ejército.'); if (it.single) con.push('Un solo uso.');
+    if (it.infOnly) con.push('Solo infantería.'); if (it.onFoot) con.push('Solo a pie.'); if (it.cost >= 50) con.push(`Es caro: ${it.cost} pts del presupuesto de objetos.`);
+    infoReport(it.name, it.cost, it.text, pro, con, cng); return; }
+  if (kind === 's') showSpellCard(id);
+}
 function optPanel(e, d) {
   const sel = e.opts || [], models = e.models || 0;
-  return `<div class="muted" style="font-size:12.5px;margin-top:6px"><b>Opciones</b>${optList(d.id).filter((o) => !o.list || o.list === EDLIST).map((o) => { if (o.cnt) { const n = sel.filter((x) => x === o.id).length; return `<div style="display:flex;gap:6px;align-items:center;margin:2px 0"><span style="flex:1">${esc(o.label)} · +${o.cost}/${o.vial ? 'vial' : 'modelo'}</span><button class="btn small" data-t="${e.type}" data-d="opn" data-k="${o.id}" data-v="-1" aria-label="Menos">−</button><b style="min-width:18px;text-align:center">${n}</b><button class="btn small" data-t="${e.type}" data-d="opn" data-k="${o.id}" data-v="1" aria-label="Más">+</button></div>`; } const on = sel.includes(o.id), c = o.per === 'unit' ? o.cost : o.cost * models; return `<div style="display:flex;gap:6px;align-items:center;margin:2px 0"><button class="btn small ${on ? 'primary' : ''}" data-t="${e.type}" data-d="op" data-k="${o.id}" style="padding:2px 8px">${on ? '✓ ' : ''}${esc(o.label)} · +${c}</button>${o.text ? `<span style="flex:1">${esc(o.text)}</span>` : ''}</div>`; }).join('')}</div>`;
+  return `<div class="muted" style="font-size:12.5px;margin-top:6px">${optSections(optList(d.id).filter((o) => !o.list || o.list === EDLIST), (o) => { if (o.cnt) { const n = sel.filter((x) => x === o.id).length; return `<div style="display:flex;gap:6px;align-items:center;margin:2px 0"><span style="flex:1">${esc(o.label)} · +${o.cost}/${o.vial ? 'vial' : 'modelo'} ${eyeBtn('o', e.type, o.id)}</span><button class="btn small" data-t="${e.type}" data-d="opn" data-k="${o.id}" data-v="-1" aria-label="Menos">−</button><b style="min-width:18px;text-align:center">${n}</b><button class="btn small" data-t="${e.type}" data-d="opn" data-k="${o.id}" data-v="1" aria-label="Más">+</button></div>`; } const on = sel.includes(o.id), c = o.per === 'unit' ? o.cost : o.cost * models; return `<div style="display:flex;gap:6px;align-items:center;margin:2px 0"><button class="btn small ${on ? 'primary' : ''}" data-t="${e.type}" data-d="op" data-k="${o.id}" style="padding:2px 8px">${on ? '✓ ' : ''}${esc(o.label)} · +${c}</button>${eyeBtn('o', e.type, o.id)}${o.text ? `<span style="flex:1">${esc(o.text)}</span>` : ''}</div>`; })}</div>`;
 }
 function arrowPanel(e) {
   return `<div class="muted" style="font-size:12.5px;margin-top:6px"><b>Flechas encantadas</b>${Object.entries(ARROWS).map(([k, a]) => `<div style="display:flex;gap:6px;align-items:center;margin:2px 0"><button class="btn small ${e.arrows === k ? 'primary' : ''}" data-t="${e.type}" data-d="ar" data-k="${k}" style="padding:2px 8px">${esc(a.name)} · +${arrowCost(e.type, e.models, k)}</button><span style="flex:1">${esc(a.text)}</span></div>`).join('')}</div>`;
@@ -1658,7 +1725,7 @@ function champPanel(e, d, key) {
   const ids = champItemsOf(e.opts), cnt = (k) => ids.filter((x) => x === k).length, spent = (f) => ids.reduce((t, k) => t + (ITEMS[k] && f(ITEMS[k]) ? ITEMS[k].cost : 0), 0);
   const head = d.faction === 'dw' ? ['w', 't'].filter((c) => sp[c] !== undefined).map((c) => `${c === 'w' ? 'runas de arma' : 'runas talismánicas'} ${spent((i) => i.cat === c)}/${sp[c]}`).join(' · ') : `objetos ${spent((i) => !i.vpow)}/${sp.n}${sp.vp ? ` · poderes vampíricos ${spent((i) => i.vpow)}/${sp.vp}` : ''}`;
   const pool = Object.keys(ITEMS).filter((k) => champEligible(e.type, k, setup.comp));
-  return `<div class="muted" style="font-size:12.5px;margin-top:6px"><b>Campeón: ${head} pts</b>${pool.map((k) => { const i = ITEMS[k]; return `<div style="display:flex;gap:6px;align-items:center;margin:2px 0"><button class="btn small ${cnt(k) ? 'primary' : ''}" data-t="${key || e.type}" data-d="ci" data-k="${k}" style="padding:2px 8px">${cnt(k) ? '✓ ' : ''}${esc(i.name)} · ${i.cost}</button><span style="flex:1">${esc(i.text || '')}</span></div>`; }).join('')}</div>`;
+  return `<div class="muted" style="font-size:12.5px;margin-top:6px"><b>Campeón: ${head} pts</b>${pool.map((k) => { const i = ITEMS[k]; return `<div style="display:flex;gap:6px;align-items:center;margin:2px 0"><button class="btn small ${cnt(k) ? 'primary' : ''}" data-t="${key || e.type}" data-d="ci" data-k="${k}" style="padding:2px 8px">${cnt(k) ? '✓ ' : ''}${esc(i.name)} · ${i.cost}</button>${eyeBtn('i', e.type, k)}<span style="flex:1">${esc(i.text || '')}</span></div>`; }).join('')}</div>`;
 }
 function itemPanel(e, d, key) {
   const cp = champPanel(e, d, key);
@@ -1681,8 +1748,8 @@ function itemPanelBody(e, d) {
   const cnt = (k) => (e.items || []).filter((x) => x === k).length;
   return `<div class="muted" style="font-size:12.5px;margin-top:6px"><b>${dw ? "Runas" : "Objetos mágicos"} ${used}/${bud} pts${vpB ? ` · Poderes vampíricos ${vpU}/${vpB} pts` : ''}</b>${pool.map(([k, i]) => {
     const on = isChar ? cnt(k) : e.banner === k;
-    return `<div style="display:flex;gap:6px;align-items:center;margin:2px 0"><button class="btn small ${on ? 'primary' : ''}" data-t="${e.type}" data-d="it" data-k="${k}" style="padding:2px 8px">${isChar && cnt(k) ? cnt(k) + '× ' : ''}${esc(i.name)} · ${i.cost}</button><span style="flex:1">${esc(i.text)}</span>${isChar && cnt(k) ? `<button class="btn small" data-t="${e.type}" data-d="ix" data-k="${k}" style="padding:2px 8px">−</button>` : ''}</div>`;
-  }).join('')}</div>${isChar && e.std ? `<div class="muted" style="font-size:12.5px;margin-top:6px"><b>Estandarte mágico del Portaestandarte (sin límite de puntos)</b>${Object.entries(ITEMS).filter(([, i]) => i.bn && (!i.bm || setup.comp === 'bm') && (!i.fac || i.fac === d.faction)).map(([k, i]) => `<div style="margin:2px 0"><button class="btn small ${e.banner === k ? 'primary' : ''}" data-t="${e.type}" data-d="bn" data-k="${k}" style="padding:2px 8px">${esc(i.name)} · ${i.cost} pts</button></div>`).join('')}</div>` : ''}`;
+    return `<div style="display:flex;gap:6px;align-items:center;margin:2px 0"><button class="btn small ${on ? 'primary' : ''}" data-t="${e.type}" data-d="it" data-k="${k}" style="padding:2px 8px">${isChar && cnt(k) ? cnt(k) + '× ' : ''}${esc(i.name)} · ${i.cost}</button>${eyeBtn('i', e.type, k)}<span style="flex:1">${esc(i.text)}</span>${isChar && cnt(k) ? `<button class="btn small" data-t="${e.type}" data-d="ix" data-k="${k}" style="padding:2px 8px">−</button>` : ''}</div>`;
+  }).join('')}</div>${isChar && e.std ? `<div class="muted" style="font-size:12.5px;margin-top:6px"><b>Estandarte mágico del Portaestandarte (sin límite de puntos)</b>${Object.entries(ITEMS).filter(([, i]) => i.bn && (!i.bm || setup.comp === 'bm') && (!i.fac || i.fac === d.faction)).map(([k, i]) => `<div style="margin:2px 0"><button class="btn small ${e.banner === k ? 'primary' : ''}" data-t="${e.type}" data-d="bn" data-k="${k}" style="padding:2px 8px">${esc(i.name)} · ${i.cost} pts</button>${eyeBtn('i', e.type, k)}</div>`).join('')}</div>` : ''}`;
 }
 const RECON = new Set(['de', 'lm', 'sk', 'vc', 'dm', 'ok', 'cd', 'ct']);
 let EDF = 'all', EDQ = '';
@@ -1691,7 +1758,7 @@ function unitPreview(t) {
   const d = UNITS[t], f = FACTIONS[d.faction] || {}, has = !FIG_PROC.has(t) && !FIG_GENERIC.has(t);
   const sr = d.sr.filter((r) => RULES[r] && RULES[r][1] && !(r === 'undead' && d.sr.includes('necroUndead'))).map((r) => `<div class="pvr"><b>${RULES[r][0]}.</b> ${esc(RULES[r][1])}</div>`).join('');
   const rg = d.ranged ? `<div class="pvr"><b>Disparo</b> ${d.ranged.range}" F${d.ranged.sMod != null && d.S ? Math.min(10, d.S + d.ranged.sMod) : d.ranged.s}${d.ranged.ap ? ' −' + d.ranged.ap : ''}</div>` : '';
-  const wz = d.wizard ? `<div class="pvr"><b>Mago nivel ${d.wizard.level}</b>${d.wizard.lore ? ' · ' + esc(LORE_NAME[d.wizard.lore] || d.wizard.lore) : ''}</div>` : '';
+  const wz = d.wizard ? `<div class="pvr"><b>Mago nivel ${d.wizard.level}</b>${d.wizard.lore ? ' · ' + esc(LORE_NAME[d.wizard.lore] || d.wizard.lore) : ''}${(() => { const L = LORES[d.wizard.lore]; const ks = L ? [L.sig, ...(L.pool || [])].filter((q) => SPELLS[q]) : []; return ks.length ? '<div>' + ks.map((q) => `<span class="chip arc">${esc(SPELLS[q].name)}${cardBtn(q)}</span>`).join(' ') + '</div>' : ''; })()}</div>` : '';
   const ov = document.createElement('div'); ov.className = 'pvov';
   ov.innerHTML = `<div class="card"><h1 style="color:${f.color || 'inherit'}">${esc(d.name)}</h1><p class="lead">${esc(f.name || '')} · ${d.ppm} pts${d.max === 1 ? '' : '/mod'} · ${d.min === d.max ? d.min : d.min + '–' + d.max} mod. · peana ${d.baseW}×${d.baseD} mm</p>
   ${RECON.has(d.faction) ? '<div class="chip arc">Reglas reconstruidas: sin libro oficial, perfil y reglas inferidos de la filosofía del juego</div>' : ''}
@@ -1786,6 +1853,7 @@ function armyEditor(side, flow) {
       const k = b.dataset.t, t = k.split('#')[0], d = UNITS[t], dir = +b.dataset.d;
       if (b.dataset.d === 'pv') { unitPreview(t); return; }
       if (b.dataset.d === 'dup') { let n = 2; while (byType[t + '#' + n]) n++; const ne = { type: t, ...(byType[k]?.ally ? { ally: byType[k].ally } : {}), models: Math.max(d.min, 1), mix: d.mixRear && !d.mixRear.optional ? d.mixRear.min : 0 }; byType[t + '#' + n] = ne; cur.push(ne); render(); return; }
+      if (b.dataset.d === 'inf') { showInfo(b.dataset.w, t, b.dataset.k); return; }
       let e = byType[k]; if (!e) { e = { type: t, models: 0, ...(EDF === 'ally' && AK() ? { ally: AK() } : {}) }; byType[k] = e; cur.push(e); }
       if (b.dataset.d === 'i') { OPEN.has(t) ? OPEN.delete(t) : OPEN.add(t); render(); return; }
       // Configurar algo en una unidad aún no incluida la añade automáticamente (sus puntos cuentan al instante)
