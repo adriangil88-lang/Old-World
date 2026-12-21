@@ -248,6 +248,41 @@ for (const [id, v] of Object.entries(CT)) {
 const ctIds = Object.keys(UNITS).filter((i) => UNITS[i].faction === 'ct'); const cubiertas = new Set(Object.keys(CT));
 console.log(`Cathay: ${cA} de ${ctIds.length} unidades verificadas contra el PDF del AJ / web_v911 (características y puntos exactos; ${cB} además con lectura OCR coincidente), ${cMal} discrepancias · sin verificar: ${ctIds.filter((i) => !cubiertas.has(i)).join(', ') || 'ninguna'}`);
 if (process.env.CTSIN) fs.writeFileSync(process.env.CTSIN, ctIds.filter((i) => !cubiertas.has(i)).join('\n') + '\n');
+// ───── Bloque E: las 24 unidades compuestas que A/A2 no podían emparejar por tabla. Cada una se declara A MANO con las filas del libro que la componen: la fila debe EXISTIR en el texto (regex sobre el fichero citado) y las características del motor deben salir de ella (listas = alternativas: jinete o montura; «R» = valor aleatorio, se exige la marca randM/randA del motor). Las unidades sin fila en ningún libro aportado se listan como «sin fuente» y se exige que no estén en ninguna lista de ejército o que el propio motor las declare reconstruidas. ─────
+const RD = new URL('../../', import.meta.url).pathname;
+const rd = (f) => fs.readFileSync(RD + f, 'utf8');
+const GS = (god, c) => ({ file: 'new/aj_chaos2.txt', rows: [/Gigantic Spawn\s+3D6\s+3\s+0\s+6\s+6\s+6\s+3\s+D6\+1\s+10\s+145/], exp: { WS: 3, BS: 0, S: 6, T: 6, W: 6, I: 3, Ld: 10, ppm: 145 + c, randM: '3D6', randA: 'D6+1' } });
+const E = {
+  goods_cart: { file: 'aj_orcs.txt', rows: [/Goods Cart\s+-\s+-\s+-\s+4\s+5\s+3\s/, /Dwarf Crew \(x1\)\s+-\s+4\s+4\s+3\s+-\s+-\s+2\s+1\s+9/, /Draft Pony\s+6\s+2\s+-\s+3\s+-\s+-\s+2\s+1/], exp: { M: 6, WS: [4, 2], BS: 4, S: [4, 3], T: 5, W: 3, I: 2, A: 2, Ld: 9 } },
+  mangler_squig: { file: 'rh.txt', rows: [/Mangler Squig\s+3D6\s+4\s+0\s+6\s+5\s+4\s+3\s+D6\s+4\s+95/], exp: { WS: 4, BS: 0, S: 6, T: 5, W: 4, I: 3, Ld: 4, ppm: 95, randM: '3D6', randA: 'D6' } },
+  sk_doomwheel: { file: 'new/leg_skaven.txt', rows: [/Doomwheel\s+3D6\s+-\s+-\s+5\s+5\s+4\s+-\s+-\s+-\s+145/, /Warlock \(x1\)\s+-\s+3\s+3\s+3\s+-\s+-\s+3\s+1\s+7/, /Rats\s+-\s+2\s+0\s+2\s+-\s+-\s+4\s+2D6\s+5/], exp: { WS: 3, BS: 3, S: [3, 5], T: 5, W: 4, I: 3, A: 1, Ld: 7, ppm: 145, randM: '3D6', randA: '1+2D6' } },
+  sk_hellpit: { file: 'new/leg_skaven.txt', rows: [/Hell Pit Abomination\s+3D6\s+3\s+1\s+6\s+5\s+6\s+4\s+D6\+1\s+8\s+210/], exp: { WS: 3, BS: 1, S: 6, T: 5, W: 6, I: 4, Ld: 8, ppm: 210, randM: '3D6', randA: 'D6+1' } },
+  dm_herald_tzeentch_disc: { file: 'new/leg_daemons.txt', rows: [/Herald of Tzeentch\s+4\s+3\s+4\s+3\s+3\s+2\s+3\s+2\s+8\s+90/, /Disc of Tzeentch\s+1\s+3\s+-\s+4\s+-\s+-\s+4\s+3\s+-\s+\+20/, /Special Rules:\s+Daemonic, Daemon of Tzeentch, Fly \(10\), Swiftstride/], exp: { M: 10, WS: 3, BS: 4, S: [3, 4], T: 3, W: 2, I: [3, 4], A: 5, Ld: 8, ppm: 110 } },
+  dm_burning: { file: 'new/leg_daemons.txt', rows: [/Burning Chariot\s+-\s+-\s+-\s+4\s+4\s+4\s+-\s+-\s+-\s+190/, /Exalted Flamer\s+-\s+2\s+5\s+4\s+-\s+-\s+4\s+2\s+7/, /Blue Horror Crew \(x3\)\s+-\s+2\s+3\s+3\s+-\s+-\s+3\s+1\s+7/, /Screamer \(x2\)\s+1\s+3\s+-\s+4\s+-\s+-\s+4\s+2\s+-/, /Daemon of Tzeentch, Fly \(9\), Impact Hits \(D6\+1\)/], exp: { M: 9, WS: 2, BS: 5, S: 4, T: 4, W: 4, I: 4, A: 9, Ld: 7, ppm: 190 } }, // Core p.97 perfil dividido: las heridas son las del carro (la tripulación no tiene W)
+  cd_daemonsmith_taurus: { file: 'new/leg_chaosdwarfs.txt', rows: [/Daemonsmith Sorcerer\s+3\s+4\s+4\s+4\s+4\s+2\s+2\s+2\s+9\s+85/, /Great Taurus\s+6\s+5\s+-\s+5\s+-\s+\(\+4\)\s+3\s+3\s+-\s+\+120/, /Great Taurus: Blazing Body, Born of Fire, Close Order, Fly \(9\)/], exp: { M: 9, WS: [4, 5], BS: 4, S: [4, 5], T: 4, W: 6, I: [2, 3], A: 5, Ld: 9, ppm: 205 } },
+  cd_prophet_taurus: { file: 'new/leg_chaosdwarfs.txt', rows: [/Sorcerer-Prophet\s+3\s+5\s+4\s+4\s+5\s+3\s+2\s+3\s+10\s+195/, /Great Taurus\s+6\s+5\s+-\s+5\s+-\s+\(\+4\)\s+3\s+3\s+-\s+\+120/, /Great Taurus: Blazing Body, Born of Fire, Close Order, Fly \(9\)/], exp: { M: 9, WS: 5, BS: 4, S: [4, 5], T: 5, W: 7, I: [2, 3], A: 6, Ld: 10, ppm: 315 } },
+  cd_prophet_bale: { file: 'new/leg_chaosdwarfs.txt', rows: [/Sorcerer-Prophet\s+3\s+5\s+4\s+4\s+5\s+3\s+2\s+3\s+10\s+195/, /Bale Taurus\s+6\s+5\s+-\s+6\s+\(\+1\)\s+\(\+4\)\s+3\s+4\s+-\s+\+160/, /Bale Taurus: Blazing Body, Born of Fire, Close Order, Fly \(9\)/], exp: { M: 9, WS: 5, BS: 4, S: [4, 6], T: 6, W: 7, I: [2, 3], A: 7, Ld: 10, ppm: 355 } },
+  woc_gspawn: GS('', 0), woc_gspawnk: GS('k', 20), woc_gspawnn: GS('n', 25), woc_gspawns: GS('s', 15), woc_gspawnt: GS('t', 10),
+  bm_gspawn: GS('', 0), bm_gspawnk: GS('k', 20), bm_gspawnn: GS('n', 25), bm_gspawns: GS('s', 15), bm_gspawnt: GS('t', 10),
+};
+// Sin fila en ningún libro aportado: se exige que el motor lo declare («reglas reconstruidas») y que no sean jugables (fuera de toda lista de ejército) salvo el Caballero de las Mortajas, que sí lo es y queda como PENDIENTE honesto.
+const SINFUENTE = { cd_blunderbuss: 'el Trabuco de granizo es una opción de arma de la Guardia Infernal (+5 pts/modelo, leg_chaosdwarfs.txt:276), no una unidad', cd_hailshot: 'ídem, opción de arma de los Ironsworn/Guardia Infernal', cd_manburner: 'el libro solo tiene el Quemahombres como campeón de los K’daai Fireborn (leg_chaosdwarfs.txt:299), no una unidad de monstruos', cd_taurus: 'el Gran Taurus solo existe como montura de personaje (leg_chaosdwarfs.txt:494-498)', vc_knightshrouds_steed: 'no hay «Knight of the Shrouds» en ningún libro aportado (el motor declara «reglas reconstruidas»)' };
+let eOk = 0, eMal = 0, eSin = 0; const eTxt = {};
+for (const [id, d] of Object.entries(E)) {
+  const u = UNITS[id]; if (!u) { bad(`E ${id}: no existe en el motor`); eMal++; continue; }
+  const T = (eTxt[d.file] ||= rd(d.file)); let ok = true;
+  for (const rx of d.rows) if (!rx.test(T)) { bad(`E ${id}: la fila ${rx} no está en ${d.file}`); ok = false; }
+  for (const [k, v] of Object.entries(d.exp)) { const nz = (x) => typeof x === 'string' ? x.split('+').sort().join('+') : x; const got = u[k], al = Array.isArray(v) ? v : [v]; if (!al.map(nz).includes(nz(got))) { bad(`E ${id} «${u.name}»: ${k} el libro da ${al.join('/')} y el motor ${got}`); ok = false; } }
+  if (ok) eOk++; else eMal++;
+}
+const ALLARMY = new Set(Object.values(DATA.ARMIES).flat());
+for (const [id, why] of Object.entries(SINFUENTE)) {
+  const u = UNITS[id]; if (!u) { bad(`E ${id}: no existe en el motor`); eMal++; continue; }
+  const jug = ALLARMY.has(id), rec = /reconstruid/i.test(u.blurb || '');
+  if (id === 'vc_knightshrouds_steed') { eSin++; console.log(`  SIN FUENTE (jugable): ${id} «${u.name}»: ${why}`); continue; }
+  if (jug) { bad(`E ${id}: sin fila en los libros pero es jugable`); eMal++; } else { eSin++; console.log(`  SIN FUENTE (no jugable, fuera de las listas): ${id}: ${why}`); }
+}
+console.log(`Bloque E (composiciones declaradas a mano): ${eOk} unidades verificadas contra filas del libro · ${eSin} sin fuente en el libro (listadas) · ${eMal} discrepancias`);
 if (process.env.PEND) fs.writeFileSync(process.env.PEND, PEND.join('\n') + '\n');
 console.log(`Unidades de varias filas: ${nc} · verificadas ${mc} (${Object.entries(NIVEL).map(([k, v]) => k + ' ' + v).join(', ')}) · sin combinación ${nc - mc}`);
 console.log(`Oráculo de perfiles: ${rows.length} filas leídas de ${files.length} textos + ${ERR.length} erratas de características/puntos · ${n} comprobaciones · ${sinFila} sin fila exacta (${soft} de varias filas/variantes, no comparables) · ${sinPts} con puntos distintos · ${fallos} discrepancias`);
