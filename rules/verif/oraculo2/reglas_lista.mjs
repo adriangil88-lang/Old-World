@@ -117,6 +117,8 @@ const ONLYL = [ // [cita, lista, objeto]
   ['aj_bretonnia.txt:1621 Crusader’s Lance', 'crusade', 'brsaj_lance'], ['aj_bretonnia.txt:1674 Crusader’s Tapestry', 'crusade', 'brsaj_tapestry'], ['aj_bretonnia.txt:1724 Crusader’s Clarion', 'crusade', 'brsaj_clarion'], ['aj_bretonnia.txt:1730 Diadem of Power', 'crusade', 'diadem_power'],
   ['aj_bretonnia.txt:1635 Frontier Axe', 'exiles', 'brsaj_axe'], ['aj_bretonnia.txt:1678 Ironspike Shield', 'exiles', 'brsaj_ironspike'], ['aj_bretonnia.txt:1737 Wyrmbreath Vial', 'exiles', 'brsaj_wyrm'], ['aj_bretonnia.txt:1741 Flamestrike Wand', 'exiles', 'flamestrike'],
   ['aj_highelves.txt:1670 Blade of Sea Gold', 'garrison', 'heaj_seagold'], ['aj_highelves.txt:1733 Amulet of the Tempest', 'garrison', 'heaj_tempest'], ['aj_highelves.txt:1638 Woodsman’s Axe', 'chracia', 'heaj_woodsman'], ['aj_highelves.txt:1748 Gem of Courage', 'chracia', 'heaj_courage'],
+  ['aj_empire2.txt:1628 Shield of the Gorgon', 'knights', 'empaj_gorgon'],
+  ['aj_bretonnia.txt:1683 Banner of the Zealous Knight', 'exiles', 'brsaj_zealous'], ['aj_bretonnia.txt:1699 Lucky Heirloom', 'exiles', 'brsaj_lucky'],
   ['aj_wood2.txt:1601 Hunt Master’s Pride', 'owh', 'hunt_pride'], ['aj_wood2.txt:1650 Banner of the Wild Hunt', 'owh', 'b_wildhunt'],
 ];
 const MUTE = MUT === '2';
@@ -131,6 +133,20 @@ for (const [cita, lst, it] of ONLYL) {
     if ((ms.length === 0) !== exp) bad(`${cita}: en la lista «${L}» con ${t} ${exp ? 'debería aceptarse' : 'debería rechazarse (solo en ' + lst + ')'} y el motor ${ms.length ? 'dice «' + ms[0] + '»' : 'no avisa'}`);
   }
 }
+// ───────── G. Core p.203 / FAQ Core p.20: el General es el personaje de MAYOR Liderazgo, sea Señor o Héroe ─────────
+{ let pares = 0; const fl = {};
+  for (const t of Object.keys(UNITS)) { const u = UNITS[t]; if (u.cat !== 'char' || u.unique || u.hidden || u.sr.includes('loner') || /_gen$/.test(t) || u.general === false) continue; (fl[u.faction] ??= []).push(t); }
+  for (const [fac, ts] of Object.entries(fl)) { if (fac === 'vc') continue; // Condes Vampiro: el General debe ser un Mago (regla propia de la lista)
+    const lords = ts.filter((t) => UNITS[t].general && !UNITS[t].mount && !UNITS[t].wizard), heroes = ts.filter((t) => !UNITS[t].general && !UNITS[t].mount && !UNITS[t].wizard);
+    for (const h of heroes) { const L = lords.find((l) => UNITS[l].Ld < UNITS[h].Ld && listAllows(l) && listAllows(h)); if (!L) continue; pares++;
+      const ms = (gen) => armyIssues([mk(L, 0, gen === L ? { gen: true } : {}), mk(h, 0, gen === h ? { gen: true } : {})], 2000, 'open', 'grand').filter((m) => /General/.test(m)); n += 3;
+      if (ms(h).length) bad(`Core p.203: ${h} (Ld ${UNITS[h].Ld}) tiene más Liderazgo que ${L} (Ld ${UNITS[L].Ld}) y debe poder ser el General, pero el motor dice «${ms(h)[0]}»`);
+      if (!ms(L).some((m) => /mayor Liderazgo/.test(m))) bad(`Core p.203: con ${L} (Ld ${UNITS[L].Ld}) como General y ${h} (Ld ${UNITS[h].Ld}) en el ejército debe avisar «el General debe ser el de mayor Liderazgo»`);
+      if (generalOf([mk(L), mk(h)])?.type !== h) bad(`Core p.203: generalOf debería elegir ${h} (Ld ${UNITS[h].Ld}) y no ${L} (Ld ${UNITS[L].Ld})`);
+      if (pares >= 40) break; }
+  }
+  if (!pares) { noRes++; console.log('SIN PARES Héroe/Señor con Liderazgo mayor'); } else console.log(`G: ${pares} pares Héroe con más Liderazgo que el Señor`);
+}
 // ───────── F. «1+ X per 1,000 points» (mínimos) ─────────
 const MINS = [['leg_skaven.txt:75 «1+ unit of Clanrats per 1,000 points»', 'sk', 'grand', 'sk_clanrats'], ['aj_bretonnia.txt:988 «1+ unit of Knights Errant per 1,000 points» (Errantry Crusade)', 'bret', 'crusade', 'br_errant']];
 for (const [cita, fac, list, u] of MINS) {
@@ -143,5 +159,39 @@ for (const [cita, fac, list, u] of MINS) {
     if (warn !== exp) bad(`${cita}: a ${L} pts con ${k} unidad(es): esperado ${exp ? 'aviso de mínimo' : 'sin aviso'} (mínimo ${need}) y el motor ${warn ? 'avisa' : 'no avisa'}`);
   }
 }
-console.log(`Oráculo de reglas de lista (transcritas del texto): ${IFGEN.length} «If your General», ${PERTAKEN.length} «per … taken», ${GROUP.length} grupos por 1.000, ${ONLYL.length} objetos «may only be taken», ${MINS.length} mínimos «1+ per 1,000» · ${n} comprobaciones · ${noRes} sin resolver · ${fallos} discrepancias`);
+// ───────── H. Mínimos de las listas de Infamia / Condes Vampiro (aj_empire.txt:927, aj_tk.txt:790-812, leg_vampires.txt:68) ─────────
+const MIN2 = [ // [cita, lista, personaje que hace de General, unidad por 1.000 (o null), regex del aviso de la unidad, personaje exigido (ids), regex del aviso del personaje]
+  ['aj_empire.txt:927 «1+ unit of Empire Knights per 1,000 points» y «1+ Chapter Master» (Knightly Order)', 'knights', 'emp_chaptermaster', 'empire_knights', /al menos \d+ unidad\(es\) de Caballeros del Imperio/, ['emp_chaptermaster'], /al menos un Maestre de Capítulo/],
+  ['aj_tk.txt:812 «1+ Tomb Scorpion per 1,000 points» y «1+ High Priest or Mortuary Priest» (Mortuary Cult)', 'mortuary', 'tk_hpriest', 'tk_scorpion', /al menos \d+ Escorpi/, ['tk_hpriest', 'tk_mpriest'], /al menos un Sumo Sacerdote/],
+  ['leg_vampires.txt:68 «1+ Wizard»', 'grand', 'vc_necromancer', null, null, ['vc_necromancer'], /al menos un Mago/],
+];
+for (const [cita, lst, G, u, rxU, need, rxC] of MIN2) {
+  if (!UNITS[G] || (u && !UNITS[u])) { noRes++; console.log('SIN RESOLVER', cita); continue; }
+  const fill = Object.keys(UNITS).filter((t) => UNITS[t].faction === UNITS[G].faction && UNITS[t].cat === 'inf' && listAllows(t, lst) && t !== u).slice(0, 2);
+  if (u) for (const L of [1000, 1999, 2000, 3000]) for (const k of [0, 1, 2, 3]) {
+    const a = [mk(G, 0, { gen: true }), ...Array.from({ length: k }, () => mk(u)), ...fill.map((t) => mk(t))], need1 = Math.floor(L / 1000), warn = armyIssues(a, L, 'open', lst).some((m) => rxU.test(m)); n++;
+    const exp = MUT === '4' ? k < need1 - 1 : k < need1; if (warn !== exp) bad(`${cita}: a ${L} pts con ${k} ${u}: esperado ${exp ? 'aviso' : 'sin aviso'} (mínimo ${need1}) y el motor ${warn ? 'avisa' : 'no avisa'}`);
+  }
+  for (const con of [true, false]) { // el personaje exigido
+    const a = [...(con ? [mk(need[0], 0, { gen: true })] : []), ...fill.map((t) => mk(t))], warn = armyIssues(a, 2000, 'open', lst).some((m) => rxC.test(m)); n++;
+    if (warn === (MUT === '4' ? con : !con) ? false : true) bad(`${cita}: ${con ? 'con' : 'sin'} ${need[0]} el motor ${warn ? 'avisa' : 'no avisa'} del personaje mínimo`);
+  }
+}
+// ───────── I. «Character Mount: X may only be included in your army as a character's mount» ─────────
+const { ARMIES } = DATA;
+const MOUNTS = [ // [cita, montura, ids de personaje montado, unidad suelta que NO debe poder elegirse (si el motor la tiene)]
+  ['fof.txt:2732 War Altar', ['emp_lector_altar']], ['fof.txt:2877 Imperial Griffon', ['emp_general_griffon', 'emp_general_igriffon']], ['fof.txt:4051 Hippogryph', ['br_duke_hippo', 'br_baron_hippo']],
+  ['fof.txt:5500 Forest Dragon', ['we_lord_dragon']], ['fof.txt:6871 Griffon (Altos Elfos)', ['he_prince_griffon', 'he_noble_griffon']], ['rh.txt:1475 Wyvern', ['orc_warboss_wyvern']],
+  ['rh.txt:3133 Manticore (Caos)', ['woc_lord_manticore']], ['rh.txt:3181 Chaos Dragon', ['woc_lord_dragon']], ['rh.txt:6119 Necrolith Bone Dragon', ['tk_king_dragon', 'tk_hpriest_dragon']],
+  ['leg_chaosdwarfs.txt:526 Bale Taurus / Great Taurus', ['cd_daemonsmith_taurus', 'cd_prophet_taurus'], ['cd_taurus']], ['leg_chaosdwarfs.txt:564 Lammasu', ['cd_prophet_lammasu', 'cd_daemonsmith_lammasu']],
+  ['leg_daemons.txt:276 Blood Throne of Khorne', ['dm_herald_khorne_throne']], ['leg_daemons.txt:691 Exalted Seeker Chariot of Slaanesh', ['dm_herald_slaanesh_exalted']], ['leg_daemons.txt:896 Chariot of Tzeentch', ['dm_herald_tzeentch_chariot']],
+  ['leg_darkelves.txt:667 Cauldron of Blood', ['de_deathhag_cauldron']], ['leg_darkelves.txt:777 Black Dragon', ['de_dreadlord_dragon', 'de_supreme_dragon']], ['leg_darkelves.txt:816 Manticore (Elfos Oscuros)', ['de_dreadlord_manticore', 'de_beastmaster_manticore']],
+  ['leg_lizardmen.txt:533 Carnosaur', ['lm_scar_carno']], ['leg_skaven.txt:671 Screaming Bell', ['sk_greyseer_bell']], ['leg_skaven.txt:711 Plague Furnace', ['sk_plaguepriest_furnace']],
+  ['leg_vampires.txt:732 Coven Throne', ['vc_count_coven']], ['leg_vampires.txt:770 Mortis Engine', ['vc_necro_mortis'], ['vc_mortis']], ['leg_vampires.txt:880 Zombie Dragon', ['vc_count_dragon']],
+];
+for (const [cita, mon, solo = []] of MOUNTS) {
+  for (const t of mon) { n++; if (!UNITS[t]) bad(`${cita}: no existe el personaje montado ${t}`); else { if (UNITS[t].cat !== 'char') bad(`${cita}: ${t} debe ser un personaje`); if (!UNITS[t].mount) bad(`${cita}: ${t} debe estar marcado como montura de personaje (sus puntos se suman a los del jinete)`); if (!(ARMIES[UNITS[t].faction] || []).includes(t) && !UNITS[t].list && !UNITS[t].lists) bad(`${cita}: ${t} no se puede elegir en el ejército`); } }
+  for (const t of solo) { n++; if (UNITS[t] && (ARMIES[UNITS[t].faction] || []).includes(t)) bad(`${cita}: ${t} no debe poder elegirse suelto (solo como montura de un personaje)`); }
+}
+console.log(`Oráculo de reglas de lista (transcritas del texto): ${IFGEN.length} «If your General», ${PERTAKEN.length} «per … taken», ${GROUP.length} grupos por 1.000, ${ONLYL.length} objetos «may only be taken», ${MINS.length} mínimos «1+ per 1,000», ${MIN2.length} mínimos de Infamia/Vampiros, ${MOUNTS.length} monturas de personaje · ${n} comprobaciones · ${noRes} sin resolver · ${fallos} discrepancias`);
 process.exit(fallos ? 1 : 0);

@@ -28,10 +28,11 @@ const vp = (s, mut) => { s.phase = 'over'; mut?.(s); cur(s); return [R.scoreVP(s
   eq('hollum: atacante +50 por cada personaje vivo y sin huir', 50 + (MUT === 'C' ? 1 : 0), a[0] - b[0]);
   const c = vp(s, () => { chars[0].fleeing = false; s.ss = [{}, { chKills: 2 }]; }); eq('hollum: defensor +50 por cada personaje atacante muerto en desafío (2 → 100)', 100, c[1] - a[1]); }
 // --- Timely Arrival: atacante Caos, defensor Cathay (Guarnición = force 0, Fuerza de socorro = force 1)
-{ const ct = Object.keys(DATA.UNITS).filter((k) => DATA.UNITS[k].faction === 'ct'), chs = ct.filter((k) => DATA.UNITS[k].cat === 'char' && !DATA.UNITS[k].mount && !DATA.UNITS[k].hidden), infT = ct.find((k) => DATA.UNITS[k].cat === 'inf' && DATA.UNITS[k].min >= 10);
-  const B = [{ type: chs[0], models: 1, gen: true }, { type: chs[1], models: 1 }, { type: infT, models: 10 }], A = [{ type: 'woc_frydaal', models: 1, gen: true }, { type: 'woc_marauders', models: 20 }];
-  const s = mk('timely', A, B, 'woc', 'ct', 2500); const dch = [...s.units, ...(s.reserves || [])].filter((u) => u.owner === 1).flatMap((u) => [u, ...(u.joined || [])]).filter((u) => DATA.UNITS[u.type].cat === 'char'); if (dch.length < 2) bad('timely: faltan personajes defensores ' + dch.length);
-  else { dch.sort((a, b) => R.unitPts(a) - R.unitPts(b)); dch[0].force = 0; dch[1].force = 1;
+{ const ct = Object.keys(DATA.UNITS).filter((k) => DATA.UNITS[k].faction === 'ct'), chs = ct.filter((k) => DATA.UNITS[k].cat === 'char' && !DATA.UNITS[k].mount && !DATA.UNITS[k].hidden).sort((x, y) => (DATA.UNITS[y].general ? 1 : 0) - (DATA.UNITS[x].general ? 1 : 0)), infT = ct.find((k) => DATA.UNITS[k].cat === 'inf' && DATA.UNITS[k].min >= 10);
+  const hers = chs.filter((k) => !DATA.UNITS[k].general); const B = [{ type: chs[0], models: 1, gen: true }, { type: hers[0], models: 1 }, { type: chs[1], models: 1 }, { type: hers[1], models: 1 }, { type: infT, models: 10 }], A = [{ type: 'woc_frydaal', models: 1, gen: true }, { type: 'woc_marauders', models: 20 }];
+  const s = mk('timely', A, B, 'woc', 'ct', 2500); const dch = [...s.units, ...(s.reserves || [])].filter((u) => u.owner === 1).flatMap((u) => [u, ...(u.joined || [])]).filter((u) => DATA.UNITS[u.type].cat === 'char' && !DATA.UNITS[u.type].general); if (dch.length < 2) bad('timely: faltan personajes defensores ' + dch.length);
+  else { dch.sort((a, b) => R.unitPts(a) - R.unitPts(b)); dch[0].force = 0; dch[1].force = 1; for (const u of [...s.units, ...(s.reserves || [])].filter((x) => x.owner === 1)) if (DATA.UNITS[u.type].general) u.force = u.type === chs[0] ? 0 : 1; // cada fuerza lleva su Señor como General: el que muere es un Héroe (no el General)
+    if (0) console.log('DCH', chs.slice(0,3), dch.map((u) => [u.type, u.scnGen, u.markedGen, R.D(u).general, u.force]));
     const vivo = vp(s); const muerto0 = vp(s, () => { dch[0].models = 0; dch[0].wounds = 0; });
     eq('timely: atacante +100 por personaje del defensor muerto (más los PV por destruirlo)', 100 + R.unitPts(dch[0]) + (MUT === 'T' ? 1 : 0), muerto0[0] - vivo[0]);
     eq('timely: defensor pierde su +100 si muere un personaje de la Guarnición', 100, vivo[1] - muerto0[1]);

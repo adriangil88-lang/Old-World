@@ -5149,7 +5149,8 @@ ISSUE_HOOKS.push((army, list, out) => { const seenC = {}; for (const e of army) 
 const HERD_MSG = 'Piedra de Manada: 0-1 por ejército, también con un contingente aliado de Hombres Bestia (FAQ RH)';
 // FAQ Core (p.20): «An army's General must be one of the characters listed in the 'characters' section of the army composition list»: también un Héroe (Wargor, Chamán Bray, Gran Jefe…) puede ser el General si no hay un Señor; los Solitarios, el Portaestandarte y los mercenarios no (el motor liga «general» al tipo: createGame marca a ese Héroe con scnGen)
 const heroGen = (e) => !!e.models && e.type !== 'troll_hag' && UNITS[e.type]?.cat === 'char' && UNITS[e.type].general !== false && !UNITS[e.type].sr.includes('loner') && !e.std && !e.ally && !UNITS[e.type].hidden;
-const canGen = (t, list) => !!UNITS[t]?.general || (t === 'troll_hag' && list === 'trollh') || (t === 'bm_gorebull' && list === 'blood'); // v897 C5: el General de la Sangre de Minotauro es un Toro de la Perdición o un Gorebull (aj_beasts2.txt:762)
+const heroOk = (t) => UNITS[t]?.cat === 'char' && t !== 'troll_hag' && UNITS[t].general !== false && !UNITS[t].sr.includes('loner') && !UNITS[t].hidden; // FAQ Core p.20: cualquier personaje de la sección «characters» (también Héroes) puede ser el General si tiene el mayor Liderazgo
+const canGen = (t, list) => !!UNITS[t]?.general || heroOk(t) || (t === 'troll_hag' && list === 'trollh') || (t === 'bm_gorebull' && list === 'blood'); // v897 C5: el General de la Sangre de Minotauro es un Toro de la Perdición o un Gorebull (aj_beasts2.txt:762)
 // v904 (migración de listas guardadas): una partida guardada conserva su lista tal cual (el estado se rehace desde ella), pero si los límites actuales de composición (p. ej. los de Enanos del Caos: Demonio de Hierro 0-1 por cada 1.000 pts, Cañón de Llamas, etc.) ya no la admiten, se avisa al reanudarla con los motivos exactos. Devuelve [{ owner, fac, issues }]; excluye los «mínimos» (la lista a medias de un editor no cuenta).
 export function savedListNotes(armies, limit, comp = 'open', lists = [], factions = []) {
   const isMin = (x) => /^Necesitas|^Mínimo [23]|Unidades básicas|: al menos|requieren|exigen|^Aliados \([^)]*\): (el contingente necesita|Mínimo [23])/.test(x.replace(/^Dobles \([^)]*\): /, ''));
@@ -6853,13 +6854,12 @@ export const SCN_REQ = {
 };
 // General de un ejército, igual que en createGame: el marcado o, si no, el personaje con más Liderazgo y coste
 export function generalOf(army) {
-  let ch = army.filter((e) => e.models && UNITS[e.type]?.cat === 'char' && (UNITS[e.type].general || (e.type === 'troll_hag' && e.gen))); // FAQ RH: una Bruja Troll solo puede ser el General de una Horda Troll (la lista que lo permite la valida armyIssues)
-  if (!ch.length) ch = army.filter(heroGen); // sin Señores: el General es un Héroe (FAQ Core, p.20)
+  let ch = army.filter((e) => e.models && UNITS[e.type]?.cat === 'char' && (UNITS[e.type].general || (e.type === 'troll_hag' && e.gen) || heroGen(e))); // FAQ RH: una Bruja Troll solo puede ser el General de una Horda Troll (la lista que lo permite la valida armyIssues)
   if (!ch.some((e) => e.gen) && ch.some((e) => UNITS[e.type].faction === 'vc')) { // Condes Vampiro (Legacy): el General debe ser Mago; si solo hay un Mago, él es el General
     const isW = (e) => !!UNITS[e.type].wizard || (e.opts || []).some((o) => /^w[1-4]$/.test(o)), wz = army.filter((e) => e.models && UNITS[e.type]?.cat === 'char' && isW(e));
     ch = wz.length === 1 && UNITS[wz[0].type].general ? wz : (ch.filter(isW).length ? ch.filter(isW) : ch);
   }
-  return ch.find((e) => e.gen) || ch.slice().sort((a, b) => UNITS[b.type].Ld - UNITS[a.type].Ld || unitCost(b.type, b.models, b.std, b.mus, b.champ, b.items, b.banner, b.arrows, b.mark, b.mix, b.opts) - unitCost(a.type, a.models, a.std, a.mus, a.champ, a.items, a.banner, a.arrows, a.mark, a.mix, a.opts))[0] || null;
+  return ch.find((e) => e.gen) || ch.slice().sort((a, b) => UNITS[b.type].Ld - UNITS[a.type].Ld || (UNITS[b.type].general ? 1 : 0) - (UNITS[a.type].general ? 1 : 0) || unitCost(b.type, b.models, b.std, b.mus, b.champ, b.items, b.banner, b.arrows, b.mark, b.mix, b.opts) - unitCost(a.type, a.models, a.std, a.mus, a.champ, a.items, a.banner, a.arrows, a.mark, a.mix, a.opts))[0] || null;
 }
 // Comprueba que los dos bandos cumplen lo que impone el escenario. sides = [{ fac, list, army }] en orden de jugador (0 = atacante)
 export function scnIssues(scn, free, sides, limit) {
