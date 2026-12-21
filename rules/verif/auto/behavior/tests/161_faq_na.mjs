@@ -24,7 +24,7 @@ T('core-qa-146', FC + ':870', 'Las limitaciones 0-1 por cada 1.000 pts se calcul
 const A = (arr, key = 'bret:grand') => arr.map((e) => ({ ...e, ally: key }));
 T('core-qa-147', FC + ':877', 'Un contingente aliado debe respetar las restricciones de la lista de la que se extrae (porcentajes de Básicas/Especiales sobre los puntos del contingente)', () => {
   const main = [mk('empire_general', 1), mk('state_halberds', 20), mk('state_spears', 20), mk('state_swords', 20), mk('state_halberds', 20), mk('state_spears', 20)];
-  const good = [mk('br_paladin', 1), mk('br_realm', 12), mk('br_errant', 6)], bad = [mk('br_paladin', 1), mk('br_questing', 5), mk('br_yeomen', 10)]; const iss = (c) => DATA.armyIssues([...main, ...A(c)], 2000, 'open', 'grand').filter((x) => /^Aliados/.test(x));
+  const good = [mk('br_paladin', 1), mk('br_realm', 10), mk('br_errant', 4), mk('br_men_at_arms', 10)], bad = [mk('br_paladin', 1), mk('br_questing', 5), mk('br_yeomen', 10)]; const iss = (c) => DATA.armyIssues([...main, ...A(c)], 2000, 'open', 'grand').filter((x) => /^Aliados/.test(x));
   eq(iss(good).length, 0, 'contingente conforme (' + pts(good) + ' pts): sin avisos: ' + iss(good)); const b = iss(bad); ok(b.some((x) => /Unidades básicas: al menos/.test(x)), 'sin Básicas: aviso del mínimo: ' + b); ok(b.some((x) => /Especiales: máximo 50 %/.test(x)), 'demasiadas Especiales: aviso del máximo: ' + b);
 });
 T('core-qa-148', FC + ':886', 'Los puntos en Básicas del contingente aliado no cuentan para el mínimo de Básicas del ejército principal', () => {

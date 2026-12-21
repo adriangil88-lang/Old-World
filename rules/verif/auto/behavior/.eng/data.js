@@ -5384,6 +5384,8 @@ export function armyIssues(army, limit, comp = 'open', list = 'grand', xo = null
     if (nn((t) => /^br_(baron|prophetess)/.test(t)) > per) out.push('Bretonia: 0-1 Barón o Profetisa por cada 1.000 pts');
     if (nn((t) => t === 'br_trebuchet') > per) out.push('Bretonia: 0-1 Trabuquete de campo por cada 1.000 pts');
     if (nn((t) => t === 'br_errant') > nn((t) => t === 'br_realm' || t === 'br_realm_foot')) out.push('Bretonia: 0-1 unidad de Caballeros Andantes por cada unidad de Caballeros del Reino (a pie o a caballo)');
+    if (!nn((t) => t === 'br_realm' || t === 'br_realm_foot')) out.push('Bretonia: al menos una unidad de Caballeros del Reino (a pie o a caballo)'); // fof.txt:3340 «1+ unit of Knights of the Realm on Foot and/or Mounted»
+    if (!nn((t) => t === 'br_men_at_arms' || /^br_bowmen/.test(t))) out.push('Bretonia: al menos una unidad de Hombres de Armas o Arqueros Campesinos'); // fof.txt:3342 «1+ unit of Men-at-Arms and/or Peasant Bowmen»
   }
   if (list === 'crusade') { const per = per1k(limit), nn = (f) => army.filter((e) => e.models && f(e.type)).length; if (nn((t) => /^br_duke/.test(t)) > 1) out.push('Cruzada: 0-1 Duque'); if (nn((t) => /^br_(baron|prophetess|cecil|elisse)/.test(t)) > per) out.push('Cruzada: 0-1 Barón o Profetisa por cada 1.000 pts'); if (!nn((t) => /^br_paladin/.test(t))) out.push('Cruzada: al menos un Paladín'); if (nn((t) => t === 'br_errant') < per) out.push(`Cruzada: al menos ${per} unidad(es) de Caballeros Andantes`); if (nn((t) => t === 'br_trebuchet') > 1) out.push('Cruzada: 0-1 Trabuquete'); }
   if (army.some((e) => e.models && UNITS[e.type].faction === 'orcs')) {
@@ -5593,6 +5595,13 @@ export function armyIssues(army, limit, comp = 'open', list = 'grand', xo = null
     if (n((t) => t === 'emp_harbinger') > 1 || (n((t) => t === 'emp_harbinger') && !n((t) => t === 'flagellants'))) out.push('Imperio: 0-1 Heraldo del Apocalipsis, y solo con Flagelantes');
     if (!INF[list] && (n((t) => t === 'state_vets') > per || n((t) => t === 'inner_circle') > per)) out.push('Imperio: 0-1 unidad de Veteranos y de Círculo Interior por cada 1.000 pts');
   }
+  if (list === 'grand' && army.some((e) => e.models && UNITS[e.type].faction === 'tk')) { // rh.txt:5224-5232 (Gran Ejército de los Reyes Funerarios): 1+ Rey o Príncipe, 1+ Sumo Sacerdote o Sacerdote Funerario, 1+ unidad de Guerreros y/o Arqueros Esqueleto
+    const nk = (f) => army.filter((e) => e.models && f(e.type)).length;
+    if (!nk((t) => /^tk_(king|prince)/.test(t))) out.push('Reyes Funerarios: al menos un Rey o Príncipe Funerario');
+    if (!nk((t) => /^tk_(hpriest|mpriest)/.test(t))) out.push('Reyes Funerarios: al menos un Sumo Sacerdote o Sacerdote Funerario');
+    if (!nk((t) => /^tk_(warriors|archers)/.test(t))) out.push('Reyes Funerarios: al menos una unidad de Guerreros o Arqueros Esqueleto');
+  }
+  if (list === 'grand' && army.some((e) => e.models && UNITS[e.type].faction === 'bm') && !army.some((e) => e.models && /^bm_gor(_aw)?(_amb)?$/.test(e.type))) out.push('Hombres Bestia: al menos una manada de Gors'); // rh.txt:3790 «1+ Gor Herd»
   if (army.some((e) => e.models && UNITS[e.type].faction === 'wood')) {
     const per = per1k(limit), n = (f) => army.filter((e) => e.models && f(e.type)).length;
     if (n((t) => ['we_lord', 'we_lord_h', 'we_lord_stag', 'we_lord_dragon', 'we_lord_eagle', 'we_spellweaver', 'we_weaver_unicorn', 'we_araloth'].includes(t)) > per) out.push('Elfos Silvanos: 0-1 Señor del Claro o Tejedor de Hechizos por cada 1.000 pts');

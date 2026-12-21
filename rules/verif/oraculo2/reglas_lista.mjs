@@ -55,7 +55,7 @@ for (const [cita, fac, list, Gt, U, from, to, N0, neutral] of IFGEN) {
     }
   }
 }
-const pickG = (fac, list, excl, probe) => Object.keys(UNITS).filter((t) => UNITS[t].faction === fac && UNITS[t].cat === 'char' && !UNITS[t].unique && UNITS[t].general && !excl.includes(t) && listAllows(t, list === 'grand' ? undefined : list)).find((t) => { const a = [mk(t, 0, { gen: true })]; return nuevos([...a, ...probe.map((x) => mk(x))], a, 3000, list).length === 0; });
+const pickG = (fac, list, excl, probe) => Object.keys(UNITS).filter((t) => UNITS[t].faction === fac && UNITS[t].cat === 'char' && !UNITS[t].unique && UNITS[t].general !== false && !UNITS[t].sr.includes('loner') && !UNITS[t].mount && !excl.includes(t) && listAllows(t, list === 'grand' ? undefined : list)).find((t) => { const a = [mk(t, 0, { gen: true })]; return nuevos([...a, ...probe.map((x) => mk(x))], a, 3000, list).length === 0; });
 // ───────── B. «0-N U per P taken» (mensajes) ─────────
 const isCount = (m) => /por cada 1\.000|máximo \d|0-\d|por cada/.test(m) && !/^(Necesitas un General|El ejército supera|Mínimo 3|Unidades básicas|Especiales:|Raras:|Personajes:)|%|\d\+|al menos|requiere un Mob/.test(m);
 var nuevos = (a, b, L, list) => { const base = new Set(armyIssues(b, L, 'open', list).filter(isCount)); return armyIssues(a, L, 'open', list).filter(isCount).filter((m) => !base.has(m)); };
@@ -193,5 +193,28 @@ for (const [cita, mon, solo = []] of MOUNTS) {
   for (const t of mon) { n++; if (!UNITS[t]) bad(`${cita}: no existe el personaje montado ${t}`); else { if (UNITS[t].cat !== 'char') bad(`${cita}: ${t} debe ser un personaje`); if (!UNITS[t].mount) bad(`${cita}: ${t} debe estar marcado como montura de personaje (sus puntos se suman a los del jinete)`); if (!(ARMIES[UNITS[t].faction] || []).includes(t) && !UNITS[t].list && !UNITS[t].lists) bad(`${cita}: ${t} no se puede elegir en el ejército`); } }
   for (const t of solo) { n++; if (UNITS[t] && (ARMIES[UNITS[t].faction] || []).includes(t)) bad(`${cita}: ${t} no debe poder elegirse suelto (solo como montura de un personaje)`); }
 }
-console.log(`Oráculo de reglas de lista (transcritas del texto): ${IFGEN.length} «If your General», ${PERTAKEN.length} «per … taken», ${GROUP.length} grupos por 1.000, ${ONLYL.length} objetos «may only be taken», ${MINS.length} mínimos «1+ per 1,000», ${MIN2.length} mínimos de Infamia/Vampiros, ${MOUNTS.length} monturas de personaje · ${n} comprobaciones · ${noRes} sin resolver · ${fallos} discrepancias`);
+// ───────── J. Resto de mínimos «1+ …» de los libros (sin «por 1.000»): quitar la unidad/personaje exigido debe provocar un aviso nuevo ─────────
+const MIN3 = [ // [cita, facción, lista, ids que satisfacen el mínimo]
+  ['rh.txt:5224 TK Gran Ejército «1+ Tomb King or Tomb Prince»', 'tk', 'grand', ['tk_king', 'tk_prince']], ['rh.txt:5225 TK Gran Ejército «1+ High Priest or Mortuary Priest»', 'tk', 'grand', ['tk_hpriest', 'tk_mpriest']],
+  ['rh.txt:5232 TK Gran Ejército «1+ unit of Skeleton Warriors and/or Skeleton Archers»', 'tk', 'grand', ['tk_warriors', 'tk_archers']], ['aj_tk.txt:642 Hueste Real «1+ Tomb King or Tomb Prince»', 'tk', 'royalhost', ['tk_king', 'tk_prince']],
+  ['rh.txt:3790 Hombres Bestia Gran Ejército «1+ Gor Herd»', 'bm', 'grand', ['bm_gor']], ['aj_beasts2.txt:867 Manada Salvaje «1+ Primal Warherd»', 'bm', 'wild', ['bm_warherd']],
+  ['fof.txt:3340 Bretonia Gran Ejército «1+ unit of Knights of the Realm on Foot and/or Mounted»', 'bret', 'grand', ['br_realm', 'br_realm_foot']], ['fof.txt:3342 Bretonia Gran Ejército «1+ unit of Men-at-Arms and/or Peasant Bowmen»', 'bret', 'grand', ['br_men_at_arms', 'br_bowmen']],
+  ['aj_bretonnia.txt:807 Exiliados «1+ unit of Knights of the Realm on Foot and/or Mounted»', 'bret', 'exiles', ['br_realm', 'br_realm_foot']], ['aj_bretonnia.txt:809 Exiliados «1+ unit of Yeoman Guard and/or Peasant Bowmen»', 'bret', 'exiles', ['br_yeoman_guard', 'br_bowmen']],
+  ['fof.txt:4627 Elfos Silvanos Gran Ejército «1+ unit of Glade Guard»', 'wood', 'grand', ['we_glade_guard']], ['aj_wood2.txt:880 Warden of Talsyn «1+ unit of Eternal Guard»', 'wood', 'talsyn', ['we_eternal']],
+  ['leg_chaosdwarfs.txt:75 Enanos del Caos «1+ unit of Infernal Guard»', 'cd', 'grand', ['cd_guard']], ['leg_lizardmen.txt:75 Hombres Lagarto «1+ unit of Saurus Warriors»', 'lm', 'grand', ['lm_saurus']],
+  ['leg_ogres.txt:73 Reinos Ogros «1+ Ogre Bulls»', 'ok', 'grand', ['ok_bulls']], ['aj_empire.txt:731 Nuln «1+ regiment of Nuln State Troops or Nuln Veteran State Troops»', 'empire', 'nuln', ['state_troops', 'state_vets', 'state_halberds', 'state_spears', 'state_swords', 'state_veterans']],
+  ['aj_chaos.txt:914 Heraldos de la Oscuridad «1+ unit of Chaos Knights»', 'woc', 'heralds', ['woc_knights', 'woc_knights_l']],
+];
+const MINMSG = /al menos|1\+|mínimo|debe incluir|obligatori/i, NOMSG = /Unidades básicas|%|Mínimo 3|Necesitas|General/;
+for (const [cita, fac, lst, ids] of MIN3) {
+  const us = ok(ids); if (!us.length) { noRes++; console.log('SIN RESOLVER', cita); continue; }
+  const famU = Object.keys(UNITS).filter((t) => UNITS[t].faction === fac && ids.some((i) => t === i || t.startsWith(i + '_')));
+  const G = pickG(fac, lst, famU, []); if (!G) { noRes++; console.log('SIN GENERAL', cita); continue; }
+  const fill = Object.keys(UNITS).filter((t) => UNITS[t].faction === fac && UNITS[t].cat === 'inf' && !famU.includes(t) && listAllows(t, lst)).slice(0, 2);
+  const iss = (a) => armyIssues(a, 2000, 'open', lst).filter((m) => MINMSG.test(m) && !NOMSG.test(m)); n++;
+  const con = iss([mk(G, 0, { gen: true }), mk(us[0]), ...fill.map((t) => mk(t))]), sin = iss([mk(G, 0, { gen: true }), ...fill.map((t) => mk(t))]);
+  const nuevo = sin.filter((m) => !con.includes(m));
+  const exp = MUT === '5' ? false : true; if ((nuevo.length > 0) !== exp) bad(`${cita}: sin ${us[0]} el motor debe avisar del mínimo y ${nuevo.length ? 'avisa' : 'no avisa'} (con: ${JSON.stringify(con)}; sin: ${JSON.stringify(sin)})`);
+}
+console.log(`Oráculo de reglas de lista (transcritas del texto): ${IFGEN.length} «If your General», ${PERTAKEN.length} «per … taken», ${GROUP.length} grupos por 1.000, ${ONLYL.length} objetos «may only be taken», ${MINS.length} mínimos «1+ per 1,000», ${MIN2.length} mínimos de Infamia/Vampiros, ${MOUNTS.length} monturas de personaje, ${MIN3.length} mínimos «1+» más · ${n} comprobaciones · ${noRes} sin resolver · ${fallos} discrepancias`);
 process.exit(fallos ? 1 : 0);
