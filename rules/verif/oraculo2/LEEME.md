@@ -297,3 +297,14 @@ Resultado: 310 unidades con fila única (568 compuestas omitidas) · tipo de tro
 Hallazgos reales corregidos: (1) **escudo gratis**: `base()` borra `avOpt` y dejaba un Sv desfasado; Guerreros Enanos, Barbaslargas y Tropas Estatales ya no llevan el escudo sin pagarlo (5+, 5+ y 6+; con la opción Escudos 4+, 4+ y 5+); (2) **Jinetes de Lobo** (armadura ligera y escudo de serie): 5+ (tenían 6+); (3) **ocho tipos de tropa**: Caballeros Demigrifo, Ogros Dragón, Caballeros de la Necrópolis, Acechadores Sepulcrales, Girocóptero y Halcón de Guerra → caballería monstruosa; Hombre Árbol y Ghorgon → behemot.
 Tests adaptados (los blancos «armadura 4+» dependían del escudo gratis): ahora usan Escudos explícitos o Drakas de Hierro (armadura completa 4+); el estandarte de los Vientos del Desierto se prueba con Ushabti (infantería monstruosa).
 Límites: las compuestas se omiten; ~45 unidades montadas/carros con Sv propio no se comprueban contra el libro; excepciones documentadas `EXE4`, `FAQBLK`, `ARM_MAN` y `dw_royalwarriors_ga`; la mutación MUT=2 detecta solo 2 de 9 (cobertura débil); no está en el smoke.
+
+
+## Oráculo 4 — v995 (todas las comprobaciones, mutaciones y smoke)
+
+`equipo.mjs` ahora cubre **seis** comprobaciones contra el texto del libro: (1) tipo de tropa, (2) armadura de unidades con fila única, (3) nivel de mago, (4) mando (campeón/portaestandarte/músico), (5) **armadura propia** de unidades montadas, carros, monstruos y máquinas con tripulación (106 unidades; el valor sale de «Armour Value», del equipo o de las viñetas Jinete/Montura, con Armoured Hide/Scaly Skin y barda; ~32 entradas localizadas a mano en `LOC5`), y (6) **armadura de personajes con montura** (198: el Sv del motor es el del personaje o, si es mejor, el de la montura/carro del libro; si el motor guarda `mountSv`, éste debe estar entre los valores del libro). Más la lint de coherencia del Sv derivado.
+
+Hallazgos reales corregidos (data.js, al final del fichero): Campeones/Hechiceros/Campeón de la Ruina en **Corcel del Caos** no aplicaban la barda (+1, Core: «a model that rides a barded mount improves its armour value by 1»): ahora 4+/5+, y lo mismo en la **Montura Demoníaca**, que la FAQ v907 (web_v907.txt:120) dota de barda (el libro base no la menciona: manda la FAQ); el **Campeón Exaltado en Mantícora** tenía 4+ en vez de 5+ (mantícora «scaly skin (counts as heavy armour)» y armadura pesada = 5+).
+
+`mutaciones4.mjs`: rompe 9 reglas a propósito (MUT4=1..9: tipo de tropa, Sv de infantería, nivel de mago, Sv de monstruo, de entrada localizada a mano, `mountSv`, barda del corcel, escudo gratis, Sv de carro) y exige que el oráculo falle en cada una: **9/9 detectadas**. (El mando no se muta: su tabla `CMD` no se exporta.)
+
+Está en `smoke_all.sh`: un fallo del oráculo hace fallar el smoke. Límite conocido: el Sv propio del jinete cuando existe `mountSv` (p. ej. Conde con «Hand weapon» = 7+) no se compara con su equipo por defecto.

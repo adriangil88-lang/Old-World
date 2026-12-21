@@ -108,6 +108,9 @@ const svBook = (o) => { // devuelve el conjunto de valores válidos (los bloques
   return [...new Set(hs.map((h) => Math.max(2, Math.min(7, sv - h))))];
 };
 if (process.env.MUT === '1') { UNITS.lm_saurus.Sv = 3; UNITS.state_halberds.tt = 'heavyInf'; UNITS.empire_knights.wizard = { level: 1 }; }
+// Mutaciones de la autoprueba (mutaciones4.mjs): cada MUT4=<n> rompe UNA regla y el oráculo debe fallar
+{ const M = { 1: () => { UNITS.greatswords.tt = 'heavyInf'; }, 2: () => { UNITS.lm_saurus.Sv = 3; }, 3: () => { UNITS.orc_boyz.wizard = { level: 1 }; }, 4: () => { UNITS.ok_stonehorn.Sv = 5; }, 5: () => { UNITS.cd_ironDaemon.Sv = 5; }, 6: () => { UNITS.vc_count_dragon.mountSv = 6; }, 7: () => { UNITS.woc_exalted_steed.Sv = 5; }, 8: () => { UNITS.state_troops.Sv = 5; }, 9: () => { UNITS.he_skycutter.Sv = 6; } };
+  if (process.env.MUT4 && M[process.env.MUT4]) M[process.env.MUT4](); }
 const EXE4 = { bm_ungor_bow: 'variante: el arco corto sustituye a los escudos (rh.txt:4114-4130)', bm_wmerc_hw: 'Mercenarios errantes (Battle March): no son las Tropas Estatales de fof.txt:2228 (mismo perfil)', bm_wmerc_sb: 'ídem', he_reavers_bow: 'variante con arcos: ver bloque de composición', br_cecil: 'personaje con Capa de piel de dragón (aj_bretonnia.txt:1234): la capa mejora la armadura' };
 const ARM_MAN = { cd_wolfriders: [5, 'leg_chaosdwarfs.txt:366 «Hobgoblin Wolf Riders: Hand weapons, light armour and shields» (el Lobo Gigante no tiene piel acorazada)'] }; // compuestos montados: solo los que se han leído a mano (jinete+montura)
 const FAQBLK = { woc_marauders: ['new/faq_rh.txt', 300], woc_marauders_famb: ['new/faq_rh.txt', 300] }; // «This page updates the profile for Chaos Marauders»: la FAQ sustituye el bloque del libro
@@ -133,6 +136,68 @@ for (const [id, u] of Object.entries(UNITS)) {
     for (const k of ['champ', 'std', 'mus']) { nC++; if (o[k] !== eng[k]) bad4(`MANDO ${id} «${u.name}» (${cita}): ${k === 'champ' ? 'campeón' : k === 'std' ? 'portaestandarte' : 'músico'}: el libro da ${o[k] == null ? 'no disponible' : '+' + o[k]} y el motor ${eng[k] == null ? 'no disponible' : '+' + eng[k]}`); }
   }
 }
+
+
+// ───── 5) ARMADURA de las unidades con Sv propio (montadas, carros, monstruos, máquinas con tripulación): se compara con el «Armour Value» / equipo de las filas del libro de la facción cuyo NOMBRE comparte palabra con el id
+// (los ids del motor derivan de los nombres ingleses). El Sv del motor debe ser el valor que da el libro para alguna de esas entradas (o ese valor mejorado por la barda de la montura, Core: «a model that rides a barded mount improves its armour value by 1»).
+
+// Equipo en viñetas («• Jinete: …», «• Montura: …»): cada viñeta da su armadura (Core: «may use either the mount's or the character's armour value, whichever is better» — personaje con montura monstruosa o carro);
+// la barda de la montura mejora al jinete (Core p.220), el escudo mejora a quien lo lleva; «Armoured Hide (X)» mejora el resultado. Devuelve el conjunto de valores válidos {mejor de las viñetas, y cada viñeta por separado si no hay regla de «mejor»}.
+function bulletSv(b) {
+  const i = b.findIndex((x) => /Equipment:/.test(x)); if (i < 0) return null; const col = b[i].indexOf('Equipment:'); const L = []; let cur = null;
+  for (let k = i; k < b.length; k++) { const t = (b[k] || '').slice(Math.max(0, col)).replace(/\s{12,}.*/, '').trim(); const t0 = k === i ? t.replace(/^Equipment:\s*/, '') : t; if (k > i && /^(Options|Special Rules|Magic|Troop|Base|Unit|Mount|Armour)/.test(t0)) break; if (!t0) continue; if (/^[•·]/.test(t0)) { cur = t0.replace(/^[•·]\s*/, ''); L.push(cur); } else if (cur != null) { L[L.length - 1] += ' ' + t0; } else { cur = t0; L.push(cur); } }
+  if (L.length < 2) return null; const txt = (b.join(' ')).toLowerCase(); const hides = [...txt.matchAll(/(?:scaly skin|armoured hide) \((\d)\)/g)].map((m) => +m[1]); const hide = hides.length ? Math.max(...hides) : 0;
+  const base = (e) => { e = e.toLowerCase(); let v = /full plate/.test(e) ? 4 : /heavy armour|counts as heavy/.test(e) ? 5 : /light armour|counts as light/.test(e) ? 6 : 7; if (/\bshields?\b/.test(e) && !/\boption/.test(e)) v -= 1; return v; };
+  const bard = L.some((e) => /barding/i.test(e)); const vals = L.map((e, ix) => Math.max(2, base(e) - (ix === 0 && bard ? 1 : 0)));
+  const best = Math.min(...vals); const out = new Set([best, ...vals]); for (const v of [...out]) { out.add(Math.max(2, v - hide)); } return [...out];
+}
+const sub5 = null; const EXP5 = { demi: 'demigryph', hippo: 'hippogryph', peg: 'pegasus', uni: 'unicorn', terra: 'terradon', ripper: 'ripperdactyl', steg: 'stegadon', jug: 'juggernaut', tusk: 'tuskgor', razor: 'razorgor', cold: 'cold one', nightmare: 'nightmare', dragon: 'dragon', griffon: 'griffon', gryph: 'gryph', chariot: 'chariot', cchariot: 'chosen chariot', manticore: 'manticore', terror: 'terrorgheist', coven: 'coven throne', skycutter: 'skycutter', wagon: 'wagon', steed: 'steed', daemon: 'daemonic mount', stag: 'great stag', eagle: 'eagle', hawk: 'hawk', star: 'star dragon', sun: 'sun dragon', moon: 'moon dragon', bell: 'screaming bell', wyvern: 'wyvern', ironblaster: 'ironblaster', scraplauncher: 'scraplauncher', stonehorn: 'stonehorn', thundertusk: 'thundertusk', bastiladon: 'bastiladon', hellflayer: 'hellflayer', seekerchariot: 'seeker chariot', burning: 'burning chariot', burningchariot: 'burning chariot', shrine: 'bloodshrine', gorechariot: 'gore chariot', tuskchariot: 'tuskgor chariot', razorchariot: 'razorgor chariot' };
+const toks5 = (id) => { const t = id.split('_'); if (t[0].length <= 5 && t.length > 1) t.shift(); return [...new Set(t.flatMap((x) => (x in EXP5 ? EXP5[x].split(' ') : [x])).filter((x) => x.length >= 3))]; };
+const words5 = (nm) => normN(nm).split(/[^a-z]+/).filter((x) => x.length >= 3);
+const hit5 = (tk, rw) => tk.some((t) => rw.some((w) => w === t || (t.length >= 4 && (w.startsWith(t.slice(0, 4)) || t.startsWith(w.slice(0, 4))) && w.length >= 4)));
+const MON5 = new Set(['monCreature', 'behemoth', 'heavyChar', 'lightChar', 'monCav']);
+
+// Entradas del libro localizadas a mano (la búsqueda por nombre no las encuentra o encuentra otra): [fichero, línea (1-based) del encabezado de la tabla de perfil]. La armadura sale del texto de esa entrada (Armour Value / equipo / Armoured Hide).
+const LOC5 = { mangler_squig: ['rh.txt', 1553], ok_ironblaster: ['new/leg_ogres.txt', 517], cd_ironDaemon: ['new/leg_chaosdwarfs.txt', 409], bm_preyton: ['aj_beasts.txt', 1311], bm_preyton_amb: ['aj_beasts.txt', 1311], bm_preyton_fr: ['aj_beasts.txt', 1311], de_scourge: ['new/leg_darkelves.txt', 669],
+  goods_cart: ['new/aj_orcs2.txt', 533], he_skycutter: ['fof.txt', 6805], he_skycutter_amb: ['fof.txt', 6805], he_skycutter_bt: ['fof.txt', 6805], he_skycutter_bt_amb: ['fof.txt', 6805], tk_warsphinx: ['rh.txt', 6138], lm_bastiladon: ['new/leg_lizardmen.txt', 593], lm_troglodon: ['new/leg_lizardmen.txt', 648], sk_hellpit: ['new/leg_skaven.txt', 754], dm_hellflayer: ['new/leg_daemons.txt', 627], ok_mournfang: ['new/leg_ogres.txt', 478], ok_scraplauncher: ['new/leg_ogres.txt', 561], ok_stonehorn: ['new/leg_ogres.txt', 256], ok_thundertusk: ['new/leg_ogres.txt', 272],
+  woc_gspawn: ['rh.txt', 2738], woc_gspawnk: ['rh.txt', 2738], woc_gspawnn: ['rh.txt', 2738], woc_gspawns: ['rh.txt', 2738], woc_gspawnt: ['rh.txt', 2738], bm_gspawn: ['rh.txt', 2738], bm_gspawnk: ['rh.txt', 2738], bm_gspawnn: ['rh.txt', 2738], bm_gspawns: ['rh.txt', 2738], bm_gspawnt: ['rh.txt', 2738] };
+const EXE5 = { bm_wmerc_hw: 'Mercenarios errantes (Battle March): misma exención que EXE4 (perfil de las Tropas Estatales con otro equipo)' };
+function locBlock(f, line) { const L = (LINES[f] ||= fs.readFileSync(R + f, 'utf8').split('\n')), out = []; let tts = 0; for (let k = Math.max(0, line - 1); k < Math.min(L.length, line + 45); k++) { const ln = L[k] || ''; if (/Troop Type:/.test(ln) && ++tts > 1) break; out.push(ln); } return out; }
+function locSv(b) { const txt = b.join('\n'); const av = /Armour Value:\s*(\d)\+/.exec(txt); if (av) return [+av[1]]; const i = b.findIndex((x) => /Equipment:/.test(x)); if (i < 0) return null; const col = b[i].indexOf('Equipment:'); let e = ''; for (let k = i; k < b.length; k++) { const t = (b[k] || '').slice(col).trim().replace(/^Equipment:\s*/, '').replace(/\s{12,}.*/, ''); if (k > i && /^(Options|Special Rules|Magic|Troop|Base|Unit|Armour|[A-Z][a-z]+( [A-Za-z]+)?:)/.test(t)) break; e += ' ' + t; }
+  e = e.toLowerCase(); const hides = [...txt.toLowerCase().matchAll(/(?:scaly skin|armoured hide) \((\d)\)/g)].map((m) => +m[1]); const hide = hides.length ? Math.max(...hides) : 0;
+  const v0 = /full plate/.test(e) ? 4 : /heavy armour|counts as heavy/.test(e) ? 5 : /light armour|counts as light/.test(e) ? 6 : 7; let v = v0 - (/\bshields?\b/.test(e) ? 1 : 0) - (/barding/.test(e) ? 1 : 0); return [Math.max(2, v - hide)]; }
+let n5 = 0, n5ok = 0, n5none = 0, nCh5 = 0, nLoc = 0; const CH5 = []; const sin5 = [];
+
+for (const [id, u] of Object.entries(UNITS)) {
+  if (u.variantOf || !u.faction || u.faction === 'ct' || u.Sv == null || u.cat === 'mach') continue;
+  const ARMX = { none: 7, light: 6, heavy: 5, plate: 4 }; const ao = u.avOpt || {}; const eArm = u.arm ? Math.max(2, Math.min(7, ARMX[u.arm] - (ao.shield || 0) - (ao.barding || 0) - (ao.hide || 0))) : null;
+  if (!(u.mount || MON5.has(u.tt) || (eArm != null && eArm !== u.Sv) || u.arm == null)) continue; // solo las que NO cubre la lint de coherencia ni la fila única
+  if (EXE5[id]) continue; if (u.cat === 'char' || u.tt === 'char' || /\(character\)/i.test(u.name || '')) { nCh5++; CH5.push(id); continue; } // personajes: su armadura depende de las opciones de equipo que elige el jugador (se comprueba aparte por coherencia arm+avOpt)
+  if (LOC5[id]) { const sv = locSv(locBlock(...LOC5[id])); n5++; nLoc++; if (!sv) { n5none++; sin5.push(id); } else if (sv.includes(u.Sv)) n5ok++; else bad4(`ARMADURA(propia) ${id} «${u.name}»: Sv del motor ${u.Sv}+; el libro (${LOC5[id].join(':')}) da ${sv.join('/')}+`); continue; }
+  const pool = FF[u.faction]?.size ? rows.filter((r) => FF[u.faction].has(r.f)) : rows, tk = toks5(id);
+  const cand = pool.filter((r) => hit5(tk, words5(r.name))); const vals = new Set(); const cit = [];
+  for (const r of cand) { const bl = block(r), o = parse(bl); const sv = svBook(o); if (sv) for (const q of sv) { vals.add(q); cit.push(`${r.f}:${r.l}=${sv.join('/')}`); } const bs = bulletSv(bl); if (bs) for (const q of bs) { vals.add(q); cit.push(`${r.f}:${r.l}=viñetas ${bs.join('/')}`); }
+    const L5 = LINES[r.f]; for (let k = Math.max(0, r.l - 2); k < Math.min(L5.length, r.l + 50); k++) { const m5 = /Armour Value:\s*(\d)\+/.exec(L5[k] || ''); if (m5) { vals.add(+m5[1]); cit.push(`${r.f}:${k + 1}=AV${m5[1]}`); } } }
+  n5++;
+  if (!vals.size) { n5none++; sin5.push(id); continue; }
+  if (vals.has(u.Sv)) { n5ok++; continue; }
+  bad4(`ARMADURA(propia) ${id} «${u.name}»: Sv del motor ${u.Sv}+; el libro da ${[...vals].sort().join('/')}+ en ${cit.slice(0, 4).join(' ')}`);
+}
+console.log(`Armadura propia (montadas, carros, monstruos): ${n5} unidades · ${n5ok} coinciden con el libro · ${n5none} sin entrada legible${process.env.SIN5 ? ': ' + sin5.join(' ') : ''}`);
+
+// ───── 6) Personajes con montura/carro: Core «may use either the mount's/chariot's or the character's armour value, whichever is better». El Sv del motor debe ser el del personaje (arm+avOpt, mejorado por barda) o, si es mejor,
+// el Armour Value de la montura/carro/monstruo que da el libro (entrada localizada por nombre). Nunca peor que el del personaje ni mejor que ambos.
+{ const ARMX = { none: 7, light: 6, heavy: 5, plate: 4 }; let n6 = 0, o6 = 0;
+  for (const id of CH5) { const u = UNITS[id]; if (u.arm == null || u.Sv == null) continue; const ao = u.avOpt || {}; const ch = Math.max(2, Math.min(7, ARMX[u.arm] - (ao.shield || 0) - (ao.barding || 0) - (ao.hide || 0))); n6++;
+    const EXE6 = { bm_chieftain_ruin_tusk: 'bm_beastlord_tusk' }; if (EXE6[id]) { n6--; n6++; if (u.Sv === UNITS[EXE6[id]].Sv) { o6++; continue; } bad4(`ARMADURA(personaje) ${id}: debe heredar el Sv de ${EXE6[id]} (carro de Tuskgors del libro, ya comprobado)`); continue; }
+    if (u.mountSv == null && u.Sv === ch) { o6++; continue; }
+    const pool = FF[u.faction]?.size ? rows.filter((r) => FF[u.faction].has(r.f)) : rows, tk = toks5(id); const vals = new Set();
+    for (const r of [...pool, ...(FF[u.faction]?.size ? MROWS.filter((x) => FF[u.faction].has(x.f)) : MROWS)].filter((r) => hit5(tk, words5(r.name)))) { const bl = block(r), L5 = LINES[r.f]; if (!/monstrous creature|behemoth|chariot|cavalry/i.test(bl.join(' '))) continue;
+      for (let k = Math.max(0, r.l - 2); k < Math.min(L5.length, r.l + 50); k++) { const m5 = /Armour Value:\s*(\d)\+/.exec(L5[k] || ''); if (m5) vals.add(+m5[1]); } const sv = locSv(bl); if (sv) for (const q of sv) vals.add(q); const bs = bulletSv(bl); if (bs) for (const q of bs) vals.add(q); }
+    if (u.mountSv != null) { if (vals.has(u.mountSv)) { o6++; continue; } bad4(`ARMADURA(personaje) ${id} «${u.name}»: armadura de la montura (mountSv) ${u.mountSv}+; el libro da ${[...vals].sort().join('/') || 'ninguna'}+`); continue; } // el jugador elige entre su armadura y la de la montura (FAQ): el motor guarda ambas
+    if (u.Sv < ch && vals.has(u.Sv)) { o6++; continue; }
+    bad4(`ARMADURA(personaje) ${id} «${u.name}»: Sv del motor ${u.Sv}+; el personaje da ${ch}+ (arm ${u.arm}${JSON.stringify(ao)}) y las entradas de montura/carro del libro dan ${[...vals].sort().join('/') || 'ninguna'}+`); }
+  console.log(`Armadura de personajes con montura: ${n6} comprobados · ${o6} coinciden (personaje, o montura/carro del libro si es mejor)`); }
 if (dump) fs.writeFileSync(process.env.DUMP, dump.join('\n') + '\n');
 console.log(`Oráculo 4: ${nU} unidades con fila única (${nSkip} omitidas por composición) · tipo de tropa ${nT} · armadura ${nS} · magia ${nW} · mando ${nC} comprobaciones · ${fallos} discrepancias`);
 process.exitCode = fallos ? 1 : 0;

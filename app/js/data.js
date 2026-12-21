@@ -7657,3 +7657,8 @@ for (const [id, d] of Object.entries(UNITS)) {
   if (/^bm_preyton/.test(id)) d.us = d.W; // criatura monstruosa: FU = Heridas iniciales
 }
 for (const k of FIG_PROC) delete FIG_ALIAS[k]; // v931: las figuras procedurales propias no prestan malla de otra unidad (los alias se asignan por todo el archivo). «Compañía del Barco» (infantería de Guardia Marina) y el Tejedor a pie usan la miniatura real de su equivalente y no son procedurales
+
+// v995 (oráculo 4, comprobación 6; Core p.220 barding «a model that rides a barded mount improves its armour value by 1»; rh.txt:2800-2830/2425 «Chaos Steed… barding»): los Campeones/Hechiceros en Corcel del Caos heredaban el Sv sin la barda del corcel;  la Montura Demoníaca lleva barda por FAQ (web_v907.txt:120).
+for (const k of ['woc_exalted_steed', 'woc_aspiring_steed', 'woc_aspiring_steed_amb', 'woc_sorc_steed', 'woc_exsorc_steed', 'woc_champion_ruin_steed']) if (UNITS[k]) UNITS[k].Sv = av(UNITS[k].arm || 'none', UNITS[k].avOpt || {});
+for (const k of ['woc_lord_daemon', 'woc_exalted_daemon', 'woc_aspiring_daemon', 'woc_sorc_daemon', 'woc_exsorc_daemon']) if (UNITS[k]) UNITS[k].Sv = av(UNITS[k].arm || 'none', UNITS[k].avOpt || {}); // FAQ v907 (new/web_v907.txt:120): «Daemonic Mount: Add ‘barding’ to the equipment» → la Montura Demoníaca también lleva barda (+1)
+if (UNITS.woc_exalted_manticore) UNITS.woc_exalted_manticore.Sv = 5; // rh.txt:3099-3103 Mantícora «scaly skin (counts as heavy armour)» = 5+; el Campeón Exaltado lleva armadura pesada 5+ (heredaba el 4+ del Señor con armadura completa)
