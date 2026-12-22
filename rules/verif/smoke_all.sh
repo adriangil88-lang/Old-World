@@ -16,6 +16,8 @@ echo "== oráculo 9 (carros: tripulación y montura)"; node rules/verif/oraculo2
 for m in P Q R; do MUT=$m node rules/verif/oraculo2/cria9.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 9 NO se detecta"; fail=1; }; done
 echo "== oráculo 10 (cuerpo de los hechizos)"; node rules/verif/oraculo2/hechizos2.mjs > /tmp/smoke_h2.txt 2>&1 || { fail=1; grep FALLO /tmp/smoke_h2.txt | head -8; }; grep "^Oráculo 10\|^Sentido" /tmp/smoke_h2.txt | cut -c1-200
 for m in H N I; do MUT=$m node rules/verif/oraculo2/hechizos2.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 10 NO se detecta"; fail=1; }; done
+echo "== oráculo 11 (saberes de magia)"; node rules/verif/oraculo2/saberes.mjs > /tmp/smoke_sab.txt 2>&1 || { fail=1; grep FALLO /tmp/smoke_sab.txt | head -8; }; grep "^Oráculo 11\|^Sentido\|^Pertenencia\|^Ampliaciones" /tmp/smoke_sab.txt | cut -c1-200
+MUT=S node rules/verif/oraculo2/saberes.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación S del oráculo 11 NO se detecta"; fail=1; }
 for m in S M; do MUT=$m node rules/verif/oraculo2/armas_unidad.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 6 NO se detecta"; fail=1; }; done
 for t in ui/pw.mjs ui/fanatico_toque.mjs ui/skedit_iphone.mjs ui/ultra_movil.mjs ui/pop_fit.mjs ui/menu_azar.mjs ui/ed_informe.mjs; do echo "== $t"; node rules/verif/$t > /tmp/smoke_ui.txt 2>&1 || { fail=1; tail -5 /tmp/smoke_ui.txt; }; grep -c "  ok" /tmp/smoke_ui.txt | sed 's/^/  comprobaciones ok: /'; done
 [ $fail = 0 ] && echo "SMOKE OK" || { echo "SMOKE FALLA"; exit 1; }
