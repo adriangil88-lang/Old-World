@@ -5610,6 +5610,12 @@ function panicFlee(s, u, from, ev, why) {
   logE(ev, `${u.name} ${flee === 'fall' ? 'retrocede en buen orden' : 'sale huyendo'} por el pánico (${why})`, { k: 'flee', id: u.id, owner: u.owner, from: { x: u.x, y: u.y } });
   runAway(s, u, ang, flee, ev);
 }
+// Pergamino de los Muertos Desterrados (AJ Settra; tow.whfb.app/magic-items/incantations-scrolls): «A unit that takes an unsaved wound must take a Panic test as if it had taken heavy casualties» (se hace aunque no llegue al 25 %)
+function panicWound(s, u, src, ev) {
+  if (u.models <= 0 || u.fleeing) return;
+  const okPn = (() => { ACKSRC = src; try { return passPanic(s, u); } finally { ACKSRC = null; } })();
+  if (!okPn) panicFlee(s, u, src, ev, 'bajas'); else logE(ev, `${u.name} supera el pánico`, { k: 'hold', id: u.id, owner: u.owner });
+}
 function panicFromLosses(s, u, src, startModels, ev) {
   if (u.models <= 0 || u.fleeing || u.panicTested === s.turn + ':' + s.phase + ':' + s.active || isEngaged(s, u)) return;
   const lost = startModels - u.models;
@@ -10278,7 +10284,7 @@ function beginStrategy(s, ev) {
       const hits = VX ? rzExpr(s, 'beginStrategy:55', VX.hits) : rzD6(s, 'beginStrategy:56') + rzD6(s, 'beginStrategy:57') + rzD6(s, 'beginStrategy:58'), res = woundAndSave(s, e, hits, VX ? VX.S : 2, VX ? VX.ap : 1, { magical: true, spellDmg: true, flaming: !!VX?.flaming, noArmour: !!VX?.noArmour }), before = e.models;
       applyWounds(e, res.through);
       logE(ev, `${vname} golpea a ${e.name}: ${hits} impactos → ${before - e.models} bajas`, { k: 'hit', id: e.id, target: e.id, owner: p, wounds: res.through, at: { x: e.x, y: e.y } });
-      if (e.models <= 0) { destroy(s, e, ev); friendsPanicDestroyed(s, e, ev); }
+      if (e.models <= 0) { destroy(s, e, ev); friendsPanicDestroyed(s, e, ev); } else if (VX?.panicWound && res.through > 0) panicWound(s, e, anyById(s, v.src), ev);
     }
     if (offT) { logE(ev, `${vname} cruza el borde de la mesa y se retira del juego`, { k: 'hold', owner: p }); removeRip(s, v.src, v.spell); }
   }
@@ -11087,6 +11093,7 @@ function vortexMoveHits0(s, u, from, dest, ev) {
     applyWounds(u, res.through);
     logE(ev, `${VX.label} alcanza a ${u.name} al moverse a través de la plantilla: ${hits} impactos → ${before - u.models} bajas`, { k: 'hit', id: u.id, target: u.id, owner: v.owner, wounds: res.through, at: { x: u.x, y: u.y } });
     if (u.models <= 0) { destroy(s, u, ev); friendsPanicDestroyed(s, u, ev); return; }
+    if (VX.panicWound && res.through > 0) panicWound(s, u, anyById(s, v.src), ev);
   }
 }
 function terrainEffects(s, u, feats, ev, mv = null) {
