@@ -91,6 +91,10 @@ we_weaver_unicorn	40x60	40x60	fof.txt:4975 (Unicorn: 40 x 60 mm; personaje monta
 we_singer_unicorn	40x60	40x60	fof.txt:4975 (Unicorn: 40 x 60 mm; personaje montado = peana de la montura)	CORREGIDO v843n: 25x25 → 40x60
 we_shadowdancer	25x25	25x25	Shadowdancer@fof.txt:4742	coincide
 we_shadowdancer_w	25x25	25x25	fof.txt:4742 ; fof.txt:4743	coincide
+we_shadowdancer_bl	25x25	25x25	fof.txt:4742 ; fof.txt:4743	coincide
+we_shadowdancer_hw	25x25	25x25	fof.txt:4742 ; fof.txt:4743	coincide
+we_shadowdancer_w_sp	25x25	25x25	fof.txt:4742 ; fof.txt:4743	coincide
+we_shadowdancer_w_hw	25x25	25x25	fof.txt:4742 ; fof.txt:4743	coincide
 we_waystalker	25x25	25x25	Waystalker@fof.txt:4788	coincide
 we_araloth	25x25	25x25	aj_wood2.txt:1124 ; aj_wood.txt:2153 ; aj_wood2.txt:1125	coincide
 we_orion	50x50	50x50 / 25x50	Orion,@aj_wood2.txt:964	coincide

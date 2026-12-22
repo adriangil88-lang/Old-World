@@ -1053,7 +1053,7 @@ export let UNITS = {
     M: 7, WS: 4, BS: 2, S: 5, T: 4, W: 4, I: 2, A: 3, Ld: 8, arm: 'light', avOpt: { hide: 2 }, melee: { ab: 1, ap: 1 }, sr: ['closeOrder', 'fear', 'immunePsy', 'magical', 'quickening', 'stomp'], baseW: 50, baseD: 75,
     blurb: 'Antiguos y temibles: Miedo, piel acorazada (4+), armas encantadas.' }),
   bm_ghorgon: u({ id: 'bm_ghorgon', faction: 'bm', name: 'Ghorgon', tt: 'behemoth', comp: 'rare', ppm: 245, min: 1, max: 1, files: 1,
-    M: 7, WS: 4, BS: 0, S: 6, T: 6, W: 6, I: 4, A: 5, Ld: 9, arm: 'light', regen: 6, melee: { ap: 2 }, sr: ['bloodGreed', 'closeOrder', 'frenzy', 'killingBlow', 'large', 'primalFury', 'regen', 'stomp', 'stubborn', 'swallowWhole', 'terror', 'timber'], baseW: 60, baseD: 100,
+    M: 7, WS: 4, BS: 0, S: 6, T: 6, W: 6, I: 4, A: 5, Ld: 9, arm: 'light', regen: 6, melee: { ap: 2 }, sr: ['bloodGreed', 'closeOrder', 'frenzy', 'killingBlow', 'large', 'monsterSlayer', 'primalFury', 'regen', 'stomp', 'stubborn', 'swallowWhole', 'terror', 'timber'], baseW: 60, baseD: 100,
     blurb: 'Monstruo devorador: Terror, Frenesí, Golpe mortal, regeneración (6+).' }),
 
   // ====================== GUERREROS DEL CAOS (Ravening Hordes) ======================
@@ -4315,7 +4315,7 @@ mkVariant('state_veterans', 'state_vets', { name: 'Tropas Estatales Veteranas', 
     { id: 'vg', label: 'Vanguardia (0-1 por 1.000 pts)', cost: 2, group: 'v', per1000: true, lg: 'Sabuesos: Emboscadores / Vanguardia', patch: { addSr: ['vanguard'] } }];
   UNITS.dm_plaguedrones.opts = [
     { id: 'pb', label: 'Probóscide de plaga (+1 Iniciativa solo de la Mosca; leg_daemons.txt:458-466)', cost: 2, patch: { dMountI: 1 } },
-    { id: 'vs', label: 'Aguijón venenoso', cost: 2, patch: { mountAdd: { sting: true } } }];
+    { id: 'vs', label: 'Aguijón venenoso (F, FP −1, Perforante 1; arma de combate de la Mosca en vez de sus garras: todos sus ataques; leg_daemons.txt:475,484)', cost: 2, patch: { mountAdd: { ap: 1 } } }];
   // --- Reyes Funerarios ---
   UNITS.tk_warriors.opts = [{ id: 'ts', label: 'Lanzas de empuje', cost: 1, patch: { melee: { thrust: true } } }, { id: 'la', label: 'Armadura ligera', cost: 1, patch: { arm: 'light' } }];
   UNITS.tk_warriors_sp.legacy = { to: 'tk_warriors', opts: ['ts'] };
@@ -5620,7 +5620,7 @@ export function armyIssues(army, limit, comp = 'open', list = 'grand', xo = null
       if (n((t) => /^we_shadowdancer/.test(t)) > n((t) => t === 'we_wardancers')) out.push('Hueste de Talsyn: un Danzante de las Sombras por cada unidad de Bailarines de Guerra');
     }
     if (list === 'owh') {
-      if (n((t) => ['we_shadowdancer', 'we_shadowdancer_w', 'we_spellsinger', 'we_singer_unicorn', 'we_waystalker'].includes(t)) > per) out.push('Cacería Salvaje: 0-1 Danzante de las Sombras, Cantor de Hechizos o Acechador por cada 1.000 pts');
+      if (n((t) => ['we_shadowdancer', 'we_shadowdancer_bl', 'we_shadowdancer_hw', 'we_shadowdancer_w', 'we_shadowdancer_w_sp', 'we_shadowdancer_w_hw', 'we_spellsinger', 'we_singer_unicorn', 'we_waystalker'].includes(t)) > per) out.push('Cacería Salvaje: 0-1 Danzante de las Sombras, Cantor de Hechizos o Acechador por cada 1.000 pts');
       if (n((t) => t === 'we_sisters') > per) out.push('Cacería Salvaje: 0-1 unidad de Hermanas de la Espina por cada 1.000 pts');
     }
     if (n((t) => /^we_treekin/.test(t)) > 2 * per) out.push(`Elfos Silvanos: máximo ${2 * per} unidades de Parientes del Árbol`);
@@ -7023,7 +7023,15 @@ for (const [k, a] of Object.entries(A_CHAR_TOTAL)) if (UNITS[k]) UNITS[k].A = a;
   // Dragón Negro (leg_darkelves.txt:747-778): garras (F, FP −2) y fauces dentadas (F, sin FP, Perforante (2), Heridas múltiples (2)); cada turno uno de sus 6 Ataques debe ser con las fauces. Antes las fauces eran garras normales (v892 C2b)
   for (const [k, rA] of [['de_dreadlord_dragon', 4], ['de_supreme_dragon', 2]]) SET(k, { riderA: rA, mountAtk: { a: 6, S: 7, ap: 2, ws: 6, i: 4 }, slots: [NS({ n: 1, maw: true, ws: 6, S: 7, I: 4, apA: 0, abX: 2, mw: 2 }), NS({ n: 5, ws: 6, S: 7, I: 4, apA: 2 }), { n: 'rest' }] });
   // v1000 (oráculo 6d): monturas con «Serrated maw» (fof.txt:5516-5533 Gran Águila, 5488-5493 Dragón Forestal, 6852-6870 Grifo, 4043-4050 Hipogrifo): Perforante (2) y Heridas múltiples (2), sin FP; «this model must make one of its attacks each turn with this weapon»; el resto, Garras (FP −2)
+  // v1002 (oráculo 6c): Gran Águila suelta (fof.txt:5521, 7040): Garras (F, PA−2) + Fauces serradas (F, PA −, Perforante 2, Heridas múltiples 2); «debe hacer uno de sus ataques cada turno con esta arma»
+  for (const k of ['we_eagle', 'he_eagle']) { const u0 = UNITS[k]; if (u0 && !u0.slots) SET(k, { slots: [{ n: 1, maw: true, apA: 0, abX: 2, mw: 2 }, { n: u0.A - 1, apA: 2 }, { n: 'rest' }] }); }
   for (const k of ['we_lord_dragon', 'we_lord_eagle', 'he_noble_eagle', 'he_mage_eagle', 'he_garrison_eagle', 'he_prince_griffon', 'he_noble_griffon', 'he_garrison_griffon', 'br_duke_hippo', 'br_baron_hippo']) { const u0 = UNITS[k]; if (!u0 || !u0.mountAtk || u0.slots) continue; const m0 = u0.mountAtk; SET(k, { riderA: u0.A - m0.a, slots: [NS({ n: 1, maw: true, ws: m0.ws, S: m0.S, I: m0.i, apA: 0, abX: 2, mw: 2 }), NS({ n: m0.a - 1, ws: m0.ws, S: m0.S, I: m0.i, apA: 2 }), { n: 'rest' }] }); }
+  // v1002 (oráculo 6c): Danzante de las Sombras (fof.txt:4740-4775): «May take one of: Spear of Loec / Trickster's Blades» (gratis) y «May be a Level 1 Wizard» (+35) son opciones independientes: las 4 combinaciones (con mano de arma sola incluida)
+  { const sdBase = UNITS.we_shadowdancer.sr.filter((x) => x !== 'killingBlow'); const sdW = UNITS.we_shadowdancer_w.sr;
+    mkVariant('we_shadowdancer', 'we_shadowdancer_bl', { name: 'Danzante de las Sombras (Hojas del Embaucador)', melee: { extra: true, twoHands: true }, randA: 'D3', sr: sdBase, blurb: 'Danzante con Hojas del Embaucador (+D3 Ataques, mágicas, requieren dos manos).' });
+    mkVariant('we_shadowdancer', 'we_shadowdancer_hw', { name: 'Danzante de las Sombras (arma de mano)', melee: {}, sr: sdBase, blurb: 'Danzante con solo su arma de mano (la Lanza y las Hojas son opcionales y gratuitas).' });
+    mkVariant('we_shadowdancer_w', 'we_shadowdancer_w_sp', { name: 'Danzante de las Sombras (mago nivel 1, Lanza de Loec)', melee: { sb: 1, ap: 1, ab: 2 }, randA: undefined, sr: [...sdW, 'killingBlow'].sort(), blurb: 'Mago de nivel 1 con la Lanza de Loec (F+1, FP −1, Perforante 2, Golpe letal).' });
+    mkVariant('we_shadowdancer_w', 'we_shadowdancer_w_hw', { name: 'Danzante de las Sombras (mago nivel 1, arma de mano)', melee: {}, randA: undefined, sr: sdW, blurb: 'Mago de nivel 1 con solo su arma de mano.' }); }
   mkVariant('emp_general_griffon', 'emp_general_igriffon', { name: 'General del Imperio en Grifo Imperial', ppm: 250, W: 7, mountAtk: { a: 4, S: 6, ap: 2, ws: 5, i: 4 }, stompN: 'D3+1', tt: 'behemoth', baseW: 60, baseD: 100, slots: [NS({ n: 1, maw: true, ws: 5, S: 6, I: 4, apA: 0, abX: 2, mw: 2 }), NS({ n: 3, ws: 5, S: 6, I: 4, apA: 2 }), { n: 'rest' }], blurb: 'General sobre Grifo Imperial (Behemoth, Vuelo 9, +1 R y +4 H, F6 I4, Pisotón D3+1). Terror.' });
   UNITS.emp_general_igriffon.opts = UNITS.emp_general_griffon.opts; UNITS.emp_general_igriffon.gM = 6;
   SET('vc_corpsecart', { riderA: 1, slots: [NS({ xRand: true, ws: 1, S: 3, I: 1 }), { n: 'rest' }] });
@@ -7555,8 +7563,8 @@ if (UNITS.dw_miners) {
 }
 // Barbaférrea (FoF p.58, fof.txt:924-931): al sustituir su escudo por pistolas de drakefuego o drakogun el Barbaférrea pierde el +1 de salvación del escudo (armadura por modelo: champWpn → vista propia del campeón)
 if (UNITS.dw_ironbreakers) {
-  UNITS.dw_ironbreakers.hidOpts = [...(UNITS.dw_ironbreakers.hidOpts || []), { id: 'ibc', label: 'Barbaférrea sin escudo', cost: 0, patch: { avOpt: { shield: 0 } } }];
-  UNITS.dw_ironbreakers.opts = UNITS.dw_ironbreakers.opts.map((o) => (o.id === 'ibp' || o.id === 'ibg') ? { ...o, patch: { set: { champWpn: 'ibc' } } } : o);
+  UNITS.dw_ironbreakers.hidOpts = [...(UNITS.dw_ironbreakers.hidOpts || []), { id: 'ibc', label: 'Barbaférrea sin escudo', cost: 0, patch: { avOpt: { shield: 0 } } }, /* v1002 (oráculo 6c, fof.txt:955): perfil de COMBATE de la pareja de pistolas de drakefuego: F, Ataques adicionales (1), Ataques flamígeros, Requiere dos manos */ { id: 'ibc_p', label: 'Barbaférrea con pistolas de drakefuego en combate', cost: 0, patch: { avOpt: { shield: 0 }, melee: { flaming: true, twoHands: true } } }];
+  UNITS.dw_ironbreakers.opts = UNITS.dw_ironbreakers.opts.map((o) => o.id === 'ibp' ? { ...o, patch: { set: { champWpn: 'ibc_p', champXA: 1 } } } : o.id === 'ibg' ? { ...o, patch: { set: { champWpn: 'ibc' } } } : o);
 }
 // Jefe de Guerra / Gran Jefe Goblin Nocturno sobre Calamar... Squig Cavernario Gigante (RH p.16-20, rh.txt:601,707,749-770): +25 pts, +1 Herida, M 3D6 (Movimiento aleatorio), HA4 F5 I3 A3, Piel acorazada (1), Odio (Enanos), Impactos (D3), Solitario;
 // Gran Boca: Combate F, FP −1, Perforante (1), Golpe letal (solo los ataques de la montura)

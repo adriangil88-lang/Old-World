@@ -139,7 +139,7 @@ const BLK5 = {
   he_prince: ['fof.txt', 6058], he_prince_h: ['fof.txt', 6058], he_prince_griffon: ['fof.txt', 6058], he_prince_moon: ['fof.txt', 6058], he_prince_star: ['fof.txt', 6058], he_prince_sun: ['fof.txt', 6058], he_prince_tiranoc: ['fof.txt', 6058], he_noble: ['fof.txt', 6058], he_noble_eagle: ['fof.txt', 6058], he_noble_griffon: ['fof.txt', 6058], he_noble_sun: ['fof.txt', 6058], he_noble_tiranoc: ['fof.txt', 6058], he_noble_h: ['fof.txt', 6058],
   tk_horse_archers: ['rh.txt', 5888], tk_horse_archers_cr: ['rh.txt', 5888], tk_horse_archers_mo: ['rh.txt', 5888],
   emp_grandmaster: ['fof.txt', 1895], emp_chaptermaster: ['fof.txt', 1895], br_duke: ['fof.txt', 3362], br_baron: ['fof.txt', 3362], br_paladin: ['fof.txt', 3362], br_duke_hippo: ['fof.txt', 3362], br_baron_pegasus: ['fof.txt', 3362], br_duke_peg: ['fof.txt', 3362], br_duke_rpeg: ['fof.txt', 3362], br_baron_peg: ['fof.txt', 3362], br_baron_hippo: ['fof.txt', 3362], br_paladin_peg: ['fof.txt', 3362], br_paladin_rpeg: ['fof.txt', 3362], dm_prince: ['new/leg_daemons.txt', 939], ok_slaughter_cauldron: ['new/leg_ogres.txt', 135], dw_slayers_g: ['fof.txt', 1067], vc_corpsecart: ['new/leg_vampires.txt', 775], steam_tank: ['fof.txt', 2740], emp_general_griffon: ['fof.txt', 1799], emp_general_igriffon: ['fof.txt', 1799],
-  cd_blackorcs: ['rh.txt', 786], cd_blackboss: ['rh.txt', 356], wolf_riders_amb_hp: ['rh.txt', 1261],
+  bm_ghorgon: ['rh.txt', 4708], cd_blackorcs: ['rh.txt', 786], cd_blackboss: ['rh.txt', 356], wolf_riders_amb_hp: ['rh.txt', 1261],
   de_crossbows: ['new/leg_darkelves.txt', 346, /Dark Elf Warriors/], lm_skpriest: ['new/leg_lizardmen.txt', 147, /A Skink Chief may/], lm_skpriest_ancient: ['new/leg_lizardmen.txt', 147, /A Skink Chief may/], bm_ungor_amb: ['rh.txt', 4114], road_wardens: ['aj_empire.txt', 1319], road_wardens_p: ['aj_empire.txt', 1319],
 };
 const LEG = [], HID = [], NOROW = [], AMBL = []; let nLeg = 0, nHid = 0;
@@ -160,7 +160,7 @@ for (const [id, u] of Object.entries(UNITS)) {
     if (new Set(bks.map(sg)).size > 1) { AMBL.push(id); multi = bks.map((b, i) => ({ b, cita: `${ex[i].f}:${ex[i].l}` })); }
     r = ex[0]; bk = bks[0]; cita = `${r.f}:${r.l}${via}`;
   }
-  nU++; if (!bk) { nOk++; continue; }
+  nU++; if (!bk) { (globalThis.CMP6 ||= []).push({ id, u, r, viaBase }); nOk++; continue; }
   const eng = optList(id).map((o) => ({ cost: o.cost, label: (o.label || '').replace(/\(.*?\)/g, '').trim() }));
 
   const SUFKW = { hb: 'halberd', ph: 'halberd', l: 'lance', gw: 'great weapon', sh: 'shield', sp: 'thrusting spear', p: 'pistol' };
@@ -178,9 +178,9 @@ for (const [id, u] of Object.entries(UNITS)) {
     if (JSON.stringify(bc.sort((a, b) => a - b)) !== JSON.stringify(ec.sort((a, b) => a - b))) { if (process.env.DUMP5 && !ec.length) (globalThis.DUMP ||= []).push({ id, fam: en, costs: bc, pairs: bk.filter((x) => /lance|cavalry spear/i.test(x.name)).map((x) => [x.name, x.cost]), names: bk.filter((x) => bc.includes(x.cost) && (es0.test(x.name.toLowerCase()) || x.name.toLowerCase().includes(en) || /lance|cavalry spear/i.test(x.name))).map((x) => x.name) }); res.push(`OPCIONES ${id} «${u.name}» (${cita}) ${en}: libro +${bc.join('/') || '—'} · motor +${ec.join('/') || '—'}`); }
   }
   return { res, nk }; };
-  if (!bk && multi) bk = (multi.find((m) => m.b) || {}).b; if (!bk) { nOk++; continue; }
+  if (!bk && multi) bk = (multi.find((m) => m.b) || {}).b; if (!bk) { (globalThis.CMP6 ||= []).push({ id, u, r, viaBase }); nOk++; continue; }
   let out = cmpBk(bk, cita); if (multi) for (const m of multi) { if (!m.b) continue; const o2 = cmpBk(m.b, m.cita); if (!o2.res.length) { out = o2; break; } }
-  (globalThis.CMP5 ||= []).push({ id, u, bk: out.bkUsed || bk, cita, r, viaBase }); nKW += out.nk; for (const m of out.res) bad4(m); if (!out.res.length) nOk++;
+  (globalThis.CMP5 ||= []).push({ id, u, bk: out.bkUsed || bk, cita, r, viaBase }); (globalThis.CMP6 ||= []).push({ id, u, r, viaBase }); nKW += out.nk; for (const m of out.res) bad4(m); if (!out.res.length) nOk++;
 }
 
 // ───── 5b · Unidades de la web de Renegade Crowns / Dogs of War (new/renegade_web.txt): «Options: … +N» frente a las opciones del motor ─────
@@ -302,25 +302,44 @@ for (const [id, u] of Object.entries(UNITS)) {
   }
   console.log(`Oráculo 5e (flechas encantadas): ${nAu} unidades · ${nA} tipos de flecha comparados · ${bad} discrepancias`);
 }
+
+// ───── 6d · UNIDADES COMPUESTAS (jinete + montura, máquina + dotación, carro + tripulación + tiro): bloque del libro declarado a mano (el emparejado por estadísticas no las encuentra) → las MISMAS comprobaciones de 6c (armas + reglas de arma) ─────
+const BLK6 = {
+  mortar: ['fof.txt', 2897], helblaster: ['fof.txt', 2927], great_cannon: ['fof.txt', 2879], we_glade_riders: ['fof.txt', 5291], we_pack_cats: ['aj_wood.txt', 2462],
+  orc_boar_chariot: ['rh.txt', 1351], wolf_chariot: ['rh.txt', 1402], arachnarok: ['rh.txt', 1501], mangler_squig: ['rh.txt', 1553], woc_forsaken: ['rh.txt', 2593], woc_spawn: ['rh.txt', 2745],
+  tk_catapult: ['rh.txt', 6342], tk_casket: ['rh.txt', 6391], he_tiranoc: ['fof.txt', 6754], tk_chariot: ['rh.txt', 5554], woc_chariot: ['rh.txt', 2995], woc_gorechariot: ['rh.txt', 3045], bm_tuskchariot: ['rh.txt', 4359], bm_razorchariot: ['rh.txt', 4380],
+  dw_bolt: ['fof.txt', 1205], dw_grudge: ['fof.txt', 1222], dw_cannon: ['fof.txt', 1255], dw_organ: ['fof.txt', 1272], dw_flame: ['fof.txt', 1285],
+  de_boltthrower: ['new/leg_darkelves.txt', 906], lm_stegadon: ['new/leg_lizardmen.txt', 535], lm_bastiladon: ['new/leg_lizardmen.txt', 590], lm_troglodon: ['new/leg_lizardmen.txt', 645],
+  sk_warplightning: ['new/leg_skaven.txt', 797], sk_doomwheel: ['new/leg_skaven.txt', 713], sk_hellpit: ['new/leg_skaven.txt', 754],
+  ok_ironblaster: ['new/leg_ogres.txt', 517], ok_stonehorn: ['new/leg_ogres.txt', 600], ok_thundertusk: ['new/leg_ogres.txt', 633], cd_magma: ['new/leg_chaosdwarfs.txt', 642], cd_ironDaemon: ['new/leg_chaosdwarfs.txt', 409],
+  ct_cannon: ['new/cathay_aj.txt', 2298], tk_guardchariot: ['new/aj_tk2.txt', 1304], cd_hellcannon: ['rh.txt', 3242], de_coldchariot: ['new/leg_darkelves.txt', 695],
+  vc_necro_terror: ['new/leg_vampires.txt', 921], vc_count_terror: ['new/leg_vampires.txt', 921], vc_count_dragon: ['new/leg_vampires.txt', 851], vc_necro_dragon: ['new/leg_vampires.txt', 851], vc_necro_mortis: ['new/leg_vampires.txt', 734], de_scourge: ['new/leg_darkelves.txt', 668],
+};
+for (const [id, [f, l]] of Object.entries(BLK6)) { const u = UNITS[id]; if (!u) { fallos++; console.log(`FALLO 6d: ${id} no existe (BLK6)`); continue; } if (!(globalThis.CMP6 ||= []).some((x) => x.id === id)) CMP6.push({ id, u, r: { f, l }, viaBase: null, noRow: true }); }
 // ───── 6c · ARMAS POR UNIDAD (Oráculo 6, unidad a unidad): cada fila de arma del bloque del libro de ESTA unidad debe existir en el perfil de ESA unidad del motor (o de su base/variantes), no en cualquier otra ─────
 {
   const RP = /([A-Z][A-Za-z’'\- &]{2,38}?)\s{2,}(\d{1,2})["”]\s+(\d{1,2}|User|S(?:[+-]\d)?)\s+(-\d|-|–)\s+(\S.*)$/, RC = /([A-Z][A-Za-z’'\- &]{2,38}?)\s{2,}Combat\s+(S(?:[+-]\d)?|\d)\s+(-\d|-|–)\s+(\S.*)$/;
   const ERR6 = { 'Trollhammer': 5 };
   // EXENCIONES documentadas de 6c: [id, nombre del arma, motivo + comprobación en el código]
   const RJ = fs.readFileSync(new URL('../../../app/js/rules.js', import.meta.url), 'utf8'), DJ = fs.readFileSync(new URL('../../../app/js/data.js', import.meta.url), 'utf8');
-  const EX6C = [
-    [/^tk_ushabti_bow$/, /Ritual blade/, () => /replace ritual blades with greatbows/i.test(fs.readFileSync(R + 'rh.txt', 'utf8')), 'rh.txt:5736 «replace ritual blades with greatbows»: la variante de arcos no lleva la hoja ritual (la lleva tk_ushabti)'],
-    [/^dm_plaguedrones$/, /Venom sting/, () => /p\.mS, 1, \{ \.\.\.wo, ab: 1/.test(RJ) && /id: 'vs'.*sting: true/.test(DJ), 'Aguijón venenoso (F, FP −1, Perforante 1): opción vs + resolución propia en rules.js'],
-    [/^dw_ironbreakers$/, /^Combat$/, () => /id: 'ibc'/.test(DJ) && /champWpn/.test(RJ), 'perfil de combate de las pistolas de drakefuego: el Barbaférrea sin escudo (champWpn ibc) pelea con el arma del campeón'],
+  // Armas SUSTITUIDAS por una opción del libro («replace X with Y»): la variante NO debe llevar el arma sustituida (se comprueba aquí) y el libro debe decirlo literalmente
+  const REPL6 = [
+    { id: /^tk_ushabti_bow$/, wpn: /Ritual blade/, f: 'rh.txt', txt: /replace ritual blades with greatbows/i, gone: (u) => !(u.melee && (u.melee.sb === 2 && u.melee.ap === 3)), has: (u) => u.ranged && u.ranged.range === 30 && u.ranged.s === 6 && u.ranged.ap === 1 && u.ranged.ab === 2 && (String(u.ranged.mw) === '2' || String(u.ranged.dmg) === '2') },
   ];
-  const own = (x) => { const P = [], M = [], S = new Set(); (function walk(o, d, k) { if (!o || typeof o !== 'object' || S.has(o) || d > 9) return; S.add(o); if (typeof o.range === 'number' && o.range > 0 && o.s !== undefined) P.push(o); if (/^(melee|mountAtk|melee2|meleeChoice)$/.test(k || '')) M.push(o); if (o.spear) M.push({ sb: 1, ap: o.spearAp || 0, ab: o.spearAb || 0 }); if (Array.isArray(o.slots)) for (const sl of o.slots) if (sl && sl.xD3m) M.push({ S: 'tail', sb: 0, ap: sl.apA || 0, ab: sl.abX || 0 }); if (Array.isArray(o.sr) && o.sr.includes('trollVomit')) M.push({ S: 3, ap: 2, ab: 0, _vomit: 1 }); if (Array.isArray(o.slots)) for (const sl of o.slots) if (sl && typeof sl === 'object') M.push({ S: sl.S, sb: sl.sb, ap: sl.ap !== undefined ? sl.ap : (sl.apA || 0), ab: sl.ab || sl.abX || 0 }); for (const kk of Object.keys(o)) { if (kk === 'blurb') continue; const v = o[kk]; if (v && typeof v === 'object') walk(v, d + 1, kk); } })(x, 0, ''); return { P, M }; };
+  const EX6C = REPL6.map((r) => [r.id, r.wpn, () => /replace ritual blades with greatbows/i.test(fs.readFileSync(R + r.f, 'utf8')) && r.gone(UNITS.tk_ushabti_bow) && r.has(UNITS.tk_ushabti_bow), 'Arma sustituida por una opción del libro (rh.txt:5736); la variante no la lleva y sí el arma que la sustituye']);
+
+  const own = (x) => { const P = [], M = [], S = new Set(); (function walk(o, d, k) { if (!o || typeof o !== 'object' || S.has(o) || d > 9) return; S.add(o); if (typeof o.range === 'number' && o.range > 0 && o.s !== undefined) P.push(o); if (/^(melee|mountAtk|melee2|meleeChoice)$/.test(k || '')) M.push(o); if (k === 'mountAtk' && o && o.tail) M.push({ S: 0, sb: 0, ap: o.tailAp || 0, ab: 0 }); if (k === 'mountAdd' && o && o.ap !== undefined) M.push({ S: 0, sb: 0, ap: o.ap, ab: (x.mountAtk && x.mountAtk.ab) || 0, abGE: true, _mountAdd: 1 }); if (k === 'maw' && o && typeof o === 'object' && !Array.isArray(o)) M.push({ S: o.S !== undefined ? o.S : 0, sb: o.sb !== undefined ? o.sb : 0, ap: o.ap || 0, ab: o.ab || 0 }); if (o.spear) M.push({ sb: 1, ap: o.spearAp || 0, ab: o.spearAb || 0 }); if (Array.isArray(o.slots)) for (const sl of o.slots) if (sl && sl.xD3m) M.push({ S: 'tail', sb: 0, ap: sl.apA || 0, ab: sl.abX || 0 }); if (Array.isArray(o.sr) && o.sr.includes('trollVomit')) M.push({ S: 3, ap: 2, ab: 0, _vomit: 1 }); if (Array.isArray(o.slots)) for (const sl of o.slots) if (sl && typeof sl === 'object') M.push({ S: sl.S, sb: sl.sb, ap: sl.ap !== undefined ? ((o.melee && o.melee.ap) || 0) + sl.ap : (sl.apA || 0), ab: sl.ab || sl.abX || 0 }); for (const kk of Object.keys(o)) { if (kk === 'blurb') continue; const v = o[kk]; if (v && typeof v === 'object') walk(v, d + 1, kk); } })(x, 0, ''); return { P, M }; };
+  globalThis.OWN6 = own;
   const fam = (id, viaBase) => { const ids = new Set([id]); if (viaBase) ids.add(viaBase.id); const l = UNITS[id]?.legacy?.to; if (l) ids.add(l); for (const k of Object.keys(UNITS)) if (k.startsWith(id + '_') && !UNITS[k].hidden) ids.add(k); const P = [], M = []; for (const k of ids) { const o = own(UNITS[k]); P.push(...o.P); M.push(...o.M); } return { P, M }; };
   let nU6 = 0, nW6 = 0, b6c = 0, seenU = new Set();
+  if (process.env.DBG6) console.log("DBG", JSON.stringify((globalThis.CMP5 || []).filter((x) => /ghorgon/.test(x.id)).map((x) => [x.id, x.r])));
   const RJS = fs.readFileSync(new URL('../../../app/js/rules.js', import.meta.url), 'utf8');
-  for (const { id, u, r, viaBase } of globalThis.CMP5 || []) {
+  for (const { id, u, r, viaBase, noRow } of globalThis.CMP6 || []) {
     if (!r || seenU.has(id + r.f + r.l)) continue; seenU.add(id + r.f + r.l);
-    const L = (LINES[r.f] ||= fs.readFileSync(R + r.f, 'utf8').split('\n')); const blk = []; let tt6 = 0; for (let k = r.l; k < Math.min(L.length, r.l + 90); k++) { if (/Troop Type:/.test(L[k] || '') && ++tt6 > 1) break; if (k > r.l + 1 && isRow(L[k] || '')) break; blk.push(L[k] || ''); }
-    const F = fam(id, viaBase); let any = false;
+    const L = (LINES[r.f] ||= fs.readFileSync(R + r.f, 'utf8').split('\n')); const blk = []; let tt6 = 0; for (let k = r.l; k < Math.min(L.length, r.l + 90); k++) { if (/Troop Type:/.test(L[k] || '') && ++tt6 > 1) break; if ((!noRow || tt6 >= 1) && k > r.l + 1 && isRow(L[k] || '')) break; if (/^\s*(Vampire Counts\s*)?Magic Items\s*$|MAGIC ITEMS\s*$|^\s*Magic Weapons\s*$|^\s*Representing This Unit/i.test(L[k] || '')) break; blk.push(L[k] || ''); }
+    // Armas EXCLUYENTES («May take one of the following»): cada arma debe existir en alguna variante de la familia de la unidad base (las variantes se generan una por combinación)
+    const EXC6 = /^we_shadowdancer/.test(id) ? 'we_shadowdancer' : id;
+    const F = fam(EXC6, viaBase); let any = false;
     for (const ln of blk) {
       for (const t of [ln.slice(0, 140), ln]) {
         let m = RP.exec(t.replace(/^\s{0,70}(?=[A-Z])/, ''));
@@ -328,14 +347,22 @@ for (const [id, u] of Object.entries(UNITS)) {
           const ok = F.P.some((p) => p.range === +m[2] && (sv === null || p.s === sv || p.s === 'user') && Math.abs(p.ap || 0) === Math.abs(ap)); if (!ok && !Object.values(DATA.ITEMS).some((i) => i.arquebus && m[1].startsWith('Von Trick'))) { b6c++; bad4(`6c ARMA ${id} «${u.name}» (${r.f}:${r.l}) «${m[1].trim()}» ${m[2]}" F${m[3]} PA${ap || '-'}: no está en el perfil de esta unidad`); } break; }
         m = RC.exec(t.replace(/^\s{0,70}(?=[A-Z])/, ''));
         if (m) { const bonus = m[2] === 'S' ? 0 : /^S[+-]\d$/.test(m[2]) ? +m[2].slice(1) : null, ap = m[3] === '-' || m[3] === '–' ? 0 : -m[3], ab = (/armour bane \((\d)\)/i.exec(m[4]) || [])[1]; nW6++; any = true;
-          const ok = F.M.some((x) => { const okS = bonus === null ? x.S === +m[2] : (x.sb !== undefined ? x.sb === bonus : (x.S === undefined ? bonus === 0 : x.S === bonus || (typeof x.S === 'number' && bonus > 0 && u.S + bonus === x.S) || (x.S === 'user' && bonus === 0) || (bonus === 0 && typeof x.S === 'number' && x.S > 0))); return okS && Math.abs(x.ap || 0) === Math.abs(ap) && (ab === undefined || (x.ab || 0) === +ab); });
+          const ok = F.M.some((x) => { const okS = bonus === null ? x.S === +m[2] : (x.sb !== undefined ? x.sb === bonus : (x.S === undefined ? bonus === 0 : x.S === bonus || (typeof x.S === 'number' && bonus > 0 && u.S + bonus === x.S) || (x.S === 'user' && bonus === 0) || (bonus === 0 && typeof x.S === 'number' && x.S > 0))); return okS && Math.abs(x.ap || 0) === Math.abs(ap) && (ab === undefined || (x.ab || 0) === +ab || (x.abGE && (x.ab || 0) >= +ab)); });
           const itemOnly = /Requires Two Hands|Magical Attacks/.test(m[4]) && false;
           if (!ok && EX6C.some(([ri, rn, chk]) => ri.test(id) && rn.test(m[1].trim()) && chk())) { continue; }
+          if (ok || !EX6C.some(([ri, rn, chk]) => ri.test(id) && rn.test(m[1].trim()) && chk())) { // 6e: reglas especiales del arma (Golpe letal, Matamonstruos, Flamígero, Mágico, Veneno, Heridas múltiples, A dos manos, Golpea el último)
+            const fj = F.J ||= JSON.stringify([EXC6, ...Object.keys(UNITS).filter((k) => k.startsWith(EXC6 + '_'))].map((k) => { const o = { ...UNITS[k] }; delete o.blurb; return o; }));
+            const mXA = /Extra Attacks \((\d+)\)/.exec(m[4]); if (mXA && !new RegExp('champXA":' + mXA[1] + '|"extra":(true|' + mXA[1] + ')|xFix":' + mXA[1]).test(fj)) { b6c++; bad4(`6e REGLA DE ARMA ${id} «${u.name}» (${r.f}:${r.l}) «${m[1].trim()}»: Extra Attacks (${mXA[1]}) no está en la unidad`); }
+            const TOK = [[/Killing Blow/i, /killingBlow|"kb":true|"kb":1|"kbBase"/], [/Monster Slayer/i, /monsterSlayer|"msb"/], [/Flaming Attacks/i, /flaming|"fire"|flam/i], [/Magical Attacks/i, /magical/], [/Poisoned Attacks/i, /poison|"tail":true/i], [/Multiple Wounds/i, /mw|multiple|xD3/i], [/Requires Two Hands/i, /twoHands/], [/Strike Last/i, /"last"|strikeLast/i], [/Cleaving Blow/i, /cleav|"cb"/i], [/Armour Bane/i, /"ab"|abX|"spearAb"/]];
+            for (const [re, ev] of TOK) { if (!re.test(m[4])) continue; let has = ev.test(fj); if (process.env.MUT === 'W' && re.source.startsWith('Monster')) has = false; if (!has) { b6c++; bad4(`6e REGLA DE ARMA ${id} «${u.name}» (${r.f}:${r.l}) «${m[1].trim()}» [${m[4].slice(0, 60).trim()}]: la unidad no lleva ${re.source}`); } }
+          }
           if (!ok) { b6c++; bad4(`6c COMBATE ${id} «${u.name}» (${r.f}:${r.l}) «${m[1].trim()}» S${m[2] === 'S' ? '' : m[2].slice(1)} PA${ap || '-'}${ab ? ' AB' + ab : ''} [${m[4].slice(0, 40)}]: no está en el perfil de esta unidad`); } break; }
       }
     }
-    if (any) nU6++;
+    if (any) nU6++; else if (noRow) (globalThis.SF6 ||= []).push(id + '@' + r.f + ':' + r.l);
   }
+  if (process.env.LIST6) console.log('SINFILAS', (globalThis.SF6 || []).join(' '));
+  if (process.env.LIST6) { const got = new Set((globalThis.CMP6 || []).map((x) => x.id)); const miss = Object.entries(UNITS).filter(([k, u]) => u.faction && !u.hidden && !u.legacy && u.list !== "_none" && !got.has(k) && (u.melee || u.mountAtk || u.ranged || u.slots)).map(([k]) => k); console.log("SIN6C", miss.length, miss.join(" ")); }
   console.log(`Oráculo 6c (armas unidad a unidad): ${nU6} unidades con tabla de armas · ${nW6} filas · ${b6c} fuera del perfil de su unidad`);
 }
 
@@ -371,6 +398,30 @@ for (const [id, u] of Object.entries(UNITS)) {
     }
   }
   console.log(`Oráculo 6d (armas de monturas): ${MOUNTS6.length} monturas · ${nM6} unidades montadas · ${nW6m} armas · ${bM6} discrepancias`);
+}
+
+// ───── 6d (máquinas de guerra): el arma de cada máquina se busca POR NOMBRE en todos los libros (fila R/F/FP) y debe estar en el perfil de ESA máquina (ranged / ranged2 / multi) ─────
+{
+  const WMN = { dw_cannon: /^Cannon$/, great_cannon: /^Great cannon$/, dw_organ: /^Organ gun$/, dw_bolt: /^Bolt thrower$/, he_boltthrower: /^Bolt thrower$/, bolt_throwa: /^Bolt thrower$/, mortar: /^Mortar$/, helblaster: /^Helblaster$/, helstorm: /^Helstorm$/, sk_ratlinggun: /^Ratling Gun$/, sk_windmortar: /^Poisoned Wind$/, ok_scraplauncher: /^Scraplauncher$/, dw_flame: /^Fire thrower$/, dw_grudge: /^Stone thrower$/, sk_warpfire: /^Warpfire Thrower$/ };
+  const RPw = /([A-Z][A-Za-z’'\- &]{2,38}?)\s{2,}(\d{1,2}(?:-\d{2})?["”]|N\/A)\s+(\d{1,2}(?: \(\d+\))?|User|\*|S(?:[+-]\d)?)\s+(-\d(?: \(-\d\))?|-|–)(?:\s+(\S.*))?$/;
+  const filesW = fs.readdirSync(R).filter((f) => f.endsWith('.txt')).map((f) => f).concat(fs.readdirSync(R + 'new').filter((f) => f.endsWith('.txt')).map((f) => 'new/' + f));
+  const rowsByName = {};
+  for (const f of filesW) { const L = (LINES[f] ||= fs.readFileSync(R + f, 'utf8').split('\n')); L.forEach((ln, i) => { for (const t of [ln.slice(0, 110), ln.replace(/^\s{0,70}(?=[A-Z])/, '').slice(0, 110)]) { const m = RPw.exec(t.replace(/^\s{0,70}(?=[A-Z])/, '')); if (m) { const nm = m[1].trim(); (rowsByName[nm] ||= []).push({ f, l: i + 1, rng: m[2], s: m[3], ap: m[4] }); break; } } }); }
+  let nW = 0, bW = 0, sinfila = [];
+  for (const [id, rx] of Object.entries(WMN)) {
+    const u = UNITS[id]; if (!u) { bW++; bad4(`6d MÁQUINA ${id}: no existe`); continue; }
+    const rows = Object.entries(rowsByName).filter(([n]) => rx.test(n)).flatMap(([, v]) => v);
+    if (!rows.length) { sinfila.push(id); continue; }
+    nW++;
+    const o = globalThis.OWN6(u), prof = o.P;
+    const okAny = rows.some((r) => { const ap = r.ap === '-' || r.ap === '–' ? 0 : Math.abs(parseInt(r.ap, 10)); const sN = /^\d+/.test(r.s) ? parseInt(r.s, 10) : null; const rgs = /^\d/.test(r.rng) ? r.rng.replace(/["”]/g, '').split('-').map(Number) : null, rg = rgs ? rgs[0] : null; return prof.some((p) => (rg === null || rgs.includes(p.range) || (p.range && p.minRange !== undefined)) && (sN === null || p.s === sN || p.s === 'user' || p.s === '*') && Math.abs(p.ap || 0) === ap); });
+    // FAQ/erratas web que cambian el perfil del arma (mandan sobre el libro): se lee el texto de la errata, no se asume
+    const ERRW = { helstorm: [/Helstorm Rocket Batteries: Change the weapon.s Strength characteristic to .4. and its Armour Piercing characteristic to .-2./, 4, 2] };
+    let ok = okAny; if (!ok && ERRW[id] && ERRW[id][0].test(fs.readFileSync(R + 'new/web_v907.txt', 'utf8'))) ok = prof.some((p) => p.s === ERRW[id][1] && Math.abs(p.ap || 0) === ERRW[id][2]);
+    if (process.env.MUT === 'X' && id === 'dw_cannon') ok = false;
+    if (!ok) { bW++; bad4(`6d MÁQUINA ${id} «${u.name}»: ninguna fila «${[...new Set(rows.map((r) => r.f + ':' + r.l + ' ' + r.rng + ' F' + r.s + ' PA' + r.ap))].slice(0, 3).join(' | ')}» coincide con su perfil de proyectil`); }
+  }
+  console.log(`Oráculo 6d (máquinas por nombre): ${nW} máquinas con fila en el libro · ${bW} discrepancias · sin fila localizable: ${sinfila.join(', ') || 'ninguna'}`);
 }
 
 if (process.env.LISTA5) console.log('SIN FILA', NOROW.join(' '), '\nAMBIGUAS', AMBL.join(' '));

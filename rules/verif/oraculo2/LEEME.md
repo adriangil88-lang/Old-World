@@ -338,3 +338,11 @@ Dentro de `opciones.mjs` (usa el mismo emparejamiento unidad↔bloque del libro)
 
 ### Oráculo 6d (monturas)
 Tabla de monturas declarada a mano (Gran Águila, Dragón Forestal, Grifo AE, Hipogrifo, Grifo Imperial, Dragón Negro, Dragones Zombi/Necrolito/Caos): cada arma de combate del libro debe estar en el perfil de cada unidad montada. Corrige: Fauces serradas (ataque obligatorio, AB2, Heridas Múltiples 2) en águilas, dragón forestal, grifos AE e hipogrifos. Mutación V en smoke_all.sh. Pendiente: aguijón venenoso, pistolas de drakefuego, Ushabti con arcos, dotaciones de máquinas.
+
+### Oráculo 6c/6d/6e (v1002)
+- 6c ahora cubre TODAS las unidades (también las sin opciones) y las compuestas declaradas a mano (BLK6: montura, carro, dotación).
+- 6e: reglas especiales de cada arma (Golpe letal, Matamonstruos, Flamígero, Mágico, Veneno, Heridas múltiples, A dos manos, Golpea último, Ataques adicionales).
+- 6d máquinas: arma buscada por nombre en todos los libros y comparada con la máquina (erratas leídas del texto).
+- Sin exenciones por regex en el código: el arma sustituida (Ushabti con arcos) se prueba con el texto del libro; pistolas de drakefuego (Ataques adicionales 1, Flamígero, dos manos) y Aguijón venenoso (FP −1 en todos los ataques de la Mosca) modeladas como el libro.
+- Motor: Fauces serradas en Gran Águila suelta, Matamonstruos del Ghorgon, 4 variantes del Danzante de las Sombras (Lanza/Hojas × mago).
+- Mutaciones W y X en smoke_all.sh.
