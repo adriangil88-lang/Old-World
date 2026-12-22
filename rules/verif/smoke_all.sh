@@ -9,6 +9,8 @@ echo "== oráculo 6 (armas de unidad: proyectil y cuerpo a cuerpo)"; node rules/
 MUT=U node rules/verif/oraculo2/opciones.mjs >/tmp/smoke_u.txt 2>&1 && { echo "FALLO: la mutación U del oráculo 6c NO se detecta"; fail=1; }
 MUT=V node rules/verif/oraculo2/opciones.mjs >/tmp/smoke_v.txt 2>&1 && { echo "FALLO: la mutación V del oráculo 6d NO se detecta"; fail=1; }
 for m in W X Y Z; do MUT=$m node rules/verif/oraculo2/opciones.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 6e/6d/7 NO se detecta"; fail=1; }; done
+echo "== oráculo 8 (costes de objetos)"; node rules/verif/oraculo2/items9.mjs > /tmp/smoke_i9.txt 2>&1 || { fail=1; grep FALLO /tmp/smoke_i9.txt | head -8; }; tail -1 /tmp/smoke_i9.txt | cut -c1-220
+MUT=A node rules/verif/oraculo2/items9.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación A del oráculo 8 NO se detecta"; fail=1; }
 for m in S M; do MUT=$m node rules/verif/oraculo2/armas_unidad.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 6 NO se detecta"; fail=1; }; done
 for t in ui/pw.mjs ui/fanatico_toque.mjs ui/skedit_iphone.mjs ui/ultra_movil.mjs ui/pop_fit.mjs ui/menu_azar.mjs ui/ed_informe.mjs; do echo "== $t"; node rules/verif/$t > /tmp/smoke_ui.txt 2>&1 || { fail=1; tail -5 /tmp/smoke_ui.txt; }; grep -c "  ok" /tmp/smoke_ui.txt | sed 's/^/  comprobaciones ok: /'; done
 [ $fail = 0 ] && echo "SMOKE OK" || { echo "SMOKE FALLA"; exit 1; }
