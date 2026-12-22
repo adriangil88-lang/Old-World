@@ -22,7 +22,7 @@ const VIS8 = {
   ct_warbird: [45, CX + ' p.43 «The Armour Of The Warbird … 45 points»'], ct_kunlan: [35, CX + ' p.43 «Crystal Of Kunlan … 35 points»'], ct_crownjade: [20, CX + ' p.43 «Crown Of Jade … 20 points»'], ct_dragoneye: [30, CX + " p.43 «Dragon's Eye Banner … 30 points»"],
   ct_weijin: [60, 'faq_cathay.txt:16 «Standard of Wei-Jin: Change the Points to ‘60’» (el libro p.43 dice 40; manda la errata) + ' + WEBC], ct_maw: [50, 'faq_cathay.txt:32 «Maw Shard: Change the Points to ‘50’» (el libro p.44 dice 40; manda la errata) + ' + WEBC],
   ct_mask: [35, CX + " p.44 «Alchemist's Mask … 35 points»"], ct_cloak: [50, CX + ' p.44 «Cloak Of Po Mei … 50 points»'], ct_fengshi_l: [15, CX + ' p.44 «Learned Feng Shi Bo … 15 points»'],
-  ct_beichai: [40, WEBC], ct_mantle: [20, WEBC], ct_ringjet: [30, WEBC], ct_fires: [20, WEBC], // objetos que la edición PDF del AJ en nuestro poder no trae; cifra de la página oficial indexada
+  ct_beichai: [40, WEBC + ' + New Recruit (40 pts) + tow.whfb.app/magic-item/jade-armour-of-beichai «Dawn of the Storm Dragon p.47, 40 points»'], ct_mantle: [20, WEBC], ct_ringjet: [30, WEBC + ' (Dawn of the Storm Dragon p.48; errata Ring of Jet: nivel de poder 1, ya en el motor)'], ct_fires: [20, WEBC], // objetos del libro «Arcane Journal: Dawn of the Storm Dragon» (NO están en el PDF del AJ Armies of Grand Cathay que tenemos); cifra de la página indexada y de New Recruit
   tk_language: [35, 'Arcane_Journal_-_Khemri p.33 «For +35 points, this character may have the Arise! special rule…»'],
 };
 // Pergaminos de Settra (Tomb Kings): «Scroll of X, N pts» en new/web_v910.txt
