@@ -339,6 +339,40 @@ for (const [id, u] of Object.entries(UNITS)) {
   console.log(`Oráculo 6c (armas unidad a unidad): ${nU6} unidades con tabla de armas · ${nW6} filas · ${b6c} fuera del perfil de su unidad`);
 }
 
+// ───── 6d · Oráculo 6, MONTURAS Y DOTACIONES declaradas a mano (fila del libro de la montura → unidades del motor que la llevan): TODAS las armas de la tabla de la montura deben estar en el perfil de cada unidad montada ─────
+{
+  const MOUNTS6 = [
+    ['Gran Águila', 'fof.txt', 5521, /^(we_lord_eagle|he_noble_eagle|he_mage_eagle|he_garrison_eagle)$/],
+    ['Dragón Forestal', 'fof.txt', 5475, /^we_lord_dragon$/],
+    ['Grifo (Altos Elfos)', 'fof.txt', 6852, /^(he_prince_griffon|he_noble_griffon|he_garrison_griffon)$/],
+    ['Hipogrifo', 'fof.txt', 4028, /^br_(duke|baron)_hippo$/],
+    ['Grifo Imperial/Grifo', 'fof.txt', 2862, /^emp_general_(i)?griffon$/],
+    ['Dragón Negro', 'new/leg_darkelves.txt', 755, /^de_(dreadlord|supreme)_dragon$/],
+    ['Dragón Zombi', 'new/leg_vampires.txt', 854, /^(vc_count_dragon|vc_necro_dragon)$/],
+    ['Dragón de Hueso Necrolito', 'rh.txt', 6092, /^(tk_king_dragon|tk_hpriest_dragon)$/],
+    ['Dragón del Caos', 'rh.txt', 3148, /^(woc_lord_dragon|woc_exalted_dragon|woc_champion_ruin_dragon)$/],
+  ];
+  let nM6 = 0, nW6m = 0, bM6 = 0;
+  for (const [nm, f, l, rx] of MOUNTS6) {
+    const ws = []; { const L = (LINES[f] ||= fs.readFileSync(R + f, 'utf8').split('\n')); let tt = 0; for (let k = l; k < Math.min(L.length, l + 60); k++) { if (/Troop Type:/.test(L[k] || '') && ++tt > 1) break; if (k > l + 1 && isRow(L[k] || '')) break; ws.push(L[k] || ''); } }
+    const RPm = /([A-Z][A-Za-z’'\- &]{2,38}?)\s{2,}(\d{1,2})["”]\s+(\d{1,2}|S(?:[+-]\d)?)\s+(-\d|-)\s+(\S.*)$/, RCm = /([A-Z][A-Za-z’'\- &]{2,38}?)\s{2,}Combat\s+(S(?:[+-]\d)?|\d)\s+(-\d|-|–)\s+(\S.*)$/;
+    const W = []; for (const ln of ws) for (const t of [ln.slice(0, 120), ln]) { const tt2 = t.replace(/^\s{0,70}(?=[A-Z])/, ''); const m = RCm.exec(tt2); if (m && !/^(Forest|Great|Zombie)/.test(m[1])) { W.push({ name: m[1].trim(), bonus: m[2] === 'S' ? 0 : +m[2].slice(1), ap: m[3] === '-' ? 0 : -m[3], ab: +((/armour bane \((\d)\)/i.exec(m[4]) || [])[1] || 0), mw: /multiple wounds \((\d)\)/i.exec(m[4])?.[1] }); break; } }
+    if (!W.length) { bM6++; bad4(`6d MONTURA ${nm} (${f}:${l}): no se leyó ninguna arma de combate de la tabla`); continue; }
+    for (const [id, u] of Object.entries(UNITS)) {
+      if (!rx.test(id) || !u.mountAtk) continue; nM6++;
+      const sl = u.slots || []; const S0 = u.mountAtk.S;
+      for (const w of W) { nW6m++;
+        let ok = false;
+        if (w.ab || w.mw) ok = sl.some((x) => (x.abX || x.ab || 0) === w.ab && (!w.mw || String(x.mw) === String(w.mw)) && (x.S === undefined || x.S === S0 + w.bonus)) && sl.some((x) => x.maw);
+        else ok = (sl.length ? sl.some((x) => (x.apA || 0) === -w.ap * -1 && (x.S === undefined || x.S === S0 + w.bonus) && !x.maw) : false) || (u.mountAtk.ap === Math.abs(w.ap) && !sl.length);
+        if (process.env.MUT === 'V' && w.ab) ok = false;
+        if (!ok) { bM6++; bad4(`6d MONTURA ${id} «${u.name}» ${nm} (${f}:${l}) «${w.name}» S${w.bonus ? '+' + w.bonus : ''} PA${w.ap || '-'}${w.ab ? ' AB' + w.ab : ''}${w.mw ? ' MW(' + w.mw + ')' : ''}: no está en el perfil de la unidad`); }
+      }
+    }
+  }
+  console.log(`Oráculo 6d (armas de monturas): ${MOUNTS6.length} monturas · ${nM6} unidades montadas · ${nW6m} armas · ${bM6} discrepancias`);
+}
+
 if (process.env.LISTA5) console.log('SIN FILA', NOROW.join(' '), '\nAMBIGUAS', AMBL.join(' '));
 if (process.env.DUMP5) fs.writeFileSync('/tmp/dump5.json', JSON.stringify(globalThis.DUMP || []));
 console.log(`Oráculo 5 (opciones): ${nU} unidades comparadas (${nLeg} antiguas verificadas contra su base · ${nHid} ocultas · ${nSkip} sin bloque propio) · ${nKW} opciones de arma/armadura comparadas · ${nOk} unidades sin discrepancias · ${fallos} discrepancias`);
