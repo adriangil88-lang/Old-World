@@ -2,6 +2,7 @@
 // Independiente del motor: solo lee el texto. Mismo emparejamiento por fila única (9 características + puntos) que los oráculos 3 y 4.
 // Oráculo 4 — EQUIPO, ARMADURA, TIPO DE TROPA, MAGIA y MANDO de cada unidad, calculados SOLO desde el bloque de texto del libro que sigue a la fila de perfil.
 // Independiente del motor y de los oráculos anteriores: la armadura se calcula con la tabla del Core (Light 6+, Heavy 5+, Full plate 4+, sin armadura 7+; escudo, barding y Scaly Skin (X) −1 cada uno; mejor valor 2+) y se compara con el Sv del motor;
+// ORÁCULO 7 (2ª auditoría independiente, reglas especiales): lee «Special Rules:» del libro para cada unidad emparejada y compara (a) los parámetros (X) —Regeneración, Pisotón, Impactos, Indomable, Resistencia mágica— y (b) en sentido inverso, cada regla que el motor da y que el libro no nombra. Respaldos admitidos y documentados en el código: regla «padre» (Nehekharan Undead, Daemonic…), voto/opción que la concede (Questing/Grail/Exile's Vow), errata «Add ‘X’ to the list of special rules» leída del texto, y «Emboscadores» de opciones/linajes. Mutaciones Y (Regeneración) y Z (Orden cerrado). Límite: unidades montadas y compuestas (u.mount) se auditan por el bloque de la montura en 6d; las reglas de unidades cuyo bloque no tiene «Special Rules:» legible no se comparan.
 // el tipo de tropa con la tabla «Troop Type» del Core (p.«Troop Type Table»); el nivel de mago con «Level N Wizard»; el mando con «Upgrade one model to a champion/standard bearer/musician … +N points per unit» frente a unitCost del motor.
 // El emparejamiento unidad↔fila es el del oráculo de perfiles (sin nombres: 9 características + puntos, fila ÚNICA en los libros de la facción).
 import fs from 'fs';
@@ -422,6 +423,65 @@ for (const [id, [f, l]] of Object.entries(BLK6)) { const u = UNITS[id]; if (!u) 
     if (!ok) { bW++; bad4(`6d MÁQUINA ${id} «${u.name}»: ninguna fila «${[...new Set(rows.map((r) => r.f + ':' + r.l + ' ' + r.rng + ' F' + r.s + ' PA' + r.ap))].slice(0, 3).join(' | ')}» coincide con su perfil de proyectil`); }
   }
   console.log(`Oráculo 6d (máquinas por nombre): ${nW} máquinas con fila en el libro · ${bW} discrepancias · sin fila localizable: ${sinfila.join(', ') || 'ninguna'}`);
+}
+
+// ───── 7 · REGLAS ESPECIALES DE UNIDAD, segunda auditoría independiente (otro método que el bloque C de perfiles.mjs, que usa un glosario APRENDIDO): (a) PARÁMETROS «(X)» del libro frente a los campos del motor y (b) sentido inverso: reglas que el motor da a una unidad y su bloque del libro NO nombra ─────
+{
+  const R7 = { regen: /^Regeneration$/, stomp: /^Stomp Attacks$/, impact: /^Impact Hits$/, indom: /^Indomitable$/, magres: /^Magic Resistance$/ };
+  // id del motor → nombre inglés del libro (tabla CERRADA, escrita a mano; los ids dudosos no entran)
+  const INV7 = { closeOrder: 'Close Order', fear: 'Fear', terror: 'Terror', stubborn: 'Stubborn', frenzy: 'Frenzy', skirmish: 'Skirmishers', swiftstride: 'Swiftstride', immunePsy: 'Immune to Psychology', ambush: 'Ambushers', vanguard: 'Vanguard', large: 'Large Target', killingBlow: 'Killing Blow', poisoned: 'Poisoned Attacks', unbreakable: 'Unbreakable', loner: 'Loner', evasive: 'Evasive', scouts: 'Scouts', fly: 'Fly', flammable: 'Flammable', hatred: 'Hatred', furiousCharge: 'Furious Charge', strikeFirst: 'Strike First', strikeLast: 'Strike Last', resolute: 'Resolute', fireborn: 'Fireborn', firstCharge: 'First Charge', thunderousCharge: 'Thunderous Charge', unstable: 'Unstable', undead: 'Undead', veteran: 'Veteran', rally: 'Rallying Cry', primalFury: 'Primal Fury', warband: 'Warband', coldBlooded: 'Cold Blooded', reserveMove: 'Reserve Move', moveThroughCover: 'Move Through Cover', mtCover: 'Move Through Cover', stomp: 'Stomp Attacks', impact: 'Impact Hits', regen: 'Regeneration' };
+  const norm7 = (x) => x.toLowerCase().replace(/[^a-z0-9+]/g, '');
+  // Reglas que un libro agrupa bajo otra («Nehekharan Undead» incluye Miedo, Inmune a la psicología, Inquebrantable e Inestable…): se comprueba que el libro dé el nombre PADRE
+  const PAR7 = { fear: ['Nehekharan Undead', 'Necromantic Undead', 'Undead', 'Daemonic', 'Tree Spirit', 'Terror'], immunePsy: ['Nehekharan Undead', 'Necromantic Undead', 'Undead', 'Daemonic', 'Tree Spirit', 'Unbreakable'], unbreakable: ['Nehekharan Undead', 'Necromantic Undead', 'Undead', 'Daemonic', 'Swarm'], unstable: ['Nehekharan Undead', 'Necromantic Undead', 'Undead', 'Daemonic'], closeOrder: [], loner: ['Swarm'], large: ['Behemoth', 'Monstrous Creature'] };
+  // Reglas añadidas por las ERRATAS («Add ‘X’ to the list of special rules»): se leen de los textos de erratas, no se asumen
+  const ERRTXT = ['new/web_v907.txt', 'new/web_v910.txt', 'new/web_v911.txt', 'new/faq_fof.txt', 'new/faq_rh.txt', 'new/faq_core.txt'].filter((f) => fs.existsSync(R + f)).map((f) => fs.readFileSync(R + f, 'utf8')).join('\n').replace(/[\u2018\u2019]/g, "'");
+  const errAdds = (en) => new RegExp("Add[^.]{0,60}'" + en.replace(/[()]/g, '\\$&') + "[^']{0,12}'[^.]{0,80}special rules", 'i').test(ERRTXT);
+  let nP = 0, bP = 0, nInv = 0, bInv = 0, nU7 = 0, nErr = 0; const seen7 = new Set();
+  const EX7 = { /* [id:regla]: motivo documentado */ };
+  // Bloques que el emparejamiento automático de 6c situó en otra unidad (se fija la fila de perfil REAL de la unidad en el libro)
+  const O7 = { squig_hoppers: ['rh.txt', 1308], tk_chariot: ['rh.txt', 6039], de_corsairs: ['new/leg_darkelves.txt', 372], dm_screamers: ['new/leg_daemons.txt', 857] };
+  // Reglas que concede una OPCIÓN o un VOTO del propio libro (no figuran en «Special Rules:» de la unidad)
+  const GRANT7 = { stubborn: ['Questing Vow', 'Grail Vow', 'Exile’s Vow', 'Blessed Triptych'], immunePsy: ['Grail Vow'], veteran: ['Exile’s Vow', 'Knight’s Vow'] };
+  const OPT7 = (id, sid) => (sid === 'ambush' && /_(amb|snk|famb)(_|$)/.test(id)); // «Emboscadores» viene de una opción/linaje/doctrina de ejército, no del perfil
+  for (const { id, u, r: r0 } of globalThis.CMP6 || []) {
+    const r = O7[id] ? { f: O7[id][0], l: O7[id][1] } : r0;
+    if (!r || seen7.has(id) || u.variantOf) continue; seen7.add(id);
+    const L = (LINES[r.f] ||= fs.readFileSync(R + r.f, 'utf8').split('\n')); const blk = []; let tt = 0;
+    for (let k = r.l; k < Math.min(L.length, r.l + 70); k++) { if (/Troop Type:/.test(L[k] || '') && ++tt > 1) break; if (/^\s*(Vampire Counts\s*)?Magic Items\s*$|MAGIC ITEMS\s*$|^\s*Representing This Unit/i.test(L[k] || '')) break; if (tt >= 1 && k > r.l + 1 && isRow(L[k] || '')) break; blk.push(L[k] || ''); }
+    const left = blk.map((l) => l.slice(0, 105)); let txt = '';
+    for (let k = 0; k < left.length; k++) { const m = /Special Rules:\s*(.*)$/.exec(left[k]); if (m) { txt = m[1].replace(/\s{3,}\S.*$/, ''); for (let j = k + 1; j < Math.min(left.length, k + 5); j++) { const c = left[j].replace(/\s{3,}\S.*$/, '').trim(); if (!c || /^[A-Z][A-Za-z ]+:/.test(c) || /^[•"]/.test(c) || /^\*/.test(c)) break; if (/^[A-Z][a-z]+( [A-Za-z]+)*$/.test(c) && !/,$/.test(txt.trim()) && !/^\s*$/.test(c) && j > k + 1) break; txt += ' ' + c; } break; } }
+    if (!txt) continue; nU7++;
+    // partir por comas a profundidad 0
+    const items = []; { let d = 0, cur = ''; for (const ch of txt) { if (ch === '(') d++; if (ch === ')') d--; if (ch === ',' && d === 0) { items.push(cur.trim()); cur = ''; } else cur += ch; } if (cur.trim()) items.push(cur.trim()); }
+    const rules = items.map((it) => { const m = /^([A-Za-z’' \-&]+?)\s*(?:\(([^)]*)\))?\s*\*?\.?$/.exec(it.replace(/\s+/g, ' ')); return m ? { name: m[1].trim(), par: (m[2] || '').trim() } : null; }).filter(Boolean);
+    const ALLTXT = norm7(blk.join(' '));
+    const fam7 = [id, ...Object.keys(UNITS).filter((k) => k.startsWith(id + '_') && !UNITS[k].hidden)].map((k) => UNITS[k]);
+    // (a) parámetros
+    if (!u.mount) for (const rl of rules) {
+      let ok = null, what = '';
+      const par = rl.par.replace(/^(.*?)(?:,.*)$/, '$1');
+      if (R7.regen.test(rl.name) && /^\d\+$/.test(par)) { ok = fam7.some((x) => x.regen === parseInt(par, 10)); what = `regen=${par}`; }
+      else if (R7.stomp.test(rl.name) && /^(D\d(\+\d)?|\d)$/.test(par)) { ok = fam7.some((x) => String(x.stompN) === par); what = `stompN=${par}`; }
+      else if (R7.impact.test(rl.name) && /^(D\d(\+\d)?|\d)$/.test(par)) { ok = fam7.some((x) => x.impact && String(x.impact.n) === par); what = `impact.n=${par}`; }
+      else if (R7.indom.test(rl.name) && /^\d$/.test(par)) { ok = fam7.some((x) => (x.sr || []).includes('indom' + par) || (x.sr || []).includes('indom')); what = `indom${par}`; }
+      else if (R7.magres.test(rl.name) && /^-\d$/.test(par)) { ok = fam7.some((x) => (x.sr || []).some((q) => /^magRes/.test(q))); what = 'magRes'; }
+      if (ok === null) continue; nP++; if (process.env.MUT === 'Y' && R7.regen.test(rl.name)) ok = false;
+      if (!ok && !EX7[id + ':' + rl.name]) { bP++; bad4(`7a PARÁMETRO ${id} «${u.name}» (${r.f}:${r.l}): el libro da «${rl.name} (${rl.par})» y el motor no lo tiene (${what})`); }
+    }
+    // (b) inverso
+    const bookNames = new Set(rules.map((x) => norm7(x.name)));
+    for (const [sid, en] of Object.entries(INV7)) {
+      if (u.mount || !(u.sr || []).includes(sid)) continue; nInv++; let has = bookNames.has(norm7(en)) || ALLTXT.includes(norm7(en));
+      if (!has && (PAR7[sid] || []).some((pn) => bookNames.has(norm7(pn)) || ALLTXT.includes(norm7(pn)))) has = true;
+      if (!has && /^(closeOrder)$/.test(sid)) has = /Troop Type:[^\n]*(infantry|cavalry|chariot|monster|swarm|behemoth|war beasts)/i.test(blk.join('\n')) ; // Orden cerrado es de formación por tipo de tropa
+      if (!has && (GRANT7[sid] || []).some((pn) => ALLTXT.includes(norm7(pn)))) has = true;
+      if (!has && OPT7(id, sid)) has = true;
+      if (!has && errAdds(en)) { has = true; nErr++; }
+      if (process.env.MUT === 'Z' && sid === 'closeOrder') has = false;
+      if (!has && !EX7[id + ':' + sid]) { bInv++; bad4(`7b SOBRA ${id} «${u.name}» (${r.f}:${r.l}): el motor le da «${sid}» (${en}) y su bloque del libro no la nombra`); }
+    }
+  }
+  console.log(`Oráculo 7 (reglas especiales, 2ª auditoría): ${nU7} unidades con «Special Rules» leídas · (a) ${nP} parámetros (X) comparados, ${bP} discrepancias · (b) ${nInv} reglas del motor buscadas en el libro (${nErr} respaldadas por una errata «Add … to the list of special rules»), ${bInv} no nombradas`);
 }
 
 if (process.env.LISTA5) console.log('SIN FILA', NOROW.join(' '), '\nAMBIGUAS', AMBL.join(' '));
