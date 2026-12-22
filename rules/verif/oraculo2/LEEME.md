@@ -355,3 +355,4 @@ Tabla de monturas declarada a mano (Gran Águila, Dragón Forestal, Grifo AE, Hi
 
 ## v1006 — Oráculo 9 (cria9.mjs): tripulación y montura de carros
 Fuente: libro (rh.txt, fof.txt, new/*.txt) contrastado con tow.whfb.app (páginas de cada unidad). Corregido: lanza de caballería en carro de jabalí orco y carro de lobo goblin; Carros de Bestias con tripulación bestigor/gor/tuskgor por ranura y lanza gor; BS3 de la Guardia de Tumba. Mutaciones P y Q. Límites (bestigor con arma a dos manos) listados por el propio oráculo.
+v1007: Oráculo 9 ampliado a 84 comprobaciones (perfiles de Forsaken, Spawn, Pack Cats, Arachnarok, Troglodon, Glade Riders, Doomwheel, Necro Mortis; lanza de la dotación del Arachnarok); bestigor de los Carros de Bestias elige arma de mano / a dos manos por popup (wwSlot 3); mutación R; notas y límites abiertos impresos por el propio oráculo.

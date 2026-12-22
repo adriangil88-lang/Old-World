@@ -8674,7 +8674,7 @@ function step11Weapons(s, g, ev) {
       }
       // Carro de Guerra (aj_empire2.txt:1428-1440: «During the Combat phase, each member of the crew may choose to use either their unique weapon, or their hand weapon»)
       if (m === u && (d.slots || []).some((x) => x.wwSlot != null)) {
-        const NM = ['Bola y cadena', 'Alabarda de gancho', 'Atrapahombres'], L = [];
+        const NM = ['Bola y cadena', 'Alabarda de gancho', 'Atrapahombres', 'Arma a dos manos'], L = []; // v1006: [3] = tripulación bestigor de los Carros de Bestias (rh.txt:4372)
         for (const sl of d.slots.filter((x) => x.wwSlot != null)) { const i = sl.wwSlot, hz = 'u'; if (ask(u, 'ww' + i + ':', 'Carro de Guerra', `${u.name} (contra ${vs}): el tripulante con ${NM[i] || 'arma única'} ¿combate con ella o con su arma de mano?`, [['u', NM[i] || 'Arma única'], ['h', 'Arma de mano']], hz, 'wwHand') === 'h') L.push(i); }
         u.wwHand = L;
       }
