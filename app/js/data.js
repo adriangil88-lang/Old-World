@@ -7759,3 +7759,6 @@ for (const k of ['br_bowmen_fire', 'br_bowmen_stakes']) if (UNITS[k] && UNITS.br
   // Rey Enano con Escoltas de escudo (fof.txt:351-372): las armas a elegir (a dos manos / ballesta / arcabuz), pistola y escudo siguen disponibles; solo Escoltas de escudo sustituye al Juramento de piedra
   if (UNITS.dw_king_shield && UNITS.dw_king && !(UNITS.dw_king_shield.opts || []).length) UNITS.dw_king_shield.opts = UNITS.dw_king.opts.map((o) => ({ ...o }));
 }
+
+// v999b (oráculo 6c): Cola retorcida de los Acechadores Sepulcrales (rh.txt:5993-5998): Combat F, FP −1, Ataques adicionales (D3) por modelo (tirada separada por modelo), con esa arma
+for (const k of ['tk_stalkers', 'tk_stalkers_amb']) if (UNITS[k]) UNITS[k].slots = [{ n: 'rest' }, { xD3m: 1, apA: 1, abX: 0 }];

@@ -331,3 +331,7 @@ Sexto oráculo, independiente: lee de TODOS los libros (FoF, RH, Arcane Journals
 - **6b** (cuerpo a cuerpo con perfil propio, «Combat S+n AP»): 119 filas; bono de Fuerza, PA y Perforante frente a perfiles de combate de unidades, monturas, huecos de tripulación y objetos. Vómito de Troll (F3 PA2 automático) se verifica leyendo su código en `rules.js`.
 - Resultado: 204 filas, 0 discrepancias. Mutaciones `MUT=S` (45 fallos) y `MUT=M` (6) detectadas; ambas en `smoke_all.sh`.
 - Límite: el cotejo de combate es de existencia (algún perfil del motor lo iguala), no unidad a unidad, porque el motor reparte las armas entre campos distintos.
+
+### 6c — armas unidad a unidad (v1000)
+Dentro de `opciones.mjs` (usa el mismo emparejamiento unidad↔bloque del libro): las filas de arma (proyectil y «Combat») del bloque de CADA unidad deben estar en el perfil de ESA unidad del motor (o su base/variantes), no en cualquier otra. 72 unidades, 94 filas, 0 fuera. Mutación `MUT=U` detectada (en el smoke). Exenciones documentadas en `EX6C` con comprobación de código (Ushabti con arcos, Aguijón venenoso, pistolas de drakefuego en combate).
+**Hallazgo real corregido:** los **Acechadores Sepulcrales** no tenían la **Cola retorcida** (rh.txt:5993-5998: D3 Ataques adicionales por modelo con F y FP −1, «roll separately for each model»). Ahora ranura `xD3m` (data.js v999b + rules.js): tirada D3 por cada modelo.
