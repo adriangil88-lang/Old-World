@@ -214,6 +214,35 @@ for (const [id, u] of Object.entries(UNITS)) {
   console.log(`Oráculo 5b (web Renegade/Dogs of War): ${nW} unidades · ${nWk} opciones comparadas`);
 }
 
+
+// ───── 5c · Unidades SIN texto utilizable: Catai (PDF de imagen, sin capa de texto) y Carro de Orcos Negros (compartía bloque con el Carro de Orcos) ─────
+// Tabla leída A MANO de las páginas del PDF «Arcane Journal – Armies of Grand Cathay» (pág. libro 30 Maestros de la Puerta, 31 Magistrados, 29 Shugengan; web_v911.txt W11-LEVY/HAIL/CRANE/ASTRO)
+// y de aj_orcs.txt:1160-1172 (Black Orc Boar Chariots). Valor = coste de cada opción que el motor debe ofrecer (o de variante/objeto).
+{
+  const T = [
+    ['ct_gatemaster', 'Maestro de la Puerta: espada celestial +6', [6]], ['ct_gatekeeper', 'Guardián: espada celestial +6', [6]],
+    ['ct_gatemaster_horse', 'Maestro a caballo: espada +6 · lanza cathayana +4 · Caballo cathayano +16 (96−80)', [6, 4], 16, 'ct_gatemaster'],
+    ['ct_gatekeeper_horse', 'Guardián a caballo: espada +6 · lanza +4 · Caballo +16 (61−45)', [6, 4], 16, 'ct_gatekeeper'],
+    ['ct_shugengan', 'Señor Shugengan: espada +6 · lanza +4 · pistola de fuego de dragón +4 · armadura pesada +4 · nivel 3 +30 · nivel 4 +60', [6, 4, 4, 4, 30, 60]],
+    ['ct_shugengan_gen', 'General Shugengan: espada +6 · lanza +4 · pistola +4 · armadura pesada +4 · nivel 2 +30', [6, 4, 4, 4, 30]],
+    ['ct_levy', 'Leva Campesina (lanzas): armadura ligera +1 · Emboscadores +1', [1, 1]], ['ct_levy_bow', 'Leva Campesina (arcos): armadura ligera +1 · Emboscadores +1 (Escaramuzadores gratis)', [1, 1]],
+    ['ct_ironhail', 'Fusileros Granizo de Hierro: bombas de pólvora +2', [2]], ['ct_crane', 'Artilleros Grulla: Emboscadores +1 · Movimiento de reserva +2', [1, 2]],
+    ['black_chariot', 'Carro de Orcos Negros: tripulación (arma adicional +1 c/u =2 · adicional+dos manos =3 · dos manos c/u =4)', [2, 3, 4]],
+  ];
+  let n5c = 0, b5c = 0;
+  for (const [id, desc, costs, mount, baseId] of T) {
+    const u = UNITS[id]; n5c++;
+    if (!u) { fallos++; console.log('FALLO 5c unidad inexistente', id); continue; }
+    const ec = optList(id).filter((o) => o.cost > 0).map((o) => o.cost).sort((a, b) => a - b), bc = [...costs].sort((a, b) => a - b);
+    const okO = bc.every((c) => { const i = ec.indexOf(c); if (i < 0) return false; ec.splice(i, 1); return true; });
+    let okM = true; if (mount) okM = (u.ppm - UNITS[baseId].ppm) === mount;
+    if (!okO || !okM) { b5c++; fallos++; console.log(`FALLO 5c ${id}: ${desc} · motor ${JSON.stringify(optList(id).map((o) => o.id + ':' + o.cost))}${mount ? ' · Δppm ' + (u.ppm - UNITS[baseId].ppm) : ''}`); }
+  }
+  // estandarte del carro de Orcos Negros +10
+  { const d = DATA.unitCost('black_chariot', 1, true) - DATA.unitCost('black_chariot', 1, false); n5c++; if (d !== 10) { b5c++; fallos++; console.log(`FALLO 5c black_chariot: estandarte +10 (aj_orcs.txt:1172) · motor +${d}`); } }
+  console.log(`Oráculo 5c (Catai e imagen/sin bloque propio): ${n5c} unidades · ${b5c} discrepancias`);
+}
+
 // ───── 5d · TODAS las opciones con coste del libro (no solo armas/armadura): el número de opciones de cada coste del libro debe existir en el motor ─────
 {
   const CMD = /upgrade one|champion|standard bearer|musician|magic (items?|standard|banner)|purchase|runes?|up to a total|talisman|enchanted|arcane item|see page|\bspell|lore\b|wizard|level \d|mounted|be mounted|mount\b|warhorse|steed|barded|barding|special rule|per 1,000|0-1|replace the|replace .*special rule|ambushers|scouts|vanguard|skirmishers|veteran|drilled|stubborn|mark of|cult|chaos/i; // mando, objetos, magia, monturas y reglas especiales tienen sus propios oráculos (2-4) o dependen de la lista
