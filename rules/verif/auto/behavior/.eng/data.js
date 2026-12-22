@@ -357,7 +357,7 @@ export let RULES = {
   madAura: ['Aura enloquecedora', 'En tu subfase de Mando, cada unidad enemiga a 8" chequea Liderazgo; si falla sufre D3 impactos F3 sin armadura ni Regeneración.'],
   bileBlood: ['Sangre de bilis', 'Por cada Herida que pierde en combate, la unidad atacante sufre un impacto F4 FP −1.'],
   stonyStare: ['Mirada pétrea', 'Al inicio de cada fase de combate, los modelos enemigos en contacto chequean Iniciativa; si fallan sufren D3 impactos F2 sin armadura.'],
-  chariot: ['Carro', 'Perfil dividido; ruedas herradas: el terreno difícil es peligroso (un 1 cuesta D3 Heridas); plataforma de tiro de 360°; no se le pueden unir personajes.'],
+  chariot: ['Carro', 'Perfil dividido (carro, tripulación y bestias son un solo modelo). Ruedas herradas: el terreno difícil cuenta como peligroso, los obstáculos lineales son intransitables y un 1 en el chequeo de Terreno peligroso cuesta D3 Heridas. Ruedas que arrollan: solo se le puede unir un personaje que también tenga esta regla. Plataforma de tiro: visión de 360° para disparar y lanzar hechizos.'],
   hatredOrcs: ['Odio (Orcos y Goblins)', 'Repite las tiradas para impactar falladas en la primera ronda de combate contra Orcos y Goblins.'],
   resolute: ['Resolutos', '−1 a las tiradas de huida y de persecución (mínimo 1).'],
   gromrilArm: ['Armadura de gromril', 'Puede repetir los 1 naturales en las salvaciones por armadura.'],
