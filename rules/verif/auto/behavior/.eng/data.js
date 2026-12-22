@@ -7061,7 +7061,10 @@ for (const [k, a] of Object.entries(A_CHAR_TOTAL)) if (UNITS[k]) UNITS[k].A = a;
   for (const k of ['tk_cohort_cav', 'tk_cohort_cav_cc', 'tk_cohort_ca', 'tk_cohort_ca_cc']) if (UNITS[k]) UNITS[k].sr = [...new Set([...UNITS[k].sr.filter((x) => x !== 'regimental'), 'vanguard'])];
   // Carros de Tuskgor / Razorgor (RH p.4372, 4398): Colmillos afilados; Razorgor: Perforante (1) solo de la Razorgor
   UNITS.bm_tuskchariot.sr = [...new Set([...UNITS.bm_tuskchariot.sr, 'razorTusks'])];
-  Object.assign(UNITS.bm_razorchariot, { sr: [...new Set([...UNITS.bm_razorchariot.sr, 'razorTusks'])], slots: [NS({ n: 1, ws: 4, S: 4, I: 4 }), NS({ n: 1, ws: 4, S: 3, I: 3 }), NS({ n: 4, ws: 3, S: 5, I: 2, abX: 1 }), { n: 'rest' }] });
+  Object.assign(UNITS.bm_razorchariot, { sr: [...new Set([...UNITS.bm_razorchariot.sr, 'razorTusks'])], slots: [NS({ n: 1, ws: 4, S: 4, I: 4 }), NS({ n: 1, ws: 4, S: 3, I: 3, chS: 1, chAp: 1 }), NS({ n: 4, ws: 3, S: 5, I: 2, abX: 1 }), { n: 'rest' }] }); // v1006: la tripulación gor lleva lanza de caballería (rh.txt:4395; F+1 y FP −1 el turno que carga)
+  Object.assign(UNITS.bm_tuskchariot, { slots: [NS({ n: 1, ws: 4, S: 4, I: 4 }), NS({ n: 1, ws: 4, S: 3, I: 3, chS: 1, chAp: 1 }), NS({ n: 2, ws: 3, S: 4, I: 2 }), { n: 'rest' }] }); // v1006: tripulación bestigor (F4, I4) y gor (F3, I3, lanza) según rh.txt:4361-4373; antes todos con F4/I4 sin lanza
+  UNITS.tk_guardchariot.BS = 3; // v1006: Tomb Guard Crew BS3 (aj_tk2.txt:1307; el motor tenía 2)
+  for (const k of ['orc_boar_chariot', 'wolf_chariot']) UNITS[k].spear = true; // v1006: «Orc Crew/Goblin Crew: Hand weapons and cavalry spears» (rh.txt:1364, 1414)
   // Skaven / Daemons (Legends): perfiles exactos de tripulación
   SET('sk_greyseer_bell', { S: 3, W: 8, I: 5, A: 5, Ld: 7, mountAtk: { a: 3, S: 5, ap: 0, ab: 2, ws: 3, i: 4 }, slots: [NS({ n: 3, ws: 3, S: 5, I: 4, abX: 2 }), { n: 'rest' }] }); // Vidente Gris (HA3 F3 R4→T6 H3 I5 A2 Ld7) + Campana H5; Rata Ogro (HA3 F5 I4 A3, Perforante (2) solo del Rata Ogro)
   SET('sk_doomwheel', { BS: 3 }); // Brujo BS3
