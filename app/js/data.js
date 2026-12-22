@@ -336,7 +336,7 @@ export const RULES = {
   curse: ['Maldición de la Necrópolis', 'Si muere por un ataque enemigo, la unidad atacante chequea Liderazgo; si falla sufre D3 impactos F2.'],
   hatredHE: ['Odio (Altos Elfos)', 'Repite las tiradas para impactar falladas en la primera ronda de combate contra Altos Elfos.'],
   hatredDwarfs: ['Odio (Enanos)', 'Repite las tiradas para impactar falladas en la primera ronda de combate contra Enanos.'],
-  squigsWild: ['Garrapatos descontrolados', 'Si la manada huye de un combate, cada unidad a 2D6" sufre D3 impactos F5 FP −1 y la manada se retira.'],
+  squigsWild: ['Garrapatos descontrolados', 'Si la manada huye de un combate y contiene 5 o más Garrapatos, cada unidad (amiga o enemiga) a 2D6" sufre D3 impactos F5 FP −1, con +1 al D3 por cada 5 Garrapatos adicionales; después se la trata como destruida en combate y se retira del juego.'],
   trollVomit: ['Vómito de troll', 'En contacto: un ataque adicional al final que impacta automáticamente (F3, FP −2).'],
   masterBattle: ['Maestro de batalla', 'La unidad de caballeros a la que se une es Inmune a la psicología.'],
   witchHunt: ['No permitirás...', 'La Bruja: Odio a los Magos enemigos y Resistencia mágica (−2).'],
