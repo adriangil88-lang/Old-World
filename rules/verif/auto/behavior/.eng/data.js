@@ -185,7 +185,7 @@ export let RULES = {
   waaagh: ['¡Waaagh!', 'Una vez por partida, al inicio de tu turno: chequeo de Liderazgo. Si lo superas, hasta tu siguiente turno repite los 1 naturales para impactar y suma +1 al resultado de combate.'],
   fearElves: ['Miedo a los Elfos', 'Los Elfos de cualquier tipo causan Miedo a los modelos con esta regla.'],
   ignorePanic: ['Ignora el pánico', 'No hace chequeos de Pánico cuando una unidad amiga que no tenga también esta regla es destruida o rompe y huye del combate a 6\" o menos de ella, ni cuando una unidad amiga sin esta regla huye a través de ella. RH, «Ignora el pánico».'],
-  ignoreGobPanic: ['Ignora el pánico goblin', 'No hace chequeos de Pánico por la destrucción o huida de unidades de Goblins amigas.'],
+  ignoreGobPanic: ['Ignora el pánico goblin', 'No hace chequeos de Pánico cuando una unidad de Goblins amiga es destruida o rompe y huye del combate a 6" o menos de ella, ni cuando una unidad de Goblins amiga huye a través de ella (rh.txt:1962).'],
   holdLine: ['¡Mantened la línea!', 'El personaje y su unidad superan automáticamente los chequeos de Pánico.'],
   regen: ['Regeneración (5+)', 'Tras perder una Herida (antes de retirar bajas) tira un D6: con 5+ la recupera, aunque cuenta para la resolución del combate. Las reglas que afectan al valor de armadura no la afectan; no contra Ataques flamígeros (FAQ Core p.176).'],
   stupidity: ['Estupidez', 'Al empezar el turno, si no huye ni está trabada, chequeo de Liderazgo; si falla, hasta su próximo inicio de turno no puede mover (salvo huir), disparar, lanzar hechizos ni dispersar, y debe Aguantar si la cargan (FAQ p.178).'],
