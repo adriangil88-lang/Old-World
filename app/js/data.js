@@ -7675,3 +7675,87 @@ for (const [k, b] of Object.entries({ ok_tyrant_stone: 'ok_tyrant', ok_tyrant_th
   add('br_yeomen', [{ id: 'la', label: 'Armadura ligera', cost: 2, patch: { arm: 'light' } }, { id: 'sh', label: 'Escudos', cost: 1, patch: { avOpt: { shield: 1 } } }]); // fof.txt:3982 «Light armour +2, Shields +1»
   if (UNITS.dw_rangers) { const o = UNITS.dw_rangers.opts.find((x) => x.id === 'tr'); if (o) o.group = 'tx'; UNITS.dw_rangers.opts.push({ id: 'ta', label: 'Hachas arrojadizas (además de las ballestas)', cost: 1, group: 'tx', patch: { ranged2: { range: 9, s: 4, ap: 0, shots: 1, ab: 0, sr: ['quickShot'] } } }); } } // fof.txt:830-835 «Any unit may either: take throwing axes +1 / replace crossbows with throwing axes Free»
 for (const k of ['br_bowmen_fire', 'br_bowmen_stakes']) if (UNITS[k] && UNITS.br_bowmen) UNITS[k].opts = [...(UNITS[k].opts || []), ...UNITS.br_bowmen.opts.filter((o) => o.id === 'la')]; // fof.txt:3699 «The entire unit may take light armour +1 point per model»: las versiones con Estacas/Braseros también pueden llevar armadura ligera
+
+// ───── v998b (oráculo 5, opciones.mjs): «Lance / Cavalry spear (if appropriately mounted)» de los personajes montados ─────
+// Core «Lance»: modelos de tipo ‘cavalry’ o ‘monster’ (FAQ Core p.215); «Cavalry spear»: ‘cavalry’, ‘monster’ o ‘chariot’. Los libros dan la opción al personaje base; el motor solo la tenía en algunas monturas.
+{ const LN5 = [
+    ['we_lord_dragon', 'cs', 2],
+    ['we_lord_eagle', 'cs', 2],
+    ['we_captain_hawk', 'cs', 2],
+    ['orc_warboss_wyvern', 'cs', 2],
+    ['tk_king_dragon', 'cs', 2],
+    ['he_prince_griffon', 'cs', 2],
+    ['he_prince_griffon', 'ln', 4],
+    ['he_prince_moon', 'cs', 2],
+    ['he_prince_moon', 'ln', 4],
+    ['he_prince_star', 'cs', 2],
+    ['he_prince_star', 'ln', 4],
+    ['he_noble_eagle', 'cs', 2],
+    ['he_noble_eagle', 'ln', 4],
+    ['he_noble_griffon', 'cs', 2],
+    ['he_noble_griffon', 'ln', 4],
+    ['he_prince_sun', 'cs', 2],
+    ['he_prince_sun', 'ln', 4],
+    ['he_noble_sun', 'cs', 2],
+    ['he_noble_sun', 'ln', 4],
+    ['woc_lord_manticore', 'ln', 4],
+    ['woc_lord_dragon', 'ln', 4],
+    ['he_prince_tiranoc', 'cs', 2],
+    ['de_dreadlord_dragon', 'ln', 4],
+    ['lm_skchief_steg', 'cs', 4],
+    ['vc_count_dragon', 'ln', 4],
+    ['vc_count_terror', 'ln', 4],
+    ['de_dreadlord_manticore', 'ln', 4],
+    ['de_beastmaster_manticore', 'cs', 2],
+    ['orc_bigboss_boar', 'cs', 2],
+    ['black_warboss_boar', 'cs', 2],
+    ['black_bigboss_boar', 'cs', 2],
+    ['gob_warboss_spider', 'cs', 2],
+    ['gob_bigboss_spider', 'cs', 2],
+    ['gob_warboss_wolf', 'cs', 2],
+    ['gob_warboss_wolf_amb', 'cs', 2],
+    ['gob_bigboss_wolf', 'cs', 2],
+    ['gob_bigboss_wolf_amb', 'cs', 2],
+    ['lm_oldblood_carno', 'cs', 4],
+    ['lm_scar_carno', 'cs', 4],
+    ['tk_king_steed', 'cs', 2],
+    ['tk_king_barded', 'cs', 2],
+    ['tk_prince_steed', 'cs', 2],
+    ['tk_prince_barded', 'cs', 2],
+    ['tk_herald_steed', 'cs', 2],
+    ['tk_herald_barded', 'cs', 2],
+    ['woc_exalted_manticore', 'ln', 4],
+    ['woc_exalted_dragon', 'ln', 4],
+    ['woc_lord_daemon', 'ln', 4],
+    ['woc_exalted_daemon', 'ln', 4],
+    ['woc_aspiring_daemon', 'ln', 4],
+    ['woc_exalted_steed', 'ln', 4],
+    ['woc_aspiring_steed', 'ln', 4],
+    ['woc_aspiring_steed_amb', 'ln', 4],
+    ['he_noble_tiranoc', 'cs', 2],
+    ['ng_warboss_squig', 'cs', 2],
+    ['ng_bigboss_squig', 'cs', 2],
+  ];
+  for (const [id, k, c] of LN5) { const u = UNITS[id]; if (!u || (u.opts || []).some((o) => o.id === k)) continue; const g = (u.opts || []).find((o) => o.id === 'gw')?.group;
+    u.opts = [...(u.opts || []), k === 'ln' ? { id: 'ln', label: 'Lanza (si va montado adecuadamente)', cost: c, ...(g ? { group: g } : {}), patch: { set: { lance: true } } } : { id: 'cs', label: 'Lanza de caballería (si va montado adecuadamente)', cost: c, ...(g ? { group: g } : {}), patch: { set: { spear: true } } }]; }
+  // Bárbaros del Caos a dos manos con Emboscadores: unidades antiguas con el arma fija (como woc_marauders_gw): normEntry las convierte en la base + «Armas a dos manos»
+  if (UNITS.woc_marauders_gw_amb && UNITS.woc_marauders_amb) UNITS.woc_marauders_gw_amb.legacy = { to: 'woc_marauders_amb', opts: ['gw'] };
+  if (UNITS.woc_marauders_gw_famb && UNITS.woc_marauders_famb) UNITS.woc_marauders_gw_famb.legacy = { to: 'woc_marauders_famb', opts: ['gw'] };
+}
+
+// ───── v998c (oráculo 5): opciones de armadura que faltaban ─────
+{ const la = { id: 'la', label: 'Armadura ligera', cost: 1, patch: { arm: 'light' } };
+  // Jinetes de Araña (rh.txt:1216-1230): «The entire unit may take any of the following: Cavalry spears, Shortbows, Light armour +1»
+  if (UNITS.spider_riders && !UNITS.spider_riders.opts.some((o) => o.id === 'la')) UNITS.spider_riders.opts = [...UNITS.spider_riders.opts, la];
+  // Arqueros Esqueleto a caballo (rh.txt:5888-5905): «The entire unit may take light armour +1» también en las variantes de Corredores/Jinetes veteranos
+  for (const k of ['tk_horse_archers_cr', 'tk_horse_archers_mo']) if (UNITS[k] && !(UNITS[k].opts || []).some((o) => o.id === 'la')) UNITS[k].opts = [...(UNITS[k].opts || []), la];
+  // Príncipe y Noble de Caledor en Dragón Solar (fof.txt:6058-6075): «May replace light armour with: Heavy armour / Full plate armour»; el motor solo daba la pesada
+  for (const k of ['he_prince_sun', 'he_noble_sun']) if (UNITS[k] && !(UNITS[k].opts || []).some((o) => o.id === 'fp')) UNITS[k].opts = [...UNITS[k].opts, { id: 'fp', label: 'Armadura completa en vez de ligera', cost: 6, group: 'a', patch: { arm: 'plate' } }];
+}
+
+// ───── v998d (oráculo 5) ─────
+{ // Cavalry spear (+2) para personajes en carro: Core «Cavalry spear»: troop type ‘cavalry’, ‘monster’ o ‘chariot’ (rh.txt:5258, rh.txt:355-356)
+  for (const k of ['tk_king_chariot', 'black_warboss_chariot', 'black_bigboss_chariot']) { const u = UNITS[k]; if (u && !(u.opts || []).some((o) => o.id === 'cs')) { const g = (u.opts || []).find((o) => o.id === 'gw')?.group; u.opts = [...(u.opts || []), { id: 'cs', label: 'Lanza de caballería (si va montado adecuadamente)', cost: 2, ...(g ? { group: g } : {}), patch: { set: { spear: true } } }]; } }
+  // Rey Enano con Escoltas de escudo (fof.txt:351-372): las armas a elegir (a dos manos / ballesta / arcabuz), pistola y escudo siguen disponibles; solo Escoltas de escudo sustituye al Juramento de piedra
+  if (UNITS.dw_king_shield && UNITS.dw_king && !(UNITS.dw_king_shield.opts || []).length) UNITS.dw_king_shield.opts = UNITS.dw_king.opts.map((o) => ({ ...o }));
+}

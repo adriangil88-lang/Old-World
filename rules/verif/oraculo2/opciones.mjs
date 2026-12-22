@@ -6,7 +6,7 @@
 // El emparejamiento unidad↔fila es el del oráculo de perfiles (sin nombres: 9 características + puntos, fila ÚNICA en los libros de la facción).
 import fs from 'fs';
 import { DATA } from '../auto/behavior/engine.mjs';
-const { UNITS, unitCost, cmdAllowed } = DATA;
+const { UNITS, unitCost, cmdAllowed, ARROWS, hasBow } = DATA;
 const R = '/home/claude/old-world/rules/';
 const files = [...fs.readdirSync(R).filter((f) => /\.txt$/.test(f) && !/matched/.test(f)).map((f) => R + f), ...fs.readdirSync(R + 'new').filter((f) => /^(aj_|leg_|cathay_aj|cathay_dawn|renegade|battlemarch|sc_)/.test(f) && /\.txt$/.test(f)).map((f) => R + 'new/' + f)];
 const N = '(\\d{1,2}|-|—|–)';
@@ -112,11 +112,11 @@ const EXE4 = { bm_ungor_bow: 'variante: el arco corto sustituye a los escudos (r
 const ARM_MAN = { cd_wolfriders: [5, 'leg_chaosdwarfs.txt:366 «Hobgoblin Wolf Riders: Hand weapons, light armour and shields» (el Lobo Gigante no tiene piel acorazada)'] }; // compuestos montados: solo los que se han leído a mano (jinete+montura)
 const { optList } = DATA;
 const FAQBLK = { woc_marauders: ['new/faq_rh.txt', 300], woc_marauders_famb: ['new/faq_rh.txt', 300] };
-const KW = [['additional hand weapon', /arma(s)? de mano adicional/i], ['great weapon', /arma(s)? a dos manos/i], ['halberd', /alabarda/i], ['lance', /^lanzas?\b(?! de empuje| arroj)|(?<!en vez de )lanza(s)? de caballer/i], ['light armour', /^armadura ligera/i], ['heavy armour', /armadura pesada/i], ['full plate', /armadura completa/i], ['flail', /mayal/i], ['longbow', /arco largo/i], ['crossbow', /^ballesta(s)?\b/i], ['pistol', /pistola(?!s)|^pareja|par de pistolas/i], ['shield', /^escudos?\b/i], ['thrusting spear', /lanza(s)? de empuje/i], ['javelin', /jabalina/i], ['throwing axe', /hacha(s)? arrojadiz/i]];
-function optsBook(b) { // [{name, cost, unit}] de las viñetas de «Options:» (el nombre puede ocupar la línea anterior)
-  const i = b.findIndex((x) => /Options:/.test(x)); if (i < 0) return null; const col = b[i].indexOf('Options:'); const out = []; let buf = '', mand = false;
-  for (let k = i; k < b.length; k++) { if (k > i && /Special Rules:|Magic:|Troop Type:/.test(b[k] || '')) break; const t = (b[k] || '').slice(Math.max(0, col - 2)).replace(/\s{12,}.*/, '').replace(/^\s*Options:\s*/, ''); if (/^\s*•/.test(t)) mand = /must (take|be)/i.test(t) || /Or:?\s*$/.test(t); if (/^\s*[•\-–]/.test(t)) buf = ''; buf += ' ' + t.replace(/\.{3,}.*/, '').trim();
-    const m = /\+\s?(\d+)\s*points?(?:\s*per\s*(model|unit))?/i.exec(t); if (m && mand && /^\s*[\-–]/.test(t)) { buf = ''; continue; } if (m) { out.push({ name: buf.replace(/\+.*/, '').replace(/^[\s•\-–]+/, '').trim(), cost: +m[1], unit: /unit/i.test(m[2] || '') }); buf = ''; } }
+const KW = [['additional hand weapon', /arma(s)? de mano adicional/i], ['great weapon', /arma(s)? a dos manos/i], ['halberd', /alabarda/i], ['lance', /^lanzas?\b(?! de empuje| arroj)|(?<!en vez de )lanza(s)? de caballer/i], ['light armour', /^armadura ligera/i], ['heavy armour', /armadura pesada/i], ['full plate', /armadura completa/i], ['flail', /mayal|mangual/i], ['longbow', /arco largo/i], ['crossbow', /^ballesta(s)?\b(?! de repetici)/i], ['repeater crossbow', /^ballesta(s)? de repetici/i], ['pistol', /pistola(?!s)|^pareja de pistolas|par de pistolas/i], ['repeater handbow', /^arco de mano de repetici/i], ['brace of repeater handbows', /^pareja de arcos de mano de repetici/i], ['shield', /^escudos?\b/i], ['thrusting spear', /lanza(s)? de empuje/i], ['javelin', /jabalina/i], ['throwing axe', /hacha(s)? arrojadiz/i]];
+function optsBook(b, sk) { // [{name, cost, unit}] de las viñetas de «Options:» (el nombre puede ocupar la línea anterior)
+  const i = b.findIndex((x) => /Options:/.test(x)); if (i < 0) return null; const col = b[i].indexOf('Options:'); const out = []; let buf = '', mand = false, skp = false;
+  for (let k = i; k < b.length; k++) { if (k > i && /Special Rules:|Magic:|Troop Type:/.test(b[k] || '')) break; const t = (b[k] || '').slice(Math.max(0, col - 2)).replace(/\s{12,}.*/, '').replace(/^\s*Options:\s*/, ''); if (/^\s*•/.test(t)) skp = !!(sk && sk.test(t)); if (skp) { buf = ''; continue; } if (/^\s*•/.test(t)) mand = /must (take|be)/i.test(t) || /Or:?\s*$/.test(t); if (/^\s*[•\-–]/.test(t)) buf = ''; buf += ' ' + t.replace(/\.{3,}.*/, '').trim();
+    const m = /\+\s?(\d+)\s*points?(?:\s*per\s*(model|unit))?/i.exec(t); if (m && mand && /^\s*[\-–]/.test(t)) { buf = ''; continue; } if (m) { out.push({ name: buf.replace(/\+.*/, '').replace(/^[\s•\-–]+/, '').trim(), cost: +m[1], unit: /unit/i.test(m[2] || '') }); buf = ''; } else if (/\.{3,}/.test(t)) buf = ''; }
   return out;
 }
 // Unidades cuyo perfil comparte fila (y bloque de opciones) con otra unidad del libro: el emparejamiento por fila no da SU bloque, así que no se comparan (motivo en cada una)
@@ -125,27 +125,155 @@ let nU = 0, nSkip = 0, nOk = 0, nKW = 0;
 // Mutaciones de la autoprueba (mutaciones5.mjs): MUT5=<n> rompe UNA opción y el oráculo debe fallar
 { const cs = (id, oid, c) => { UNITS[id].opts.find((o) => o.id === oid).cost = c; }, rm = (id, oid) => { UNITS[id].opts = UNITS[id].opts.filter((o) => o.id !== oid); };
   const M = { 1: () => cs('woc_chosen', 'fp', 3), 2: () => cs('dw_runelord', 'fp', 4), 3: () => cs('dw_quarrellers', 'gw', 3), 4: () => cs('vc_blackknights', 'ln', 3), 5: () => cs('br_yeomen', 'la', 1), 6: () => cs('tk_necroknights', 'cgw', 4), 7: () => rm('bm_ungor', 'sp'), 8: () => cs('demigryph_knights', 'fp', 4), 9: () => cs('dw_rangers', 'ta', 0), 10: () => cs('woc_chosen_knights', 'ln', 3) };
-  if (process.env.MUT5 && M[process.env.MUT5]) M[process.env.MUT5](); } const EXO5 = { 'de_beastmaster:lance': 'lanza de caballería solo montado: el motor la ofrece en las versiones montadas (leg_darkelves.txt:169)', 'br_yeoman_guard:halberd': '«Polearms +1» del libro = Alabardas de asta del motor; «Halberds» es gratis (aj_bretonnia.txt:1436-1438)', 'de_warriors:crossbow': 'las ballestas repetidoras son otra unidad del mismo bloque (leg_darkelves.txt:342)' };
+  if (process.env.MUT5 && M[process.env.MUT5]) M[process.env.MUT5](); } const EXO5 = { 'de_beastmaster:lance': 'lanza de caballería solo montado: el motor la ofrece en las versiones montadas (leg_darkelves.txt:169)', 'br_yeoman_guard:halberd': '«Polearms +1» del libro = Alabardas de asta del motor; «Halberds» es gratis (aj_bretonnia.txt:1436-1438)', 'woc_horsemen:shield': 'faq_rh.txt:336-367 actualiza el perfil de los Jinetes Bárbaros (Arcane Journal – Razing of Westerland, aj_westerland.txt:1809 «Hand weapons, light armour and shields»): escudos de serie, sin opción de escudos', 'woc_horsemen:javelin': 'ídem: la FAQ del perfil no deja jabalinas (faq_rh.txt:336-367)',
+  'woc_horsemen_amb:shield': 'ídem', 'woc_horsemen_amb:javelin': 'ídem', 'woc_horsemen_famb:shield': 'ídem', 'woc_horsemen_famb:javelin': 'ídem',
+  'bm_ungor_bow:thrusting spear': 'rh.txt:4114-4128: «Or: May replace shields with shortbows» — los arcos cortos son la alternativa excluyente a las lanzas de empuje/arrojadizas', 'bm_ungor_bow_amb:thrusting spear': 'ídem',
+  'lm_skirmishers:javelin': 'la opción «Cerbatanas en vez de jabalinas y escudos» (+1) es el «Blowpipes +1» del libro; «Javelins and shields» es gratis (leg_lizardmen.txt:300-302)',
+  'road_wardens_p:pistol': 'es la versión con pistolas (aj_empire.txt:1327 «replace crossbows with braces of pistols +1»): el +1 ya está en su precio base' };
+// Unidades cuyo perfil comparte fila con otra del libro (varias unidades en un mismo bloque): se fija a mano el bloque del libro y qué viñetas son de OTRA unidad del mismo bloque
+const BLK5 = {
+  emp_archers: ['fof.txt', 2343], br_squires: ['fof.txt', 3626], dw_warriors: ['fof.txt', 673], dw_warriors_gw: ['fof.txt', 673],
+  he_spearmen: ['fof.txt', 6294, /Elven Archers/], he_spearmen_lc: ['fof.txt', 6294, /Elven Archers/], he_spearmen_mc: ['fof.txt', 6294, /Elven Archers/], he_spearmen_lcmc: ['fof.txt', 6294, /Elven Archers/],
+  he_archers: ['fof.txt', 6294, /Elven Spearmen/], he_archers_lc: ['fof.txt', 6294, /Elven Spearmen/],
+  de_warriors: ['new/leg_darkelves.txt', 341, /Repeater Crossbowmen/],
+  he_prince: ['fof.txt', 6058], he_prince_h: ['fof.txt', 6058], he_prince_griffon: ['fof.txt', 6058], he_prince_moon: ['fof.txt', 6058], he_prince_star: ['fof.txt', 6058], he_prince_sun: ['fof.txt', 6058], he_prince_tiranoc: ['fof.txt', 6058], he_noble: ['fof.txt', 6058], he_noble_eagle: ['fof.txt', 6058], he_noble_griffon: ['fof.txt', 6058], he_noble_sun: ['fof.txt', 6058], he_noble_tiranoc: ['fof.txt', 6058], he_noble_h: ['fof.txt', 6058],
+  tk_horse_archers: ['rh.txt', 5888], tk_horse_archers_cr: ['rh.txt', 5888], tk_horse_archers_mo: ['rh.txt', 5888],
+  emp_grandmaster: ['fof.txt', 1895], emp_chaptermaster: ['fof.txt', 1895], br_duke: ['fof.txt', 3362], br_baron: ['fof.txt', 3362], br_paladin: ['fof.txt', 3362], br_duke_hippo: ['fof.txt', 3362], br_baron_pegasus: ['fof.txt', 3362], br_duke_peg: ['fof.txt', 3362], br_duke_rpeg: ['fof.txt', 3362], br_baron_peg: ['fof.txt', 3362], br_baron_hippo: ['fof.txt', 3362], br_paladin_peg: ['fof.txt', 3362], br_paladin_rpeg: ['fof.txt', 3362], dm_prince: ['new/leg_daemons.txt', 939], ok_slaughter_cauldron: ['new/leg_ogres.txt', 135], dw_slayers_g: ['fof.txt', 1067], vc_corpsecart: ['new/leg_vampires.txt', 775], steam_tank: ['fof.txt', 2740], emp_general_griffon: ['fof.txt', 1799], emp_general_igriffon: ['fof.txt', 1799],
+  cd_blackorcs: ['rh.txt', 786], cd_blackboss: ['rh.txt', 356], wolf_riders_amb_hp: ['rh.txt', 1261],
+  de_crossbows: ['new/leg_darkelves.txt', 346, /Dark Elf Warriors/], lm_skpriest: ['new/leg_lizardmen.txt', 147, /A Skink Chief may/], lm_skpriest_ancient: ['new/leg_lizardmen.txt', 147, /A Skink Chief may/], bm_ungor_amb: ['rh.txt', 4114], road_wardens: ['aj_empire.txt', 1319], road_wardens_p: ['aj_empire.txt', 1319],
+};
+const LEG = [], HID = [], NOROW = [], AMBL = []; let nLeg = 0, nHid = 0;
 for (const [id, u] of Object.entries(UNITS)) {
-  if (u.variantOf || !u.faction || u.mount || u.cat === 'mach' || u.faction === 'ct' || SKIP.test(id) || EXENTOS[id] || EXE4[id] || AMBIG[id]) { nSkip++; continue; }
+  if (!u.faction || SKIP.test(id)) continue;
+  // Unidades antiguas con equipo fijo: normEntry las convierte en «unidad base + opciones» (legacy:{to,opts}); se comprueba que el destino y cada opción existen y se compara la base
+  if (u.legacy) { nLeg++; const t = UNITS[u.legacy.to]; for (const o of u.legacy.opts || []) if (!t || !(t.opts || []).some((x) => x.id === o)) { fallos++; console.log(`FALLO LEGACY ${id}: la opción «${o}» no existe en ${u.legacy.to}`); } continue; }
+  if (u.hidden || u.list === '_none') { nHid++; continue; } if (/^(rc_|imp_ogres$|orc_ogre_bulls$|dw_impmerc)/.test(id)) continue; // los de la web Renegade/Dogs of War se comprueban en 5b // no se ofrece en el editor de ejércitos
   const st = NM.map((k) => u[k] || 0); const pool = FF[u.faction]?.size ? rows.filter((r) => FF[u.faction].has(r.f)) : rows;
-  const ex = pool.filter((r) => !diffs(st, r, u).length && (u.ppm == null || r.pts === u.ppm || r.pts0 === u.ppm)); if (ex.length !== 1) { nSkip++; continue; }
-  const r = ex[0]; const bk = optsBook(FAQBLK[id] ? block({ f: FAQBLK[id][0], l: FAQBLK[id][1] }) : block(r)); nU++; const cita = `${r.f}:${r.l}`; if (!bk) { nOk++; continue; }
+  let r, bk, cita, viaBase = null, multi = null;
+  if (BLK5[id]) { const [f, l, sk] = BLK5[id]; r = { f, l }; bk = optsBook(block(r), sk); cita = `${f}:${l}`; }
+  else {
+    // fof.txt: Elfos Silvanos < línea 5900 · Altos Elfos ≥ 5900
+    const FILEONLY5 = { de: ['new/leg_darkelves.txt'], lm: ['new/leg_lizardmen.txt'], vc: ['new/leg_vampires.txt'], sk: ['new/leg_skaven.txt'], dm: ['new/leg_daemons.txt'], ok: ['new/leg_ogres.txt'], cd: ['new/leg_chaosdwarfs.txt'], he: ['fof.txt', 'new/aj_highelves.txt'] }; // libros propios de cada facción: evita emparejar con filas idénticas de otra (Altos Elfos ↔ Elfos Oscuros)
+    const exact = (uu) => { const s2 = NM.map((k) => uu[k] || 0); let pl = FF[uu.faction]?.size ? rows.filter((r) => FF[uu.faction].has(r.f)) : rows; if (FILEONLY5[uu.faction]) pl = pl.filter((r) => FILEONLY5[uu.faction].includes(r.f)); if (uu.faction === 'he') pl = pl.filter((r) => r.f !== 'fof.txt' || r.l >= 5900); return pl.filter((x) => !diffs(s2, x, uu).length && (uu.ppm == null || x.pts === uu.ppm || x.pts0 === uu.ppm)); };
+    let ex = exact(u), via = ''; for (let p = id; !ex.length && p.includes('_');) { p = p.slice(0, p.lastIndexOf('_')); const bu = UNITS[p]; if (bu && bu.faction === u.faction && !bu.legacy && bu.cat === u.cat && (bu.cat === 'char' || (!/chariot|_cc$|_sons$|_em$|_shield$|_bb$/.test(id) && /_(amb|famb|gw|hb|ph|l|sh|sp|sk|mc|lc|lcmc|mo|ca|p|w1|w2)$/.test(id)))) { ex = exact(bu); if (ex.length) { via = ` (vía ${p})`; viaBase = bu; } } } if (!ex.length) { NOROW.push(id); nSkip++; continue; }
+    const fq = FAQBLK[id] || (viaBase && FAQBLK[viaBase.id]); const bks = ex.map((x) => optsBook(fq ? block({ f: fq[0], l: fq[1] }) : block(x))); const sg = (b) => JSON.stringify(b && b.map((x) => x.cost).sort((a, c) => a - c));
+    if (new Set(bks.map(sg)).size > 1) { AMBL.push(id); multi = bks.map((b, i) => ({ b, cita: `${ex[i].f}:${ex[i].l}` })); }
+    r = ex[0]; bk = bks[0]; cita = `${r.f}:${r.l}${via}`;
+  }
+  nU++; if (!bk) { nOk++; continue; }
   const eng = optList(id).map((o) => ({ cost: o.cost, label: (o.label || '').replace(/\(.*?\)/g, '').trim() }));
 
-  const SUFKW = { hb: 'halberd', ph: 'halberd', l: 'lance', gw: 'great weapon', sh: 'shield', sp: 'thrusting spear' };
-  const varCost = (en) => [...new Set(Object.entries(UNITS).filter(([vid, vu]) => vid.startsWith(id + '_') && SUFKW[vid.slice(id.length + 1)] === en && vu.ppm != null && u.ppm != null && vu.ppm - u.ppm > 0).map(([, vu]) => vu.ppm - u.ppm))];
-  let bad = 0;
+  const SUFKW = { hb: 'halberd', ph: 'halberd', l: 'lance', gw: 'great weapon', sh: 'shield', sp: 'thrusting spear', p: 'pistol' };
+  const varCost = (en) => [...new Set(Object.entries(UNITS).filter(([vid, vu]) => vid.startsWith(id + '_') && SUFKW[vid.slice(id.length + 1)] === en && vu.ppm != null && u.ppm != null && vu.ppm - u.ppm > 0 && !vu.legacy).map(([, vu]) => vu.ppm - u.ppm))];
+  const cmpBk = (bk, cita) => { const res = []; let nk = 0;
   const cav = /Cav|char/i.test(u.tt || '') || u.cat === 'char';
   for (const [en, es0] of KW) {
     const es = en === 'lance' && !cav ? /(?<!en vez de )lanza(s)? de caballer/i : en === 'thrusting spear' && !cav ? /lanza(s)? de empuje|^lanzas?$/i : es0;
-    const bc = [...new Set(bk.filter((x) => { const n = x.name.toLowerCase(); if (en === 'shield') return /(take|given|replace) (a |any |the )?shields?\b/.test(n) && !/armour|barding|replace shields/.test(n) || /^shields?\b/.test(n); if (en === 'light armour') return /light armour/.test(n) && !/replace light armour|heavy|full plate/.test(n); if (en === 'heavy armour') return /heavy armour/.test(n) && !/full plate/.test(n); if (en === 'lance') return /\blances?\b|cavalry spears?/.test(n) && !/appropriately mounted/.test(n); if (en === 'thrusting spear') return /thrusting spears?\b/.test(n); if (en === 'handgun') return n.includes(en) && !/repeater/.test(n); return n.includes(en); }).map((x) => x.cost))];
-    let ec = [...new Set(eng.filter((o) => es.test(o.label) && o.cost > 0).map((o) => o.cost))]; if (!ec.length) ec = varCost(en);
-    if (!bc.length && !ec.length) continue; nKW++;
+    // Core «Lance»: modelos de tipo ‘cavalry’ o ‘monster’ (FAQ Core p.215); «Cavalry spear»: ‘cavalry’, ‘monster’ o ‘chariot’
+    const bc = [...new Set(bk.filter((x) => { const n = x.name.toLowerCase(); if (en === 'shield') return /(take|given|replace) (a |any |the )?shields?\b/.test(n) && !/armour|barding|replace shields/.test(n) || /^shields?\b/.test(n); if (en === 'light armour') return /light armour/.test(n) && !/replace light armour|heavy|full plate/.test(n); if (en === 'heavy armour') return /heavy armour/.test(n) && !/full plate/.test(n); if (en === 'lance') { if (!/\blances?\b|cavalry spears?/.test(n) || /replace (their |the )?(lances?|cavalry spears?)/.test(n)) return false; if (!/appropriately mounted|if mounted/.test(n)) return true; const tt = u.tt || ''; return /\blance/.test(n) ? (u.mount ? !/Char$/.test(tt) : /Cav$/.test(tt)) : (u.mount ? true : /Cav$|Char$/.test(tt)); } if (en === 'thrusting spear') return /thrusting spears?\b/.test(n); if (en === 'handgun') return n.includes(en) && !/repeater/.test(n); if (en === 'crossbow') return /crossbows?\b(?!men)/.test(n) && !/replace (their |the )?crossbows?|repeater/.test(n); if (en === 'repeater crossbow') return /repeater crossbows?\b(?!men)/.test(n); if (en === 'repeater handbow') return /repeater handbow/.test(n) && !/brace/.test(n); if (en === 'brace of repeater handbows') return /brace of repeater handbows/.test(n); return n.includes(en); }).map((x) => x.cost))];
+    let ec = [...new Set([...eng.filter((o) => es.test(o.label) && o.cost > 0).map((o) => o.cost), ...varCost(en)])];
+    if (viaBase && SUFKW[id.slice(viaBase.id.length + 1)] === en) { if (bc.length) { nk++; const d = u.ppm - viaBase.ppm; if (!bc.includes(d)) { res.push(`OPCIONES ${id} «${u.name}» (${cita}) ${en} incluido en el precio de la variante: libro +${bc.join('/')} · variante +${d}`); } } continue; }
+    if (!bc.length && !ec.length) continue; nk++;
     if (EXO5[id + ':' + en]) continue;
-    if (JSON.stringify(bc.sort((a, b) => a - b)) !== JSON.stringify(ec.sort((a, b) => a - b))) { bad++; bad4(`OPCIONES ${id} «${u.name}» (${cita}) ${en}: libro +${bc.join('/') || '—'} · motor +${ec.join('/') || '—'}`); }
+    if (JSON.stringify(bc.sort((a, b) => a - b)) !== JSON.stringify(ec.sort((a, b) => a - b))) { if (process.env.DUMP5 && !ec.length) (globalThis.DUMP ||= []).push({ id, fam: en, costs: bc, pairs: bk.filter((x) => /lance|cavalry spear/i.test(x.name)).map((x) => [x.name, x.cost]), names: bk.filter((x) => bc.includes(x.cost) && (es0.test(x.name.toLowerCase()) || x.name.toLowerCase().includes(en) || /lance|cavalry spear/i.test(x.name))).map((x) => x.name) }); res.push(`OPCIONES ${id} «${u.name}» (${cita}) ${en}: libro +${bc.join('/') || '—'} · motor +${ec.join('/') || '—'}`); }
   }
-  if (!bad) nOk++;
+  return { res, nk }; };
+  if (!bk && multi) bk = (multi.find((m) => m.b) || {}).b; if (!bk) { nOk++; continue; }
+  let out = cmpBk(bk, cita); if (multi) for (const m of multi) { if (!m.b) continue; const o2 = cmpBk(m.b, m.cita); if (!o2.res.length) { out = o2; break; } }
+  (globalThis.CMP5 ||= []).push({ id, u, bk: out.bkUsed || bk, cita }); nKW += out.nk; for (const m of out.res) bad4(m); if (!out.res.length) nOk++;
 }
-console.log(`Oráculo 5 (opciones): ${nU} unidades con fila única (${nSkip} omitidas) · ${nKW} opciones de arma/armadura comparadas · ${nOk} unidades sin discrepancias · ${fallos} discrepancias`);
+
+// ───── 5b · Unidades de la web de Renegade Crowns / Dogs of War (new/renegade_web.txt): «Options: … +N» frente a las opciones del motor ─────
+{
+  const SRC = [['new/renegade_web.txt', /^-{20,}/], ['new/web_v910.txt', /^## \[/], ['new/web_v911.txt', /^## \[/]];
+  const WL = Object.fromEntries(SRC.map(([f]) => [f, fs.readFileSync(R + f, 'utf8').split('\n')]));
+  const FW = [['great weapon', /great weapons?|arma a dos manos/, /arma(s)? a dos manos/i], ['halberd', /halberds?/, /alabarda/i], ['lance', /\blances?\b|cavalry spears?|\blanza|appropriately mounted/, /^lanzas? de caballer|^lanzas?\b(?! de empuje)/i], ['thrusting spear', /thrusting spears?/, /lanzas? de empuje/i], ['crossbow', /crossbows?/, /ballesta/i], ['handgun', /handguns?/, /arcabu[cz](es)?\b(?! lanz)/i], ['brace of pistols', /brace of pistols/, /par de pistolas/i], ['pistol', /^(ranged[^)]*\)?:?\s*)?pistol/, /^pistolas?\b(?! ogra)/i], ['shield', /shields?|escudo/, /^escudos?\b/i], ['full plate', /full plate/, /armadura completa/i], ['heavy armour', /heavy armour|\bpesada|armadura pesada/, /armadura pesada/i], ['light armour', /light armour|armadura ligera/, /armadura ligera/i], ['additional hand weapon', /additional hand weapons?|arma (de mano )?adicional/, /arma(s)? de mano adicional/i], ['morning star', /morning star/, /lucero/i], ['warbow', /warbows?/, /arco(s)? de guerra/i], ['shortbow', /shortbows?/, /arcos? cortos?/i], ['blunderbuss', /blunderbuss/, /trabuco/i], ['flail', /flail|mangual/, /mayal|mangual/i], ['ironfist', /ironfist/, /pu\u00f1o de hierro/i], ['light cannon', /light cannon/, /ca\u00f1\u00f3n ligero/i], ['ogre pistol', /ogre pistol/, /pistola ogra/i]];
+  const SEC = { 'renegade-captain': ['rc_prince', 'rc_prince_h', 'rc_captain', 'rc_captain_h'], 'outcast-wizard': ['rc_wizard1', 'rc_wizard1_h', 'rc_wizard2', 'rc_wizard2_h', 'rc_wizard3', 'rc_wizard3_h'], 'veteran-sellswords': ['rc_vsellswords', 'rc_vsellswords_ph'], 'sellsword-infantry': ['rc_sellswords', 'rc_sellswords_ph'], 'freeblade-knights': ['rc_freeblades'], 'hireling-outriders': ['rc_outriders'], 'veteran-freeblades': ['rc_vfreeblades'], 'border-princes-brigands': ['rc_brigands'], 'badlands-ogre-bulls': ['orc_ogre_bulls'], 'imperial-dwarf-mercenaries': ['dw_impmerc'], 'imperial-ogres': ['imp_ogres'], 'cult-magister': ['woc_magister'], 'champion-of-ruin': ['woc_champion_ruin', 'woc_champion_ruin_steed', 'woc_champion_ruin_daemon', 'woc_champion_ruin_dragon', 'woc_champion_ruin_chariot'], 'chieftain-of-ruin': ['bm_chieftain_ruin', 'bm_chieftain_ruin_tusk'] };
+  const VARSUF = { gw: 'great weapon', sp: 'thrusting spear', xb: 'crossbow', hg: 'handgun' };
+  let nW = 0, nWk = 0;
+  for (const [slug, ids] of Object.entries(SEC)) {
+    let W, endRx, fW; for (const [f, e] of SRC) { const i = WL[f].findIndex((x) => x.includes('/unit/' + slug)); if (i >= 0) { W = WL[f]; endRx = e; fW = f; break; } } if (!W) { fallos++; console.log('FALLO WEB sección no encontrada', slug); continue; }
+    const i0 = W.findIndex((x) => x.includes('/unit/' + slug)); let i1 = i0 + 1; while (i1 < W.length && !endRx.test(W[i1])) i1++;
+    const txt = W.slice(i0, i1).join('\n'); const oi = txt.search(/Options:|Required \(|Optional:|Opciones:/); const body = oi < 0 ? '' : txt.slice(oi).split(/Special rules:|Dogs of War:|Paraphrase|Reglas:|Montura:/)[0].replace(/[«»]/g, '').replace(/\[ANOMALY[^\]]*\]/g, (m) => /full plate/.test(m) ? ' full plate +4 ' : ' ');
+    const bw = {}; const add = (nm, c) => { const n = nm.toLowerCase().trim(); for (const [fam, re] of FW) if (re.test(n)) { (bw[fam] ||= new Set()).add(c); if (/if mounted|appropriately mounted/.test(n)) (bw.__mounted ||= new Set()).add(fam); return; } };
+    for (const m of body.matchAll(/(?:take|taking|MUST take)\s+([^()+;]+?)\s*\(\+(\d+) per model\)/gi)) for (const nm of m[1].split(/ or |, /)) add(nm, +m[2]);
+    for (const m of body.matchAll(/([A-Za-z][A-Za-z' ]{2,34}?)\s*(?:\(|instead of light )?\)?\s*\+(\d+)/g)) add(m[1].replace(/^.*(?::|;|,|\.|\bone of|\(one\)|instead of light| to)\s+/, ''), +m[2]);
+    for (const id of ids) {
+      const u = UNITS[id]; if (!u) { fallos++; console.log('FALLO WEB unidad inexistente', id); continue; }
+      const vars = Object.entries(UNITS).filter(([vid]) => vid.startsWith(id + '_') && VARSUF[vid.slice(id.length + 1)]);
+      const eng = optList(id).filter((o) => o.cost > 0 && !/^(Origen infame|Proscrito|Caballeros Proscritos|Duelista)/.test(o.label || '')).map((o) => ({ cost: o.cost, label: (o.label || '').replace(/\(.*?\)/g, '').trim() }));
+      const mounted = !!(u.mount || /_h$/.test(id) || u.cat === 'cav'); nW++; let bad = 0;
+      for (const [fam, , es] of FW) {
+        if (fam === 'lance' && !mounted && bw.__mounted?.has('lance') && bw.lance?.size === 1) continue;
+        const bc = [...(bw[fam] || [])]; const ec = new Set(eng.filter((o) => es.test(o.label)).map((o) => o.cost)); for (const [vid, vu] of vars) if (VARSUF[vid.slice(id.length + 1)] === fam && vu.ppm > u.ppm) ec.add(vu.ppm - u.ppm);
+        if (!bc.length && !ec.size) continue; nWk++;
+        if (JSON.stringify(bc.sort((a, b) => a - b)) !== JSON.stringify([...ec].sort((a, b) => a - b))) { fallos++; if (fallos <= MAXF) console.log(`FALLO OPCIONES(web) ${id} «${u.name}» (${fW}:${i0 + 1}) ${fam}: libro +${bc.join('/') || '—'} · motor +${[...ec].join('/') || '—'}`); bad++; }
+      }
+    }
+  }
+  console.log(`Oráculo 5b (web Renegade/Dogs of War): ${nW} unidades · ${nWk} opciones comparadas`);
+}
+
+// ───── 5d · TODAS las opciones con coste del libro (no solo armas/armadura): el número de opciones de cada coste del libro debe existir en el motor ─────
+{
+  const CMD = /upgrade one|champion|standard bearer|musician|magic (items?|standard|banner)|purchase|runes?|up to a total|talisman|enchanted|arcane item|see page|\bspell|lore\b|wizard|level \d|mounted|be mounted|mount\b|warhorse|steed|barded|barding|special rule|per 1,000|0-1|replace the|replace .*special rule|ambushers|scouts|vanguard|skirmishers|veteran|drilled|stubborn|mark of|cult|chaos/i; // mando, objetos, magia, monturas y reglas especiales tienen sus propios oráculos (2-4) o dependen de la lista
+  // EXENCIONES documentadas de 5d: la opción existe en el motor por otra vía, o el libro la reserva a otra unidad/fila.
+  const EX5D = [
+    [/^we_/, /Arcane bodkins|Hagbane tips|Swiftshiver shards|Moonfire shot|Trueflight arrows|Additional hand weapon/i, 'flechas encantadas: comprobadas en 5e (tabla ARROWS); arma de mano adicional ya en opts'],
+    [/^(he_|we_)/, /Arcane bodkins|Hagbane tips|Swiftshiver shards|Moonfire shot|Trueflight arrows/i, 'flechas encantadas: 5e'],
+    [/^br_duke/, /Questing Vow|Grail Vow/i, 'fof.txt:3378 "A Baron or Paladin may replace the Knight’s Vow": el Duque ya tiene el Voto del Grial de serie'],
+    [/^(dw_king|dw_thane)/, /Oathstone|Shieldbearers/i, 'Piedra de juramento = objeto dw_oathstone (+15); Escoltas de escudo = variante dw_king_shield (+62 = +60 escoltas +2 escudo)'],
+    [/^(dw_runelord|dw_runesmith)/, /Oathstone/i, 'Piedra de juramento = objeto dw_oathstone (+15)'],
+    [/^dw_slayers/, /Giant Slayers/i, 'Matagigantes = variante dw_slayers_g (+7)'],
+    [/^dw_miners/, /blasting/i, 'Errata web_v907 (Page 26 Miners): cargas de demolición +1 por modelo, no +2 (data.js:7601)'],
+    [/^(crossbowmen|handgunners)$/, /replace crossbows|light armour/i, 'cambiar ballestas por arcabuces = unidad handgunners (+1); armadura ligera = opción la'],
+    [/^bm_ungor_bow/, /Thrusting spears|Throwing spears/i, 'alternativa "Or: shortbows" del libro (EXO5)'],
+    [/^(de_corsairs)$/, /Any unit of/i, 'fila compartida con Guerreros Oscuros/Ballesteros de Repetición; cada uno tiene sus opciones'],
+    [/^de_beastmaster$/, /cavalry spear|shield/i, 'lanza de caballería solo si monta (variantes de montura, ver LN5); escudo +2 = sh'],
+    [/^squig_hoppers$/, /Cavalry spears|Shortbows|Light armour/i, 'cs y la modelados; el arco corto no existe en la fila de Saltagarrapatos (fila Bounder Squigs)'],
+    [/^we_waystalker$/, /Moonfire shot|Trueflight arrows|additional hand weapon|light armour/i, 'flechas: 5e; arma adicional y armadura ligera ya en opts (we_waystalker 2× +3)'],
+    [/^bm_primalhounds$/, /Any unit may/i, 'Ungor Ravager +7 = unidad aliada incluida en la lista, no opción de equipo'],
+  ];
+  let nEx = 0, nVar = 0;
+  let nU5 = 0, nB = 0, nM = 0; const seen = new Set();
+  for (const { id, u, bk, cita } of globalThis.CMP5 || []) {
+    if (seen.has(id) || !bk) continue; seen.add(id); nU5++;
+    const bc = bk.filter((x) => !CMD.test(x.name) && x.cost > 0 && !/^\s*$/.test(x.name)).map((x) => x.cost);
+    const ec = optList(id).filter((o) => o.cost > 0).map((o) => o.cost);
+    const cnt = (a) => a.reduce((m, c) => (m[c] = (m[c] || 0) + 1, m), {});
+    const cb = cnt(bc), ce = cnt(ec); nB += bc.length;
+    // coste cubierto por una variante de la unidad (montura, caldero, escoltas, reliquia…): diferencia de ppm o extraCost
+    const vc = new Set(); if (u.extraCost) vc.add(u.extraCost);
+    const sib = Object.entries(UNITS).filter(([k, v]) => v.faction === u.faction && !v.legacy && (k === id || k.startsWith(id + '_') || id.startsWith(k + '_') || k.split('_').slice(0, 2).join('_') === id.split('_').slice(0, 2).join('_') || k.startsWith(id.slice(0, 11)) || id.startsWith(k.slice(0, 11)))).map(([, v]) => v);
+    for (const a of sib) { if (a.extraCost) vc.add(a.extraCost); for (const b of sib) { const d = Math.abs((a.ppm || 0) - (b.ppm || 0)); if (d > 0) vc.add(d); } }
+    for (const [c, n] of Object.entries(cb)) if ((ce[c] || 0) < n) {
+      const names = bk.filter((x) => x.cost == c && !CMD.test(x.name)).map((x) => x.name);
+      const ex = EX5D.find(([ri, rn]) => ri.test(id) && names.every((nm) => rn.test(nm)));
+      if (ex) { nEx++; continue; }
+      if ((ce[c] || 0) + (vc.has(+c) ? n : 0) >= n) { nVar++; continue; }
+      nM++; fallos++; bad4(`5d ${id} (${cita}) libro ${n}× +${c} · motor ${ce[c] || 0}×  [${names.map((x) => x.slice(0, 40)).join(' | ')}]`);
+    }
+  }
+  console.log(`Oráculo 5d (todas las opciones con coste): ${nU5} unidades · ${nB} opciones del libro · ${nM} sin equivalente en el motor (${nEx} con exención documentada · ${nVar} cubiertas por una variante de la unidad)`);
+}
+
+// ───── 5e · Flechas encantadas de los Elfos Silvanos (Arcane bodkins, Hagbane tips, Moonfire shot, Swiftshiver shards, Trueflight arrows): coste y quién puede llevarlas ─────
+{
+  const AK = { 'arcane bodkins': 'bodkin', 'hagbane tips': 'hag', 'moonfire shot': 'moon', 'swiftshiver shards': 'swift', 'trueflight arrows': 'true' };
+  let nA = 0, nAu = 0, bad = 0; const seen = new Set();
+  for (const { id, u, bk, cita } of globalThis.CMP5 || []) {
+    if (seen.has(id) || !bk) continue; seen.add(id);
+    const ar = bk.filter((x) => AK[x.name.toLowerCase().replace(/^[\s\-–•]+/, '').replace(/\s*\(.*$/, '').trim()]); const offered = ar.length > 0;
+    if (u.faction !== 'wood' && !offered) continue;
+    if (!ARROWS) continue; nAu++;
+    for (const x of ar) { const k = AK[x.name.toLowerCase().replace(/^[\s\-–•]+/, '').replace(/\s*\(.*$/, '').trim()], a = ARROWS[k]; nA++; const exp = u.cat === 'char' ? a?.flat : a?.pm; if (!a || exp !== x.cost) { bad++; fallos++; bad4(`FLECHAS ${id} (${cita}) ${x.name}: libro +${x.cost}${u.cat === 'char' ? '' : '/modelo'} · motor ${a ? '+' + exp : 'no existe'}`); } }
+    // EXENCIÓN documentada: el Señor en Dragón Forestal (fof.txt:5475) usa el aliento como único perfil de disparo del motor; la longbow del jinete no se modela aparte.
+    if (id === 'we_lord_dragon') continue;
+    if (offered !== !!hasBow(id)) { bad++; fallos++; bad4(`FLECHAS ${id} (${cita}): el libro ${offered ? 'ofrece' : 'no ofrece'} flechas encantadas y el motor ${hasBow(id) ? 'las permite' : 'no las permite'}`); }
+  }
+  console.log(`Oráculo 5e (flechas encantadas): ${nAu} unidades · ${nA} tipos de flecha comparados · ${bad} discrepancias`);
+}
+if (process.env.LISTA5) console.log('SIN FILA', NOROW.join(' '), '\nAMBIGUAS', AMBL.join(' '));
+if (process.env.DUMP5) fs.writeFileSync('/tmp/dump5.json', JSON.stringify(globalThis.DUMP || []));
+console.log(`Oráculo 5 (opciones): ${nU} unidades comparadas (${nLeg} antiguas verificadas contra su base · ${nHid} ocultas · ${nSkip} sin bloque propio) · ${nKW} opciones de arma/armadura comparadas · ${nOk} unidades sin discrepancias · ${fallos} discrepancias`);
 process.exitCode = fallos ? 1 : 0;
