@@ -5,5 +5,7 @@ cd "$(dirname "$0")/../.." || exit 1; fail=0
 python3 -I tools/auditoria/registro.py | head -20; python3 -I tools/auditoria/registro.py >/dev/null || fail=1
 echo "== oráculo 4 (equipo, armadura, tipo de tropa, magia, mando)"; node rules/verif/oraculo2/equipo.mjs > /tmp/smoke_eq.txt 2>&1 || { fail=1; grep -E "FALLO|Oráculo 4" /tmp/smoke_eq.txt | head -8; }; tail -4 /tmp/smoke_eq.txt | cut -c1-200
 echo "== oráculo 5 (opciones de equipo)"; node rules/verif/oraculo2/opciones.mjs > /tmp/smoke_op.txt 2>&1 || { fail=1; grep -E "FALLO|Oráculo 5" /tmp/smoke_op.txt | head -8; }; tail -1 /tmp/smoke_op.txt | cut -c1-200
+echo "== oráculo 6 (armas de unidad: proyectil y cuerpo a cuerpo)"; node rules/verif/oraculo2/armas_unidad.mjs > /tmp/smoke_a6.txt 2>&1 || { fail=1; grep -E "FALLO|Oráculo 6" /tmp/smoke_a6.txt | head -8; }; tail -1 /tmp/smoke_a6.txt | cut -c1-200
+for m in S M; do MUT=$m node rules/verif/oraculo2/armas_unidad.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 6 NO se detecta"; fail=1; }; done
 for t in ui/pw.mjs ui/fanatico_toque.mjs ui/skedit_iphone.mjs ui/ultra_movil.mjs ui/pop_fit.mjs ui/menu_azar.mjs ui/ed_informe.mjs; do echo "== $t"; node rules/verif/$t > /tmp/smoke_ui.txt 2>&1 || { fail=1; tail -5 /tmp/smoke_ui.txt; }; grep -c "  ok" /tmp/smoke_ui.txt | sed 's/^/  comprobaciones ok: /'; done
 [ $fail = 0 ] && echo "SMOKE OK" || { echo "SMOKE FALLA"; exit 1; }

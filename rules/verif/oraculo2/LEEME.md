@@ -324,3 +324,10 @@ Ya no hay unidades excluidas: 615 unidades comparadas (30 antiguas verificadas c
 - **5e** (flechas encantadas de los Elfos Silvanos): 34 unidades, 70 tipos de flecha, coste y quién puede llevarlas frente a la tabla `ARROWS` (excepción: Señor en Dragón Forestal, cuyo único perfil de disparo es el aliento).
 Fallos reales corregidos en data.js (bloques v998b-d): lanza / lanza de caballería en ~56 personajes montados; armadura ligera en Saltagarrapatos y Arqueros a Caballo de TK; armadura completa en Príncipe/Noble del Sol; lanza de caballería en carros (Rey TK, Jefes Orcos Negros); Rey Enano con escudo: armas y escudo.
 - **5c** (sin texto utilizable): Catai (PDF de imagen sin capa de texto; opciones leídas a mano de las páginas 25, 26 y 27 y de web_v911) y el Carro de Orcos Negros (aj_orcs.txt:1160-1172, incl. estandarte +10): 12 unidades, 0 discrepancias. Los arcabuceros se verifican con la fila de Tropas Estatales (fof.txt:2275, vía 5d). Ya no queda ninguna unidad sin verificar.
+
+## Oráculo 6 — armas de unidad (`armas_unidad.mjs`, v1000)
+Sexto oráculo, independiente: lee de TODOS los libros (FoF, RH, Arcane Journals, Legends, web, Core) las tablas de armas con perfil propio y exige que cada fila exista en el motor.
+- **6** (proyectil, «R / S / AP / Special Rules»): 85 filas; alcance, Fuerza, Perforación y, si el texto dice Armour Bane (X) / Flaming, el perfil del motor lo lleva. Excepciones documentadas: Trollhammer (errata `faq_fof.txt:41`: F5) y el Arcabuz de Von Trickschotte (objeto con el perfil en su texto).
+- **6b** (cuerpo a cuerpo con perfil propio, «Combat S+n AP»): 119 filas; bono de Fuerza, PA y Perforante frente a perfiles de combate de unidades, monturas, huecos de tripulación y objetos. Vómito de Troll (F3 PA2 automático) se verifica leyendo su código en `rules.js`.
+- Resultado: 204 filas, 0 discrepancias. Mutaciones `MUT=S` (45 fallos) y `MUT=M` (6) detectadas; ambas en `smoke_all.sh`.
+- Límite: el cotejo de combate es de existencia (algún perfil del motor lo iguala), no unidad a unidad, porque el motor reparte las armas entre campos distintos.
