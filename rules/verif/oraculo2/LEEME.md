@@ -419,3 +419,9 @@ Lee de los libros las tablas «Stone Thrower / Black Powder / Ironblaster / Scra
 Mutaciones: A (celda de la tabla Black Powder) y B (celda de la Ironblaster) deben salir con código 1.
 LÍMITE ABIERTO (impreso por el oráculo): tabla del Cañón Infernal (Free at Last/Chomp/Blooood, modelada como «Furia enjaulada»), Burlok y Cañonada de vapor «dos Averías» (solo se lee su nota), dirección aleatoria del Warp Lightning.
 Resultado v1023: 0 fallos; el motor ya cumplía todas las tablas (sin cambios en app/js).
+
+## Oráculo 22 (v1023) — Cañón Infernal, Cañonada de vapor, Burlok (`infernal22.mjs`)
+Cierra los límites abiertos del oráculo 21. Lee de rh.txt la «Hellcannon Misfire Table» (1 ¡Free at Last!, 2-4 ¡Chomp!, 5-6 ¡Blooood!) y que tanto el Doomfire como Furia enjaulada tiran en ella; y de leg_chaosdwarfs/aj_dwarfs2 las notas de la Cañonada de vapor y del Martillo de fragua de Burlok. Fuerza el motor por la Avería del dado de Artillería, por el fallo de Liderazgo de Furia enjaulada (beginStrategy), por 1 y 2 Averías de la Cañonada y por los seis resultados del dado de Burlok (33 casos).
+**Desviación real encontrada y corregida en v1023:** una Avería en el dado de Artillería del Doomfire usaba la tabla genérica (explota / pierde Herida / pffft) en vez de la tabla del Cañón Infernal. Ahora `hellTable()` (rules.js) sirve a ambos caminos, con ventana de tabla previa, y «¡Sangre!» en el disparo mueve 3D6" de inmediato.
+Mutaciones A (celda de la tabla) y B (dados de la Cañonada) deben salir con código 1.
+LÍMITE ABIERTO: «Ligado al infierno» sobre el Cañón Infernal no probado; dirección del movimiento de «¡Sangre!» decidida por el motor.

@@ -4293,7 +4293,23 @@ function ogreMisfire(s, u, ev) {
   if (r <= 3) { u.weaponOff = 'game'; logE(ev, `${u.name}: avería grave, ya no puede disparar esta arma en toda la partida`, { k: 'misfire', id: u.id, owner: u.owner }); return false; }
   u.weaponOff = s.turn + 1; logE(ev, `${u.name}: avería, no dispara este turno ni durante la próxima ronda`, { k: 'misfire', id: u.id, owner: u.owner }); return false;
 }
+// Tabla de Averías del Cañón Infernal (rh.txt «Hellcannon Misfire Table»): 1 ¡Liberado al fin! (3D6": D6 impactos F5 FP−1 a toda unidad, amiga o enemiga; el cañón se retira como baja), 2-4 ¡Ñam! (se retira un Sirviente), 5-6 ¡Sangre! (se mueve 3D6" con Movimiento aleatorio, como en Movimientos obligatorios).
+// Se usa tanto en Furia enjaulada (inicio de turno) como cuando sale «Avería» en el dado de Artillería de su Doomfire («using … the Hellcannon Misfire table»). now = durante el disparo: el movimiento es inmediato.
+function hellTable(s, hc, ev, now) {
+  const p = hc.owner;
+  ackD(s, own(hc), 'hmf:' + hc.id, 'Tabla de Averías del Cañón Infernal', () => [`${hc.name}: tira un D6 en la tabla de Averías del Cañón Infernal${has(hc, 'hellbound') ? ' con −1 (Ligado al infierno)' : ''}.`, [TB_HELLMF]]);
+  const m = rzD6(s, 'beginStrategy:13') - (has(hc, 'hellbound') ? 1 : 0);
+  if (m <= 1) {
+    const [ra, rb, rc] = [rzD6(s, 'beginStrategy:14'), rzD6(s, 'beginStrategy:15'), rzD6(s, 'beginStrategy:16')], rad = ra + rb + rc;
+    logE(ev, `${hc.name}: ¡Liberado al fin! El Demonio se libera (${rad}")`, { k: 'misfire', id: hc.id, owner: p });
+    for (const g of s.units.filter((x) => x.models > 0 && x !== hc && unitDist(x, hc) <= rad)) { const b0 = g.models, rs = woundAndSave(s, g, rzD6(s, 'beginStrategy:17'), 5, 1, {}); applyWounds(g, rs.through); logE(ev, `${g.name} sufre el estallido (${b0 - g.models} bajas)`, { k: 'hit', id: g.id, owner: g.owner, wounds: rs.through, at: { x: g.x, y: g.y } }); if (g.models <= 0) destroy(s, g, ev); }
+    if (now) { hc.wounds = 0; hc.models = 0; } else destroy(s, hc, ev);
+  } else if (m <= 4) { hc.handlers = Math.max(0, (hc.handlers ?? 3) - 1); logE(ev, `${hc.name}: ¡Ñam! pierde un Sirviente (${hc.handlers} restantes)`, { k: 'hold', id: hc.id, owner: p }); }
+  else if (now) { announce(CUR, ev, `${hc.name}: ¡Sangre! rompe las cadenas y se mueve 3D6" de inmediato (movimiento aleatorio)`, { k: 'hold', id: hc.id, owner: p }); hc.cagedMove = true; hc.moved = false; const a0 = s.active; s.active = p; randomMoves(s, ev, hc); s.active = a0; }
+  else { hc.cagedMove = true; announce(CUR, ev, `${hc.name}: ¡Sangre! rompe las cadenas y se mueve 3D6" en movimientos obligatorios`, { k: 'hold', id: hc.id, owner: p }); }
+}
 function misfire(s, u, ev) {
+  if (has(u, 'cagedFury')) { hellTable(s, u, ev, true); return true; }
   ackD(s, own(u), 'mf:' + u.id, 'Tabla de Averías', () => [`${u.name} ha sufrido una Avería: tira un D6 en la tabla de Averías${has(u, 'hellbound') ? ' con −1 (Ligado al infierno)' : ''}.`, [TB_MISFIRE, tbMods('Modificadores a la tirada (regla por regla)', [['Ligado al infierno', has(u, 'hellbound') ? -1 : 0]])]]);
   const r = rzD6(s, 'misfire:1') - (has(u, 'hellbound') ? 1 : 0); // Ligado al infierno: −1 en la tabla de Avería
   if (r === 1) { logE(ev, `¡${u.name} explota!`, { k: 'misfire', id: u.id, owner: u.owner }); u.wounds = 0; u.models = 0; return true; }
@@ -4301,6 +4317,7 @@ function misfire(s, u, ev) {
   logE(ev, `${u.name} falla el disparo (pffft)`, { k: 'misfire', id: u.id, owner: u.owner });
   return true;
 }
+const TB_HELLMF = tbList('Tabla de Averías del Cañón Infernal (Hellcannon Misfire Table)', 'D6', [['1', '¡Liberado al fin! Toda unidad (amiga o enemiga) a 3D6" sufre D6 impactos de F5 FP−1; el Cañón Infernal se retira como baja'], ['2-4', '¡Ñam! Se retira uno de sus Sirvientes enanos del Caos'], ['5-6', '¡Sangre! Rompe las cadenas y se mueve 3D6" con Movimiento aleatorio']]);
 const ART = [2, 4, 6, 8, 10, 'M'];
 const artDie = (s) => ART[rzD6(s, 'artDie:1') - 1];
 // dado de artillería de una máquina con Runas de Forja (un solo uso por runa: repite una Avería)
@@ -10004,14 +10021,7 @@ function beginStrategy(s, ev) {
     for (const hc of s.units.filter((x) => x.models > 0 && x.owner === p && has(x, 'cagedFury'))) {
       const [ca, cb] = rzD2(s, 'beginStrategy:12', thLd(() => ldOf(s, hc)));
       if ((ca === 1 && cb === 1) || (!(ca === 6 && cb === 6) && ca + cb <= ldOf(s, hc))) continue;
-      const m = rzD6(s, 'beginStrategy:13');
-      if (m === 1) {
-        const [ra, rb, rc] = [rzD6(s, 'beginStrategy:14'), rzD6(s, 'beginStrategy:15'), rzD6(s, 'beginStrategy:16')], rad = ra + rb + rc;
-        logE(ev, `${hc.name}: ¡Liberado al fin! El Demonio se libera (${rad}")`, { k: 'misfire', id: hc.id, owner: p });
-        for (const g of s.units.filter((x) => x.models > 0 && x !== hc && unitDist(x, hc) <= rad)) { const b0 = g.models, rs = woundAndSave(s, g, rzD6(s, 'beginStrategy:17'), 5, 1, {}); applyWounds(g, rs.through); logE(ev, `${g.name} sufre el estallido (${b0 - g.models} bajas)`, { k: 'hit', id: g.id, owner: g.owner, wounds: rs.through, at: { x: g.x, y: g.y } }); if (g.models <= 0) destroy(s, g, ev); }
-        destroy(s, hc, ev);
-      } else if (m <= 4) { hc.handlers = Math.max(0, (hc.handlers ?? 3) - 1); logE(ev, `${hc.name}: ¡Ñam! pierde un Sirviente (${hc.handlers} restantes)`, { k: 'hold', id: hc.id, owner: p }); }
-      else { hc.cagedMove = true; announce(CUR, ev, `${hc.name}: ¡Sangre! rompe las cadenas y se mueve 3D6" en movimientos obligatorios`, { k: 'hold', id: hc.id, owner: p }); }
+      hellTable(s, hc, ev, false);
     }
   });
   T('gkret', 'Regreso del Caballero Verde', s.units.some((x) => x.gkReturn && x.models <= 0 && x.owner === p), () => {
