@@ -425,3 +425,9 @@ Cierra los límites abiertos del oráculo 21. Lee de rh.txt la «Hellcannon Misf
 **Desviación real encontrada y corregida en v1023:** una Avería en el dado de Artillería del Doomfire usaba la tabla genérica (explota / pierde Herida / pffft) en vez de la tabla del Cañón Infernal. Ahora `hellTable()` (rules.js) sirve a ambos caminos, con ventana de tabla previa, y «¡Sangre!» en el disparo mueve 3D6" de inmediato.
 Mutaciones A (celda de la tabla) y B (dados de la Cañonada) deben salir con código 1.
 LÍMITE ABIERTO: «Ligado al infierno» sobre el Cañón Infernal no probado; dirección del movimiento de «¡Sangre!» decidida por el motor.
+
+## Oráculo 23 (v1024) — Hellbound / Ligado al infierno (`ligado23.mjs`)
+Lee de leg_chaosdwarfs.txt las 4 opciones «May have the Hellbound special rule … +N points» (Demonio de Hierro +35, Gritamuertes/Mortero/Cañón de Magma +30) y el texto de la regla (Salvación especial 6+ contra heridas no mágicas, Miedo —Terror si ya lo tenía—, Ataques mágicos, repetir un dado de dispersión/Artillería una vez por partida, −1 a toda tirada en tabla de Avería). Comprueba coste y reglas, la Salvación especial con woundAndSave real y dados forzados (no mágico 6 salva, 5 no; mágico no salva) y la tabla de Avería con −1 disparando las tres máquinas (32 comprobaciones).
+**Desviación real corregida en v1024:** con Ligado al infierno una tirada natural de 1 en la tabla de Avería (1−1 = 0) caía en «pierde 1 Herida» en vez de «destruida»; ahora «1 o menos» = destruida (`misfire()` en rules.js).
+Mutaciones A (coste), B (Salvación) y C (celda de la tabla) deben salir con código 1.
+LÍMITE ABIERTO: la repetición «una vez por partida» solo se prueba ya gastada; elegirla es un popup del jugador.

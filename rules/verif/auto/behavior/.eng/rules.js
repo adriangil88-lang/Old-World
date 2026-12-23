@@ -4311,8 +4311,8 @@ function hellTable(s, hc, ev, now) {
 function misfire(s, u, ev) {
   if (has(u, 'cagedFury')) { hellTable(s, u, ev, true); return true; }
   ackD(s, own(u), 'mf:' + u.id, 'Tabla de Averías', () => [`${u.name} ha sufrido una Avería: tira un D6 en la tabla de Averías${has(u, 'hellbound') ? ' con −1 (Ligado al infierno)' : ''}.`, [TB_MISFIRE, tbMods('Modificadores a la tirada (regla por regla)', [['Ligado al infierno', has(u, 'hellbound') ? -1 : 0]])]]);
-  const r = rzD6(s, 'misfire:1') - (has(u, 'hellbound') ? 1 : 0); // Ligado al infierno: −1 en la tabla de Avería
-  if (r === 1) { logE(ev, `¡${u.name} explota!`, { k: 'misfire', id: u.id, owner: u.owner }); u.wounds = 0; u.models = 0; return true; }
+  const r = rzD6(s, 'misfire:1') - (has(u, 'hellbound') ? 1 : 0); // Ligado al infierno: −1 en la tabla de Avería (un 1 con −1 = 0 sigue siendo «1 o menos»: destruida)
+  if (r <= 1) { logE(ev, `¡${u.name} explota!`, { k: 'misfire', id: u.id, owner: u.owner }); u.wounds = 0; u.models = 0; return true; }
   if (r <= 4) { applyWounds(u, 1); u.disabledUntil = s.turn + 1; logE(ev, `${u.name} sufre un fallo grave y pierde 1 herida (no dispara hasta el final del turno siguiente)`, { k: 'misfire', id: u.id, owner: u.owner }); return true; }
   logE(ev, `${u.name} falla el disparo (pffft)`, { k: 'misfire', id: u.id, owner: u.owner });
   return true;
