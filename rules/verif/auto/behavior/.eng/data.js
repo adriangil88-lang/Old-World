@@ -1835,7 +1835,7 @@ export let UNITS = {
     ranged: { range: 48, s: 6, ap: 3, shots: 1, ab: 0, lightning: true, cumbersome: true }, sr: ['skirmish', 'moveOrFire'],
     blurb: 'Rayo de disformidad: línea de 8D6", un impacto por modelo bajo la línea con F = dado de artillería, PA −3; tabla de averías propia.' }),
   sk_plagueclaw: u({ id: 'sk_plagueclaw', faction: 'sk', name: 'Catapulta de Garra de Plaga', cat: 'mach', tt: 'war', comp: 'rare', ppm: 110, min: 1, max: 1, files: 1,
-    M: 5, WS: 3, BS: 3, S: 3, T: 6, crewT: 4, W: 4, I: 2, A: 3, randA: 'D3+3', Ld: 6, Sv: 7, baseW: 50, baseD: 100,
+    M: 5, WS: 3, BS: 3, S: 3, T: 6, crewT: 4, crewW: 3, W: 4, I: 2, A: 3, randA: 'D3+3', Ld: 6, Sv: 7, baseW: 50, baseD: 100,
     ranged: { range: 72, minRange: 12, s: 2, ap: 3, cs: 4, cap: 3, shots: 1, indirect: true, bombard: true, blast5: true, alwaysW: 6, dmg: '1', cumbersome: true }, sr: ['skirmish', 'bombard', 'moveOrFire', 'stubborn'],
     blurb: 'Catapulta de Garra de Plaga (12-72", plantilla de 5", F2 (4), PA −3; un 6 natural para herir siempre hiere).' }),
   sk_warpfire: u({ id: 'sk_warpfire', faction: 'sk', name: 'Lanzallamas de Disformidad', tt: 'regInf', comp: 'special', ppm: 75, min: 1, max: 1, files: 1,

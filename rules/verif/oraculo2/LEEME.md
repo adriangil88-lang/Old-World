@@ -437,3 +437,9 @@ Lee de todos los libros las filas de perfil con dados en M (Engendro del Caos, E
 **Desviación real corregida en v1025:** el motor movía siempre la tirada completa y cargaba siempre que llegaba; ahora el jugador decide con popup (cuánto avanza hasta el máximo y si entra en contacto) y la IA lo decide por autoaprendizaje (`randCharge`/`randDist`).
 Mutaciones A (dado del Carro Bomba) y B (distancia) deben salir con código 1.
 LÍMITE ABIERTO: «usa el menor resultado» con modelos de distinto movimiento en una unidad, Ceder terreno 2" y Contracarga D3+1" de estas unidades, y Urgencia Arcana (solo texto).
+
+## Oráculo 25 (v1026) — Perfil partido de las máquinas de guerra (`maquinas25.mjs`)
+El Oráculo 3 no podía emparejar las unidades de varias filas. Este lee de los libros los 27 bloques «máquina (T, W, puntos) + dotación (M WS BS S T W I A Ld)» (incluidas las erratas de puntos de web_v907 —Cañón 95, Órgano 115, Lanzallamas 120, Lanzavirotes Garra de Águila 70— y la FAQ de los Cortagoblins, dotación W y A = 2) y comprueba en el motor coste, T/W de la máquina y las nueve características de la dotación (crewT/crewW). Toda máquina del motor debe estar emparejada o exenta con motivo.
+**Desviación real corregida en v1026:** la dotación de la Catapulta de Garra de Plaga tiene 3 Heridas (la máquina 4) y el motor le daba 4 (`crewW: 3` en data.js).
+Mutaciones A (coste) y B (se deshace la corrección) deben salir con código 1.
+LÍMITE ABIERTO (impreso por el oráculo): 18 máquinas exentas con motivo (Cathay por texto OCR, variantes «Función sobre forma» y con Cargador ogro, Cañón Infernal, Motor Mortis, Cañón de Calaveras, Príncipes Fronterizos).
