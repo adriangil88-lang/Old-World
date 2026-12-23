@@ -26,6 +26,8 @@ echo "== oráculo 15 (variantes y sub-efectos de Órdenes, Carro, Chayal…)"; n
 for m in A B C D; do MUT=$m node rules/verif/oraculo2/reglas15.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 15 NO se detecta"; fail=1; }; done
 echo "== oráculo 16 (referencias cruzadas y vocabulario)"; node rules/verif/oraculo2/reglas16.mjs > /tmp/smoke_r16.txt 2>&1 || { fail=1; echo "FALLO: el oráculo 16 supera su línea base de discrepancias"; }; grep "^Oráculo 16\|^LÍMITE" /tmp/smoke_r16.txt | cut -c1-230
 for m in P Q R; do MUT=$m node rules/verif/oraculo2/reglas16.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 16 NO se detecta"; fail=1; }; done
+echo "== oráculo 17 (listas de composición por unidad: categorías, límites, mínimos)"; node rules/verif/oraculo2/listasunidad.mjs > /tmp/smoke_l17.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_l17.txt | head -8; }; grep "^Oráculo 17\|^LÍMITE" /tmp/smoke_l17.txt | cut -c1-230
+for m in M1 M2 M3 M4 M5 M6; do MUT=$m node rules/verif/oraculo2/listasunidad.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 17 NO se detecta"; fail=1; }; done
 echo "== oráculo 13 (texto de los objetos)"; node rules/verif/oraculo2/textos13.mjs > /tmp/smoke_t13.txt 2>&1 || { fail=1; grep "FALLO\|REVISAR" /tmp/smoke_t13.txt | head -8; }; grep "^Oráculo 13" /tmp/smoke_t13.txt | cut -c1-260
 for m in T U; do MUT=$m node rules/verif/oraculo2/textos13.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 13 NO se detecta"; fail=1; }; done
 for m in S M; do MUT=$m node rules/verif/oraculo2/armas_unidad.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 6 NO se detecta"; fail=1; }; done

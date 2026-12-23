@@ -27,7 +27,7 @@ function ejercicio(f, units) {
   const k = 3 + Math.floor(rnd() * 6);
   for (let i = 0; i < k; i++) { const t = pick(units), u = UNITS[t]; if (u.cat === 'char' && rnd() < 0.5) continue; a.push({ type: t, models: u.min + Math.floor(rnd() * 3) * (u.max > u.min ? 1 : 0) }); }
   for (const e of a) { const u = UNITS[e.type]; e.models = Math.max(u.min, Math.min(e.models, u.max || e.models)); }
-  const na = normArmy(a), byAt = (L) => { const c0 = catsOf(na, 'grand', L), b = { char: 0, core: 0, special: 0, rare: 0, merc: 0 }; let k = Math.max(1, Math.floor(L / 1000)); na.forEach((e, i) => { if (!e.models) return; let c = c0[i]; if (e.type === 'we_scouts' && c === 'special' && k > 0) { k--; c = 'core'; } /* FoF p.? (Elfos Silvanos, Gran Ejército): «0-1 unit of Deepwood Scouts may be taken as a Core choice per 1,000 points» */ b[c] += cost(e); }); return b; };
+  const na = normArmy(a), byAt = (L) => { const c0 = catsOf(na, 'grand', L), b = { char: 0, core: 0, special: 0, rare: 0, merc: 0 }; let k = Math.max(1, Math.floor(L / 1000)); const sc = na.map((e, i) => [e, i]).filter(([e]) => e.models && e.type === 'we_scouts').sort((x, y) => cost(y[0]) - cost(x[0])).slice(0, k).map(([, i]) => i); /* el jugador elige cuál: la más cara (el motor v1018 la mueve en catsOf) */ na.forEach((e, i) => { if (!e.models) return; let c = c0[i]; if (e.type === 'we_scouts') c = sc.includes(i) ? 'core' : 'special'; /* FoF p.? (Elfos Silvanos, Gran Ejército): «0-1 unit of Deepwood Scouts may be taken as a Core choice per 1,000 points» */ b[c] += cost(e); }); return b; };
   const by = byAt(99999), tot = Object.values(by).reduce((x, y) => x + y, 0);
   // 2) Límites que dejan cada porcentaje EXACTAMENTE en su borde (legal) y un punto más allá (ilegal)
   const casos = [];
