@@ -3289,7 +3289,7 @@ export let vpBudget = (type) => (/^vc_count/.test(type) ? 100 : /^vc_thrall/.tes
 // Battle March (Matched Play): el organizador puede reducir el gasto en objetos mágicos y runas (p. ej. −20 %: 50 pts → 40)
 let ITEM_CUT = 0; export const setItemCut = (p) => { ITEM_CUT = Math.max(0, Math.min(90, Math.floor(Number(p) || 0))); };
 export let itemBudget = (type, list) => { const b = itemBudget0(type) ? itemBudget0(type) + ((UNITS[type]?.cat === 'char' && LIST_IB[list]) || 0) : 0; return ITEM_CUT ? Math.floor(b * (100 - ITEM_CUT) / 100) : b; };
-let itemBudget0 = (type) => { const d = UNITS[type]; if (d?.runeE) return d.runeE; if (!d || (d.cat !== 'char' && !d.monItems) || d.noItems) return 0; if (d.ib) return d.ib; if (d.monItems) return d.monItems; if (/^br_baron/.test(type)) return 75; if (/^br_paladin/.test(type)) return 50; return d.general || (d.wizard && d.wizard.level >= 3) ? 100 : 50; };
+let itemBudget0 = (type) => { const d = UNITS[type]; if (d?.runeE) return d.runeE; if (!d || (d.cat !== 'char' && !d.monItems) || d.noItems) return 0; if (d.ib) return d.ib; if (d.monItems) return d.monItems; if (/^woc_exalted/.test(type)) return 75; /* rh.txt:2283 «An Exalted Champion may purchase magic items up to a total of 75 points» (v1019, Oráculo 18) */ if (/^tk_prince/.test(type)) return 50; /* rh.txt:5278 «A Tomb Prince … 50 points» (v1019) */ if (/^br_baron/.test(type)) return 75; if (/^br_paladin/.test(type)) return 50; return d.general || (d.wizard && d.wizard.level >= 3) ? 100 : 50; };
 export let spiteBudget = (type) => { const d = UNITS[type]; if (!d || d.faction !== 'wood') return 0; if (d.spB != null) return d.spB; return d.cat === 'char' && !d.unique ? 50 : 0; };
 export let itemsCost = (items) => (items || []).reduce((t, k) => t + (ITEMS[k]?.cost || 0), 0);
 // ===== Objetos mágicos / runas del CAMPEÓN de unidad ("A <Campeón> may purchase magic items up to a total of N points") =====
@@ -3317,6 +3317,18 @@ let CHAMP_IB = [
   [/^sk_(ratogres|giantrats)$/, 25],                                       // v896 C4 (leg_skaven.txt:469): Master Moulder (Maestro Moldeador) hasta 25 pts de objetos mágicos
   [/^vc_graveguard$/, 25], [/^vc_blackknights$/, 25], [/^vc_bloodknights$/, { n: 25, vp: 25 }], // Seneschal / Hell Knight / Kastellan (poderes 25 + objetos 25)
   [/^bm_warherd(_shtw|_awth|_awtw)?$/, 25],                                // Foe-render (AJ Hombres Bestia, Manada Primigenia)
+  // v1019 (Oráculo 18): campeones de las listas BASE (fof.txt / rh.txt: «A <Campeón> may purchase magic items up to a total of N points»), que faltaban
+  [/^dw_warriors(_gw)?$/, { w: 25 }], [/^dw_longbeards$/, { w: 25, t: 25 }], [/^dw_hammerers$/, { w: 25, t: 25 }], [/^dw_ironbreakers$/, { w: 25 }], // Veterano / Anciano / Campeón Real / Barbahierro (fof.txt:689, 739-740, 886-887, 933)
+  [/^state_(veterans|vets)$/, 25], [/^greatswords$/, 50],                   // Sargento veterano (fof.txt:2252) / Campeón del Conde (fof.txt:2389)
+  [/^(empire_knights|empire_knights_ww)$/, 25], [/^(inner_circle|inner_circle_ww)$/, 50], [/^demigryph_knights$/, 50], // Preceptor / Preceptor del Círculo Interior / Preceptor Demigrifo (fof.txt:2575, 2622, 2667)
+  [/^br_realm(_foot)?$/, 25],                                              // Primer Caballero (fof.txt:3618, 3839)
+  [/^we_(glade_guard|scouts)$/, 25], [/^we_eternal$/, 50], [/^we_rangers$/, 50], [/^we_wardancers$/, 25], [/^we_waywatchers$/, 25], [/^we_glade_riders(_sk)?$/, 25], [/^we_sisters$/, 25], [/^we_wild_riders$/, 25], [/^we_warhawks(_sk)?$/, 25], // Arquero del Señor / Vigilante Eterno / del Bosque Silvestre / Cantor de espadas / Centinela / Caballero del Claro / Doncella de la Espina / Cazador Salvaje / Jinete del Viento (fof.txt:5042-5450)
+  [/^he_seaguard(_g|_dr)?$/, 25], [/^he_whitelions$/, 25], [/^he_swordmasters$/, 50], [/^he_phoenix$/, 25], [/^he_shadow(_amb)?$/, 25], [/^he_sisters$/, 50], [/^he_reavers(_bow)?$/, 25], [/^he_silverhelms$/, 25], [/^he_dragonprinces$/, 50], // fof.txt:6358-6728
+  [/^(black_orcs|orc_boyz|orc_twin|orc_arrers|orc_bigs|orc_frenzy|boar_boyz|boar_bigs|squig_hoppers)$/, 25], // Jefe (rh.txt:804, 850, 1189, 1324)
+  [/^woc_(warriors|warriors_hb|warriors_gw|chosen|knights|knights_l|chosen_knights)$/, 25], // Campeón (rh.txt:2476, 2525, 2821, 2871)
+  [/^bm_(gor|gor_aw|gor_amb|gor_aw_amb|bestigor|minotaurs|minotaurs_gw|centigors|dragon_ogres)$/, 25], // Cuerno Verdadero / Cuerno Afilado / Sangrekin / Pezuña Sangrienta / Shartak (rh.txt:4030, 4083, 4183, 4235, 4281)
+  [/^tk_guard(_hb|_ph)?$/, 25], [/^tk_(warriors|warriors_ph|warriors_sp|archers)$/, 25], [/^tk_(horsemen|horse_archers|horse_archers_cr|horse_archers_mo)$/, 25], [/^tk_chariot$/, 25], // Capitán de la Tumba / Maestro de Armas / Maestro de Caballería / Maestro Auriga (rh.txt:5592, 5647, 5861, 6061)
+  [/^br_questing$/, 25], [/^br_grail$/, 50], [/^tk_necroknights$/, 25],  // Paragón / Guardián del Grial (fof.txt:3865, 3913) y Capitán de la Necrópolis (rh.txt:5961): objetos mágicos (v1019)
   [/^dm_flamers$/, 50],                                                    // v892 C2b DDm: Lanzallamas Exaltado (Dones Demoníacos hasta 50 pts; solo con la mejora Exaltado, ver champBudgetSpec; leg_daemons.txt:836)
 ];
 let cutB = (b) => (ITEM_CUT ? Math.floor(b * (100 - ITEM_CUT) / 100) : b);
