@@ -1844,7 +1844,7 @@ export let UNITS = {
     blurb: 'Columna de fuego (6", F4, FP −1, ataques flamígeros); quien sufre heridas sin salvar hace chequeo de pánico. Aquí como máquina independiente.' }),
   sk_windmortar: u({ id: 'sk_windmortar', faction: 'sk', name: 'Mortero de Viento Envenenado', tt: 'regInf', comp: 'special', ppm: 70, min: 1, max: 1, files: 1,
     M: 5, WS: 3, BS: 3, S: 3, T: 3, W: 2, I: 3, A: 2, Ld: 4, arm: 'light', baseW: 25, baseD: 50,
-    ranged: { range: 24, minRange: 6, s: 2, ap: 0, shots: 1, indirect: true, bombard: true, pw: true, cumbersome: true }, sr: ['wteam', 'loner', 'openOrder', 'scurry', 'bombard', 'moveOrFire'],
+    ranged: { range: 24, minRange: 6, s: 2, ap: 0, cs: 4, cap: 0, dmg: '1', shots: 1, indirect: true, bombard: true, pw: true, cumbersome: true }, sr: ['wteam', 'loner', 'openOrder', 'scurry', 'bombard', 'moveOrFire'],
     blurb: 'Bombardeo 6-24", plantilla 3", Viento Envenenado (F2, 4 en el centro). Aquí como máquina independiente.' }),
   sk_warpgrinder: u({ id: 'sk_warpgrinder', faction: 'sk', name: 'Perforadora de Disformidad', tt: 'regInf', comp: 'special', ppm: 45, min: 1, max: 1, files: 1,
     M: 5, WS: 3, BS: 3, S: 5, T: 3, W: 2, I: 3, A: 2, Ld: 4, arm: 'light', baseW: 25, baseD: 50,

@@ -5135,8 +5135,8 @@ function resolveShot0(s, u, target, ev, { standShoot = false } = {}) {
     if (loB.txt) shotsTxt += `, ${loB.txt}`;
     if (under > 0) {
       // Core p.95: solo el modelo bajo el agujero central sufre el impacto reforzado (F/FP entre paréntesis y Heridas múltiples); si ninguno está bajo el agujero, todos reciben el impacto normal
-      const center = hInfo.hole ? woundAndSave(s, target, 1, r.cs || 8, r.cap || 3, { alwaysW: r.alwaysW || 0, ab: r.ab || 0, dmg: r.dmg || 'D3+1', flaming: wopts.flaming, magical: wopts.magical }) : { through: 0 };
-      const rest = woundAndSave(s, target, hInfo.hole ? under - 1 : under, r.s || 4, r.ap ?? 1, { alwaysW: r.alwaysW || 0, ab: r.ab || 0, flaming: wopts.flaming, magical: wopts.magical });
+      const center = hInfo.hole ? woundAndSave(s, target, 1, r.cs || 8, r.cap ?? 3, { alwaysW: wopts.alwaysW || 0, noArmour: !!wopts.noArmour, ab: r.ab || 0, dmg: r.dmg || 'D3+1', flaming: wopts.flaming, magical: wopts.magical }) : { through: 0 };
+      const rest = woundAndSave(s, target, hInfo.hole ? under - 1 : under, r.s || 4, r.ap ?? 1, { alwaysW: wopts.alwaysW || 0, noArmour: !!wopts.noArmour, ab: r.ab || 0, flaming: wopts.flaming, magical: wopts.magical });
       wounds = center.through + rest.through;
       if (r.skulls && wounds > 0 && target.models > 0 && !target.fleeing && !isEngaged(s, target)) target.skullPanic = true; // Calaveras gritonas
     }

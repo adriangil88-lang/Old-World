@@ -449,3 +449,8 @@ Cierra los límites del 25: Príncipes Fronterizos (renegade_web.txt, web oficia
 **Desviaciones reales corregidas en v1027:** la dotación del Cañón Órgano de los Príncipes Fronterizos tenía T4 (copiada del enano; la web da T3) y la del Gran Cañón y la Batería de cohetes de Cathay no tenía `crewT` (usaba T6 de la máquina; la dotación es T3).
 Mutaciones A (coste) y B (T de la dotación Cathay) deben salir con código 1.
 LÍMITE ABIERTO: Motor Mortis (montura de personaje), variantes con Cargador ogro de Cathay y «Función sobre forma» enanas.
+
+## Oráculo 27 (v1028) — armas de bombardeo (`bombardeo27.mjs`)
+Compara 11 filas del libro (piedra, mortero, trabuquete de campo, Hurl del Cygor, catapulta de calaveras, Warpfire Blast, Scraplauncher, mortero de viento envenenado, Plagueclaw, cohetes de demolición, mortero Dreadquake) con el perfil que el motor usa al disparar: alcance mín./máx., Fuerza y Perforación exteriores, Fuerza y Perforación del agujero central (entre paréntesis), Heridas múltiples (solo el modelo bajo el agujero) y tamaño de plantilla. El motor rellena por defecto F8/PA−3/D3+1 si el arma no declara cs/cap/dmg; aquí se exige que coincida con el libro.
+- Fallo real corregido (v1028): el mortero de viento envenenado heredaba el centro F8 PA−3 D3+1; el libro dice F4 PA− y 1 herida. Además `cap` 0 se tomaba como 3 (`||`; ahora `??`) y el Viento Envenenado (6+ siempre hiere, sin salvación) no se aplicaba al impacto central ni al resto bajo la plantilla.
+- LÍMITE ABIERTO: Cañón de Magma, lanzacohetes (incendiarios 5") y Batería de cohetes de Cathay (dos tipos, `rangedAlt`) usan código propio y no se comparan por tipo aquí; Cathay solo tiene OCR. Plantilla del Cygor leída a mano (rh.txt:4594, columna cortada).
