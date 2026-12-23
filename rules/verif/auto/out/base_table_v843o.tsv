@@ -870,3 +870,28 @@ ct_astromancer	25x25	25x25	web_v911.txt W11-ASTRO	coincide
 ct_supreme	25x25	25x25	web_v911.txt W11-ASTRO	coincide
 ct_astromancer_horse	30x60	30x60	web_v911.txt W11-ASTRO (Cathayan Horse)	coincide
 ct_supreme_horse	30x60	30x60	web_v911.txt W11-ASTRO (Cathayan Horse)	coincide
+empire_general_h12	25x50	25x50	fof.txt:3540 ; fof.txt:3986 ; fof.txt:3541	coincide
+empire_captain_h16	30x60	30x60	fof.txt:2159 ; fof.txt:2557 ; fof.txt:2603	coincide
+empire_captain_h12	25x50	25x50	fof.txt:3540 ; fof.txt:3986 ; fof.txt:3541	coincide
+empire_lord_h12	25x50	25x50	fof.txt:3540 ; fof.txt:3986 ; fof.txt:3541	coincide
+empire_mage_h12	25x50	25x50	fof.txt:3540 ; fof.txt:3986 ; fof.txt:3541	coincide
+emp_witchhunter_h12	25x50	25x50	fof.txt:3540 ; fof.txt:3986 ; fof.txt:3541	coincide
+empire_mage_peg	40x60	40x60 / 50x75 / 50x50	fof.txt:3941 ; fof.txt:2183 ; fof.txt:2195	coincide
+emp_witchhunter_peg	40x60	40x60 / 50x75 / 50x50	fof.txt:3941 ; fof.txt:2183 ; fof.txt:2195	coincide
+empire_captain_griffon	50x50	50x50	fof.txt:2845 (Griffon: 50 x 50 mm)	coincide
+empire_lord_igriffon	60x100	60x100	fof.txt:2845 (Imperial Griffon: 60 x 100 mm)	coincide
+we_captain_h	30x60	30x60 / 50x100	fof.txt:5298 ; fof.txt:5392 ; fof.txt:6286	coincide
+we_lord_hawk	50x50	50x50	fof.txt:5435 ; fof.txt:4996 ; fof.txt:5436	coincide
+we_captain_eagle	50x50	50x50	fof.txt:5523 ; fof.txt:7042 ; fof.txt:5524	coincide
+we_weaver_h	30x60	30x60 / 50x100	fof.txt:5298 ; fof.txt:5392 ; fof.txt:6286	coincide
+we_singer_h	30x60	30x60 / 50x100	fof.txt:5298 ; fof.txt:5392 ; fof.txt:6286	coincide
+he_prince_h14	30x60	30x60 / 50x100	fof.txt:5298 ; fof.txt:5392 ; fof.txt:6286	coincide
+he_noble_h14	30x60	30x60 / 50x100	fof.txt:5298 ; fof.txt:5392 ; fof.txt:6286	coincide
+he_noble_h18	30x60	30x60	fof.txt:6286 ; fof.txt:6671 ; fof.txt:6715	coincide
+he_prince_eagle	50x50	50x50	fof.txt:5523 ; fof.txt:7042 ; fof.txt:5524	coincide
+tk_prince_chariot	50x100	50x100	rh.txt:5560 ; rh.txt:6047 ; rh.txt:5561	coincide
+tk_herald_chariot	50x100	50x100	rh.txt:5560 ; rh.txt:6047 ; rh.txt:5561	coincide
+tk_mpriest_steed	25x50	25x50	RH p.131 (Skeletal Steed; web_v910.txt W10-BARDED)	coincide
+black_warboss_wyvern	50x100	50x100	rh.txt:1460	coincide
+orc_weirdnob_wyvern	50x100	50x100	rh.txt:1460	coincide
+woc_sorc_dragon	100x150	100x150	rh.txt:3152 (60x100) superado por FAQ 1.5.3 Ravening Hordes «Chaos Dragon base 100 x 150 mm» (7-jul-2026)	coincide (FAQ 1.5.3)

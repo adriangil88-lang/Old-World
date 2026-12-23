@@ -881,3 +881,28 @@ ct_astromancer	x_ct_strategist	0	G	ct_strategist	cara del modelo hacia el frente
 ct_astromancer_horse	x_ct_gatemaster_horse	0	G	ct_gatemaster_horse	cabeza de la montura/monstruo (y jinete) hacia el frente
 ct_supreme	x_ct_strategist	0	G	ct_strategist	cara del modelo hacia el frente
 ct_supreme_horse	x_ct_gatemaster_horse	0	G	ct_gatemaster_horse	cabeza de la montura/monstruo (y jinete) hacia el frente
+empire_general_h12	x_br_prophetess_war	0	G	br_damsel_war12	cabeza de la montura/monstruo (y jinete) hacia el frente
+empire_captain_h16	x_empire_general_h	0	G	empire_general_h	cabeza de la montura/monstruo (y jinete) hacia el frente
+empire_captain_h12	x_br_prophetess_war	0	G	br_damsel_war12	cabeza de la montura/monstruo (y jinete) hacia el frente
+empire_lord_h12	x_br_prophetess_war	0	G	br_damsel_war12	cabeza de la montura/monstruo (y jinete) hacia el frente
+empire_mage_h12	x_br_prophetess_war	0	G	br_damsel_war12	cabeza de la montura/monstruo (y jinete) hacia el frente
+emp_witchhunter_h12	x_br_prophetess_war	0	G	br_damsel_war12	cabeza de la montura/monstruo (y jinete) hacia el frente
+empire_mage_peg	x_empire_captain_peg	0	G	empire_captain_peg	cabeza de la montura/monstruo (y jinete) hacia el frente
+emp_witchhunter_peg	x_empire_captain_peg	0	G	empire_captain_peg	cabeza de la montura/monstruo (y jinete) hacia el frente
+empire_captain_griffon	emp_general_griffon	0	C	convención	convención: grifo: perfil ambiguo
+empire_lord_igriffon	x_emp_general_igriffon	0	G	emp_general_igriffon	Grifo imperial: cabeza blanca sobre la flecha en las vistas cenitales a135 y a225 (yaw 0)
+we_captain_h	x_we_lord_h	0	G	we_lord_h	cabeza de la montura/monstruo (y jinete) hacia el frente
+we_lord_hawk	x_we_captain_hawk	0	G	we_captain_hawk	cabeza de la montura/monstruo (y jinete) hacia el frente
+we_captain_eagle	x_we_lord_eagle	0	G	we_lord_eagle	cabeza de la montura/monstruo (y jinete) hacia el frente
+we_weaver_h	x_we_lord_h	0	G	we_lord_h	cabeza de la montura/monstruo (y jinete) hacia el frente
+we_singer_h	x_we_lord_h	0	G	we_lord_h	cabeza de la montura/monstruo (y jinete) hacia el frente
+he_prince_h14	x_we_lord_h	0	G	we_lord_h	cabeza de la montura/monstruo (y jinete) hacia el frente
+he_noble_h14	x_we_lord_h	0	G	we_lord_h	cabeza de la montura/monstruo (y jinete) hacia el frente
+he_noble_h18	x_he_prince_h	0	G	he_prince_h	cabeza de la montura/monstruo (y jinete) hacia el frente
+he_prince_eagle	x_he_noble_eagle	0	G	he_noble_eagle	cabeza de la montura/monstruo (y jinete) hacia el frente
+tk_prince_chariot	x_tk_king_chariot	3.1416	G	tk_king_chariot	carro del rey: bestias de tiro a la izquierda -> giro 180°
+tk_herald_chariot	x_tk_king_chariot	3.1416	G	tk_king_chariot	carro del rey: bestias de tiro a la izquierda -> giro 180°
+tk_mpriest_steed	vc_wightlord_steed	0	G	vc_wightlord_steed	cabeza de la montura/monstruo (y jinete) hacia el frente
+black_warboss_wyvern	x_orc_warboss_wyvern	0	G	orc_warboss_wyvern	cabeza de la montura/monstruo (y jinete) hacia el frente
+orc_weirdnob_wyvern	x_orc_warboss_wyvern	0	G	orc_warboss_wyvern	cabeza de la montura/monstruo (y jinete) hacia el frente
+woc_sorc_dragon	x_woc_lord_dragon	0	G	woc_galrauch	cabeza de la montura/monstruo (y jinete) hacia el frente

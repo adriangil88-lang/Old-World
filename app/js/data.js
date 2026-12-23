@@ -3755,7 +3755,7 @@ export const INF = {
   garrison: { fac: 'he', core: 0.33, rare: 0.33, merc: [],
     allow: ['he_noble', 'he_noble_eagle', 'he_noble_griffon', 'he_mage', 'he_mage_eagle', 'he_dragonmage', 'he_garrison', 'he_ishaya', 'he_stormweaver', 'he_stormweaver_uni', 'he_seaguard_g', 'he_seaguard_dr', 'he_ship', 'he_shadow', 'he_shadow_amb', 'he_skycutter', 'he_skycutter_bt', 'he_skycutter_amb', 'he_skycutter_bt_amb', 'he_eagle', 'he_boltthrower', 'he_reavers', 'he_reavers_bow', 'he_flamespyre', 'he_frostheart', 'he_merwyrm'],
     comp: { he_seaguard_g: 'core', he_seaguard_dr: 'core', he_ship: 'core', he_shadow: 'core', he_shadow_amb: 'core', he_skycutter: 'special', he_skycutter_bt: 'special', he_skycutter_amb: 'special', he_skycutter_bt_amb: 'special', he_eagle: 'special', he_boltthrower: 'special', he_reavers: 'rare', he_reavers_bow: 'rare', he_flamespyre: 'rare', he_frostheart: 'rare', he_merwyrm: 'rare' },
-    chk: (n, per, out) => { if (n((t) => ['he_noble', 'he_noble_eagle', 'he_noble_griffon', 'he_mage', 'he_mage_eagle', 'he_dragonmage'].includes(t)) > per) out.push('Guarnición: 0-1 Mago Dragón, Noble o Mago por cada 1.000 pts'); if (n((t) => t.startsWith('he_shadow')) > per) out.push('Guarnición: 0-1 unidad de Guerreros Sombríos por cada 1.000 pts'); if (n((t) => t === 'he_shadow_amb') > 1) out.push('Guarnición: Exploradores del Viejo Mundo — solo 0-1 unidad de Guerreros Sombríos con Emboscadores gratis'); if (n((t) => t === 'he_seaguard_dr') > per) out.push('Guarnición: 0-1 unidad de Guardia del Mar Disciplinada por 1.000 pts'); if (n((t) => (t.startsWith('he_skycutter') || t.startsWith('he_garrison_skycutter')) && t.endsWith('_amb')) > per) out.push('Guarnición: 0-1 Cortacielos Emboscador por 1.000 pts (incluidas monturas de personaje)'); if (n((t) => t === 'he_eagle') > 2 * per) out.push(`Guarnición: máximo ${2 * per} Grandes Águilas`); if (n((t) => t === 'he_boltthrower') > 3 * per) out.push(`Guarnición: máximo ${3 * per} Lanzavirotes`); if (n((t) => ['he_flamespyre', 'he_frostheart'].includes(t)) > per) out.push('Guarnición: 0-1 Fénix por 1.000 pts'); } },
+    chk: (n, per, out) => { if (n((t) => ['he_noble', 'he_noble_eagle', 'he_noble_griffon', 'he_noble_h14', 'he_noble_h18', 'he_mage', 'he_mage_eagle', 'he_dragonmage'].includes(t)) > per) out.push('Guarnición: 0-1 Mago Dragón, Noble o Mago por cada 1.000 pts'); if (n((t) => t.startsWith('he_shadow')) > per) out.push('Guarnición: 0-1 unidad de Guerreros Sombríos por cada 1.000 pts'); if (n((t) => t === 'he_shadow_amb') > 1) out.push('Guarnición: Exploradores del Viejo Mundo — solo 0-1 unidad de Guerreros Sombríos con Emboscadores gratis'); if (n((t) => t === 'he_seaguard_dr') > per) out.push('Guarnición: 0-1 unidad de Guardia del Mar Disciplinada por 1.000 pts'); if (n((t) => (t.startsWith('he_skycutter') || t.startsWith('he_garrison_skycutter')) && t.endsWith('_amb')) > per) out.push('Guarnición: 0-1 Cortacielos Emboscador por 1.000 pts (incluidas monturas de personaje)'); if (n((t) => t === 'he_eagle') > 2 * per) out.push(`Guarnición: máximo ${2 * per} Grandes Águilas`); if (n((t) => t === 'he_boltthrower') > 3 * per) out.push(`Guarnición: máximo ${3 * per} Lanzavirotes`); if (n((t) => ['he_flamespyre', 'he_frostheart'].includes(t)) > per) out.push('Guarnición: 0-1 Fénix por 1.000 pts'); } },
   jadefleet: { fac: 'ct', core: 0.25, rare: 0.25, promote: [[['ct_lancers', 'ct_lancers_cdg'], 'special', 'core', 'per']], merc: ['empire_captain', 'empire_mage', 'emp_priest', 'emp_ulric', 'state_troops', 'crossbowmen', 'handgunners', 'free_company', 'emp_archers', 'pistoliers', 'outriders'],
     allow: ['ct_miaoying', 'ct_miaoying_h', 'ct_shugengan', 'ct_shugengan_gen', 'ct_magistrate', 'ct_magistrate_lantern', 'ct_strategist', 'ct_strategist_lantern', 'ct_gatemaster', 'ct_gatemaster_horse', 'ct_gatekeeper', 'ct_gatekeeper_horse', 'ct_jade', 'ct_jade_spear', 'ct_lancers', 'ct_cannon', 'ct_rockets', 'ct_lanterns', 'ct_lanterns_amb', 'ct_sentinel', 'ct_jade_cdg', 'ct_lancers_cdg', 'ct_cannon_ogre', 'ct_rockets_ogre', 'ct_cannon_ogre_gp', 'ct_rockets_ogre_gp'],
     comp: {},
@@ -5576,7 +5576,7 @@ export function armyIssues(army, limit, comp = 'open', list = 'grand', xo = null
     if (n((t) => ['he_flamespyre', 'he_frostheart'].includes(t)) > per) out.push('Altos Elfos: 0-1 Fénix por cada 1.000 pts');
     if (list === 'chracia' && army.some((e) => e.models && (e.items || []).some((i) => ITEMS[i]?.honour && !['h_shadow', 'h_pure', 'h_chracian'].includes(i)))) out.push('Orgullo de Chrace: solo Honores Acechador Sombrío, Cazador de Chrace o Puro de Corazón');
     if (list === 'garrison' && army.some((e) => e.models && (e.items || []).some((i) => ITEMS[i]?.honour && !['h_shadow', 'h_pure', 'h_seaguard'].includes(i)))) out.push('Guarnición: solo Honores Acechador Sombrío, Puro de Corazón o Guardia del Mar');
-    if (n((t) => ['he_prince', 'he_prince_h', 'he_archmage', 'he_prince_griffon', 'he_prince_moon', 'he_archmage_moon', 'he_prince_tiranoc', 'he_prince_star', 'he_archmage_star', 'he_prince_sun'].includes(t)) > per) out.push('Altos Elfos: 0-1 Príncipe o Archimago por cada 1.000 pts');
+    if (n((t) => ['he_prince', 'he_prince_h', 'he_prince_h14', 'he_prince_eagle', 'he_archmage', 'he_prince_griffon', 'he_prince_moon', 'he_archmage_moon', 'he_prince_tiranoc', 'he_prince_star', 'he_archmage_star', 'he_prince_sun'].includes(t)) > per) out.push('Altos Elfos: 0-1 Príncipe o Archimago por cada 1.000 pts');
     if (n((t) => t === 'he_handmaiden' || t === 'he_dragonmage') > per) out.push('Altos Elfos: 0-1 Mago Dragón o Doncella de la Reina Eterna por cada 1.000 pts');
     if (n((t) => t === 'he_dragonprinces') > per) out.push('Altos Elfos: 0-1 unidad de Príncipes Dragón por cada 1.000 pts');
     if (n((t) => t === 'he_eagle') > 2 * per) out.push(`Altos Elfos: máximo ${2 * per} Grandes Águilas`);
@@ -5611,7 +5611,7 @@ export function armyIssues(army, limit, comp = 'open', list = 'grand', xo = null
   if (own('woc') && army.some((e) => e.models && UNITS[e.type].faction === 'woc')) {
     const per = per1k(limit), n = (f) => army.filter((e) => e.models && f(e.type)).length;
     if (!INF[list] && n((t) => ['woc_lord', 'woc_lord_steed', 'woc_lord_manticore', 'woc_lord_dragon', 'woc_lord_chariot', 'woc_dprince', 'woc_lord_daemon'].includes(t)) > 1) out.push('Guerreros del Caos: 0-1 Señor del Caos o Príncipe Demonio');
-    if (!INF[list] && n((t) => ['woc_exalted', 'woc_sorc_lord', 'woc_sorc_manticore', 'woc_exalted_manticore', 'woc_exalted_dragon', 'woc_exalted_daemon', 'woc_sorc_daemon', 'woc_exalted_steed', 'woc_sorc_steed'].includes(t)) > per) out.push('Guerreros del Caos: 0-1 Campeón Exaltado o Señor Hechicero por cada 1.000 pts');
+    if (!INF[list] && n((t) => ['woc_exalted', 'woc_sorc_lord', 'woc_sorc_dragon', 'woc_sorc_manticore', 'woc_exalted_manticore', 'woc_exalted_dragon', 'woc_exalted_daemon', 'woc_sorc_daemon', 'woc_exalted_steed', 'woc_sorc_steed'].includes(t)) > per) out.push('Guerreros del Caos: 0-1 Campeón Exaltado o Señor Hechicero por cada 1.000 pts');
     if (n((t) => t === 'woc_chosen') > 1) out.push('Guerreros del Caos: 0-1 unidad de Elegidos');
     if (n((t) => t === 'woc_chosen_knights') > 1) out.push('Guerreros del Caos: 0-1 unidad de Caballeros Elegidos');
     if (!INF[list] && n((t) => t === 'woc_hellcannon') > per) out.push('Guerreros del Caos: 0-1 Cañón Infernal por cada 1.000 pts'); // rh.txt:2234 «0-1 Hellcannon per 1,000 points»
@@ -5639,7 +5639,7 @@ export function armyIssues(army, limit, comp = 'open', list = 'grand', xo = null
   if (list === 'grand' && army.some((e) => e.models && UNITS[e.type].faction === 'bm') && !army.some((e) => e.models && /^bm_gor(_aw)?(_amb)?$/.test(e.type))) out.push('Hombres Bestia: al menos una manada de Gors'); // rh.txt:3790 «1+ Gor Herd»
   if (army.some((e) => e.models && UNITS[e.type].faction === 'wood')) {
     const per = per1k(limit), n = (f) => army.filter((e) => e.models && f(e.type)).length;
-    if (n((t) => ['we_lord', 'we_lord_h', 'we_lord_stag', 'we_lord_dragon', 'we_lord_eagle', 'we_spellweaver', 'we_weaver_unicorn', 'we_araloth'].includes(t)) > per) out.push('Elfos Silvanos: 0-1 Señor del Claro o Tejedor de Hechizos por cada 1.000 pts');
+    if (n((t) => ['we_lord', 'we_lord_h', 'we_lord_stag', 'we_lord_dragon', 'we_lord_eagle', 'we_lord_hawk', 'we_spellweaver', 'we_weaver_h', 'we_weaver_unicorn', 'we_araloth'].includes(t)) > per) out.push('Elfos Silvanos: 0-1 Señor del Claro o Tejedor de Hechizos por cada 1.000 pts');
     if (n((t) => /^we_ancient/.test(t)) > per) out.push('Elfos Silvanos: 0-1 Anciano Hombre Árbol por cada 1.000 pts'); // v978: también la variante con Emboscadores (we_ancient_amb)
     if (list === 'grand' && !n((t) => t === 'we_glade_guard')) out.push('Elfos Silvanos: al menos una unidad de Guardia del Claro');
     if (list === 'talsyn') {
@@ -7805,3 +7805,53 @@ for (const k of ['br_bowmen_fire', 'br_bowmen_stakes']) if (UNITS[k] && UNITS.br
 
 // v999b (oráculo 6c): Cola retorcida de los Acechadores Sepulcrales (rh.txt:5993-5998): Combat F, FP −1, Ataques adicionales (D3) por modelo (tirada separada por modelo), con esa arma
 for (const k of ['tk_stalkers', 'tk_stalkers_amb']) if (UNITS[k]) UNITS[k].slots = [{ n: 'rest' }, { xD3m: 1, apA: 1, abX: 0 }];
+
+// ───── v1021 (oráculo 20): variantes montadas de personaje que faltaban (cada una copia la montura de una variante ya implementada con esa misma montura) ─────
+{
+  const REC = [ // [id nuevo, personaje base, variante origen (misma montura), su personaje base, coste de la montura, texto del nombre, opciones de: 'base' o id]
+    ['empire_general_h12', 'empire_general', 'br_prophetess_war12', 'br_prophetess', 12, 'a caballo sin barda (Corcel del Imperio)', 'empire_general_h'],
+    ['empire_captain_h16', 'empire_captain', 'empire_general_h', 'empire_general', 16, 'a caballo con barda', 'empire_captain_peg'],
+    ['empire_captain_h12', 'empire_captain', 'br_prophetess_war12', 'br_prophetess', 12, 'a caballo sin barda (Corcel del Imperio)', 'empire_captain_peg'],
+    ['empire_lord_h12', 'empire_lord', 'br_prophetess_war12', 'br_prophetess', 12, 'a caballo (Corcel del Imperio)', 'base'],
+    ['empire_mage_h12', 'empire_mage', 'br_prophetess_war12', 'br_prophetess', 12, 'a caballo (Corcel del Imperio)', 'base'],
+    ['emp_witchhunter_h12', 'emp_witchhunter', 'br_prophetess_war12', 'br_prophetess', 12, 'a caballo (Corcel del Imperio)', 'base'],
+    ['empire_mage_peg', 'empire_mage', 'empire_captain_peg', 'empire_captain', 30, 'en Pegaso', 'base'],
+    ['emp_witchhunter_peg', 'emp_witchhunter', 'empire_captain_peg', 'empire_captain', 30, 'en Pegaso', 'base'],
+    ['empire_captain_griffon', 'empire_captain', 'emp_general_griffon', 'empire_general', 130, 'en Grifo', 'emp_general_griffon'],
+    ['empire_lord_igriffon', 'empire_lord', 'emp_general_igriffon', 'empire_general', 160, 'en Grifo Imperial', 'base'],
+    ['we_captain_h', 'we_captain', 'we_lord_h', 'we_lord', 14, 'a caballo (corcel élfico)', 'we_lord_h'],
+    ['we_lord_hawk', 'we_lord', 'we_captain_hawk', 'we_captain', 30, 'en Halcón de Guerra', 'we_lord_eagle'],
+    ['we_captain_eagle', 'we_captain', 'we_lord_eagle', 'we_lord', 60, 'en Gran Águila', 'we_lord_eagle'],
+    ['we_weaver_h', 'we_spellweaver', 'we_lord_h', 'we_lord', 14, 'a caballo (corcel élfico)', 'base'],
+    ['we_singer_h', 'we_spellsinger', 'we_lord_h', 'we_lord', 14, 'a caballo (corcel élfico)', 'base'],
+    ['he_prince_h14', 'he_prince', 'we_lord_h', 'we_lord', 14, 'en corcel élfico sin barda', 'he_prince_h'],
+    ['he_noble_h14', 'he_noble', 'we_lord_h', 'we_lord', 14, 'en corcel élfico sin barda', 'he_prince_h'],
+    ['he_noble_h18', 'he_noble', 'he_prince_h', 'he_prince', 18, 'en corcel élfico con barda', 'he_prince_h'],
+    ['he_prince_eagle', 'he_prince', 'he_noble_eagle', 'he_noble', 60, 'en Gran Águila', 'he_noble_eagle'],
+    ['tk_prince_chariot', 'tk_prince', 'tk_king_chariot', 'tk_king', 35, 'en Carro Esqueleto', 'tk_king_chariot'],
+    ['tk_herald_chariot', 'tk_herald', 'tk_king_chariot', 'tk_king', 35, 'en Carro Esqueleto', 'tk_king_chariot'],
+    ['tk_mpriest_steed', 'tk_mpriest', 'tk_hpriest_steed', 'tk_hpriest', 12, 'en Corcel Esquelético', 'base'],
+    ['black_warboss_wyvern', 'black_warboss', 'orc_warboss_wyvern', 'orc_warboss', 130, 'en Wyvern', 'orc_warboss_wyvern'],
+    ['orc_weirdnob_wyvern', 'orc_weirdnob', 'orc_warboss_wyvern', 'orc_warboss', 130, 'en Wyvern', 'base'],
+    ['woc_sorc_dragon', 'woc_sorc_lord', 'woc_lord_dragon', 'woc_lord', 285, 'en Dragón del Caos', 'base'],
+  ];
+  const ABS = ['M', 'baseW', 'baseD', 'gM', 'minRank', 'maxRank', 'mountAtk', 'mount', 'stompN', 'stompS', 'impact', 'tt', 'slots'], ADD = ['A', 'W', 'T', 'S'];
+  const made = [];
+  for (const [id, base, src, sb, cost, sfx, optsFrom] of REC) {
+    const b = UNITS[base], s = UNITS[src], p = UNITS[sb]; if (!b || !s || !p || UNITS[id]) continue;
+    const o = { name: `${b.name} ${sfx}`, ppm: b.ppm + cost, mount: true, blurb: `${b.blurb || ''} Montura: ${sfx} (+${cost} pts; stats de la montura como en ${s.name}).`.trim() };
+    for (const k of ABS) if (JSON.stringify(s[k]) !== JSON.stringify(p[k])) o[k] = s[k];
+    for (const k of ADD) if (s[k] !== p[k] && s[k] != null && p[k] != null) o[k] = (b[k] ?? 0) + (s[k] - p[k]);
+    o.us = (['monCreature', 'behemoth'].includes(o.tt || b.tt)) ? (o.W ?? b.W) : (b.us ?? 1) + ((s.us ?? 1) - (p.us ?? 1));
+    if (JSON.stringify(s.avOpt) !== JSON.stringify(p.avOpt)) o.avOpt = { ...(b.avOpt || {}), ...(s.avOpt || {}) };
+    if (s.arm !== p.arm && s.arm !== undefined) o.arm = s.arm;
+    o.sr = [...new Set([...b.sr.filter((x) => !(p.sr.includes(x) && !s.sr.includes(x))), ...s.sr.filter((x) => !p.sr.includes(x))])];
+    if (JSON.stringify(s.lores) !== JSON.stringify(p.lores) && s.lores) o.lores = s.lores;
+    mkVariant(base, id, o);
+    const v = UNITS[id], of = optsFrom === 'base' ? b : UNITS[optsFrom]; v.opts = (of.opts || []).map((x) => ({ ...x })); FIG_ALIAS[id] = FIG_ALIAS[src] || src; made.push([id, base]);
+    if (id === 'empire_general_h12') EMP_GEN.push(id);
+    if (id === 'black_warboss_wyvern') v.opts = [...b.opts.map((x) => ({ ...x })), ...(UNITS.orc_warboss_wyvern.opts || []).filter((x) => x.id === 'cs')];
+  }
+  // listas: cada variante entra en las listas donde ya está el personaje base y alguna variante montada suya
+  for (const L of Object.values(INF)) for (const [id, base] of made) { const a = L.allow; if (a && a.includes(base) && UNITS[base].faction === L.fac && a.some((t) => t.startsWith(base + '_') && UNITS[t]?.mount) && !a.includes(id)) a.push(id); }
+}
