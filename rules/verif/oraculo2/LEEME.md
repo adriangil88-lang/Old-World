@@ -443,3 +443,9 @@ El Oráculo 3 no podía emparejar las unidades de varias filas. Este lee de los 
 **Desviación real corregida en v1026:** la dotación de la Catapulta de Garra de Plaga tiene 3 Heridas (la máquina 4) y el motor le daba 4 (`crewW: 3` en data.js).
 Mutaciones A (coste) y B (se deshace la corrección) deben salir con código 1.
 LÍMITE ABIERTO (impreso por el oráculo): 18 máquinas exentas con motivo (Cathay por texto OCR, variantes «Función sobre forma» y con Cargador ogro, Cañón Infernal, Motor Mortis, Cañón de Calaveras, Príncipes Fronterizos).
+
+## Oráculo 26 (v1027) — máquinas exentas del Oráculo 25 (`maquinas26.mjs`)
+Cierra los límites del 25: Príncipes Fronterizos (renegade_web.txt, web oficial), Cathay (cathay_notes.md transcrito del PDF + OCR de cathay_aj.txt), Cañón de Calaveras de Khorne, Cañón Infernal y Motor Mortis; 90 comprobaciones de coste, T/W de la máquina y perfil de la dotación.
+**Desviaciones reales corregidas en v1027:** la dotación del Cañón Órgano de los Príncipes Fronterizos tenía T4 (copiada del enano; la web da T3) y la del Gran Cañón y la Batería de cohetes de Cathay no tenía `crewT` (usaba T6 de la máquina; la dotación es T3).
+Mutaciones A (coste) y B (T de la dotación Cathay) deben salir con código 1.
+LÍMITE ABIERTO: Motor Mortis (montura de personaje), variantes con Cargador ogro de Cathay y «Función sobre forma» enanas.
