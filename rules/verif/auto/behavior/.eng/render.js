@@ -1301,6 +1301,7 @@ export const FRONT_TABLE = {
   black_warboss_wyvern: [0, 'G', 'orc_warboss_wyvern', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
   orc_weirdnob_wyvern: [0, 'G', 'orc_warboss_wyvern', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
   woc_sorc_dragon: [0, 'G', 'woc_galrauch', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
+  gob_oddnob_arachnarok: [0, 'G', 'arachnarok', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
 };
 // </FRONT_TABLE>
 export const figYaw = (ut, RM) => { const f = FRONT_TABLE[ut]; return f ? f[0] : RM ? (RM.yaw || 0) + (YAWFIX[RM.id] || 0) : 0; };

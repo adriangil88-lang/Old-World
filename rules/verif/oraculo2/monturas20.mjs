@@ -56,7 +56,7 @@ const MR2 = [ // monturas «See page N» (coste en su propia fila de perfil): no
 ];
 // HALLAZGOS ABIERTOS (verificados): combinaciones personaje + montura del libro para las que el motor NO tiene variante montada (o con otro coste). Se imprimen como LÍMITE ABIERTO;
 // si el motor las incorpora, la entrada queda obsoleta y el oráculo FALLA hasta quitarla de aquí (así no se olvida ninguna).
-const ABIERTO = new Set(`Goblin Oddnob|Arachnarok Spider`.split('\n'));
+const ABIERTO = new Set(``.split('\n').filter(Boolean));
 const vistos = new Set(); let abiertos = 0;
 const HAS = (id) => UNITS[id]; const bd = (id) => (DATA.optList?.(id) || []).some((o) => o.id === 'bd');
 let nulos2 = 0; const abiertos2 = []; let n = 0, fallos = 0, sinCh = new Set(), sinMr = new Set(), nulos = 0; const usados = new Set(); const faltan = [];
@@ -83,7 +83,7 @@ for (const r of rows) {
     const ch = CH[q]; if (!ch) { sinCh.add(q); continue; }
     const base = ch[0]; if (!HAS(base)) { fallos++; console.log(`FALLO personaje sin id ${base} (${q})`); continue; }
     const foot = ch[1]; const basePpm = UNITS[foot || base].ppm;
-    const cand = Object.entries(UNITS).filter(([id, u]) => u.mount && u.faction === UNITS[base].faction && (id === base || id.startsWith(base + '_') || (VX[base] || []).some((x) => id.startsWith(x))) && mr[1].test(u.name) && !(mr[2] && mr[2].test(u.name)));
+    const cand = Object.entries(UNITS).filter(([id, u]) => !(MUT === 'B' && id === 'gob_oddnob_arachnarok') && u.mount && u.faction === UNITS[base].faction && (id === base || id.startsWith(base + '_') || (VX[base] || []).some((x) => id.startsWith(x))) && mr[1].test(u.name) && !(mr[2] && mr[2].test(u.name)));
     if (foot && /caballo|corcel|warhorse/i.test(mr[1].source + r.mount) && /orse/i.test(r.mount)) cand.push([base, UNITS[base]]);
     n++;
     const ok = cand.some(([id, u]) => { usados.add(id); const d = u.ppm - basePpm - (MUT === 'A' ? 1 : 0); return d === r.cost || (bd(id) && d === r.cost + 4) || (/acorazad|barda/i.test(u.name) && d === r.cost); });
@@ -95,7 +95,7 @@ for (const r of rows) {
 }
 for (const k of ABIERTO) if (!vistos.has(k) && MUT !== 'B') { fallos++; console.log('FALLO entrada ABIERTO sin comparación (¿ya existe la variante?): ' + k); }
 for (const x of faltan) console.log('FALLO ' + x);
-console.log(`LÍMITE ABIERTO (hallazgo, no corregido en el motor: la Arachnarok es una unidad con howdah, no una montura de personaje): ${abiertos} combinaciones personaje+montura del libro sin variante montada en el motor — ${[...ABIERTO].join(' · ')}`);
+console.log(`LÍMITE ABIERTO (hallazgo, no corregido en el motor): ${abiertos} combinaciones personaje+montura del libro sin variante montada en el motor — ${[...ABIERTO].join(' · ')}`);
 if (abiertos2.length) console.log('LÍMITE ABIERTO: monturas «See page» sin fila de perfil con puntos: ' + abiertos2.join(' | '));
 console.log(`Oráculo 20 (monturas de personajes): ${rows.length} líneas de montura leídas · ${n} (personaje, montura) con coste comparadas · ${nulos} «See page» sin coste en la lista · ${fallos} fallos`);
 if (sinCh.size) console.log('SIN personaje en CH: ' + [...sinCh].join(' | '));

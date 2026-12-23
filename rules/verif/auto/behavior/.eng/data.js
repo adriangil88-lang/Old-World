@@ -7856,4 +7856,22 @@ for (const k of ['tk_stalkers', 'tk_stalkers_amb']) if (UNITS[k]) UNITS[k].slots
   for (const L of Object.values(INF)) for (const [id, base] of made) { const a = L.allow; if (a && a.includes(base) && UNITS[base].faction === L.fac && a.some((t) => t.startsWith(base + '_') && UNITS[t]?.mount) && !a.includes(id)) a.push(id); }
 }
 
+// ───── v1021b (oráculo 20): Chamán Goblin (Oddnob) sobre Arachnarok (rh.txt:704, 1501-1545: «Character Mount… its points are added to that of its rider»; Howdah ⇒ montura de carro, el personaje se une a la dotación y suma sus Heridas) ─────
+{
+  const sp = UNITS.arachnarok, ch = UNITS.gob_oddnob;
+  if (sp && ch && !UNITS.gob_oddnob_arachnarok) {
+    const spiderAtk = { ws: sp.WS, S: sp.S, I: sp.I }; // los ataques de la araña usan SU perfil (HA4 F5 I4), no el del jinete
+    const slots = sp.slots.map((x) => (x.n === 'rest' ? { ...x, n: sp.A - 8 - 1 - 0 > 0 ? sp.A - 8 - 1 : 'rest', ...spiderAtk } : x.opt === 'venom' ? { ...x, ...spiderAtk } : x));
+    slots.push({ n: 'rest' }); // el Chamán: sus propios Ataques (A2) con su HA/F/I
+    mkVariant('arachnarok', 'gob_oddnob_arachnarok', {
+      name: 'Chamán Goblin en Arachnarok (nivel 3)', cat: 'char', comp: 'char', ppm: sp.ppm + ch.ppm, mount: true, min: 1, max: 1, files: 5,
+      WS: ch.WS, BS: ch.BS, S: ch.S, I: ch.I, Ld: ch.Ld, W: sp.W + ch.W, A: sp.A + ch.A, T: Math.max(sp.T, ch.T), us: sp.W + ch.W, slots,
+      wizard: ch.wizard, lores: ch.lores, morkLore: ch.morkLore, sr: [...new Set([...sp.sr, ...ch.sr])], opts: (ch.opts || []).map((x) => ({ ...x })),
+      blurb: 'Chamán Goblin sobre Arachnarok (+310 pts, Montura de personaje con Howdah: se une a la dotación y suma sus Heridas). Tira con el perfil de la araña y la dotación; sus Ataques usan el perfil del Chamán.',
+    });
+    FIG_ALIAS.gob_oddnob_arachnarok = FIG_ALIAS.arachnarok || 'arachnarok';
+    for (const L of Object.values(INF)) if (L.fac === 'orcs' && L.allow?.includes('gob_oddnob') && L.allow.includes('arachnarok') && !L.allow.includes('gob_oddnob_arachnarok')) L.allow.push('gob_oddnob_arachnarok');
+  }
+}
+
 export const __ev = (s) => eval(s);
