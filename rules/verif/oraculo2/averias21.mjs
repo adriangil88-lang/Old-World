@@ -59,7 +59,7 @@ const ART6 = 6; // ART = [2,4,6,8,10,'M'] → tirada 6 = Avería
 const observa = (id, k, dados) => {
   const u0 = DATA.UNITS[id]; const f = fac(id); const foeT = f === 'orcs' ? 'empire_knights' : 'orc_boyz'; const foeF = f === 'orcs' ? 'empire' : 'orcs';
   const s = game([{ type: id, models: Math.max(1, u0.min || 1) }], [{ type: foeT, models: 10 }], { f: [f, foeF], phase: 'shoot' });
-  const a = put(U(s, id, 0), 36, 40), t = put(U(s, foeT, 1), 36 + 22, 40); cur(s); const w0 = a.wounds, m0 = a.models, d0 = a.mDmg || 0, turn = s.turn; dice(dados); const ev = [];
+  const a = put(U(s, id, 0), 36, 40), t = put(U(s, foeT, 1), 36 + 22, 40); a.ogreUsed = true; /* el Cargador ogro (repetir el dado de Artillería) se prueba en el oráculo 34; aquí solo la tabla de Averías */ cur(s); const w0 = a.wounds, m0 = a.models, d0 = a.mDmg || 0, turn = s.turn; dice(dados); const ev = [];
   try { R.resolveShot(s, a, t, ev, {}); } catch (e) { return { err: e.message.slice(0, 80) }; }
   const m = msgs(ev), r = new Set(); const dead = a.models <= 0;
   if (dead) r.add('DESTROY'); if (!dead && (a.wounds < w0 || (a.mDmg || 0) > d0)) r.add('WOUND');
