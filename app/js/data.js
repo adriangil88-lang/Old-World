@@ -3283,7 +3283,15 @@ export const ARROWS = {
 export const hasBow = (type) => { const d = UNITS[type]; return !!d && d.faction === 'wood' && d.ranged && d.ranged.range === 32; };
 export const arrowCost = (type, models, arrows) => { const a = ARROWS[arrows]; if (!a) return 0; return UNITS[type].cat === 'char' ? a.flat : a.pm * models; };
 export const LIST_IB = { royal: 25, wild: 25 }; // Riquezas y Reliquias (Clan Real) y Regalos de los Dioses Oscuros (Manada Salvaje): +25 pts
-export const bannerBudget = (type, list) => (UNITS[type]?.bnMax ?? 50) + (list === 'royal' ? 25 : 0);
+// v1019 (Oráculo 19): presupuesto de estandarte mágico según el bloque de unidad del libro («Purchase a magic standard worth up to N points»); sin esa línea = 0 (puede llevar portaestandarte pero no estandarte mágico)
+const BN_BOOK = [
+  [/^(flagellants|br_squires|br_men_at_arms|br_bowmen(_fire|_stakes)?|br_yeomen|wolf_chariot|black_chariot|woc_ogres|woc_berserkers|de_darkriders|tk_archers|tk_horse_archers(_cr|_mo)?)$/, 0], // fof.txt:2423, 3629, 3655, 3702, 3986; rh.txt:1409, 2649, 5685, 5895; aj_orcs2.txt:1159; aj_chaos2.txt:1236; leg_darkelves.txt:567
+  [/^bm_ungor(_bow)?(_amb)?$/, 0],                                        // rh.txt:4117
+  [/^(crossbowmen|handgunners|empire_knights(_ww)?|br_errant|br_realm)$/, 25], // fof.txt:2278, 2557, 3801, 3826
+  [/^(br_questing|br_grail|woc_chosen|woc_chosen_knights)$/, 100],        // fof.txt:3850, 3898; rh.txt:2502, 2850
+];
+// Marauders/Jinetes (rh.txt:2551, 2900) sin línea de estandarte en RH, pero aj_westerland_ocr300.txt:1830, 1911 (más reciente; faq_rh.txt:336-367) les da estandarte mágico hasta 50 pts: se deja el 50 por defecto
+export const bannerBudget = (type, list) => ((BN_BOOK.find(([re]) => re.test(type)) || [])[1] ?? UNITS[type]?.bnMax ?? 50) + (list === 'royal' ? 25 : 0);
 // Poderes vampíricos (Legacy Vampiros): presupuesto aparte del de objetos mágicos (Conde 100, Esbirro 50, Rey Ghoul Strigoi 75)
 export const vpBudget = (type) => (/^vc_count/.test(type) ? 100 : /^vc_thrall/.test(type) ? 50 : /^vc_ghoulking/.test(type) ? 75 : 0);
 // Battle March (Matched Play): el organizador puede reducir el gasto en objetos mágicos y runas (p. ej. −20 %: 50 pts → 40)
@@ -5361,6 +5369,7 @@ export function armyIssues(army, limit, comp = 'open', list = 'grand', xo = null
     }
   }
   if (troops < 3 && comp !== 'bm' && comp !== 'st') out.push('Mínimo 3 unidades de tropa');
+  for (const [re, nm] of [[/^dw_warriors(_gw)?$/, 'Guerreros Enanos'], [/^dw_ironbreakers$/, 'Rompehierros'], [/^dw_irondrakes$/, 'Drakefuegos'], [/^dw_miners$/, 'Mineros'], [/^dw_impmerc(_gw|_sp|_xb|_hg)?$/, 'Mercenarios Enanos Imperiales']]) if (army.filter((e) => e.models && re.test(e.type) && e.banner).length > per1k(limit)) out.push(`${nm}: solo 0-1 unidad por cada 1.000 pts puede comprar un estandarte de runas (fof.txt «0-1 unit per 1,000 points may … Purchase Standard runes»)`); // v1019 (Oráculo 19)
   { const cm = INF[list] ? INF[list].core : list === 'trollh' || list === 'crusade' ? 0.33 : 0.25; if (by.core < limit * cm) out.push(`Unidades básicas: al menos ${Math.ceil(limit * cm)} pts`); }
   if (by.char > limit * 0.5) out.push('Personajes: máximo 50 %');
   if (by.special > limit * 0.5) out.push('Especiales: máximo 50 %');
