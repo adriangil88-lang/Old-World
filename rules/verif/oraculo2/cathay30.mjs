@@ -41,8 +41,9 @@ for (const [id, anc, e] of C) { const u = DATA.UNITS[id]; if (!u) { bad(`${id}: 
   const exp = { ...e }; if (MUT === 'A' && id === 'ct_sentinel') exp.T = 7; if (MUT === 'B' && id === 'ct_cannon_ogre') exp.ppm = 130 + 36; if (MUT === 'C' && id === 'ct_gatekeeper_horse') exp.A = 2; if (MUT === 'D' && id === 'ct_shugengan') exp.fly = 8;
   for (const k of ['M', ...KEYS, 'ppm']) { if (exp[k] === undefined) continue; n++; if (got[k] !== exp[k]) bad(`${id}: ${k} libro ${exp[k]} · motor ${got[k]} (ancla «${anc}»)`); }
   if (exp.fly) { n++; if (u.M !== exp.fly) bad(`${id}: Volar (${exp.fly}) libro · motor M ${u.M}`); } }
-// Linterna Celeste: las notas dicen «S5 T5 W7» pero recuento2/cathay.tsv (cathay_notes-010) lee «R4»: el motor usa T4; sin imagen del libro no se puede decidir → límite abierto
-const lt = DATA.UNITS.ct_lanterns.T; console.log(`LÍMITE ABIERTO: Linterna Celeste T: cathay_notes.md línea 12 «T5», recuento2/cathay.tsv «R4», motor T${lt} (sin el PDF/imagen no se resuelve)`);
+// Linterna Celeste: las notas transcritas dicen «T5» pero faq_cathay.txt corrige «Sky Lantern: Change the Toughness characteristic to ‘4’» (la FAQ manda sobre el libro): se lee del texto
+const FAQ = fs.readFileSync(new URL('../../new/faq_cathay.txt', import.meta.url), 'utf8').replace(/\s+/g, ' '); const ft = /Sky Lantern: Change the Toughness characteristic to ‘(\d)’/.exec(FAQ); n++;
+if (!ft) bad('FAQ: ya no está la errata de la Resistencia de la Linterna Celeste'); else for (const id of ['ct_lanterns', 'ct_lanterns_amb', 'ct_lanterns_hail', 'ct_lanterns_amb_hail']) { n++; if (DATA.UNITS[id].T !== (MUT === 'E' ? +ft[1] + 1 : +ft[1])) bad(`${id}: Resistencia FAQ ${ft[1]} · motor ${DATA.UNITS[id].T}`); }
 for (const id of ['ct_levy', 'ct_levy_bow', 'ct_crane', 'ct_ironhail', 'ct_astromancer', 'ct_supreme']) n += 0;
 console.log('LÍMITE ABIERTO: Leva Campesina, Artilleros Grulla, Fusileros Granizo de Hierro y Astromantes no tienen perfil en cathay_notes.md ni OCR legible: no se comparan');
 console.log(`Oráculo 30 (perfiles de Cathay): ${C.length} unidades · ${n} comprobaciones · ${fallos} fallos`);
