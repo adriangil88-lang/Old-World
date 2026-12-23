@@ -431,3 +431,9 @@ Lee de leg_chaosdwarfs.txt las 4 opciones «May have the Hellbound special rule 
 **Desviación real corregida en v1024:** con Ligado al infierno una tirada natural de 1 en la tabla de Avería (1−1 = 0) caía en «pierde 1 Herida» en vez de «destruida»; ahora «1 o menos» = destruida (`misfire()` en rules.js).
 Mutaciones A (coste), B (Salvación) y C (celda de la tabla) deben salir con código 1.
 LÍMITE ABIERTO: la repetición «una vez por partida» solo se prueba ya gastada; elegirla es un popup del jugador.
+
+## Oráculo 24 (v1025) — Movimiento y Ataques aleatorios (`aleatorio24.mjs`)
+Lee de todos los libros las filas de perfil con dados en M (Engendro del Caos, Engendro Gigante, Garrapato Destrozón, Squigs, Carro Bomba, Rueda de la Perdición, Abominación de la Fosa) y su columna de Ataques, aplica la errata de FAQ «Change the Movement characteristic to …» (Engendro del Caos 2D6+1) y compara con el motor en las dos direcciones (cada unidad del motor con randM debe tener respaldo en un libro). Además fuerza la regla: avanza la tirada, no declara cargas, contacta solo si llega, y las dos FAQ de Core: la tirada es el MÁXIMO («roll the dice to determine its maximum movement») y el contacto es opcional («may do so»).
+**Desviación real corregida en v1025:** el motor movía siempre la tirada completa y cargaba siempre que llegaba; ahora el jugador decide con popup (cuánto avanza hasta el máximo y si entra en contacto) y la IA lo decide por autoaprendizaje (`randCharge`/`randDist`).
+Mutaciones A (dado del Carro Bomba) y B (distancia) deben salir con código 1.
+LÍMITE ABIERTO: «usa el menor resultado» con modelos de distinto movimiento en una unidad, Ceder terreno 2" y Contracarga D3+1" de estas unidades, y Urgencia Arcana (solo texto).

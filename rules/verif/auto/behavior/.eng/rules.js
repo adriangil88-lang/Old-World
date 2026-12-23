@@ -10492,14 +10492,19 @@ function randomMoves(s, ev, only = null) {
     const rmSrc = [rm, ...(u.joined || []).filter((j) => j.models > 0).map((j) => D(j).randM)].filter(Boolean), dist0 = Math.min(...rmSrc.map((x) => rzExpr(s, 'randomMoves:1', x))), foes = alive(s, 1 - p).filter((e) => !e.fleeing || true).sort((a, b) => unitDist(u, a) - unitDist(u, b));
     if (!foes.length) continue;
     const t = foes[0];
-    if (unitDist(u, t) <= dist0 && chargeTargets(s, u).some((c) => c.id === t.id)) {
+    // FAQ Core (Random Movement): «roll the dice to determine its maximum movement»: la tirada es el MÁXIMO; entrar en contacto es opcional («may do so»). Decisión del jugador (popup); la IA, por autoaprendizaje.
+    const canHit = unitDist(u, t) <= dist0 && chargeTargets(s, u).some((c) => c.id === t.id);
+    const wantHit = canHit && askH(s, p, 'rmc' + u.id, 'Movimiento aleatorio', `${u.name}: la tirada de movimiento aleatorio es ${dist0}" (máximo, FAQ). Puede llegar a ${t.name}: ¿entra en contacto (cuenta como carga)?`, YN, s.askMode?.[p] ? 'y' : aiPick(s, p, 'randCharge', ['y', 'n'])) === 'y';
+    let dist1 = dist0;
+    if (!wantHit && dist0 > 0) { const ops = [...new Set([dist0, Math.floor(dist0 * 0.75), Math.floor(dist0 / 2), Math.floor(dist0 / 4), 0])].filter((x) => x <= dist0).map(String); dist1 = +askH(s, p, 'rmd' + u.id, 'Movimiento aleatorio', `${u.name}: la tirada de movimiento aleatorio es ${dist0}": es la distancia MÁXIMA (FAQ). ¿Cuánto avanza?`, ops.map((x) => [x, x + '"' + (+x === dist0 ? ' (máximo)' : '')]), s.askMode?.[p] ? String(dist0) : aiPick(s, p, 'randDist', ops)); }
+    if (wantHit) {
       logE(ev, `${u.name} se lanza ${dist0}" sin control contra ${t.name}`, { k: 'hold', id: u.id, owner: p });
       u.randRoll = dist0; doCharge(s, u, t, ev, true); u.randRoll = null;
     } else {
       const from = { x: u.x, y: u.y, face: u.face }, ta = Math.atan2(t.y - u.y, t.x - u.x), dA = normAng(ta - from.face); u.face = ta;
       for (let f = 11; checkPlacement(s, u, { x: u.x, y: u.y, face: u.face }, { enemyGap: 1 }) && f >= 0; f--) u.face = from.face + dA * f / 12; // v959: el giro sobre el sitio no puede dejar a la unidad solapada con una amiga ni con el borde; gira todo lo que pueda (Core p.123: el giro y el movimiento son legales)
-      const moved = advanceTo(s, u, u.face, dist0, u.face, 1); if (moved > 0) { u.x += Math.cos(u.face) * moved; u.y += Math.sin(u.face) * moved; }
-      logE(ev, `${u.name} avanza dando tumbos ${moved.toFixed(1)}" (movimiento aleatorio ${dist0}")`, { k: 'move', id: u.id, owner: p, from, to: { x: u.x, y: u.y, face: u.face } });
+      const moved = advanceTo(s, u, u.face, dist1, u.face, 1); if (moved > 0) { u.x += Math.cos(u.face) * moved; u.y += Math.sin(u.face) * moved; }
+      logE(ev, `${u.name} avanza dando tumbos ${moved.toFixed(1)}" (movimiento aleatorio ${dist0}"${dist1 < dist0 ? `, avanza ${dist1}"` : ''})`, { k: 'move', id: u.id, owner: p, from, to: { x: u.x, y: u.y, face: u.face } });
     }
     u.moved = true; u.marched = true; u.noCharge = true;
   }
