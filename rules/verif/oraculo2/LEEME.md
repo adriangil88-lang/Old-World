@@ -612,3 +612,8 @@ LÍMITE ABIERTO REAL: un mismo modelo con armadura pesada E Ironfist (libro 4+) 
 ## Oráculo 62 — `preyton62.mjs` (Corona de Astas del Preyton: Perforante (1) en Impactos)
 aj_beasts2.txt:1331-1337: los Impactos del Preyton tienen Perforante (1) y PA −1; Armour Bane (X): con 6 natural al herir la PA mejora X (PA −2). Defensor caballeros T4 Sv 3+. 55 comprobaciones: 36 parejas (herir, salvar) con 1 impacto + D3 1–3 con dados uniformes. 0 desviaciones; MUT A–E.
 LÍMITE ABIERTO: con 2 o más impactos el orden de consumo de dados (heridas, y salvaciones separadas por grupo de PA) no se audita pareja a pareja; solo con dados uniformes.
+
+
+## Oráculo 63 — `armadurafila63.mjs` (Banda variopinta: armadura de la fila de combate)
+Core p.174 «Different Armour»: en combate, armadura de la mayoría de la fila de combate; contra disparo, de la mayoría de la unidad; empate = la mejor. Devoradores con armadura pesada/Ironfist: todas las disposiciones (_b, ha, if) de 4–7 modelos con anchura 3, vía woundAndSave en combate y disparo. 6481 comprobaciones, 0 desviaciones; MUT A–E.
+LÍMITE ABIERTO: contacto por flanco o retaguardia (otra fila de combate) y modelo con varias mejoras de armadura (ver oráculo 61) no se ejercitan.
