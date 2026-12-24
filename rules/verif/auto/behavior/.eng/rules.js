@@ -3106,7 +3106,14 @@ export function woundAndSave(s, def, hits, S, ap, o = {}) { (globalThis.__WSL ||
     const js = joinedLive(def).filter((j) => !sameTT(j) || rf < 5);
     if (js.length && hits > def.models) {
       const per = Math.floor((hits - def.models) / (js.length + 1));
-      if (per > 0) for (const j of js) {
+      // v1037 (FAQ Core p.209: «Any remaining hits are divided as equally as possible between the character(s) and the unit»): el impacto que sobra de la división igual lo asigna el jugador que controla la unidad atacada (como en Inestable), no el motor
+      const give = new Map(js.map((j) => [j, per]));
+      for (let rem = (hits - def.models) - per * (js.length + 1), i = 0; rem > 0 && js.length; rem--, i++) {
+        const opts = [['u', 'La unidad (' + def.name + ')'], ...js.map((j) => [j.id, j.name])];
+        const pk = askH(s, def.owner, 'rhit' + def.id + ':' + hits + ':' + i, 'Impacto sobrante', `${def.name}: ${rem === 1 ? 'queda 1 impacto' : 'quedan ' + rem + ' impactos'} sin repartir por igual entre los personajes unidos y la unidad. ¿A quién se asigna el siguiente? (FAQ Core p.209: «divided as equally as possible»; decide quien controla la unidad.)`, opts, 'u');
+        const tj = js.find((j) => j.id === pk); if (tj) give.set(tj, give.get(tj) + 1);
+      }
+      for (const j of js) { const per = give.get(j); if (per <= 0) continue;
         const rj = woundAndSave(s, j, per, S, ap, { ...o, noSplit: true }), w = Math.min(j.wounds, rj.through);
         j.wounds -= w; if (j.wounds <= 0) { j.wounds = 0; j.models = 0; }
         if (o.alloc) def._charW = (def._charW || 0) + w; // resultado de combate: las heridas a personajes por impactos/pisotones también cuentan

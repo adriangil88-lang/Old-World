@@ -567,4 +567,8 @@ Core (core.txt:7030-7040) + FAQ Core («five or more rank and file models of the
 
 ## Oráculo 51 (v1036) — Impactos no dirigidos con menos de cinco modelos de tropa (`personajes51.mjs`)
 Core (core.txt:7010-7027 «Enemy Shooting») + FAQ Core p.209: con menos de cinco modelos de tropa del mismo tipo, primero se asigna un impacto a cada modelo de la unidad y el resto se divide lo más equitativamente posible entre el personaje y la unidad. Rejilla: 4–7 Caballeros del Imperio con el General a caballo (3 Heridas) × 1–10 impactos (40 mallas), sin salvaciones. Sin desviaciones. MUT A–E rompen la expectativa.
-LÍMITE ABIERTO: el impar sobrante lo asigna el motor a la unidad sin preguntar al jugador; no se cubren pisotones, impactos de carga ni dos personajes unidos.
+(El impar sobrante se cubre en el oráculo 52.) LÍMITE ABIERTO: no se cubren pisotones, impactos de carga ni dos personajes unidos.
+
+## Oráculo 52 (v1037) — Impacto sobrante elegido por el jugador (`sobrante52.mjs`) — DESVIACIÓN REAL CORREGIDA
+FAQ Core p.209: «Any remaining hits are divided as equally as possible between the character(s) and the unit». El impacto que sobra de la división igual no lo fija el texto: lo decide quien controla la unidad (norma del usuario: libertad de elección = popup, igual que Inestable). El motor lo asignaba siempre a la unidad. Corregido en `rules.js` (popup «Impacto sobrante», opción por defecto: la unidad; la IA lo decide por autoaprendizaje). Rejilla: 4 caballeros × 5/7/9 impactos × elección unidad/personaje (6 mallas); MUT A–E.
+LÍMITE ABIERTO: no se cubren pisotones, impactos de carga ni varios personajes unidos con varios sobrantes (misma rutina).
