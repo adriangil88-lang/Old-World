@@ -516,3 +516,12 @@ Triaje de las discrepancias «A» del oráculo 16: la regla «No permitirás…�
 - El oráculo mide el perfil de ataque real (80 comprobaciones, MUT A–E) en solitario y unido, con enemigos de cada tipo y un control sin Cazador.
 - Revisadas y correctas en el triaje A (sin cambio): Piel de Charandis (Regeneración 5+), Furia del sapo, Capataz eterno, Tótem Macabro, Vómito de troll; el resto de las A son listas de reglas de tropa o encabezados de la extracción.
 - LÍMITE ABIERTO: la IA siempre usa La Bruja por defecto y el aviso de la especialidad al rival al desplegar no está simulado; quedan sin clasificar una a una las discrepancias A restantes que son remisiones y las C (vocabulario).
+
+## Oráculo 40 (v1034) — sentido «libro → motor» de las reglas especiales de unidad (`cruce40.mjs`)
+El oráculo 7 comprobaba que cada regla que el motor da a una unidad figura en el libro («SOBRA»). Faltaba el sentido contrario: `opciones.mjs` (con `C7=2`) lista ahora cada regla que el «Special Rules:» del libro nombra y la unidad del motor no tiene («7c FALTA»), y `cruce40.mjs` exige que las 99 queden explicadas: 68 por alias documentado del motor (Daemonic = facción/alineación, Indomitable = indomN, Armas hechizadas/de piedra bruja = magical/warpstoneW, Resistencia mágica = magResN…) y 31 por bloque del libro asociado a otra unidad o errata/FAQ (cada una con su motivo).
+- **Fallos reales corregidos en v1034**:
+  1. **Tanque de Vapor**: le faltaba Ruedas trituradoras (Pisotón con FP −2 salvo contra behemots; obstáculos lineales bajos como terreno abierto). El texto de la unidad ya decía «FP −2» pero ninguna regla lo aplicaba.
+  2. **Jinetes Terratenientes** (Bretonia): faltaba Movimiento de reserva.
+  3. **Orcos Negros aliados de los Enanos del Caos**: no tenían Da Boyz, así que podía formarse un Mob sin Jefe o al revés; ahora la composición lo comprueba también en esa lista.
+  4. **Caballeros del Caos con lanzas**: no tenían Armas hechizadas; ahora el arma de mano es mágica y de FP −1 salvo en el turno de carga, cuando usan la lanza (rh.txt:3511-3517: con cualquier otra arma la regla deja de aplicarse).
+- LÍMITE ABIERTO: el emparejamiento de bloques es textual y las 31 asociaciones a otra unidad se explicaron a mano; Armas hechizadas sigue marcando como mágicos también los ataques de la montura (el libro dice que no la afecta); el Carro del Caos tiene Armas hechizadas sin arma de mano a la que aplicarla (los aurigas llevan alabardas).

@@ -436,7 +436,7 @@ for (const [id, [f, l]] of Object.entries(BLK6)) { const u = UNITS[id]; if (!u) 
   // Reglas añadidas por las ERRATAS («Add ‘X’ to the list of special rules»): se leen de los textos de erratas, no se asumen
   const ERRTXT = ['new/web_v907.txt', 'new/web_v910.txt', 'new/web_v911.txt', 'new/faq_fof.txt', 'new/faq_rh.txt', 'new/faq_core.txt'].filter((f) => fs.existsSync(R + f)).map((f) => fs.readFileSync(R + f, 'utf8')).join('\n').replace(/[\u2018\u2019]/g, "'");
   const errAdds = (en) => new RegExp("Add[^.]{0,60}'" + en.replace(/[()]/g, '\\$&') + "[^']{0,12}'[^.]{0,80}special rules", 'i').test(ERRTXT);
-  let nP = 0, bP = 0, nInv = 0, bInv = 0, nU7 = 0, nErr = 0; const seen7 = new Set();
+  let nC7 = 0, nP = 0, bP = 0, nInv = 0, bInv = 0, nU7 = 0, nErr = 0; const seen7 = new Set();
   const EX7 = { /* [id:regla]: motivo documentado */ };
   // Bloques que el emparejamiento automático de 6c situó en otra unidad (se fija la fila de perfil REAL de la unidad en el libro)
   const O7 = { squig_hoppers: ['rh.txt', 1308], tk_chariot: ['rh.txt', 6039], de_corsairs: ['new/leg_darkelves.txt', 372], dm_screamers: ['new/leg_daemons.txt', 857] };
@@ -468,6 +468,8 @@ for (const [id, [f, l]] of Object.entries(BLK6)) { const u = UNITS[id]; if (!u) 
       if (ok === null) continue; nP++; if (process.env.MUT === 'Y' && R7.regen.test(rl.name)) ok = false;
       if (!ok && !EX7[id + ':' + rl.name]) { bP++; bad4(`7a PARÁMETRO ${id} «${u.name}» (${r.f}:${r.l}): el libro da «${rl.name} (${rl.par})» y el motor no lo tiene (${what})`); }
     }
+    // (c) directo: cada regla con identificador propio que nombra el «Special Rules:» del libro debe estar en la unidad (o en su familia de opciones/variantes)
+    if (!u.mount && process.env.C7) for (const rl of rules) { const sid = Object.keys(INV7).find((k) => norm7(INV7[k]) === norm7(rl.name)) || (process.env.C7 === '2' ? (globalThis.__DEFS ||= (() => { const m = new Map(); for (const f of ['/tmp/defs12.json', '/tmp/defs14.json']) { try { for (const x of JSON.parse(fs.readFileSync(f, 'utf8'))) if (x.ids?.length) m.set(norm7(x.en.replace(/ \(.*$/, '')), x.ids); } catch (e) { /* sin volcado */ } } return m; })()).get(norm7(rl.name))?.[0] : null); if (!sid) continue; nC7++; const inOpt = (x) => (x.opts || []).some((o) => (o.patch?.addSr || []).includes(sid)); const AL7 = { fly: ['flyer'], moveThroughCover: ['mtCover'], impact: ['impactHits'] }, okSid = (q) => q === sid || (AL7[sid] || []).includes(q) || (sid === 'hatred' && /^hatred/.test(q)); if (fam7.some((x) => (x.sr || []).some(okSid) || (sid === 'impact' && x.impact) || (sid === 'closeOrder' && /infantry|cavalry|chariot|monster|swarm|behemoth|war beasts/i.test(x.tt || '')) || (x.opts || []).some((o) => (o.patch?.addSr || []).some(okSid)))) continue; console.log(`7c FALTA ${id} «${u.name}» (${r.f}:${r.l}): el libro nombra «${rl.name}» y el motor no tiene «${sid}»`); }
     // (b) inverso
     const bookNames = new Set(rules.map((x) => norm7(x.name)));
     for (const [sid, en] of Object.entries(INV7)) {

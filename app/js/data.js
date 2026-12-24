@@ -542,7 +542,7 @@ export const UNITS = {
     blurb: 'Caballería monstruosa sobre demigrifos (garras F5 FP −2), lanzas. Miedo.' }),
   steam_tank: u({ id: 'steam_tank', faction: 'empire', name: 'Tanque de Vapor', cat: 'cav', tt: 'heavyChar', comp: 'rare', ppm: 265, min: 1, max: 1, files: 1,
     M: 4, WS: 3, BS: 4, S: 6, T: 7, W: 10, I: 3, A: 1, Ld: 8, Sv: 3, impact: { n: 'D6+1', S: 6, ap: 2 }, stompN: 'D3+1', ranged: { range: 24, s: 8, ap: 2, shots: 1, ab: 2, dmg: 'D3', cannon: true, tankCannon: true, cumbersome: true },
-    sr: ['chariot', 'closeOrder', 'immunePsy', 'impact', 'large', 'noMarch', 'steamPower', 'stomp', 'terror', 'unbreakable'], baseW: 60, baseD: 100,
+    sr: ['chariot', 'closeOrder', 'grindWheels', 'immunePsy', 'impact', 'large', 'noMarch', 'steamPower', 'stomp', 'terror', 'unbreakable'], baseW: 60, baseD: 100,
     blurb: 'Fortaleza acorazada (R7, 10 H, 3+): cañón de vapor (24", F8), impactos de carga D6+1, pisotón D3+1 (FP −2). No marcha. 0-1 por 1.000 pts. El Ingeniero Comandante (HA3 HP4 F3 I3 A1, arma de mano) puede llevar rifle largo de Hochland (+10), bombas de paloma (+20) o pistola de repetición (+8) y dispara su arma el mismo turno que el cañón.' }),
   mortar: u({ id: 'mortar', faction: 'empire', name: 'Mortero', cat: 'mach', tt: 'war', comp: 'special', ppm: 95, min: 1, max: 1, files: 1,
     M: 4, WS: 3, BS: 3, S: 3, T: 6, crewT: 3, W: 3, I: 3, A: 3, Ld: 7, Sv: 7, baseW: 50, baseD: 75,
@@ -907,7 +907,7 @@ export const UNITS = {
     M: 4, WS: 4, BS: 2, S: 3, T: 3, I: 3, A: 1, Ld: 8, arm: 'heavy', avOpt: { shield: 1 }, sr: ['blessings', 'closeOrder', 'furiousCharge', 'knightVow'], bnMax: 25, baseW: 25, baseD: 25,
     blurb: 'Caballeros desmontados (4+): Carga furiosa, Bendiciones de la Dama.' }),
   br_yeomen: u({ id: 'br_yeomen', faction: 'bret', name: 'Jinetes Terratenientes', cat: 'cav', tt: 'lightCav', comp: 'special', ppm: 13, min: 5, max: 15, files: 5,
-    M: 8, WS: 3, BS: 3, S: 3, T: 3, I: 3, A: 2, Ld: 6, arm: 'none', spear: true, mountAtk: { a: 1, S: 3, ap: 0, ws: 3, i: 3 }, ranged: { range: 18, s: 3, ap: 0, shots: 1, ab: 0, sr: ['quickShot', 'volley'] }, sr: ['fastCav', 'fireFlee', 'levies', 'openOrder', 'peasantry', 'swiftstride'], baseW: 25, baseD: 50,
+    M: 8, WS: 3, BS: 3, S: 3, T: 3, I: 3, A: 2, Ld: 6, arm: 'none', spear: true, mountAtk: { a: 1, S: 3, ap: 0, ws: 3, i: 3 }, ranged: { range: 18, s: 3, ap: 0, shots: 1, ab: 0, sr: ['quickShot', 'volley'] }, sr: ['fastCav', 'fireFlee', 'levies', 'openOrder', 'peasantry', 'reserveMove', 'swiftstride'], baseW: 25, baseD: 50,
     blurb: 'Caballería ligera campesina con lanza de caballería y arco corto.' }),
   br_damsel: u({ id: 'br_damsel', faction: 'bret', name: 'Doncella (nivel 1)', cat: 'char', tt: 'char', comp: 'char', ppm: 60,
     WS: 3, S: 3, T: 3, W: 2, I: 3, A: 1, Ld: 7, baseW: 25, baseD: 25, sr: ['blessings', 'magRes2', 'magical'], wizard: { level: 1, lore: 'lady' },
@@ -1104,7 +1104,7 @@ export const UNITS = {
     M: 7, WS: 5, BS: 3, S: 4, T: 4, I: 4, A: 1, Ld: 8, arm: 'heavy', avOpt: { shield: 1, barding: 1 }, melee: { ap: 1 }, mountAtk: { a: 1, S: 4, ap: 0 }, sr: ['closeOrder', 'counterCharge', 'firstCharge', 'magical', 'markUndivided', 'swiftstride'], baseW: 30, baseD: 60,
     blurb: 'Caballería pesada (3+), armas hechizadas, primera carga.' }),
   woc_knights_l: u({ id: 'woc_knights_l', faction: 'woc', name: 'Caballeros del Caos (lanzas)', cat: 'cav', tt: 'heavyCav', comp: 'core', ppm: 29, min: 4, max: 12, files: 4,
-    M: 7, WS: 5, BS: 3, S: 4, T: 4, I: 4, A: 1, Ld: 8, arm: 'heavy', avOpt: { shield: 1, barding: 1 }, lance: true, mountAtk: { a: 1, S: 4, ap: 0 }, sr: ['closeOrder', 'counterCharge', 'firstCharge', 'markUndivided', 'swiftstride'], baseW: 30, baseD: 60,
+    M: 7, WS: 5, BS: 3, S: 4, T: 4, I: 4, A: 1, Ld: 8, arm: 'heavy', avOpt: { shield: 1, barding: 1 }, lance: true, mountAtk: { a: 1, S: 4, ap: 0 }, sr: ['closeOrder', 'counterCharge', 'ensorcelled', 'firstCharge', 'markUndivided', 'swiftstride'], baseW: 30, baseD: 60,
     blurb: 'Caballeros del Caos con lanzas de caballería.' }),
   woc_horsemen: u({ id: 'woc_horsemen', champLd: 7, faction: 'woc', name: 'Jinetes Bárbaros', cat: 'cav', tt: 'lightCav', comp: 'core', ppm: 12, min: 5, max: 15, files: 5,
     M: 8, WS: 4, BS: 3, S: 3, T: 3, I: 3, A: 1, Ld: 6, arm: 'light', spear: true, mountAtk: { a: 1, S: 3, ap: 0, ws: 3, i: 3 }, sr: ['fastCav', 'fireFlee', 'markUndivided', 'swiftstride', 'warband'], baseW: 30, baseD: 60,
@@ -7342,12 +7342,12 @@ export const rewardRolls = (opts) => 3 + (opts || []).filter((o) => /^rw[123]$/.
   if (U('bm_razorchariot')?.slots) { const p = U('bm_razorchariot'); p.slots = p.slots.map((x) => (x.n === 4 && x.S === 5 ? { ...x, frAp: 2 } : x)); p.sr = [...new Set([...p.sr.filter((r) => r !== 'foeRender'), 'foeRenderR'])]; }
   RULES.foeRenderR = ['Desgarrador de enemigos (solo Razorgor)', 'Mientras está sujeto a Furia primigenia, los colmillos del Razorgor (cuentan como arma de mano) tienen FP −2. No se aplica a la dotación (rh.txt, Razorgor Chariots).'];
   // (4) Da Boyz (rh.txt:1977-1989): por cada Mob de Orcos Negros, un Gran Jefe o Jefe Orco Negro, y viceversa; en el Waaagh! Nómada los Jefes Orcos Negros no están sujetos a Da Boyz (aj_orcs2.txt:695-697)
-  const BOB = /^black_(warboss|bigboss)(_boar|_chariot)?$/;
+  const BOB = /^(black_(warboss|bigboss)(_boar|_chariot)?|cd_blackboss)$/; // los aliados de los Enanos del Caos (cd_) son las mismas unidades y conservan Da Boyz (rh.txt:786 «Da Boyz»)
   for (const k of keys(BOB)) if (!U(k).sr.includes('daBoyz') && !(U(k).lists || []).every((l) => l === 'nomad')) U(k).sr = [...U(k).sr, 'daBoyz'];
-  if (U('black_orcs') && !U('black_orcs').sr.includes('daBoyz')) U('black_orcs').sr = [...U('black_orcs').sr, 'daBoyz'];
+  for (const id of ['black_orcs', 'cd_blackorcs', 'cd_blackboss']) if (U(id) && !U(id).sr.includes('daBoyz')) U(id).sr = [...U(id).sr, 'daBoyz'];
   RULES.daBoyz = ['Da Boyz', 'Por cada Mob de Orcos Negros el ejército debe incluir un Gran Jefe o Jefe Orco Negro, y por cada Gran Jefe o Jefe Orco Negro, un Mob de Orcos Negros (en el Waaagh! Nómada los Jefes Orcos Negros no están sujetos a esta regla).'];
   ISSUE_HOOKS.push((army, list, out) => {
-    const n = (re) => army.filter((e) => e.models && re.test(e.type)).length, mobs = n(/^black_orcs$/), boss = n(BOB);
+    const n = (re) => army.filter((e) => e.models && re.test(e.type)).length, mobs = n(/^(black_orcs|cd_blackorcs)$/), boss = n(BOB);
     if (mobs > boss) out.push(`Da Boyz: cada Mob de Orcos Negros requiere un Gran Jefe o Jefe Orco Negro (${mobs} Mobs, ${boss} Jefes)`);
     if (list !== 'nomad' && boss > mobs) out.push(`Da Boyz: cada Gran Jefe o Jefe Orco Negro requiere un Mob de Orcos Negros (${boss} Jefes, ${mobs} Mobs)`);
   });
