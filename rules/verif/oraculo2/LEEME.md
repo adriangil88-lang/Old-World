@@ -495,3 +495,11 @@ Convierte tres LÍMITES del oráculo 35 en comprobaciones reales de conducta (19
 - **Brújula de Relojería**: el hechizo se dispersa solo, se disipan todos los «permanece en juego» (también de Magos amigos) y solo vale una vez.
 - **Feng Shi Bo Guardián**: −1 para impactar a quien ataca al portador (con un 4 el enemigo impacta sin el objeto y no con él).
 - LÍMITE ABIERTO: Muro de escudos del Bastión (no se ofrece en la prueba directa), Fragmento de las Fauces (doble natural de un Mago enemigo a 18"), Contracarga/Volar 9 del Ave de Guerra y el tope de lanzamientos de los Rollos.
+
+## Oráculo 37 (v1031) — Bastión, Fragmento del Maw, Ave de Guerra y Pergaminos (`cathay37.mjs`)
+Cierra cuatro LÍMITES de los oráculos 35 y 36 con conducta real (23 comprobaciones, MUT A–F):
+- **Estandarte del Bastión**: la unidad cargada que debe retroceder en buen orden recibe el popup «Muro de escudos»; si lo usa cede terreno, si renuncia retrocede, sin estandarte no se ofrece y tampoco si no fue cargada en el turno.
+- **Fragmento del Maw**: cualquier doble natural (2+2…5+5) de un Mago enemigo a 18" o menos es Disfunción; a más de 18" o sin el objeto, no.
+- **Armadura del Ave de Guerra**: Movimiento 9, Volar, Zancada y Contracarga, armadura 5+, solo infantería regular/pesada y no puede unirse a una unidad (con control sin armadura).
+- **Pergaminos de Wei-Jin**: un hechizo más que sin ellos y, con tantos intentos como su Nivel hechos, no puede lanzar más.
+- LÍMITE ABIERTO: el Muro de escudos se prueba en un combate concreto (orcos contra Guerreros de Jade con escudos, Ld 8) y la Contracarga se comprueba como regla concedida, no en una carga enemiga completa.
