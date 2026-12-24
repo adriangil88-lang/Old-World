@@ -575,12 +575,16 @@ FAQ Core p.209: «Any remaining hits are divided as equally as possible between 
 
 ## Oráculo 53 (v1037) — Dos personajes unidos y varios impactos sobrantes (`dospers53.mjs`)
 Mismo texto (FAQ Core p.209) con DOS personajes (General a caballo y Lord a caballo, 3 Heridas cada uno) unidos a 4 Caballeros: floor((H−4)/3) impactos a cada personaje y 0–2 sobrantes que elige el jugador (unidad / personaje 1 / personaje 2). 18 mallas (H 4–9). Sin desviaciones; MUT A–E.
-(Impactos de carga: oráculo 54; pisotones y 3 personajes: oráculo 55.) LÍMITE ABIERTO: cuatro o más personajes unidos.
+(Impactos de carga: oráculo 54; pisotones y 3 personajes: oráculo 55.) LÍMITE ABIERTO: cinco o más personajes unidos.
 
 ## Oráculo 54 (v1037) — Impactos de carga con menos de cinco modelos de tropa (`carga54.mjs`)
 Core «Impact Hits» + FAQ Core p.12/p.209 en combate real: un Carro de Jabalí orco (D6+1 impactos F5, dados fijados) carga a 4 Caballeros + 0–2 personajes a caballo; el motor resuelve los Impactos en `resolveCombats`. Rejilla de 36 mallas (impactos 2–7, elección del sobrante unidad/personaje 1/personaje 2): bajas de la unidad y heridas de cada personaje coinciden con el libro. Sin desviaciones; MUT A–E.
 LÍMITE ABIERTO: solo un atacante (Carro de Jabalí) y un defensor (Caballeros); los Impactos propios del jinete por objeto y «Machácalos» (repetición) no se prueban aquí.
 
 ## Oráculo 55 (v1037) — Pisotones con menos de cinco modelos de tropa (`pisoton55.mjs`)
-Llama a `woundAndSave` con `{ alloc: true }` exactamente como el Pisotón genérico (1–12 impactos, 0–3 personajes unidos, elección de cada sobrante): 126 mallas sin desviaciones. Además comprueba en el código fuente que TODAS las llamadas de pisotón (6) pasan `alloc: true`. MUT A–E.
+Llama a `woundAndSave` con `{ alloc: true }` exactamente como el Pisotón genérico (1–14 impactos, 0–4 personajes unidos, elección de cada sobrante): 216 mallas sin desviaciones. Además comprueba en el código fuente que TODAS las llamadas de pisotón (6) pasan `alloc: true`. MUT A–E.
 LÍMITE ABIERTO: el pisotón se prueba por la función de reparto, no dentro de un combate completo (en un combate real los demás ataques gastan dados antes y después); defensor siempre Caballeros del Imperio; cuatro o más personajes unidos.
+
+## Oráculo 56 (v1037) — «¡Cuidado, señor!» con menos de cinco modelos de tropa (`lo56.mjs`)
+Cierra el límite del oráculo 50 (Mago a pie con <5 modelos): General a caballo (3 Heridas) unido a 4, 5 y 6 Caballeros (mismo tipo de tropa), disparo dirigido al personaje con 1–3 impactos y resultados de ¡Cuidado, señor! 1/5. Con 4 Caballeros no hay tirada (todos los impactos al personaje); con 5 o 6 sí. 42 mallas sin desviaciones; MUT A–E.
+LÍMITE ABIERTO: el grupo de mando (campeón/músico) y los modelos de otro tipo (mix) no se ejercitan aquí; solo Caballeros con General a caballo.
