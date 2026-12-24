@@ -575,4 +575,12 @@ FAQ Core p.209: «Any remaining hits are divided as equally as possible between 
 
 ## Oráculo 53 (v1037) — Dos personajes unidos y varios impactos sobrantes (`dospers53.mjs`)
 Mismo texto (FAQ Core p.209) con DOS personajes (General a caballo y Lord a caballo, 3 Heridas cada uno) unidos a 4 Caballeros: floor((H−4)/3) impactos a cada personaje y 0–2 sobrantes que elige el jugador (unidad / personaje 1 / personaje 2). 18 mallas (H 4–9). Sin desviaciones; MUT A–E.
-LÍMITE ABIERTO: no se cubren pisotones ni impactos de carga (misma rutina, no probados) ni tres o más personajes unidos.
+(Impactos de carga: oráculo 54; pisotones y 3 personajes: oráculo 55.) LÍMITE ABIERTO: cuatro o más personajes unidos.
+
+## Oráculo 54 (v1037) — Impactos de carga con menos de cinco modelos de tropa (`carga54.mjs`)
+Core «Impact Hits» + FAQ Core p.12/p.209 en combate real: un Carro de Jabalí orco (D6+1 impactos F5, dados fijados) carga a 4 Caballeros + 0–2 personajes a caballo; el motor resuelve los Impactos en `resolveCombats`. Rejilla de 36 mallas (impactos 2–7, elección del sobrante unidad/personaje 1/personaje 2): bajas de la unidad y heridas de cada personaje coinciden con el libro. Sin desviaciones; MUT A–E.
+LÍMITE ABIERTO: solo un atacante (Carro de Jabalí) y un defensor (Caballeros); los Impactos propios del jinete por objeto y «Machácalos» (repetición) no se prueban aquí.
+
+## Oráculo 55 (v1037) — Pisotones con menos de cinco modelos de tropa (`pisoton55.mjs`)
+Llama a `woundAndSave` con `{ alloc: true }` exactamente como el Pisotón genérico (1–12 impactos, 0–3 personajes unidos, elección de cada sobrante): 126 mallas sin desviaciones. Además comprueba en el código fuente que TODAS las llamadas de pisotón (6) pasan `alloc: true`. MUT A–E.
+LÍMITE ABIERTO: el pisotón se prueba por la función de reparto, no dentro de un combate completo (en un combate real los demás ataques gastan dados antes y después); defensor siempre Caballeros del Imperio; cuatro o más personajes unidos.
