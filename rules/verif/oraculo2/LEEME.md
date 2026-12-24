@@ -602,3 +602,8 @@ LÍMITE ABIERTO: la Fuerza del jinete se toma de su perfil en los datos (verific
 ## Oráculo 60 (v1039) — Banda variopinta: bajas por disparo (`variopinto60.mjs`)
 Core p.174 «Motley Crew» (core.txt:5662-5667): «Against enemy shooting, casualty removal should be divided as equally as possible between the different models within the unit». Se llama a la rutina del motor `mgLose(..., disparo)` con 2–4 tipos de modelo (1–4 modelos cada uno) y 1–12 bajas, eligiendo siempre la primera o la última opción en las preguntas: se retiran min(n, total) modelos, ningún tipo pierde más de los que tiene, los tipos que conservan modelos difieren como mucho en 1 y el motor pregunta SOLO si hay elección real (sobrante menor que el número de tipos presentes). 5376 mallas, 0 desviaciones; MUT A–E.
 LÍMITE ABIERTO: no se ejercitan la armadura de la mayoría contra disparo, las bajas en combate (mayoría de la fila de combate), el relleno de huecos ni el reparto con personajes unidos.
+
+
+## Oráculo 61 — `armadura61.mjs` (Banda variopinta: armadura contra disparo)
+Core p.174 «Different Armour»: contra disparo se usa la armadura de la mayoría de los modelos de la unidad (empate = la mejor). Devoradores (leg_ogres.txt:398-425): armadura pesada y Ironfist mejoran 1 la salvación. 81 comprobaciones (2–6 modelos, opciones sin solape). 0 desviaciones; MUT A–C.
+LÍMITE ABIERTO REAL: un mismo modelo con armadura pesada E Ironfist (libro 4+) no es representable: el motor guarda las opciones por modelo como grupos disjuntos (`u.mg`) y da 5+. Sigue abierto, junto con la armadura de la fila de combate, las bajas en combate, el relleno de huecos y el reparto con personajes unidos.
