@@ -5703,7 +5703,7 @@ function runAway(s, u, dirAng, kind, ev) {
   let alive_ = inBld ? true : pushAway(s, u, dirAng, dist, ev);
   if (alive_ && !inBld && u.models > 0 && (u.x !== frm0.x || u.y !== frm0.y)) { vortexMoveHits(s, u, frm0, { x: u.x, y: u.y, face: u.face }, ev); alive_ = u.models > 0; } // Pilar de Fuego (FAQ): también al huir a través de la plantilla
   if (alive_ && kind === 'fall') {
-    u.fleeing = false; u.rallied = true; u.noCharge = true;
+    u.fleeing = false; u.rallied = true; u.noCharge = true; u.freeReform = true; // Fall Back in Good Order: «automatically rallies at the end of its flee move (exactly as described on page 117)» → reforma gratuita
     logE(ev, `${u.name} se reagrupa tras retirarse en buen orden`, { k: 'rally', id: u.id, owner: u.owner });
   }
   return alive_;
@@ -6581,7 +6581,7 @@ function* doChargeG(s, u, t, ev, forced = false, opts = {}) {
     }
     { const ff = opts.fleeFrom && opts.fleeFrom.models > 0 ? opts.fleeFrom : u; runAway(s, t, Math.atan2(t.y - ff.y, t.x - ff.x), fkind, ev); } // varias cargas: huye de la unidad con más Fuerza de Unidad (Core p.122)
     if (t.models <= 0) { destroy(s, t, ev); return; }
-    if (t.models > 0 && t.fleeing && has(t, 'feigned')) { t.fleeing = false; t.rallied = true; t.noCharge = true; logE(ev, `${t.name} se reagrupa al instante (Fuga fingida)`, { k: 'rally', id: t.id, owner: t.owner }); }
+    if (t.models > 0 && t.fleeing && has(t, 'feigned')) { t.fleeing = false; t.rallied = true; t.noCharge = true; t.freeReform = true; /* Feigned Flight: se reagrupa «as described on page 117» (reforma gratuita) */ logE(ev, `${t.name} se reagrupa al instante (Fuga fingida)`, { k: 'rally', id: t.id, owner: t.owner }); }
   }
   dist = unitDist(u, t);
   // Redirigir la carga (Core p.130): si el objetivo huye, con un chequeo de Liderazgo se puede cargar a otra unidad enemiga (que solo puede aguantar o huir)
