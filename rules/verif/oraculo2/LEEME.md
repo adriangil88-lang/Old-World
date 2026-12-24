@@ -509,3 +509,10 @@ Las 58 discrepancias B (el texto del motor nombra una regla que la definición d
 - Hallazgo corregido en v1032: el texto de Borrachos rotulaba el resultado 1 como «Inestable» (Unstable) cuando el libro dice «Unsteady» (movimiento aleatorio D6+2); ahora «Tambaleo (Unsteady)». La conducta del motor ya era la correcta.
 - Comprobado de paso: la exención de Pánico del Voto del Exiliado incluye a los aliados «Uneasy» porque el reglamento los considera Levas (core.txt:8585).
 - LÍMITE ABIERTO: las 41 discrepancias A (el libro nombra una regla que el texto del motor no nombra) y las 21 C (vocabulario) siguen sin clasificar una a una; el oráculo 16 las cuenta y falla si aumentan.
+
+## Oráculo 39 (v1033) — especialidades del Cazador de Brujas (`cruce39.mjs`)
+Triaje de las discrepancias «A» del oráculo 16: la regla «No permitirás…» (fof.txt:1962) obliga a cada Cazador de Brujas a elegir UNA especialidad y a dar su efecto también a la unidad a la que se une. El motor solo tenía La Bruja, sin elegir y con el Odio solo para el propio Cazador.
+- **Corregido en v1033**: opciones exclusivas (grupo `wh`) La Bruja (Odio a Magos, Resistencia mágica −2; por defecto), El Revenante (Odio a No muertos + Ataques flamígeros), El Mutante (Odio a Guerreros y Bestias del Caos + Resistencia mágica −1) y El Demonio (Odio a Daemónicos + Ataques mágicos). Los efectos pasan a la unidad unida (Odio, flamígeros y mágicos).
+- El oráculo mide el perfil de ataque real (80 comprobaciones, MUT A–E) en solitario y unido, con enemigos de cada tipo y un control sin Cazador.
+- Revisadas y correctas en el triaje A (sin cambio): Piel de Charandis (Regeneración 5+), Furia del sapo, Capataz eterno, Tótem Macabro, Vómito de troll; el resto de las A son listas de reglas de tropa o encabezados de la extracción.
+- LÍMITE ABIERTO: la IA siempre usa La Bruja por defecto y el aviso de la especialidad al rival al desplegar no está simulado; quedan sin clasificar una a una las discrepancias A restantes que son remisiones y las C (vocabulario).

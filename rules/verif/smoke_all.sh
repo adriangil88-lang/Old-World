@@ -70,6 +70,8 @@ echo "== oráculo 37 (Bastión, Maw, Ave de Guerra y Pergaminos)"; node rules/ve
 for m in A B C D E F; do MUT=$m node rules/verif/oraculo2/cathay37.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 37 NO se detecta"; fail=1; }; done
 echo "== oráculo 38 (libro de cuentas de las discrepancias B del 16)"; node rules/verif/oraculo2/cruce38.mjs > /tmp/smoke_e38.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_e38.txt | head -8; }; grep "^Oráculo 38\|^LÍMITE" /tmp/smoke_e38.txt | cut -c1-230
 for m in A B C D; do MUT=$m node rules/verif/oraculo2/cruce38.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 38 NO se detecta"; fail=1; }; done
+echo "== oráculo 39 (especialidades del Cazador de Brujas)"; node rules/verif/oraculo2/cruce39.mjs > /tmp/smoke_e39.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_e39.txt | head -8; }; grep "^Oráculo 39\|^LÍMITE" /tmp/smoke_e39.txt | cut -c1-230
+for m in A B C D E; do MUT=$m node rules/verif/oraculo2/cruce39.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 39 NO se detecta"; fail=1; }; done
 echo "== oráculo 13 (texto de los objetos)"; node rules/verif/oraculo2/textos13.mjs > /tmp/smoke_t13.txt 2>&1 || { fail=1; grep "FALLO\|REVISAR" /tmp/smoke_t13.txt | head -8; }; grep "^Oráculo 13" /tmp/smoke_t13.txt | cut -c1-260
 for m in T U; do MUT=$m node rules/verif/oraculo2/textos13.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 13 NO se detecta"; fail=1; }; done
 for m in S M; do MUT=$m node rules/verif/oraculo2/armas_unidad.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 6 NO se detecta"; fail=1; }; done
