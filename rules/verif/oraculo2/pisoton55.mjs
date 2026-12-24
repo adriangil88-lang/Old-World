@@ -5,10 +5,10 @@
 import { readFileSync } from 'node:fs';
 import { R, DATA, game, U, put, cur, asks, join, engage } from '../auto/behavior/lib3.mjs';
 const MUT = process.env.MUT || ''; let n = 0, fallos = 0; const bad = (m) => { if (fallos++ < 40) console.log('FALLO', m); };
-const K = DATA.UNITS.empire_knights, G = DATA.UNITS.empire_general_h, L = DATA.UNITS.empire_lord_h12, C3 = DATA.UNITS.empire_captain_h12, C4 = DATA.UNITS.empire_captain_h16, c30 = [C3.arm, C3.Sv, C4.arm, C4.Sv], arm0 = [K.arm, G.arm, L.arm, K.Sv, G.Sv, L.Sv]; K.arm = G.arm = L.arm = 'none'; K.Sv = G.Sv = L.Sv = C3.Sv = C4.Sv = 7; C3.arm = C4.arm = 'none';
+const K = DATA.UNITS.empire_knights, G = DATA.UNITS.empire_general_h, L = DATA.UNITS.empire_lord_h12, C3 = DATA.UNITS.empire_captain_h12, C4 = DATA.UNITS.empire_captain_h16, C5 = DATA.UNITS.empire_mage_h12, c30 = [C3.arm, C3.Sv, C4.arm, C4.Sv, C5.arm, C5.Sv], arm0 = [K.arm, G.arm, L.arm, K.Sv, G.Sv, L.Sv]; K.arm = G.arm = L.arm = 'none'; K.Sv = G.Sv = L.Sv = C3.Sv = C4.Sv = C5.Sv = 7; C3.arm = C4.arm = C5.arm = 'none';
 const mk = (nc) => {
-  const s = game([{ type: 'troll_hag', models: 1 }], [...(nc > 0 ? [{ type: 'empire_general_h', models: 1 }] : []), ...(nc > 1 ? [{ type: 'empire_lord_h12', models: 1 }] : []), ...(nc > 2 ? [{ type: 'empire_captain_h12', models: 1 }] : []), ...(nc > 3 ? [{ type: 'empire_captain_h16', models: 1 }] : []), { type: 'empire_knights', models: 4 }], { f: ['orcs', 'empire'], phase: 'combat', active: 0 });
-  const h = U(s, 'empire_knights', 1), cs = ['empire_general_h', 'empire_lord_h12', 'empire_captain_h12', 'empire_captain_h16'].slice(0, nc).map((k) => U(s, k, 1));
+  const s = game([{ type: 'troll_hag', models: 1 }], [...(nc > 0 ? [{ type: 'empire_general_h', models: 1 }] : []), ...(nc > 1 ? [{ type: 'empire_lord_h12', models: 1 }] : []), ...(nc > 2 ? [{ type: 'empire_captain_h12', models: 1 }] : []), ...(nc > 3 ? [{ type: 'empire_captain_h16', models: 1 }] : []), ...(nc > 4 ? [{ type: 'empire_mage_h12', models: 1 }] : []), { type: 'empire_knights', models: 4 }], { f: ['orcs', 'empire'], phase: 'combat', active: 0 });
+  const h = U(s, 'empire_knights', 1), cs = ['empire_general_h', 'empire_lord_h12', 'empire_captain_h12', 'empire_captain_h16', 'empire_mage_h12'].slice(0, nc).map((k) => U(s, k, 1));
   h.files = 4; put(h, 36, 33, Math.PI / 2); for (const c of cs) join(s, c, h); return { s, h, cs };
 };
 // Se llama a woundAndSave tal y como lo hace el Pisotón genérico del motor (rules.js: woundAndSave(s, objetivo, D6, F, FP, { alloc: true })): sin combate alrededor, así ningún otro dado interfiere.
@@ -18,20 +18,20 @@ const go = (nc, H, mode, S = 6, ap = 2) => {
   const o = asks(s, (c) => R.woundAndSave(c, U(c, 'empire_knights', 1), H, S, ap, { alloc: true }), [0, 1], (q) => (/sobrante/i.test(q.title) ? (mode === 'u' ? 'u' : q.opts.filter((x) => x[0] !== 'u')[+mode.slice(1) - 1][0]) : undefined));
   return { lost: Math.min(r0, o.r.through), g: cs.map((c, i) => { const x = U(o.s, c.type, 1); return w0[i] - (!x || x.models <= 0 ? 0 : x.wounds); }) };
 };
-for (const nc of [0, 1, 2, 3, 4]) for (let H = 1; H <= 14; H++) for (const mode of ['u', 'c1', 'c2', 'c3', 'c4'].slice(0, nc + 1).filter((m) => nc > 0 || m === 'u')) {
+for (const nc of [0, 1, 2, 3, 4, 5]) for (let H = 1; H <= 16; H++) for (const mode of ['u', 'c1', 'c2', 'c3', 'c4', 'c5'].slice(0, nc + 1).filter((m) => nc > 0 || m === 'u')) {
   const r = go(nc, H, mode); n++; const R4 = 4;
   const per = nc && H > R4 ? Math.floor((H - R4) / (nc + 1)) : 0, rest = nc && H > R4 ? (H - R4) - per * (nc + 1) : 0;
   const g = Array.from({ length: nc }, (_, i) => per + (mode === 'c' + (i + 1) ? rest : 0));
   if (MUT === 'A') g.fill(0); if (MUT === 'B' && nc) g[0] += 1; if (MUT === 'C' && nc) g[nc - 1] = Math.max(0, g[nc - 1] - 1);
   let lost = Math.min(R4, H - g.reduce((a, b) => a + b, 0)); if (MUT === 'E') lost = Math.max(0, lost - 1);
-  const cap = [3, 3, 2, 2]; const gw = g.map((x, i) => Math.min(MUT === 'D' ? 1 : cap[i], x));
+  const cap = [3, 3, 2, 2, 2]; const gw = g.map((x, i) => Math.min(MUT === 'D' ? 1 : cap[i], x));
   if (r.lost !== lost || r.g.some((x, i) => x !== gw[i])) bad(`${nc} personajes, ${H} impactos, elige ${mode}: motor ${r.lost}/${r.g.join(',')}; libro ${lost}/${gw.join(',')}`);
 }
 // Comprobación de fuente: TODA llamada de pisotón (woundAndSave con stompTw) pasa { alloc: true } (si no, el reparto con menos de cinco modelos no se aplicaría).
 { const ln = readFileSync(new URL('../../../app/js/rules.js', import.meta.url), 'utf8').split('\n'); let k = 0, mal = 0;
   ln.forEach((l, i) => { if (/woundAndSave\(s, stompTw\(/.test(l)) { for (const seg of l.split(/woundAndSave\(s, stompTw\(/).slice(1)) { k++; const fin = seg.search(/\)\s*;|\), rs|rs = /); if (!/alloc: true/.test(seg.slice(0, 900))) { mal++; bad(`rules.js:${i + 1}: un pisotón sin { alloc: true }`); } } } }); n += k; console.log(`Pisotones en el código: ${k} llamadas, ${mal} sin alloc.`); if (MUT === 'A' || !k) bad('no se localizan pisotones en el código'); }
-K.arm = arm0[0]; G.arm = arm0[1]; L.arm = arm0[2]; K.Sv = arm0[3]; G.Sv = arm0[4]; L.Sv = arm0[5]; C3.arm = c30[0]; C3.Sv = c30[1]; C4.arm = c30[2]; C4.Sv = c30[3];
-console.log(`Pisotones con menos de cinco modelos de tropa: ${n} mallas (0–4 personajes × 1–14 impactos × elección del sobrante).`);
-console.log('LÍMITE ABIERTO: solo se prueba el Pisotón genérico (woundAndSave con alloc, como el Pisotón genérico); los ataques propios de Gigantes/Abominaciones/Madre/Triturahuesos (mismas llamadas con alloc) y cinco o más personajes unidos no se prueban; los pisotones solo se verifican contra Caballeros (un tipo de tropa).');
+K.arm = arm0[0]; G.arm = arm0[1]; L.arm = arm0[2]; K.Sv = arm0[3]; G.Sv = arm0[4]; L.Sv = arm0[5]; C3.arm = c30[0]; C3.Sv = c30[1]; C4.arm = c30[2]; C4.Sv = c30[3]; C5.arm = c30[4]; C5.Sv = c30[5];
+console.log(`Pisotones con menos de cinco modelos de tropa: ${n} mallas (0–5 personajes × 1–16 impactos × elección del sobrante).`);
+console.log('LÍMITE ABIERTO: solo se prueba el Pisotón genérico (woundAndSave con alloc, como el Pisotón genérico); los ataques propios de Gigantes/Abominaciones/Madre/Triturahuesos (mismas llamadas con alloc) y seis o más personajes unidos no se prueban; los pisotones solo se verifican contra Caballeros (un tipo de tropa).');
 console.log(`Oráculo 55 (Pisotones): ${n} comprobaciones · ${fallos} fallos`);
 process.exitCode = fallos ? 1 : 0;
