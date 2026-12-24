@@ -278,7 +278,7 @@ export const RULES = {
   bullgors: ['Toro-gors', 'Sus Impactos de carga tienen FP −1.'],
   bestialCharge: ['Carga bestial', 'En el turno en que carga 3" o más, +1 a la Fuerza.'],
   gaze: ['Mirada de los Dioses', 'En la fase de Mando puede tirar en la tabla: 1 Estupidez (o −1 Ld), 2 +1 I y 3 +1 R hasta su próximo turno; 4 +1 HA, 5 +1 A, 6 +1 F y +1 Ld el resto de la partida.'],
-  drunken: ['Borrachos', 'Al inicio de cada turno (sin Frenesí, sin trabarse ni huir) tira 1D6: 1 Inestable: Movimiento aleatorio (Movimiento D6+2, sin poder marchar); 2-5 nada; 6 Frenesí hasta su próximo turno.'],
+  drunken: ['Borrachos', 'Al inicio de cada turno (sin Frenesí, sin trabarse ni huir) tira 1D6: 1 Tambaleo (Unsteady): Movimiento aleatorio (Movimiento D6+2, sin poder marchar); 2-5 nada; 6 Frenesí hasta su próximo turno.'],
   grisly: ['Tótem Macabro', 'Las unidades enemigas a 6" sufren −1 a su Liderazgo (mín. 2).'],
   braystaff: ['Bastón de los brayes', 'Al elegirse su combate (paso 1.1) el jugador elige: ofensivo (cuenta como arma a dos manos) o defensivo (arma de mano y valor de armadura 5+).'],
   bombard: ['Bombardeo', 'Fuego indirecto con plantilla de 3" (F4; F8 en el centro).'],

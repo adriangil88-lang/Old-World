@@ -503,3 +503,9 @@ Cierra cuatro LÍMITES de los oráculos 35 y 36 con conducta real (23 comprobaci
 - **Armadura del Ave de Guerra**: Movimiento 9, Volar, Zancada y Contracarga, armadura 5+, solo infantería regular/pesada y no puede unirse a una unidad (con control sin armadura).
 - **Pergaminos de Wei-Jin**: un hechizo más que sin ellos y, con tantos intentos como su Nivel hechos, no puede lanzar más.
 - LÍMITE ABIERTO: el Muro de escudos se prueba en un combate concreto (orcos contra Guerreros de Jade con escudos, Ld 8) y la Contracarga se comprueba como regla concedida, no en una carga enemiga completa.
+
+## Oráculo 38 (v1032) — libro de cuentas de las discrepancias «B» del oráculo 16 (`cruce38.mjs`)
+Las 58 discrepancias B (el texto del motor nombra una regla que la definición del libro no nombra) quedan CLASIFICADAS una a una: 44 por «ventana» (el término inglés aparece a ≤250 líneas de la definición; el OCR mezcla columnas) y 13 por excepción documentada con prueba en el libro (nombres en español de los Ataques mágicos, Cuidador = Beast Keeper, Voto del Exiliado = Tozudo/Veterano/Levas/Campesinado en la columna contigua, etc.). Una B nueva sin clasificar hace fallar el oráculo. Más la conducta de Engendro de la disformidad (el personaje solo se une a unidades con la regla).
+- Hallazgo corregido en v1032: el texto de Borrachos rotulaba el resultado 1 como «Inestable» (Unstable) cuando el libro dice «Unsteady» (movimiento aleatorio D6+2); ahora «Tambaleo (Unsteady)». La conducta del motor ya era la correcta.
+- Comprobado de paso: la exención de Pánico del Voto del Exiliado incluye a los aliados «Uneasy» porque el reglamento los considera Levas (core.txt:8585).
+- LÍMITE ABIERTO: las 41 discrepancias A (el libro nombra una regla que el texto del motor no nombra) y las 21 C (vocabulario) siguen sin clasificar una a una; el oráculo 16 las cuenta y falla si aumentan.
