@@ -5,12 +5,12 @@
 import { R, DATA, game, U, put, cur, asks, join } from '../auto/behavior/lib3.mjs';
 const MUT = process.env.MUT || ''; let n = 0, fallos = 0; const bad = (m) => { if (fallos++ < 12) console.log('FALLO', m); };
 const sh = DATA.UNITS.crossbowmen, sh0 = { BS: sh.BS, ranged: sh.ranged }, st = DATA.UNITS.empire_knights, arm0 = [st.arm, st.Sv]; st.arm = 'none'; st.Sv = 7; for (const k of ['empire_general_h']) DATA.UNITS[k].arm0 = [DATA.UNITS[k].arm, DATA.UNITS[k].Sv];
-const SET = { kn4: ['empire_general_h', 4, true], kn5: ['empire_general_h', 5, true], kn6: ['empire_general_h', 6, true] };
-const W0 = { kn4: 3, kn5: 3, kn6: 3 }; // Heridas del personaje (el Mago en pegaso suma las de la montura en su perfil de unidad)
+const SET = { kn4: ['empire_general_h', 4, true], kn5: ['empire_general_h', 5, true], kn6: ['empire_general_h', 6, true], kn4c: ['empire_general_h', 4, true, { champ: true, std: true, mus: true }], kn5c: ['empire_general_h', 5, true, { champ: true, std: true, mus: true }] };
+const W0 = { kn4: 3, kn5: 3, kn6: 3, kn4c: 3, kn5c: 3 }; // Heridas del personaje (el Mago en pegaso suma las de la montura en su perfil de unidad)
 const run = (key, hits, lo) => {
-  const [ch, tm, same] = SET[key]; sh.BS = 3; sh.ranged = { range: 24, s: 10, ap: 0, shots: 1, ab: 0, sr: [], pickModel: true };
+  const [ch, tm, same, ext] = SET[key]; sh.BS = 3; sh.ranged = { range: 24, s: 10, ap: 0, shots: 1, ab: 0, sr: [], pickModel: true };
   DATA.UNITS[ch].arm = 'none'; DATA.UNITS[ch].Sv = 7;
-  const s = game([{ type: 'crossbowmen', models: 5 }], [{ type: ch, models: 1 }, { type: 'empire_knights', models: tm }], { f: ['empire', 'empire'], phase: 'shoot', active: 0 });
+  const s = game([{ type: 'crossbowmen', models: 5 }], [{ type: ch, models: 1 }, { type: 'empire_knights', models: tm, ...(ext || {}) }], { f: ['empire', 'empire'], phase: 'shoot', active: 0 });
   put(U(s, 'crossbowmen', 0), 36, 40); const w = U(s, ch, 1), h = U(s, 'empire_knights', 1); h.files = Math.min(5, tm); put(h, 36, 33, Math.PI / 2); join(s, w, h);
   const rf = h.models; globalThis.__DQ = [...Array.from({ length: 5 }, (_, i) => (i < hits ? 5 : 0)), ...(same && rf >= 5 ? lo : []), ...Array(12).fill(5)]; globalThis.__DF = () => 5; cur(s);
   const o = asks(s, (c) => R.apply(c, { t: 'shoot', id: U(c, 'crossbowmen', 0).id, target: U(c, 'empire_knights', 1).id }), [0], (q) => (q.opts || []).find((x) => /^c:/.test(x[0]))?.[0] || 'none');
@@ -25,7 +25,7 @@ for (const key of Object.keys(SET)) for (let h = 1; h <= 3; h++) for (let mask =
   if (r.cw !== expW || r.troop !== expT) bad(`${key} ${h} impacto(s), ¡Cuidado, señor! ${loOn ? lo.join('/') : 'sin tirada'}: motor personaje ${r.cw} heridas y ${r.troop} de tropa; libro ${expW} y ${expT}`);
 }
 sh.BS = sh0.BS; sh.ranged = sh0.ranged; [st.arm, st.Sv] = arm0; for (const k of ['empire_general_h']) { [DATA.UNITS[k].arm, DATA.UNITS[k].Sv] = DATA.UNITS[k].arm0; delete DATA.UNITS[k].arm0; }
-console.log(`Personajes unidos y «¡Cuidado, señor!»: ${n} mallas (General a caballo con 4, 5 y 6 Caballeros; 1-3 impactos; resultados 1/5).`);
-console.log('LÍMITE ABIERTO: el grupo de mando (campeón/músico) y las unidades con modelos de otro tipo (mix) no cambian aquí el recuento de tropa; solo Caballeros del Imperio con General a caballo.');
+console.log(`Personajes unidos y «¡Cuidado, señor!»: ${n} mallas (General a caballo con 4, 5 y 6 Caballeros, y con 4 y 5 incluido el grupo de mando; 1-3 impactos; resultados 1/5).`);
+console.log('(Core «Command group»: los modelos del grupo de mando cuentan como tropa para toda regla que hable de «rank and file»: con 5 Caballeros incluidos campeón, portaestandarte y músico SÍ hay ¡Cuidado, señor!, con 4 no.) LÍMITE ABIERTO: las unidades con modelos de otro tipo (mix: Cuidadores, Ratas Gigantes…) no se ejercitan; solo Caballeros del Imperio con General a caballo.');
 console.log(`Oráculo 56 (Cuidado señor con menos de cinco): ${n} comprobaciones · ${fallos} fallos`);
 process.exitCode = fallos ? 1 : 0;
