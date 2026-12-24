@@ -588,3 +588,7 @@ LÍMITE ABIERTO: el pisotón se prueba por la función de reparto, no dentro de 
 ## Oráculo 56 (v1037) — «¡Cuidado, señor!» con menos de cinco modelos de tropa (`lo56.mjs`)
 Cierra el límite del oráculo 50 (Mago a pie con <5 modelos): General a caballo (3 Heridas) unido a 4, 5 y 6 Caballeros (mismo tipo de tropa), disparo dirigido al personaje con 1–3 impactos y resultados de ¡Cuidado, señor! 1/5. Con 4 Caballeros no hay tirada (todos los impactos al personaje); con 5 o 6 sí. 42 mallas sin desviaciones; MUT A–E.
 LÍMITE ABIERTO: el grupo de mando (campeón/músico) y los modelos de otro tipo (mix) no se ejercitan aquí; solo Caballeros con General a caballo.
+
+## Oráculo 57 (v1038) — «¡Machácalos!» de la Hueste Real (`machacalos57.mjs`) — DESVIACIÓN REAL CORREGIDA
+Texto (rules/new/aj_tk2.txt:672-679): «friendly models whose troop type is 'Chariot' may re-roll the dice when rolling to determine the number of Impact Hits», dentro del alcance de mando del General. El motor comprobaba el tipo con `/char/i`, que también casa con «char» (Personaje): una unidad de tipo Personaje con Impactos habría recibido la repetición. Corregido en `rules.js` (solo `lightChar`/`heavyChar`; `tow-v1038`). El oráculo comprueba: carro ligero y pesado (se ofrece; «sí» = segunda tirada, «no» = primera), fuera de 12" del General, otra lista, tipo Personaje (no se ofrece) y varios dados (se repiten todos). 19 comprobaciones; MUT A–E.
+LÍMITE ABIERTO: la decisión de la IA (autoaprendizaje) no se audita; los Impactos propios del jinete por objeto no se ejercitan.
