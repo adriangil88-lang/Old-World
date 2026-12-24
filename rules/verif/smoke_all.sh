@@ -62,6 +62,8 @@ echo "== oráculo 33 (erratas y FAQ de Cathay)"; node rules/verif/oraculo2/catha
 for m in A B C D E; do MUT=$m node rules/verif/oraculo2/cathay33.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 33 NO se detecta"; fail=1; }; done
 echo "== oráculo 34 (efectos de las erratas de Cathay en partida)"; node rules/verif/oraculo2/cathay34.mjs > /tmp/smoke_e34.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_e34.txt | head -8; }; grep "^Oráculo 34\|^LÍMITE" /tmp/smoke_e34.txt | cut -c1-230
 for m in A B C D E F G H I J; do MUT=$m node rules/verif/oraculo2/cathay34.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 34 NO se detecta"; fail=1; }; done
+echo "== oráculo 35 (efectos de los objetos mágicos de Cathay)"; node rules/verif/oraculo2/cathay35.mjs > /tmp/smoke_e35.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_e35.txt | head -8; }; grep "^Oráculo 35\|^LÍMITE" /tmp/smoke_e35.txt | cut -c1-230
+for m in A B C D E F G H; do MUT=$m node rules/verif/oraculo2/cathay35.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 35 NO se detecta"; fail=1; }; done
 echo "== oráculo 13 (texto de los objetos)"; node rules/verif/oraculo2/textos13.mjs > /tmp/smoke_t13.txt 2>&1 || { fail=1; grep "FALLO\|REVISAR" /tmp/smoke_t13.txt | head -8; }; grep "^Oráculo 13" /tmp/smoke_t13.txt | cut -c1-260
 for m in T U; do MUT=$m node rules/verif/oraculo2/textos13.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 13 NO se detecta"; fail=1; }; done
 for m in S M; do MUT=$m node rules/verif/oraculo2/armas_unidad.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 6 NO se detecta"; fail=1; }; done

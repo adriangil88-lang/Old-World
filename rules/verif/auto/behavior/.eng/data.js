@@ -2571,7 +2571,7 @@ export let ITEMS = {
   bm_wyrd: { bm: true, name: 'Fragmento de Piedra Bruja', cat: 'x', cost: 10, wiz: true, single: true, wyrdShard: true, text: 'Un solo uso. Justo antes de hacer una tirada de lanzamiento o de dispersión, el portador puede declarar que lo usa para aplicar un modificador de +1 a esa tirada.' },
   // --- Objetos mágicos de Gran Catay (Arcane Journal) ---
   ct_reason: { fac: 'ct', name: 'Espada de la Razón', twoH: true, cat: 'w', cost: 65, S: 2, ap: 2, kb: true, kb5: true, text: 'F+2, FP −2, mágica, Golpe letal (con 5+ para herir), requiere dos manos.' },
-  ct_brazen: { fac: 'ct', name: 'Hoja de Bronce', cat: 'w', cost: 50, S: 1, ap: 1, mw: '2', bz6: true, text: 'F+1, FP −1, mágica, Heridas múltiples (2). Contra un ataque con esta arma con un 6 natural para herir, el enemigo no tiene salvación especial ni Regeneración.' },
+  ct_brazen: { fac: 'ct', name: 'Hoja de Bronce', cat: 'w', cost: 50, S: 1, ap: 1, mw: '2', bz6: true, bz6w: true, text: 'F+1, FP −1, mágica, Heridas múltiples (2). Contra un ataque con esta arma con un 6 natural para herir, el enemigo no tiene salvación especial ni Regeneración.' },
   ct_xenyang: { fac: 'ct', name: 'Ira de Xen Yang', cat: 'w', cost: 45, S: 1, ap: 1, ab: 1, flaming: true, noRegenW: true, text: 'F+1, FP −1, Perforación (1), Ataques flamígeros, mágica; los modelos enemigos no pueden hacer salvaciones de Regeneración contra las heridas causadas por esta arma.' },
   ct_nangauSword: { fac: 'ct', name: 'Espada de Nan-Gau', cat: 'w', cost: 35, ap: 3, hatredFac: ['woc'], text: 'FP −3, mágica, Odio (Guerreros del Caos).' },
   // Equipo mundano de Catay (no cuenta contra el límite de objetos mágicos)
