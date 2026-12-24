@@ -607,3 +607,8 @@ LÍMITE ABIERTO: no se ejercitan la armadura de la mayoría contra disparo, las 
 ## Oráculo 61 — `armadura61.mjs` (Banda variopinta: armadura contra disparo)
 Core p.174 «Different Armour»: contra disparo se usa la armadura de la mayoría de los modelos de la unidad (empate = la mejor). Devoradores (leg_ogres.txt:398-425): armadura pesada y Ironfist mejoran 1 la salvación. 81 comprobaciones (2–6 modelos, opciones sin solape). 0 desviaciones; MUT A–C.
 LÍMITE ABIERTO REAL: un mismo modelo con armadura pesada E Ironfist (libro 4+) no es representable: el motor guarda las opciones por modelo como grupos disjuntos (`u.mg`) y da 5+. Sigue abierto, junto con la armadura de la fila de combate, las bajas en combate, el relleno de huecos y el reparto con personajes unidos.
+
+
+## Oráculo 62 — `preyton62.mjs` (Corona de Astas del Preyton: Perforante (1) en Impactos)
+aj_beasts2.txt:1331-1337: los Impactos del Preyton tienen Perforante (1) y PA −1; Armour Bane (X): con 6 natural al herir la PA mejora X (PA −2). Defensor caballeros T4 Sv 3+. 55 comprobaciones: 36 parejas (herir, salvar) con 1 impacto + D3 1–3 con dados uniformes. 0 desviaciones; MUT A–E.
+LÍMITE ABIERTO: con 2 o más impactos el orden de consumo de dados (heridas, y salvaciones separadas por grupo de PA) no se audita pareja a pareja; solo con dados uniformes.
