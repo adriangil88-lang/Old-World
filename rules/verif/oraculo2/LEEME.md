@@ -615,5 +615,5 @@ LÍMITE ABIERTO: con 2 o más impactos el orden de consumo de dados (heridas, y 
 
 
 ## Oráculo 63 — `armadurafila63.mjs` (Banda variopinta: armadura de la fila de combate)
-Core p.174 «Different Armour»: en combate, armadura de la mayoría de la fila de combate; contra disparo, de la mayoría de la unidad; empate = la mejor. Devoradores con armadura pesada/Ironfist: todas las disposiciones (_b, ha, if) de 4–7 modelos con anchura 3, vía woundAndSave en combate y disparo. 6481 comprobaciones, 0 desviaciones; MUT A–E.
-LÍMITE ABIERTO: contacto por flanco o retaguardia (otra fila de combate) y modelo con varias mejoras de armadura (ver oráculo 61) no se ejercitan.
+Core p.174 «Different Armour»: en combate, armadura de la mayoría de la fila de combate; contra disparo, de la mayoría de la unidad; empate = la mejor. Devoradores con armadura pesada/Ironfist: todas las disposiciones (_b, ha, if) de 4–7 modelos con anchura 3, vía woundAndSave en combate y disparo. 19441 comprobaciones con contacto por frente, retaguardia (última fila) y flanco (columna), 0 desviaciones; MUT A–E.
+LÍMITE ABIERTO: en flanco no se distingue la columna izquierda de la derecha (se acepta cualquiera) y modelo con varias mejoras de armadura (ver oráculo 61) no se ejercitan.
