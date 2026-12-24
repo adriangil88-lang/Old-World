@@ -578,7 +578,7 @@ Mismo texto (FAQ Core p.209) con DOS personajes (General a caballo y Lord a caba
 (Impactos de carga: oráculo 54; pisotones y 3 personajes: oráculo 55.) LÍMITE ABIERTO: cinco o más personajes unidos.
 
 ## Oráculo 54 (v1037) — Impactos de carga con menos de cinco modelos de tropa (`carga54.mjs`)
-Core «Impact Hits» + FAQ Core p.12/p.209 en combate real: un Carro de Jabalí orco (D6+1 impactos F5, dados fijados) carga a 4 Caballeros + 0–2 personajes a caballo; el motor resuelve los Impactos en `resolveCombats`. Rejilla de 36 mallas (impactos 2–7, elección del sobrante unidad/personaje 1/personaje 2): bajas de la unidad y heridas de cada personaje coinciden con el libro. Sin desviaciones; MUT A–E.
+Core «Impact Hits» + FAQ Core p.12/p.209 en combate real: un Carro de Jabalí orco (D6+1 impactos F5, dados fijados) carga a 4 Caballeros + 0–2 personajes a caballo; el motor resuelve los Impactos en `resolveCombats`. Rejilla de 72 mallas (sin y con campeón de unidad —FAQ Core p.12: también recibe un impacto cuando hay menos de cinco modelos—, impactos 2–7, elección del sobrante unidad/personaje 1/personaje 2): bajas de la unidad y heridas de cada personaje coinciden con el libro. Sin desviaciones; MUT A–E.
 LÍMITE ABIERTO: solo un atacante (Carro de Jabalí) y un defensor (Caballeros); los Impactos propios del jinete por objeto y «Machácalos» (repetición) no se prueban aquí.
 
 ## Oráculo 55 (v1037) — Pisotones con menos de cinco modelos de tropa (`pisoton55.mjs`)
