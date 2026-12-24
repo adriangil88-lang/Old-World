@@ -571,4 +571,8 @@ Core (core.txt:7010-7027 «Enemy Shooting») + FAQ Core p.209: con menos de cinc
 
 ## Oráculo 52 (v1037) — Impacto sobrante elegido por el jugador (`sobrante52.mjs`) — DESVIACIÓN REAL CORREGIDA
 FAQ Core p.209: «Any remaining hits are divided as equally as possible between the character(s) and the unit». El impacto que sobra de la división igual no lo fija el texto: lo decide quien controla la unidad (norma del usuario: libertad de elección = popup, igual que Inestable). El motor lo asignaba siempre a la unidad. Corregido en `rules.js` (popup «Impacto sobrante», opción por defecto: la unidad; la IA lo decide por autoaprendizaje). Rejilla: 4 caballeros × 5/7/9 impactos × elección unidad/personaje (6 mallas); MUT A–E.
-LÍMITE ABIERTO: no se cubren pisotones, impactos de carga ni varios personajes unidos con varios sobrantes (misma rutina).
+(Dos personajes: oráculo 53.) LÍMITE ABIERTO: no se cubren pisotones ni impactos de carga (misma rutina).
+
+## Oráculo 53 (v1037) — Dos personajes unidos y varios impactos sobrantes (`dospers53.mjs`)
+Mismo texto (FAQ Core p.209) con DOS personajes (General a caballo y Lord a caballo, 3 Heridas cada uno) unidos a 4 Caballeros: floor((H−4)/3) impactos a cada personaje y 0–2 sobrantes que elige el jugador (unidad / personaje 1 / personaje 2). 18 mallas (H 4–9). Sin desviaciones; MUT A–E.
+LÍMITE ABIERTO: no se cubren pisotones ni impactos de carga (misma rutina, no probados) ni tres o más personajes unidos.

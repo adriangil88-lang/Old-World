@@ -96,6 +96,8 @@ echo "== oráculo 51 (Reparto con menos de cinco modelos de tropa)"; node rules/
 for m in A B C D E; do MUT=$m node rules/verif/oraculo2/personajes51.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 51 NO se detecta"; fail=1; }; done
 echo "== oráculo 52 (Impacto sobrante elegido por el jugador)"; node rules/verif/oraculo2/sobrante52.mjs > /tmp/smoke_e52.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_e52.txt | head -8; }; grep "^Oráculo 52\|^LÍMITE" /tmp/smoke_e52.txt | cut -c1-230
 for m in A B C D E; do MUT=$m node rules/verif/oraculo2/sobrante52.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 52 NO se detecta"; fail=1; }; done
+echo "== oráculo 53 (Dos personajes unidos, impactos sobrantes)"; node rules/verif/oraculo2/dospers53.mjs > /tmp/smoke_e53.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_e53.txt | head -8; }; grep "^Oráculo 53\|^LÍMITE" /tmp/smoke_e53.txt | cut -c1-230
+for m in A B C D E; do MUT=$m node rules/verif/oraculo2/dospers53.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 53 NO se detecta"; fail=1; }; done
 echo "== oráculo 13 (texto de los objetos)"; node rules/verif/oraculo2/textos13.mjs > /tmp/smoke_t13.txt 2>&1 || { fail=1; grep "FALLO\|REVISAR" /tmp/smoke_t13.txt | head -8; }; grep "^Oráculo 13" /tmp/smoke_t13.txt | cut -c1-260
 for m in T U; do MUT=$m node rules/verif/oraculo2/textos13.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 13 NO se detecta"; fail=1; }; done
 for m in S M; do MUT=$m node rules/verif/oraculo2/armas_unidad.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 6 NO se detecta"; fail=1; }; done
