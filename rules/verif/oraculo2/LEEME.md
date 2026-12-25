@@ -642,3 +642,8 @@ LÍMITE ABIERTO: un reparto modelo a modelo a gusto del jugador no existe (solo 
 ## Oráculo 68 — `desafio68.mjs` (secuencia de desafíos)
 Core p.210 (Issuing / Accepting / Refusing / Nowhere To Run): se recorre el ÁRBOL COMPLETO de respuestas a las preguntas de `setupDuels` (activo primero, luego inactivo, un solo desafío por combate aunque se rechace, sin elegible no hay desafío, rechazo: el retador nomina y el personaje/campeón se retira, sin opción de rechazar si es un personaje solo o la unidad está trabada en 4 arcos). A y B ∈ {nada, campeón, personaje, ambos} × B normal / personaje solo / rodeado. 160 caminos, 0 desviaciones; MUT A–E.
 LÍMITE ABIERTO: duelistas especiales (Monje del Grial, Duelista experto, Orgullo marcial, Desdén de los Dragones) y que el desafío continúe al turno siguiente no se ejercitan aquí.
+
+
+## Oráculo 69 — `desafio69.mjs` (ataques durante un desafío)
+Core p.210-211 «Fighting A Challenge» + «Challenges & Mounts» + FAQ Core p.11: los dos duelistas dirigen todos sus ataques uno contra otro, los demás modelos no pueden atacar a ninguno, la montura ataca al otro participante, y el superviviente sigue protegido aunque su rival muera antes de atacar. Dados forzados a 6, sin salvaciones: las Heridas que pierde cada participante son exactamente los ataques del otro (a pie, a caballo y en Pegaso); caso del participante muerto antes de atacar. 7 comprobaciones, 0 desviaciones; MUT A–D.
+LÍMITE ABIERTO: el desafío que continúa al turno siguiente y la montura del lado orco no se ejercitan aquí.
