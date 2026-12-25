@@ -669,3 +669,8 @@ LÍMITE ABIERTO: más de ocho personajes; todos del mismo tipo; solo el reparto 
 ## Oráculo 63 — ampliación v1042 (flanco izquierda/derecha)
 Cierra el límite «no se distingue la columna izquierda de la derecha»: con el atacante a la izquierda (vector (sin φ, −cos φ), y hacia abajo) o a la derecha del frente de la unidad, la fila de combate es exactamente la columna 0 o la última (5 y 6 modelos × 4^L reparto de tipos × 2 lados); 0 desviaciones; MUT F (columnas intercambiadas) detectada.
 LÍMITE ABIERTO: la convención izquierda/derecha es la del motor y su interfaz (columnas vistas desde detrás, izquierda → derecha); el libro no numera las columnas.
+
+
+## Oráculo 73 — `mando73.mjs` (banda variopinta y grupo de mando) · v1042
+Cierra el límite del oráculo 63 sobre el grupo de mando: campeón, campeón+estandarte y campeón+estandarte+músico en Devoradores de 6–7 modelos. Las ranuras de mando (`mgCmdIdx`) son '_b', están en la fila delantera y CUENTAN como modelos de la fila de combate (armadura en combate = mayoría de la fila delantera incluyendo el mando; contra disparo = mayoría de toda la unidad; empate = la mejor). 13.446 comprobaciones sin desviaciones; MUT A–D detectadas.
+LÍMITE ABIERTO: la posición exacta de las ranuras de mando dentro de la fila delantera es dato del motor (el libro no la fija); solo contacto por el frente; el mando se asume sin opciones de equipo.
