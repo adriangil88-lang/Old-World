@@ -8249,9 +8249,11 @@ function setupDuels(s, g, ev) {
     if (has(j, 'verminValour') && !j.retiredFrom && engagedWith(s, u)[0] && usePos(s, j, 'vvOn', 'vv' + j.id, 'Valor verminoso', `${j.name} está trabado con ${u.name}. ¿Se retira a la retaguardia (Valor verminoso)?`)) { const en = engagedWith(s, u)[0]; if (en) { j.retiredFrom = en.id; j.vvRetired = true; pickRear(s, u, j, 'se retira a la retaguardia'); logE(ev, `Valor verminoso: ${j.name} se retira a la retaguardia de ${u.name}`, { k: 'hold', id: u.id, owner: u.owner }); } }
   }
   const order = [...g.filter((u) => u.owner === s.active), ...g.filter((u) => u.owner !== s.active)];
+  const sinOportunidad = new Set(); // v1046: Desdén de los Dragones: «dies on the enemy's lips and goes unissued» gasta la oportunidad de ese jugador de lanzar el desafío de este combate (Core p.210: «only one challenge can be issued per combat»; si no lo lanza, puede hacerlo el rival)
   for (const u of order) {
-    if (u.models <= 0 || u.duel || u.fleeing) continue;
+    if (u.models <= 0 || u.duel || u.fleeing || sinOportunidad.has(u.owner)) continue;
     for (let e of engagedWith(s, u)) {
+      if (sinOportunidad.has(u.owner)) break;
       if (e.models <= 0 || e.duel || u.duel) continue;
       let nekR = null; // Settra no se arrodilla (aj_tk2): si Nekaph está trabado en el mismo combate, él acepta el desafío en nombre de Settra
       { const th0 = duelEligible(e, s); if (th0.some((r) => has(r.m, 'noKneel')) && !th0.some((r) => has(r.m, 'settraChamp'))) { for (const x of engagedWith(s, u)) { if (x === e || x.models <= 0 || x.duel) continue; const nr = duelEligible(x, s).find((r) => has(r.m, 'settraChamp')); if (nr) { e = x; nekR = nr; break; } } } }
@@ -8262,18 +8264,13 @@ function setupDuels(s, g, ev) {
       const best = mine.sort((a, b) => duelPower(b) - duelPower(a))[0], foeBest = theirs.slice().sort((a, b) => duelPower(b) - duelPower(a))[0];
       const forced = mine.find(mustDuel);
       let issuer = forced || best;
-      // Desdén de los Dragones (Miao Ying): los enemigos en su rango de mando deben superar un chequeo de Ld para lanzar un desafío (+1 si Humana, +2 si Dragón si traba el mismo combate)
-      { const mi = s.units.flatMap((x) => [x, ...joinedLive(x)]).find((m) => m.models > 0 && m.owner !== u.owner && D(m).sr.includes('disdain') && (g.includes(m) || g.some((x) => (x.joined || []).includes(m)) || cmdIn(m, u, m)));
-        if (mi) {
-          const inCombat = g.some((x) => x === mi || (x.joined || []).includes(mi));
-          const mod = inCombat ? (mi.type === 'ct_miaoying' ? 2 : 1) : 0; const [da, db] = rzD2(s, 'setupDuels:1');
-          if (!((da === 1 && db === 1) || (da + db + mod <= ldOf(s, u) && !(da === 6 && db === 6)))) { logE(ev, `Desdén de los Dragones: el desafío de ${u.name} muere en sus labios`, { k: 'hold', id: u.id, owner: u.owner }); continue; }
-        } }
       if (!forced) { // v833 (Core p.210): lanzar o no el desafío y con qué modelo se decide en el momento (popup / decisor aprendido); sin política previa (chalPol/chalPick)
         const dk = duelPower(best) < duelPower(foeBest) * 0.9 ? 'no' : duelKey(best), pk = askH(s, u.owner, 'ch' + u.id, 'Desafío', `${u.name} está trabada con ${e.name}. ¿Lanzas un desafío?`, [['no', 'No lanzar desafío'], ...mine.map((r2) => [duelKey(r2), `Desafiar con ${r2.k === 'c' ? 'el campeón' : r2.m.name}`])], dk);
         if (pk === 'no') continue;
         issuer = mine.find((r2) => duelKey(r2) === pk) || best;
       }
+      // Desdén de los Dragones (Miao Ying; cathay_aj p.26): «Enemy models that WISH to issue a challenge … must first make a Leadership test»: el chequeo se hace solo cuando el jugador decide lanzar el desafío (v1046: antes se tiraba aunque no quisiera lanzarlo) — (+1 si Humana, +2 si Dragón si traba el mismo combate)
+      if (disdainBlocks(s, g, u, ev)) { sinOportunidad.add(u.owner); continue; }
       const canRefuse = theirs.every((r) => r.k !== 's') && !(e.models <= 1) && !has(issuer.m, 'settraChamp') && !has(issuer.m, 'disdain') && !itemsOf(issuer.m).some((i) => i.noRefuse) && !engaged4(s, e); // Core p.210: no se puede rechazar si la unidad está trabada en sus cuatro arcos
       let acc = nekR && theirs.find((r) => r.k === nekR.k && r.id === nekR.id) || (theirs.find((r) => has(r.m, 'settraChamp') && theirs.some((q) => has(q.m, 'noKneel'))) || theirs.find((r) => !has(r.m, 'noKneel') || !theirs.some((q) => has(q.m, 'settraChamp')) ? mustAcc(r) : false)) || null; // aceptante obligado (si lo hay); si no, lo elige el jugador al aceptar
       // v833 (Core p.210): el rival decide en el momento si acepta y con qué personaje o campeón (popup / decisor aprendido); sin política previa
@@ -8382,6 +8379,15 @@ function champView(u) { return { ...u, ...(champDiff(u) ? { hwOn: false, whipOn:
 const mountOwn = (m) => { const dm = D(m), mA = dm.mountAtk; return mA && !(dm.slots && dm.slots.some((x) => x.I != null || x.ws != null)) && !mA.tail && !mA.horn && !mA.flame && !mA.sting && !mA.maw && !mA.mtail && !mA.randX && !m.frog ? mA : null; };
 const mountStepOf = (m, mainSt) => { const mA = mountOwn(m); return mA && mA.i != null ? Math.max(1, Math.min(10, mA.i)) : mainSt; };
 // Perfil dividido (Core p.192/204/205 + FAQ p.211): el personaje y su montura atacan cada uno con su HA, F y FP (y la montura en su propia Iniciativa si el libro la da)
+// Desdén de los Dragones (cathay_aj p.26): el chequeo de Liderazgo (con el propio Liderazgo del lanzador) previo a un desafío; true = el desafío «muere en sus labios». Modificador +1 (forma Humana) o +2 (forma Dragón) a la tirada si el lanzador traba un combate en que Miao Ying también está trabada
+function disdainBlocks(s, g, u, ev) {
+  const mi = s.units.flatMap((x) => [x, ...joinedLive(x)]).find((m) => m.models > 0 && m.owner !== u.owner && D(m).sr.includes('disdain') && (g.includes(m) || g.some((x) => (x.joined || []).includes(m)) || cmdIn(m, u, m)));
+  if (!mi) return false;
+  const inCombat = g.some((x) => x === mi || (x.joined || []).includes(mi));
+  const mod = inCombat ? (mi.type === 'ct_miaoying' ? 2 : 1) : 0; const [da, db] = rzD2(s, 'setupDuels:1');
+  if ((da === 1 && db === 1) || (da + db + mod <= ldOf(s, u) && !(da === 6 && db === 6))) return false;
+  logE(ev, `Desdén de los Dragones: el desafío de ${u.name} muere en sus labios`, { k: 'hold', id: u.id, owner: u.owner }); return true;
+}
 function charGroups(m, p, n, mainSt) {
   const mA = mountOwn(m); if (!mA || !(p.mountFrac > 0)) return [{ st: mainSt, p, n, tag: '' }];
   const nM = Math.min(n, Math.round(n * p.mountFrac)), nR = n - nM;
@@ -9291,13 +9297,15 @@ if (x.e.models < m0 && isMonster(x.e) && D(am).sr.includes('wyrmSlayer') && !am.
       tgt = cands[+ch] || tgt;
     }
     hj.skDone = s.turn + ':' + s.active;
+    if (disdainBlocks(s, g, u, ev)) continue; // el 2.º desafío también es «un desafío» lanzado en el alcance de mando de Miao Ying
     // v833: aceptación en el momento (popup / decisor aprendido), igual que un desafío normal: solo puede rechazarse si se puede rechazar (Core p.210)
     const xcan = tgt.r.k !== 's' && tgt.x.models > 1 && !engaged4(s, tgt.x) && !itemsOf(hj).some((i) => i.noRefuse);
     if (!xcan || mustAcc(tgt.r) || (askH(s, tgt.x.owner, 'cb' + tgt.x.id, 'Desafío', `${hj.name} (Duelista experto) lanza un segundo desafío contra ${tgt.r.m.name}. ¿Aceptas?`, [['y', 'Aceptar el desafío'], ['n', 'Rechazar el desafío']], duelPower(tgt.r) >= duelPower({ k: 'j', m: hj }) * 0.6 ? 'y' : 'n') === 'y')) {
       announce(CUR, ev, `¡${hj.name} (Duelista experto) lanza un segundo desafío contra ${tgt.r.m.name}, que acepta!`, { k: 'hold', id: u.id, owner: u.owner });
       Object.assign(hj, { x: u.x, y: u.y, face: u.face, chargeOK: u.chargeOK, chargeDist: u.chargeDist });
       const T = { k: tgt.r.k, m: tgt.r.m }, pj = attackProfile(hj, T.m);
-      const sw1 = duelSwing(s, hj, u, pj, pj.atk, T, tgt.x, hj.name);
+      const g0 = charGroups(hj, pj, pj.atk, u._iMain)[0]; // v1046: «Harald (but not his mount) may fight two challenges»: en el 2.º desafío solo lucha el jinete (la montura no)
+      const sw1 = duelSwing(s, hj, u, g0.p, g0.n, T, tgt.x, hj.name);
       const pt = attackProfile(T.m, hj), sw2 = duelSwing(s, T.m, tgt.x, pt, pt.atk, { k: 'j', m: hj }, u, T.m.name);
       for (const x of [sw1, sw2]) { const real = Math.min(x.through, x.e.wounds); applyWounds(x.e, x.through); logE(ev, `${x.who} golpea a ${x.e.name} en el segundo desafío: ${real} heridas`, { k: 'hit', id: x.u.id, target: x.e.id, owner: x.u.owner, wounds: real, at: { x: x.e.x, y: x.e.y } }); }
       for (const z of [u, tgt.x]) if (z.models <= 0) { destroy(s, z, ev); friendsPanicDestroyed(s, z, ev); }

@@ -150,6 +150,12 @@ echo "== oráculo 79 (política aprendida de la IA)"; node rules/verif/oraculo2/
 for m in A B C; do MUT=$m node rules/verif/oraculo2/ia79.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 79 NO se detecta"; fail=1; }; done
 echo "== oráculo 80 (rodeo de carga: equivalencia exacta)"; node rules/verif/oraculo2/rodeo80.mjs > /tmp/smoke_e80.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_e80.txt | head -8; }; grep "^Oráculo 80\|^LÍMITE\|^Medido" /tmp/smoke_e80.txt | cut -c1-230
 for m in A B C; do MUT=$m node rules/verif/oraculo2/rodeo80.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 80 NO se detecta"; fail=1; }; done
+echo "== oráculo 81 (Duelista experto de Harald)"; node rules/verif/oraculo2/duelista81.mjs > /tmp/smoke_e81.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_e81.txt | head -8; }; grep "^Oráculo 81\|^LÍMITE\|^Cubierto" /tmp/smoke_e81.txt | cut -c1-230
+for m in A B B2 E F; do MUT=$m node rules/verif/oraculo2/duelista81.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 81 NO se detecta"; fail=1; }; done
+echo "== oráculo 82 (Desdén de los Dragones)"; node rules/verif/oraculo2/desdenes82.mjs > /tmp/smoke_e82.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_e82.txt | head -8; }; grep "^Oráculo 82\|^LÍMITE\|^Cubierto" /tmp/smoke_e82.txt | cut -c1-230
+for m in A B C D E F; do MUT=$m node rules/verif/oraculo2/desdenes82.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 82 NO se detecta"; fail=1; }; done
+echo "== oráculo 83 (umbral de cinco modelos, ¡Cuidado, señor!)"; node rules/verif/oraculo2/umbral83.mjs > /tmp/smoke_e83.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_e83.txt | head -8; }; grep "^Oráculo 83\|^LÍMITE\|^Cubierto" /tmp/smoke_e83.txt | cut -c1-230
+for m in A B C D E; do MUT=$m node rules/verif/oraculo2/umbral83.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 83 NO se detecta"; fail=1; }; done
 echo "== oráculo 13 (texto de los objetos)"; node rules/verif/oraculo2/textos13.mjs > /tmp/smoke_t13.txt 2>&1 || { fail=1; grep "FALLO\|REVISAR" /tmp/smoke_t13.txt | head -8; }; grep "^Oráculo 13" /tmp/smoke_t13.txt | cut -c1-260
 for m in T U; do MUT=$m node rules/verif/oraculo2/textos13.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 13 NO se detecta"; fail=1; }; done
 for m in S M; do MUT=$m node rules/verif/oraculo2/armas_unidad.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 6 NO se detecta"; fail=1; }; done
