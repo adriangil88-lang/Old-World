@@ -153,7 +153,7 @@ for m in A B C; do MUT=$m node rules/verif/oraculo2/rodeo80.mjs >/dev/null 2>&1 
 echo "== oráculo 81 (Duelista experto de Harald)"; node rules/verif/oraculo2/duelista81.mjs > /tmp/smoke_e81.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_e81.txt | head -8; }; grep "^Oráculo 81\|^LÍMITE\|^Cubierto" /tmp/smoke_e81.txt | cut -c1-230
 for m in A B B2 E F; do MUT=$m node rules/verif/oraculo2/duelista81.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 81 NO se detecta"; fail=1; }; done
 echo "== oráculo 82 (Desdén de los Dragones)"; node rules/verif/oraculo2/desdenes82.mjs > /tmp/smoke_e82.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_e82.txt | head -8; }; grep "^Oráculo 82\|^LÍMITE\|^Cubierto" /tmp/smoke_e82.txt | cut -c1-230
-for m in A B C D E F; do MUT=$m node rules/verif/oraculo2/desdenes82.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 82 NO se detecta"; fail=1; }; done
+for m in A B C D E F G; do MUT=$m node rules/verif/oraculo2/desdenes82.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 82 NO se detecta"; fail=1; }; done
 echo "== oráculo 83 (umbral de cinco modelos, ¡Cuidado, señor!)"; node rules/verif/oraculo2/umbral83.mjs > /tmp/smoke_e83.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_e83.txt | head -8; }; grep "^Oráculo 83\|^LÍMITE\|^Cubierto" /tmp/smoke_e83.txt | cut -c1-230
 for m in A B C D E; do MUT=$m node rules/verif/oraculo2/umbral83.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 83 NO se detecta"; fail=1; }; done
 echo "== oráculo 84 (Gnoblar vigía)"; node rules/verif/oraculo2/vigia84.mjs > /tmp/smoke_e84.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_e84.txt | head -8; }; grep "^Oráculo 84\|^LÍMITE\|^Cubierto" /tmp/smoke_e84.txt | cut -c1-230
@@ -164,6 +164,8 @@ echo "== oráculo 86 (varios atacantes y el campeón)"; node rules/verif/oraculo
 for m in A B C; do MUT=$m node rules/verif/oraculo2/campeon86.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 86 NO se detecta"; fail=1; }; done
 echo "== oráculo 87 (objetos de un solo uso, salvaciones)"; node rules/verif/oraculo2/unavez87.mjs > /tmp/smoke_e87.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_e87.txt | head -8; }; grep "^Oráculo 87\|^LÍMITE\|^Cubierto" /tmp/smoke_e87.txt | cut -c1-230
 for m in A B C D E; do MUT=$m node rules/verif/oraculo2/unavez87.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 87 NO se detecta"; fail=1; }; done
+echo "== oráculo 88 (objetos de un solo uso de la Fase de Mando)"; node rules/verif/oraculo2/unavez88.mjs > /tmp/smoke_e88.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_e88.txt | head -8; }; grep "^Oráculo 88\|^Objetos\|^LÍMITE\|^Cubierto" /tmp/smoke_e88.txt | cut -c1-230
+for m in A B C; do MUT=$m node rules/verif/oraculo2/unavez88.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 88 NO se detecta"; fail=1; }; done
 echo "== oráculo 13 (texto de los objetos)"; node rules/verif/oraculo2/textos13.mjs > /tmp/smoke_t13.txt 2>&1 || { fail=1; grep "FALLO\|REVISAR" /tmp/smoke_t13.txt | head -8; }; grep "^Oráculo 13" /tmp/smoke_t13.txt | cut -c1-260
 for m in T U; do MUT=$m node rules/verif/oraculo2/textos13.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 13 NO se detecta"; fail=1; }; done
 for m in S M; do MUT=$m node rules/verif/oraculo2/armas_unidad.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 6 NO se detecta"; fail=1; }; done

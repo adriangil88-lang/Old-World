@@ -8,15 +8,16 @@
 import { R, DATA, GEOM, game, U, cur, dice, diceAll, engage, charged, fight, asks, join, msgs, put, withoutSr } from '../auto/behavior/lib3.mjs';
 const MUT = process.env.MUT || ''; let n = 0, fallos = 0; const bad = (m) => { if (fallos++ < 14) console.log('FALLO', m); };
 const chk = (m, c) => { n++; if (!c) bad(m); };
-// Ld de la unidad de prueba derivado del libro (core.txt:5847-5858 Warband: + Bonificador de filas, máx. Ld 10): Orcos (Ld 6) con 4 filas (20 en 5 columnas) → bonus de filas 3 → Ld 9; el Jefe Orco unido (Ld 7) no lo supera. Sin campeón.
-const LD = Math.max(Math.min(10, DATA.UNITS.orc_boyz.Ld + 3), DATA.UNITS.orc_bigboss.Ld);
+// Ld PROPIO del modelo que lanza el desafío (FAQ Core: «When the rules state a model must make a Leadership test using its own Leadership, it must use its own Leadership» — no el de otro modelo, ni el de la unidad si es otro).
+// Banda de guerra (core.txt:5847-5858): un Warband (y el personaje que también la tiene) suma su Bonificador de filas, máx. Ld 10. Unidad de prueba: 25 Orcos en 5 columnas (el Jefe Orco ocupa un hueco de la fila delantera; siguen quedando ≥3 filas completas detrás) → bonus 2 (infantería regular: máximo +2, core.txt:3154); Jefe Orco Ld 7 → 9.
+const RB = 2, LD = Math.min(10, DATA.UNITS.orc_bigboss.Ld + RB);
 const pasa = (a, b, mod, ld) => (a === 1 && b === 1) || (a + b + mod <= ld && !(a === 6 && b === 6));
 const chal = (quiero) => (p) => (p.title === 'Desafío' ? (quiero ? p.opts.find((x) => x[0] !== 'no' && x[0] !== 'n')?.[0] : 'no') : undefined);
 // modo: 'trabada' (Miao en el mismo combate), 'cerca' (en el alcance sin trabar), 'lejos'; gap: hueco en pulgadas entre la unidad y Miao (modo cerca/lejos)
 function run({ form, modo, a, b, quiero = true, gap = 4, strip = false, ans }) {
   const t = form === 'h' ? 'ct_miaoying_h' : 'ct_miaoying';
   const f = () => {
-    const s = game([{ type: 'orc_bigboss', models: 1 }, { type: 'orc_boyz', models: 20 }], [{ type: 'empire_captain', models: 1 }, { type: 'state_troops', models: 20 }, { type: t, models: 1 }], { f: ['orcs', 'empire'] });
+    const s = game([{ type: 'orc_bigboss', models: 1 }, { type: 'orc_boyz', models: 25 }], [{ type: 'empire_captain', models: 1 }, { type: 'state_troops', models: 20 }, { type: t, models: 1 }], { f: ['orcs', 'empire'] });
     const bb = U(s, 'orc_bigboss'), o = U(s, 'orc_boyz'), c = U(s, 'empire_captain'), h = U(s, 'state_troops'), m = U(s, t); o.files = h.files = 5; join(s, bb, o); join(s, c, h); engage(s, o, h); charged(s, o, h);
     if (modo === 'trabada') { if (form === 'h') { join(s, m, h); } else engage(s, o, m, 'flank'); }
     else { const dm = GEOM.dims(m), dh = GEOM.dims(o); put(m, o.x + dh.w / 2 + gap + dm.w / 2, o.y + 3, Math.PI / 2); }
@@ -54,6 +55,17 @@ for (const form of ['h']) {
   const ms = una([1, 1], 9); chk('Harald (Ld 9): 1.er chequeo superado (1+1), 2.º fallado (5+5): el 2.º desafío muere en sus labios', /¡Desafío! Harald/.test(ms) && /muere en sus labios/.test(ms) && !/segundo desafío contra [^,]+, que acepta/.test(ms));
   const m2 = una(null, 10); if (process.env.DBG) console.log(m2.split('\n').slice(0, 14).join('\n')); chk('Harald (Ld 10): ambos chequeos superados con 5+5: se lanza el 2.º desafío', /¡Desafío! Harald/.test(m2) && /segundo desafío contra [^,]+, que acepta/.test(m2) && !/muere en sus labios/.test(m2));
   [H, BB, ST, BY].forEach((d, i) => { [d.Sv, d.arm, d.ward, d.W, d.sr, d.Ld] = sv[i]; }); }
-console.log(`LÍMITE ABIERTO (decisión documentada, dentro del oráculo): «using their own Leadership» se lee como el Liderazgo con que su unidad hace los chequeos (el más alto de los modelos de la unidad, Core p.57) sin Presencia inspiradora del General; el libro no distingue entre el Liderazgo del modelo y el de su unidad. Ld esperado aquí: ${LD}.`);
+// (8) Liderazgo PROPIO: el campeón de la unidad usa el suyo (champLd 7 + bonus de filas), no el del Jefe Orco unido ni el de la unidad. 10 Orcos en 5 columnas = 2 filas → bonus 1: campeón 8; Jefe Orco 8; Orcos (sin campeón) 7.
+for (const [quien, ld] of [['campeón', Math.min(10, DATA.UNITS.orc_boyz.champLd + 1)], ['jefe', Math.min(10, DATA.UNITS.orc_bigboss.Ld + 1)], ['senor', Math.min(10, DATA.UNITS.orc_warboss.Ld + 1)]]) for (const suma of [0, 1, 2]) {
+  const a = 4 + suma + (quien === 'campeón' ? 0 : 0); const aa = Math.min(a, 6); // tirada 4+suma (un solo dado a cada lado: aa y 4 → suma)
+  for (const tot of [ld - 1, ld, ld + 1]) { if (tot < 2 || tot > 12 || (tot === 12)) continue; const x = Math.min(6, tot - 1), y = tot - x; if (y < 1 || y > 6 || (x === 6 && y === 6) || (x === 1 && y === 1)) continue;
+    const s = game([{ type: 'orc_boyz', models: 10, champ: quien === 'campeón' }, ...(quien === 'jefe' ? [{ type: 'orc_bigboss', models: 1 }] : []), ...(quien === 'senor' ? [{ type: 'orc_warboss', models: 1 }] : [])], [{ type: 'empire_captain', models: 1 }, { type: 'state_troops', models: 20 }, { type: 'ct_miaoying_h', models: 1 }], { f: ['orcs', 'empire'] });
+    const o = U(s, 'orc_boyz'), c = U(s, 'empire_captain'), h = U(s, 'state_troops'), m = U(s, 'ct_miaoying_h'); o.files = 5; h.files = 5; o.champ = quien === 'campeón'; if (quien === 'jefe') join(s, U(s, 'orc_bigboss'), o); if (quien === 'senor') join(s, U(s, 'orc_warboss'), o); join(s, c, h); engage(s, o, h); charged(s, o, h);
+    const dm = GEOM.dims(m), dh = GEOM.dims(o); put(m, o.x + dh.w / 2 + 4 + dm.w / 2, o.y + 3, Math.PI / 2); m.spells = []; m.wizLevel = 0; cur(s); dice(x, y); diceAll(3);
+    const pick = (p) => (p.title === 'Desafío' ? (quien === 'campeón' ? p.opts.find((z) => /campeón/.test(z[1]))?.[0] : quien === 'jefe' ? p.opts.find((z) => /Jefe Orco/.test(z[1]) && !/Jefe de Guerra/.test(z[1]))?.[0] : p.opts.find((z) => /Guerra/.test(z[1]))?.[0]) ?? p.opts.find((z) => z[0] !== 'no')?.[0] : undefined);
+    const q = asks(s, (z) => fight(z), [0, 1], pick); const ms = msgs(q.r); const ok = pasa(x, y, 0, MUT === 'G' ? ld + 1 : ld);
+    chk(`Ld propio del ${quien} (${ld}): ${x}+${y}=${tot} ${ok ? 'pasa' : 'falla'}; motor ${/muere en sus labios/.test(ms) ? 'falla' : 'pasa'}`, /muere en sus labios/.test(ms) === !ok); }
+  break; }
+console.log(`Cubierto (antes decisión documentada): «using their own Leadership» = el Liderazgo del modelo que desafía (FAQ Core), con Banda de guerra. Ld de referencia en la tabla: ${LD}.`);
 console.log(`Oráculo 82 (Desdén de los Dragones): ${n} comprobaciones · ${fallos} fallos`);
 process.exitCode = fallos ? 1 : 0;

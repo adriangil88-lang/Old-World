@@ -8270,7 +8270,7 @@ function setupDuels(s, g, ev) {
         issuer = mine.find((r2) => duelKey(r2) === pk) || best;
       }
       // Desdén de los Dragones (Miao Ying; cathay_aj p.26): «Enemy models that WISH to issue a challenge … must first make a Leadership test»: el chequeo se hace solo cuando el jugador decide lanzar el desafío (v1046: antes se tiraba aunque no quisiera lanzarlo) — (+1 si Humana, +2 si Dragón si traba el mismo combate)
-      if (disdainBlocks(s, g, u, ev)) { sinOportunidad.add(u.owner); continue; }
+      if (disdainBlocks(s, g, u, ev, issuer)) { sinOportunidad.add(u.owner); continue; }
       const canRefuse = theirs.every((r) => r.k !== 's') && !(e.models <= 1) && !has(issuer.m, 'settraChamp') && !has(issuer.m, 'disdain') && !itemsOf(issuer.m).some((i) => i.noRefuse) && !engaged4(s, e); // Core p.210: no se puede rechazar si la unidad está trabada en sus cuatro arcos
       let acc = nekR && theirs.find((r) => r.k === nekR.k && r.id === nekR.id) || (theirs.find((r) => has(r.m, 'settraChamp') && theirs.some((q) => has(q.m, 'noKneel'))) || theirs.find((r) => !has(r.m, 'noKneel') || !theirs.some((q) => has(q.m, 'settraChamp')) ? mustAcc(r) : false)) || null; // aceptante obligado (si lo hay); si no, lo elige el jugador al aceptar
       // v833 (Core p.210): el rival decide en el momento si acepta y con qué personaje o campeón (popup / decisor aprendido); sin política previa
@@ -8379,13 +8379,16 @@ function champView(u) { return { ...u, ...(champDiff(u) ? { hwOn: false, whipOn:
 const mountOwn = (m) => { const dm = D(m), mA = dm.mountAtk; return mA && !(dm.slots && dm.slots.some((x) => x.I != null || x.ws != null)) && !mA.tail && !mA.horn && !mA.flame && !mA.sting && !mA.maw && !mA.mtail && !mA.randX && !m.frog ? mA : null; };
 const mountStepOf = (m, mainSt) => { const mA = mountOwn(m); return mA && mA.i != null ? Math.max(1, Math.min(10, mA.i)) : mainSt; };
 // Perfil dividido (Core p.192/204/205 + FAQ p.211): el personaje y su montura atacan cada uno con su HA, F y FP (y la montura en su propia Iniciativa si el libro la da)
+// Liderazgo PROPIO del modelo que lanza el desafío (FAQ Core: «When the rules state a model must make a Leadership test using its own Leadership, it must use its own Leadership» — no el de otro modelo): personaje unido = el suyo; campeón = el del campeón (sin el de los personajes unidos); la unidad que es el personaje = el suyo
+function ldOfModel(s, u, r) { if (r && r.k === 'j') return Math.min(10, ldOf(s, r.m) + (has(r.m, 'warband') && !u.fleeing ? rankBonus(u) : 0)); // Banda de guerra: un personaje que también la tiene suma el Bonificador de filas de la unidad a la que se ha unido (Core p.«Warband»)
+  if (r && r.k === 'c') return ldOf(s, { ...u, joined: [] }); return ldOf(s, u); }
 // Desdén de los Dragones (cathay_aj p.26): el chequeo de Liderazgo (con el propio Liderazgo del lanzador) previo a un desafío; true = el desafío «muere en sus labios». Modificador +1 (forma Humana) o +2 (forma Dragón) a la tirada si el lanzador traba un combate en que Miao Ying también está trabada
-function disdainBlocks(s, g, u, ev) {
+function disdainBlocks(s, g, u, ev, r) {
   const mi = s.units.flatMap((x) => [x, ...joinedLive(x)]).find((m) => m.models > 0 && m.owner !== u.owner && D(m).sr.includes('disdain') && (g.includes(m) || g.some((x) => (x.joined || []).includes(m)) || cmdIn(m, u, m)));
   if (!mi) return false;
   const inCombat = g.some((x) => x === mi || (x.joined || []).includes(mi));
   const mod = inCombat ? (mi.type === 'ct_miaoying' ? 2 : 1) : 0; const [da, db] = rzD2(s, 'setupDuels:1');
-  if ((da === 1 && db === 1) || (da + db + mod <= ldOf(s, u) && !(da === 6 && db === 6))) return false;
+  if ((da === 1 && db === 1) || (da + db + mod <= ldOfModel(s, u, r) && !(da === 6 && db === 6))) return false;
   logE(ev, `Desdén de los Dragones: el desafío de ${u.name} muere en sus labios`, { k: 'hold', id: u.id, owner: u.owner }); return true;
 }
 function charGroups(m, p, n, mainSt) {
@@ -9297,7 +9300,7 @@ if (x.e.models < m0 && isMonster(x.e) && D(am).sr.includes('wyrmSlayer') && !am.
       tgt = cands[+ch] || tgt;
     }
     hj.skDone = s.turn + ':' + s.active;
-    if (disdainBlocks(s, g, u, ev)) continue; // el 2.º desafío también es «un desafío» lanzado en el alcance de mando de Miao Ying
+    if (disdainBlocks(s, g, u, ev, { k: 'j', m: hj })) continue; // el 2.º desafío también es «un desafío» lanzado en el alcance de mando de Miao Ying
     // v833: aceptación en el momento (popup / decisor aprendido), igual que un desafío normal: solo puede rechazarse si se puede rechazar (Core p.210)
     const xcan = tgt.r.k !== 's' && tgt.x.models > 1 && !engaged4(s, tgt.x) && !itemsOf(hj).some((i) => i.noRefuse);
     if (!xcan || mustAcc(tgt.r) || (askH(s, tgt.x.owner, 'cb' + tgt.x.id, 'Desafío', `${hj.name} (Duelista experto) lanza un segundo desafío contra ${tgt.r.m.name}. ¿Aceptas?`, [['y', 'Aceptar el desafío'], ['n', 'Rechazar el desafío']], duelPower(tgt.r) >= duelPower({ k: 'j', m: hj }) * 0.6 ? 'y' : 'n') === 'y')) {
