@@ -14,7 +14,7 @@ T('rule-ravenousHunger', RS('ravenousHunger'), 'Hambre voraz: al declarar una ca
 T('rule-grailVow', RS('grailVow'), 'Juramento del Grial: inmunes a psicología, Ataques mágicos y tozudos; no pueden rechazar un desafío', () => {
   const s = game([{ type: 'br_grail', models: 3 }, { type: 'br_duke', models: 1 }], [{ type: 'state_troops', models: 10 }], { f: ['bret', 'empire'] }); cur(s); const g = U(s, 'br_grail', 0), dk = U(s, 'br_duke', 0);
   for (const m of [g, dk]) ok(D(m).sr.includes('grailVow'), m.type + ' con el juramento');
-  ok(R.has(g, 'immunePsy') && R.has(g, 'magical') && R.has(g, 'stubborn'), 'inmunes a psicología, Ataques mágicos y tozudos'); ok(R.mustDuel({ k: 's', m: g }), 'no pueden rechazar un desafío'); const t = U(s, 'state_troops', 1); ok(!R.mustDuel({ k: 's', m: t }), 'control: una unidad normal sí puede rechazar');
+  ok(R.has(g, 'immunePsy') && R.has(g, 'magical') && R.has(g, 'stubborn'), 'inmunes a psicología, Ataques mágicos y tozudos'); ok(R.mustAcc({ k: 's', m: g }), 'no pueden rechazar un desafío'); ok(!R.mustDuel({ k: 's', m: g }), 'pero NO están obligados a lanzarlo (FoF p.108 solo dice «cannot refuse»)'); const t = U(s, 'state_troops', 1); ok(!R.mustAcc({ k: 's', m: t }), 'control: una unidad normal sí puede rechazar');
 });
 function D(u) { return R.D(u); }
 T('rule-harmony', RS('harmony'), 'Armonía de piedra y acero: la unidad a la que se une repite chequeos de Ld fallidos de Contención (y al reformar/redirigir)', () => {

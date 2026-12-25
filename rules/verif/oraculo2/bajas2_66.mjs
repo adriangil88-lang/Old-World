@@ -35,6 +35,6 @@ for (let L = 4; L <= 8; L++) {
     }
   }
 }
-console.log('LÍMITE ABIERTO: el grupo de mando en la fila y más de dos bajas seguidas no se ejercitan; el hueco de la 2.ª baja (filas posteriores) solo se comprueba por coherencia de totales.');
+console.log('Cubierto (ya no es límite): el grupo de mando en la fila y las bajas encadenadas (oráculo 65 ampliado en v1045: cadena de huecos simulada, mando de 1 a 3 modelos y 5–9 modelos); el hueco de la 2.ª baja se audita con la cadena completa.');
 console.log(`Oráculo 66 (2 bajas de combate): ${n} comprobaciones · ${fallos} fallos`);
 process.exitCode = fallos ? 1 : 0;

@@ -6,7 +6,7 @@
 //   · Voto del Grial (Duque, Caballeros del Grial): «no pueden rechazar un desafío» (el personaje, o el campeón de unidad si lo hay);
 //   · Control: sin campeón ni regla, la tropa no es duelista; con campeón sí y puede rechazar.
 //  Se mide con setupDuels (preguntas reales): opciones de duelista de cada bando y si «Rechazar» aparece. MUT A–E rompen la expectativa.
-import { R, game, U, cur, engage, charged, asks, join, fight, msgs, diceAll, all, dice, put } from '../auto/behavior/lib3.mjs';
+import { R, DATA, game, U, cur, engage, charged, asks, join, fight, msgs, diceAll, all, dice, put } from '../auto/behavior/lib3.mjs';
 const MUT = process.env.MUT || ''; let n = 0, fallos = 0; const bad = (m) => { if (fallos++ < 12) console.log('FALLO', m); };
 // defensor: unidad B (tipo tb, opciones eb) frente a atacante orco con campeón (lanza el desafío); devuelve los duelistas que B puede nominar y si puede rechazar
 const medir = (tb, eb, extraB) => { const s = game([{ type: 'orc_boyz', models: 20, champ: true }], [{ type: tb, models: 10, ...eb }, ...(extraB || [])], { f: ['orcs', 'empire'], phase: 'combat', active: 0 });
@@ -58,6 +58,24 @@ const desdenMando = (dy, suma) => { const s = game([{ type: 'orc_boyz', models: 
 n++; { const a = desdenMando(8, (L) => L); if (a.eng || !a.cmd) bad('montaje: Miao Ying debe estar en el Mando y sin trabar'); if (a.muere !== (MUT === 'I')) bad(`en su Mando sin trabar: 2D6 = Ld ${a.Ld} (mod 0) debe pasar; muere=${a.muere}`); }
 n++; { const a = desdenMando(8, (L) => L + 1); if (a.muere !== (MUT === 'J' ? false : true)) bad(`en su Mando sin trabar: 2D6 = Ld+1 (${a.Ld + 1}) debe fallar; muere=${a.muere}`); }
 n++; { const a = desdenMando(60, (L) => L + 1); if (a.cmd) bad('montaje: Miao Ying debería estar fuera del Mando'); if (a.muere !== (MUT === 'K')) bad(`fuera de su Mando no hay chequeo: muere=${a.muere}`); }
-console.log('LÍMITE ABIERTO: Voto del Grial solo se mide como «no puede rechazar».');
+
+// v1045 — LANZAR el desafío: solo «siempre lanza y acepta» obliga a lanzar (Virtud de Confianza fof.txt:4177, Runa del Intrépido, Campeón de Settra). El Orgullo marcial (leg_vampires.txt:599), el Voto del Grial (fof.txt:4386) y Settra («must always accept», aj_tk.txt:904) solo obligan a ACEPTAR: el jugador decide si lanza (se le pregunta).
+const emite = (tipo, extra) => { const s = game([{ type: tipo, models: extra?.m ?? 1, ...(extra?.o || {}) }], [{ type: 'orc_boyz', models: 20, champ: true }], { f: [extra?.f || 'bret', 'orcs'], phase: 'combat', active: 0 }); const a = U(s, tipo), b = U(s, 'orc_boyz'); b.files = 5; engage(s, a, b, 'front'); charged(s, a, b); cur(s); let preg = false;
+  asks(s, (c) => { const A = c.units.find((x) => x.type === tipo), B = c.units.find((x) => x.type === 'orc_boyz'); R.setupDuels(c, [A, B], []); return !!A.duel; }, [0, 1], (q) => { if (/^Desafío/.test(q.title) && /¿Lanzas un desafío/.test(q.msg)) preg = true; return q.opts[0][0]; }); return preg; };
+const emCaso = (nom, tipo, extra, pregunta) => { n++; const e = (MUT === 'L' && nom === 'grialEmite') || (MUT === 'M' && nom === 'orgulloEmite') ? !pregunta : (MUT === 'N' && nom === 'confianzaEmite') ? !pregunta : pregunta; const r = emite(tipo, extra); if (r !== e) bad(`${nom}: ¿se pregunta si lanza el desafío? ${r}; libro ${e}`); };
+emCaso('grialEmite', 'br_duke', {}, true);
+emCaso('orgulloEmite', 'vc_bloodknights', { m: 5, f: 'vc' }, true);
+emCaso('settraEmite', 'tk_settra', { f: 'tk' }, true);
+emCaso('confianzaEmite', 'br_duke', { o: { items: ['kv_confidence'] } }, false);
+emCaso('nekaphEmite', 'tk_nekaph', { f: 'tk' }, false);
+emCaso('intrepidoEmite', 'dw_thane', { f: 'dw', o: { items: ['tat_dauntless'] } }, false);
+// v1045 — Voto del Grial (fof.txt:4386): Inmune a Psicología, Ataques mágicos y Tozudo; siempre disfruta de las Bendiciones de la Dama sin rezar. Todos los modelos con el Voto (incluida la opción «Juramento del Grial» de Barón/Paladín) deben tener las cuatro reglas
+for (const [t, o] of [...Object.entries(DATA.UNITS).filter(([k, d]) => d.sr.includes('grailVow')).map(([k]) => [k, []]), ...['br_baron', 'br_paladin', 'br_baron_pegasus'].map((k) => [k, ['gv']])]) { n++;
+  const s = game([{ type: t, models: 1, opts: o }], [{ type: 'orc_boyz', models: 10 }], { f: ['bret', 'orcs'] }); const u = U(s, t); const falta = ['immunePsy', 'magical', 'stubborn', 'blessings'].filter((r) => !R.has(u, r) && !(MUT === 'O' && false)); if (falta.length) bad(`${t}${o.length ? ' (' + o + ')' : ''} con el Voto del Grial no tiene: ${falta.join(', ')}`); }
+{ // sin rezar (el ejército rival también es bretoniano o no hay tirada): los modelos con Voto del Grial conservan las Bendiciones; los demás las pierden; un ejército solo con Grial no tiene que rezar
+  n++; const s = game([{ type: 'br_duke', models: 1 }, { type: 'br_realm_foot', models: 5 }], [{ type: 'orc_boyz', models: 10 }], { f: ['bret', 'orcs'] }); s.bless = [false, null]; cur(s);
+  const dk = R.has(U(s, 'br_duke'), 'blessings'), kn = R.has(U(s, 'br_realm_foot'), 'blessings'); if (dk !== (MUT !== 'P') || kn !== false) bad(`ejército que no reza: Duque (Voto del Grial) bendecido ${dk} (libro true), caballeros ${kn} (libro false)`);
+  n++; const s2 = game([{ type: 'br_duke', models: 1 }], [{ type: 'orc_boyz', models: 10 }], { f: ['bret', 'orcs'] }); if (R.blessArmy(s2, 0) !== (MUT === 'Q')) bad('un ejército solo con modelos con Voto del Grial no tiene que rezar'); }
+console.log('Cubierto (ya no es límite): el Voto del Grial se mide entero (no rechazar, no obliga a lanzar, reglas que otorga, Bendiciones sin rezar). Pendiente documentado: la prohibición de unirse a Campesinos choca con la Virtud de Empatía («can join»); el motor da prioridad a la Virtud (regla específica).');
 console.log(`Oráculo 71 (Duelistas especiales): ${n} escenarios · ${fallos} fallos`);
 process.exitCode = fallos ? 1 : 0;

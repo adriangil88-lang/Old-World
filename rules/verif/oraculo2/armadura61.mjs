@@ -16,7 +16,7 @@ for (const modo of ['max', 'min']) for (const models of [2, 3, 4, 5, 6]) for (le
   const esp = base - mejora, r = sv([...Array(ha).fill('ha'), ...Array(ifi).fill('if')], models, modo);
   if (r !== esp) bad(`${models} modelos, ${ha} con armadura pesada, ${ifi} con Ironfist, reparto ${modo}: motor Sv ${r}+; libro ${esp}+ (mejoras por modelo ${paso})`);
 }
-console.log('LÍMITE ABIERTO: el reparto concreto de equipo entre modelos lo fija la lista (mismos modelos / modelos distintos); no se audita un reparto arbitrario modelo a modelo.');
+console.log('Cubierto (ya no es límite): cualquier reparto arbitrario modelo a modelo se audita con la colocación manual (oráculo 74, mgParse) y el reparto por defecto de todas las unidades (oráculo 78); aquí se mide la armadura según la mayoría con los repartos que produce cada uno.');
 console.log(`Banda variopinta, armadura combinada contra disparo: ${n} comprobaciones.`);
 console.log(`Oráculo 61 (Armadura variopinta): ${n} comprobaciones · ${fallos} fallos`);
 process.exitCode = fallos ? 1 : 0;

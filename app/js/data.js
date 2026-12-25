@@ -894,7 +894,7 @@ export const UNITS = {
     blurb: 'Capitán de caballeros, barato y letal en la carga.' }),
   br_duke_hippo: u({ id: 'br_duke_hippo', faction: 'bret', name: 'Duque de Bretonia en Hipogrifo', cat: 'char', tt: 'monCreature', comp: 'char', ppm: 295, general: true, mount: true,
     M: 7, WS: 7, BS: 3, S: 5, T: 5, W: 7, I: 5, A: 9, Ld: 9, arm: 'heavy', avOpt: {}, mountAtk: { a: 4, S: 5, ap: 2, ws: 5, i: 5 }, stompN: 'D3',
-    sr: ['blessings', 'closeOrder', 'counterCharge', 'flyer', 'grailVow', 'magical', 'large', 'rally', 'stomp', 'swiftstride', 'terror'], baseW: 50, baseD: 50,
+    sr: ['blessings', 'closeOrder', 'counterCharge', 'flyer', 'grailVow', 'immunePsy', 'magical', 'large', 'rally', 'stomp', 'stubborn', 'swiftstride', 'terror'], baseW: 50, baseD: 50,
     blurb: 'Duque sobre Hipogrifo (Vuelo 9, +1 R y +3 H), lanza y escudo. Voto del Grial, Terror. 0-1.' }),
   br_baron_pegasus: u({ id: 'br_baron_pegasus', faction: 'bret', name: 'Barón de Bretonia en Pegaso Real', cat: 'char', tt: 'monCreature', comp: 'char', ppm: 170, general: true, mount: true,
     M: 8, WS: 6, BS: 3, S: 4, T: 5, W: 4, I: 5, A: 7, Ld: 9, arm: 'heavy', avOpt: { barding: 1 }, mountAtk: { a: 3, S: 5, ap: 0, ws: 4, i: 5 }, stompN: '2',
@@ -4445,7 +4445,7 @@ mkVariant('state_veterans', 'state_vets', { name: 'Tropas Estatales Veteranas', 
     { id: 'sh', label: 'Escudo', cost: 2, patch: { avOpt: { shield: 1 } } },
     ...(duke ? [] : [
       { id: 'qv', label: 'Juramento de búsqueda en vez del del caballero', cost: 15, group: 'v', patch: { delSr: ['knightVow'], addSr: ['questingVow', 'stubborn'], set: { lance: false } } },
-      { id: 'gv', label: 'Juramento del Grial en vez del del caballero', cost: 20, group: 'v', patch: { delSr: ['knightVow'], addSr: ['grailVow', 'immunePsy', 'stubborn'] } }]) ];
+      { id: 'gv', label: 'Juramento del Grial en vez del del caballero', cost: 20, group: 'v', patch: { delSr: ['knightVow'], addSr: ['grailVow', 'immunePsy', 'magical', 'stubborn'] } }]) ];
   for (const k of ['br_duke', 'br_duke_hippo']) UNITS[k].opts = BRL(true);
   for (const k of ['br_baron', 'br_paladin', 'br_baron_pegasus']) UNITS[k].opts = BRL(false);
   // Monturas de personajes bretonios (FoF p.89, 100): a pie, Pegaso con barda, Pegaso Real, Hipogrifo, Unicornio y Corcel (Corcel bretoniano = Caballería pesada; Corcel = Caballería ligera)

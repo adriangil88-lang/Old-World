@@ -338,14 +338,21 @@ export function wheelPosesX(a, path, step, dd, w, obs) {
     for (let i = 1; i <= n; i++) vals.add(v * i / n);
     if (obs && obs.length && v > 1e-9) {
       const R0 = rectOf(cur), RE = edges(R0), ev = [];
+      // v1045 — descarte EXACTO de obstáculos que no pueden generar ningún evento en este tramo (mismo resultado, mucho menos cálculo): recto → solo cuenta la caja del barrido (huella inicial ∪ huella final, + margen);
+      // giro → solo los que quedan al alcance del radio máximo de las esquinas respecto al pivote (un vértice u arista fuera de ese radio no corta ninguna circunferencia de una esquina, ni su circunferencia corta la huella).
+      const EPSC = 1e-6; let obsU = obs;
+      if (k === 'S') { const dd0 = { x: Math.cos(cur.f), y: Math.sin(cur.f) }; let bx0 = 1e18, bx1 = -1e18, by0 = 1e18, by1 = -1e18; for (const p of R0) for (const sc of [0, len]) { const x = p.x + dd0.x * sc, y = p.y + dd0.y * sc; if (x < bx0) bx0 = x; if (x > bx1) bx1 = x; if (y < by0) by0 = y; if (y > by1) by1 = y; }
+        obsU = obs.filter((O) => { let x0 = 1e18, x1 = -1e18, y0 = 1e18, y1 = -1e18; for (const q of O) { if (q.x < x0) x0 = q.x; if (q.x > x1) x1 = q.x; if (q.y < y0) y0 = q.y; if (q.y > y1) y1 = q.y; } return !(x0 > bx1 + EPSC || x1 < bx0 - EPSC || y0 > by1 + EPSC || y1 < by0 - EPSC); }); }
+      else { const sg0 = k === 'L' ? 1 : -1, C0 = k === 'L' ? { x: cur.x - r * Math.sin(cur.f), y: cur.y + r * Math.cos(cur.f) } : { x: cur.x + r * Math.sin(cur.f), y: cur.y - r * Math.cos(cur.f) }; void sg0; let rmax = 0; for (const p of R0) rmax = Math.max(rmax, Math.hypot(p.x - C0.x, p.y - C0.y));
+        obsU = obs.filter((O) => { let x0 = 1e18, x1 = -1e18, y0 = 1e18, y1 = -1e18; for (const q of O) { if (q.x < x0) x0 = q.x; if (q.x > x1) x1 = q.x; if (q.y < y0) y0 = q.y; if (q.y > y1) y1 = q.y; } const dx = Math.max(x0 - C0.x, 0, C0.x - x1), dy = Math.max(y0 - C0.y, 0, C0.y - y1); return Math.hypot(dx, dy) <= rmax + EPSC; }); }
       if (k === 'S') {
         const d = { x: Math.cos(cur.f), y: Math.sin(cur.f) };
-        for (const O of obs) { for (const p of R0) for (const [A, B] of edges(O)) { const sx = rayHitSeg(p, d, A, B); if (sx !== null && sx <= len) ev.push(sx / r); }
+        for (const O of obsU) { for (const p of R0) for (const [A, B] of edges(O)) { const sx = rayHitSeg(p, d, A, B); if (sx !== null && sx <= len) ev.push(sx / r); }
           for (const q of O) for (const [A, B] of RE) { const sx = rayHitSeg(q, { x: -d.x, y: -d.y }, A, B); if (sx !== null && sx <= len) ev.push(sx / r); } }
       } else {
         const sg = k === 'L' ? 1 : -1, C = k === 'L' ? { x: cur.x - r * Math.sin(cur.f), y: cur.y + r * Math.cos(cur.f) } : { x: cur.x + r * Math.sin(cur.f), y: cur.y - r * Math.cos(cur.f) };
         const nrm = (ang) => { let x = (sg * ang) % TAU; if (x < 0) x += TAU; return x; };
-        for (const O of obs) { for (const p of R0) { const rho = Math.hypot(p.x - C.x, p.y - C.y); if (rho < 1e-9) continue; const ap = Math.atan2(p.y - C.y, p.x - C.x); for (const [A, B] of edges(O)) for (const q of circSeg(C, rho, A, B)) { const ps = nrm(Math.atan2(q.y - C.y, q.x - C.x) - ap); if (ps <= v + 1e-12) ev.push(ps); } }
+        for (const O of obsU) { for (const p of R0) { const rho = Math.hypot(p.x - C.x, p.y - C.y); if (rho < 1e-9) continue; const ap = Math.atan2(p.y - C.y, p.x - C.x); for (const [A, B] of edges(O)) for (const q of circSeg(C, rho, A, B)) { const ps = nrm(Math.atan2(q.y - C.y, q.x - C.x) - ap); if (ps <= v + 1e-12) ev.push(ps); } }
           for (const q of O) { const rho = Math.hypot(q.x - C.x, q.y - C.y); if (rho < 1e-9) continue; const aq = Math.atan2(q.y - C.y, q.x - C.x); for (const [A, B] of RE) for (const z of circSeg(C, rho, A, B)) { const ps = nrm(aq - Math.atan2(z.y - C.y, z.x - C.x)); if (ps <= v + 1e-12) ev.push(ps); } } }
       }
       const E = [0, ...ev.filter((x) => x > 1e-12 && x < v - 1e-12), v].sort((x, y) => x - y);

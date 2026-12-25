@@ -34,6 +34,6 @@ lim('orc_bigboss_boar');
     let eC = Nj, eB = DATA.UNITS[cap].A; if (MUT === 'A') eC = Math.max(0, eC - 1); if (MUT === 'B') eB += 4; const pB = 40 - q.r.b, pC = 40 - q.r.c;
     if (pB !== eB || pC !== eC) bad(`Gran Jefe en Jabalí contra ${cap}: pierde el orco ${pB} (libro ${eB}), el rival ${pC} (libro ${eC} = jinete + montura)`); } }
 for (const t in guardar) { const d = DATA.UNITS[t]; [d.Sv, d.arm, d.ward, d.W] = guardar[t]; }
-console.log('LÍMITE ABIERTO: el desafío que continúa al turno siguiente se audita en el oráculo 70; la montura del lado orco solo con Jabalí (jinete + montura, el A del perfil ya es el total).');
+console.log('Cubierto (ya no es límite): el desafío que continúa al turno siguiente se audita en el oráculo 70 y las monturas Wyvern, Araña, Lobo y Jabalí en el oráculo 76 (aquí, Gran Jefe en Jabalí: jinete + montura, el A del perfil ya es el total).');
 console.log(`Oráculo 69 (Ataques en desafío): ${n} comprobaciones · ${fallos} fallos`);
 process.exitCode = fallos ? 1 : 0;

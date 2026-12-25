@@ -26,6 +26,6 @@ for (const champ of [false, true]) for (const nc of [0, 1, 2]) for (let d = 1; d
 }
 Object.assign(IM, im0); K.arm = arm0[0]; G.arm = arm0[1]; L.arm = arm0[2];
 console.log(`Impactos de carga con menos de cinco modelos de tropa: ${n} mallas (0–2 personajes × D6+1 impactos × elección del sobrante).`);
-console.log('LÍMITE ABIERTO: pisotones y varios personajes: oráculo 55; quedan sin probar los Impactos propios del jinete por objeto y «Machácalos».');
+console.log('Cubierto (ya no es límite): pisotones y varios personajes (oráculo 55), Impactos propios del jinete por objeto y estandarte (oráculo 77) y «Machácalos» (oráculo 75).');
 console.log(`Oráculo 54 (Impactos de carga): ${n} comprobaciones · ${fallos} fallos`);
 process.exitCode = fallos ? 1 : 0;
