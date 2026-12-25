@@ -5,7 +5,7 @@
 import { R, DATA, game, U, put, cur, engage, asks } from '../auto/behavior/lib3.mjs';
 const MUT = process.env.MUT || ''; let n = 0, fallos = 0; const bad = (m) => { if (fallos++ < 12) console.log('FALLO', m); };
 const files = DATA.UNITS.ok_maneaters.files, claves = ['_b', 'ha', 'if'];
-for (let L = 5; L <= 8; L++) {
+for (let L = 5; L <= 9; L++) {
   const s = game([{ type: 'ok_maneaters', models: L, opts: ['ha', 'if'] }], [{ type: 'state_troops', models: 10 }], { f: ['ogres', 'empire'], phase: 'combat', active: 1 });
   const u = U(s, 'ok_maneaters', 0), e = U(s, 'state_troops', 1); put(u, 36, 33, Math.PI / 2); put(e, 36, 40); engage(s, e, u, 'front'); cur(s); R.svOf(u);
   for (let c = 0; c < 3 ** L; c++) {
@@ -24,10 +24,15 @@ for (let L = 5; L <= 8; L++) {
       // la baja de combate frontal deja el hueco en la fila 0: detrás están las filas 1…
       const tras = [...new Set(P.slice(files))].sort(); let pregunta = tras.length > 1; if (MUT === 'C') pregunta = tras.length >= 1; if (MUT === 'D') pregunta = false;
       if ((hue.length > 0) !== pregunta) bad(`${P.join(',')}: ${hue.length ? 'pregunta' : 'no pregunta'} el hueco con ${tras.length} tipo(s) detrás; libro ${pregunta ? 'elige el jugador' : 'avance sin elección'}`);
-      if (hue.length) { let esp = tras.join(); if (MUT === 'A') esp = claves.join(); if (MUT === 'B') esp = tras.slice(1).join(); if (hue[0].ops !== esp) bad(`${P.join(',')}: opciones del hueco ${hue[0].ops}; libro: tipos de las filas traseras ${esp}`); }
+      // cada pregunta (también las de huecos encadenados): las filas más allá del hueco no se han tocado, así que las opciones son EXACTAMENTE los tipos que había detrás en la disposición original; las filas del hueco crecen
+      for (let q = 0; q < hue.length; q++) { const h = hue[q], dt = [...new Set(P.slice((h.r + 1) * files))].sort(); let esp = dt.join(); if (MUT === 'A') esp = claves.join(); if (MUT === 'B') esp = dt.slice(1).join();
+        if (h.ops !== esp) bad(`${P.join(',')}: pregunta ${q + 1} (fila ${h.r + 1}): opciones ${h.ops}; libro: tipos detrás ${esp}`);
+        if (q > 0 && h.r <= hue[q - 1].r) bad(`${P.join(',')}: la fila del hueco no avanza hacia atrás (${hue.map((x) => x.r)})`);
+        if (dt.length < 2) bad(`${P.join(',')}: pregunta ${q + 1} con ${dt.length} tipo(s) detrás`); }
+      if (hue.length > Math.ceil(L / files) - 1) bad(`${P.join(',')}: ${hue.length} preguntas de hueco para ${Math.ceil(L / files)} filas`);
     }
   }
 }
-console.log('LÍMITE ABIERTO: huecos encadenados (el modelo que avanza deja otro hueco) solo se verifican en su primera pregunta; el hueco con grupo de mando no se ejercita.');
+console.log('LÍMITE ABIERTO: huecos encadenados: se verifican las opciones de cada pregunta (hasta 3 filas) pero no si debió haber una pregunta en un hueco posterior; el hueco con grupo de mando no se ejercita.');
 console.log(`Oráculo 65 (Huecos variopintos): ${n} comprobaciones · ${fallos} fallos`);
 process.exitCode = fallos ? 1 : 0;
