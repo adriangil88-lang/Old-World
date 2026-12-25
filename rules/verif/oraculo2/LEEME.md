@@ -664,3 +664,8 @@ LÍMITE ABIERTO: Voto del Grial solo se mide como «no puede rechazar».
 ## Oráculo 72 — `pers72.mjs` (seis o más personajes unidos) · v1042
 Cierra el límite de los oráculos 53/55: FAQ Core p.209 con 6, 7 y 8 personajes unidos a 4 Caballeros (menos de cinco modelos de tropa): 1–22 impactos × sobrante a la unidad / personaje 1 / último personaje (198 mallas). Heridas de cada personaje y bajas de la unidad coinciden con el libro; sin desviaciones; MUT A–E detectadas.
 LÍMITE ABIERTO: más de ocho personajes; todos del mismo tipo; solo el reparto por `woundAndSave`, no un combate completo.
+
+
+## Oráculo 63 — ampliación v1042 (flanco izquierda/derecha)
+Cierra el límite «no se distingue la columna izquierda de la derecha»: con el atacante a la izquierda (vector (sin φ, −cos φ), y hacia abajo) o a la derecha del frente de la unidad, la fila de combate es exactamente la columna 0 o la última (5 y 6 modelos × 4^L reparto de tipos × 2 lados); 0 desviaciones; MUT F (columnas intercambiadas) detectada.
+LÍMITE ABIERTO: la convención izquierda/derecha es la del motor y su interfaz (columnas vistas desde detrás, izquierda → derecha); el libro no numera las columnas.
