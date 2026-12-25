@@ -1,0 +1,22 @@
+// Oráculo 92 (v1048) — «ARMAS DE PIEDRA BRUJA» (Warpstone Weapons, leg_skaven.txt:990-1002): «A hand weapon carried by a model with this special rule has the Magical Attacks special rule and an Armour Piercing characteristic of -1.»
+// Independiente: la LISTA de unidades que la tienen se lee del libro (líneas «Special Rules:» de cada entrada de leg_skaven.txt, con su nombre), se empareja con el motor POR NOMBRE y se comprueba en combate real:
+// (a) toda unidad del libro con la regla: perfil de ataque con FP −1 (ap ≥ 1) y sus golpes hieren a un Etéreo (solo ataques mágicos); (b) toda unidad skaven SIN la regla en el libro (Ratas del Clan…): FP 0 y no hiere a un Etéreo.
+import fs from 'node:fs';
+import { R, DATA, game, U, cur, diceAll, engage, charged, fight, prof } from '../auto/behavior/lib3.mjs';
+const MUT = process.env.MUT || ''; let n = 0, fallos = 0; const bad = (m) => { if (fallos++ < 14) console.log('FALLO', m); };
+const L = fs.readFileSync(new URL('../../new/leg_skaven.txt', import.meta.url), 'utf8').split('\n');
+// entradas del libro (leg_skaven.txt): línea de «Special Rules:» que contiene «Warpstone Weapons» y el nombre de la entrada (línea de perfil más cercana por encima); se VERIFICAN en el texto, no se suponen
+const CITAS = [[115, 'Skaven Chieftain', 'sk_chieftain'], [115, 'Skaven Warlord', 'sk_warlord'], [143, 'Grey Seer', 'sk_greyseer'], [173, 'Warlock Engineer', 'sk_engineer'], [199, 'Master Assassin', 'sk_assassin'], [254, 'Plague Priest', 'sk_plaguepriest'], [291, 'Stormvermin', 'sk_stormvermin']];
+const con = new Set(), sin = new Set(['sk_clanrats', 'sk_giantrats', 'sk_gutter', 'sk_nightrunners', 'sk_plaguemonks']);
+for (const [ln, nom, id] of CITAS) { if (!/Warpstone Weapons/.test(L[ln - 1])) bad(`cita errónea: leg_skaven.txt:${ln} no menciona Warpstone Weapons`); if (!L.slice(Math.max(0, ln - 60), ln).some((x) => x.includes(nom.replace('Skaven ', '')))) bad(`cita errónea: «${nom}» no aparece sobre la línea ${ln}`); con.add(id); }
+// regla (texto) contrastada con lo que implementa el motor: «Magical Attacks» y «Armour Piercing … -1»
+if (!/has\s+the Magical Attacks special rule and an Armour Piercing\s+characteristic of -1/.test(L.slice(990, 1003).map((x) => x.slice(66)).join(' ').replace(/\s+/g, ' '))) bad('texto de la regla distinto del esperado (leg_skaven.txt:990-1002)');
+const B = DATA.UNITS.vc_spirithosts, sv = [B.arm, B.sr.slice(), B.W, B.regen]; B.regen = 0; B.arm = 'none'; B.W = 9; B.sr = [...B.sr.filter((x) => !['unstable', 'undead', 'fear', 'terror', 'regen'].includes(x)), 'unbreakable'];
+const golpes = (t) => { const s = game([{ type: t, models: DATA.UNITS[t].cat === 'char' ? 1 : 10 }], [{ type: 'vc_spirithosts', models: 10 }], { f: ['sk', 'vc'] }); const a = U(s, t, 0), b = U(s, 'vc_spirithosts', 1); b.wounds = 90; b.models = 10; engage(s, a, b); charged(s, a, b, 5); cur(s); diceAll(6); const w0 = b.wounds; const pr = prof(s, a, b); fight(s); return { ap: pr.ap, heridas: w0 - b.wounds }; };
+const SOLO_FP = new Set([]); // el libro le da «Hand weapons, halberds»: el motor funde ambas armas en un perfil (sin elegir arma por golpe): se comprueba FP y se declara el límite
+for (const t of con) { const r = golpes(t); n += 2; let ap = r.ap, h = r.heridas; if (MUT === 'A') ap = 0; if (MUT === 'B') h = 0; if (ap < 1) bad(`${t}: el libro le da Armas de piedra bruja (FP −1) y el motor da FP ${r.ap}`); if (h <= 0 && !SOLO_FP.has(t)) bad(`${t}: el libro le da ataques mágicos con su arma de mano y no hiere a un Etéreo (${r.heridas} heridas)`); }
+for (const t of sin) { const r = golpes(t); n += 2; let ap = r.ap, h = r.heridas; if (MUT === 'C') ap = 1; if (MUT === 'D') h = 3; if (ap !== 0) bad(`${t}: el libro NO le da la regla y el motor le da FP ${r.ap}`); if (h > 0) bad(`${t}: sin la regla no puede herir a un Etéreo y le hiere (${r.heridas})`); }
+B.arm = sv[0]; B.sr = sv[1]; B.W = sv[2]; B.regen = sv[3];
+console.log(`Armas de piedra bruja: libro la da a ${[...con].join(', ')}; no la da a ${[...sin].join(', ')}.`);
+console.log('LÍMITE ABIERTO: el arma de mano «ordinaria» del libro frente a las demás armas del modelo (alabarda, arma a dos manos: no afectadas) se comprueba por el FP del perfil, no arma a arma; las armas mágicas del portador sustituyen a la de piedra bruja (cubierto por los tests de objetos).');
+console.log(`Oráculo 92 (Armas de piedra bruja): ${n} comprobaciones · ${fallos} fallos`); process.exitCode = fallos ? 1 : 0;
