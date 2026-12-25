@@ -40,7 +40,7 @@ T('rh-errata-046', FR + 'Escultor de piedra', 'Escultor de piedra: se nomina (po
   ok(r.needs.some((n) => /Escultor de piedra/.test(n.title || n.msg || JSON.stringify(n))), 'sin popup de nominación'); ok(/Escultor de piedra/.test(r.r), 'sin aviso: ' + r.r.slice(0, 160));
   const kk = U(r.s, 'tk_colossus'); ok(kk.fx.some((f) => f.k === 'ssReg'), 'efecto aplicado a la unidad nominada');
   // efecto: la salvación de Regeneración mejora 1 (de rg+ a rg-1+)
-  const t = 'trolls'; const run = (fxOn, d) => { const g = game([{ type: t, models: 5 }], [{ type: 'state_troops', models: 5 }], { f: ['orcs', 'empire'] }); const u = U(g, t, 0); if (fxOn) u.fx.push({ k: 'ssReg', endTurn: true }); cur(g); dice(6, 1, d); diceAll(1); return R.woundAndSave(g, u, 1, 4, 0, { noArmour: true }).through; };
+  const t = 'trolls'; const run = (fxOn, d) => { const g = game([{ type: t, models: 5 }], [{ type: 'state_troops', models: 5 }], { f: ['orcs', 'empire'] }); const u = U(g, t, 0); if (fxOn) u.fx.push({ k: 'ssReg', endTurn: true }); cur(g); dice(6, d); diceAll(1); return R.woundAndSave(g, u, 1, 4, 0, { noArmour: true }).through; };
   const rg = R.D(U(game([{ type: t, models: 5 }], [{ type: 'state_troops', models: 5 }], { f: ['orcs', 'empire'] }), t, 0)).regen; eq(run(false, rg - 1), 1, 'sin efecto: ' + (rg - 1) + ' no salva'); eq(run(true, rg - 1), 0, 'con efecto: ' + (rg - 1) + ' salva'); eq(run(true, rg - 2), 1, 'con efecto: ' + (rg - 2) + ' no salva');
 });
 T('rh-errata-040', FR + 'Ánimo sepulcral', 'Ánimo sepulcral: antes de lanzar, el constructo nominado pierde 1 Herida y la tirada recibe +1; una vez por turno; solo Cultos Mortuorios', () => {

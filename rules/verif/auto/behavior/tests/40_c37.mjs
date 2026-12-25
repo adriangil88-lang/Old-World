@@ -122,7 +122,7 @@ T('v836-sr-randomAtk', CORE + ' (Random Attacks) + rules/new/leg_daemons.txt (Nu
 // ---------- cuidadores, guardia real, comandante de guarnición, estandartes de la Inestabilidad ----------
 const handShoot = (t, f, models, mix) => { const s = game([{ type: t, models, ...(mix != null ? { mix } : {}) }], [{ type: 'state_troops', models: 10 }], { f: [f, 'empire'], phase: 'shoot' }); const u = U(s, t); cur(s); return { s, u }; };
 T('v836-sr-beastHandlers', 'rules/new/leg_lizardmen.txt (Beast Handlers)', 'Cuidadores de bestias: de los impactos de disparo, 1-4 a la bestia y 5+ a un Cuidador (D6 por impacto antes de herir)', () => {
-  const { s, u } = handShoot('lm_salamander', 'lm', 4); const h0 = u.hand, m0 = u.models; ok(h0 > 0, 'sin Cuidadores en el montaje'); dice(1, 2, 5, 6, 6, 1, 1, 6, 1, 1); diceAll(1);
+  const { s, u } = handShoot('lm_salamander', 'lm', 4); const h0 = u.hand, m0 = u.models; ok(h0 > 0, 'sin Cuidadores en el montaje'); dice(1, 2, 5, 6, 6, 1, 6, 1); diceAll(1);
   const r = R.woundAndSave(s, u, 4, 4, 0, { ranged: true }); eq(u.hand, h0 - 2, 'los dos impactos con 5+ abaten a dos Cuidadores (herida 6, salvación 1, anulación 1)'); eq(u.models, m0, 'los impactos con 1-4 caen sobre la bestia (dados de herida 1: sin bajas)');
   const s2 = handShoot('lm_salamander', 'lm', 4); dice(1, 1, 1, 1); diceAll(1); const h1 = s2.u.hand; R.woundAndSave(s2.s, s2.u, 4, 4, 0, { ranged: true }); eq(s2.u.hand, h1, 'con cuatro 1-4 ningún Cuidador sufre impactos');
 });

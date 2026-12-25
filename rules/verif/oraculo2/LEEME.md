@@ -674,3 +674,8 @@ LÍMITE ABIERTO: la convención izquierda/derecha es la del motor y su interfaz 
 ## Oráculo 73 — `mando73.mjs` (banda variopinta y grupo de mando) · v1042
 Cierra el límite del oráculo 63 sobre el grupo de mando: campeón, campeón+estandarte y campeón+estandarte+músico en Devoradores de 6–7 modelos. Las ranuras de mando (`mgCmdIdx`) son '_b', están en la fila delantera y CUENTAN como modelos de la fila de combate (armadura en combate = mayoría de la fila delantera incluyendo el mando; contra disparo = mayoría de toda la unidad; empate = la mejor). 13.446 comprobaciones sin desviaciones; MUT A–D detectadas.
 LÍMITE ABIERTO: la posición exacta de las ranuras de mando dentro de la fila delantera es dato del motor (el libro no la fija); solo contacto por el frente; el mando se asume sin opciones de equipo.
+
+
+## Oráculo 62 — ampliación v1043 (orden de dados con 2+ impactos) — DESVIACIÓN REAL CORREGIDA
+Cierra el límite «orden de dados con 2+ impactos». Orden del libro: cada impacto tira para herir y, solo si hiere, el defensor tira su salvación; con 6 natural Perforante (1) → PA −2. Rejilla: 2 impactos con dados 1–6 distintos (1296) y 3 impactos con {1,3,5,6} (4096), dados consumidos en orden [herir, (salvar), herir, (salvar)…]; 5447 comprobaciones, MUT A–H detectadas.
+**Fallo real corregido (v1043)**: tras cada salvación de armadura fallada el motor tiraba SIEMPRE un dado de «anulación» (woundAndSave0:14) aunque el defensor no tuviera salvación especial: un dado fantasma que desplazaba los dados siguientes y aparecía en la ventana «Salvación especial / anulación» sin valor necesario. Ahora solo se tira si hay salvación especial (`wd`).

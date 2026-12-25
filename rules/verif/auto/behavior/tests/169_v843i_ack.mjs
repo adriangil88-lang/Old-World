@@ -38,10 +38,9 @@ T('v843i-wound-table', CORE + ' (To Wound Chart)', 'La tabla de herir mostrada c
   const a = ackRun(r.s, (c) => { cur(c); R.resolveCombats(c, []); }); const t = a.needs.find((n) => n.title === 'Tirada para herir').tbls[0];
   eq(t.rows[0], ['4+', '5+', '6+', '6+', '6+', '6+', '-', '-', '-', '-']); eq(t.rows[3][3], '4+'); eq(t.rows[9], ['2+', '2+', '2+', '2+', '2+', '2+', '2+', '2+', '3+', '4+']); eq(t.rows[6][5], '3+');
 });
-T('v843i-break', CORE + ' (3.3 Break Test, p.154)', 'Prueba de Rotura: el aviso da los tres resultados con los números exactos (Ld 7, perdida por 4: rompe con 8–12, retrocede con 4–7, cede con 2–3 o doble 1) antes de tirar', () => {
-  const r = mk(); cur(r.s);
-  const a = ackRun(r.s, (c) => { cur(c); R.resolveCombats(c, []); }); const b = a.needs.find((n) => n.title === 'Prueba de Rotura');
-  ok(b, 'sin aviso de rotura'); const rows = b.tbls[0].rows; eq(rows[0][0], '8–12'); eq(rows[1][0], '4–7'); eq(rows[2][0], '2–3 (y doble 1)'); eq(b.tbls[1].need, 'Natural ≤ 7 para no romper');
+T('v843i-break', CORE + ' (3.3 Break Test, p.154)', 'Prueba de Rotura: el aviso da los tres resultados con los números exactos (Ld 7 y el margen de la derrota: rompe con 8–12, retrocede con Ld−margen+1 a Ld, cede con el resto o doble 1) antes de tirar', () => {
+  let a, b; for (let k = 0; k < 12 && !b; k++) { const r = mk(); cur(r.s); a = ackRun(r.s, (c) => { cur(c); R.resolveCombats(c, []); }); b = a.needs.find((n) => n.title === 'Prueba de Rotura'); } /* el combate usa dados: se repite el montaje hasta que la derrota provoque la prueba */
+  ok(b, 'sin aviso de rotura'); const rows = b.tbls[0].rows; const N = +/perdido el combate por (\d+)/.exec(b.msg)[1], ld = 7; eq(rows[0][0], `${ld + 1}–12`); eq(rows[1][0], `${ld - N + 1}–${ld}`); eq(rows[2][0], ld - N <= 2 ? '2 (y doble 1)' : `2–${ld - N} (y doble 1)`); /* Core p.154: 2D6 + margen frente al Ld; el margen sale del combate de este montaje (el resultado depende de los dados) */ eq(b.tbls[1].need, 'Natural ≤ 7 para no romper');
   const i = (t) => a.needs.findIndex((n) => n.title === t); ok(i('Prueba de Rotura') < i('Retroceso en buen orden') && i('Retroceso en buen orden') < i('Seguimiento'), 'orden rotura → retroceso → seguimiento');
 });
 T('v843i-ld-table', CORE + ' (Leadership tests, p.97)', 'Chequeo de Liderazgo: tabla de 2D6 con la columna de tu Liderazgo resaltada; doble 1 supera y doble 6 falla', () => {

@@ -3335,7 +3335,7 @@ function woundAndSave0(s, def, hits, S, ap, { fixNeed = 0, alwaysW = 0, pav = fa
       if (warpAura) wd = 0;
       const ch = dIt.some((i) => i.charmed) && !itemUsed(def, 'charmed');
       if (ch) { wd = wd ? Math.min(wd, 5) : 5; def.used.charmed = 1; }
-      { let wr = rzD6(s, 'woundAndSave0:14'); if (wr === 1 && wd && dIt.some((i) => i.rr1save)) wr = rzD6(s, 'woundAndSave0:15'); /* Collar de Dientes Benditos: repite 1 naturales de anulación */ if (wd && wr >= wd) saved = true;
+      { let wr = wd ? rzD6(s, 'woundAndSave0:14') : 0; /* v1043: sin salvación especial no hay dado (antes se tiraba y se mostraba un dado fantasma en «Salvación especial / anulación») */ if (wr === 1 && wd && dIt.some((i) => i.rr1save)) wr = rzD6(s, 'woundAndSave0:15'); /* Collar de Dientes Benditos: repite 1 naturales de anulación */ if (wd && wr >= wd) saved = true;
         if (wr === 1 && wd && dIt.some((i) => i.spangle)) { def.items = (def.items || []).filter((k) => k !== 'okl_spangle'); ward = 0; } // Fragmento Brillante: con un 1 natural se destruye
         if (wd && wr === 6 && CUR && dIt.some((i) => i.kunlan)) for (const fo of engagedWith(CUR, hostOf(CUR, def) || def)) { const kr = woundAndSave(CUR, fo, 1, 3, 0, { flaming: true, magical: true }); applyWounds(fo, kr.through); } } // Cristal de Kunlan: con un 6 natural, impacto F3 flamígero a cada enemigo en contacto
       if (!saved && (itemUsed(def, 'wardOnce') || 0) < dIt.filter((i) => i.wardOnce).length) { def.used.wardOnce = (def.used.wardOnce || 0) + 1; if (rzD6(s, 'woundAndSave0:16') >= 2) saved = true; }
