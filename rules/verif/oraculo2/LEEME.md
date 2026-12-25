@@ -694,3 +694,4 @@ LÍMITE ABIERTO: la calidad de la política aprendida no se audita aquí; los Im
 ## Oráculo 69 — ampliación v1043 (montura del lado orco)
 Gran Jefe sobre Jabalí (A del perfil = jinete + montura) contra Capitán a pie y a caballo en desafío: el rival pierde exactamente los ataques de jinete y montura juntos y el orco los del rival; 9 comprobaciones, 0 desviaciones, MUT A–D detectadas.
 LÍMITE ABIERTO: solo Jabalí (no Wyvern/Araña/Lobo).
+(Intento v1043: Wyvern, Araña y Lobo en el oráculo 69 requieren montajes con tropa compatible —Goblins/monstruos, no Orcos Salvajes—; el arnés no los une a la unidad de prueba y el desafío no se forma, así que quedan como LÍMITE ABIERTO: monturas distintas del Jabalí en desafío.)
