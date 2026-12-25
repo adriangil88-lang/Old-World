@@ -659,3 +659,8 @@ LÍMITE ABIERTO: no se ejecuta el combate entre rondas; duelistas especiales no 
 Core p.210 + reglas de ejército: quién puede dar/aceptar desafíos y quién no puede rechazarlos. Orgullo marcial (Caballeros de Sangre: elegibles sin campeón, no rechazan), Campeones de Chrace (Guardia del León: elegibles, rechazo libre), Monje del Grial (segundo duelista `c:2` con campeón propio), Voto del Grial (Duque, Caballeros del Grial con campeón: no rechazan), controles sin/con campeón, **Duelista experto** de Harald (segundo desafío solo si cargó, mata al rival y hay otro personaje; uno por turno; popup si hay varios retables) y **Desdén de los Dragones** de Miao Ying (chequeo de Ld con +1 Humana / +2 Dragón, 2D6 ≤ Ld, doble 1 pasa, doble 6 falla). 22 escenarios (incl. Desdén dentro/fuera del Mando de Miao Ying sin trabar, mod 0), MUT A–K detectadas.
 **Fallo real corregido (v1042)**: «los desafíos lanzados por Miao Ying no pueden rechazarse» (regla oficial, comprobada en el índice online de reglas) no estaba implementado: el rival podía rechazar. `canRefuse` ahora excluye al emisor con `disdain`.
 LÍMITE ABIERTO: Voto del Grial solo se mide como «no puede rechazar».
+
+
+## Oráculo 72 — `pers72.mjs` (seis o más personajes unidos) · v1042
+Cierra el límite de los oráculos 53/55: FAQ Core p.209 con 6, 7 y 8 personajes unidos a 4 Caballeros (menos de cinco modelos de tropa): 1–22 impactos × sobrante a la unidad / personaje 1 / último personaje (198 mallas). Heridas de cada personaje y bajas de la unidad coinciden con el libro; sin desviaciones; MUT A–E detectadas.
+LÍMITE ABIERTO: más de ocho personajes; todos del mismo tipo; solo el reparto por `woundAndSave`, no un combate completo.
