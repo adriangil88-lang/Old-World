@@ -172,6 +172,8 @@ echo "== oráculo 90 (hechizos por nombre)"; node rules/verif/oraculo2/hechizos9
 for m in A B C; do MUT=$m node rules/verif/oraculo2/hechizos90.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 90 NO se detecta"; fail=1; }; done
 echo "== oráculo 91 (IA: rendimiento y fuerza relativa)"; node rules/verif/oraculo2/ia91.mjs > /tmp/smoke_e91.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_e91.txt | head -8; }; grep "^Oráculo 91\|^Medido\|^Clases\|^LÍMITE\|^Cubierto" /tmp/smoke_e91.txt | cut -c1-230
 for m in A B E; do MUT=$m node rules/verif/oraculo2/ia91.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 91 NO se detecta"; fail=1; }; done
+echo "== liga de autojuego: variación por clase de decisión y activa frente a pasiva"; node tools/liga/ia_autoaprendizaje.mjs 3 > /tmp/smoke_liga1.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_liga1.txt | head -8; }; grep "^Auditoría\|^Clases\|^LÍMITE\|^Determinismo" /tmp/smoke_liga1.txt | cut -c1-230
+node tools/liga/eval_actividad.mjs 2 > /tmp/smoke_liga2.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_liga2.txt | head -8; }; grep "^ACTIVA\|^LIGA\|^AVISO" /tmp/smoke_liga2.txt | cut -c1-230
 echo "== oráculo 13 (texto de los objetos)"; node rules/verif/oraculo2/textos13.mjs > /tmp/smoke_t13.txt 2>&1 || { fail=1; grep "FALLO\|REVISAR" /tmp/smoke_t13.txt | head -8; }; grep "^Oráculo 13" /tmp/smoke_t13.txt | cut -c1-260
 for m in T U; do MUT=$m node rules/verif/oraculo2/textos13.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 13 NO se detecta"; fail=1; }; done
 for m in S M; do MUT=$m node rules/verif/oraculo2/armas_unidad.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 6 NO se detecta"; fail=1; }; done

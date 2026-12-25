@@ -173,6 +173,7 @@ function sim2(s, p, action, samples, w, rng) {
   }
   return tot / samples;
 }
+LEVELS.passive = { name: 'Pasiva', opt: 0, samples: 1, eps: 0, march: false, headings: [0], fracs: [0.5], charge: 0, idle: 1, shoot: 0, cast: 0, ply2: 0 }; // rival de referencia de la liga: no mueve, no dispara, no carga, no lanza hechizos (solo contesta a las decisiones que le plantea el rival)
 LEVELS.medium_fast = { name: 'interno', opt: 0, samples: 1, eps: 0, march: true, headings: [0, 0.6, -0.6], fracs: [0.5, 1], charge: 1, idle: 0, shoot: 1, cast: 1, ply2: 0 };
 
 // Todos los objetivos puntuables de la mesa, de cualquier escenario (marcadores, centro/colina/torre, Piedra de las Manadas, bagajes, graneros, aldea, zona llana): punto, radio de influencia y valor en PV
@@ -628,6 +629,24 @@ export const setWeightsGetter = (f) => { WGET = f; };
 // Presupuesto (iPhone 14 Pro): ≤ MID.cand candidatas (orden del motor: su opción por defecto primero; en empate se queda con ella) × MID.samples muestras; despliegue: 1 muestra y sin horizonte.
 export const MID = { cand: 4, candLay: 5, samples: 2, shootSteps: 1, phaseSteps: 8 };
 export const DSTAT = { n: 0, ms: 0, max: 0, sims: 0, miss: 0, div: 0, byKind: {} };
+
+// ---------- v1048: política estocástica con ENTROPÍA y registro para destilar la búsqueda (liga de coevolución, tools/liga) ----------
+// Una decisión opcional se elige por softmax de los valores de las opciones con temperatura τ = ρ·(hueco típico de su clase): donde dos opciones valen parecido (hueco ≪ τ) la elección varía;
+// donde una es claramente mejor (hueco ≫ τ) es casi determinista. ρ y el hueco típico salen del ENTRENAMIENTO (weights.json → policy); sin política (ρ = 0) la elección es el máximo de siempre.
+export const POLICY = { rho: 0, gap: {}, byP: [null, null] }; // byP[jugador]: política propia (liga: dos políticas distintas en la misma partida)
+export const setPolicy = (p, player = null) => { const v = { rho: +(p?.rho) || 0, gap: p?.gap || {} }; if (player == null) { POLICY.rho = v.rho; POLICY.gap = v.gap; POLICY.byP = [null, null]; } else POLICY.byP[player] = v; };
+export const kindClass = (k) => String(k).replace(/[0-9]+$/, '').replace(/^(ask:[a-z]+)\d+/, '$1');
+function chooseOpt(kind, opts, vals, rng, pl) {
+  let bi = 0, bv = -Infinity; for (let i = 0; i < opts.length; i++) if (vals[i] > bv + 1e-9) { bv = vals[i]; bi = i; }
+  const fin = vals.map((v, i) => [v, i]).filter(([v]) => Number.isFinite(v)).sort((a, b) => b[0] - a[0]);
+  const bk = (DSTAT.byKind[kindClass(kind)] ||= { n: 0, ms: 0, alt: 0 }); bk.H = bk.H || 0; bk.sto = bk.sto || 0; bk.gaps = bk.gaps || [];
+  if (fin.length > 1) { if (bk.gaps.length < 400) bk.gaps.push(fin[0][0] - fin[1][0]); }
+  const pol = POLICY.byP[pl] || POLICY, g = pol.gap[kindClass(kind)], rho = pol.rho;
+  if (!(rho > 0) || !(g > 0) || fin.length < 2) return opts[bi];
+  const tau = rho * g, ps = fin.map(([v]) => Math.exp((v - fin[0][0]) / tau)), z = ps.reduce((a, b) => a + b, 0);
+  let H = 0; for (const x of ps) { const q = x / z; if (q > 0) H -= q * Math.log(q); } bk.H += H; bk.sto++;
+  let r = rng() * z; for (let k = 0; k < fin.length; k++) { r -= ps[k]; if (r <= 0) return opts[fin[k][1]]; } return opts[fin[0][1]];
+}
 const LEGACY = (k) => ['bless', 'wchal', 'wacc', 'wnom', 'gzd', 'reap', 'prey', 'mists', 'first', 'hans', 'zone'].includes(k) || /^(pn:|mg:|toad:|vg:)/.test(String(k));
 const hashK = (k) => { let h = 2166136261; for (const ch of String(k)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; };
 const nowMs = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
@@ -643,7 +662,7 @@ function midDecide(s, p, kind, opts, ctx) {
   const t0 = nowMs(), w = LAST_W || WGET(), deploy = ctx.pre.phase === 'deploy';
   const C = opts.slice(0, kind === 'motleyLay' ? MID.candLay : MID.cand), S = deploy ? 1 : MID.samples;
   const rng = mkRng((ctx.rng ^ hashK(kind) ^ Math.imul(ctx.idx + 1, 0x9e3779b1)) >>> 0), seeds = Array.from({ length: S }, () => Math.floor(rng() * 4294967296) | 0);
-  let best = C[0], bv = -Infinity;
+  let best = C[0]; const vals = [], xl = globalThis.XLOG;
   for (const o of C) {
     let tot = 0, n = 0;
     for (let i = 0; i < S; i++) {
@@ -656,10 +675,13 @@ function midDecide(s, p, kind, opts, ctx) {
         tot += valueOf(w, features(c, p)); n++;
       } catch (e) { /* opción no simulable */ }
     }
-    const v = n ? tot / n : -Infinity;
-    if (v > bv + 1e-9) { bv = v; best = o; }
+    const v = n ? tot / n : -Infinity; vals.push(v);
+    if (xl && deploy === false && Number.isFinite(v)) { // destilación (expert iteration): rasgos de la posición tras SOLO la opción (política de un paso) frente al valor tras la búsqueda hacia delante
+      try { const c = clone(ctx.pre), R = { forced: [...ctx.picks, o], n: 0, seed: seeds[0], chk: ctx.rng, hit: false, same: false, g: ctx.g }; c.askMode = null; setReplay(c, R); apply(c, ctx.act); if (R.hit) (xl.cur ||= []).push({ o, f: features(c, p), v }); } catch (e) { /* */ } }
   }
-  const dt = nowMs() - t0; DSTAT.n++; DSTAT.ms += dt; DSTAT.max = Math.max(DSTAT.max, dt); const bk = (DSTAT.byKind[kind] ||= { n: 0, ms: 0, alt: 0 }); bk.n++; bk.ms += dt; if (best !== opts[0]) bk.alt++;
+  if (xl && xl.cur) { if (xl.cur.length > 1) (xl.recs ||= []).push({ kind: kindClass(kind), p, opts: xl.cur.map((x) => x.f), v: xl.cur.map((x) => x.v) }); xl.cur = null; }
+  best = chooseOpt(kind, C, vals, rng, p);
+  const dt = nowMs() - t0; DSTAT.n++; DSTAT.ms += dt; DSTAT.max = Math.max(DSTAT.max, dt); const bk = (DSTAT.byKind[kind] ||= { n: 0, ms: 0, alt: 0 }); bk.n++; bk.ms += dt; if (best !== opts[0]) bk.alt++; { const bc = (DSTAT.byKind[kindClass(kind)] ||= { n: 0, ms: 0, alt: 0 }); if (bc !== bk) { bc.n++; bc.ms += dt; if (best !== opts[0]) bc.alt++; } }
   return best;
 }
 setAIDecider((s, p, kind, opts, fn, ctx) => {
@@ -668,13 +690,13 @@ setAIDecider((s, p, kind, opts, fn, ctx) => {
   else if (ctx && !LEGACY(kind)) return midDecide(s, p, kind, opts, ctx);
   if (!ctx) (DSTAT.noCtx ||= {})[kind] = (DSTAT.noCtx[kind] || 0) + 1; else (DSTAT.legacy ||= {})[kind] = (DSTAT.legacy[kind] || 0) + 1;
   if (!ctx && fn && s.phase !== 'deploy' && !LEGACY(kind)) { // fuera de una acción: se valora la opción aplicada sobre la copia (sin horizonte)
-    const w = LAST_W || WGET(); let best = opts[0], bv = -Infinity;
-    for (const o of opts.slice(0, MID.cand)) { try { const c = cloneS(s); fn(c, o); const v = valueOf(w, features(c, p)); if (v > bv + 1e-9) { bv = v; best = o; } } catch (e) { /* */ } }
-    return best;
+    const w = LAST_W || WGET(); const C1 = opts.slice(0, MID.cand), v1 = [];
+    for (const o of C1) { let v = -Infinity; try { const c = cloneS(s); fn(c, o); v = valueOf(w, features(c, p)); } catch (e) { /* */ } v1.push(v); }
+    return chooseOpt(kind, C1, v1, mkRng((s.rng ^ 0x7f4a7c15 ^ hashK(kind)) >>> 0), p);
   }
   const w = LAST_W || WGET(), rng = mkRng((s.rng ^ 0x5bd1e995) >>> 0), rounds = kind === 'wnom' ? 0 : 1, samples = kind === 'wnom' ? 2 : 3;
   const cfg = { weights: w, level: LEVELS.medium_fast, rng };
-  let best = opts[0], bv = -Infinity;
+  let best = opts[0], bv = -Infinity; const v3 = [];
   for (const o of opts) {
     let tot = 0, n = 0;
     for (let i = 0; i < samples; i++) {
@@ -695,10 +717,10 @@ setAIDecider((s, p, kind, opts, fn, ctx) => {
         tot += valueOf(w, features(c, p)); n++;
       } catch (e) { /* opción no simulable */ }
     }
-    const v = n ? tot / n : -Infinity;
+    const v = n ? tot / n : -Infinity; v3.push(v);
     if (v > bv) { bv = v; best = o; }
   }
-  return best;
+  return (POLICY.byP[p] || POLICY).rho > 0 ? chooseOpt(kind, opts, v3, rng, p) : best;
 });
 export function playAITurn(s, cfg, onStep) {
   const p = s.active;
@@ -736,4 +758,29 @@ export function outcomeFor(s, p) {
   const vp = scoreVP(s, p) - scoreVP(s, 1 - p);
   const m = Math.max(-1, Math.min(1, vp / (s.limit * 0.5)));
   return (s.winner === p ? 1 : -1) * Math.max(0.3, Math.abs(m));
+}
+
+// ---------- v1048: recompensa por OBJETIVOS (ventaja que producen, no el hecho de hacerlos) ----------
+// ventaja de objetivos = PV de objetivos propios − del rival; ventaja de decisión forzada = coste de las unidades enemigas que están huyendo, trabadas por unidades más baratas o sin poder actuar,
+// menos lo mismo del lado propio. La recompensa de una partida suma las MEJORAS de esas ventajas entre dos mediciones consecutivas (al final de cada turno propio): se premia la ventaja que queda, no la acción.
+export function advantages(s, p) {
+  const my = (q) => s.units.filter((u) => u.owner === q && u.models > 0);
+  const pts = (u) => unitPts(u);
+  const forced = (q) => { const mine = my(1 - q); let tot = 0; for (const e of my(q)) { if (e.fleeing) { tot += pts(e); continue; } const eng = engagedWith(s, e).filter((m) => !m.fleeing); if (eng.length && eng.every((m) => pts(m) < pts(e) * 0.6)) tot += pts(e); } return tot; };
+  let obj = 0; try { obj = features(s, p)[10] || 0; /* ya es relativo: propio − rival */ } catch (e) { obj = 0; }
+  return { obj, forced: forced(1 - p) - forced(p) };
+}
+export const REWARD_LAM = { obj: 2.0, forced: 2.0 }; // v1048: a petición del usuario, MÁS recompensa a defender/atacar objetivos y a forzar decisiones del rival (es una señal de ENTRENAMIENTO para que la IA tenga razón para actuar; no cambia ninguna regla del juego)
+export function shapedReturn(base, adv0, adv1, limit, lam = REWARD_LAM) { // base: outcomeFor; adv0/adv1: lista de advantages por turno propio
+  let r = base, prev = { obj: 0, forced: 0 };
+  for (const a of adv0) { r += lam.obj * (a.obj - prev.obj) / (limit * 0.5) + lam.forced * (a.forced - prev.forced) / (limit * 0.5); prev = a; }
+  return Math.max(-3, Math.min(3, r));
+}
+// destilación: ajusta los pesos para que el softmax de los rasgos de «solo la opción» reproduzca la elección de la búsqueda (entropía cruzada frente a softmax de los valores de la búsqueda)
+export function distill(weights, recs, lr = 0.02, T = 1) {
+  const w = weights.slice(); while (w.length < NF) w.push(DEFAULT_WEIGHTS[w.length]);
+  for (const r of recs) { const z = r.opts.map((f) => valueOf(w, f) / T), zm = Math.max(...z), e = z.map((x) => Math.exp(x - zm)), Z = e.reduce((a, b) => a + b, 0), q = e.map((x) => x / Z);
+    const vm = Math.max(...r.v), ev = r.v.map((x) => Math.exp((x - vm) / Math.max(1e-6, T))), Zv = ev.reduce((a, b) => a + b, 0), pt = ev.map((x) => x / Zv);
+    for (let i = 0; i < NF; i++) { let g = 0; for (let k = 0; k < r.opts.length; k++) g += (pt[k] - q[k]) * (r.opts[k][i] || 0); w[i] += lr * g / T; } }
+  return w;
 }

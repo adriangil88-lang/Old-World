@@ -22,7 +22,7 @@ const unitChipURLimg = (x) => { const u = unitChipURL(G.s, x); return u ? `<img 
 const UC = (u, peers) => unitChip(G.s, u, { peers }); // v843t: unidad en un selector = misma etiqueta que el mapa (icono, color, nombre, variante, nº de modelos)
 import { fxInfo, baseChoices, allyOptions, doublesOptions, allyXo, allyName, autoAlly, ALLY_SCN, ALLY_MAX, ALLY_KIND } from './data.js';
 import { unitDist, dims, angDiff, corners, wheelPivot } from './geom.js';
-import { nextAction, mkRng, LEVELS, DEFAULT_WEIGHTS, features, learn, outcomeFor, FEATURE_NAMES, setWeightsGetter } from './ai.js';
+import { nextAction, mkRng, LEVELS, DEFAULT_WEIGHTS, features, learn, outcomeFor, FEATURE_NAMES, setWeightsGetter, setPolicy } from './ai.js';
 import { glInit, gl3, prefetchPack, gfxMode, gfxCanForceUltra, gfxForcedUltra, gfxCanTab4k, gfxTab4k, glMat, glSetMat, MAT_NAMES } from './gl3d.js';
 import { TEAM_SIZE, teamIssues, aiVanguard, aiBattleline, aiPickOpponent, teamPairing, gameTP, teamScore, simulateGame, gensSlain } from './team.js';
 import { sndPlay, sndToggle, sndEnabled } from './audio.js';
@@ -3489,7 +3489,7 @@ async function init() {
   try {
     let base = window.__TOW_WEIGHTS__ || null;
     if (!base) { const r = await fetch('weights.json'); if (r.ok) base = await r.json(); }
-    if (base) { while (base.weights.length < DEFAULT_WEIGHTS.length) base.weights.push(DEFAULT_WEIGHTS[base.weights.length]); AI.base = base.weights; AI.weights = base.weights.slice(); AI.gens = base.generations || 0; }
+    if (base) { while (base.weights.length < DEFAULT_WEIGHTS.length) base.weights.push(DEFAULT_WEIGHTS[base.weights.length]); AI.base = base.weights; AI.weights = base.weights.slice(); AI.gens = base.generations || 0; if (base.policy) setPolicy(base.policy); }
   } catch { /* se usan los pesos por defecto */ }
   const loc = store.get('tow_ai', null);
   if (loc && Array.isArray(loc.weights) && loc.weights.length <= AI.base.length && loc.weights.length >= AI.base.length - 2) { AI.weights = loc.weights.concat(AI.base.slice(loc.weights.length)); AI.games = loc.games || 0; } // v830: pesos guardados con menos rasgos: se completan con los base
