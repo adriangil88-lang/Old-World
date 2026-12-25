@@ -637,3 +637,8 @@ LÍMITE ABIERTO: el grupo de mando en la fila y más de dos bajas seguidas no se
 ## Oráculo 67 — `tipos67.mjs` (v1040: tipos de modelo combinados y lista de ejército)
 leg_ogres.txt:398-425: tres grupos independientes (arma / pistola / armadura), «Any model may take one of the following» en cada uno. La lista acepta hasta `modelos` opciones por grupo (antes sumaba todos los grupos) y rechaza una más; `u.mg` reparte las opciones entre modelos con una regla independiente (reparto «mismos modelos» o «modelos distintos»; categorías presentes alternan extremos). 228 comprobaciones, 0 desviaciones; MUT A–C.
 LÍMITE ABIERTO: un reparto modelo a modelo a gusto del jugador no existe (solo las dos reglas de reparto). Oráculos 60, 63–66 repasados con los tipos combinados (63 ahora incluye `if+ha`: 32257 comprobaciones).
+
+
+## Oráculo 68 — `desafio68.mjs` (secuencia de desafíos)
+Core p.210 (Issuing / Accepting / Refusing / Nowhere To Run): se recorre el ÁRBOL COMPLETO de respuestas a las preguntas de `setupDuels` (activo primero, luego inactivo, un solo desafío por combate aunque se rechace, sin elegible no hay desafío, rechazo: el retador nomina y el personaje/campeón se retira, sin opción de rechazar si es un personaje solo o la unidad está trabada en 4 arcos). A y B ∈ {nada, campeón, personaje, ambos} × B normal / personaje solo / rodeado. 160 caminos, 0 desviaciones; MUT A–E.
+LÍMITE ABIERTO: duelistas especiales (Monje del Grial, Duelista experto, Orgullo marcial, Desdén de los Dragones) y que el desafío continúe al turno siguiente no se ejercitan aquí.
