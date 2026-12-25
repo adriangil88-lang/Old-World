@@ -732,3 +732,10 @@ Cada oráculo parte del TEXTO del libro/AJ/FAQ y mide el motor en caja negra (da
 | **Campeones en combate** — Core «Champions In Combat», core.txt:6618-6625 | **Cubierto — oráculo 85** (`campeon85.mjs`, 198 mallas, MUT A–D): bajas = min(K, tropa) sin dirigir; el campeón solo cae si es el último modelo; con ataques dirigidos desde contacto de peana el campeón muere y el exceso no desborda. Cierra el límite «combate» de los oráculos 47–50. | Sin desviaciones. |
 
 Límites que siguen abiertos (dentro de sus oráculos): varios atacantes en contacto con un campeón (reparto entre ellos), y la lectura «propio Liderazgo» (arriba). El campeón bajo plantilla lo cubren los tests 251.
+
+### v1046 (2.ª tanda) — oráculos 86 y 87
+
+| Regla | Estado | Hallazgo |
+|---|---|---|
+| Varios atacantes en contacto con un campeón (Core «Champions In Combat») | **Cubierto — oráculo 86** (`campeon86.mjs`, 75 mallas, MUT A–C): campeón en las 5 columnas × 3–5 atacantes × 5 desplazamientos; contactos calculados con geometría propia; ataques dirigidos = min(n, contactos·A), el campeón cae, el exceso no desborda. Cierra el límite del oráculo 85. | Sin desviaciones. |
+| Objetos de un solo uso que repiten salvaciones | **Cubierto — oráculo 87** (`unavez87.mjs`, MUT A–E): Piedra de la Suerte, Runa de Piedra (una por runa) y Escudo Hechizado (salvación especial 5+ una sola vez): se gasta solo al usarse, la repetición no se repite. | Sin desviaciones. Límite: los otros ~100 objetos «un solo uso» se cubren por tests de conducta, no por oráculo; si un intento fallado del Escudo Hechizado gasta el uso no lo fija el libro. |
