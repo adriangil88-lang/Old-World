@@ -647,3 +647,9 @@ LÍMITE ABIERTO: duelistas especiales (Monje del Grial, Duelista experto, Orgull
 ## Oráculo 69 — `desafio69.mjs` (ataques durante un desafío)
 Core p.210-211 «Fighting A Challenge» + «Challenges & Mounts» + FAQ Core p.11: los dos duelistas dirigen todos sus ataques uno contra otro, los demás modelos no pueden atacar a ninguno, la montura ataca al otro participante, y el superviviente sigue protegido aunque su rival muera antes de atacar. Dados forzados a 6, sin salvaciones: las Heridas que pierde cada participante son exactamente los ataques del otro (a pie, a caballo y en Pegaso); caso del participante muerto antes de atacar. 7 comprobaciones, 0 desviaciones; MUT A–D.
 LÍMITE ABIERTO: el desafío que continúa al turno siguiente y la montura del lado orco no se ejercitan aquí.
+
+
+## Oráculo 70 — `desafio70.mjs` (desafíos entre turnos) · v1041
+Core p.210-211: quien rechaza un desafío se retira y no vuelve a la fila de combate mientras siga trabado con quien lo lanzó; «To The Death!»: el desafío continúa en el turno siguiente y no se lanzan otros. Dos rondas de `setupDuels` sobre el mismo estado: campeón y personaje retirados no son elegibles, vuelven al dejar de estar trabados, el desafío aceptado persiste y termina al desengancharse. 6 escenarios, 0 desviaciones tras la corrección; MUT A–E.
+**Fallo real corregido (v1041)**: el campeón que rechazaba un desafío seguía pudiendo aceptar o lanzar desafíos en las rondas siguientes (`duelEligible` solo excluía a los personajes retirados); nuevo `champOut`.
+LÍMITE ABIERTO: no se ejecuta el combate entre rondas; duelistas especiales no cubiertos.

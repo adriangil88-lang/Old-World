@@ -8209,15 +8209,17 @@ const royalG = (u) => u.type === 'dw_hammerers' && joinedLive(u).some((j) => /^d
 const tgCmd = (s0, u) => { const s = s0 || CUR; return !!s && has(u, 'tgGuardians') && s.units.some((g) => g.owner === u.owner && g.models > 0 && [g, ...joinedLive(g)].some((m) => m.models > 0 && m.type === 'lm_slann' && cmdIn(u, g, m))); }; // Guardianes: dentro del Mando de un Slann
 const duelKey = (r) => r.k + ':' + (r.id || '');
 export const duelists = (u, s) => duelEligible(u, s).map((r) => ({ key: duelKey(r), name: r.k === 'c' ? (r.id === '2' ? 'Monje del Grial' : 'Campeón') : r.m.name }));
+// v1041 (Core p.210 «Refusing A Challenge»): el campeón que se retiró por rechazar no puede volver a la fila de combate mientras su unidad siga trabada con el modelo que lanzó el desafío → no es elegible para dar ni aceptar desafíos
+const champOut = (s, u) => !!u.champRetired && engagedWith(s || CUR, u).some((x) => x.id === u.champRetired);
 const duelEligible = (u, s) => {
   const rc = rearChars(u), out = joinedLive(u).filter((j) => !j.retiredFrom && !rc.includes(j)).map((j) => ({ k: 'j', id: j.id, m: j }));
   if (D(u).cat === 'char' && u.models > 0) { if (!D(u).noDuel) out.push({ k: 's', m: u }); } // Linterna Celeste: carro pesado cuyo Comandante ya no es campeón (FAQ Cathay 1.5.1, p.34): no da ni acepta desafíos
-  else if (((u.champ && !D(u).champHand) || has(u, 'attentionSeeker') || has(u, 'fightMe') || royalG(u) || (has(u, 'martialPride') || has(u, 'champChrace')) || tgCmd(s, u)) && u.models > 1) out.push({ k: 'c', m: u });
+  else if (!champOut(s, u) && ((u.champ && !D(u).champHand) || has(u, 'attentionSeeker') || has(u, 'fightMe') || royalG(u) || (has(u, 'martialPride') || has(u, 'champChrace')) || tgCmd(s, u)) && u.models > 1) out.push({ k: 'c', m: u });
   if (D(u).cat !== 'char' && u.champ2 && u.champ && u.models > 2) out.push({ k: 'c', id: '2', m: u }); // Monje del Grial: modelo de mando con las reglas de campeón (segundo campeón, con sus propias Heridas)
   return out;
 };
 const duelPower = (r) => { const d = D(r.m); return r.k === 'c' ? (d.A + 1) * d.S * d.W * (d.WS / 4) : (d.A + (d.mountAtk?.a || 0)) * d.S * Math.max(1, r.m.wounds / Math.max(1, r.m.models)) * (d.WS / 4) * (7 - Math.min(6, svOf(r.m))) / 3; };
-const duelRefOk = (u, r, s) => r && (r.k === 'c' && r.id === '2' ? !!(u.champ2 && u.champ && u.models > 2) : r.k === 'j' ? joinedLive(u).some((j) => j.id === r.id) : r.k === 's' ? u.models > 0 && !D(u).noDuel : ((u.champ && !D(u).champHand) || has(u, 'attentionSeeker') || royalG(u) || (has(u, 'martialPride') || has(u, 'champChrace')) || tgCmd(s, u)) && u.models > 0);
+const duelRefOk = (u, r, s) => r && (r.k === 'c' && r.id === '2' ? !!(u.champ2 && u.champ && u.models > 2) : r.k === 'j' ? joinedLive(u).some((j) => j.id === r.id) : r.k === 's' ? u.models > 0 && !D(u).noDuel : !champOut(s, u) && ((u.champ && !D(u).champHand) || has(u, 'attentionSeeker') || royalG(u) || (has(u, 'martialPride') || has(u, 'champChrace')) || tgCmd(s, u)) && u.models > 0);
 const duelTarget = (u, r) => (!duelRefOk(u, r) ? null : r.k === 'j' ? { k: 'j', m: joinedLive(u).find((j) => j.id === r.id) } : r.k === 's' ? { k: 's', m: u } : { k: 'c', id: r.id, m: u });
 // FAQ Core p.11 (Desafíos): el hechizo de Asalto de un mago que es participante de un desafío solo puede impactar al otro participante
 const assailDuel = (s, u) => { const h = hostOf(s, u) || u; if (!h.duel || h.models <= 0) return null; const me = h.duel.me; if (!((me.k === 'j' && me.id === u.id) || (me.k === 's' && u === h))) return null; const e = byId(s, h.duel.foeUnit); if (!e || e.models <= 0 || !duelRefOk(e, h.duel.foe, s) || !duelRefOk(h, me, s)) return null; const r = h.duel.foe; const m = r.k === 'j' ? joinedLive(e).find((j) => j.id === r.id) : e; return m ? { e, k: r.k, m } : null; };
