@@ -684,3 +684,8 @@ Cierra el límite «orden de dados con 2+ impactos». Orden del libro: cada impa
 ## Oráculo 74 — `reparto74.mjs` (reparto y colocación del equipo de la banda variopinta) · v1043
 Cierra el límite «reparto de equipo elegido por el jugador». (A) `mgBuild`: el reparto por defecto conserva el número elegido de cada opción; 'max' (por defecto) pone arma y armadura en los mismos modelos (solape = min), 'min' alterna extremos (solape = max(0, a+b−N)); N 4–8, 0..N de cada opción. (B) `mgParse` (popup de colocación): acepta exactamente las permutaciones del equipo y rechaza longitud, cuentas o claves falsas. (C) `mgSync`: el mando queda sin equipo en la fila delantera, el equipo se conserva, es idempotente y una colocación con cuentas falsas vuelve a una válida. 548 comprobaciones, 0 desviaciones, MUT A–E detectadas.
 LÍMITE ABIERTO: el reparto por defecto «max/min» es decisión de diseño (el libro no lo fija); solo Devoradores; la valoración de la IA al colocar (`aiPick motleyLay`) no se audita aquí.
+
+
+## Oráculo 75 — `machacalos75.mjs` («¡Machácalos!»: decisión de la IA) · v1043
+Cierra el límite del oráculo 57 y la norma fija «las decisiones opcionales de la IA salen del autoaprendizaje». Humano: popup con la tirada y la media (D3 = 2,0) y el decisor de la IA no interviene. IA: sin popup; se consulta al decisor aprendido con la clase `grindDown` y opciones ['y','n'] si la tirada queda baja / ['n','y'] si no (la primera = valor razonable); se honra su respuesta ('y' segunda tirada, 'n' se queda la primera); sin decisor, repite solo si queda baja. 11 comprobaciones, 0 desviaciones, MUT A–D detectadas.
+LÍMITE ABIERTO: la calidad de la política aprendida no se audita aquí; los Impactos propios del jinete por objeto no se ejercitan.
