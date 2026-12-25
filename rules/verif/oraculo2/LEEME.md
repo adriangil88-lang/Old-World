@@ -627,3 +627,8 @@ LÍMITE ABIERTO: solo una baja por llamada (la 2.ª baja tras cubrir el hueco y 
 ## Oráculo 65 — `huecos65.mjs` (Banda variopinta: relleno de huecos)
 core.txt:5662-5665: los modelos disponibles avanzan desde las filas traseras para cubrir los huecos, a elección del jugador. Devoradores de 5–8 modelos, todas las disposiciones, baja frontal: el motor pregunta solo si detrás hay más de un tipo, las opciones son los tipos de las filas traseras, y el total de modelos y la coherencia mg↔disposición se mantienen. 19440 comprobaciones, 0 desviaciones; MUT A–D.
 LÍMITE ABIERTO: de los huecos encadenados se verifican las opciones de cada pregunta (58806 comprobaciones, 5–9 modelos) pero no si faltó alguna; hueco con grupo de mando y 2.ª baja no se ejercitan.
+
+
+## Oráculo 66 — `bajas2_66.mjs` (Banda variopinta: dos bajas de combate seguidas)
+core.txt:5658-5665: tras la 1.ª baja y el relleno del hueco la fila de combate cambia; la 2.ª baja sale de la mayoría de la fila nueva. Devoradores de 4–8 modelos, todas las disposiciones, una llamada `mgLose(n=2)`: tipos retirados coherentes con la simulación independiente de la fila 0, preguntas de empate solo cuando procede. 19602 comprobaciones, 0 desviaciones; MUT A–D.
+LÍMITE ABIERTO: el grupo de mando en la fila y más de dos bajas seguidas no se ejercitan.
