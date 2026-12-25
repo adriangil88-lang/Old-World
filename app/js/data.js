@@ -4292,9 +4292,9 @@ mkVariant('state_veterans', 'state_vets', { name: 'Tropas Estatales Veteranas', 
     { id: 'ahw', label: 'Arma de mano adicional (por modelo)', cost: 3, cnt: true, xA: true },
     { id: 'if', label: 'Puño de hierro (por modelo)', cost: 4, cnt: true, xA: true, xS: true },
     { id: 'gw', label: 'Arma a dos manos (por modelo)', cost: 4, cnt: true, wsl: { sb: 2, ap: 2, ab: 1, last: true } },
-    { id: 'op', label: 'Pistola ogra (por modelo)', cost: 6, cnt: true, wrg: { range: 24, s: 4, ap: 1, shots: 1, ab: 1, sr: ['quickShot'] } },
-    { id: 'bp', label: 'Par de pistolas ogras (por modelo)', cost: 12, cnt: true, xA: true, wrg: { range: 24, s: 4, ap: 1, shots: 2, ab: 1, ms: true, sr: ['quickShot'] } },
-    { id: 'ha', label: 'Armadura pesada en vez de ligera (por modelo)', cost: 3, cnt: true, xS: true }];
+    { id: 'op', label: 'Pistola ogra (por modelo)', cost: 6, cnt: true, grp: 'p', wrg: { range: 24, s: 4, ap: 1, shots: 1, ab: 1, sr: ['quickShot'] } },
+    { id: 'bp', label: 'Par de pistolas ogras (por modelo)', cost: 12, cnt: true, grp: 'p', xA: true, wrg: { range: 24, s: 4, ap: 1, shots: 2, ab: 1, ms: true, sr: ['quickShot'] } },
+    { id: 'ha', label: 'Armadura pesada en vez de ligera (por modelo)', cost: 3, cnt: true, grp: 'a', xS: true }];
   UNITS.ok_mournfang.opts = [
     { id: 'gw', label: 'Armas a dos manos', cost: 4, group: 'w', patch: { melee: GWP } },
     { id: 'if', label: 'Puños de hierro', cost: 4, group: 'w', patch: { melee: { extra: 1 }, avOpt: { shield: 1 }, set: { ifist: true } } },
@@ -5227,7 +5227,7 @@ export function armyIssues(army, limit, comp = 'open', list = 'grand', xo = null
       if (!par || !par.models || !UNITS[par.type].sr.includes('wtParent')) out.push(`${UNITS[e.type].name}: requieren adjuntarse (botón Destacamento) a una unidad de Ratas del Clan o Guardia Skaven`); else if (cnt[e.reg] > 1) out.push(`${UNITS[par.type].name}: solo puede llevar un equipo de armas`); });
   }
   for (const e of army) if (e.models && (e.opts || []).some((id) => optList(e.type).some((o) => o.id === id && o.needChamp)) && !e.champ) out.push(`${UNITS[e.type].name}: la opción de campeón requiere un campeón en la unidad`);
-  for (const e of army) if (e.models) { const cs = optList(e.type).filter((o) => o.cnt); if (cs.length) { const n = (e.opts || []).filter((x) => cs.some((o) => o.id === x && !o.vial)).length; if (n > e.models) out.push(`${UNITS[e.type].name}: cada modelo solo puede llevar un arma (${n} armas para ${e.models} modelos)`); for (const o of cs) { const k = (e.opts || []).filter((x) => x === o.id).length; if (o.cap && k > o.cap) out.push(`${UNITS[e.type].name}: ${o.label}: máximo ${o.cap} por unidad`); if (o.needChamp && k && !e.champ) out.push(`${UNITS[e.type].name}: ${o.label} requiere el campeón (Ironwarden)`); } } }
+  for (const e of army) if (e.models) { const cs = optList(e.type).filter((o) => o.cnt); if (cs.length) { for (const g of [...new Set(cs.filter((o) => !o.vial).map((o) => o.grp || 'w'))]) { const n = (e.opts || []).filter((x) => cs.some((o) => o.id === x && !o.vial && (o.grp || 'w') === g)).length; if (n > e.models) out.push(`${UNITS[e.type].name}: cada modelo solo puede llevar una opción de cada grupo (${n} para ${e.models} modelos)`); } for (const o of cs) { const k = (e.opts || []).filter((x) => x === o.id).length; if (o.cap && k > o.cap) out.push(`${UNITS[e.type].name}: ${o.label}: máximo ${o.cap} por unidad`); if (o.needChamp && k && !e.champ) out.push(`${UNITS[e.type].name}: ${o.label} requiere el campeón (Ironwarden)`); } } }
   for (const e of army) { const m = e.models && UNITS[e.type]?.mixRear; if (!m) continue; const mx = e.mix || 0, fr = e.models - mx; const nm = UNITS[e.type].name;
     if (m.optional) { if (mx > Math.floor(e.models / (m.perFront + 1))) out.push(`${nm}: un Ungor Ravager por cada tres Perros Primigenios como máximo`); if (fr < UNITS[e.type].min) out.push(`${nm}: al menos ${UNITS[e.type].min} Perros Primigenios`); }
     else if (m.ratio) { if (mx < mixMinOf(m, e.models)) out.push(`${nm}: al menos un Pastor de Garrapatos por cada cinco Garrapatos`); if (fr < m.minFront) out.push(`${nm}: al menos ${m.minFront} Garrapatos`); }

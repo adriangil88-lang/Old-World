@@ -111,7 +111,7 @@ for m in A B C D E; do MUT=$m node rules/verif/oraculo2/jinete58.mjs >/dev/null 
 echo "== oráculo 60 (Banda variopinta, bajas por disparo)"; node rules/verif/oraculo2/variopinto60.mjs > /tmp/smoke_e60.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_e60.txt | head -8; }; grep "^Oráculo 60\|^LÍMITE" /tmp/smoke_e60.txt | cut -c1-230
 for m in A B C D E; do MUT=$m node rules/verif/oraculo2/variopinto60.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 60 NO se detecta"; fail=1; }; done
 echo "== oráculo 61 (Banda variopinta, armadura contra disparo)"; node rules/verif/oraculo2/armadura61.mjs > /tmp/smoke_e61.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_e61.txt | head -8; }; grep "^Oráculo 61\|^LÍMITE" /tmp/smoke_e61.txt | cut -c1-230
-for m in A B C; do MUT=$m node rules/verif/oraculo2/armadura61.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 61 NO se detecta"; fail=1; }; done
+for m in A B C D E; do MUT=$m node rules/verif/oraculo2/armadura61.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 61 NO se detecta"; fail=1; }; done
 echo "== oráculo 62 (Preyton, Corona de Astas)"; node rules/verif/oraculo2/preyton62.mjs > /tmp/smoke_e62.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_e62.txt | head -8; }; grep "^Oráculo 62\|^LÍMITE" /tmp/smoke_e62.txt | cut -c1-230
 for m in A B C D E; do MUT=$m node rules/verif/oraculo2/preyton62.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 62 NO se detecta"; fail=1; }; done
 echo "== oráculo 63 (Banda variopinta, armadura por fila de combate)"; node rules/verif/oraculo2/armadurafila63.mjs > /tmp/smoke_e63.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_e63.txt | head -8; }; grep "^Oráculo 63\|^LÍMITE" /tmp/smoke_e63.txt | cut -c1-230
@@ -122,6 +122,8 @@ echo "== oráculo 65 (Banda variopinta, relleno de huecos)"; node rules/verif/or
 for m in A B C D; do MUT=$m node rules/verif/oraculo2/huecos65.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 65 NO se detecta"; fail=1; }; done
 echo "== oráculo 66 (Banda variopinta, dos bajas de combate)"; node rules/verif/oraculo2/bajas2_66.mjs > /tmp/smoke_e66.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_e66.txt | head -8; }; grep "^Oráculo 66\|^LÍMITE" /tmp/smoke_e66.txt | cut -c1-230
 for m in A B C D; do MUT=$m node rules/verif/oraculo2/bajas2_66.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 66 NO se detecta"; fail=1; }; done
+echo "== oráculo 67 (Banda variopinta, tipos combinados y lista)"; node rules/verif/oraculo2/tipos67.mjs > /tmp/smoke_e67.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_e67.txt | head -8; }; grep "^Oráculo 67\|^LÍMITE" /tmp/smoke_e67.txt | cut -c1-230
+for m in A B C; do MUT=$m node rules/verif/oraculo2/tipos67.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 67 NO se detecta"; fail=1; }; done
 echo "== oráculo 13 (texto de los objetos)"; node rules/verif/oraculo2/textos13.mjs > /tmp/smoke_t13.txt 2>&1 || { fail=1; grep "FALLO\|REVISAR" /tmp/smoke_t13.txt | head -8; }; grep "^Oráculo 13" /tmp/smoke_t13.txt | cut -c1-260
 for m in T U; do MUT=$m node rules/verif/oraculo2/textos13.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 13 NO se detecta"; fail=1; }; done
 for m in S M; do MUT=$m node rules/verif/oraculo2/armas_unidad.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 6 NO se detecta"; fail=1; }; done

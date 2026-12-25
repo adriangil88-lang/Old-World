@@ -48,7 +48,7 @@ T('v893-og-yhetees-cupo', LO + ':456', 'Yhetees: Exploradores y Vanguardia compa
 T('v893-og-maneaters-equipo-por-modelo', LO + ':400-440', 'Maneaters: el equipo se compra por modelo (Tropa variopinta), con efecto en los ataques', () => {
   const c = (o) => DATA.unitCost('ok_maneaters', 5, false, false, false, [], null, null, null, undefined, o) - DATA.unitCost('ok_maneaters', 5, false, false, false, [], null, null, null, undefined, []);
   eq(c(['gw']), 4); eq(c(['gw', 'gw']), 8); eq(c(['bp']), 12); eq(c(['ha']), 3); eq(c(['ahw', 'ahw', 'ahw']), 9);
-  ok(has(iss([mk('ok_bulls', 6), mk('ok_maneaters', 2, { opts: ['gw', 'gw', 'ahw'] })]), /cada modelo solo puede llevar un arma/), 'más armas que modelos');
+  ok(has(iss([mk('ok_bulls', 6), mk('ok_maneaters', 2, { opts: ['gw', 'gw', 'ahw'] })]), /cada modelo solo puede llevar una opción de cada grupo/), 'más armas que modelos');
 });
 T('v893-og-vigia-maneaters', LO + ':400-440', 'Maneaters: el Gnoblar vigía exige portaestandarte', () => { ok(has(iss([mk('ok_bulls', 6), mk('ok_maneaters', 2, { opts: ['lo'] })]), /vigía requiere portaestandarte/)); ok(!has(iss([mk('ok_bulls', 6), mk('ok_maneaters', 2, { opts: ['lo'], std: true })]), /vigía requiere portaestandarte/)); });
 // C2b PARCIAL cerrado: la Mirada pétrea no tiene tope de 3 modelos (leg_darkelves.txt:736-741: «enemy models in base contact with this model»)

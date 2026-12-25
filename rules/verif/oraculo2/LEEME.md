@@ -606,7 +606,7 @@ LÍMITE ABIERTO: no se ejercitan la armadura de la mayoría contra disparo, las 
 
 ## Oráculo 61 — `armadura61.mjs` (Banda variopinta: armadura contra disparo)
 Core p.174 «Different Armour»: contra disparo se usa la armadura de la mayoría de los modelos de la unidad (empate = la mejor). Devoradores (leg_ogres.txt:398-425): armadura pesada y Ironfist mejoran 1 la salvación. 81 comprobaciones (2–6 modelos, opciones sin solape). 0 desviaciones; MUT A–C.
-LÍMITE ABIERTO REAL: un mismo modelo con armadura pesada E Ironfist (libro 4+) no es representable: el motor guarda las opciones por modelo como grupos disjuntos (`u.mg`) y da 5+. Sigue abierto, junto con la armadura de la fila de combate, las bajas en combate, el relleno de huecos y el reparto con personajes unidos.
+**Resuelto en v1040**: el tipo de modelo es ahora una combinación (`if+ha`); el oráculo se reescribió (271 comprobaciones, reparto 'max'/'min', MUT A–E) y comprueba que un modelo con Ironfist y armadura pesada tiene 4+.
 
 
 ## Oráculo 62 — `preyton62.mjs` (Corona de Astas del Preyton: Perforante (1) en Impactos)
@@ -632,3 +632,8 @@ LÍMITE ABIERTO: de los huecos encadenados se verifican las opciones de cada pre
 ## Oráculo 66 — `bajas2_66.mjs` (Banda variopinta: dos bajas de combate seguidas)
 core.txt:5658-5665: tras la 1.ª baja y el relleno del hueco la fila de combate cambia; la 2.ª baja sale de la mayoría de la fila nueva. Devoradores de 4–8 modelos, todas las disposiciones, una llamada `mgLose(n=2)`: tipos retirados coherentes con la simulación independiente de la fila 0, preguntas de empate solo cuando procede. 19602 comprobaciones, 0 desviaciones; MUT A–D.
 LÍMITE ABIERTO: el grupo de mando en la fila y más de dos bajas seguidas no se ejercitan.
+
+
+## Oráculo 67 — `tipos67.mjs` (v1040: tipos de modelo combinados y lista de ejército)
+leg_ogres.txt:398-425: tres grupos independientes (arma / pistola / armadura), «Any model may take one of the following» en cada uno. La lista acepta hasta `modelos` opciones por grupo (antes sumaba todos los grupos) y rechaza una más; `u.mg` reparte las opciones entre modelos con una regla independiente (reparto «mismos modelos» o «modelos distintos»; categorías presentes alternan extremos). 228 comprobaciones, 0 desviaciones; MUT A–C.
+LÍMITE ABIERTO: un reparto modelo a modelo a gusto del jugador no existe (solo las dos reglas de reparto). Oráculos 60, 63–66 repasados con los tipos combinados (63 ahora incluye `if+ha`: 32257 comprobaciones).
