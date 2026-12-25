@@ -8269,7 +8269,7 @@ function setupDuels(s, g, ev) {
         if (pk === 'no') continue;
         issuer = mine.find((r2) => duelKey(r2) === pk) || best;
       }
-      const canRefuse = theirs.every((r) => r.k !== 's') && !(e.models <= 1) && !has(issuer.m, 'settraChamp') && !itemsOf(issuer.m).some((i) => i.noRefuse) && !engaged4(s, e); // Core p.210: no se puede rechazar si la unidad está trabada en sus cuatro arcos
+      const canRefuse = theirs.every((r) => r.k !== 's') && !(e.models <= 1) && !has(issuer.m, 'settraChamp') && !has(issuer.m, 'disdain') && !itemsOf(issuer.m).some((i) => i.noRefuse) && !engaged4(s, e); // Core p.210: no se puede rechazar si la unidad está trabada en sus cuatro arcos
       let acc = nekR && theirs.find((r) => r.k === nekR.k && r.id === nekR.id) || (theirs.find((r) => has(r.m, 'settraChamp') && theirs.some((q) => has(q.m, 'noKneel'))) || theirs.find((r) => !has(r.m, 'noKneel') || !theirs.some((q) => has(q.m, 'settraChamp')) ? mustAcc(r) : false)) || null; // aceptante obligado (si lo hay); si no, lo elige el jugador al aceptar
       // v833 (Core p.210): el rival decide en el momento si acepta y con qué personaje o campeón (popup / decisor aprendido); sin política previa
       let accept = !canRefuse || !!nekR || !!theirs.find(mustAcc);
