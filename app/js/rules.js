@@ -2932,7 +2932,7 @@ function mgLose(s, u, n, shoot, foe = null) {
     if (shoot) { if (n >= ks.length) { for (const k of ks) take(k, rear(k), null); continue; } // reparto lo más igual posible: una baja a cada tipo de modelo; el resto, a elección del jugador
       const left = ks.slice(); while (n > 0 && left.length) { const k = mgAsk(s, u, left, `reparto de ${n} baja${n > 1 ? 's' : ''} entre los distintos modelos de la unidad (lo más igual posible). ¿De qué modelos se retira la baja?`, 'motleyCas'); take(k, rear(k), null); left.splice(left.indexOf(k), 1); } }
     else { const fi = mgFightIdx(u, foe, P.length), cnt = {}; for (const i of fi) cnt[P[i]] = (cnt[P[i]] || 0) + 1;
-      const fks = Object.keys(cnt), mx = Math.max(...fks.map((k) => cnt[k])), top = fks.filter((k) => cnt[k] === mx);
+      const fks0 = Object.keys(cnt), c0 = cmdI(), rem = fks0.filter((k) => P.some((x, i) => x === k && !c0.includes(i))), fks = rem.length ? rem : fks0, mx = Math.max(...fks.map((k) => cnt[k])), top = fks.filter((k) => cnt[k] === mx); /* v1044 (Core p.102: el grupo de mando cae el último): un tipo cuyos modelos son TODOS de mando no puede ser la baja mientras quede tropa de otro tipo */
       const k = mgAsk(s, u, top, `baja de combate de la mayoría de los modelos de la fila de combate (empate). ¿De qué modelos se retira?`, 'motleyCas', (q) => cnt[q]);
       const c = cmdI(), cand = fi.filter((i) => P[i] === k && !c.includes(i)), F = mgFl(u, P.length), mid = (F - 1) / 2;
       cand.sort((a, b) => Math.abs((b % F) - mid) - Math.abs((a % F) - mid) || b - a); // el modelo de ese tipo más alejado del centro de la fila

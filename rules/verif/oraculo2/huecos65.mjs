@@ -33,6 +33,17 @@ for (let L = 5; L <= 9; L++) {
     }
   }
 }
-console.log('LÍMITE ABIERTO: huecos encadenados: se verifican las opciones de cada pregunta (hasta 3 filas) pero no si debió haber una pregunta en un hueco posterior; el hueco con grupo de mando no se ejercita.');
+// v1043 — HUECO CON GRUPO DE MANDO (Core p.199-201: el mando cae el último y ocupa ranuras de la fila delantera sin equipo): con campeón+estandarte, tras una baja de combate el total baja en 1, mg ↔ mgP coherentes,
+// las ranuras de mando siguen sin equipo ('_b') y el modelo que se pierde NUNCA es de mando mientras haya tropa (el tipo '_b' baja en 1 solo si se retiró un '_b').
+for (let L = 6; L <= 8; L++) {
+  const s = game([{ type: 'ok_maneaters', models: L, champ: true, std: true, opts: ['ha', 'if'] }], [{ type: 'state_troops', models: 10 }], { f: ['ogres', 'empire'], phase: 'combat', active: 1 });
+  const u = U(s, 'ok_maneaters', 0), e = U(s, 'state_troops', 1); put(u, 36, 33, Math.PI / 2); put(e, 36, 40); engage(s, e, u, 'front'); cur(s); R.mgOf(u); const cmd = R.mgCmdIdx(u), libres = Array.from({ length: L }, (_, i) => i).filter((i) => !cmd.includes(i));
+  for (let c = 0; c < 3 ** libres.length; c++) { const P = Array(L).fill('_b'); libres.forEach((i, j) => { P[i] = claves[Math.floor(c / 3 ** j) % 3]; }); u.mgP = P.slice(); u.mg = Object.fromEntries(claves.map((k) => [k, P.filter((x) => x === k).length]));
+    for (const pick of ['first', 'last']) { n++; const o = asks(s, (st) => { const x = U(st, 'ok_maneaters', 0), f = U(st, 'state_troops', 1); R.mgLose(st, x, 1, false, f); return { mg: { ...x.mg }, P: x.mgP.slice(), cmd: R.mgCmdIdx(x) }; }, [0, 1], (q) => (pick === 'first' ? q.opts[0][0] : q.opts[q.opts.length - 1][0]));
+      const r = o.r; if (!r) { bad(`mando ${P.join(',')}: sin resultado`); continue; }
+      const suma = Object.values(r.mg).reduce((a, b) => a + b, 0); if (suma !== L - 1 || r.P.length !== L - 1) bad(`mando ${L} ${P.join(',')}: quedan ${suma}/${r.P.length}; deben quedar ${L - 1}`);
+      for (const k of claves) if (r.P.filter((x) => x === k).length !== r.mg[k]) bad(`mando ${L} ${P.join(',')}: mg ${JSON.stringify(r.mg)} ≠ disposición ${r.P}`);
+      if (r.cmd.length !== 2 || r.cmd.some((i) => r.P[i] !== (MUT === 'E' ? 'ha' : '_b'))) bad(`mando ${L} ${P.join(',')}: tras la baja las ranuras de mando ${r.cmd} no quedan sin equipo (${r.P})`); } } }
+console.log('LÍMITE ABIERTO: huecos encadenados: se verifican las opciones de cada pregunta (hasta 3 filas) pero no si debió haber una pregunta en un hueco posterior; el hueco con grupo de mando se ejercita solo con campeón+estandarte y 6–8 modelos.');
 console.log(`Oráculo 65 (Huecos variopintos): ${n} comprobaciones · ${fallos} fallos`);
 process.exitCode = fallos ? 1 : 0;

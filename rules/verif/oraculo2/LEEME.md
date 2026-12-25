@@ -695,3 +695,9 @@ LÍMITE ABIERTO: la calidad de la política aprendida no se audita aquí; los Im
 Gran Jefe sobre Jabalí (A del perfil = jinete + montura) contra Capitán a pie y a caballo en desafío: el rival pierde exactamente los ataques de jinete y montura juntos y el orco los del rival; 9 comprobaciones, 0 desviaciones, MUT A–D detectadas.
 LÍMITE ABIERTO: solo Jabalí (no Wyvern/Araña/Lobo).
 (Intento v1043: Wyvern, Araña y Lobo en el oráculo 69 requieren montajes con tropa compatible —Goblins/monstruos, no Orcos Salvajes—; el arnés no los une a la unidad de prueba y el desafío no se forma, así que quedan como LÍMITE ABIERTO: monturas distintas del Jabalí en desafío.)
+
+
+## Oráculo 65 — ampliación v1044 (hueco con grupo de mando) — DESVIACIÓN REAL CORREGIDA
+Campeón+estandarte, 6–8 modelos, todos los repartos del equipo en la tropa y baja de combate (primera/última opción): total −1, `mg` ↔ `mgP` coherentes y las ranuras de mando siguen sin equipo. 60.912 comprobaciones, MUT A–E detectadas.
+**Fallo real corregido (v1044)**: si el tipo mayoritario de la fila de combate era '_b' pero TODOS sus modelos eran de mando (campeón y portaestandarte) y quedaba tropa de otro tipo, el motor retiraba un modelo de mando (Core p.102: el grupo de mando cae el último). Ahora un tipo cuyos modelos son todos de mando no puede ser la baja mientras quede tropa de otro tipo.
+LÍMITE ABIERTO: huecos encadenados (si debió haber una pregunta en un hueco posterior: el modelo de origen no es observable); con mando solo campeón+estandarte.
