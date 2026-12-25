@@ -131,7 +131,7 @@ for m in A B C D; do MUT=$m node rules/verif/oraculo2/desafio69.mjs >/dev/null 2
 echo "== oráculo 70 (desafíos entre turnos)"; node rules/verif/oraculo2/desafio70.mjs > /tmp/smoke_e70.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_e70.txt | head -8; }; grep "^Oráculo 70\|^LÍMITE" /tmp/smoke_e70.txt | cut -c1-230
 for m in A B C D E; do MUT=$m node rules/verif/oraculo2/desafio70.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 70 NO se detecta"; fail=1; }; done
 echo "== oráculo 71 (duelistas especiales)"; node rules/verif/oraculo2/desafio71.mjs > /tmp/smoke_e71.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_e71.txt | head -8; }; grep "^Oráculo 71\|^LÍMITE" /tmp/smoke_e71.txt | cut -c1-230
-for m in A B C D E F G H; do MUT=$m node rules/verif/oraculo2/desafio71.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 71 NO se detecta"; fail=1; }; done
+for m in A B C D E F G H I J K; do MUT=$m node rules/verif/oraculo2/desafio71.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 71 NO se detecta"; fail=1; }; done
 echo "== oráculo 13 (texto de los objetos)"; node rules/verif/oraculo2/textos13.mjs > /tmp/smoke_t13.txt 2>&1 || { fail=1; grep "FALLO\|REVISAR" /tmp/smoke_t13.txt | head -8; }; grep "^Oráculo 13" /tmp/smoke_t13.txt | cut -c1-260
 for m in T U; do MUT=$m node rules/verif/oraculo2/textos13.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 13 NO se detecta"; fail=1; }; done
 for m in S M; do MUT=$m node rules/verif/oraculo2/armas_unidad.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 6 NO se detecta"; fail=1; }; done

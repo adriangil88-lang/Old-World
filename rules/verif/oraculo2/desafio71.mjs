@@ -6,7 +6,7 @@
 //   · Voto del Grial (Duque, Caballeros del Grial): «no pueden rechazar un desafío» (el personaje, o el campeón de unidad si lo hay);
 //   · Control: sin campeón ni regla, la tropa no es duelista; con campeón sí y puede rechazar.
 //  Se mide con setupDuels (preguntas reales): opciones de duelista de cada bando y si «Rechazar» aparece. MUT A–E rompen la expectativa.
-import { R, game, U, cur, engage, charged, asks, join, fight, msgs, diceAll, all, dice } from '../auto/behavior/lib3.mjs';
+import { R, game, U, cur, engage, charged, asks, join, fight, msgs, diceAll, all, dice, put } from '../auto/behavior/lib3.mjs';
 const MUT = process.env.MUT || ''; let n = 0, fallos = 0; const bad = (m) => { if (fallos++ < 12) console.log('FALLO', m); };
 // defensor: unidad B (tipo tb, opciones eb) frente a atacante orco con campeón (lanza el desafío); devuelve los duelistas que B puede nominar y si puede rechazar
 const medir = (tb, eb, extraB) => { const s = game([{ type: 'orc_boyz', models: 20, champ: true }], [{ type: tb, models: 10, ...eb }, ...(extraB || [])], { f: ['orcs', 'empire'], phase: 'combat', active: 0 });
@@ -51,6 +51,13 @@ n++; { const s = game([{ type: 'ct_miaoying_h', models: 1 }], [{ type: 'orc_boyz
   const m = U(s, 'ct_miaoying_h'), o = U(s, 'orc_boyz'); o.files = 5; engage(s, m, o, 'front'); charged(s, m, o); cur(s);
   const r = asks(s, (c) => { const M = c.units.find((x) => x.type === 'ct_miaoying_h'), O = c.units.find((x) => x.type === 'orc_boyz'); R.setupDuels(c, [M, O], []); return { d: !!O.duel }; }, [0, 1], (q) => (/^Desafío/.test(q.title) ? q.opts.find((o2) => o2[0] !== 'no' && o2[0] !== 'n')?.[0] : q.opts[0][0]));
   const pregRech = r.needs.some((q) => /^Desafío/.test(q.title) && q.opts.some((o2) => o2[0] === 'n')); if (pregRech !== (MUT === 'H')) bad(`desafío de Miao Ying: el rival ${pregRech ? 'puede' : 'no puede'} rechazar; libro: no puede rechazarse`); }
-console.log('LÍMITE ABIERTO: Desdén de los Dragones solo se mide trabados con Miao Ying (+1/+2), no el caso «en su rango de mando» sin trabar (modificador 0); Voto del Grial solo se mide como «no puede rechazar».');
+// Desdén de los Dragones SIN trabar con ella: solo «dentro del Mando de Miao Ying» → chequeo de Ld sin modificador; fuera de su Mando no hay chequeo
+const desdenMando = (dy, suma) => { const s = game([{ type: 'orc_boyz', models: 20, champ: true }], [{ type: 'ct_jade', models: 10, champ: true }, { type: 'ct_miaoying_h', models: 1 }], { f: ['orcs', 'cathay'], phase: 'combat', active: 0 });
+  const a = U(s, 'orc_boyz'), j = U(s, 'ct_jade'), m = U(s, 'ct_miaoying_h'); a.files = 5; j.files = 5; engage(s, a, j, 'front'); charged(s, a, j); put(m, j.x, j.y + dy, j.face); cur(s); const Ld = R.ldOf(s, a); const x = Math.min(6, Math.max(1, suma(Ld) - 3)), y = suma(Ld) - x; diceAll(4); dice(x, y);
+  const r = asks(s, (c) => { const A = c.units.find((q) => q.type === 'orc_boyz'), J = c.units.find((q) => q.type === 'ct_jade'); const ev = []; R.setupDuels(c, [A, J], ev); return { d: !!A.duel, m: msgs(ev) }; }, [0, 1], (q) => (/^Desafío/.test(q.title) ? q.opts.find((o) => o[0] !== 'no' && o[0] !== 'n')?.[0] : q.opts[0][0])); return { Ld, ...r.r, muere: /muere en sus labios/.test(r.r.m), cmd: R.cmdIn(m, a, m), eng: R.engagedWith(s, m).length }; };
+n++; { const a = desdenMando(8, (L) => L); if (a.eng || !a.cmd) bad('montaje: Miao Ying debe estar en el Mando y sin trabar'); if (a.muere !== (MUT === 'I')) bad(`en su Mando sin trabar: 2D6 = Ld ${a.Ld} (mod 0) debe pasar; muere=${a.muere}`); }
+n++; { const a = desdenMando(8, (L) => L + 1); if (a.muere !== (MUT === 'J' ? false : true)) bad(`en su Mando sin trabar: 2D6 = Ld+1 (${a.Ld + 1}) debe fallar; muere=${a.muere}`); }
+n++; { const a = desdenMando(60, (L) => L + 1); if (a.cmd) bad('montaje: Miao Ying debería estar fuera del Mando'); if (a.muere !== (MUT === 'K')) bad(`fuera de su Mando no hay chequeo: muere=${a.muere}`); }
+console.log('LÍMITE ABIERTO: Voto del Grial solo se mide como «no puede rechazar».');
 console.log(`Oráculo 71 (Duelistas especiales): ${n} escenarios · ${fallos} fallos`);
 process.exitCode = fallos ? 1 : 0;
