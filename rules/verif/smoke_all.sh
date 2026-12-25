@@ -156,6 +156,10 @@ echo "== oráculo 82 (Desdén de los Dragones)"; node rules/verif/oraculo2/desde
 for m in A B C D E F; do MUT=$m node rules/verif/oraculo2/desdenes82.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 82 NO se detecta"; fail=1; }; done
 echo "== oráculo 83 (umbral de cinco modelos, ¡Cuidado, señor!)"; node rules/verif/oraculo2/umbral83.mjs > /tmp/smoke_e83.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_e83.txt | head -8; }; grep "^Oráculo 83\|^LÍMITE\|^Cubierto" /tmp/smoke_e83.txt | cut -c1-230
 for m in A B C D E; do MUT=$m node rules/verif/oraculo2/umbral83.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 83 NO se detecta"; fail=1; }; done
+echo "== oráculo 84 (Gnoblar vigía)"; node rules/verif/oraculo2/vigia84.mjs > /tmp/smoke_e84.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_e84.txt | head -8; }; grep "^Oráculo 84\|^LÍMITE\|^Cubierto" /tmp/smoke_e84.txt | cut -c1-230
+for m in A B C; do MUT=$m node rules/verif/oraculo2/vigia84.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 84 NO se detecta"; fail=1; }; done
+echo "== oráculo 85 (campeones en combate)"; node rules/verif/oraculo2/campeon85.mjs > /tmp/smoke_e85.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_e85.txt | head -8; }; grep "^Oráculo 85\|^LÍMITE\|^Cubierto" /tmp/smoke_e85.txt | cut -c1-230
+for m in A B C D; do MUT=$m node rules/verif/oraculo2/campeon85.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 85 NO se detecta"; fail=1; }; done
 echo "== oráculo 13 (texto de los objetos)"; node rules/verif/oraculo2/textos13.mjs > /tmp/smoke_t13.txt 2>&1 || { fail=1; grep "FALLO\|REVISAR" /tmp/smoke_t13.txt | head -8; }; grep "^Oráculo 13" /tmp/smoke_t13.txt | cut -c1-260
 for m in T U; do MUT=$m node rules/verif/oraculo2/textos13.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 13 NO se detecta"; fail=1; }; done
 for m in S M; do MUT=$m node rules/verif/oraculo2/armas_unidad.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 6 NO se detecta"; fail=1; }; done
