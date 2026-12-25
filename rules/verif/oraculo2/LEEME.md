@@ -622,3 +622,8 @@ LÍMITE ABIERTO: en flanco no se distingue la columna izquierda de la derecha (s
 ## Oráculo 64 — `bajasfila64.mjs` (Banda variopinta: bajas en combate)
 core.txt:5658-5662: en combate las bajas salen de la mayoría de la fila de combate (empate: elige el jugador). Devoradores de 4–7 modelos, todas las disposiciones (_b, ha, if), contacto frontal y trasero, con `mgLose(..., shoot=false, foe)`: el tipo retirado es de los más numerosos de la fila y el motor pregunta solo en empate. 12960 comprobaciones, 0 desviaciones; MUT A–E.
 LÍMITE ABIERTO: solo una baja por llamada (la 2.ª baja tras cubrir el hueco y el relleno de huecos), el grupo de mando en la fila y el modelo con varias mejoras no se ejercitan.
+
+
+## Oráculo 65 — `huecos65.mjs` (Banda variopinta: relleno de huecos)
+core.txt:5662-5665: los modelos disponibles avanzan desde las filas traseras para cubrir los huecos, a elección del jugador. Devoradores de 5–8 modelos, todas las disposiciones, baja frontal: el motor pregunta solo si detrás hay más de un tipo, las opciones son los tipos de las filas traseras, y el total de modelos y la coherencia mg↔disposición se mantienen. 19440 comprobaciones, 0 desviaciones; MUT A–D.
+LÍMITE ABIERTO: huecos encadenados solo en su primera pregunta; hueco con grupo de mando y 2.ª baja no se ejercitan.
