@@ -25,7 +25,15 @@ for (const [cap, mont] of [['empire_captain', false], ['empire_captain_h12', tru
   const b = U(s, 'orc_bigboss'), o = U(s, 'orc_boyz'), c = U(s, 'empire_captain'), h = U(s, 'state_troops'); o.files = 5; h.files = 5; join(s, b, o); join(s, c, h); engage(s, o, h); charged(s, o, h); cur(s); diceAll(6); n++;
   const q = asks(s, (x) => { fight(x); const cc = x.units.flatMap((u) => [u, ...(u.joined || [])]); return { b: cc.find((m) => m.type === 'orc_bigboss').wounds, c: cc.find((m) => m.type === 'empire_captain')?.wounds ?? 0 }; }, [0, 1], (p) => (p.title === 'Desafío' ? p.opts.find((z) => z[0] !== 'no' && z[0] !== 'n')?.[0] : undefined));
   let eB = 0; if (MUT === 'A') eB = 2; const pB = 40 - q.r.b; if (pB !== eB) bad(`participante muerto antes de atacar: el Gran Jefe pierde ${pB} Heridas; libro ${eB} (nadie más puede atacarle en el desafío)`); [d.W, d.I] = g0; }
+// v1043 — MONTURA DEL LADO ORCO: Gran Jefe sobre Jabalí (A del perfil = jinete + montura). En desafío, la montura ataca al otro participante: el rival pierde EXACTAMENTE los ataques del jinete y su montura juntos; el Gran Jefe pierde los del rival.
+lim('orc_bigboss_boar');
+{ const Nj = (() => { const s = game([{ type: 'orc_bigboss_boar', models: 1 }], [{ type: 'state_troops', models: 30 }], { f: ['orcs', 'empire'] }); const b = U(s, 'orc_bigboss_boar'), h = U(s, 'state_troops'); engage(s, b, h); charged(s, b, h); cur(s); diceAll(6); const q = asks(s, (x) => { fight(x); return x.units.find((u) => u.type === 'state_troops')?.models ?? 0; }, [0, 1]); return 30 - q.r; })();
+  for (const cap of ['empire_captain', 'empire_captain_h12']) { const s = game([{ type: 'orc_bigboss_boar', models: 1 }, { type: 'orc_boyz', models: 20 }], [{ type: cap, models: 1 }, { type: 'state_troops', models: 10 }], { f: ['orcs', 'empire'] });
+    const b = U(s, 'orc_bigboss_boar'), o = U(s, 'orc_boyz'), c = U(s, cap), h = U(s, 'state_troops'); o.files = 5; h.files = 5; join(s, b, o); join(s, c, h); engage(s, o, h); charged(s, o, h); cur(s); diceAll(6); n++;
+    const q = asks(s, (x) => { fight(x); const cc = x.units.flatMap((u) => [u, ...(u.joined || [])]); return { b: cc.find((m) => m.type === 'orc_bigboss_boar').wounds, c: cc.find((m) => m.type === cap).wounds }; }, [0, 1], (pp) => (pp.title === 'Desafío' ? pp.opts.find((z) => z[0] !== 'no' && z[0] !== 'n')?.[0] : undefined));
+    let eC = Nj, eB = DATA.UNITS[cap].A; if (MUT === 'A') eC = Math.max(0, eC - 1); if (MUT === 'B') eB += 4; const pB = 40 - q.r.b, pC = 40 - q.r.c;
+    if (pB !== eB || pC !== eC) bad(`Gran Jefe en Jabalí contra ${cap}: pierde el orco ${pB} (libro ${eB}), el rival ${pC} (libro ${eC} = jinete + montura)`); } }
 for (const t in guardar) { const d = DATA.UNITS[t]; [d.Sv, d.arm, d.ward, d.W] = guardar[t]; }
-console.log('LÍMITE ABIERTO: el desafío que continúa al turno siguiente y la montura del lado orco (solo se ejercita la del Imperio) no se ejercitan aquí.');
+console.log('LÍMITE ABIERTO: el desafío que continúa al turno siguiente se audita en el oráculo 70; la montura del lado orco solo con Jabalí (jinete + montura, el A del perfil ya es el total).');
 console.log(`Oráculo 69 (Ataques en desafío): ${n} comprobaciones · ${fallos} fallos`);
 process.exitCode = fallos ? 1 : 0;

@@ -689,3 +689,8 @@ LÍMITE ABIERTO: el reparto por defecto «max/min» es decisión de diseño (el 
 ## Oráculo 75 — `machacalos75.mjs` («¡Machácalos!»: decisión de la IA) · v1043
 Cierra el límite del oráculo 57 y la norma fija «las decisiones opcionales de la IA salen del autoaprendizaje». Humano: popup con la tirada y la media (D3 = 2,0) y el decisor de la IA no interviene. IA: sin popup; se consulta al decisor aprendido con la clase `grindDown` y opciones ['y','n'] si la tirada queda baja / ['n','y'] si no (la primera = valor razonable); se honra su respuesta ('y' segunda tirada, 'n' se queda la primera); sin decisor, repite solo si queda baja. 11 comprobaciones, 0 desviaciones, MUT A–D detectadas.
 LÍMITE ABIERTO: la calidad de la política aprendida no se audita aquí; los Impactos propios del jinete por objeto no se ejercitan.
+
+
+## Oráculo 69 — ampliación v1043 (montura del lado orco)
+Gran Jefe sobre Jabalí (A del perfil = jinete + montura) contra Capitán a pie y a caballo en desafío: el rival pierde exactamente los ataques de jinete y montura juntos y el orco los del rival; 9 comprobaciones, 0 desviaciones, MUT A–D detectadas.
+LÍMITE ABIERTO: solo Jabalí (no Wyvern/Araña/Lobo).
