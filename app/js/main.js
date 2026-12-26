@@ -1749,6 +1749,18 @@ function profStrip(e, k, type) {
   return `<div class="pfstrip"><span class="pfl">Con tu configuración:</span>${ch.map((c) => { const nN = dl.wN.length, wi = dl.wr.indexOf(c), lab = dl.rgR.includes(c) ? 'Disparo ' + c.lab : dl.dr.includes(c) ? c.lab : wi < 0 ? c.lab : (wi >= nN ? 'Carga ' : 'Combate ') + c.lab; return `<span class="pfchip ${(c.z > c.a) === (c.hi > 0) ? 'up' : 'dn'}">${lab} ${f(c)}→${g(c)}</span>`; }).join('')}${dl.add.map((n) => `<span class="pfchip up">＋ ${esc(n)}</span>`).join('')}${dl.del.map((n) => `<span class="pfchip dn">－ ${esc(n)}</span>`).join('')}<button class="btn small" data-t="${k}" data-d="pfl">Perfil completo</button></div>`;
 }
 // Informe de una opción/objeto. Es una capa por encima de lo que haya (el editor de ejércitos NO se cierra al cerrarla)
+// v1060: al elegir Portaestandarte / Músico / Campeón se explica qué gana la tropa y cuánto cuesta (grupo de mando, Core)
+function cmdReport(k, e) {
+  const on = { ...e }, off = { ...e, [k]: false }, c = (x) => unitCost(x.type, x.models, x.std, x.mus, x.champ, x.items, x.banner, x.arrows, x.mark, x.mix, x.opts);
+  let cost = 0; try { cost = c(on) - c(off); } catch (er) { cost = 0; }
+  const T = {
+    std: ['Portaestandarte', 'Un modelo de la unidad lleva el estandarte.', ['Siempre: +1 a la resolución de combate (cuenta como un punto más en cada combate).', 'Puede llevar un estandarte mágico (botón ✦ Objetos).'], ['Cuesta puntos (ver coste arriba).']],
+    mus: ['Músico', 'Un modelo de la unidad lleva un instrumento.', ['Siempre: desempata los combates igualados a favor de tu unidad.', 'Al marchar cerca del enemigo y al reagruparse: +1 de Liderazgo.'], ['Cuesta puntos (ver coste arriba).']],
+    champ: ['Campeón', 'El modelo del frente se convierte en campeón.', ['Siempre: +1 Ataque en el frente de la unidad.', 'Puede lanzar y aceptar desafíos.', 'Puede llevar objetos de campeón (botón ✦ Objetos).'], ['Cuesta puntos (ver coste arriba).']],
+  }[k];
+  infoReport(T[0], cost, T[1], T[2], T[3], []);
+}
+
 function infoReport(title, cost, text, pro, con, cng, extra) {
   const mom = (x) => x.replace(/^(Al cargar|Siempre):\s*/, (_, k) => `<em class="mom ${k === 'Siempre' ? 'st' : 'ch'}">${k === 'Siempre' ? 'Siempre' : 'Al cargar'}</em>`);
   const ul = (a, mk, cl) => a.length ? `<ul class="inflist ${cl}">${[...a.filter((x) => /^Al cargar:/.test(x)), ...a.filter((x) => !/^Al cargar:/.test(x))].map((x) => `<li><i>${mk}</i><span>${mom(x)}</span></li>`).join('')}</ul>` : '';
@@ -1961,10 +1973,10 @@ function armyEditor(side, flow) {
       if (b.dataset.d === 'op') { const id = b.dataset.k, os = optList(e.type), o = os.find((x) => x.id === id); e.opts = e.opts || []; if (e.opts.includes(id)) e.opts = e.opts.filter((x) => x !== id); else { if (o?.group) e.opts = e.opts.filter((x) => os.find((y) => y.id === x)?.group !== o.group); e.opts.push(id); } e.opts = e.opts.filter((x) => { const y = os.find((z) => z.id === x); return !y?.req || y.req.every((r) => e.opts.includes(r)); }); render(); return; }
       if (b.dataset.d === 'ar') { e.arrows = e.arrows === b.dataset.k ? null : b.dataset.k; render(); return; }
       if (b.dataset.d === 'ix') { const k = b.dataset.k; e.items.splice(e.items.indexOf(k), 1); render(); return; }
-      if (b.dataset.d === 's') { if (!cmdAllowed(e.type).std) return; e.std = !e.std; if (!e.std) e.banner = null; render(); return; }
+      if (b.dataset.d === 's') { if (!cmdAllowed(e.type).std) return; e.std = !e.std; if (!e.std) e.banner = null; render(); if (e.std) cmdReport('std', e); return; }
       if (b.dataset.d === 'reg') { const opts = ['', ...Object.keys(byType).filter((kk) => kk !== k && !byType[kk].ally && !e.ally && byType[kk].models > 0 && UNITS[byType[kk].type].sr.includes(d.sr.includes('wteam') ? 'wtParent' : 'regimental') && (!byType[kk].reg) && (Object.values(byType).filter((x) => x.reg === kk).length < (d.sr.includes('wteam') ? 1 : 2) || e.reg === kk))]; const i0 = opts.indexOf(e.reg || ''); e.reg = opts[(i0 + 1) % opts.length] || null; if (e.reg && d.sr.includes('wteam')) { e.models = 1; } else if (e.reg) { e.std = e.mus = e.champ = false; e.banner = null; const par = byType[e.reg]; e.models = Math.max(Math.min(5, d.min), Math.min(e.models, Math.floor(par.models / 2))); } render(); return; }
-      if (b.dataset.d === 'm') { e.mus = !e.mus; render(); return; }
-      if (b.dataset.d === 'c') { e.champ = !e.champ; if (!e.champ && e.opts) e.opts = e.opts.filter((x) => !(typeof x === 'string' && x.startsWith('ci:'))); render(); return; }
+      if (b.dataset.d === 'm') { e.mus = !e.mus; render(); if (e.mus) cmdReport('mus', e); return; }
+      if (b.dataset.d === 'c') { e.champ = !e.champ; if (!e.champ && e.opts) e.opts = e.opts.filter((x) => !(typeof x === 'string' && x.startsWith('ci:'))); render(); if (e.champ) cmdReport('champ', e); return; }
       const fixMix = () => { if (d.handR) { e.mix = e.models ? handN(d, e.models, e.mix) : 0; return; } const mr = d.mixRear; if (!mr) return; if (!e.models) { e.mix = 0; return; } e.mix = mr.optional ? Math.max(0, Math.min(e.mix || 0, Math.floor(e.models / (mr.perFront + 1)))) : Math.max(mixMinOf(mr, e.models), Math.min(e.mix || mr.min, e.models - mr.minFront)); };
       if (b.dataset.d === 'mxp' || b.dataset.d === 'mxm') { const mr = d.mixRear; e.mix = (d.handR ? handN(d, e.models, e.mix) : e.mix || 0) + (b.dataset.d === 'mxp' ? 1 : -1); fixMix(); render(); return; }
       const step = d.max === 1 ? 1 : d.cat === 'cav' ? 1 : 5;
