@@ -10,14 +10,14 @@ for (const [key, sp] of Object.entries(SPELLS)) {
   if (CUSTOM.has(key)) continue;
   if (!['missile', 'assail'].includes(sp.type) || (!sp.hitsFn && sp.hits == null)) continue;
   const txt = sp.text || '';
-  const mS = [...txt.matchAll(/\bF(\d)\b/g)].map((x) => +x[1]), mAp = [...txt.matchAll(/(?:(?:FP|PA|AP) [−-](\d)|[−-](\d) AP)/g)].map((x) => +(x[1] || x[2]));
+  const mS = [...txt.matchAll(/\bF(\d)\b/g)].map((x) => +x[1]), mAp = [...txt.matchAll(/(?:(?:Penetración|PA|AP) [−-](\d)|[−-](\d) AP)/g)].map((x) => +(x[1] || x[2]));
   const mH = /(\d*D\d(?:\+\d+)?|\d+|Un) impactos?/.exec(txt); if (mH && mH[1] === 'Un') mH[1] = '1';
   const hf = !!sp.hitsFn;
   if (COND.test(txt) || mS.length !== 1 || (!mH && !hf)) { continue; /* v840: los hechizos compuestos se prueban rama por rama en tests/163_v840_spells.mjs (v840-sp-<clave>) */ }
   T('v836-sp-' + key, FILE, `Hechizo ${sp.name}: ${mH ? mH[1] : sp.hitsFn} impactos F${mS[0]}${mAp.length ? ' PA −' + mAp[0] : ''}${/sin salvación (de|por) armadura|sin armadura/.test(txt) ? ' sin armadura' : ''}${/flamíg/.test(txt) ? ' flamígero' : ''}`, () => {
     const s = game([{ type: 'orc_weirdnob', models: 1 }], [{ type: 'state_troops', models: 40 }], { f: ['orcs', 'empire'], phase: 'magic' }); const w = U(s, 'orc_weirdnob'), e = U(s, 'state_troops', 1); engage(s, w, e); cur(s);
     globalThis.__WSL = []; diceAll(3); const ev = []; R.applySpell(s, w, key, e, ev); const c = globalThis.__WSL.find((x) => x.def === e); ok(c, 'el hechizo no hirió a la unidad: ' + msgs(ev).slice(0, 160));
-    if (!hf) eq(c.hits, evalHits(mH[1], 3), 'impactos (texto «' + mH[1] + '» con dados a 3)'); eq(c.S, mS[0], 'Fuerza'); eq(c.ap, mAp.length ? mAp[0] : 0, 'PA (FP/AP)');
+    if (!hf) eq(c.hits, evalHits(mH[1], 3), 'impactos (texto «' + mH[1] + '» con dados a 3)'); eq(c.S, mS[0], 'Fuerza'); eq(c.ap, mAp.length ? mAp[0] : 0, 'PA (Penetración/AP)');
     eq(!!c.o.flaming, /flamíg/.test(txt), 'flamígero'); eq(!!c.o.noArmour, /sin salvación (de|por) armadura|sin armadura/.test(txt), 'sin salvación de armadura'); eq(!!c.o.noRegen, /Regeneración/.test(txt) && /sin/.test(txt), 'sin Regeneración');
     const mw = /Heridas [Mm]últiples \((D?\d)\)/.exec(txt); if (mw) eq(String(c.o.dmg), mw[1], 'Heridas múltiples');
   });

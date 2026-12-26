@@ -558,7 +558,7 @@ export const FRONT_TABLE = {
   br_pilgrims_rel: [0, 'G', 'br_pilgrims', 'cara del modelo hacia el frente'],
   br_errant: [0, 'M', 'br_errant', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
   br_realm: [0, 'M', 'br_realm', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
-  br_questing: [0, 'M', 'br_questing', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
+  br_questing: [3.1416, 'M', 'br_questing', 'Caballeros de la Búsqueda: la cabeza de la montura queda en −z de la malla (captura v1055 con flecha de frente: con yaw 0 miraban hacia atrás) -> giro 180°'],
   br_grail: [0, 'M', 'br_grail', 'cabeza de la montura/monstruo (y jinete) hacia el frente'],
   br_pegasus: [0, 'C', 'convención', 'convención: perfil ambiguo'],
   br_bombard: [0, 'C', 'convención', 'convención: cañón: perfil ambiguo'],

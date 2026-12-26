@@ -1,6 +1,6 @@
 // v883 — Fase B3 (tramo 9): correcciones con prueba que EJECUTA el caso (rules/RECUENTO_CIEGO.md «Fase B3 (v883)»)
 import { T, R, game, ok, eq, U, cur, by, all, D, engage, join, fight, blows, msgs, diceAll, dice, asks, asked, put, charged } from '../lib3.mjs';
-T('v883-lobos-piel-personaje-no-se-transfigura', 'FAQ RH AJ WoC (Skin Wolves: «If a character joins a unit of Skin Wolves, can they be transfigured by the Warped Form? No»)', 'La Transfiguración de la Forma deformada afecta a los Lobos de Piel pero no al personaje unido (Ataques, F/FP)', () => {
+T('v883-lobos-piel-personaje-no-se-transfigura', 'FAQ RH AJ WoC (Skin Wolves: «If a character joins a unit of Skin Wolves, can they be transfigured by the Warped Form? No»)', 'La Transfiguración de la Forma deformada afecta a los Lobos de Piel pero no al personaje unido (Ataques, F/Penetración)', () => {
   const s = game([{ type: 'woc_skinwolves', models: 5 }, { type: 'woc_aspiring', models: 1 }], [{ type: 'state_troops', models: 20 }], { f: ['woc', 'empire'] });
   const w = U(s, 'woc_skinwolves', 0), c = U(s, 'woc_aspiring', 0), e = U(s, 'state_troops', 1); join(s, c, w); engage(s, w, e); cur(s);
   const a0 = R.attackProfile(by(s, c), e).fs.a, w0 = R.attackProfile(w, e).fs.a, p0 = R.attackProfile(by(s, c), e), q0 = R.attackProfile(w, e);
@@ -8,7 +8,7 @@ T('v883-lobos-piel-personaje-no-se-transfigura', 'FAQ RH AJ WoC (Skin Wolves: «
   eq(R.attackProfile(by(s, c), e).fs.a, a0, 'el personaje conserva sus Ataques (Protuberancias)');
   eq(R.attackProfile(w, e).fs.a, w0 + 1, 'los Lobos sí ganan +1 Ataque');
   w.fx = [{ k: 'wfClaws', by: 0 }]; const pc = R.attackProfile(by(s, c), e), pw = R.attackProfile(w, e);
-  ok(pw.ap === q0.ap + 1 && pw.ab >= 2 && pc.ap === p0.ap && pc.ab === p0.ab, 'Garras agrandadas: lobos FP+1 y Perforante 2, personaje no: ' + [pw.ap, q0.ap, pw.ab, pc.ap, p0.ap, pc.ab]);
+  ok(pw.ap === q0.ap + 1 && pw.ab >= 2 && pc.ap === p0.ap && pc.ab === p0.ab, 'Garras agrandadas: lobos Penetración+1 y Perforante 2, personaje no: ' + [pw.ap, q0.ap, pw.ab, pc.ap, p0.ap, pc.ab]);
 });
 
 import { put as put2 } from '../lib3.mjs';

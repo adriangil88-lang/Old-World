@@ -5,7 +5,7 @@ const { ITEMS } = DATA; const FILE = 'app/js/data.js (ITEMS: texto del objeto)';
 const PRE = (t) => t;
 for (const key of UNC('w')) {
   const it = ITEMS[key], txt = it.text || ''; const checks = [];
-  const mS = /F\+(\d)/.exec(txt), mAp = /FP −(\d)/.exec(txt), mAb = /(?:Perforación|Penetración de armadura) \((\d)\)/.exec(txt), mA = /Ataques (?:extra|adicionales) \((?:\+)?(\d)\)|\+(\d) Ataques?\b/.exec(txt), mW = /[Hh]ier[ea] (?:siempre )?(?:a |con )(\d)\+/.exec(txt) || /herir con (\d)\+ siempre/.exec(txt), mH = /\+1 para impactar/.test(txt), mMw = /Heridas múltiples \((\d|D3|D6)\)/.exec(txt);
+  const mS = /F\+(\d)/.exec(txt), mAp = /Penetración −(\d)/.exec(txt), mAb = /(?:Perforación|Penetración de armadura) \((\d)\)/.exec(txt), mA = /Ataques (?:extra|adicionales) \((?:\+)?(\d)\)|\+(\d) Ataques?\b/.exec(txt), mW = /[Hh]ier[ea] (?:siempre )?(?:a |con )(\d)\+/.exec(txt) || /herir con (\d)\+ siempre/.exec(txt), mH = /\+1 para impactar/.test(txt), mMw = /Heridas múltiples \((\d|D3|D6)\)/.exec(txt);
   const chg = /(?:solo el turno|el turno) (?:de carga|que carga|en que carga)|al cargar/i.test(txt) || it.chS || it.chAp;
   const flags = []; if (mS && it.S) flags.push(['S', +mS[1], (P, P0) => P.S - P0.S]); if (mAp && it.ap) flags.push(['ap', +mAp[1], (P, P0) => P.ap - P0.ap]); if (mAb && it.ab) flags.push(['ab', +mAb[1], (P) => P.ab]);
   if (it.A && mA && !/D3|D6/.test(txt)) flags.push(['A', +(mA[1] || mA[2]), (P, P0) => P.atk - P0.atk]); if (mW && it.wnd) flags.push(['wnd', +mW[1], (P) => P.wnd]); if (mH && it.hit) flags.push(['hit', 1, (P, P0) => P.hit - P0.hit]);

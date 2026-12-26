@@ -150,7 +150,7 @@ let tbWound = (S, T, need, note) => ({ k: 'grid', cap: 'Tabla para herir (Core p
 let tbKV = (cap, rows, hi, need, note) => ({ k: 'kv', cap, rows, hi, need, note });
 let tbLd = (ld, cap, note, need) => { const cols = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]; return { k: 'grid', cap: cap || 'Chequeo de Liderazgo (Core p.97): 2D6 contra Ld', rh: '', ch: 'Resultado de 2D6', cols, rows: [cols.map((t) => (t === 2 ? 'Supera (doble 1)' : t === 12 ? 'Falla (doble 6)' : t <= ld ? 'Supera' : 'Falla'))], rhs: [''], hr: 0, hc: Math.max(0, Math.min(10, Math.floor(ld) - 2)), need: need || `2D6 ≤ ${ld}`, note: note || 'Un doble 1 natural siempre supera; un doble 6 natural siempre falla.' }; };
 let tbList = (cap, dice, rows, hi, note) => ({ k: 'list', cap, dice, rows, hi, note });
-let TB_MISCAST = tbList('Tabla de Pifias / Miscast (Core p.109)', '2D6', [['2-4', 'Cascada dimensional: plantilla de 5" sobre el Mago; cada modelo bajo ella sufre un impacto F10 FP −4'], ['5-6', 'Detonación calamitosa: plantilla de 3"; impacto F6 FP −2'], ['7', 'Conjuro descuidado: el Mago sufre un impacto F4 FP −1'], ['8-9', 'Poder apenas controlado: el hechizo se lanza (a su valor de lanzamiento, a efectos de dispersión), pero no puede lanzar más hechizos este turno'], ['10-12', 'Drenaje de poder: el hechizo se lanza con invocación perfecta, pero no puede lanzar más hechizos este turno']]);
+let TB_MISCAST = tbList('Tabla de Pifias / Miscast (Core p.109)', '2D6', [['2-4', 'Cascada dimensional: plantilla de 5" sobre el Mago; cada modelo bajo ella sufre un impacto F10 Penetración −4'], ['5-6', 'Detonación calamitosa: plantilla de 3"; impacto F6 Penetración −2'], ['7', 'Conjuro descuidado: el Mago sufre un impacto F4 Penetración −1'], ['8-9', 'Poder apenas controlado: el hechizo se lanza (a su valor de lanzamiento, a efectos de dispersión), pero no puede lanzar más hechizos este turno'], ['10-12', 'Drenaje de poder: el hechizo se lanza con invocación perfecta, pero no puede lanzar más hechizos este turno']]);
 let TB_MISFIRE = tbList('Tabla de Averías (Core p.225 y p.229: máquinas de piedra y de pólvora)', 'D6', [['1', '¡Destruida! La máquina se retira del juego'], ['2-4', 'Mal funcionamiento: la dotación pierde 1 Herida, no dispara este turno y no puede disparar hasta el final de la ronda siguiente'], ['5-6', 'Fallo menor (Twang / Pffft): no dispara este turno']]);
 let TB_ART = tbList('Dado de Artillería (Core p.225): D6 → cara', 'D6', [['1', '2'], ['2', '4'], ['3', '6'], ['4', '8'], ['5', '10'], ['6', 'Avería (tabla de Averías)']]);
 let TB_SCAT = tbList('Dado de dispersión (Core p.95)', 'D6', [['1-2', '¡Impacto! La plantilla cae donde se apuntó'], ['3-6', 'Flecha: se desvía en dirección aleatoria la distancia del dado de Artillería']]);
@@ -344,7 +344,7 @@ function chaosRewards(s, u, owner) {
       const nm = CHAOS_REWARDS.find((x) => x[0] === r)[1]; let txt = nm;
       if (r === 2) { if (mine().sr.includes('stupidity')) { if (base.Ld + (gz.Ld || 0) > 2) gz.Ld = (gz.Ld || 0) - 1; txt += ': −1 Ld (ya era Estúpido)'; } else { gz.stupid = true; txt += ': pasa a estar sujeto a Estupidez'; } }
       else if (r === 3) { if (mine().sr.includes('impetuous')) { gz.impLd = (gz.impLd || 0) + 1; txt += ': ya era Impetuoso, −1 Ld al comprobarlo'; } else { gz.addSr = [...(gz.addSr || []), 'impetuous']; txt += ': gana Impetuoso'; } }
-      else if (r === 4) { const sh = s.askMode?.ack ? peekDie(s, 3) : 0; if (s.askMode?.ack) ackNeed(s, pl, key + ':d3', 'Precisión Mortal: D3', `${u.name}: la FP de sus armas mejora en D3. Va a salir ${sh}.`, [tbList('D3 de Precisión Mortal', 'D3', [['1', 'FP +1'], ['2', 'FP +2'], ['3', 'FP +3']], sh - 1, 'Se resalta TU número.')]); const v = r3(s); gz.dp = (gz.dp || 0) + v; txt += `: FP +${v}`; }
+      else if (r === 4) { const sh = s.askMode?.ack ? peekDie(s, 3) : 0; if (s.askMode?.ack) ackNeed(s, pl, key + ':d3', 'Precisión Mortal: D3', `${u.name}: la Penetración de sus armas mejora en D3. Va a salir ${sh}.`, [tbList('D3 de Precisión Mortal', 'D3', [['1', 'Penetración +1'], ['2', 'Penetración +2'], ['3', 'Penetración +3']], sh - 1, 'Se resalta TU número.')]); const v = r3(s); gz.dp = (gz.dp || 0) + v; txt += `: Penetración +${v}`; }
       else if (r === 5) { gz.W = (gz.W || 0) + 1; u.wounds += 1; txt += ': +1 Herida'; }
       else if (r === 6) { const v = Math.min(1, cap('WS', 10)); gz.WS = (gz.WS || 0) + v; txt += v ? ': +1 HA' : ': ya en el máximo (10)'; }
       else if (r === 7) { const v = Math.min(1, cap('I', 10)); gz.I = (gz.I || 0) + v; txt += v ? ': +1 I' : ': ya en el máximo (10)'; }
@@ -2705,7 +2705,7 @@ function crewMix(u, r) {
   let m = CRWC.get(c); if (!m) CRWC.set(c, (m = new WeakMap()));
   let x = m.get(r); if (!x) { const all = [r, ...c], top = all.reduce((a, b) => (b.range > a.range ? b : a)); x = { ...top, multi: all }; m.set(r, x); } return x;
 }
-export let rangedOf = (u) => { if (RG_OVR && RG_OVR.u === u) return RG_OVR.r; let rg = rangedOf1(u); if (rg && rg.range === 32 && itemsOf(u).some((i) => i.bowLoren || i.asyendi)) rg = { ...rg, magical: true, ...(itemsOf(u).some((i) => i.asyendi) && !(rg.sr || []).includes('quickShot') ? { sr: [...(rg.sr || []), 'quickShot'] } : {}) }; /* v839 (fof.txt:5692, 5703-5705): Arco de Loren y Maldición de Asyendi: Ataques mágicos; Asyendi además Disparo rápido */ if (rg && (fx(u, 'dves') || fx(u, 'evilsun'))) rg = { ...rg, ap: (rg.ap || 0) + (fx(u, 'dves') ? 1 : 0) + (fx(u, 'evilsun') ? 1 : 0) }; /* Recipiente Demoníaco: +1 FP a sus armas */ if (rg && CUR?.cmdFx?.chalice !== undefined && CUR.cmdFx.chalice !== u.owner) { if (D(u).cat === 'mach') return null; return { ...rg, range: Math.ceil(rg.range / 2) }; } return rg; };
+export let rangedOf = (u) => { if (RG_OVR && RG_OVR.u === u) return RG_OVR.r; let rg = rangedOf1(u); if (rg && rg.range === 32 && itemsOf(u).some((i) => i.bowLoren || i.asyendi)) rg = { ...rg, magical: true, ...(itemsOf(u).some((i) => i.asyendi) && !(rg.sr || []).includes('quickShot') ? { sr: [...(rg.sr || []), 'quickShot'] } : {}) }; /* v839 (fof.txt:5692, 5703-5705): Arco de Loren y Maldición de Asyendi: Ataques mágicos; Asyendi además Disparo rápido */ if (rg && (fx(u, 'dves') || fx(u, 'evilsun'))) rg = { ...rg, ap: (rg.ap || 0) + (fx(u, 'dves') ? 1 : 0) + (fx(u, 'evilsun') ? 1 : 0) }; /* Recipiente Demoníaco: +1 Penetración a sus armas */ if (rg && CUR?.cmdFx?.chalice !== undefined && CUR.cmdFx.chalice !== u.owner) { if (D(u).cat === 'mach') return null; return { ...rg, range: Math.ceil(rg.range / 2) }; } return rg; };
 let rangedOf1 = (u) => { let v0, sw = mixShoot(u); if (sw) { v0 = u.view; u.view = 'rear'; } let r; try { r = crewMix(u, rangedOf0(u)); } finally { if (sw) u.view = v0; } if (r?.sW) r = { ...r, s: Math.max(1, u.wounds) }; /* Aliento de la Hidra: F = Heridas restantes */ if (r?.sMod != null && D(u).S) r = { ...r, s: Math.max(1, Math.min(10, D(u).S + r.sMod)) }; /* v873 Core p.216-220: arco de guerra, jabalina y arma arrojadiza «S», hacha arrojadiza «S+1»: Fuerza del portador */ if (r && CUR?.weather === 2 && (r.s ?? 9) <= 5) r = { ...r, range: Math.max(3, r.range - 6) }; return r && CUR?.scn === 'crossroads' ? { ...r, range: Math.max(1, r.range - 3) } : r; }; // Nevada intensa: −3" al alcance
 // v890 (Core p.176 «Magical Attacks»; p.337 armas mágicas): solo las armas mágicas (y los objetos que dan armas: runas, dones, mutaciones, o con magA) hacen Ataques mágicos; un talismán, una armadura, un estandarte o un objeto encantado no los dan (antes cualquier objeto lo hacía)
 export let magAtkI = (i) => i.cat === 'w' || i.cat === 'g' || i.cat === 'g2' || i.cat === 'm' || !!i.magA;
@@ -2714,7 +2714,7 @@ let itemUsed = (u, k) => (u.used || (u.used = {}))[k];
 let LASTLD = null; let WRL = null; const rn = (k) => (RULES[k] && RULES[k][0]) || k; const wardT = (w, v, lab) => { if (WRL && v > 0 && v < 7) WRL.push([lab, v + '+']); return bestSave(w, v); }; // v843l: fuentes de la salvación especial (solo con aviso previo)
 let bestSave = (...v) => { const x = v.filter((n) => n > 0); return x.length ? Math.min(...x) : 0; };
 // FAQ Core p.15: un personaje unido forma parte de la unidad: los estandartes mágicos de la unidad le afectan también (salvación especial / Resistencia a la magia)
-// Armas hechizadas (Legacy Enanos del Caos): solo UNA arma de mano no mágica (no montura, ni con dos armas u otro tipo de arma): Ataques mágicos y FP -1. mag=true: solo Ataques mágicos (los de FP ya integrada en el perfil de la unidad no la pierden)
+// Armas hechizadas (Legacy Enanos del Caos): solo UNA arma de mano no mágica (no montura, ni con dos armas u otro tipo de arma): Ataques mágicos y Penetración -1. mag=true: solo Ataques mágicos (los de Penetración ya integrada en el perfil de la unidad no la pierden)
 // Armas hechizadas (rh.txt:3511-3517): solo vale para UN arma de mano; con cualquier otra arma (la lanza en el turno de carga) la regla deja de aplicarse
 let lanceUsed = (u, e) => { const d = D(u); if (!d.lance) return false; const chgE = !!u.chargeOK && (!e || u.chargeTarget == null || u.chargeTarget === e.id); const lanceOff = (itemsOf(u).some((i) => i.cat === 'w') || (d.unique && d.melee && (d.melee.sb || d.melee.ap || d.melee.ab || d.melee.mw))) && (d.unique || u.wpnPick !== 'lance'); return chgE && !lanceOff; };
 let ensorcOn = (u, mag, e) => { if (!has(u, 'ensorcelled') || lanceUsed(u, e)) return false; const m = D(u).melee || {}; return !m.twoHands && !(m.extra && !u.oneHand) && (mag ? true : !m.ap) && !m.thrust && !itemsOf(u).some((i) => i.cat === 'w' && !i.rangedI); }; // un arma de proyectil (Espada del Pesar: «no se puede usar en combate») no sustituye al arma de mano hechizada
@@ -2893,7 +2893,7 @@ function fmBest(s, u) { return fmScore(s, u, 'skirm') >= fmScore(s, u, 'open') ?
 function fmArrange(s, u, why) {
   if (!fmCan(u) || u.fmSet) return; u.fmSet = true;
   const cur = u.skirm === false ? 'open' : 'skirm', best = fmBest(s, u), o = [best, best === 'open' ? 'skirm' : 'open']; // v835: la IA parte de la valoración fmBest (su decisor aprendido no distingue las formaciones al desplegar: mismos rasgos)
-  const v = askH(s, u.owner, 'fm' + u.id, 'Formación', `${u.name} (${why}): ¿en qué formación se despliega?`, [['skirm', 'Escaramuza'], ['open', 'Orden abierto']], s.askMode?.[u.owner] ? cur : aiPick(s, u.owner, 'formation', o));
+  const v = askH(s, u.owner, 'fm' + u.id, 'Formación', `${u.name} (${why}): ¿en qué formación se despliega?\n\nEscaramuza (Core p.184-187)\n✔ Cada modelo se mueve libre, sin giros ni maniobras; visión y cargas en 360°.\n✔ Si todos sus modelos tienen Fuerza de Unidad 1, disparar contra ella sufre −1 para impactar.\n✔ No tiene flancos ni retaguardia: nadie obtiene bonos de flanco o retaguardia contra ella.\n✖ No puede reclamar bonificación por filas.\n✖ Al trabarse se agrupa en una fila de combate; sus personajes deben ser de su misma subcategoría.\n\nOrden abierto (Core p.150-151)\n✔ Bonificación por filas (+1 por fila tras la primera, hasta el máximo de su tipo) si está en Orden de combate.\n✔ Giro rápido: tras mover (sin cargar, marchar ni huir) gira hasta 90°.\n✔ Las filas dispersas no se desorganizan en terreno difícil o peligroso.\n✖ Tiene frente, flancos y retaguardia (visión y cargas solo por el frente de 90°) y puede ser cargada por el flanco.\n✖ Sin el −1 para impactar de los escaramuzadores.`, [['skirm', 'Escaramuza'], ['open', 'Orden abierto']], s.askMode?.[u.owner] ? cur : aiPick(s, u.owner, 'formation', o));
   const want = v === 'skirm'; if ((u.skirm !== false) !== want) { u.skirm = want; if (!want) u.sp = 0; }
 }
 let mgArrive = (s, u) => { fmArrange(s, u, 'llegada a la mesa'); if (u.models > 1 && !u.mgSet && mgOf(u)) { mgArrange(s, u, 'llegada a la mesa'); u.mgSet = true; } }; // v829: unidad que entra desde la reserva / emboscada
@@ -3174,7 +3174,7 @@ export function woundAndSave(s, def, hits, S, ap, o = {}) { (globalThis.__WSL ||
 }
 // FAQ Core p.209: «¡Cuidado, señor!» y la protección contra disparos exigen cinco o más modelos del MISMO tipo de tropa que el personaje: un personaje a pie cuenta como infantería y uno montado como caballería; los demás (carro, monstruo…) son de un tipo distinto al de la unidad de infantería
 let sameTTc = (j, def) => D(j).cat === 'char' ? !!D(j).mount === (D(def).cat === 'cav') : D(j).tt === D(def).tt;
-// v843i: ANTES de tirar para herir: tabla de herir (Fuerza contra Resistencia) y las salvaciones que el objetivo puede intentar (armadura con su modificador de FP, salvación especial, regeneración), una ventana por objetivo y perfil (Core p.140-142)
+// v843i: ANTES de tirar para herir: tabla de herir (Fuerza contra Resistencia) y las salvaciones que el objetivo puede intentar (armadura con su modificador de Penetración, salvación especial, regeneración), una ventana por objetivo y perfil (Core p.140-142)
 function ackWound(s, def, hits, S, ap, need, Tn, o) {
   const cx = WCTX && (WCTX.any || (WCTX.tgt && (WCTX.tgt === def || WCTX.tgt.id === def.id || (WCTX.tgt.joined || []).includes(def) || def.hostId === WCTX.tgt.id))) ? WCTX.att : null;
   const hm = cx ? hostOf(s, cx) || cx : null;
@@ -3182,8 +3182,8 @@ function ackWound(s, def, hits, S, ap, need, Tn, o) {
   const tbls = o.auto ? [] : [tbWound(S, Tn || 1, need, need !== Math.min(base, o.wnd) ? `Objetivo final tras reglas especiales: ${need}+ (la tabla da ${base > 6 ? 'imposible' : base + '+'}).` : '')];
   if (o.tmods && !o.auto) tbls.splice(1, 0, tbBreak(o.vsI ? 'Iniciativa efectiva del objetivo (regla por regla)' : 'Resistencia efectiva del objetivo (regla por regla)', o.vsI ? 'Iniciativa base' : 'Resistencia base', o.Tb, o.tmods, o.vsI ? 'Iniciativa usada' : 'Resistencia usada en la tabla', Tn || 1, 'La Fuerza del atacante es ' + S + (o.wnd < 7 ? '; el valor para herir está acotado a ' + o.wnd + '+ por una regla especial' : '') + '.'));
   const sv = [];
-  if (!o.noArmour && o.svD < 7) { const svX = o.lion && o.svD <= 7 ? Math.max(2, Math.min(o.svD, 7) - 1) : o.svD, t = Math.max(2, svX) + ap + o.rustT; sv.push(['Salvación de armadura (base ' + Math.max(2, svX) + '+, FP ' + (ap ? '−' + ap : '0') + ')', t > 6 ? 'imposible' : t + '+']); }
-  if (!o.noWard && o.ward > 0 && o.ward < 7) sv.push(['Salvación especial (no la modifica la FP)' + (o.famil ? ' (+1 por Familiar)' : ''), o.ward + '+']);
+  if (!o.noArmour && o.svD < 7) { const svX = o.lion && o.svD <= 7 ? Math.max(2, Math.min(o.svD, 7) - 1) : o.svD, t = Math.max(2, svX) + ap + o.rustT; sv.push(['Salvación de armadura (base ' + Math.max(2, svX) + '+, Penetración ' + (ap ? '−' + ap : '0') + ')', t > 6 ? 'imposible' : t + '+']); }
+  if (!o.noWard && o.ward > 0 && o.ward < 7) sv.push(['Salvación especial (no la modifica la Penetración)' + (o.famil ? ' (+1 por Familiar)' : ''), o.ward + '+']);
   if (!o.noRegen && o.rg > 0 && o.rg < 7) sv.push(['Regeneración', o.rg + '+']);
   if (o.smods && !o.noArmour && o.svD < 7) sv.push(['— Desglose de la salvación de armadura (regla por regla):', '']), o.smods.filter((r) => r[1]).forEach((r) => sv.push(['   ' + r[0], (r[1] > 0 ? '+' : '−') + Math.abs(r[1])]));
   if (o.kbp) sv.push(['Hojas del Sol y la Luna: parar un Golpe letal', '4+']);
@@ -3191,7 +3191,7 @@ function ackWound(s, def, hits, S, ap, need, Tn, o) {
   if (o.dry) sv.push(['Secos como el polvo (flamígero): +1 Herida', '4+']);
   if (o.wardSrc && o.wardSrc.length && !o.noWard) tbls.push(tbKV('Salvación especial: reglas y objetos que la dan (se usa la mejor' + (o.famil ? ', con −1 por Familiar' : '') + ')', o.wardSrc, -1, null, 'Valor final de la salvación especial: ' + (o.ward > 0 ? o.ward + '+' : 'ninguna') + '.'));
   if (o.rgSrc && o.rgSrc.length && !o.noRegen) tbls.push(tbKV('Regeneración: reglas y objetos que la dan (se usa la mejor)', o.rgSrc, -1, null, 'Valor final de la regeneración: ' + (o.rg > 0 ? o.rg + '+' : 'ninguna') + '.'));
-  if (sv.length) tbls.push(tbKV('Salvaciones del objetivo (Core p.141-142): D6 ≥ valor; un 1 natural siempre falla', sv, -1, null, 'Se tiran por cada herida, en este orden: armadura, salvación especial, regeneración.'));
+  if (sv.length) tbls.push(tbKV('Salvaciones del objetivo (Core p.141-142): D6 ≥ valor; un 1 natural siempre falla', sv, -1, null, 'Las tira el JUGADOR DEFENSOR (' + (facName ? facName(s, def.owner) : 'el rival') + '), no quien ataca (Core p.141 y p.149: «tu oponente puede hacer una tirada de salvación de armadura por cada herida»). Se tiran por cada herida, en este orden: armadura, salvación especial, regeneración.'));
   const who = cx ? `${cx.name} → ${def.name}` : def.name;
   const ps = [def.owner, cx?.owner];
   if (!o.auto) { // v843q: de dónde salen la Fuerza y la Resistencia y qué celda de la tabla se usa
@@ -3205,7 +3205,7 @@ function ackWound(s, def, hits, S, ap, need, Tn, o) {
       [`Impactos a tirar`, `${hits}`]], -1, null, `El «-» de la tabla significa que no puedes herir: la Fuerza es 6 o más puntos menor que la Resistencia (Core p.140 «Demasiado duro para herir»${lowS ? ' — es el caso aquí' : ''}). El mejor valor es 2+ y el peor 6+; un 1 natural siempre falla.`));
   }
   ACKHL = cx ? { atk: cx.id, tgt: def.id, an: cx.name, tn: def.name, role: 'Atacante' } : null;
-  try { ackT(s, ps, 'w:' + (o.auto ? 'a:' : '') + (cx ? cx.id : 'x') + ':' + def.id + ':' + S + ':' + ap + ':' + need + ':' + hits + ':' + (o.magical ? 'm' : '') + (o.ranged ? 'r' : ''), o.auto ? 'Salvaciones (heridas automáticas)' : 'Tirada para herir', o.auto ? `${who}: ${hits} herida${hits > 1 ? 's' : ''} automática${hits > 1 ? 's' : ''} con Fuerza ${S}${ap ? ' y FP −' + ap : ''}: no se tira para herir; el objetivo hace sus salvaciones.` : `${who}: ${hits} impacto${hits > 1 ? 's' : ''} con Fuerza ${S}${ap ? ' y FP −' + ap : ''} contra Resistencia ${Tn || '—'}. Para herir necesitas ${need}+ en cada D6.`, tbls); } finally { ACKHL = null; }
+  try { ackT(s, ps, 'w:' + (o.auto ? 'a:' : '') + (cx ? cx.id : 'x') + ':' + def.id + ':' + S + ':' + ap + ':' + need + ':' + hits + ':' + (o.magical ? 'm' : '') + (o.ranged ? 'r' : ''), o.auto ? 'Salvaciones (heridas automáticas)' : 'Tirada para herir', o.auto ? `${who}: ${hits} herida${hits > 1 ? 's' : ''} automática${hits > 1 ? 's' : ''} con Fuerza ${S}${ap ? ' y Penetración −' + ap : ''}: no se tira para herir; el objetivo hace sus salvaciones.` : `${who}: ${hits} impacto${hits > 1 ? 's' : ''} con Fuerza ${S}${ap ? ' y Penetración −' + ap : ''} contra Resistencia ${Tn || '—'}. Para herir necesitas ${need}+ en cada D6.`, tbls); } finally { ACKHL = null; }
 }
 let towerAdj = (def, dd, ranged) => { if (!dd.avOpt?.tower || !dd.avOpt?.shield) return 0; let a = ATTU && ATTU.owner !== def.owner && ATTU.models > 0 && (ranged || unitDist(def, ATTU) < CONTACT) ? ATTU : null; if (!a && !ranged && CUR) { const fs = CUR.units.filter((x) => x.models > 0 && x.owner !== def.owner && unitDist(def, x) < CONTACT); a = fs.find((x) => sideOfS(def, x) === 'front') || fs[0] || null; } return !a || sideOfS(def, a) === 'front' ? -2 : 1; }; // Escudo torre (tower-shields): +3 en lugar del +1 del escudo contra el arco frontal; contra flanco/retaguardia no protege
 function woundAndSave0(s, def, hits, S, ap, { fixNeed = 0, alwaysW = 0, pav = false, kb5 = false, cleave = false, cleaveAll = false, spellDmg = false, ab = 0, noArmour = false, flaming = false, rerollOnes = false, dmg = 0, magical = false, kb = false, ranged = false, wnd = 7, rrw = false, auto = false, noRegen = false, missile = false, vsI = false, rrSv = false, bk = null, noWard = false, bz6 = false, tmpl = false, wmod = 0, fearAtk = false, msb = false, luckF = null, whipOn = false } = {}) {
@@ -4252,7 +4252,7 @@ export function pickWpn(s, u, target, o = {}) {
 export function pickWpnAsk(s, u, target, o = {}) {
   const alt = D(u).ranged2, w0 = pickWpn(s, u, target, o); if (!alt || o.wpn === 0 || o.wpn === 1) return w0;
   if (shootCheck(s, u, target, { ...o, wpn: 0 }) || shootCheck(s, u, target, { ...o, wpn: 1 })) return w0;
-  const r0 = rangedOf(u), lb = (r, k) => `Arma ${k + 1}: ${r.range}", F${r.s}${r.ap ? ', FP ' + -r.ap : ''}${r.ab ? ', Perforante (' + r.ab + ')' : ''}, ${r.shots} disparo${r.shots === 1 ? '' : 's'}`;
+  const r0 = rangedOf(u), lb = (r, k) => `Arma ${k + 1}: ${r.range}", F${r.s}${r.ap ? ', Penetración ' + -r.ap : ''}${r.ab ? ', Perforante (' + r.ab + ')' : ''}, ${r.shots} disparo${r.shots === 1 ? '' : 's'}`;
   const v = askH(s, u.owner, 'mw' + u.id + ':' + (s.mwN = (s.mwN || 0) + 1), 'Arma de proyectil', `${u.name} va a disparar a ${target.name} y lleva dos armas de proyectil. ¿Con cuál dispara? (toda la unidad, con su mando, usa la misma)`, [['0', lb(r0, 0)], ['1', lb(alt, 1)]], String(w0));
   return +v === 1 ? 1 : 0;
 }
@@ -4325,7 +4325,7 @@ function ogreMisfire(s, u, ev) {
   if (r <= 3) { u.weaponOff = 'game'; logE(ev, `${u.name}: avería grave, ya no puede disparar esta arma en toda la partida`, { k: 'misfire', id: u.id, owner: u.owner }); return false; }
   u.weaponOff = s.turn + 1; logE(ev, `${u.name}: avería, no dispara este turno ni durante la próxima ronda`, { k: 'misfire', id: u.id, owner: u.owner }); return false;
 }
-// Tabla de Averías del Cañón Infernal (rh.txt «Hellcannon Misfire Table»): 1 ¡Liberado al fin! (3D6": D6 impactos F5 FP−1 a toda unidad, amiga o enemiga; el cañón se retira como baja), 2-4 ¡Ñam! (se retira un Sirviente), 5-6 ¡Sangre! (se mueve 3D6" con Movimiento aleatorio, como en Movimientos obligatorios).
+// Tabla de Averías del Cañón Infernal (rh.txt «Hellcannon Misfire Table»): 1 ¡Liberado al fin! (3D6": D6 impactos F5 Penetración−1 a toda unidad, amiga o enemiga; el cañón se retira como baja), 2-4 ¡Ñam! (se retira un Sirviente), 5-6 ¡Sangre! (se mueve 3D6" con Movimiento aleatorio, como en Movimientos obligatorios).
 // Se usa tanto en Furia enjaulada (inicio de turno) como cuando sale «Avería» en el dado de Artillería de su Doomfire («using … the Hellcannon Misfire table»). now = durante el disparo: el movimiento es inmediato.
 function hellTable(s, hc, ev, now) {
   const p = hc.owner;
@@ -4349,7 +4349,7 @@ function misfire(s, u, ev) {
   logE(ev, `${u.name} falla el disparo (pffft)`, { k: 'misfire', id: u.id, owner: u.owner });
   return true;
 }
-let TB_HELLMF = tbList('Tabla de Averías del Cañón Infernal (Hellcannon Misfire Table)', 'D6', [['1', '¡Liberado al fin! Toda unidad (amiga o enemiga) a 3D6" sufre D6 impactos de F5 FP−1; el Cañón Infernal se retira como baja'], ['2-4', '¡Ñam! Se retira uno de sus Sirvientes enanos del Caos'], ['5-6', '¡Sangre! Rompe las cadenas y se mueve 3D6" con Movimiento aleatorio']]);
+let TB_HELLMF = tbList('Tabla de Averías del Cañón Infernal (Hellcannon Misfire Table)', 'D6', [['1', '¡Liberado al fin! Toda unidad (amiga o enemiga) a 3D6" sufre D6 impactos de F5 Penetración−1; el Cañón Infernal se retira como baja'], ['2-4', '¡Ñam! Se retira uno de sus Sirvientes enanos del Caos'], ['5-6', '¡Sangre! Rompe las cadenas y se mueve 3D6" con Movimiento aleatorio']]);
 let ART = [2, 4, 6, 8, 10, 'M'];
 let artDie = (s) => ART[rzD6(s, 'artDie:1') - 1];
 // dado de artillería de una máquina con Runas de Forja (un solo uso por runa: repite una Avería)
@@ -4809,7 +4809,7 @@ function harpoonSel(s, u, target, o, mu = []) {
   if (q && !o.standShoot) { const xr = Math.max(0, ...mu.filter((w) => w.hpGrp === 'xb').map((w) => w.range || 0)); if (unitDist(u, target) > xr) return 'hp'; } // solo el arma de la dotación alcanza
   const o2 = ['hp', 'xb'], dd = s.askMode?.[u.owner] ? (D(target).tt === 'behemoth' || D(target).cat === 'mon' || (D(target).W || 1) >= 3 || (q && (svOf(target) <= 4 || D(target).cat === 'mach')) ? 'hp' : 'xb') : aiPick(s, u.owner, q?.kind || 'harpoon', o2);
   if (q) return askH(s, u.owner, 'hpn' + u.id + ':' + (o.standShoot ? 'ss' : 'sh'), q.title, `${u.name}: ${q.msg}`, [['hp', q.yes], ['xb', q.no]], dd);
-  return askH(s, u.owner, 'hpn' + u.id + ':' + (o.standShoot ? 'ss' : 'sh'), 'Arpón devastador', `${u.name}: ¿uno de los Maestros de Bestias dispara el arpón devastador (24", F6, FP −3, Heridas múltiples (D3)) en lugar de su ballesta de repetición?`, [['hp', 'Sí, dispara el arpón'], ['xb', 'No, todos con ballesta de repetición']], dd);
+  return askH(s, u.owner, 'hpn' + u.id + ':' + (o.standShoot ? 'ss' : 'sh'), 'Arpón devastador', `${u.name}: ¿uno de los Maestros de Bestias dispara el arpón devastador (24", F6, Penetración −3, Heridas múltiples (D3)) en lugar de su ballesta de repetición?`, [['hp', 'Sí, dispara el arpón'], ['xb', 'No, todos con ballesta de repetición']], dd);
 }
 function crewWpnSel(s, u, mu, target, o) {
   const cws = mu.filter((w) => w.cw && (unitDist(u, target) <= w.range || o.standShoot)); if (!cws.length) return null;
@@ -4897,7 +4897,7 @@ function resolveShot0(s, u, target, ev, { standShoot = false } = {}) {
     u.lastShotT = s.turn;
   }
   // Lanzavirotes de repetición: ráfaga (D3+3 disparos) contra tropas de una Herida
-  let r = r0.rapid && (u.rapidSel === undefined || u.rapidSel === null ? askH(s, u.owner, 'rapid' + u.id, 'Ráfaga del lanzavirotes de repetición', `${u.name} dispara a ${target.name}. «En lugar de disparar normalmente» (Core p.223) puede lanzar una ráfaga: D3+3 virotes (F4, FP −1, Perforante 1) contra el mismo blanco. ¿Dispara en ráfaga?`, [['y', 'Ráfaga (D3+3 virotes pequeños)'], ['n', 'Disparo normal (virote grande, atraviesa filas)']], td.W === 1 && !has(target, 'large') ? 'y' : 'n') === 'y' : !!u.rapidSel) ? { // Core p.223: Ráfaga a elección del jugador (la IA usa el criterio automático)
+  let r = r0.rapid && (u.rapidSel === undefined || u.rapidSel === null ? askH(s, u.owner, 'rapid' + u.id, 'Ráfaga del lanzavirotes de repetición', `${u.name} dispara a ${target.name}. «En lugar de disparar normalmente» (Core p.223) puede lanzar una ráfaga: D3+3 virotes (F4, Penetración −1, Perforante 1) contra el mismo blanco. ¿Dispara en ráfaga?`, [['y', 'Ráfaga (D3+3 virotes pequeños)'], ['n', 'Disparo normal (virote grande, atraviesa filas)']], td.W === 1 && !has(target, 'large') ? 'y' : 'n') === 'y' : !!u.rapidSel) ? { // Core p.223: Ráfaga a elección del jugador (la IA usa el criterio automático)
     ...r0, ...r0.rapid, dmg: 0, through: false } : r0;
   const rwWpn = (rr) => rr.range >= 24 && (rr.sr || []).includes('ponderous'); // las runas de arma de ingeniero solo se inscriben en una ballesta o un arcabuz
   const rwI = itemsOf(u).filter((i) => !i.rwRune || rwWpn(r));
@@ -4946,7 +4946,7 @@ function resolveShot0(s, u, target, ev, { standShoot = false } = {}) {
     const fk = flameAsk(s, u, target, off, r.fireCol ? 'columna de fuego' : 'arma de aliento');
     hits = flameHits(s, u, target, off, null, fk);
     const loF = {}, csF = tplChampSplit(s, target, hits, loF), hT = csF.troop; // v899 C6b: el campeón bajo la plantilla de llama hace «¡Cuidado, señor!» (Core p.199): troop = impactos al resto de la unidad; champ = 1 si el impacto es suyo
-    // Dragón bicéfalo (Dragón del Caos): Fuego Oscuro (F4 FP −1) o Humos de Contagio (F2 sin salvación por armadura)
+    // Dragón bicéfalo (Dragón del Caos): Fuego Oscuro (F4 Penetración −1) o Humos de Contagio (F2 sin salvación por armadura)
     // Aliento del Cambio (Galrauch, una vez por partida): chequeo de Resistencia por modelo impactado; si lo falla, es baja
     const gMode = askH(s, u.owner, 'gal' + u.id, 'Dragón bicéfalo', `${u.name}: ¿qué aliento usa este turno?`, [['fire', 'Fuego Oscuro del Caos'], ['fumes', 'Humos de Contagio'], ...(r.boc && !u.used?.boc && !r.fireCol ? [['change', 'Aliento del Cambio (una vez por partida)']] : [])], 'fire'); // v831 (RH p.75; aj_chaos p.: «may use either … It cannot use both during the same turn»; Aliento del Cambio «once per game, instead of»): popup en el momento (antes preferencia previa galrMode)
     const bocUse = !!r.boc && !u.used?.boc && gMode === 'change' && !r.fireCol;
@@ -5166,7 +5166,7 @@ function resolveShot0(s, u, target, ev, { standShoot = false } = {}) {
     shotsTxt = hit ? 'plantilla centrada' : indD !== null ? `fuego indirecto: plantilla desviada ${indD}"` : `plantilla desviada ${die}"`;
     if (loB.txt) shotsTxt += `, ${loB.txt}`;
     if (under > 0) {
-      // Core p.95: solo el modelo bajo el agujero central sufre el impacto reforzado (F/FP entre paréntesis y Heridas múltiples); si ninguno está bajo el agujero, todos reciben el impacto normal
+      // Core p.95: solo el modelo bajo el agujero central sufre el impacto reforzado (F/Penetración entre paréntesis y Heridas múltiples); si ninguno está bajo el agujero, todos reciben el impacto normal
       const center = hInfo.hole ? woundAndSave(s, target, 1, r.cs || 8, r.cap ?? 3, { alwaysW: wopts.alwaysW || 0, noArmour: !!wopts.noArmour, ab: r.ab || 0, dmg: r.dmg || 'D3+1', flaming: wopts.flaming, magical: wopts.magical }) : { through: 0 };
       const rest = woundAndSave(s, target, hInfo.hole ? under - 1 : under, r.s || 4, r.ap ?? 1, { alwaysW: wopts.alwaysW || 0, noArmour: !!wopts.noArmour, ab: r.ab || 0, flaming: wopts.flaming, magical: wopts.magical });
       wounds = center.through + rest.through;
@@ -5431,7 +5431,7 @@ function flyOverCount(s, u, from, dest) {
   }
   return cnt;
 }
-let FLY_K = { dive: ['Bombardeo en picado', 'D6 impactos de F3, FP −1 por cada modelo que la sobrevoló (cada 1 natural: −1 Herida propia); una vez por partida'], wake: ['Estela de fuego', 'D6 impactos de F4, FP −1, flamígeros'], rocks: ['Arrojar rocas', 'D3 impactos de F4 por cada modelo que la sobrevoló; una vez por partida'], slash: ['Ataque de cuchillas', 'D3 impactos de F4 por cada modelo que la sobrevoló'], bomb: ['Bombardeo', 'tabla de Bombardeo (F4, FP −1)'], sky: ['Bombas de Linterna Celeste', 'tabla de Bombardeo (F5, FP −2); una vez por partida'], reap: ['Segadores Espectrales', '1 impacto de F4 sin armadura, flamígero y mágico por cada modelo que la sobrevoló'] };
+let FLY_K = { dive: ['Bombardeo en picado', 'D6 impactos de F3, Penetración −1 por cada modelo que la sobrevoló (cada 1 natural: −1 Herida propia); una vez por partida'], wake: ['Estela de fuego', 'D6 impactos de F4, Penetración −1, flamígeros'], rocks: ['Arrojar rocas', 'D3 impactos de F4 por cada modelo que la sobrevoló; una vez por partida'], slash: ['Ataque de cuchillas', 'D3 impactos de F4 por cada modelo que la sobrevoló'], bomb: ['Bombardeo', 'tabla de Bombardeo (F4, Penetración −1)'], sky: ['Bombas de Linterna Celeste', 'tabla de Bombardeo (F5, Penetración −2); una vez por partida'], reap: ['Segadores Espectrales', '1 impacto de F4 sin armadura, flamígero y mágico por cada modelo que la sobrevoló'] };
 function flyAttacks(s, u, from, dest, ev) {
   if (!u || u.models <= 0 || u.fleeing || !has(u, 'flyer')) return;
   const ks = [];
@@ -5481,7 +5481,7 @@ function flyHit(s, u, k, tgt, nOver, ev) {
     return;
   }
   if (k === 'rocks' || k === 'slash') { if (k === 'rocks') { itemUsed(u, 'rocks'); u.used.rocks = 1; } for (let m = 0; m < nOver * (D(u).slashN || 1); m++) hits += rzD3(s, 'flyHit:3'); }
-  else if (k === 'wake') hits = rzD6(s, 'flyHit:4'); // Estela de fuego (Fénix Flamígero): D6 impactos F4, FP −1, flamígeros
+  else if (k === 'wake') hits = rzD6(s, 'flyHit:4'); // Estela de fuego (Fénix Flamígero): D6 impactos F4, Penetración −1, flamígeros
   else { itemUsed(u, 'dive'); u.used.dive = 1; for (let m = 0; m < nOver; m++) { const r = rzD6(s, 'flyHit:5'); hits += r; if (r === 1) ones++; } }
   const before = tgt.models, rs = woundAndSave(s, tgt, hits, k === 'dive' ? 3 : 4, k === 'rocks' || k === 'slash' ? 0 : 1, { ranged: true, flaming: k === 'wake' });
   applyWounds(tgt, rs.through);
@@ -5508,13 +5508,13 @@ function destroy(s, u, ev) {
     announce(s, ev, `${u.name}: cae en forma Dragón y revierte a forma Humana con ${u.wounds} Herida(s)`, { k: 'hold', id: u.id, owner: u.owner });
     return;
   }
-  if (has(u, 'infested') && !u.demiseDone) { // Infestado (Terrorgheist): al perder su última Herida, toda unidad en contacto de peana (amiga o enemiga) sufre D6 impactos F2 FP −1
+  if (has(u, 'infested') && !u.demiseDone) { // Infestado (Terrorgheist): al perder su última Herida, toda unidad en contacto de peana (amiga o enemiga) sufre D6 impactos F2 Penetración −1
     u.demiseDone = true;
     for (const e of s.units.filter((x) => x.models > 0 && x.id !== u.id && unitDist(u, x) < CONTACT)) { const n = rzD6(s, 'destroy:3'), b0 = e.models, rs = woundAndSave(s, e, n, 2, 1, {}); applyWounds(e, rs.through); logE(ev, `Infestado: ${e.name} sufre ${n} impactos F2 → ${b0 - e.models} bajas`, { k: 'hit', id: u.id, target: e.id, owner: u.owner, wounds: rs.through, at: { x: e.x, y: e.y } }); if (e.models <= 0) destroy(s, e, ev); }
   }
   if (has(u, 'explosiveDemise') && !u.demiseDone) { // Final explosivo (Dragón Warpfire)
     u.demiseDone = true;
-    for (const e of s.units.filter((x) => x.models > 0 && x.id !== u.id && unitDist(u, x) <= 6)) { const n = rzD6(s, 'destroy:4'), b0 = e.models, rs = woundAndSave(s, e, n, 5, 2, {}); applyWounds(e, rs.through); announce(CUR, ev, `¡${u.name} estalla en fuego de disformidad! ${e.name}: ${n} impactos F5, FP −2 (${b0 - e.models} bajas)`, { k: 'hit', id: e.id, owner: e.owner }); if (e.models <= 0) destroy(s, e, ev); }
+    for (const e of s.units.filter((x) => x.models > 0 && x.id !== u.id && unitDist(u, x) <= 6)) { const n = rzD6(s, 'destroy:4'), b0 = e.models, rs = woundAndSave(s, e, n, 5, 2, {}); applyWounds(e, rs.through); announce(CUR, ev, `¡${u.name} estalla en fuego de disformidad! ${e.name}: ${n} impactos F5, Penetración −2 (${b0 - e.models} bajas)`, { k: 'hit', id: e.id, owner: e.owner }); if (e.models <= 0) destroy(s, e, ev); }
   }
   if (u.type === 'dw_cart_miner' && s.phase === 'combat' && !u.demiseDone) { // Carro de Minero: explota con 4+
     u.demiseDone = true;
@@ -5522,7 +5522,7 @@ function destroy(s, u, ev) {
   }
   if (has(u, 'scarabPrince') && !u.scarabDone) { // Príncipe Escarabajo (Apophas)
     u.scarabDone = true; const rg = rzD6(s, 'destroy:7') + rzD6(s, 'destroy:8');
-    for (const e of s.units.filter((x) => x.models > 0 && x.owner !== u.owner && unitDist(u, x) <= rg)) { const n = rzD6(s, 'destroy:9') + rzD6(s, 'destroy:10'), b0 = e.models, rs = woundAndSave(s, e, n, 2, 1, {}); applyWounds(e, rs.through); announce(CUR, ev, `¡Los escarabajos de ${u.name} se abalanzan sobre ${e.name}! ${n} impactos F2, FP −1 (${b0 - e.models} bajas)`, { k: 'hit', id: e.id, owner: e.owner }); if (e.models <= 0) destroy(s, e, ev); }
+    for (const e of s.units.filter((x) => x.models > 0 && x.owner !== u.owner && unitDist(u, x) <= rg)) { const n = rzD6(s, 'destroy:9') + rzD6(s, 'destroy:10'), b0 = e.models, rs = woundAndSave(s, e, n, 2, 1, {}); applyWounds(e, rs.through); announce(CUR, ev, `¡Los escarabajos de ${u.name} se abalanzan sobre ${e.name}! ${n} impactos F2, Penetración −1 (${b0 - e.models} bajas)`, { k: 'hit', id: e.id, owner: e.owner }); if (e.models <= 0) destroy(s, e, ev); }
   }
   // Runa Maestra de Inmolación: el cañón caído en combate estalla contra las unidades en contacto
   if (s.phase === 'combat' && D(u).cat === 'mach' && itemsOf(u).some((i) => i.immol) && !u.immolDone) {
@@ -5549,7 +5549,7 @@ function destroy(s, u, ev) {
       const wp = rollOff(s, { k: 'timber', o: u.owner, n: u.name }), mine = wp === u.owner ? 1 : 0, theirs = 1 - mine;
       const score = (arc) => foes.filter((e) => arcOf(e) === arc).reduce((t, e) => t + (e.owner === wp ? -1 : 1) * usOf(e), 0);
       const AR = [['front', 'Frente'], ['left', 'Flanco izquierdo'], ['right', 'Flanco derecho'], ['rear', 'Retaguardia']], best = AR.map((x) => x[0]).sort((p, q) => score(q) - score(p))[0];
-      const arc = askH(s, wp, 'tb' + u.id, '¡Timmm-berrr!', `${u.name} cae (tirada ${mine > theirs ? 'ganada por su controlador' : 'ganada por el rival'}). ¿Sobre qué arco cae? (D6 impactos de F${D(u).S}, FP −1 a toda unidad en contacto en ese arco)`, AR.map(([k, l]) => [k, `${l}: ${foes.filter((e) => arcOf(e) === k).map((e) => e.name).join(', ') || 'nadie'}`]), best);
+      const arc = askH(s, wp, 'tb' + u.id, '¡Timmm-berrr!', `${u.name} cae (tirada ${mine > theirs ? 'ganada por su controlador' : 'ganada por el rival'}). ¿Sobre qué arco cae? (D6 impactos de F${D(u).S}, Penetración −1 a toda unidad en contacto en ese arco)`, AR.map(([k, l]) => [k, `${l}: ${foes.filter((e) => arcOf(e) === k).map((e) => e.name).join(', ') || 'nadie'}`]), best);
       logE(ev, `¡Timmm-berrr! ${u.name} cae sobre su ${({ front: 'frente', rear: 'retaguardia', left: 'flanco izquierdo', right: 'flanco derecho' })[arc]}`, { k: 'hold', id: u.id, owner: u.owner });
       for (const e of foes.filter((x) => arcOf(x) === arc)) {
         const hits = rzD6(s, 'destroy:19'), res = woundAndSave(s, e, hits, D(u).S, 1, {}), before = e.models, w0 = e.wounds;
@@ -5809,7 +5809,7 @@ function pushAway(s, u, dirAng, dist, ev) {
       if (u.fleeing) hiddenDie(s, u, ev);
       if (s.winter && u.owner === 1 && corners(u).some((q) => q.x >= TABLE_W - 0.05) && winterEscape(s, u, ev)) return false;
       if (kralDead(s, u)) { u.escaped = true; logE(ev, `${u.name} se abre paso y escapa de la emboscada (+50 PV)`, { k: 'destroy', id: u.id, owner: u.owner, x: u.x, y: u.y }); u.models = 0; u.wounds = 0; return false; }
-      logE(ev, `${u.name} huye fuera de la mesa y se dispersa`, { k: 'destroy', id: u.id, owner: u.owner, x: u.x, y: u.y });
+      u.fledOff = true; logE(ev, `${u.name} huye fuera de la mesa y se dispersa (cuenta como destruida: 100 % de sus puntos para el rival, Core «Dead or Fled»)`, { k: 'destroy', id: u.id, owner: u.owner, x: u.x, y: u.y });
       for (const j of (u.joined || [])) if (j.models > 0) { logE(ev, `${j.name} huye fuera de la mesa con ${u.name} (Core p.206 «Fleeing units»: el personaje huye con la unidad)`, { k: 'destroy', id: j.id, owner: j.owner, x: u.x, y: u.y }); j.models = 0; j.wounds = 0; } // v959: el personaje unido sale con ella (antes quedaba solo y solapado sobre la mesa)
       u.models = 0; u.wounds = 0; return false;
     }
@@ -5835,7 +5835,7 @@ function pushAway(s, u, dirAng, dist, ev) {
     if (!inTable(u, TABLE_W, TABLE_H)) {
       if (s.block && !has(u, 'flyer') && !has(u, 'ethereal')) { u.x -= Math.cos(dirAng) * 0.5; u.y -= Math.sin(dirAng) * 0.5; break; }
       if (kralDead(s, u)) { u.escaped = true; logE(ev, `${u.name} se abre paso y escapa de la emboscada (+50 PV)`, { k: 'destroy', id: u.id, owner: u.owner, x: u.x, y: u.y }); u.models = 0; u.wounds = 0; return false; }
-      logE(ev, `${u.name} huye fuera de la mesa y se dispersa`, { k: 'destroy', id: u.id, owner: u.owner, x: u.x, y: u.y });
+      u.fledOff = true; logE(ev, `${u.name} huye fuera de la mesa y se dispersa (cuenta como destruida: 100 % de sus puntos para el rival, Core «Dead or Fled»)`, { k: 'destroy', id: u.id, owner: u.owner, x: u.x, y: u.y });
       for (const j of (u.joined || [])) if (j.models > 0) { logE(ev, `${j.name} huye fuera de la mesa con ${u.name} (Core p.206 «Fleeing units»: el personaje huye con la unidad)`, { k: 'destroy', id: j.id, owner: j.owner, x: u.x, y: u.y }); j.models = 0; j.wounds = 0; } // v959: el personaje unido sale con ella (antes quedaba solo y solapado sobre la mesa)
       u.models = 0; u.wounds = 0; return false;
     }
@@ -6469,17 +6469,17 @@ function chargeImpacts(s, u, t, dist, ev, riderPass = false) { // riderPass: FAQ
     if (u.chargeObsK === turnKey(s)) return; // FAQ: carga contra un defensor de obstáculo lineal bajo: sin contacto de peana con el enemigo, sin Impactos de carga
     const hb = [u, ...(u.joined || [])].find((x) => x.models > 0 && itemsOf(x).some((i) => i.headbutt));
     const ii = [u, ...(u.joined || [])].find((x) => x.models > 0 && itemsOf(x).some((i) => i.impactIt));
-    let imp = riderPass ? ((ii || hb) && !fx(u, 'incorp') ? (ii ? { ...itemsOf(ii).find((i) => i.impactIt).impactIt, S: D(ii).S } : { n: '1', S: D(hb).S, ap: 2 }) /* v1039 (FAQ Core p.12: «If a rider has their own Impact Hits (X) special rule, these are made separately by the rider»): el Impacto (1) con FP −2 del 'Eadbuttin' 'At también es aparte del de la montura/carro */ : null) : fx(u, 'incorp') ? null : ((u.allyList ?? s.lists?.[u.owner]) === 'nomad' && (u.type === 'boar_riders') ? { n: '1', S: 3, ap: 1, perModel: true } : (u.allyList ?? s.lists?.[u.owner]) === 'nomad' && D(u).cat === 'char' && D(u).mount && D(u).tt !== 'heavyChar' && D(u).sr.includes('tusker') ? { n: '1', S: 3, ap: 1 } : null) /* v900 C7 (aj_orcs2.txt:690-695): «Hit 'em Fast» solo para modelos montados en Jabalí de guerra; el Jefe en Carro de Jabalíes conserva los Impactos (D6+1) del carro */ || D(u).impact || (hb ? { n: '1', S: D(hb).S, ap: 2 } : null) || (ii ? { ...itemsOf(ii).find((i) => i.impactIt).impactIt, S: D(ii).S } : null) || (bannersOf(u).some((b) => b.impact1) && D(u).cat !== 'mach' ? { n: '1', S: D(u).S, ap: 0, perModel: true } : null);
+    let imp = riderPass ? ((ii || hb) && !fx(u, 'incorp') ? (ii ? { ...itemsOf(ii).find((i) => i.impactIt).impactIt, S: D(ii).S } : { n: '1', S: D(hb).S, ap: 2 }) /* v1039 (FAQ Core p.12: «If a rider has their own Impact Hits (X) special rule, these are made separately by the rider»): el Impacto (1) con Penetración −2 del 'Eadbuttin' 'At también es aparte del de la montura/carro */ : null) : fx(u, 'incorp') ? null : ((u.allyList ?? s.lists?.[u.owner]) === 'nomad' && (u.type === 'boar_riders') ? { n: '1', S: 3, ap: 1, perModel: true } : (u.allyList ?? s.lists?.[u.owner]) === 'nomad' && D(u).cat === 'char' && D(u).mount && D(u).tt !== 'heavyChar' && D(u).sr.includes('tusker') ? { n: '1', S: 3, ap: 1 } : null) /* v900 C7 (aj_orcs2.txt:690-695): «Hit 'em Fast» solo para modelos montados en Jabalí de guerra; el Jefe en Carro de Jabalíes conserva los Impactos (D6+1) del carro */ || D(u).impact || (hb ? { n: '1', S: D(hb).S, ap: 2 } : null) || (ii ? { ...itemsOf(ii).find((i) => i.impactIt).impactIt, S: D(ii).S } : null) || (bannersOf(u).some((b) => b.impact1) && D(u).cat !== 'mach' ? { n: '1', S: D(u).S, ap: 0, perModel: true } : null);
     if (imp && D(u).tt === 'heavyChar') imp = { ...imp, ap: Math.max(imp.ap || 0, 2) }; // Ruedas con guadañas (Core p.195): los Impactos de un carro pesado tienen Perforación -2
     if (imp && u.mark === 'tzeentch' && !chMarkGate(u, D(u))) imp = { ...imp, flaming: true }; // Marca de Tzeentch (rh.txt:3541+): los modelos marcados tienen Ataques flamígeros (también los Impactos de carga); en un personaje en carro solo si se ha pagado la Marca del carro
-    if (imp && has(u, 'stampede')) imp = { ...imp, ap: 2 }; // Estampida (Enanos del Caos Legacy): los Impactos tienen FP -2
+    if (imp && has(u, 'stampede')) imp = { ...imp, ap: 2 }; // Estampida (Enanos del Caos Legacy): los Impactos tienen Penetración -2
     if (imp && has(u, 'ogreCharge')) imp = { ...imp, ap: (imp.ap || 0) + rankBonus(u) };
     if (imp && has(u, 'thunderCharge')) imp = { ...imp, ap: Math.max(imp.ap || 0, 2) };
     if (imp && has(u, 'mournfangCharge')) imp = { ...imp, ap: Math.max(imp.ap || 0, 1), ab: Math.max(imp.ab || 0, 1) };
-    if (imp && itemsOf(u).some((i) => i.rulership)) imp = { ...imp, ap: Math.max(imp.ap || 0, 2), magical: true }; // Icono del Gobierno: FP −2 y Ataques mágicos
+    if (imp && itemsOf(u).some((i) => i.rulership)) imp = { ...imp, ap: Math.max(imp.ap || 0, 2), magical: true }; // Icono del Gobierno: Penetración −2 y Ataques mágicos
     if (imp && has(u, 'whirlDeath')) { const PW = attackProfile(u, t); imp = { ...imp, S: PW.S, ap: PW.ap, ab: PW.ab || 0, ...(PW.flaming ? { flaming: true } : {}), ...(itemsOf(u).length ? { magical: true } : {}), dmg: PW.mw || 0, rr1: !!PW.rr1, rrw: !!PW.rrw, wnd: Math.min(PW.wnd ?? 7, 4), ...(PW.noArm ? { noArmour: true } : {}), ...(PW.noWard ? { noWard: true } : {}) }; } // Torbellino de muerte: los Impactos usan el perfil de sus hojas giratorias (con sus runas)
     if (imp && dist >= 3 && t.models > 0) {
-      ackA(s, [u.owner, t.owner], 'imp:' + u.id + ':' + t.id + (riderPass ? 'r' : ''), 'Impactos de carga', `${u.name} ha cargado a ${t.name} (${dist.toFixed(1)}"): causa automáticamente ${imp.n} impacto${imp.n === '1' ? '' : 's'} de Fuerza ${imp.S}${imp.ap ? ' y FP −' + imp.ap : ''} (Core p.99); después se tira para herir.`);
+      ackA(s, [u.owner, t.owner], 'imp:' + u.id + ':' + t.id + (riderPass ? 'r' : ''), 'Impactos de carga', `${u.name} ha cargado a ${t.name} (${dist.toFixed(1)}"): causa automáticamente ${imp.n} impacto${imp.n === '1' ? '' : 's'} de Fuerza ${imp.S}${imp.ap ? ' y Penetración −' + imp.ap : ''} (Core p.99); después se tira para herir.`);
       const im = imp, nh = Array.from({ length: im.perModel ? Math.max(1, Math.min(u.models, dims(u).files)) : 1 }, () => rzExpr(s, 'chargeImpacts:1', im.n)).reduce((a, b) => a + b, 0), nh0 = (((u.allyList ?? s.lists?.[u.owner]) === 'royalhost' && ['lightChar', 'heavyChar'].includes(D(u).tt) /* v1038: solo tipo de tropa Carro («Chariot»); /char/i admitía también el tipo Personaje («Character») */ && s.units.some((g) => g.models > 0 && !g.fleeing && g.owner === u.owner && [g, ...joinedLive(g)].some((m) => m.models > 0 && D(m).general && cmdIn(g, u, m)))) ? (() => { /* v900 C7 (aj_tk2.txt:677-678 «may re-roll the dice»): la repetición es OPCIONAL (decisión del jugador con la tirada a la vista; la IA repite si el resultado queda por debajo de la media) */ const nDice = im.perModel ? Math.max(1, Math.min(u.models, dims(u).files)) : 1, mean = nDice * (() => { try { return Function('return ' + String(im.n).replace(/(\d*)D(\d)/g, (m, n, f) => `(${n || 1}*${(+f + 1) / 2})`))(); } catch { return 3; } })(), low = nh < mean, dd = s.askMode?.[u.owner] ? (low ? 'y' : 'n') : aiPick(s, u.owner, 'grindDown', low ? ['y', 'n'] : ['n', 'y']); if (askH(s, u.owner, 'gtd' + u.id, 'Machácalos', `${u.name} ha causado ${nh} impactos de impacto (media ${mean.toFixed(1)}). ¿Repite la tirada de impactos (Machácalos, Hueste Real)?`, YN, dd) !== 'y') return nh; const r2 = Array.from({ length: nDice }, () => rzExpr(s, 'chargeImpacts:2', im.n)).reduce((a, b) => a + b, 0); logE(ev, `Machácalos: ${u.name} repite los impactos (${nh} → ${r2})`, { k: 'hold', id: u.id, owner: u.owner }); return r2; })() : nh), rs = woundAndSave(s, t, nh0, im.S, Math.max(im.ap || 0, has(u, 'bullgors') ? 1 : 0), { ab: Math.max(im.ab || 0, natAb(u)), rrw: u.banner === 'okl_bull' || !!im.rrw, ...(im.dmg ? { dmg: im.dmg } : {}), ...(im.rr1 ? { rerollOnes: true } : {}), wnd: has(u, 'whirlDeath') ? (im.wnd ?? 4) : 7, alloc: true, ...(im.noArmour ? { noArmour: true } : {}), ...(im.noWard ? { noWard: true } : {}), ...(im.flaming ? { flaming: true } : {}), ...(im.magical ? { magical: true } : {}) }), before = t.models;
       if (has(u, 'gorefeast')) { let hl = 0; for (let k = 0; k < rs.through; k++) if (rzD6(s, 'chargeImpacts:3') === 6) hl++; const c0 = [u, ...joinedLive(u)].find((m) => m.models > 0 && D(m).sr.includes('gorefeast')) || u; if (hl && c0.wounds < c0.models * D(c0).W) { c0.wounds = Math.min(c0.models * D(c0).W, c0.wounds + hl); logE(ev, `${c0.name}: Banquete de sangre, recupera ${hl} Heridas`, { k: 'hold', id: c0.id, owner: c0.owner }); } }
       applyWounds(t, rs.through);
@@ -6982,12 +6982,12 @@ function miscast1(s, u, ev) {
       return false;
     }
   }
-  if (itemsOf(u).some((i) => i.cupped)) { // Manos Ahuecadas de los Ancestrales: D6; con 2+ plantilla de 3" sobre un personaje enemigo (F6 FP −2) en lugar de la tabla
+  if (itemsOf(u).some((i) => i.cupped)) { // Manos Ahuecadas de los Ancestrales: D6; con 2+ plantilla de 3" sobre un personaje enemigo (F6 Penetración −2) en lugar de la tabla
     const q = rzD6(s, 'miscast1:2');
     if (q >= 2) {
       const chs = alive(s, 1 - u.owner).filter((h) => [h, ...joinedLive(h)].some((m) => m.models > 0 && D(m).cat === 'char')).sort((a, b) => unitPts(b) - unitPts(a));
       // «the bearer … nominates an enemy character» (leg_lizardmen.txt:824-825): elección del jugador en el momento (popup); la IA toma el valor aprendido, por defecto el de más puntos
-      const chId = chs.length > 1 ? askH(s, u.owner, 'cup' + u.id, 'Manos Ahuecadas de los Ancestrales', `${u.name} desvía el percance (D6 ${q}). ¿Qué personaje enemigo designa? (plantilla de 3", F6 FP −2)`, chs.map((h) => [h.id, h.name]), chs[0].id) : chs[0]?.id; const ch = chs.find((h) => h.id === chId) || chs[0];
+      const chId = chs.length > 1 ? askH(s, u.owner, 'cup' + u.id, 'Manos Ahuecadas de los Ancestrales', `${u.name} desvía el percance (D6 ${q}). ¿Qué personaje enemigo designa? (plantilla de 3", F6 Penetración −2)`, chs.map((h) => [h.id, h.name]), chs[0].id) : chs[0]?.id; const ch = chs.find((h) => h.id === chId) || chs[0];
       if (ch) {
         logE(ev, `Manos Ahuecadas de los Ancestrales: ${u.name} desvía el desastre (${q}) sobre un personaje de ${ch.name}`, { k: 'cast', id: u.id, owner: u.owner, ok: false, miscast: true, to: { x: ch.x, y: ch.y } });
         for (const x of alive(s)) { const n = blastCount(s, x, ch.x, ch.y, 1.5); if (n <= 0) continue; const res = woundAndSave(s, x, n, 6, 2, {}); applyWounds(x, res.through); if (x.models <= 0 && s.units.includes(x)) destroy(s, x, ev); }
@@ -7004,7 +7004,7 @@ function miscast1(s, u, ev) {
   if (nearWay(s, u)) r -= 2; // Conductos arcanos: −2 en la tabla de disfunciones
   if (itemsOf(u).some((i) => i.id === 'earthing_rod' || i.name === 'Vara de Toma de Tierra') && !itemUsed(u, 'earth') && askH(s, u.owner, 'er' + u.id, 'Vara de Toma de Tierra', `${u.name}: tirada de la tabla de percances = ${r}. ¿Usa la Vara de Toma de Tierra (un solo uso) para repetirla?`, YN, r <= 7 ? 'y' : 'n') === 'y') { u.used.earth = 1; /* v839 (core.txt:11188-11189 «a Wizard can use the Earthing Rod to re-roll»): opcional, se pregunta en el momento */ r = rzD2(s, 'miscast1:9').reduce((a, b) => a + b, 0); logE(ev, `${u.name} usa la Vara de Toma de Tierra y repite la tirada de Desastre`, { k: 'hold', id: u.id, owner: u.owner }); }
   if (r <= 6) {
-    // Core p.109: plantilla de 5" (2-4: F10 FP−4) o 3" (5-6: F6 FP−2) centrada en el Mago; cada modelo bajo la plantilla recibe UN impacto
+    // Core p.109: plantilla de 5" (2-4: F10 Penetración−4) o 3" (5-6: F6 Penetración−2) centrada en el Mago; cada modelo bajo la plantilla recibe UN impacto
     const S = r <= 4 ? 10 : 6, R = r <= 4 ? 2.5 : 1.5;
     const hitUnit = (x, own) => {
       let n = blastCount(s, x, u.x, u.y, R); if (own) n = Math.max(1, n); if (n <= 0) return;
@@ -7108,7 +7108,7 @@ function tryDispel(s, caster, total, perfect, ev, spType = null, boundPL = 0, no
       return false;
     }
     const cit = itemsOf(cand);
-    const sceptreAfter = () => { if (x === y && cand.models > 0 && cit.some((i) => i.sceptre)) { const rsd = woundAndSave(s, cand, 1, 10, 3, {}); applyWounds(cand, rsd.through); announce(CUR, ev, `Cetro de Poder: ${cand.name} sufre un impacto F10 FP −3 por su doble natural al disipar (${rsd.through} heridas)`, { k: 'hit', id: cand.id, owner: cand.owner }); if (cand.models <= 0) destroy(s, cand, ev); } }; // tras resolver los efectos de la tirada
+    const sceptreAfter = () => { if (x === y && cand.models > 0 && cit.some((i) => i.sceptre)) { const rsd = woundAndSave(s, cand, 1, 10, 3, {}); applyWounds(cand, rsd.through); announce(CUR, ev, `Cetro de Poder: ${cand.name} sufre un impacto F10 Penetración −3 por su doble natural al disipar (${rsd.through} heridas)`, { k: 'hit', id: cand.id, owner: cand.owner }); if (cand.models <= 0) destroy(s, cand, ev); } }; // tras resolver los efectos de la tirada
     if (cit.some((i) => i.becalm) && cand.becK !== turnKey(s) && !((x === 6 && y === 6) || x + y + dMod(cand) > total)) { cand.becK = turnKey(s); if (x <= y) x = rzD6(s, 'tryDispel:6'); else y = rzD6(s, 'tryDispel:7'); } // Cogitación Apaciguadora: una vez por turno repite uno de los D6 al disipar
     if (cit.some((i) => i.dispRR) && cand.drrKey !== s.turn && !((x === 6 && y === 6) || x + y + dMod(cand) > total)) { cand.drrKey = s.turn; [x, y] = rzD2(s, 'tryDispel:8'); logE(ev, `${cand.name} usa el Pergamino de Disrupción: repite la tirada de dispersión`, { k: 'hold', id: cand.id, owner: cand.owner }); } // Pergamino de Disrupción: una vez por turno
     if (cit.some((i) => i.idol) && cand.idolKey !== s.turn && !((x === 6 && y === 6) || x + y + dMod(cand) > total)) { cand.idolKey = s.turn; [x, y] = rzD2(s, 'tryDispel:9'); }
@@ -7236,7 +7236,7 @@ function applySpell0(s, u, key, t, ev) {
     if (c.models <= 0 && s.units.includes(c)) { destroy(s, c, ev); friendsPanicDestroyed(s, c, ev); }
     return;
   }
-  if (sp.effect === 'strangle') { // Raíz Estranguladora: línea recta de 4D6" desde la peana del lanzador; cada modelo enemigo bajo ella sufre D3 impactos F3 FP −2
+  if (sp.effect === 'strangle') { // Raíz Estranguladora: línea recta de 4D6" desde la peana del lanzador; cada modelo enemigo bajo ella sufre D3 impactos F3 Penetración −2
     const hh = hostOf(s, u) || u, L = rzD6(s, 'applySpell0:4') + rzD6(s, 'applySpell0:5') + rzD6(s, 'applySpell0:6') + rzD6(s, 'applySpell0:7'), ang = Math.atan2(t.y - hh.y, t.x - hh.x), rr = Math.max(dims(hh).w, dims(hh).d) / 2;
     const x0 = hh.x + Math.cos(ang) * rr, y0 = hh.y + Math.sin(ang) * rr, x1 = x0 + Math.cos(ang) * L, y1 = y0 + Math.sin(ang) * L;
     let tot = 0, tags = [];
@@ -7286,7 +7286,7 @@ function applySpell0(s, u, key, t, ev) {
     if (dT && dT.k === 'c') { const cf = dT.id === '2' ? 'champ2W' : 'champW', cw = chW0(t, cf), r0 = Math.min(res.through, cw); t[cf] = cw - r0; if (cf === 'champW' && t[cf] <= 0 && t.mp) t._tgtCh = true; chApply(t, r0, cf); delete t._tgtCh; if (dT.id === '2' && t[cf] <= 0) { t.champ2 = false; t.champ2W = undefined; t.duel = null; } } else if (dT && dT.k === 'j') applyWounds(dT.m, res.through); else { MG_REAR = sp.type === 'assail' && !!(plan || /^blast/.test(sp.hitsFn || '')); try { applyWounds(t, res.through); } finally { MG_REAR = false; } }
     if (dT) announce(CUR, ev, `${u.name}: el hechizo de Asalto ${sp.name} solo alcanza al rival del desafío (${dT.k === 'c' ? 'campeón' : dT.m.name})`, { k: 'hold', id: u.id, owner: u.owner });
     logE(ev, `${u.name} lanza ${sp.name} sobre ${t.name}: ${hitsE} impactos, ${res.through} heridas → ${before - t.models} bajas`, mk({ kills: before - t.models }));
-    if (sp.type === 'missile' && res.through > 0 && u.models > 0 && [t, ...joinedLive(t)].some((m) => itemsOf(m).some((i) => i.mirror))) { const rm = woundAndSave(s, u, 1, 5, 2, {}); applyWounds(u, rm.through); logE(ev, `Escudo del Estanque Espejo: ${u.name} sufre un impacto F5 FP −2 (${rm.through} herida${rm.through === 1 ? '' : 's'})`, { k: 'hold', id: u.id, owner: u.owner }); if (u.models <= 0) destroy(s, u, ev); } // v894 C3b: «each time the bearer loses one or more Wounds to a Magic Missile, the caster suffers a single Strength 5 hit with an AP of -2»
+    if (sp.type === 'missile' && res.through > 0 && u.models > 0 && [t, ...joinedLive(t)].some((m) => itemsOf(m).some((i) => i.mirror))) { const rm = woundAndSave(s, u, 1, 5, 2, {}); applyWounds(u, rm.through); logE(ev, `Escudo del Estanque Espejo: ${u.name} sufre un impacto F5 Penetración −2 (${rm.through} herida${rm.through === 1 ? '' : 's'})`, { k: 'hold', id: u.id, owner: u.owner }); if (u.models <= 0) destroy(s, u, ev); } // v894 C3b: «each time the bearer loses one or more Wounds to a Magic Missile, the caster suffers a single Strength 5 hit with an AP of -2»
     tplExtras(s, u, sp, plan, t, ev);
     if (sp.type === 'assail') t.assailWounds = (t.assailWounds || 0) + res.through, u.assailWounds = u.assailWounds || 0;
     if (sp.crumble && rzD6(s, 'applySpell0:29') === 1) { u.items = (u.items || []).filter((k) => ITEMS[k]?.boundSpell !== key); logE(ev, `${sp.name} se deshace en polvo y no podrá usarse más`, { k: 'hold', id: u.id, owner: u.owner }); }
@@ -7619,8 +7619,8 @@ function doCast(s, u, key, t, ev) {
   }
   DTGT = t;
   try { doCast0(s, u, key, t, ev); } finally { DTGT = null; if (famSave) { u.x = famSave.x; u.y = famSave.y; if (famSave.face != null) u.face = famSave.face; } }
-  // Cetro de Poder: con cualquier doble natural al lanzar, el portador sufre un impacto de F10 FP −3 una vez resueltos los efectos
-  if (u.dblRoll && u.models > 0 && itemsOf(u).some((i) => i.sceptre)) { const rs = woundAndSave(s, u, 1, 10, 3, {}); applyWounds(u, rs.through); logE(ev, `Cetro de Poder: ${u.name} sufre un impacto F10 FP −3 (${rs.through} heridas)`, { k: 'hit', id: u.id, owner: u.owner }); if (u.models <= 0) destroy(s, u, ev); }
+  // Cetro de Poder: con cualquier doble natural al lanzar, el portador sufre un impacto de F10 Penetración −3 una vez resueltos los efectos
+  if (u.dblRoll && u.models > 0 && itemsOf(u).some((i) => i.sceptre)) { const rs = woundAndSave(s, u, 1, 10, 3, {}); applyWounds(u, rs.through); logE(ev, `Cetro de Poder: ${u.name} sufre un impacto F10 Penetración −3 (${rs.through} heridas)`, { k: 'hit', id: u.id, owner: u.owner }); if (u.models <= 0) destroy(s, u, ev); }
   u.dblRoll = false;
 }
 // Fragmento de Piedra Bruja (Battle March): un solo uso; el jugador declara si lo aplica a su próxima tirada de lanzamiento (wyrdC) o de dispersión (wyrdD)
@@ -7699,7 +7699,7 @@ function doCast0(s, u, key, t, ev) {
     if (s.units.some((h) => h.models > 0 && !h.fleeing && D(h).sr.includes('tome') && cmdIn(h, hostU, h))) { total += 1; } }
   if (uit.some((i) => i.jet) && !itemUsed(u, 'jetBroke')) { total += 1; if (a === b) { u.used.jetBroke = 1; logE(ev, `${u.name}: la Varita de Azabache se rompe`, { k: 'hold', id: u.id, owner: u.owner }); } }
   if (uit.some((i) => i.staffW) && (sp.type === 'assail' || sp.type === 'missile')) total += 1;
-  if (uit.some((i) => i.baduumm) && !itemUsed(u, 'baduummBroke')) { // Bastón de Baduumm: +D3; con doble 1 o doble 6 estalla (plantilla de 5", F6 FP −1 a todos los modelos bajo ella) y se destruye
+  if (uit.some((i) => i.baduumm) && !itemUsed(u, 'baduummBroke')) { // Bastón de Baduumm: +D3; con doble 1 o doble 6 estalla (plantilla de 5", F6 Penetración −1 a todos los modelos bajo ella) y se destruye
     total += rzD3(s, 'doCast0:14');
     if (a === b && (a === 1 || a === 6)) {
       u.used.baduummBroke = 1; logE(ev, `${u.name}: el Bastón de Baduumm estalla (plantilla de 5")`, { k: 'hit', id: u.id, owner: u.owner });
@@ -8016,30 +8016,30 @@ function attackProfile0(u, e) {
     const ov = u._mgOv?.find((x) => x.id === e.id)?.W; if (ov && Object.keys(ov).length) { for (const k of Object.keys(W)) delete W[k]; Object.assign(W, ov); } // v904: reparto elegido por el jugador (equipo → ataques contra esta unidad)
     mgC.W = W; mgC.Wt = Object.values(W).reduce((t, v) => t + v, 0);
   }
-  let S = Math.max(1, Math.min(10, d.S + (fx(u, 'potS')?.v || 0) + (fx(u, 'yangM') ? 1 : 0) + (fx(u, 'mantle')?.v || 0) + (fx(u, 'dves') ? 1 : 0) - (fx(u, 'wop') ? 1 : 0) - (fx(u, 'desic') ? 1 : 0) - (fx(u, 'mut')?.s || 0)) + (has(u, 'bestialCharge') && u.chargeOK && u.chargeDist >= 3 ? 1 : 0) + (alignOf(u) === 'khorne' && u.chargeOK ? 1 : 0)) + (d.melee?.sb || 0), ap = (u.whipOn && d.melee?.whip ? 0 : ((d.melee?.wsW || ((d.sr.includes('ensorcelled') || d.sr.includes('khopesh') || (['woc', 'lm', 'dm'].includes(d.faction) && d.cat === 'char')) && d.melee && Object.keys(d.melee).length === 1)) && itemsOf(u).some((i) => i.cat === 'w' && (!i.rangedI || i.S || i.ap || i.ab)) ? 0 : (d.melee?.ap || 0))) + (fx(u, 'dves') ? 1 : 0) + (ensorcOn(u, false, e) ? 1 : 0) + (has(u, 'dkCast') && !d.wizard ? 1 : 0), ab = d.melee?.ab || 0; // Darkforged «Forjado en hechizo»: si el portador no es Mago, mejora en 1 la FP del arma; // Armas hechizadas: la única arma de mano no mágica gana Perforante 1 (no con dos manos ni dos armas)
+  let S = Math.max(1, Math.min(10, d.S + (fx(u, 'potS')?.v || 0) + (fx(u, 'yangM') ? 1 : 0) + (fx(u, 'mantle')?.v || 0) + (fx(u, 'dves') ? 1 : 0) - (fx(u, 'wop') ? 1 : 0) - (fx(u, 'desic') ? 1 : 0) - (fx(u, 'mut')?.s || 0)) + (has(u, 'bestialCharge') && u.chargeOK && u.chargeDist >= 3 ? 1 : 0) + (alignOf(u) === 'khorne' && u.chargeOK ? 1 : 0)) + (d.melee?.sb || 0), ap = (u.whipOn && d.melee?.whip ? 0 : ((d.melee?.wsW || ((d.sr.includes('ensorcelled') || d.sr.includes('khopesh') || (['woc', 'lm', 'dm'].includes(d.faction) && d.cat === 'char')) && d.melee && Object.keys(d.melee).length === 1)) && itemsOf(u).some((i) => i.cat === 'w' && (!i.rangedI || i.S || i.ap || i.ab)) ? 0 : (d.melee?.ap || 0))) + (fx(u, 'dves') ? 1 : 0) + (ensorcOn(u, false, e) ? 1 : 0) + (has(u, 'dkCast') && !d.wizard ? 1 : 0), ab = d.melee?.ab || 0; // Darkforged «Forjado en hechizo»: si el portador no es Mago, mejora en 1 la Penetración del arma; // Armas hechizadas: la única arma de mano no mágica gana Perforante 1 (no con dos manos ni dos armas)
   if (has(u, 'mightyConst') && u.chargeOK && u.chargeDist >= 3) S = S + 1; // Constitución poderosa (Korhil): +1 F el turno en que carga 3" o más
   if (has(u, 'wolfHammer') && u.chargeOK && u.chargeDist >= 3) S = S + 1; // Martillo de lobo: +2 F en lugar de +1 al cargar
   if ((u.allyList ?? CUR?.lists?.[u.owner]) === 'royal' && ((u.chargeOK && u.chargeDist >= 3) || fupPrev(u))) S = S + 1; // Furia ancestral (Clan Real)
   const pf = has(u, 'primalFury') && u.pfK === s_pfKey;
   const ramp = has(u, 'rampant') && u.rampT === s_pfKey ? u.rampV : 0;
   if (ramp === 3 || ramp === 4) ap = Math.max(ap, 2);
-  // Desgarrador de enemigos: con Furia primigenia, arma de mano sencilla FP −2
+  // Desgarrador de enemigos: con Furia primigenia, arma de mano sencilla Penetración −2
   if (pf && has(u, 'foeRender') && !(d.melee?.extra && !u.oneHand) && !d.melee?.sb && !d.melee?.twoHands) ap = Math.max(ap, 2);
   const chgE = !!u.chargeOK && (!e || u.chargeTarget == null || u.chargeTarget === e.id); // FAQ 1.5.2: las armas de carga solo valen contra los modelos a los que cargó este turno
   const lanceOff = d.lance && (itemsOf(u).some((i) => i.cat === 'w') || (d.unique && d.melee && (d.melee.sb || d.melee.ap || d.melee.ab || d.melee.mw))) && (d.unique || u.wpnPick !== 'lance'); // FAQ Core p.14: con arma mágica y lanza solo se usa una; un personaje con nombre, siempre la mágica
   if (d.lance && chgE && !lanceOff) { S += 2; ap = 2; ab = Math.max(ab, 1); }
-  if (d.melee?.sb === 1 && d.melee?.ap === 1 && d.melee?.ab === 1 && d.melee?.twoHands && !d.melee?.dread && !d.melee?.fg && !d.melee?.apCharge && chgE) ap = Math.max(ap, 2); // Alabarda: FP −2 contra los modelos a los que cargó (FAQ 1.5.2)
+  if (d.melee?.sb === 1 && d.melee?.ap === 1 && d.melee?.ab === 1 && d.melee?.twoHands && !d.melee?.dread && !d.melee?.fg && !d.melee?.apCharge && chgE) ap = Math.max(ap, 2); // Alabarda: Penetración −2 contra los modelos a los que cargó (FAQ 1.5.2)
   if (d.spear && chgE) { S += 1; ap = Math.max(ap, d.spearAp || 1); }
-  if (d.spear && d.spearAb) ab = Math.max(ab, d.spearAb); // Lanza cathayana: Perforante (1) siempre (solo F y FP dependen de la carga)
+  if (d.spear && d.spearAb) ab = Math.max(ab, d.spearAb); // Lanza cathayana: Perforante (1) siempre (solo F y Penetración dependen de la carga)
   if (has(u, 'choppas') && u.chargeOK) ap += 1;
   let guard = false;
   if (has(u, 'guardians') && e && causesFear(e)) { atk += rankModels; guard = true; }
   if (u.dance === 'whirl') ap += 2;
-  if (u.gz?.dp) ap += u.gz.dp; // v911 H6: Recompensa del Caos «Precisión Mortal» (web_v911.txt W11-REWARDS, resultado 4): +D3 a la FP de las armas del modelo en el Combate (no a su montura)
+  if (u.gz?.dp) ap += u.gz.dp; // v911 H6: Recompensa del Caos «Precisión Mortal» (web_v911.txt W11-REWARDS, resultado 4): +D3 a la Penetración de las armas del modelo en el Combate (no a su montura)
   if (u.dance === 'storm') atk += rankModels;
   const bm = fx(u, 'badmoon');
   const sun = fx(u, 'evilsun'); if (sun) ap += 1;
-  if (fx(u, 'dves')) ap += 1; // Recipiente Demoníaco: +1 FP a sus armas
+  if (fx(u, 'dves')) ap += 1; // Recipiente Demoníaco: +1 Penetración a sus armas
   if (fx(u, 'wfClaws')) { ap += 1; ab = Math.max(ab, 2); }
   if (fx(u, 'bcAP')) ap = Math.max(ap, 2);
   if (fx(u, 'wrath')) { S = Math.min(10, S + 1); ap += 1; }
@@ -8052,7 +8052,7 @@ function attackProfile0(u, e) {
   let wnd = 7, rrw = false, slay = false, slayM = false; const ch = u.chargeOK;
   for (const i of its) { if (i.mountOnly && !D(u).mount && !/_h$|duke|baron|paladin|boar/.test(u.type)) continue; S = i.setS ? Math.max(S, i.setS) : S + (i.S || 0) + (ch ? i.chS || 0 : 0); ap += (i.ap || 0) + (ch ? i.chAp || 0 : 0); atk += ch ? i.chA || 0 : 0; wnd = Math.min(wnd, i.wnd || 7); rrw = rrw || !!i.rrw; slayM = slayM || !!i.slay; /* Espada Matadragones: regla Matamonstruos (Core p.339), no repetición */ ab = Math.max(ab, i.ab || 0, ch ? i.chAb || 0 : 0); atk += i.A || 0; hit += i.hit || 0; if (i.maulD6 && CUR) { const kk = CUR.turn + ':' + CUR.active; if (u.mlK !== kk) { u.mlK = kk; u.mlR = rzD6(CUR, 'attackProfile0:1'); if (u.mlR === 6) { u.maulWS = (u.maulWS || 0) + 1; } } atk += u.mlR; } if (i.aRoll && CUR) { const kk = CUR.turn + ':' + CUR.active; if (u.arK !== kk) { if (u.arLose) { (u.used = u.used || {}).arLost = 1; u.arLose = 0; } u.arK = kk; u.arR = u.used?.arLost ? 0 : rzExpr(CUR, 'attackProfile0:2', i.aRoll); if (i.aLose6 && u.arR === 6) { u.arLose = 1; announce(CUR, [], `${u.name}: 6 natural en los Ataques adicionales (+D6) del Hacha del Último Gran Waaagh!; pierde esa regla al final de esta fase de Combate`); } } atk += u.arR; } if (i.chargeSA && ch && e) atk += dims(e).ranks || 1; /* Pigstikka de Porko (RH p.42): +1 Ataque por cada fila de la unidad enemiga el turno en que carga */ /* Ataques adicionales aleatorios del arma (p. ej. Hojas de Loec +D3, FoF p.148): se tira al atacar */ kb = kb || (!!i.kb && !(i.heroV && its.some((x) => x.cat === 'w'))); mw = i.mwMon ? (e && isMonster(e) ? i.mwMon : mw) : i.mw || mw; flaming = flaming || !!i.flaming; }
   if (d.melee?.mw && !mw) mw = d.melee.mw; // arma con Heridas múltiples en su perfil (Rencor-Saldador: Runa Maestra de Golpear)
-  // Armas de gromril: arma de mano normal sin runas, FP −1
+  // Armas de gromril: arma de mano normal sin runas, Penetración −1
   if (has(u, 'gromrilW') && !d.melee?.sb && !(d.melee?.extra && !u.oneHand) && !d.melee?.twoHands && !(d.spear && ch) && !(d.lance && ch) && !its.some((i) => i.cat === 'w')) ap = Math.max(ap, 1);
   if (has(u, 'slayer') || has(u, 'slayerDaemons') || has(u, 'slayerDragons')) { wnd = Math.min(wnd, 4); if ((has(u, 'slayerDaemons') || has(u, 'slayerDragons')) && e && isBeh(e)) mw = mw || 'D3'; }
   if (e && isBeh(e) && its.some((i) => i.wndBeh)) wnd = Math.min(wnd, 2);
@@ -8074,7 +8074,7 @@ function attackProfile0(u, e) {
   if (d.melee?.flailFirst && u.fought) S = Math.max(1, S - (d.melee.sb || 0));
   if (d.melee?.chargedS && !(u.chargeOK && (!e || (u.chargedIds || [u.chargeTarget]).includes(e.id)))) S = Math.max(1, S - (d.melee.sb || 0)); // FAQ AJ Caos (Tormenta Furiosa): el modificador de Fuerza solo vale contra los enemigos a los que el portador cargó este turno
   if (d.melee?.firstRound && u.fought) S = Math.max(1, S - (d.melee.sb || 0)); // Incensario de plaga (Legacy Skaven): el modificador de Fuerza solo vale en la primera ronda de combate (cargue o sea cargado)
-  if (d.melee?.apCharge && chgE) ap += d.melee.apCharge; // Alabarda (FAQ 1.5.2): FP −2 contra los modelos a los que cargó este turno
+  if (d.melee?.apCharge && chgE) ap += d.melee.apCharge; // Alabarda (FAQ 1.5.2): Penetración −2 contra los modelos a los que cargó este turno
   if (d.melee?.flailF) { if (!chgE) S = Math.max(1, S - (d.melee.sb || 0)); else ab = Math.max(ab, d.melee.abCharge || 0); } // Mayal / maza (FAQ 1.5.2): F y Perforación (1) solo contra los modelos a los que cargó este turno
   if (d.melee?.sbCharge && !(u.chargeOK && (!e || (u.chargedIds || [u.chargeTarget]).includes(e.id)))) S = Math.max(1, S - (d.melee.sb || 0)); // FAQ RH (Mayal de los Reyes Conquistados, faq_rh.txt:148-151): «applies only against enemy models the wielder charged this turn» → v834: por enemigo (antes bastaba con haber cargado a cualquier unidad)
   if (its.some((i) => i.chAd3) && ch && CUR) atk += rzD3(CUR, 'attackProfile0:3');
@@ -8086,10 +8086,10 @@ function attackProfile0(u, e) {
   if (its.some((i) => i.primeval)) S = Math.max(S, d.Ld);
   if (has(u, 'slavering') && u.chargeOK) S = S + 1; // Carga babeante
   if (e && [e, ...joinedLive(e)].some((m) => m.models > 0 && D(m).sr.includes('enfeeblingCold')) && !has(u, 'enfeeblingCold')) S = Math.max(1, S - 1); // Frío debilitante: −1 F a los enemigos trabados
-  if (u.type.startsWith('he_seaguard') && joinedLive(u).some((m) => D(m).sr.includes('precisionStrikes'))) ap += 1; // Ataques de precisión: +1 FP a la Guardia del Mar unida
-  if (u.banner && ITEMS[u.banner]?.apB) ap += ITEMS[u.banner].apB; // Estandarte de Har Ganeth: +1 FP
+  if (u.type.startsWith('he_seaguard') && joinedLive(u).some((m) => D(m).sr.includes('precisionStrikes'))) ap += 1; // Ataques de precisión: +1 Penetración a la Guardia del Mar unida
+  if (u.banner && ITEMS[u.banner]?.apB) ap += ITEMS[u.banner].apB; // Estandarte de Har Ganeth: +1 Penetración
   if (!u.fought) for (const i of its) if (i.firstS && (!i.chargeS || (u.chargeOK && (!e || (u.chargedIds || [u.chargeTarget]).includes(e.id))))) S = S + i.firstS; // FAQ RH: solo contra los enemigos a los que cargó
-  if (!u.chargeOK && its.some((i) => i.chargeSA)) { S = Math.max(1, S - 1); ap = Math.max(0, ap - 1); } // FAQ RH: Pigstikka de Porko, F y FP solo el turno en que carga
+  if (!u.chargeOK && its.some((i) => i.chargeSA)) { S = Math.max(1, S - 1); ap = Math.max(0, ap - 1); } // FAQ RH: Pigstikka de Porko, F y Penetración solo el turno en que carga
   if (u.chargeOK && d.cat === 'cav' && [u, ...joinedLive(u)].some((m) => itemsOf(m).some((i) => i.bardA))) atk += rankModels; // Barda forjada por demonios (aj_chaos2.txt:1706-1708): +1 Ataque a la montura del portador y a las monturas de toda unidad a la que se una el turno que carga (v897 C5: también si la porta un personaje unido)
   const bdM = d.mountAtk && u.chargeOK && its.some((i) => i.bardA) ? 1 : 0; // Barda forjada por demonios: el personaje montado (cat 'char') que la porta
   if (bdM) atk += 1; // v897 C5: el personaje montado que porta la Barda: +1 A de su propia montura
@@ -8099,14 +8099,14 @@ function attackProfile0(u, e) {
   if (its.some((i) => i.pendant)) atk += Math.max(0, u.startModels * d.W - u.wounds);
   if (fx(u, 'furyK') || fx(u, 'taskK')) atk += rankModels;
   if (fx(u, 'quick')) atk += 1;
-  if (ch && bannersOf(u).some((b) => b.totemW)) ap += 1; // Tótem de la Ira: el turno que carga, FP +1
+  if (ch && bannersOf(u).some((b) => b.totemW)) ap += 1; // Tótem de la Ira: el turno que carga, Penetración +1
   if (fx(u, 'potA')) atk += inC * Math.max(0, Math.min(fx(u, 'potA').v, 10 - a)); // Poción de Fervor: +D3 Ataques (máx. 10) — v900 C7 (aj_westerland_ocr300.txt:2619-2621): el tope se aplica al Ataque del modelo (antes «10 − a − atk» contaba los ataques dos veces y la poción no sumaba nada)
   if (its.some((i) => i.cackleD6) && CUR) { const kk = CUR.turn + ':' + CUR.active; if (u.ckK !== kk) { u.ckK = kk; u.ckR = rzD6(CUR, 'attackProfile0:4'); if (u.ckR === 6) { applyWounds(u, 1); CUR.log.push(`${u.name}: la Hoja Cacareante cobra su precio (6 natural en los Ataques extra): pierde 1 Herida`); } } atk += u.ckR; } // Hoja Cacareante: Ataques extra (+D6); con un 6 natural pierde una Herida
   if (fx(u, 'bellXA')) atk += rankModels; // (+1 por modelo en combate) // Campana: Repiqueteo extático, Ataques adicionales (+1)
   const dual = its.find((i) => i.dual);
   if (dual && dualTwo(u, e)) { const x = dual.dual; if (x.setS) S = x.S; else S = S + x.S; ap += x.ap; mw = x.mw || mw; if (x.oneAttack) atk = 1; }
-  // Rompecráneos de Kiknik: se elige al empezar la primera ronda de combate — Martillo (F+2, FP −1) o Pico (F, FP −2, Heridas múltiples 2); el Pico contra enemigos de varias Heridas
-  if (u.type === 'gob_kiknik' && e) { if (u.smashaSet !== CUR?.turn + ':' + CUR?.active && CUR && !CUR.noDecide && CUR.phase === 'combat') { u.smasha = askH(CUR, u.owner, 'sms' + u.id + ':' + CUR.active, 'Da Skull Smasha', `${u.name}: elige el perfil de Da Skull Smasha (FAQ RH p.40: el perfil se elige al elegir su combate, en el paso 1.1 de la subfase de Elegir combate y pelear)`, [['hammer', 'Martillo'], ['pick', 'Pico (F−2, FP +1, Heridas múltiples 2)']], 'hammer'); u.smashaSet = CUR.turn + ':' + CUR.active; } if (u.smasha === 'pick') { /* v832: popup en el momento (antes, preferencia previa) */ S = Math.max(1, S - 2); ap += 1; mw = Math.max(mw, 2); } }
+  // Rompecráneos de Kiknik: se elige al empezar la primera ronda de combate — Martillo (F+2, Penetración −1) o Pico (F, Penetración −2, Heridas múltiples 2); el Pico contra enemigos de varias Heridas
+  if (u.type === 'gob_kiknik' && e) { if (u.smashaSet !== CUR?.turn + ':' + CUR?.active && CUR && !CUR.noDecide && CUR.phase === 'combat') { u.smasha = askH(CUR, u.owner, 'sms' + u.id + ':' + CUR.active, 'Da Skull Smasha', `${u.name}: elige el perfil de Da Skull Smasha (FAQ RH p.40: el perfil se elige al elegir su combate, en el paso 1.1 de la subfase de Elegir combate y pelear)`, [['hammer', 'Martillo'], ['pick', 'Pico (F−2, Penetración +1, Heridas múltiples 2)']], 'hammer'); u.smashaSet = CUR.turn + ':' + CUR.active; } if (u.smasha === 'pick') { /* v832: popup en el momento (antes, preferencia previa) */ S = Math.max(1, S - 2); ap += 1; mw = Math.max(mw, 2); } }
   if (u.banner === 'razor') ab += 2; // Core p.165: acumulativo con el arma
   if (ch && has(u, 'razorTusks')) ap += 1;
   if (ch && ITEMS[u.banner]?.chS) S = S + ITEMS[u.banner].chS; // FAQ Core Principios: «Unless a rule specifies a maximum, no» (el estandarte no fija tope; el tope 10 es solo de Hechizos de Maleficio/Encantamiento)
@@ -8122,15 +8122,15 @@ function attackProfile0(u, e) {
   if (orionNow) rrw = true;
   if (e && its.some((i) => i.rrwFlank) && sideOfS(e, u) !== 'front') rrw = true; // Hoja del Escaramuzador: trabado con el flanco o la retaguardia enemiga, repite las heridas fallidas
   if (e && has(u, 'monsterSlayer')) slayM = true; // Matamonstruos: Golpe Matamonstruos con 6 natural (Core p.173)
-  if (isGB(u) && u.gbDeadly) { S = S + 1; ap = 4; ab = 0; kb = true; mw = mw || 'D3'; if (e) slayM = true; } // Gran hoja, Golpe mortal: F+1, FP −4, Golpe letal, Matamonstruos, Heridas múltiples (D3)
+  if (isGB(u) && u.gbDeadly) { S = S + 1; ap = 4; ab = 0; kb = true; mw = mw || 'D3'; if (e) slayM = true; } // Gran hoja, Golpe mortal: F+1, Penetración −4, Golpe letal, Matamonstruos, Heridas múltiples (D3)
   if (e && its.some((i) => i.heroV) && !its.some((i) => i.cat === 'w')) slayM = true; // Virtud del Heroísmo: Golpe letal y Matamonstruos si no usa arma mágica (FoF p.102)
   // Linaje Eterno: a 6" de un elemento especial, repite las heridas falladas
   if (CUR && [u, ...joinedLive(u)].some((m) => itemsOf(m).some((i) => i.eternalK)) && CUR.terrain.some((t) => t.special && rectDist(u, t) <= 6)) rrw = true;
   if (e && (its.some((i) => i.locus) || itemsOf(e).some((i) => i.locus))) S = Math.min(10, d.S + (fx(u, 'potS')?.v || 0));
-  // Armas por ranuras (Hidra / Kharibdyss) + Ataques extra (+Heridas restantes) + Cuidadores de monstruos (F3, sin FP)
+  // Armas por ranuras (Hidra / Kharibdyss) + Ataques extra (+Heridas restantes) + Cuidadores de monstruos (F3, sin Penetración)
   let parts = null, poisonSkip = 0;
   { const wN = has(u, 'xAtkW') ? Math.max(0, u.wounds) : 0, hN = has(u, 'monsterHandlers') ? (u.handlers ?? 2) : 0;
-    const tN = (d.slots?.some((x) => x.xD3) && CUR ? 1 + Math.floor(rnd(CUR) * 3) : 0) + (d.slots?.find((x) => x.xFix)?.xFix || 0) + (d.slots?.some((x) => x.xD3m) && CUR ? (() => { let t = 0; for (let k = 0; k < Math.max(0, u.models); k++) t += 1 + Math.floor(rnd(CUR) * 3); return t; })() : 0); /* Cola retorcida de los Acechadores Sepulcrales (rh.txt:5993-6010): «roll separately for each model in the unit» → D3 Ataques adicionales por modelo, con su propia arma (F, FP −1) */ // Cola de demonio (Quimera, RH): D3 Ataques adicionales con su propia arma (F de combate, FP −1, sin Perforación)
+    const tN = (d.slots?.some((x) => x.xD3) && CUR ? 1 + Math.floor(rnd(CUR) * 3) : 0) + (d.slots?.find((x) => x.xFix)?.xFix || 0) + (d.slots?.some((x) => x.xD3m) && CUR ? (() => { let t = 0; for (let k = 0; k < Math.max(0, u.models); k++) t += 1 + Math.floor(rnd(CUR) * 3); return t; })() : 0); /* Cola retorcida de los Acechadores Sepulcrales (rh.txt:5993-6010): «roll separately for each model in the unit» → D3 Ataques adicionales por modelo, con su propia arma (F, Penetración −1) */ // Cola de demonio (Quimera, RH): D3 Ataques adicionales con su propia arma (F de combate, Penetración −1, sin Perforación)
     atk += wN + hN + tN;
     const bfM = !!u.bfz && has(u, 'bloodFrenzy') && !d.sr.includes('frenzy'), sls = ((x) => (x && (toadNow || bfM) ? x.map((y, i) => (i === 0 && y.per ? { ...y, plusN: rmEff } : y)) : x))(slotsOf(u, d)); // Frenesí de sangre del Carnosaurio (leg_lizardmen.txt:519-526): el +1 Ataque es solo de la montura, no del jinete // v895 C3c: Furia del sapo: el Ataque adicional (1) por modelo en contacto es de la montura (ranura de la montura +rmEff), no del jinete
     if (sls || hN) {
@@ -8138,7 +8138,7 @@ function attackProfile0(u, e) {
       const rest0 = rest;
       for (const sl1 of (sls || [{ n: 'rest' }])) { const sl = sl1.wwSlot != null && (u.wwHand || []).includes(sl1.wwSlot) ? { n: sl1.n } : sl1; /* Carro de Guerra: cada tripulante elige arma única o arma de mano */ const n = sl.xRand ? Math.max(0, Math.min(rest, (u.curA || 0) - (d.riderA ?? d.A))) /* Ataques aleatorios de un elemento del carro (Rueda de la Perdición, Carro de Cadáveres, Palanquín, Trono del Aquelarre): el resto de la tirada, con su propio perfil */ : sl.xD3 || sl.xFix || sl.xD3m ? tN : sl.n === 'W' ? wN : sl.n === 'rest' ? 0 : sl.per ? Math.min(rest, sl.per * u.models + (sl.plusN || 0)) : sl.cnt ? (sl.oid && mgC?.Wt ? Math.min(rest, Math.round(rest0 * (mgC.W[sl.oid] || 0) / mgC.Wt)) /* v829: los Ataques de los modelos con esa arma en la fila de combate / apoyo */ : Math.min(rest, Math.round(rest0 * Math.min(sl.cnt, sl.oid && mgOf(u) ? mgCnt(u, sl.oid) : u.models) / Math.max(1, sl.oid && u.mg ? u.models : (u.startModels || u.models))))) : Math.min(rest, sl.n + (sl.fcR && has(u, 'furiousCharge') && u.chargeOK && u.chargeDist >= 3 ? 1 : 0) + (sl.fcN && has(u, 'furiousCharge') && u.chargeOK && u.chargeDist >= 3 ? sl.fcN : 0)); if (typeof sl.n === 'number' || sl.cnt || sl.per || sl.xRand) rest -= n; /* sl.fcR: el +1 Ataque de Carga furiosa es del jinete, no de la montura */ (sl.poison ? pz : np).push({ sl, n }); }
       for (const g of [...np, ...pz]) if (g.sl.n === 'rest') g.n = Math.max(0, rest);
-      const mk = (g) => ({ n: g.n, mnt: !!g.sl.per, crew: !!g.sl.crew, last: !!g.sl.last, poison: !!g.sl.poison, W: g.sl.ws, I: g.sl.I, nsf: !!g.sl.nsf, S: g.sl.S != null ? g.sl.S + (g.sl.chS && chgE ? g.sl.chS : 0) : (S + (g.sl.sb || 0) + (g.sl.firstS && !u.fought ? g.sl.firstS : 0) + (g.sl.chS && chgE ? g.sl.chS : 0)) /* v834 lucero del alba (FAQ Core p.214): F+1 solo contra los modelos a los que cargó este turno */, ap: (g.sl.chAp && chgE ? g.sl.chAp : 0) + (g.sl.apA != null ? (g.sl.frAp && pf ? Math.max(g.sl.apA, g.sl.frAp) : g.sl.apA) /* v828 Desgarrador de enemigos solo del elemento indicado (Razorgor, rh.txt:4399): FP −2 con Furia primigenia */ : Math.max(0, ap + (g.sl.ap || 0))), tk: !!g.sl.chAp, ab: g.sl.abX != null ? g.sl.abX : Math.max(ab, g.sl.ab || 0, g.sl.chAb && chgE ? g.sl.chAb : 0), mw: g.sl.mwMon && e && isMonsterTT(e) ? 'D3' : typeof g.sl.mw === 'string' ? g.sl.mw : (typeof mw === 'string' ? mw : Math.max(mw || 0, g.sl.mw || 0)), nm: !!g.sl.nm, kb: (kb && !g.sl.noKb && (kbBase || g.sl.n === 'rest' || !(sls || [{ n: 'rest' }]).some((x) => x.n === 'rest'))) || !!g.sl.kb, msb: !!g.sl.msb, msbOff: slayM && !has(u, 'monsterSlayer') && !g.sl.msb && g.sl.n !== 'rest' && (sls || [{ n: 'rest' }]).some((x) => x.n === 'rest'), sf: !!g.sl.sf, ncl: !!g.sl.ncl, nnr: !!g.sl.nnr }); // v892 C2b: ncl = ranura sin Hellblade/arma con Golpe cortante (no hereda cleave de la unidad); v835: noKb (el Golpe letal del modelo no es del arma de la ranura), mw de dados en la ranura (Oleada de veneno: D6), sf = Golpea primero (Iniciativa 10)
+      const mk = (g) => ({ n: g.n, mnt: !!g.sl.per, crew: !!g.sl.crew, last: !!g.sl.last, poison: !!g.sl.poison, W: g.sl.ws, I: g.sl.I, nsf: !!g.sl.nsf, S: g.sl.S != null ? g.sl.S + (g.sl.chS && chgE ? g.sl.chS : 0) : (S + (g.sl.sb || 0) + (g.sl.firstS && !u.fought ? g.sl.firstS : 0) + (g.sl.chS && chgE ? g.sl.chS : 0)) /* v834 lucero del alba (FAQ Core p.214): F+1 solo contra los modelos a los que cargó este turno */, ap: (g.sl.chAp && chgE ? g.sl.chAp : 0) + (g.sl.apA != null ? (g.sl.frAp && pf ? Math.max(g.sl.apA, g.sl.frAp) : g.sl.apA) /* v828 Desgarrador de enemigos solo del elemento indicado (Razorgor, rh.txt:4399): Penetración −2 con Furia primigenia */ : Math.max(0, ap + (g.sl.ap || 0))), tk: !!g.sl.chAp, ab: g.sl.abX != null ? g.sl.abX : Math.max(ab, g.sl.ab || 0, g.sl.chAb && chgE ? g.sl.chAb : 0), mw: g.sl.mwMon && e && isMonsterTT(e) ? 'D3' : typeof g.sl.mw === 'string' ? g.sl.mw : (typeof mw === 'string' ? mw : Math.max(mw || 0, g.sl.mw || 0)), nm: !!g.sl.nm, kb: (kb && !g.sl.noKb && (kbBase || g.sl.n === 'rest' || !(sls || [{ n: 'rest' }]).some((x) => x.n === 'rest'))) || !!g.sl.kb, msb: !!g.sl.msb, msbOff: slayM && !has(u, 'monsterSlayer') && !g.sl.msb && g.sl.n !== 'rest' && (sls || [{ n: 'rest' }]).some((x) => x.n === 'rest'), sf: !!g.sl.sf, ncl: !!g.sl.ncl, nnr: !!g.sl.nnr }); // v892 C2b: ncl = ranura sin Hellblade/arma con Golpe cortante (no hereda cleave de la unidad); v835: noKb (el Golpe letal del modelo no es del arma de la ranura), mw de dados en la ranura (Oleada de veneno: D6), sf = Golpea primero (Iniciativa 10)
       parts = [...np.map(mk), ...(hN ? [{ n: hN, S: 3, ap: 0, ab: 0, mw: 0, kb: false }] : []), ...pz.map(mk)].filter((x) => x.n > 0);
       poisonSkip = np.reduce((t, g) => t + g.n, 0) + hN;
       if (!pz.length) poisonSkip = 0;
@@ -8341,7 +8341,7 @@ function handStrike(s, u, e, ev, pending) {
   const hdR = UNITS[u.type]?.handR; if (!hdR || !(u.hand > 0) || u.fleeing) return;
   const [h] = handWin(u, e); if (h <= 0) return;
   const hd = UNITS[hdR.type], hu = { ...u, type: hdR.type, models: h, startModels: h, wounds: h, hand: 0, mix: 0, items: [], banner: null, fx: [], joined: [], view: null, champ: false, std: false, mus: false, chargeOK: false, duel: null };
-  // Maestro Moldeador (campeón, A2) y Cazacosas (Fuerza, FP −1, Golpe letal, Luchar en fila extra): los Maestros con Cazacosas se reparten en proporción
+  // Maestro Moldeador (campeón, A2) y Cazacosas (Fuerza, Penetración −1, Golpe letal, Luchar en fila extra): los Maestros con Cazacosas se reparten en proporción
   const mmA = u.champ && UNITS[u.type].champHand && rnd(s) < h / Math.max(1, u.hand) ? 1 : 0;
   const tcAll = Math.min(u.hand, (u.opts || []).filter((x) => x === 'tc').length), tcF = tcAll > 0 ? Math.round(h * tcAll / u.hand) : 0;
   let tcX = 0;
@@ -8360,7 +8360,7 @@ function handSwing(s, u, e, p, n) {
 // se resuelven con una vista de un único modelo con ese equipo (champItems); la unidad no los recibe nunca.
 let champGear = (u) => !!u.champ && u.models > 0 && ((u.champItems || []).length > 0 || (D(u).champXA || 0) > 0 || !!D(u).champWpn); // v871: champWpn = arma de campeón propia de una opción (Taladro de vapor del Prospector): el campeón combate aparte con ella
 // Campeón con Iniciativa propia (champI, p. ej. Maestro de Armas I3): sus ataques se resuelven en su paso de Iniciativa, aparte del resto de la unidad (si no lleva equipo propio ni está en desafío)
-function slotsOf(u, d) { if (d.slots) { const sl0 = d.slots.filter((x) => !(x.opt && (u.slotOff || []).includes(x.opt))); return u.mawOff && sl0.some((x) => x.maw) ? sl0.filter((x) => !x.maw).map((x) => (x.mawPlus ? { ...x, n: x.n + 1 } : x)) : sl0; } /* v835: ranuras opcionales («may choose to make one of its attacks each turn with this weapon»): u.slotOff = las que el jugador no usa este turno (step11Weapons) */ const mA = d.mountAtk; // perfil dividido (Core p.192/204): la montura ataca en su propio paso de Iniciativa con su HA, F y FP
+function slotsOf(u, d) { if (d.slots) { const sl0 = d.slots.filter((x) => !(x.opt && (u.slotOff || []).includes(x.opt))); return u.mawOff && sl0.some((x) => x.maw) ? sl0.filter((x) => !x.maw).map((x) => (x.mawPlus ? { ...x, n: x.n + 1 } : x)) : sl0; } /* v835: ranuras opcionales («may choose to make one of its attacks each turn with this weapon»): u.slotOff = las que el jugador no usa este turno (step11Weapons) */ const mA = d.mountAtk; // perfil dividido (Core p.192/204): la montura ataca en su propio paso de Iniciativa con su HA, F y Penetración
   if (mA && mA.i != null && (mA.i !== d.I || mA.poison || d.riderPoison) && !mA.tail && !mA.horn && !mA.flame && !mA.sting && !mA.maw && !mA.mtail && !mA.randX && u.models > 0 && u.view !== 'rear' && !(u.champ && (d.champI != null || d.champWS != null || d.champS != null)) && !(u.duel && u.duel.me) && !(CUR && (fx(u, 'dves') || has(u, 'bigUns') || has(u, 'toadHit')))) return [{ per: mA.a, I: mA.i, ws: mA.ws, S: mA.S, apA: mA.ap, abX: mA.ab || 0, kb: !!mA.kb /* v871: Golpe letal solo de la montura (Gran Boca del squig) */, poison: !!mA.poison /* v835: Ataques envenenados solo de la montura (Araña Gigante, rh.txt:743) */, mwMon: !!mA.mwMon /* v895 C3c (leg_lizardmen.txt:529-531): Heridas múltiples (D3) solo contra monstruos: garras del Carnosaurio */ }, { n: 'rest', poison: !!(d.riderPoison && !mA.poison) /* v896 C4 (leg_lizardmen.txt:175-178, nota «*»: «this special rule does not apply to this model's mount»): el Jefe Skink envenena sus Ataques, no los del Terradón/Ripperdáctilo */ }];
   if (d.champ2I != null && u.champ2 && u.champ && u.models > 2 && u.view !== 'rear' && !(u.duel && u.duel.me)) return [{ n: d.A + 1, I: d.champ2I }, { n: 'rest' }]; // v897 C5 (aj_bretonnia.txt:1437, Monje del Grial I2): el segundo modelo de mando ataca en su propio paso de Iniciativa
   if ((d.champI != null || d.champWS != null || d.champS != null) && u.champ && u.models > 0 && u.view !== 'rear' && !champGear(u) && !(u.duel && u.duel.me?.k === 'c') && ((d.champI != null && d.champI !== d.I) || (d.champWS != null && d.champWS !== d.WS) || (d.champS != null && d.champS !== d.S))) return [{ n: d.A + (u.opts?.includes('ms') || d.champNoA ? 0 : 1), I: d.champI ?? d.I, ws: d.champWS, S: d.champS }, { n: 'rest' }]; return null; }
@@ -8378,7 +8378,7 @@ let champDiff = (u) => !!u.champ && u.models > 0 && (!!D(u).champWpn || (u.champ
 function champView(u) { return { ...u, ...(champDiff(u) ? { hwOn: false, whipOn: undefined, oneHand: false, wpnPick: null, wpnCombat: null, ...(u.champPick || {}) } : {}), opts: D(u).champWpn ? [...(u.opts || []), D(u).champWpn] : u.opts, items: [...(u.champItems || [])], banner: null, models: 1, startModels: 1, wounds: D(u).champWd || D(u).W, champ: false, champ2: false, std: false, mus: false, joined: [], hand: 0, mix: 0, name: `Campeón de ${u.name}`, champOf: u.id }; }
 let mountOwn = (m) => { const dm = D(m), mA = dm.mountAtk; return mA && !(dm.slots && dm.slots.some((x) => x.I != null || x.ws != null)) && !mA.tail && !mA.horn && !mA.flame && !mA.sting && !mA.maw && !mA.mtail && !mA.randX && !m.frog ? mA : null; };
 let mountStepOf = (m, mainSt) => { const mA = mountOwn(m); return mA && mA.i != null ? Math.max(1, Math.min(10, mA.i)) : mainSt; };
-// Perfil dividido (Core p.192/204/205 + FAQ p.211): el personaje y su montura atacan cada uno con su HA, F y FP (y la montura en su propia Iniciativa si el libro la da)
+// Perfil dividido (Core p.192/204/205 + FAQ p.211): el personaje y su montura atacan cada uno con su HA, F y Penetración (y la montura en su propia Iniciativa si el libro la da)
 // Liderazgo PROPIO del modelo que lanza el desafío (FAQ Core: «When the rules state a model must make a Leadership test using its own Leadership, it must use its own Leadership» — no el de otro modelo): personaje unido = el suyo; campeón = el del campeón (sin el de los personajes unidos); la unidad que es el personaje = el suyo
 function ldOfModel(s, u, r) { if (r && r.k === 'j') return Math.min(10, ldOf(s, r.m) + (has(r.m, 'warband') && !u.fleeing ? rankBonus(u) : 0)); // Banda de guerra: un personaje que también la tiene suma el Bonificador de filas de la unidad a la que se ha unido (Core p.«Warband»)
   if (r && r.k === 'c') return ldOf(s, { ...u, joined: [] }); return ldOf(s, u); }
@@ -8716,7 +8716,7 @@ function step11Weapons(s, g, ev) {
       // Látigo (core.txt:7270-7276; arma de combate adicional): látigo o arma de mano
       if (d.melee?.whip) {
         const hz = (d.melee.ap || 0) > 0 ? 'h' : 'w';
-        m.whipOn = ask(m, 'wh', 'Látigo', `${m.name} (contra ${vs}): ¿combate con el látigo (Ataca primero, Lucha en fila adicional, F, sin FP) o con su arma de mano?`, [['w', 'Látigo'], ['h', 'Arma de mano']], hz, 'whip') === 'w';
+        m.whipOn = ask(m, 'wh', 'Látigo', `${m.name} (contra ${vs}): ¿combate con el látigo (Ataca primero, Lucha en fila adicional, F, sin Penetración) o con su arma de mano?`, [['w', 'Látigo'], ['h', 'Arma de mano']], hz, 'whip') === 'w';
       }
       // Dos armas de mano: luchar con una sola renunciando a Ataques adicionales (+1) «in favour of some other benefit» (faq_core.txt:867-873): solo se pregunta si alguna regla del modelo da ese beneficio
       if (d.melee?.extra > 0 && !ws.length && (ONEH_RULES.some((r) => has(m, r)) || (d.avOpt?.shield && !d.melee?.twoHands))) {
@@ -8762,7 +8762,7 @@ export function fightGroup(s, g, ev) {
     const heavy = foes.some((x) => D(x).Sv <= 4 || D(x).arm === 'heavy'), outnum = foes.reduce((t, x) => t + x.models, 0) > u.models * 1.3;
     let hz = heavy ? 'whirl' : outnum ? 'coil' : 'storm';
     if (foes.length && foes.every((x) => D(x).BS >= 4 && !x.chargeOK && D(x).A <= 1)) hz = 'mist';
-    const DL = [['whirl', 'Muerte Giratoria: FP de sus armas mejora en 2'], ['storm', 'Tormenta de Hojas: Ataques extra (+1)'], ['coil', 'Las Sombras se Enroscan: salvación especial 4+'], ['mist', 'Niebla Tejida: −1 para impactar a quien la ataque']];
+    const DL = [['whirl', 'Muerte Giratoria: Penetración de sus armas mejora en 2'], ['storm', 'Tormenta de Hojas: Ataques extra (+1)'], ['coil', 'Las Sombras se Enroscan: salvación especial 4+'], ['mist', 'Niebla Tejida: −1 para impactar a quien la ataque']];
     u.dance = askH(s, u.owner, 'dl' + u.id, 'Danzas de Loec', `${u.name}: se elige su combate. ¿Qué Danza de Loec ejecuta hasta el final de esta fase de Combate?`, DL, s.askMode?.[u.owner] ? hz : aiPick(s, u.owner, 'loec', [hz, ...DL.map((x) => x[0]).filter((x) => x !== hz)])); // fof.txt (FoF p. Wardancers): «choose one of the following Dances of Loec» → elección del jugador (popup)
     logE(ev, `${u.name} ejecuta la danza ${{ whirl: 'Muerte Giratoria', storm: 'Tormenta de Hojas', coil: 'Las Sombras se Enroscan', mist: 'Niebla Tejida' }[u.dance]}`, { k: 'hold', id: u.id, owner: u.owner });
   }
@@ -8786,7 +8786,7 @@ export function fightGroup(s, g, ev) {
     logE(ev, `Los Merodeadores apuñalan a ${foe.name}: ${h} impactos → ${b0 - foe.models} bajas`, { k: 'hit', id: u.id, target: foe.id, owner: u.owner, wounds: rs.through, at: { x: foe.x, y: foe.y } });
     if (foe.models <= 0) { destroy(s, foe, ev); friendsPanicDestroyed(s, foe, ev); }
   }
-  // Matanza de Duendes (Elfos Silvanos): D3 impactos de F2, FP −1 a una unidad enemiga trabada
+  // Matanza de Duendes (Elfos Silvanos): D3 impactos de F2, Penetración −1 a una unidad enemiga trabada
   for (const u of g) if (u.models > 0 && [u, ...joinedLive(u)].some((m) => itemsOf(m).some((i) => i.murderS))) {
     const foes0 = engagedWith(s, u).filter((x) => x.models > 0).sort((x, y) => unitPts(y) - unitPts(x)); if (!foes0.length) continue; const foe = pickFoe(s, u, 'mur', 'Matanza de Duendes', foes0);
     const n = rzD3(s, 'fightGroup:3'), b0 = foe.models, rs = woundAndSave(s, foe, n, 2, 1, { magical: true }); applyWounds(foe, rs.through);
@@ -8827,8 +8827,8 @@ export function fightGroup(s, g, ev) {
     u.rampT = s_pfKey;
     if (D(u).randA) { u.curAs = Array.from({ length: Math.max(1, Math.min(u.models, 60)) }, () => rzExpr(s, 'fightGroup:5', D(u).randA)); u.curA = Math.max(1, Math.round(u.curAs.reduce((t, x) => t + x, 0) / u.curAs.length)); } // Ataques aleatorios (Core p.176): se tira por separado para cada modelo de la fila
     for (const c of [u, ...joinedLive(u)]) if (c.models > 0 && D(c).sr.includes('braystaff')) { const bk = askH(s, c.owner, 'bs' + c.id, 'Bastón de los brayes', `${c.name}: elige cómo usa el bastón en este combate.`, [['o', 'Ofensivo (arma a dos manos)'], ['d', 'Defensivo (arma de mano y Armadura 5+)']], s.askMode?.[c.owner] ? (c.bsDef ? 'd' : 'o') : aiPick(s, c.owner, 'braystaff', c.bsDef ? ['d', 'o'] : ['o', 'd'])); c.bsDef = bk === 'd'; } // v833: sin preferencia previa (bsMode)
-    if (isGB(u)) { const gk = askH(s, u.owner, 'gb' + u.id, 'Gran hoja', `${u.name}: elige el perfil de esta ronda de combate.`, [['r', 'Golpe segador (+2D3 Ataques)'], ['d', 'Golpe mortal (F+1, FP −4, golpe letal, Matamonstruos, Heridas múltiples D3)']], s.askMode?.[u.owner] ? (u.gbDeadly ? 'd' : 'r') : aiPick(s, u.owner, 'greatBlade', u.gbDeadly ? ['d', 'r'] : ['r', 'd'])); u.gbDeadly = gk === 'd'; /* v833: sin preferencia previa (gbDeadly) */ u.gbX = u.gbDeadly ? 0 : rzExpr(s, 'fightGroup:6', '2D3'); } // Gran hoja, Golpe segador: Ataques adicionales (+2D3)
-    if (has(u, 'rampant')) { u.rampV = rzD6(s, 'fightGroup:7'); announce(CUR, ev, `${u.name}: Mutación desenfrenada (${u.rampV}) — ${u.rampV <= 2 ? 'Colmillos venenosos' : u.rampV <= 4 ? 'Garras afiladas (FP −2)' : 'Garras decapitadoras (Golpe mortal)'}`, { k: 'hold', id: u.id, owner: u.owner }); }
+    if (isGB(u)) { const gk = askH(s, u.owner, 'gb' + u.id, 'Gran hoja', `${u.name}: elige el perfil de esta ronda de combate.`, [['r', 'Golpe segador (+2D3 Ataques)'], ['d', 'Golpe mortal (F+1, Penetración −4, golpe letal, Matamonstruos, Heridas múltiples D3)']], s.askMode?.[u.owner] ? (u.gbDeadly ? 'd' : 'r') : aiPick(s, u.owner, 'greatBlade', u.gbDeadly ? ['d', 'r'] : ['r', 'd'])); u.gbDeadly = gk === 'd'; /* v833: sin preferencia previa (gbDeadly) */ u.gbX = u.gbDeadly ? 0 : rzExpr(s, 'fightGroup:6', '2D3'); } // Gran hoja, Golpe segador: Ataques adicionales (+2D3)
+    if (has(u, 'rampant')) { u.rampV = rzD6(s, 'fightGroup:7'); announce(CUR, ev, `${u.name}: Mutación desenfrenada (${u.rampV}) — ${u.rampV <= 2 ? 'Colmillos venenosos' : u.rampV <= 4 ? 'Garras afiladas (Penetración −2)' : 'Garras decapitadoras (Golpe mortal)'}`, { k: 'hold', id: u.id, owner: u.owner }); }
   }
   for (const u of g) {
     if (u.models <= 0 || u.fleeing || !(has(u, 'primalFury') || (u.mix > 0 && (UNITS[u.type].mixRear?.sr || []).includes('primalFury'))) || u.pfT === s_pfKey) continue;
@@ -8931,7 +8931,7 @@ export function fightGroup(s, g, ev) {
     autoAssail(s, ev, g, st, wizI);
     const pending = [];
     for (const u of g) if (u.models > 0 && u.hand > 0 && UNITS[u.type]?.handR && Math.max(1, Math.min(10, UNITS[UNITS[u.type].handR.type].I)) === st) for (const e of engagedWith(s, u)) if (e.models > 0) handStrike(s, u, e, ev, pending);
-    if (st === 2) for (const u of g) for (const m of [u, ...joinedLive(u)]) if (m.models > 0 && u.models > 0 && itemsOf(m).some((i) => i.nurglInf)) { // Infestación de Nurglings: D6 ataques adicionales a I2, HA 2, F2, sin FP
+    if (st === 2) for (const u of g) for (const m of [u, ...joinedLive(u)]) if (m.models > 0 && u.models > 0 && itemsOf(m).some((i) => i.nurglInf)) { // Infestación de Nurglings: D6 ataques adicionales a I2, HA 2, F2, sin Penetración
       const e = engagedWith(s, u).filter((x) => x.models > 0).sort((a, b) => unitPts(b) - unitPts(a))[0]; if (!e) continue;
       const n = rzD6(s, 'fightGroup:15'), need = Math.max(2, Math.min(6, meleeHitNeed(2, Math.max(1, D(e).WS)))); let h = 0; for (let k = 0; k < n; k++) { const r = rzD6(s, 'fightGroup:16'); if (r !== 1 && (r >= need || r === 6)) h++; }
       const rn = woundAndSave(s, e, h, 2, 0, {}); pending.push({ u: m, e, through: rn.through, regen: rn.regen, hits: h, n, who: `${m.name} (Nurglings)` });
@@ -8961,7 +8961,7 @@ export function fightGroup(s, g, ev) {
       const d = D(u);
       // repartir los ataques entre enemigos en contacto (proporcional al reparto, el primero recibe el resto)
       if (u.orbK === s.turn + ':' + s.active && D(u).cat === 'char') continue; // usó un objeto en lugar de atacar
-      // Colgante de Cráneo Sangriento (solo infantería): en lugar de atacar, un impacto F8 FP −1 con Golpe letal a cada enemigo en contacto de peana (el portador elige cuándo; aquí si hay suficientes enemigos en contacto)
+      // Colgante de Cráneo Sangriento (solo infantería): en lugar de atacar, un impacto F8 Penetración −1 con Golpe letal a cada enemigo en contacto de peana (el portador elige cuándo; aquí si hay suficientes enemigos en contacto)
       if (u.view !== 'rear') for (const m of [u, ...joinedLive(u)]) if (m.models > 0 && D(m).cat === 'char' && ['regInf', 'heavyInf', 'lightInf', 'monInf', 'char'].includes(D(m).tt) && !D(m).mount && itemsOf(m).some((i) => i.skullP) && m.orbK !== s.turn + ':' + s.active) {
         const cts = foes.map((e) => ({ e, n: Math.min(e.models, Math.max(1, Math.ceil(D(m).baseW / D(e).baseW) + 1)) })), nTot = cts.reduce((t, c) => t + c.n, 0);
         const skm = askH(s, m.owner, 'sk' + m.id, 'Colgante de Cráneo Sangriento', `${m.name}: ¿usa el Colgante en lugar de atacar? (alcanzaría ${nTot} modelo(s) enemigo(s))`, [['on', 'Usarlo'], ['off', 'No usarlo']], nTot < Math.max(2, Math.ceil(0.7 * D(m).A)) ? 'off' : 'on'); if (skm === 'off') continue; // el jugador elige usar el Colgante (on), no usarlo (off) o dejar la heurística (auto)
@@ -9014,8 +9014,8 @@ export function fightGroup(s, g, ev) {
           const rankM = Math.min(u.models, dims(u).files);
           ackA(s, [u.owner, e.owner], 'stomp:' + u.id + ':' + e.id, 'Pisotón', `${u.name} pisotea a ${e.name}: causa automáticamente ${d.stompN || (has(u, 'large') ? 'D3' : 'un impacto por modelo de la fila')} impacto(s) de Pisotón (Core p.173); después se tira para herir.`);
           const sn = d.stompN ? rzExpr(s, 'fightGroup:20', d.stompN) : has(u, 'large') ? rzD3(s, 'fightGroup:21') : rankM;
-          { const eMon = ['monCreature', 'behemoth'].includes(dd.tt); // Pisotón atronador (Core, Behemot): FP −2, salvo contra otro monstruo (criatura monstruosa o behemot)
-            const rs = woundAndSave(s, stompTw(s, u, e), sn, d.stompS || d.mountAtk?.S || d.S, (has(u, 'brazenWheels') && dd.tt !== 'behemoth' ? 3 : ((d.tt === 'behemoth' && !eMon) || (has(u, 'grindWheels') && dd.tt !== 'behemoth')) ? 2 : 0) + (has(u, 'crushBulk') ? 1 : 0) + (has(u, 'crushWeight') ? 1 : 0) + (has(u, 'greatCenser') ? 2 : 0), { alloc: true, ab: natAb(u) }); // Mole aplastante (Rueda de la Perdición): Pisotón con FP −1
+          { const eMon = ['monCreature', 'behemoth'].includes(dd.tt); // Pisotón atronador (Core, Behemot): Penetración −2, salvo contra otro monstruo (criatura monstruosa o behemot)
+            const rs = woundAndSave(s, stompTw(s, u, e), sn, d.stompS || d.mountAtk?.S || d.S, (has(u, 'brazenWheels') && dd.tt !== 'behemoth' ? 3 : ((d.tt === 'behemoth' && !eMon) || (has(u, 'grindWheels') && dd.tt !== 'behemoth')) ? 2 : 0) + (has(u, 'crushBulk') ? 1 : 0) + (has(u, 'crushWeight') ? 1 : 0) + (has(u, 'greatCenser') ? 2 : 0), { alloc: true, ab: natAb(u) }); // Mole aplastante (Rueda de la Perdición): Pisotón con Penetración −1
             stompLate.push({ u, e, through: rs.through, regen: rs.regen, hits: sn, n: sn, who: 'pisotón' });
           } }
           return; } }
@@ -9105,7 +9105,7 @@ export function fightGroup(s, g, ev) {
           if (!rdd && (r === 1 && (p.pf || p.djaf || has(u, 'chayal') || u.banner === 'okl_dragonhide'))) { r = rzD6(s, 'fightGroup:34'); rdd = true; } // Furia primigenia / Hojas Malditas de Djaf: repite los 1 naturales al impactar
           if (r === 1 && spiteD && rnd(s) < spiteF) spitN++; // Escudo Rencoroso: 1 natural final al impactar contra el portador
           if (r === 1 && p.dsw1 && k < nn - Math.round(nn * (p.mountFrac || 0))) dswN++; // Espada Demoníaca (no los ataques de la montura)
-          if (r === 1 && spikeE) spikeN++; // Escudo de Púas de Hierro: un 1 natural al impactar provoca un impacto F3 FP −1 al atacante
+          if (r === 1 && spikeE) spikeN++; // Escudo de Púas de Hierro: un 1 natural al impactar provoca un impacto F3 Penetración −1 al atacante
           if (!rdd && (k < feintN && r !== 1 && (r >= needG || r === 6))) { r = rzD6(s, 'fightGroup:35'); rdd = true; } // Finta y esquiva
           if (r >= (p.pois5 ? 5 : 6) && p.poison && need <= 6 && k >= (p.poisonSkip || 0) && !D(e).sr.includes('mightyConst')) { poisonW++; continue; } // Ataques envenenados: el 6 hiere automáticamente
           if (!rdd && (r !== 1 && (r >= needG || r === 6) && itemsOf(e).some((x) => x.damned))) { r = rzD6(s, 'fightGroup:36'); rdd = true; } // Armadura de los Condenados
@@ -9125,7 +9125,7 @@ export function fightGroup(s, g, ev) {
         const woM = { ...wo, magical: (has(u, 'magical') && !d.mountNoMag) || !!d.mountAtk?.magical }; // Armas hechizadas (y las armas de la montura en general): lo mágico del arma del jinete no pasa a la montura ni a la dotación
         e.spikeAcc = 0;
         let res; WSU = { n: 0, w: 0, sv: 0, need: 0, needs: new Set() };
-        if (has(u, 'tusker') && u.chargeOK && hits > 0 && !(d.slots && d.slots.some((x) => x.chAp))) { // v900 C7: con ranuras propias (Carro de Jabalíes de Orcos Negros: los jabalíes son una ranura con F+1 y FP −1 al cargar) no se reparte al azar
+        if (has(u, 'tusker') && u.chargeOK && hits > 0 && !(d.slots && d.slots.some((x) => x.chAp))) { // v900 C7: con ranuras propias (Carro de Jabalíes de Orcos Negros: los jabalíes son una ranura con F+1 y Penetración −1 al cargar) no se reparte al azar
           // Carga de colmillos: solo los ataques del jabalí tienen F+1 y PA−1
           let hb = 0; const fr = d.cat === 'char' ? 1 / d.A : 0.5;
           for (let k = 0; k < hits; k++) if (rnd(s) < fr) hb++;
@@ -9146,17 +9146,17 @@ export function fightGroup(s, g, ev) {
             let six = 0; const p6 = 1 / Math.max(1, 7 - Math.min(6, need)); for (let k = 0; k < tn; k++) if (rnd(s) < p6) six++;
             if (tn > 0) { tl = woundAndSave(s, e, six, p.mS, d.mountAtk?.tailAp ?? p.mAp, { ...woM, ab: d.mountAtk?.ab || 0, wmod: 2 + (wo.wmod || 0) }); hm -= six; if (tn - six > 0) { /* el resto de la cola impacta con normalidad: va con el resto de la montura */ } }
           }
-          let rh = null; const mkGate = u.mark === 'tzeentch' && CHAR_CHARIOT.has(u.type) && !(u.opts || []).includes('chm') && !(fx(u, 'yangM') || u.banner === 'blazing' || u.banner === 'okl_dragonhide' || u.banner === 'ct_dragonwrath' || has(u, 'flaming') || d.melee?.flamin), mFl = (wo.flaming && !mkGate && !itemsOf(u).some((i) => i.flamingAtk)) || !!d.mountAtk?.flame; // RH FAQ WoC: la Marca del jinete no se extiende al carro salvo que se pague (opción «chm») // Gran Taurus: pezuñas flamígeras; 1 de sus ataques con los cuernos (F+1, FP −3, Golpe primero)
+          let rh = null; const mkGate = u.mark === 'tzeentch' && CHAR_CHARIOT.has(u.type) && !(u.opts || []).includes('chm') && !(fx(u, 'yangM') || u.banner === 'blazing' || u.banner === 'okl_dragonhide' || u.banner === 'ct_dragonwrath' || has(u, 'flaming') || d.melee?.flamin), mFl = (wo.flaming && !mkGate && !itemsOf(u).some((i) => i.flamingAtk)) || !!d.mountAtk?.flame; // RH FAQ WoC: la Marca del jinete no se extiende al carro salvo que se pague (opción «chm») // Gran Taurus: pezuñas flamígeras; 1 de sus ataques con los cuernos (F+1, Penetración −3, Golpe primero)
           if (d.mountAtk?.horn && hm > 0 && !u._sfN) { let hn = 0; for (let k = 0; k < hm; k++) if (rnd(s) < 1 / Math.max(1, d.mountAtk.a)) hn++; hn = Math.min(hn, Math.max(1, u.models)); if (hn > 0) { rh = woundAndSave(s, e, hn, p.mS + 1, 3, { ...woM, ab: 0, flaming: mFl }); hm -= hn; } }
-          if (d.mountAtk?.sting && hm > 0) { let sn = 0; for (let k = 0; k < hm; k++) if (rnd(s) < 1 / Math.max(1, d.mountAtk.a)) sn++; sn = Math.min(sn, Math.max(1, u.models)); if (sn > 0) { const rst = woundAndSave(s, e, sn, p.mS, 1, { ...woM, ab: 1, flaming: mFl }); rh = rh ? { through: rh.through + rst.through, regen: (rh.regen || 0) + (rst.regen || 0) } : rst; hm -= sn; } } // Aguijón venenoso: uno de los ataques de la Mosca (F, FP −1, Perforante 1)
+          if (d.mountAtk?.sting && hm > 0) { let sn = 0; for (let k = 0; k < hm; k++) if (rnd(s) < 1 / Math.max(1, d.mountAtk.a)) sn++; sn = Math.min(sn, Math.max(1, u.models)); if (sn > 0) { const rst = woundAndSave(s, e, sn, p.mS, 1, { ...woM, ab: 1, flaming: mFl }); rh = rh ? { through: rh.through + rst.through, regen: (rh.regen || 0) + (rst.regen || 0) } : rst; hm -= sn; } } // Aguijón venenoso: uno de los ataques de la Mosca (F, Penetración −1, Perforante 1)
           if (d.mountAtk?.maw && hm > 0) { const rmw = woundAndSave(s, e, 1, p.mS, 0, { ...woM, ab: 2, dmg: '2' }); rh = rh ? { through: rh.through + rmw.through, regen: (rh.regen || 0) + (rmw.regen || 0) } : rmw; hm -= 1; } // Fauces serradas (Dragón Negro): uno de sus ataques cada turno, F, Perforante (2), Heridas múltiples (2)
-          if (d.mountAtk?.mtail && hm > 0) { let tn = 0; for (let k = 0; k < hm; k++) if (rnd(s) < 1 / Math.max(1, d.mountAtk.a)) tn++; tn = Math.min(tn, Math.max(1, u.models)); if (tn > 0) { rh = rh ? rh : { through: 0, regen: 0 }; const rtl = woundAndSave(s, e, tn, p.mS + 1, 2, { ...woM, ab: 0 }); rh = { through: rh.through + rtl.through, regen: (rh.regen || 0) + (rtl.regen || 0) }; hm -= tn; } } // Cola de maza (Lammasu): un ataque adicional F+1 FP −2
+          if (d.mountAtk?.mtail && hm > 0) { let tn = 0; for (let k = 0; k < hm; k++) if (rnd(s) < 1 / Math.max(1, d.mountAtk.a)) tn++; tn = Math.min(tn, Math.max(1, u.models)); if (tn > 0) { rh = rh ? rh : { through: 0, regen: 0 }; const rtl = woundAndSave(s, e, tn, p.mS + 1, 2, { ...woM, ab: 0 }); rh = { through: rh.through + rtl.through, regen: (rh.regen || 0) + (rtl.regen || 0) }; hm -= tn; } } // Cola de maza (Lammasu): un ataque adicional F+1 Penetración −2
           const r2 = woundAndSave(s, e, hm, p.mS, p.mAp, { ...wo, cleave: has(u, 'cleave') && !!d.mountCleave /* v894 C3b (leg_lizardmen.txt:232,487 «Cleaving Blow (Ripperdactyl only)»): el Golpe cortante es solo de la montura */, kb: !!d.mountAtk?.kb /* v871: Golpe letal de la Gran Boca del squig: solo los ataques de la montura (rh.txt:762) */, wnd: 7, msb: false, rrw: false, cleaveAll: false, magical: (has(u, 'magical') && !d.mountNoMag) || !!d.mountAtk?.magical, noArmour: false, noWard: false, noRegen: false, rerollOnes: !!p.rr1, flaming: mFl, cleave: false, dmg: 0, ab: Math.max(d.mountAtk?.ab || 0, e && has(u, 'bigUns') ? 1 : 0), /* FAQ Core p.15: las reglas de un arma (mágica o no) solo se aplican a los ataques hechos con esa arma, no a los de la montura */ ...(d.mountAtk?.mwMon ? { dmg: isMonsterTT(e) ? 'D3' : 0 } : {}) });
           if (tl) { r2.through += tl.through; r2.regen = (r2.regen || 0) + (tl.regen || 0); }
           if (rh) { r2.through += rh.through; r2.regen = (r2.regen || 0) + (rh.regen || 0); }
           if (r2.through > 0 && has(u, 'bloodFrenzy') && !u.bfz) { u.bfz = true; announce(CUR, ev, `${u.name}: Frenesí de sangre — la montura entra en Frenesí`, { k: 'hold', id: u.id, owner: u.owner }); }
           res = { through: r1.through + r2.through, regen: (r1.regen || 0) + (r2.regen || 0), rd: r1.through + (r1.regen || 0) }; // rd: heridas del jinete (Laureles: la montura no cuenta doble)
-        } else if (d.melee?.maw && !d.melee.maw.slot && !u.mawOff && hits > 0) { // (el jugador puede elegir no usarla: pref mawOff) Un ataque por turno con arma propia: Fauces rancias del Terrorgheist (FP −2, Perf. 1, Heridas múltiples 2), Mandíbula distensible del Gorger (Golpe mortal)
+        } else if (d.melee?.maw && !d.melee.maw.slot && !u.mawOff && hits > 0) { // (el jugador puede elegir no usarla: pref mawOff) Un ataque por turno con arma propia: Fauces rancias del Terrorgheist (Penetración −2, Perf. 1, Heridas múltiples 2), Mandíbula distensible del Gorger (Golpe mortal)
           let mn = 0; if (d.melee.maw.last) mn = u._late ? hits : 0; else { let ha = hits, na = Math.max(nn, hits); const nm = Math.min(na, Math.max(1, u.models)); for (let k = 0; k < nm; k++, na--) if (ha > 0 && rnd(s) < ha / na) { mn++; ha--; } } // exactamente un ataque por modelo con esta arma (de los nn ataques, uno por modelo es el de la mandíbula: muestreo hipergeométrico de los impactos) // Fauces rechinantes: Golpea último (1 ataque en su propio lote tras todos los pasos de Iniciativa)
           const rm = mn > 0 ? woundAndSave(s, e, mn, p.S + (d.melee.maw.sb || 0), d.melee.maw.ap, { ...wo, ab: d.melee.maw.ab || 0, dmg: d.melee.maw.mw, ...(d.melee.maw.kb ? { kb: true } : {}) }) : { through: 0, regen: 0 };
           const rt = hits - mn > 0 ? woundAndSave(s, e, hits - mn, p.S, p.ap, (qOn || fOn) ? { ...wo, rrw: true } : wo) : { through: 0, regen: 0 };
@@ -9174,8 +9174,8 @@ export function fightGroup(s, g, ev) {
           const rankM = Math.min(u.models, dims(u).files);
           ackA(s, [u.owner, e.owner], 'stomp:' + u.id + ':' + e.id, 'Pisotón', `${u.name} pisotea a ${e.name}: causa automáticamente ${d.stompN || (has(u, 'large') ? 'D3' : 'un impacto por modelo de la fila')} impacto(s) de Pisotón (Core p.173); después se tira para herir.`);
           const sn = d.stompN ? rzExpr(s, 'fightGroup:38', d.stompN) : has(u, 'large') ? rzD3(s, 'fightGroup:39') : rankM;
-          { const eMon = ['monCreature', 'behemoth'].includes(dd.tt); // Pisotón atronador (Core, Behemot): FP −2, salvo contra otro monstruo (criatura monstruosa o behemot)
-            const rs = woundAndSave(s, stompTw(s, u, e), sn, d.stompS || d.mountAtk?.S || d.S, (has(u, 'brazenWheels') && dd.tt !== 'behemoth' ? 3 : ((d.tt === 'behemoth' && !eMon) || (has(u, 'grindWheels') && dd.tt !== 'behemoth')) ? 2 : 0) + (has(u, 'crushBulk') ? 1 : 0) + (has(u, 'crushWeight') ? 1 : 0) + (has(u, 'greatCenser') ? 2 : 0), { alloc: true, ab: natAb(u) }); // Mole aplastante (Rueda de la Perdición): Pisotón con FP −1
+          { const eMon = ['monCreature', 'behemoth'].includes(dd.tt); // Pisotón atronador (Core, Behemot): Penetración −2, salvo contra otro monstruo (criatura monstruosa o behemot)
+            const rs = woundAndSave(s, stompTw(s, u, e), sn, d.stompS || d.mountAtk?.S || d.S, (has(u, 'brazenWheels') && dd.tt !== 'behemoth' ? 3 : ((d.tt === 'behemoth' && !eMon) || (has(u, 'grindWheels') && dd.tt !== 'behemoth')) ? 2 : 0) + (has(u, 'crushBulk') ? 1 : 0) + (has(u, 'crushWeight') ? 1 : 0) + (has(u, 'greatCenser') ? 2 : 0), { alloc: true, ab: natAb(u) }); // Mole aplastante (Rueda de la Perdición): Pisotón con Penetración −1
             stompLate.push({ u, e, through: rs.through, regen: rs.regen, hits: sn, n: sn, who: 'pisotón' });
           }
         }
@@ -9264,10 +9264,10 @@ if (x.e.models < m0 && isMonster(x.e) && D(am).sr.includes('wyrmSlayer') && !am.
       logE(ev, `${x.duel && x.who ? x.who : x.u.name} golpea a ${x.e.name} (${x.n} ataques, ${x.hits} impactos): ${real} heridas${wsTxt(x.ws)}${x.ws && x.ws.n > x.hits ? ` [la tirada de herir incluye ${x.ws.n - x.hits} impactos más de carga, montura o reglas especiales]` : ''}` /* v835: en un desafío se nombra al participante (antes, el personaje unido aparecía con el nombre de su unidad) */, { k: 'hit', id: x.u.id, target: x.e.id, owner: x.u.owner, wounds: real, at: { x: (x.u.x + x.e.x) / 2, y: (x.u.y + x.e.y) / 2 } });
       const killed = m0 - Math.max(0, x.e.models);
       if (eInfo != null && eInfo < st && killed > 0) x.e.frontLost = (x.e.frontLost || 0) + killed; // bajas antes de que ataquen
-      // Último golpe (Deathblow): cada modelo muerto causa un impacto de F3, FP −1 a la unidad atacante
+      // Último golpe (Deathblow): cada modelo muerto causa un impacto de F3, Penetración −1 a la unidad atacante
       if (killed > 0 && D(x.e).cat === 'char' && D(x.e).sr.includes('curse')) { const [ca, cb] = rollLd(s, x.u, ldOf(s, x.u)); if (!(ca === 1 && cb === 1) && (ca + cb > ldOf(s, x.u) || (ca === 6 && cb === 6))) backlash.push({ from: x.e, to: x.u, n: rzD3(s, 'fightGroup:43'), S: 2, ap: 0, why: 'Maldición de la Necrópolis' }); }
       if (killed > 0 && has(x.e, 'deathblow')) backlash.push({ from: x.e, to: x.u, n: killed, S: 3, ap: 1, why: 'Último golpe' });
-      // Runa Maestra de Rencor: cada Herida perdida causa un impacto de F5, FP −2
+      // Runa Maestra de Rencor: cada Herida perdida causa un impacto de F5, Penetración −2
       if (real > 0 && x.duel && itemsOf(x.e).some((i) => i.ichor)) /* Icor ácido (RH p.77): solo las Heridas perdidas durante un desafío */ backlash.push({ from: x.e, to: x.u, n: real, S: 4, ap: 2, why: 'Icor ácido' });
       if (real > 0 && has(x.e, 'bileBlood')) backlash.push({ from: x.e, to: x.u, n: real, S: 4, ap: 1, why: 'Sangre de bilis' });
       if (real > 0 && itemsOf(x.e).some((i) => i.spite)) backlash.push({ from: x.e, to: x.u, n: real, S: 5, ap: 2, why: 'Runa Maestra de Rencor' });
@@ -9391,6 +9391,7 @@ function sideScore(s, g, side, wounds) {
   if (mine.some((u) => u.models > 0 && s.units.some((b) => b.models > 0 && b.owner === side && !b.fleeing && [b, ...joinedLive(b)].some((m) => m.models > 0 && ITEMS[m.banner]?.stromni && cmdIn(b, u, m))))) co += 1;
   for (const u of mine) if (u.models > 0 && !u.fleeing && u.banner === 'bm_renown' && !itemUsed(u, 'renown') && usePos(s, u, 'renownOn', 'rn' + u.id, 'Estandarte del Renombre', `${u.name}: ¿reclama el Estandarte del Renombre (+1 a la resolución de combate, un solo uso)?`)) { u.used.renown = 1; u.renownOn = false; co += 1; s.log.push(`${u.name} reclama el Estandarte del Renombre: +1 punto de resolución de combate`); break; } // Estandarte del Renombre (Battle March): un solo uso, a elección del jugador
   const ovk = Math.min(5, mine.reduce((t, u) => t + (u.overkill || 0), 0)) + (mine.some((u) => u.models > 0 && u.chargeOK && [u, ...joinedLive(u)].some((m) => D(m).sr.includes('trophyRack'))) ? 1 : 0);
+  sideScore.bd = { h: score, r: bestRank, f: flank, b: rear, c: co, e: std + bsbPt, o: ovk }; // desglose para el resumen del combate (heridas, filas, flanco, retaguardia, bonos, estandarte, sobrematar)
   return score + bestRank + flank + rear + co + std + bsbPt + ovk;
 }
 
@@ -9406,19 +9407,19 @@ function abominableAttack(s, u, foes, pending, stompLate, ev) {
     const res = hit ? woundAndSave(s, e, 1, d.S, 0, { noArmour: true, auto: true, dmg: 'D3' }) : { through: 0, regen: 0 };
     logE(ev, `${u.name}: Alimentarse de ${e.name} (${hit ? 'impacta: D3 heridas sin armadura' : 'falla'})`, { k: 'hold', id: u.id, owner: u.owner });
     pending.push({ u, e, through: res.through, regen: res.regen, hits: hit ? 1 : 0, n: 1, who: 'alimentarse' });
-  } else { // Avalancha de carne: plantilla de 3" centrada en la unidad objetivo; todo modelo bajo ella (amigo o enemigo, salvo éste) sufre un impacto de F del modelo, FP −2
+  } else { // Avalancha de carne: plantilla de 3" centrada en la unidad objetivo; todo modelo bajo ella (amigo o enemigo, salvo éste) sufre un impacto de F del modelo, Penetración −2
     const cntT = (f) => { const fr = circleFrac(f, e.x, e.y, 1.5); return fr > 0 ? Math.min(f.models, Math.max(1, Math.round(fr * Math.PI * 2.25 / ((f.baseW / 25.4) * (f.baseD / 25.4))))) : 0; };
     const hits = Math.max(1, cntT(e)), res = woundAndSave(s, e, hits, d.S, 2, {});
     logE(ev, `${u.name}: Avalancha de carne sobre ${e.name} (${hits} impactos)`, { k: 'hold', id: u.id, owner: u.owner });
     pending.push({ u, e, through: res.through, regen: res.regen, hits, n: hits, who: 'avalancha' });
     for (const f of s.units.slice()) if (f !== u && f !== e && f.models > 0) { const fh = cntT(f); if (fh > 0) { const fr = woundAndSave(s, f, fh, d.S, 2, {}), b0 = f.models; applyWounds(f, fr.through); announce(s, ev, `${u.name}: la Avalancha de carne alcanza también a ${f.name}${f.owner === u.owner ? ' (¡fuego amigo!)' : ''}: ${fh} impactos → ${b0 - f.models} bajas`, { k: 'hit', id: f.id, owner: f.owner }); if (f.models <= 0) { destroy(s, f, ev); friendsPanicDestroyed(s, f, ev); } } }
   }
-  if (has(u, 'stomp')) { const sn = rzExpr(s, 'abominableAttack:2', d.stompN || 'D6'), rs = woundAndSave(s, stompTw(s, u, e), sn, d.S, ['monCreature', 'behemoth'].includes(D(e).tt) ? 0 : 2, { alloc: true }); /* Pisotón atronador: FP −2 salvo contra otro monstruo; el pisotón en sí no tiene restricción (Core) */ stompLate.push({ u, e, through: rs.through, regen: rs.regen, hits: sn, n: sn, who: 'pisotón' }); }
+  if (has(u, 'stomp')) { const sn = rzExpr(s, 'abominableAttack:2', d.stompN || 'D6'), rs = woundAndSave(s, stompTw(s, u, e), sn, d.S, ['monCreature', 'behemoth'].includes(D(e).tt) ? 0 : 2, { alloc: true }); /* Pisotón atronador: Penetración −2 salvo contra otro monstruo; el pisotón en sí no tiene restricción (Core) */ stompLate.push({ u, e, through: rs.through, regen: rs.regen, hits: sn, n: sn, who: 'pisotón' }); }
 }
 // Amor Maternal (AJ Orcos y Goblins, Bruja Troll): en vez de atacar normalmente, tabla D6 contra una unidad enemiga trabada
 function motherlyAttack(s, u, foes, pending, stompLate, ev) {
   const d = D(u), e = focusFoe(s, u, foes, 'fm', 'Ataque maternal', `${u.name} está trabada con varias unidades. ¿Contra cuál usa el Ataque maternal?`), r = rzD6(s, 'motherlyAttack:1'); let res, hits = 0, txt;
-  if (r <= 2) { // Aplastar: plantilla grande (5"): un impacto F del modelo, FP −2, a cada modelo bajo ella (amigo o enemigo salvo ella)
+  if (r <= 2) { // Aplastar: plantilla grande (5"): un impacto F del modelo, Penetración −2, a cada modelo bajo ella (amigo o enemigo salvo ella)
     const cntT = (f) => { const fr = circleFrac(f, e.x, e.y, 2.5); return fr > 0 ? Math.min(f.models, Math.max(1, Math.round(fr * Math.PI * 6.25 / ((f.baseW / 25.4) * (f.baseD / 25.4))))) : 0; }; // plantilla grande (5") centrada en el objetivo: amigos y enemigos (salvo ella)
     hits = Math.max(1, cntT(e)); res = woundAndSave(s, e, hits, d.S, 2, {}); txt = `Aplastar (${hits} impactos)`;
     for (const f of s.units) if (f !== u && f.models > 0 && f.id !== e.id) { const fh = cntT(f); if (fh > 0) { const fr = woundAndSave(s, f, fh, d.S, 2, {}); applyWounds(f, fr.through); logE(ev, `${u.name}: Aplastar alcanza también a ${f.name}${f.owner === u.owner ? ' (¡fuego amigo!)' : ''} (${fh} impactos → ${fr.through} heridas)`, { k: 'hit', id: f.id, owner: f.owner }); if (f.models <= 0) destroy(s, f, ev); } }
@@ -9426,7 +9427,7 @@ function motherlyAttack(s, u, foes, pending, stompLate, ev) {
   else { hits = rzD6(s, 'motherlyAttack:2') + 1; res = woundAndSave(s, e, hits, d.S, 0, { noArmour: true }); e.mitherK = turnKey(s); txt = `Cotorrear (${hits} impactos, −1 Ld)`; }
   logE(ev, `${u.name}: Amor Maternal — ${txt}`, { k: 'hold', id: u.id, owner: u.owner });
   pending.push({ u, e, through: res.through, regen: res.regen, hits, n: hits, who: 'amor maternal', att: { ...u, items: [], banner: null } }); // FAQ RH: en un ataque de Amor Maternal no usa su arma mágica (sin efectos de objeto al herir)
-  if (has(u, 'stomp')) { const sn = rzExpr(s, 'motherlyAttack:3', d.stompN || 'D6'), rs = woundAndSave(s, stompTw(s, u, e), sn, d.S, ['monCreature', 'behemoth'].includes(D(e).tt) ? 0 : 2, { alloc: true }); /* Pisotón atronador: FP −2 salvo contra otro monstruo; el pisotón en sí no tiene restricción (Core) */ stompLate.push({ u, e, through: rs.through, regen: rs.regen, hits: sn, n: sn, who: 'pisotón' }); }
+  if (has(u, 'stomp')) { const sn = rzExpr(s, 'motherlyAttack:3', d.stompN || 'D6'), rs = woundAndSave(s, stompTw(s, u, e), sn, d.S, ['monCreature', 'behemoth'].includes(D(e).tt) ? 0 : 2, { alloc: true }); /* Pisotón atronador: Penetración −2 salvo contra otro monstruo; el pisotón en sí no tiene restricción (Core) */ stompLate.push({ u, e, through: rs.through, regen: rs.regen, hits: sn, n: sn, who: 'pisotón' }); }
   if (has(u, 'trollVomit')) { const rv = woundAndSave(s, e, 1, 3, 2, { auto: true }); stompLate.push({ u, e, through: rv.through, regen: rv.regen, hits: 1, n: 1, who: 'vómito' }); } // el Vómito es un ataque adicional (no un ataque normal que el Amor Maternal sustituya): se hace el último, tras el Pisotón
 }
 // Ataques de Gigante Triturador (AJ Orcos y Goblins): en vez de atacar, nomina una unidad enemiga trabada (preferencia u.focus del jugador) y tira en la tabla según su tipo de tropa
@@ -9440,11 +9441,11 @@ function bonegrinderAttack(s, u, foes, pending, stompLate, ev) {
   if (kind === 'crush') {
     const area = Math.PI * 6.25, cnt = (f) => { const fr = circleFrac(f, e.x, e.y, 2.5); return fr > 0 ? Math.min(f.models, Math.max(1, Math.round(fr * area / bArea(f)))) : 0; };
     const n = Math.max(1, cnt(e)), res = woundAndSave(s, e, n, d.S, 3, {});
-    announce(CUR, ev, `${u.name}: Ataque de Gigante Triturador (${r}) — Aplastar bajo el pie sobre ${e.name} (${n} impactos F${d.S}, FP −3)`, { k: 'hold', id: u.id, owner: u.owner }); push(res, n, n, 'aplastar');
+    announce(CUR, ev, `${u.name}: Ataque de Gigante Triturador (${r}) — Aplastar bajo el pie sobre ${e.name} (${n} impactos F${d.S}, Penetración −3)`, { k: 'hold', id: u.id, owner: u.owner }); push(res, n, n, 'aplastar');
     others(cnt, { S: d.S, ap: 3, name: 'Aplastar bajo el pie' });
   } else if (kind === 'vomit') {
     const fk = flameAsk(s, u, e, 0, 'Vomitar'), cnt = (f) => flameHits(s, u, f, 0, e, fk), n = cnt(e), res = woundAndSave(s, e, n, 5, 2, {});
-    announce(CUR, ev, `${u.name}: Ataque de Gigante Triturador (${r}) — Vomitar sobre ${e.name} (${n} impactos F5, FP −2)`, { k: 'hold', id: u.id, owner: u.owner }); push(res, n, n, 'vómito');
+    announce(CUR, ev, `${u.name}: Ataque de Gigante Triturador (${r}) — Vomitar sobre ${e.name} (${n} impactos F5, Penetración −2)`, { k: 'hold', id: u.id, owner: u.owner }); push(res, n, n, 'vómito');
     others(cnt, { S: 5, ap: 2, name: 'El vómito' });
   } else if (kind === 'grind') {
     // Devorar: todo modelo de la fila de combate hace un chequeo de Iniciativa (los personajes unidos que estén en ella también); los personajes pueden hacer una tirada de ¡Cuidado, señor! como si su unidad hubiera recibido un ataque de disparo
@@ -9460,13 +9461,13 @@ function bonegrinderAttack(s, u, foes, pending, stompLate, ev) {
     announce(CUR, ev, `${u.name}: Ataque de Gigante Triturador (${r}) — Cabezazo a ${e.name} (D3+1 Heridas, sin armadura ni Regeneración)`, { k: 'hold', id: u.id, owner: u.owner }); push(res, 1, 1, 'cabezazo');
   } else if (kind === 'swing') {
     const n = rzD6(s, 'bonegrinderAttack:5') + 1, res = woundAndSave(s, e, n, d.S + 1, 2, {});
-    announce(CUR, ev, `${u.name}: Ataque de Gigante Triturador (${r}) — Gran barrido sobre ${e.name} (${n} impactos F${d.S + 1}, FP −2)`, { k: 'hold', id: u.id, owner: u.owner }); push(res, n, n, 'gran barrido');
-  } else { // wallop: un ataque con F+3, FP −4, Heridas múltiples (2D3)
+    announce(CUR, ev, `${u.name}: Ataque de Gigante Triturador (${r}) — Gran barrido sobre ${e.name} (${n} impactos F${d.S + 1}, Penetración −2)`, { k: 'hold', id: u.id, owner: u.owner }); push(res, n, n, 'gran barrido');
+  } else { // wallop: un ataque con F+3, Penetración −4, Heridas múltiples (2D3)
     ackMelee(s, u, e, d.WS, de.WS, meleeHitNeed(d.WS, de.WS), 1, 'Garrotazo');
     const h = hitRoll(s, meleeHitNeed(d.WS, de.WS)) ? 1 : 0, res = woundAndSave(s, e, h, d.S + 3, 4, { dmg: '2D3' });
-    announce(CUR, ev, `${u.name}: Ataque de Gigante Triturador (${r}) — Garrotazo a ${e.name} (${h ? 'impacta' : 'falla'}; F${d.S + 3}, FP −4, Heridas múltiples 2D3)`, { k: 'hold', id: u.id, owner: u.owner }); push(res, h, h, 'garrotazo');
+    announce(CUR, ev, `${u.name}: Ataque de Gigante Triturador (${r}) — Garrotazo a ${e.name} (${h ? 'impacta' : 'falla'}; F${d.S + 3}, Penetración −4, Heridas múltiples 2D3)`, { k: 'hold', id: u.id, owner: u.owner }); push(res, h, h, 'garrotazo');
   }
-  if (has(u, 'stomp')) { const sn = rzExpr(s, 'bonegrinderAttack:6', d.stompN || 'D6'), rs = woundAndSave(s, stompTw(s, u, e), sn, d.S, ['monCreature', 'behemoth'].includes(D(e).tt) ? 0 : 2, { alloc: true }); /* Pisotón atronador: FP −2 salvo contra otro monstruo; el pisotón en sí no tiene restricción (Core) */ stompLate.push({ u, e, through: rs.through, regen: rs.regen, hits: sn, n: sn, who: 'pisotón' }); }
+  if (has(u, 'stomp')) { const sn = rzExpr(s, 'bonegrinderAttack:6', d.stompN || 'D6'), rs = woundAndSave(s, stompTw(s, u, e), sn, d.S, ['monCreature', 'behemoth'].includes(D(e).tt) ? 0 : 2, { alloc: true }); /* Pisotón atronador: Penetración −2 salvo contra otro monstruo; el pisotón en sí no tiene restricción (Core) */ stompLate.push({ u, e, through: rs.through, regen: rs.regen, hits: sn, n: sn, who: 'pisotón' }); }
 }
 function giantAttack(s, u, foes, pending, stompLate, ev) {
   const d = D(u), infF = foes.filter((f) => ['regInf', 'heavyInf'].includes(D(f).tt));
@@ -9483,7 +9484,7 @@ function giantAttack(s, u, foes, pending, stompLate, ev) {
   } else {
     const r = rzD6(s, 'giantAttack:3'); let res, hits = 0, txt;
     if (r === 1) { hits = 1; res = woundAndSave(s, e, 1, d.S, 0, { noArmour: true, noRegen: true, dmg: 'D3+1', auto: true }); txt = 'cabezazo'; }
-    else if (r === 2) { // Panzazo: plantilla pequeña (3") centrada en la unidad objetivo; un impacto de F (FP −2) a todo modelo bajo ella, amigo o enemigo (salvo el Gigante)
+    else if (r === 2) { // Panzazo: plantilla pequeña (3") centrada en la unidad objetivo; un impacto de F (Penetración −2) a todo modelo bajo ella, amigo o enemigo (salvo el Gigante)
       hits = blastCount(s, e, e.x, e.y, 1.5); res = hits > 0 ? woundAndSave(s, e, hits, d.S, 2, {}) : { through: 0, regen: 0 }; txt = `panzazo (${hits} impactos)`;
       for (const f of s.units.filter((x) => x.models > 0 && x !== u && x.id !== e.id)) {
         if (unitDist(f, e) > 4) continue;
@@ -9499,9 +9500,9 @@ function giantAttack(s, u, foes, pending, stompLate, ev) {
     logE(ev, `${u.name}: ataque de gigante${tag} — ${txt}`, { k: 'hold', id: u.id, owner: u.owner });
     push(res, hits, hits);
   }
-  if (has(u, 'stomp')) { const sn = rzExpr(s, 'giantAttack:6', d.stompN || 'D6'), rs = woundAndSave(s, stompTw(s, u, e), sn, d.S, ['monCreature', 'behemoth'].includes(D(e).tt) ? 0 : 2, { alloc: true }); /* Pisotón atronador: FP −2 salvo contra otro monstruo; el pisotón en sí no tiene restricción (Core) */ stompLate.push({ u, e, through: rs.through, regen: rs.regen, hits: sn, n: sn, who: 'pisotón' }); }
+  if (has(u, 'stomp')) { const sn = rzExpr(s, 'giantAttack:6', d.stompN || 'D6'), rs = woundAndSave(s, stompTw(s, u, e), sn, d.S, ['monCreature', 'behemoth'].includes(D(e).tt) ? 0 : 2, { alloc: true }); /* Pisotón atronador: Penetración −2 salvo contra otro monstruo; el pisotón en sí no tiene restricción (Core) */ stompLate.push({ u, e, through: rs.through, regen: rs.regen, hits: sn, n: sn, who: 'pisotón' }); }
 }
-// Zzzzap! (Rueda de la Perdición, Legacy Skaven): al final de la fase de disparo, hasta tres plantillas pequeñas (3") a 6" del modelo; cada una se desvía D6" y alcanza a todo modelo bajo ella (amigo o enemigo) con un impacto de F = dado de Artillería, FP −2. Un "Fallo" retira la plantilla y la Rueda pierde 1 Herida.
+// Zzzzap! (Rueda de la Perdición, Legacy Skaven): al final de la fase de disparo, hasta tres plantillas pequeñas (3") a 6" del modelo; cada una se desvía D6" y alcanza a todo modelo bajo ella (amigo o enemigo) con un impacto de F = dado de Artillería, Penetración −2. Un "Fallo" retira la plantilla y la Rueda pierde 1 Herida.
 function zzzzap(s, ev) {
   for (const u of s.units.filter((x) => x.owner === s.active && x.models > 0 && has(x, 'crushBulk') && D(x).sr.includes('impact') && x.type === 'sk_doomwheel')) {
     const foes = s.units.filter((o) => o.owner !== u.owner && o.models > 0).map((o) => ({ o, d: unitDist(u, o) })).filter((x) => x.d <= 7.5).sort((a, b) => a.d - b.d).slice(0, 3);
@@ -9551,7 +9552,7 @@ function resolveCombats(s, ev, only = null) {
   for (const c of s.units.flatMap((h) => [h, ...(h.joined || [])]).filter((x) => x.models > 0 && dualItem(x) && x.dualK !== turnKey(s))) {
     const h = hostOf(s, c) || c; if (!isEngaged(s, h)) continue;
     const it = dualItem(c), e = engagedWith(s, h).find((x) => x.models > 0), hz = dualHeur(e), o = [hz, hz === 'two' ? 'one' : 'two'];
-    const lab = it.dual.setS ? [['one', 'A una mano (F del portador, ataques normales)'], ['two', `A dos manos (F${it.dual.S}, FP −${it.dual.ap}, Heridas múltiples (${it.dual.mw}), un solo ataque)`]] : [['one', `A una mano (F+${it.S || 0}, FP −${it.ap || 0}${it.sf ? ', golpea primero' : ''})`], ['two', `A dos manos (F+${(it.S || 0) + it.dual.S}, FP −${(it.ap || 0) + it.dual.ap}, Heridas múltiples (${it.dual.mw})${it.dual.slow ? ', golpea último' : ''})`]];
+    const lab = it.dual.setS ? [['one', 'A una mano (F del portador, ataques normales)'], ['two', `A dos manos (F${it.dual.S}, Penetración −${it.dual.ap}, Heridas múltiples (${it.dual.mw}), un solo ataque)`]] : [['one', `A una mano (F+${it.S || 0}, Penetración −${it.ap || 0}${it.sf ? ', golpea primero' : ''})`], ['two', `A dos manos (F+${(it.S || 0) + it.dual.S}, Penetración −${(it.ap || 0) + it.dual.ap}, Heridas múltiples (${it.dual.mw})${it.dual.slow ? ', golpea último' : ''})`]];
     const dd = s.askMode?.[c.owner] ? hz : aiPick(s, c.owner, 'dual', o);
     c.dualPick = askH(s, c.owner, 'du' + c.id, it.name, `${c.name}: empieza una ronda de combate. Elige el perfil de ${it.name} para esta ronda.`, lab, dd); c.dualK = turnKey(s);
     logE(ev, `${c.name}: ${it.name} ${c.dualPick === 'two' ? 'a dos manos' : 'a una mano'} en esta ronda de combate`, { k: 'hold', id: c.id, owner: c.owner });
@@ -9610,7 +9611,7 @@ function resolveCombats(s, ev, only = null) {
     for (const x of g) x.dance = null;
     for (const u of g) { u.fought = true; for (const j of (u.joined || [])) j.fought = true; }
     s.stats.combats++;
-    const sc = [sideScore(s, g, 0, wounds), sideScore(s, g, 1, wounds)];
+    const sc = [sideScore(s, g, 0, wounds), 0]; const bd0 = { ...sideScore.bd }; sc[1] = sideScore(s, g, 1, wounds); const bd1 = { ...sideScore.bd }; const bdA = [bd0, bd1];
     for (const u of g) if (u.models > 0) for (const m of [u, ...joinedLive(u)]) { // Objetos de resolución de combate: +D3 puntos (siempre o al cargar)
       const its = [...itemsOf(m), ...(m === u ? bannersOf(u) : [])];
       for (const i of its) { if (i.crD3 || (i.crChD3 && u.chargeOK)) { const v = rzD3(s, 'resolveCombats:4'); sc[u.owner] += v; logE(ev, `${m.name}: ${i.name} suma +${v} a la resolución de combate`, { k: 'hold', id: u.id, owner: u.owner }); } }
@@ -9628,7 +9629,7 @@ function resolveCombats(s, ev, only = null) {
     }
     shrinkClose(s, cPairs);
     const at = { x: g.reduce((t, u) => t + u.x, 0) / g.length, y: g.reduce((t, u) => t + u.y, 0) / g.length };
-    logE(ev, `Combate: ${facName(s, 0)} ${sc[0]} – ${sc[1]} ${facName(s, 1)}`, { k: 'combat', owner: s.active, ra: sc[0], rb: sc[1], at, ids: g.map((u) => u.id) });
+    logE(ev, `Combate: ${facName(s, 0)} ${sc[0]} – ${sc[1]} ${facName(s, 1)}`, { k: 'combat', owner: s.active, ra: sc[0], rb: sc[1], at, ids: g.map((u) => u.id), bd: bdA.map((b, i) => ({ ...b, x: sc[i] - (b.h + b.r + b.f + b.b + b.c + b.e + b.o) })) });
     if (s.wildFight && g.some((u) => u.id === s.wildFight.troll)) s.wildFight.sc = [sc[0], sc[1]]; // Reclaim the Tower: resultado del combate contra el ocupante
     results.push({ g, sc, alive0, alive1 });
     finishG({ g, sc, alive0, alive1 }); // v889 C4-045 (Core p.155-157): cada combate se cierra (resultado, rotura, seguimiento/persecución) ANTES de elegir el siguiente: una persecución puede dar a un combate aún sin resolver
@@ -10183,7 +10184,7 @@ function beginStrategy(s, ev) {
           } else { res.sandsKey = s.turn; logE(ev, `${res.name} no responde a la llamada de ${c.name}`, { k: 'hold', id: u.id, owner: p }); }
         }
       }
-      // Llamada de la Tormenta (Shaggoth): hechizo atado (NP 1, 7+), incluso trabado: D3 impactos F4 FP −1 a todas las unidades a 6"
+      // Llamada de la Tormenta (Shaggoth): hechizo atado (NP 1, 7+), incluso trabado: D3 impactos F4 Penetración −1 a todas las unidades a 6"
       if (D(c).sr.includes('stormCall')) {
         const near = s.units.filter((x) => x.models > 0 && unitDist(x, u) <= 6);
         const foes = near.filter((x) => x.owner !== p).length, pals = near.filter((x) => x.owner === p && x !== u && !has(x, 'quickening')).length;
@@ -10220,7 +10221,7 @@ function beginStrategy(s, ev) {
       const foe = engagedWith(s, u).find((x) => x.models > 0), sig = D(c).sr.includes('prayerSigmar'), cInfCav = ['inf', 'cav'].includes(D(c).cat === 'char' ? (D(c).mount ? 'cav' : 'inf') : D(c).cat);
       const put = (w, k) => { w.fx = (w.fx || []).filter((f) => f.k !== k); w.fx.push({ k, by: p }); };
       const hz = sig ? (foe ? 'soul' : alive(s, 1 - p).some((e) => rangedOf(e) && unitDist(e, u) <= 30) && !alive(s, 1 - p).some((e) => unitDist(e, u) <= 12) ? 'shieldFaith' : 'hammerS') : (!foe && alive(s, 1 - p).some((e) => unitDist(e, u) > 6 && unitDist(e, u) <= 16) && cInfCav ? 'howl' : foe || alive(s, 1 - p).some((e) => unitDist(e, u) <= 12) ? 'wrathW' : 'chill');
-      const PO = sig ? [['hammerS', 'Martillo de Sigmar: él, su montura y una unidad amiga repiten los 1 al impactar y herir en Combate'], ['shieldFaith', 'Escudo de la Fe: él y una unidad amiga, salvación especial 5+ en la fase de Disparo'], ...(foe ? [['soul', `Fuego del Alma: ${foe.name} sufre D6 impactos F3 FP −2 flamígeros y mágicos`]] : [])] : [...(cInfCav ? [['howl', 'Aullido de batalla: él y una unidad amiga de infantería o caballería, +D3 a la tirada de carga']] : []), ['chill', 'Frío Invernal: los enemigos que le ataquen a él o a su unidad repiten los 6 al impactar'], ['wrathW', 'Ira del Invierno: él, su montura y su unidad ganan Heridas múltiples (2)']];
+      const PO = sig ? [['hammerS', 'Martillo de Sigmar: él, su montura y una unidad amiga repiten los 1 al impactar y herir en Combate'], ['shieldFaith', 'Escudo de la Fe: él y una unidad amiga, salvación especial 5+ en la fase de Disparo'], ...(foe ? [['soul', `Fuego del Alma: ${foe.name} sufre D6 impactos F3 Penetración −2 flamígeros y mágicos`]] : [])] : [...(cInfCav ? [['howl', 'Aullido de batalla: él y una unidad amiga de infantería o caballería, +D3 a la tirada de carga']] : []), ['chill', 'Frío Invernal: los enemigos que le ataquen a él o a su unidad repiten los 6 al impactar'], ['wrathW', 'Ira del Invierno: él, su montura y su unidad ganan Heridas múltiples (2)']];
       const opts = [...PO, ['none', 'No rezar']], k = askH(s, p, 'pr' + c.id, sig ? 'Plegarias de Sigmar' : 'Plegarias de Ulric', `${c.name}: ¿qué plegaria entona en esta subfase de Mando (chequeo de Liderazgo)?`, opts, s.askMode?.[p] ? hz : aiPick(s, p, 'prayer', [hz, ...opts.map((x) => x[0]).filter((x) => x !== hz)]));
       if (!k || k === 'none' || !PO.some((x) => x[0] === k)) continue;
       const [a, b] = rollLd(s, c, D(c).Ld); if ((a === 6 && b === 6) || (a + b > D(c).Ld && !(a === 1 && b === 1))) { logE(ev, `${c.name} entona una plegaria pero falla el chequeo de Liderazgo (${a + b})`, { k: 'hold', id: c.id, owner: p }); continue; }
@@ -10824,7 +10825,7 @@ function quarterLeft(u) {
 export function unitScore(s, u) {
   const pts = unitPts(u); let vp = 0, st = 'en pie';
   if (u.escaped) return { pts, cur: curPts(u), vp: 0, st: 'escapada (no puntúa)' };
-  if (u.models <= 0) { vp = pts; st = 'destruida'; }
+  if (u.models <= 0) { vp = pts; st = u.fledOff ? 'huyó fuera de la mesa (100 %, como destruida)' : 'destruida'; }
   else if (u.fleeing) { vp = Math.ceil(pts / 2); st = 'huyendo (mitad)'; }
   else if (quarterLeft(u)) { vp = Math.ceil(pts / 2); st = 'a un cuarto de su fuerza (mitad)'; }
   return { pts, cur: curPts(u), vp, st };
@@ -11141,7 +11142,7 @@ function vortexMoveHits0(s, u, from, dest, ev) {
   if (!s.vortex?.length || u.models <= 0) return;
   const dm = dims(u);
   for (const v of s.vortex) {
-    const VX = SPELLS[v.spell]?.vx || (v.spell === 'spiteful_torrent' ? { hits: '3D6', S: 2, ap: 1, label: 'El Torrente de Duendes' } : null); if (!VX || VX.fx || VX.still || !VX.hits || VX.hits === '0') continue; // FAQ FoF p.45: el Torrente de Duendes golpea (3D6 F2 FP-1) a la unidad enemiga que lo atraviesa
+    const VX = SPELLS[v.spell]?.vx || (v.spell === 'spiteful_torrent' ? { hits: '3D6', S: 2, ap: 1, label: 'El Torrente de Duendes' } : null); if (!VX || VX.fx || VX.still || !VX.hits || VX.hits === '0') continue; // FAQ FoF p.45: el Torrente de Duendes golpea (3D6 F2 Penetración-1) a la unidad enemiga que lo atraviesa
     if (!VX.all && !VX.both && v.owner === u.owner) continue;
     if (VX.both && (u.mark === 'nurgle' || /nurgle|plague|beast_n|nurgling/.test(u.type))) continue;
     const R0 = (VX.size || 3) / 2; let touched = false;
@@ -11680,7 +11681,7 @@ function apply0(s, a) {
     const addFx = (o, e) => { o.fx = (o.fx || []).filter((f) => f.k !== e.k); o.fx.push({ ...e, by: p }); };
     let msg;
     if (tot === 2) {
-      msg = 'Retroceso mágico: toda unidad (amiga o enemiga) en su alcance de mando sufre D3 impactos de F4, FP −2';
+      msg = 'Retroceso mágico: toda unidad (amiga o enemiga) en su alcance de mando sufre D3 impactos de F4, Penetración −2';
       for (const o of s.units.slice()) if (near(o, cr)) { const n = rzD3(s, 'apply0:9'), b0 = o.models, rs = woundAndSave(s, o, n, 4, 2, {}); applyWounds(o, rs.through); logE(ev, `Retroceso mágico alcanza a ${o.name}${o.owner === p ? ' (¡fuego amigo!)' : ''}: ${n} impactos → ${b0 - o.models} bajas`, { k: 'hold', id: o.id, owner: o.owner }); if (o.models <= 0) { destroy(s, o, ev); friendsPanicDestroyed(s, o, ev); } }
     } else if (tot <= 4) { msg = 'Tañido disonante: las unidades enemigas a 18" sufren −1 Liderazgo (mín. 2) hasta tu próximo inicio de turno'; for (const o of s.units) if (o.owner !== p && near(o, 18)) addFx(o, { k: 'bellLd' }); }
     else if (tot <= 6) { msg = 'Muro de sonido impío: las unidades skaven amigas a 18" ganan Miedo hasta tu próximo inicio de turno'; for (const o of s.units) if (o.owner === p && D(o).faction === 'sk' && (o === c || near(o, 18))) addFx(o, { k: 'bellFear' }); }
@@ -12339,7 +12340,7 @@ function apply0(s, a) {
       if (p.freeRef) { u.freeReform = false; logE(ev, `${u.name} hace una reforma gratuita`, { k: 'move', id: u.id, owner: u.owner, from, to: dest }); s.log.push(...ev.map((e) => e.msg)); return { ok: true, events: ev }; }
       if (p.rakaph) { u.rakaphT = s.turn + ':' + s.active; logE(ev, `${u.name} se reforma gratis (Icono de Rakaph) y aún puede mover`, { k: 'move', id: u.id, owner: u.owner, from, to: dest }); s.log.push(...ev.map((e) => e.msg)); return { ok: true, events: ev }; }
       if (!a.reserve && !(D(u).cat === 'mach' && Math.hypot(dest.x - from.x, dest.y - from.y) < 0.01)) { u.moved = true; u.marched = !!a.march || marchFailed; } // v843l (FAQ Core, Movimiento «¿qué es un movimiento?»): una máquina de guerra que solo pivota (mismo centro, otro rumbo) NO cuenta como haber movido
-      // Capa de las Dunas (Ravening Hordes p.151): cada unidad enemiga sobrevolada sufre D6 impactos de F2, FP −1
+      // Capa de las Dunas (Ravening Hordes p.151): cada unidad enemiga sobrevolada sufre D6 impactos de F2, Penetración −1
       if (!a.reserve && s.phase === 'move' && itemsOf(u).some((i) => i.dunes) && has(u, 'flyer')) {
         const over = new Set();
         for (let i = 1; i < 12; i++) { const t = i / 12, q = { ...u, x: from.x + (dest.x - from.x) * t, y: from.y + (dest.y - from.y) * t, face: dest.face }; for (const o of s.units) if (o.owner !== u.owner && o.models > 0 && !over.has(o.id) && footOverlap(q, o, CONTACT)) over.add(o.id); }
@@ -12435,7 +12436,7 @@ function apply0(s, a) {
       if (!t) return fail('Objetivo inválido');
       if (FT) s.units.push(t);
       try {
-      if (u && D(u).rangedAlt && u.rocketK !== turnKey(s)) { const rk = askH(s, u.owner, 'rk' + u.id, 'Cohetes', `${u.name}: elige el tipo de cohete que dispara este turno.`, [['b', 'Bastión (plantilla 3", F4(5), FP −1(−3), Heridas múltiples D6 en el centro)'], ['f', 'Batería (plantilla 5", F3(4), FP −1, flamígeros, Espíritus gimientes)']], s.askMode?.[u.owner] ? (u.rocketBat ? 'f' : 'b') : aiPick(s, u.owner, 'rocketBat', u.rocketBat ? ['f', 'b'] : ['b', 'f'])); u.rocketBat = rk === 'f'; u.rocketK = turnKey(s); } // v833: sin preferencia previa (rocketBat)
+      if (u && D(u).rangedAlt && u.rocketK !== turnKey(s)) { const rk = askH(s, u.owner, 'rk' + u.id, 'Cohetes', `${u.name}: elige el tipo de cohete que dispara este turno.`, [['b', 'Bastión (plantilla 3", F4(5), Penetración −1(−3), Heridas múltiples D6 en el centro)'], ['f', 'Batería (plantilla 5", F3(4), Penetración −1, flamígeros, Espíritus gimientes)']], s.askMode?.[u.owner] ? (u.rocketBat ? 'f' : 'b') : aiPick(s, u.owner, 'rocketBat', u.rocketBat ? ['f', 'b'] : ['b', 'f'])); u.rocketBat = rk === 'f'; u.rocketK = turnKey(s); } // v833: sin preferencia previa (rocketBat)
       const wp = pickWpnAsk(s, u, t, { wpn: a.wpn });
       // Core (Cannon Fire, paso 1): el jugador elige el punto objetivo, que debe estar en LDV y a alcance máximo; no tiene por qué ser un enemigo
       let aimPt = null;
@@ -12715,7 +12716,7 @@ Object.assign(SITE, {
 'blastCount:1': ['G', 'Proyectil explosivo: cada modelo bajo la plantilla (o a su alcance) es impactado con 4+ (un D6 por modelo)', 'ge4'],
 'tplPlan:2': ['G', 'Dado de dispersión de la plantilla del hechizo (Core p.95): 1-2 «¡Impacto!»: la plantilla no se mueve; 3-6 «Flecha»: se desvía en dirección al azar la distancia del D3+1" siguiente.', 'le2'],
 'tplPlan:1': ['G', 'Plantilla de hechizo que se desvía: 1D3 + 1 pulgadas de desvío desde el punto elegido (Rayo Fatídico no se desvía). La dirección también es al azar. Sin modificadores.'],
-'pigeonBomb:1': ['G', 'Bomba de paloma (FoF p.77): 1D6 contra el enemigo a 24". 1: Cerebro de pájaro (plantilla de 3" sobre el modelo que la soltó, F4 FP −1); 2-3: Vuelve a casa (sin efecto); 4-5: Petardo (1 impacto F5 FP −2 al objetivo); 6: Entrega perfecta (plantilla de 3" centrada en el objetivo, F4 FP −1).'],
+'pigeonBomb:1': ['G', 'Bomba de paloma (FoF p.77): 1D6 contra el enemigo a 24". 1: Cerebro de pájaro (plantilla de 3" sobre el modelo que la soltó, F4 Penetración −1); 2-3: Vuelve a casa (sin efecto); 4-5: Petardo (1 impacto F5 Penetración −2 al objetivo); 6: Entrega perfecta (plantilla de 3" centrada en el objetivo, F4 Penetración −1).'],
 'resolveShot0:1': ['G', '…: recarga lenta (…), no dispara este turno'],
 'resolveShot0:2': ['G', '… está empapada y no logra disparar', 'eq1'],
 'resolveShot0:3': ['G', 'Impacto atronador (cañón): 2D6" desde el punto de impacto; las unidades dentro pierden 1 M y la Zancada veloz hasta tu siguiente turno. Sin modificadores; el 2D6 es la distancia.'],
@@ -12723,7 +12724,7 @@ Object.assign(SITE, {
 'resolveShot0:5': ['G', 'Aliento del Cambio alcanza a ……: … modelos impactados, … fallan el chequeo de Resistencia y son retirados'],
 'resolveShot0:6': ['G', 'Tabla de averías de la Bombarda (AJ Bretonia): 1D6. 1: revienta (la máquina se destruye); 2-3: la pólvora estalla, 1 Herida y no dispara; 4-5: se encasquilla, no dispara; 6: carga doble, dispara pero queda inútil la ronda siguiente.', 'eq1'],
 'resolveShot0:7': ['G', 'Impacto atronador: 2D6" medidos desde el punto de impacto de la bala; las unidades dentro (amigas y enemigas) sufren −1 M y pierden Zancada veloz. El 2D6 es el radio.'],
-'resolveShot0:8': ['G', '«¡Incoming!» (bala de cañón contra un edificio ocupado): 1D3 impactos F4 FP −1 contra la guarnición; la bala se detiene. Después se tira para herir y salvar con normalidad.'],
+'resolveShot0:8': ['G', '«¡Incoming!» (bala de cañón contra un edificio ocupado): 1D3 impactos F4 Penetración −1 contra la guarnición; la bala se detiene. Después se tira para herir y salvar con normalidad.'],
 'resolveShot0:9': ['G', 'Helstorm (Imperio p.74): 1D3 cohetes; cada uno se resuelve con el dado de Artillería y una plantilla de 3" que se desvía. Con Avería, tabla de Averías después de disparar.'],
 'resolveShot0:10': ['G', 'Helstorm: dado de dispersión de cada cohete. Con 1-2 el cohete se desvía solo la diferencia entre el dado de Artillería y la HP del tirador (mínimo 0); con 3-6 el valor completo del dado de Artillería.', 'le2'],
 'resolveShot0:11': ['G', '…: ¡Fusión! la máquina y su dotación estallan', 'eq1'],
@@ -12753,26 +12754,26 @@ Object.assign(SITE, {
 'resolveShot0:35': ['G', 'Campeones de Chrace: una vez por turno repite el D6 de ¡Cuidado, señor! (resolveShot0:33) si ha salido 1 y el impacto iba a recaer en el personaje.'],
 'flyHit:1': ['G', '…: detonación prematura (pierde 1 Herida)', 'eq1'],
 'flyHit:2': ['G', 'Bombardeo aéreo: la plantilla se desvía 1D6" desde el objetivo en dirección al azar y alcanza solo a los modelos bajo su posición final (impactos resueltos después contra R y salvación).'],
-'flyHit:3': ['G', 'Rocas / tajo al sobrevolar: 1D3 impactos F4 sin FP por cada modelo sobrevolado (multiplicado por los ataques de tajo del perfil); se resuelven después contra la R y la armadura del objetivo.'],
-'flyHit:4': ['G', 'Estela de fuego (Fénix Flamígero): D6 impactos F4, FP −1, flamígeros'],
-'flyHit:5': ['G', 'Picado: 1D6 impactos F3 FP −1 por cada modelo sobrevolado; los resultados de 1 se cuentan aparte. Se resuelven después contra la R y la salvación del objetivo.', 'eq1'],
+'flyHit:3': ['G', 'Rocas / tajo al sobrevolar: 1D3 impactos F4 sin Penetración por cada modelo sobrevolado (multiplicado por los ataques de tajo del perfil); se resuelven después contra la R y la armadura del objetivo.'],
+'flyHit:4': ['G', 'Estela de fuego (Fénix Flamígero): D6 impactos F4, Penetración −1, flamígeros'],
+'flyHit:5': ['G', 'Picado: 1D6 impactos F3 Penetración −1 por cada modelo sobrevolado; los resultados de 1 se cuentan aparte. Se resuelven después contra la R y la salvación del objetivo.', 'eq1'],
 'destroy:1': ['G', '… muere: … Nurglings escapan de su piel'],
 'destroy:2': ['G', '…: cae en forma Dragón y revierte a forma Humana con … Herida(s)'],
 'destroy:3': ['G', 'Infestado: … sufre … impactos F2 → … bajas'],
-'destroy:4': ['G', '¡… estalla en fuego de disformidad! …: … impactos F5, FP −2 (… bajas)'],
+'destroy:4': ['G', '¡… estalla en fuego de disformidad! …: … impactos F5, Penetración −2 (… bajas)'],
 'destroy:5': ['G', '¡… explota! …: … impactos → … bajas', 'ge4'],
 'destroy:6': ['G', '¡… explota! …: … impactos → … bajas'],
-'destroy:7': ['G', '¡Los escarabajos de … se abalanzan sobre …! … impactos F2, FP −1 (… bajas)'],
-'destroy:8': ['G', '¡Los escarabajos de … se abalanzan sobre …! … impactos F2, FP −1 (… bajas)'],
-'destroy:9': ['G', '¡Los escarabajos de … se abalanzan sobre …! … impactos F2, FP −1 (… bajas)'],
-'destroy:10': ['G', '¡Los escarabajos de … se abalanzan sobre …! … impactos F2, FP −1 (… bajas)'],
+'destroy:7': ['G', '¡Los escarabajos de … se abalanzan sobre …! … impactos F2, Penetración −1 (… bajas)'],
+'destroy:8': ['G', '¡Los escarabajos de … se abalanzan sobre …! … impactos F2, Penetración −1 (… bajas)'],
+'destroy:9': ['G', '¡Los escarabajos de … se abalanzan sobre …! … impactos F2, Penetración −1 (… bajas)'],
+'destroy:10': ['G', '¡Los escarabajos de … se abalanzan sobre …! … impactos F2, Penetración −1 (… bajas)'],
 'destroy:11': ['G', '¡… estalla (Runa de Inmolación)! … sufre … impactos → … bajas'],
 'destroy:12': ['G', 'Espíritus desatados: … sufre … impactos → … bajas', 'ge4'],
 'destroy:13': ['G', 'Espíritus desatados: … sufre … impactos → … bajas'],
 'destroy:14': ['G', '¡… renace de sus cenizas con … Heridas!', 'eq6'],
 'destroy:15': ['G', '¡… renace de sus cenizas con … Heridas!'],
 'destroy:16': ['G', '… estalla en llamas: … sufre … impactos → … bajas'],
-'destroy:19': ['G', '¡Timmm-berrr!: por cada unidad en el arco elegido, 1D6 impactos de la F del árbol con FP −1, resueltos después contra su R y salvación; las heridas cuentan para el resultado del combate.'],
+'destroy:19': ['G', '¡Timmm-berrr!: por cada unidad en el arco elegido, 1D6 impactos de la F del árbol con Penetración −1, resueltos después contra su R y salvación; las heridas cuentan para el resultado del combate.'],
 'rollPsy:1': ['C', ''],
 'rollPsy:2': ['C', ''],
 'rollPsy:3': ['C', ''],
@@ -12816,7 +12817,7 @@ Object.assign(SITE, {
 'doCharge:17': ['G', '… se ensarta en las estacas (… herida…)', 'eq1'],
 'doCharge:18': ['G', '… sufre un chequeo de Peligro en la empalizada: … herida…', 'le3'],
 'miscast1:1': ['G', 'Maldición del Hechicero: … falla el chequeo de Resistencia (…), pierde una Herida y su carne se endurece (+1 R)'],
-'miscast1:2': ['G', 'Manos Ahuecadas de los Ancestrales (Hombres Lagarto): 1D6 en lugar de la tabla de Pifia; con 2+ se coloca una plantilla de 3" sobre un personaje enemigo (F6 FP −2); con 1 se aplica la Pifia normal.'],
+'miscast1:2': ['G', 'Manos Ahuecadas de los Ancestrales (Hombres Lagarto): 1D6 en lugar de la tabla de Pifia; con 2+ se coloca una plantilla de 3" sobre un personaje enemigo (F6 Penetración −2); con 1 se aplica la Pifia normal.'],
 'miscast1:3': ['G', '… es desbordado por los Vientos de la Magia (Varita de Dos Colas): … heridas sin salvación de armadura ni regeneración'],
 'miscast1:4': ['C', ''],
 'miscast1:5': ['C', ''],
@@ -12837,21 +12838,21 @@ Object.assign(SITE, {
 'applySpell0:1': ['G', 'Maldición de Hashut: 1D6 contra la Resistencia del personaje enemigo elegido: supera con ≤ R (un 6 siempre falla). Si supera: 1D3 impactos; si falla: 1D3+2 impactos de la maldición.'],
 'applySpell0:2': ['G', 'Maldición de Hashut (el personaje supera el chequeo de R): 1D3 impactos del hechizo, resueltos contra su R y salvación.'],
 'applySpell0:3': ['G', 'Maldición de Hashut (el personaje falla el chequeo de R): 1D3+2 impactos del hechizo, resueltos contra su R y salvación.'],
-'applySpell0:4': ['G', 'Raíz Estranguladora: línea recta de 4D6" desde la peana del lanzador; 1.er D6 de longitud (la suma de los cuatro es la distancia). Cada modelo enemigo bajo la línea sufre D3 impactos F3 FP −2.'],
+'applySpell0:4': ['G', 'Raíz Estranguladora: línea recta de 4D6" desde la peana del lanzador; 1.er D6 de longitud (la suma de los cuatro es la distancia). Cada modelo enemigo bajo la línea sufre D3 impactos F3 Penetración −2.'],
 'applySpell0:5': ['G', 'Raíz Estranguladora: 2.º D6 de la longitud de la línea (la suma de los 4D6 es la distancia en pulgadas).'],
 'applySpell0:6': ['G', 'Raíz Estranguladora: 3.er D6 de la longitud de la línea (suma de 4D6).'],
 'applySpell0:7': ['G', 'Raíz Estranguladora: 4.º D6 de la longitud de la línea; la línea completa mide la suma de los cuatro dados.'],
-'applySpell0:8': ['G', 'Raíz Estranguladora: 1D3 impactos F3 FP −2 por cada modelo enemigo bajo la línea (uno por modelo); se resuelven después contra su R y salvación.'],
+'applySpell0:8': ['G', 'Raíz Estranguladora: 1D3 impactos F3 Penetración −2 por cada modelo enemigo bajo la línea (uno por modelo); se resuelven después contra su R y salvación.'],
 'applySpell0:9': ['G', 'Mirada Ardiente / Mirada de Gork: línea recta de 5D6" desde la peana del lanzador; 1.er D6 de la longitud. Todo modelo bajo la línea (Gork: amigo o enemigo) sufre un impacto.'],
 'applySpell0:10': ['G', 'Mirada Ardiente / Mirada de Gork: 2.º D6 de la longitud (suma de 5D6).'],
 'applySpell0:11': ['G', 'Mirada Ardiente / Mirada de Gork: 3.er D6 de la longitud (suma de 5D6).'],
 'applySpell0:12': ['G', 'Mirada Ardiente / Mirada de Gork: 4.º D6 de la longitud (suma de 5D6).'],
 'applySpell0:13': ['G', 'Mirada Ardiente / Mirada de Gork: 5.º D6; la línea mide la suma de los cinco dados en pulgadas y cada modelo bajo ella recibe un impacto.'],
-'applySpell0:14': ['G', 'Luz que Mata (el objetivo supera el chequeo de Liderazgo): 1D3 impactos F3 FP −1, tratados como un chequeo superado.'],
+'applySpell0:14': ['G', 'Luz que Mata (el objetivo supera el chequeo de Liderazgo): 1D3 impactos F3 Penetración −1, tratados como un chequeo superado.'],
 'applySpell0:15': ['G', 'Luz que Mata (el objetivo falla el chequeo de Liderazgo): 1D6 + 3 impactos F6 que ignoran armadura y regeneración; cada herida no salvada causa 2 Heridas.'],
 'applySpell0:19': ['G', 'Mirada del hechizo: línea de 5D6" desde el lanzador (este es el 1.er D6; la suma de los cinco es el alcance). Si la suma no alcanza al objetivo, 0 impactos; si llega, un impacto por cada fila que cubre.'],
-'applySpell0:20': ['G', 'Mente del hechizo (el objetivo supera el chequeo de Liderazgo): 1D3 impactos F3 sin FP, tratados contra su R y salvación.'],
-'applySpell0:21': ['G', 'Mente del hechizo (el objetivo falla el chequeo de Liderazgo): 1D3 + 3 impactos F4 FP −3, tratados contra su R y salvación.'],
+'applySpell0:20': ['G', 'Mente del hechizo (el objetivo supera el chequeo de Liderazgo): 1D3 impactos F3 sin Penetración, tratados contra su R y salvación.'],
+'applySpell0:21': ['G', 'Mente del hechizo (el objetivo falla el chequeo de Liderazgo): 1D3 + 3 impactos F4 Penetración −3, tratados contra su R y salvación.'],
 'applySpell0:22': ['G', 'Doble Espectral: 2D6 impactos directos con las características y el arma del lanzador'],
 'applySpell0:23': ['G', 'Doble Espectral: 2D6 impactos directos con las características y el arma del lanzador'],
 'applySpell0:24': ['G', '… falla el chequeo de Liderazgo por …: pierde … Heridas (… bajas)'],
@@ -12886,7 +12887,7 @@ Object.assign(SITE, {
 'doCast0:12': ['C', ''],
 'doCast0:13': ['G', 'Pergamino de Atadura: 1D6 que se suma al total de lanzamiento (el 3.er dado). Si dos de los tres dados son 1, ¡percance! (se trata como doble 1).'],
 'doCast0:14': ['G', '…: el Bastón de Baduumm estalla (plantilla de 5")'],
-'doCast0:15': ['G', 'Bastón de Baduumm (explosión): 1D6 por cada modelo de la unidad cercana (hasta 12 del portador, hasta 6 de otras); con 4+ el modelo recibe un impacto F6 FP −1, resuelto después contra su R y salvación.', 'ge4'],
+'doCast0:15': ['G', 'Bastón de Baduumm (explosión): 1D6 por cada modelo de la unidad cercana (hasta 12 del portador, hasta 6 de otras); con 4+ el modelo recibe un impacto F6 Penetración −1, resuelto después contra su R y salvación.', 'ge4'],
 'doCast0:16': ['G', 'Hoz de Grut: 1D3 que se suma al total de lanzamiento; un modelo amigo a 3" (el que elijas) pierde 1 Herida.'],
 'doCast0:17': ['C', ''],
 'doCast0:18': ['C', ''],
@@ -12925,7 +12926,7 @@ Object.assign(SITE, {
 'fightGroup:4': ['G', 'Bendición del Caos: 1D6 al elegir el combate. 1-2: Púas venenosas; 3-4: Garras guadaña (PA −2); 5-6: Piel quitinosa (R +1).'],
 'fightGroup:5': ['G', 'Ataques aleatorios (Core p.176): se tira por separado para cada modelo de la fila'],
 'fightGroup:6': ['G', 'Gran hoja, Golpe segador: Ataques adicionales (+2D3)'],
-'fightGroup:7': ['G', 'Mutación desenfrenada: 1D6 al elegir el combate. 1-2: Colmillos venenosos; 3-4: Garras afiladas (FP −2); 5-6: Garras decapitadoras (Golpe mortal).'],
+'fightGroup:7': ['G', 'Mutación desenfrenada: 1D6 al elegir el combate. 1-2: Colmillos venenosos; 3-4: Garras afiladas (Penetración −2); 5-6: Garras decapitadoras (Golpe mortal).'],
 'fightGroup:8': ['G', 'Furia primigenia: chequeo de Liderazgo (2D6 ≤ Ld; doble 1 supera, doble 6 falla). Si lo supera, la unidad activa Furia primigenia este combate; con dobles y Rabia de sangre, además Frenesí.'],
 'fightGroup:9': ['G', 'Cornucopia de la Obesidad: … pierde … Herida(s) (… chequeos de Resistencia)'],
 'fightGroup:10': ['G', 'Sangre de Hashut…: … sufre … impactos (hieren con …+, sin armadura): … herida(s)'],
@@ -12933,7 +12934,7 @@ Object.assign(SITE, {
 'fightGroup:12': ['G', 'Estandarte del Cambio: … sufre … impactos F2 (… heridas)'],
 'fightGroup:13': ['G', 'Estandarte del Cambio: … sufre … impactos F2 (… heridas)'],
 'fightGroup:14': ['G', 'Estandarte de Aquiescencia: … sufre −… HA e I'],
-'fightGroup:15': ['G', 'Infestación de Nurglings: 1D6 ataques adicionales (HA 2, F 2, sin FP, a I 2) contra la unidad enemiga de más puntos.'],
+'fightGroup:15': ['G', 'Infestación de Nurglings: 1D6 ataques adicionales (HA 2, F 2, sin Penetración, a I 2) contra la unidad enemiga de más puntos.'],
 'fightGroup:16': ['G', 'Infestación de Nurglings: 1D6 por ataque contra la HA del enemigo (tabla de impactar de combate, HA 2 del atacante); un 1 siempre falla, un 6 siempre impacta.'],
 'fightGroup:17': ['G', 'Ataques de la montura: 1D6 por Ataque contra la HA del enemigo; un 1 falla, un 6 impacta. Con ataque de cola, los 6 se anotan aparte (se hieren con bonificador).'],
 'fightGroup:18': ['G', 'Espíritu rebelde de Galrauch: 1D3 ataques (máx. los Ataques de su perfil) que el espíritu dirige contra el propio Galrauch; después se tira para impactar.'],
@@ -12958,28 +12959,28 @@ Object.assign(SITE, {
 'fightGroup:37': ['C', ''],
 'fightGroup:38': ['G', 'Pisotón (segundo bloque de combate): número de impactos de Pisotón de la unidad (la expresión del perfil, p. ej. D3, D6).'],
 'fightGroup:39': ['G', 'Pisotón de Objetivo grande: 1D3 impactos de Pisotón F de la unidad contra las unidades en contacto.'],
-'fightGroup:40': ['G', 'Esquirla Infernal: al morir su portador, quien lo mató sufre 1D6 impactos F5 FP −1, resueltos después contra su R y salvación.'],
+'fightGroup:40': ['G', 'Esquirla Infernal: al morir su portador, quien lo mató sufre 1D6 impactos F5 Penetración −1, resueltos después contra su R y salvación.'],
 'fightGroup:41': ['G', '… falla el chequeo de R contra la Hoja de Nurglitch: −1 R permanente'],
 'fightGroup:42': ['G', '… falla el chequeo de Resistencia contra la Maza de la Inmundicia: −1 R hasta el final del turno'],
 'fightGroup:43': ['G', 'Maldición de la Necrópolis (tras un chequeo de Liderazgo fallado): el atacante sufre 1D3 impactos F2.'],
 'abominableAttack:1': ['G', 'Alimentarse: 1D6 para impactar contra la HA del enemigo; un 1 falla, un 6 impacta. Si impacta, D3 Heridas automáticas sin salvación de armadura (salvación especial y Regeneración sí valen).'],
-'abominableAttack:2': ['G', 'Pisotón de la Abominación: número de impactos (la expresión del perfil, p. ej. D6); FP −2 salvo contra otro monstruo; cada impacto se resuelve contra la R del enemigo.'],
+'abominableAttack:2': ['G', 'Pisotón de la Abominación: número de impactos (la expresión del perfil, p. ej. D6); Penetración −2 salvo contra otro monstruo; cada impacto se resuelve contra la R del enemigo.'],
 'motherlyAttack:1': ['G', '… está trabada con varias unidades. ¿Contra cuál usa el Ataque maternal?'],
 'motherlyAttack:2': ['G', 'Cotorrear (resultado 5-6 de la tabla de Amor Maternal): 1D6 + 1 impactos de la F de la madre sin armadura y el enemigo sufre −1 Ld.'],
-'motherlyAttack:3': ['G', 'Pisotón de la madre: número de impactos (D6 por defecto); FP −2 salvo contra otro monstruo; resueltos contra la R del enemigo.'],
+'motherlyAttack:3': ['G', 'Pisotón de la madre: número de impactos (D6 por defecto); Penetración −2 salvo contra otro monstruo; resueltos contra la R del enemigo.'],
 'bonegrinderAttack:1': ['G', '…: … alcanza también a …… (… impactos → … heridas)'],
 'bonegrinderAttack:2': ['G', 'Devorar: 1D6 por cada modelo de la fila de combate enemiga contra su Iniciativa; falla (devorado) con > I o con un 6 natural.'],
 'bonegrinderAttack:3': ['G', 'FAQ p.209: ¡Cuidado, señor! solo con cinco o más modelos de tropa del mismo tipo de tropa que el personaje'],
 'bonegrinderAttack:4': ['G', 'Devorar a un personaje unido (si no se libra con ¡Cuidado, señor!): chequeo de Iniciativa 1D6 ≤ I (un 6 falla); si falla, el personaje es devorado.'],
-'bonegrinderAttack:5': ['G', '…: Ataque de Gigante Triturador (…) — Gran barrido sobre … (… impactos F…, FP −2)'],
-'bonegrinderAttack:6': ['G', 'Pisotón del Triturador: número de impactos (D6 por defecto); FP −2 salvo contra otro monstruo; se resuelven contra la R del enemigo.'],
+'bonegrinderAttack:5': ['G', '…: Ataque de Gigante Triturador (…) — Gran barrido sobre … (… impactos F…, Penetración −2)'],
+'bonegrinderAttack:6': ['G', 'Pisotón del Triturador: número de impactos (D6 por defecto); Penetración −2 salvo contra otro monstruo; se resuelven contra la R del enemigo.'],
 'swallow:1': ['G', 'Tragar entero (Ghorgon): test de Iniciativa de la unidad objetivo; con un 6 o más que su Iniciativa falla y un modelo es baja.'],
 'giantAttack:1': ['G', '… agarra a los enemigos de … (Agarrar y…)…: … bajas'],
 'giantAttack:2': ['G', '… agarra a los enemigos de … (Agarrar y…)…: … bajas', 'le3'],
 'giantAttack:3': ['G', 'Ataque del Gigante: 1D6 en la tabla de ataques. 1: Cabezazo; 2: Panzazo; 3-4: Gran barrido; 5: Garrotazo; 6: Saltar y saltar. Un resultado por combate.', 'eq1'],
 'giantAttack:4': ['G', 'gran barrido (… ataques)'],
 'giantAttack:5': ['G', 'Saltar y saltar: 1D6 + 1 impactos de la F del Gigante sin salvación de armadura contra la unidad enemiga; luego se tira para herir.'],
-'giantAttack:6': ['G', 'Pisotón del Gigante: número de impactos (D6 por defecto); FP −2 salvo contra otro monstruo; resueltos contra la R del enemigo.'],
+'giantAttack:6': ['G', 'Pisotón del Gigante: número de impactos (D6 por defecto); Penetración −2 salvo contra otro monstruo; resueltos contra la R del enemigo.'],
 'zzzzap:1': ['G', 'Zzzzap de la Rueda de la Perdición: 1D6" de desvío del rayo desde el punto a 6" de la Rueda; dirección al azar; la plantilla de 3" impacta según el dado de Artillería.'],
 'resolveCombats:1': ['G', 'Aura de dolor de …: … sufre … impactos → … bajas'],
 'resolveCombats:2': ['G', 'Mirada pétrea de …: … sufre … impactos → … bajas'],
@@ -13029,7 +13030,7 @@ Object.assign(SITE, {
 'beginStrategy:10': ['G', 'Almanaque Encantado: … repite el D6 de Caos de guerra (… → …)'],
 'beginStrategy:11': ['G', 'Almanaque Encantado: … repite el D6 de Caos de guerra (… → …)'],
 'beginStrategy:12': ['G', 'Furia enjaulada: chequeo de Liderazgo del Demonio al inicio de tu turno (2D6 ≤ Ld; doble 1 supera, doble 6 falla). Si falla se tira 1D6 en la tabla de Furia enjaulada.'],
-'beginStrategy:13': ['G', 'Furia enjaulada (chequeo fallado): 1D6. 1: «¡Liberado al fin!» estalla (3D6" de radio, 1D6 impactos F5 FP −1 a cada unidad dentro) y el Demonio muere; 2-4: «¡Ñam!» pierde un Sirviente; 5-6: «¡Sangre!» rompe las cadenas y se mueve 3D6" en movimientos obligatorios.', 'eq1'],
+'beginStrategy:13': ['G', 'Furia enjaulada (chequeo fallado): 1D6. 1: «¡Liberado al fin!» estalla (3D6" de radio, 1D6 impactos F5 Penetración −1 a cada unidad dentro) y el Demonio muere; 2-4: «¡Ñam!» pierde un Sirviente; 5-6: «¡Sangre!» rompe las cadenas y se mueve 3D6" en movimientos obligatorios.', 'eq1'],
 'beginStrategy:14': ['G', '…: ¡Liberado al fin! El Demonio se libera (…")'],
 'beginStrategy:15': ['G', '…: ¡Liberado al fin! El Demonio se libera (…")'],
 'beginStrategy:16': ['G', '…: ¡Liberado al fin! El Demonio se libera (…")'],
@@ -13202,21 +13203,21 @@ Object.assign(SITETBL, {
 'createGame:1': ["Clima (Batalla de Bestias)",[["1","Aguacero (−1 M, sin Zancada veloz)"],["2","Vendaval (−6\" de alcance a proyectiles de F ≤ 5)"],["3","Calor abrasador"],["4","Rayos"],["5","Remolino de polvo (nube de polvo, se tiran 2D6 más)"],["6","Vientos helados"]]],
 'createGame:4': ["Tesoros / punto estratégico (Battle March)",[["1-2","Dos tesoros (a 7,5\" por encima y debajo del centro)"],["3-4","Tres tesoros en línea (centro y a 11\" a cada lado)"],["5-6","Un punto estratégico en el centro de la mesa"]]],
 'createGame:5': ["Hito del centro de la mesa",[["1-2","Hito mágico"],["3-4","Hito de celo"],["5-6","Hito testarudo"]]],
-'createGame:dk': ["Arma Darkforged (atributo para toda la batalla)",[["1","Hoja infernal: el arma gana Ataques flamígeros"],["2","Malignidad: el portador gana Odio (todos los enemigos)"],["3","Mortal para la vida: el arma gana Heridas múltiples (D3)"],["4","Dweomer Leach: el portador gana Resistencia a la magia (-1)"],["5","Forjada en el infierno: el arma tiene F+1"],["6","Forjada en hechizo: un Mago suma +1 a sus tiradas de lanzamiento; si no es Mago mejora en 1 la FP del arma"]]],
+'createGame:dk': ["Arma Darkforged (atributo para toda la batalla)",[["1","Hoja infernal: el arma gana Ataques flamígeros"],["2","Malignidad: el portador gana Odio (todos los enemigos)"],["3","Mortal para la vida: el arma gana Heridas múltiples (D3)"],["4","Dweomer Leach: el portador gana Resistencia a la magia (-1)"],["5","Forjada en el infierno: el arma tiene F+1"],["6","Forjada en hechizo: un Mago suma +1 a sus tiradas de lanzamiento; si no es Mago mejora en 1 la Penetración del arma"]]],
 'createGame:8': ["Mercenarios díscolos (Mercenarios)",[["1","Noche de juerga: Estupidez (si ya la tenía, +1 a sus chequeos)"],["2-3","Te dan lo que pagas: −1 M e I"],["4-5","El gallo no cantó: llegan como Emboscadores"],["6","Apatía general: −1 Ld"]]],
 'resolveShot0:6': ["Tabla de averías de la Bombarda (AJ Bretonia p.45)",[["1","¡Revienta! La Bombarda se destruye"],["2-3","La pólvora estalla: pierde 1 Herida y no dispara"],["4-5","Se encasquilla: no dispara"],["6","Carga doble: dispara, pero queda inútil la ronda siguiente"]]],
-'pigeonBomb:1': ["Bomba de paloma (FoF p.77)",[["1","Cerebro de pájaro: plantilla de 3\" sobre el modelo que la soltó (F4 FP −1)"],["2-3","Vuelve a casa: sin efecto"],["4-5","Petardo: 1 impacto F5 FP −2 sobre el objetivo"],["6","Entrega perfecta: plantilla de 3\" centrada en el objetivo (F4 FP −1)"]]],
+'pigeonBomb:1': ["Bomba de paloma (FoF p.77)",[["1","Cerebro de pájaro: plantilla de 3\" sobre el modelo que la soltó (F4 Penetración −1)"],["2-3","Vuelve a casa: sin efecto"],["4-5","Petardo: 1 impacto F5 Penetración −2 sobre el objetivo"],["6","Entrega perfecta: plantilla de 3\" centrada en el objetivo (F4 Penetración −1)"]]],
 'fightGroup:1': ["Redes (Lanzaredes)",[["1","Se enredan ellos mismos: −1 F"],["2-6","El enemigo queda enredado: −1 F hasta el final de la fase"]]],
 'fightGroup:4': ["Bendición del Caos",[["1-2","Púas venenosas"],["3-4","Garras guadaña (PA −2)"],["5-6","Piel quitinosa (R +1)"]]],
-'fightGroup:7': ["Mutación desenfrenada",[["1-2","Colmillos venenosos"],["3-4","Garras afiladas (FP −2)"],["5-6","Garras decapitadoras (Golpe mortal)"]]],
-'giantAttack:3': ["Tabla de ataques del Gigante",[["1","Cabezazo: 1 impacto, D3+1 Heridas sin armadura ni Regeneración"],["2","Panzazo: plantilla de 3\" (F del Gigante, FP −2) a todo modelo bajo ella, amigo o enemigo"],["3-4","Gran barrido: D6+1 ataques con HA, F+1 FP −2"],["5","Garrotazo: 1 ataque con F+4 FP −4, D6 Heridas"],["6","Saltar y saltar: D6+1 impactos sin armadura"]]],
-'beginStrategy:13': ["Furia enjaulada (chequeo fallado)",[["1","¡Liberado al fin!: estalla (3D6\", D6 impactos F5 FP −1 por unidad) y el Demonio muere"],["2-4","¡Ñam!: pierde un Sirviente"],["5-6","¡Sangre!: rompe las cadenas y se mueve 3D6\""]]],
+'fightGroup:7': ["Mutación desenfrenada",[["1-2","Colmillos venenosos"],["3-4","Garras afiladas (Penetración −2)"],["5-6","Garras decapitadoras (Golpe mortal)"]]],
+'giantAttack:3': ["Tabla de ataques del Gigante",[["1","Cabezazo: 1 impacto, D3+1 Heridas sin armadura ni Regeneración"],["2","Panzazo: plantilla de 3\" (F del Gigante, Penetración −2) a todo modelo bajo ella, amigo o enemigo"],["3-4","Gran barrido: D6+1 ataques con HA, F+1 Penetración −2"],["5","Garrotazo: 1 ataque con F+4 Penetración −4, D6 Heridas"],["6","Saltar y saltar: D6+1 impactos sin armadura"]]],
+'beginStrategy:13': ["Furia enjaulada (chequeo fallado)",[["1","¡Liberado al fin!: estalla (3D6\", D6 impactos F5 Penetración −1 por unidad) y el Demonio muere"],["2-4","¡Ñam!: pierde un Sirviente"],["5-6","¡Sangre!: rompe las cadenas y se mueve 3D6\""]]],
 'beginStrategy:40': ["Borrachos (RH p.115)",[["1","Se tambalea: Movimiento aleatorio D6+2, sin marchar ni cargar"],["2-5","Sin efecto"],["6","Pendencieros: Frenesí hasta tu próximo turno"]]],
 'tplPlan:2': ["Dado de dispersión de la plantilla del hechizo",[["1-2","¡Impacto!: la plantilla no se mueve"],["3-6","Flecha: se desvía D3+1 pulgadas en dirección al azar"]]],
 'beginStrategy:50': ["Dado de dispersión del vórtice",[["1-2","¡Impacto!: el vórtice no se mueve"],["3-6","Flecha: se desvía la distancia de la tirada siguiente"]]],
 'beginStrategy:25': ["Viento de Cathay",[["1-2","Los vientos se aquietan"],["3-4","Viento Yang"],["5-6","Viento Yin"]]],
-'apply0:8': ["Tabla de la Campana Aullante",[["2","Retroceso mágico: D3 impactos F4 FP −2 a toda unidad en su alcance de mando"],["3-4","Tañido disonante: enemigos a 18\" −1 Ld"],["5-6","Muro de sonido impío: skaven a 18\" ganan Miedo"],["7","Poder resonante: Magos skaven +1 al lanzar"],["8-9","Clamor enardecedor: skaven a 18\" Inmunes a psicología"],["10-11","Repiqueteo extático: skaven a 18\" +1 Ataque"],["12","Doblar sonoro: enemigos a 18\" chequean Ld o sufren D6 impactos F4"]]],
-'miscast1:2': ["Manos Ahuecadas de los Ancestrales",[["1","Se aplica la tabla de Pifia normal"],["2-6","Plantilla de 3\" sobre un personaje enemigo designado (F6 FP −2)"]]],
+'apply0:8': ["Tabla de la Campana Aullante",[["2","Retroceso mágico: D3 impactos F4 Penetración −2 a toda unidad en su alcance de mando"],["3-4","Tañido disonante: enemigos a 18\" −1 Ld"],["5-6","Muro de sonido impío: skaven a 18\" ganan Miedo"],["7","Poder resonante: Magos skaven +1 al lanzar"],["8-9","Clamor enardecedor: skaven a 18\" Inmunes a psicología"],["10-11","Repiqueteo extático: skaven a 18\" +1 Ataque"],["12","Doblar sonoro: enemigos a 18\" chequean Ld o sufren D6 impactos F4"]]],
+'miscast1:2': ["Manos Ahuecadas de los Ancestrales",[["1","Se aplica la tabla de Pifia normal"],["2-6","Plantilla de 3\" sobre un personaje enemigo designado (F6 Penetración −2)"]]],
 'endPlayerTurn:1': ["Duración aleatoria (D6 + nº de ronda)",[["D6 + ronda < 10","La batalla continúa una ronda más"],["D6 + ronda ≥ 10","La batalla termina (suma fijada por el escenario: 10 por defecto)"]]],
 'applySpell0:32': ["Apoteosis (según el resultado de lanzamiento)",[["lanzamiento 12+","El personaje recupera 1D3 + 1 Heridas"],["lanzamiento 10-11","El personaje recupera 1D3 Heridas"]]],
 'applySpell0:1': ["Maldición de Hashut: chequeo de Resistencia del personaje",[["≤ R (1-5)","Supera: 1D3 impactos del hechizo"],["6 o más que su R","Falla: 1D3 + 2 impactos del hechizo"]]],

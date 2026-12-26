@@ -57,7 +57,7 @@ for (const [k, t] of Object.entries(T)) {
     const m = t.m;
     if ('dS' in m) { const d = w.P.S - base.S; ck(inRange(d, Array.isArray(m.dS) ? m.dS : m.dS + (MUT === 'S' ? 1 : 0)), `${k}: F ${d}, libro ${m.dS}`); }
     if ('S' in m) ck(w.P.S === m.S + (MUT === 'S' ? 1 : 0), `${k}: F ${w.P.S}, libro ${m.S}`);
-    if ('ap' in m) ck(w.P.ap === m.ap + (MUT === 'AP' ? 1 : 0), `${k}: FP ${w.P.ap}, libro ${m.ap}`);
+    if ('ap' in m) ck(w.P.ap === m.ap + (MUT === 'AP' ? 1 : 0), `${k}: Penetración ${w.P.ap}, libro ${m.ap}`);
     if ('ab' in m) ck((w.P.ab || 0) === m.ab + (MUT === 'AB' ? 1 : 0), `${k}: Perforante ${w.P.ab}, libro ${m.ab}`);
     if ('dA' in m) { const d = w.P.atk - p.P.atk; ck(inRange(d, Array.isArray(m.dA) ? m.dA : m.dA + (MUT === 'A' ? 1 : 0)), `${k}: Ataques +${d}, libro +${m.dA}`); }
     if ('dW' in m) { const d = w.P.ws - p.P.ws; ck(Math.abs(d) === m.dW + (MUT === 'W' ? 1 : 0), `${k}: HA ${d}, libro ±${m.dW}`); }
@@ -67,14 +67,14 @@ for (const [k, t] of Object.entries(T)) {
     if ('grudge' in m) ck(w.P.grudge === m.grudge, `${k}: rencor ${w.P.grudge}`);
     if ('wnd' in m) ck(w.P.wnd === m.wnd + (MUT === 'WND' ? 1 : 0), `${k}: herir ${w.P.wnd}, libro ${m.wnd}`);
     if (m.wndVs) { const x = wearItem(k, { foe: m.wndVs[0] }); ck(x.P.wnd === m.wndVs[1] && w.P.wnd > m.wndVs[1], `${k}: contra ${m.wndVs[0]} herir ${x.P.wnd}, libro ${m.wndVs[1]}; contra tropa normal ${w.P.wnd}`); }
-    if ('chargeDS' in m) { const x = wearItem(k, { charge: true }); ck(x.P.S - base.S === m.chargeDS && x.P.ap === m.chargeAp && (x.P.ab || 0) === m.chargeAb, `${k}: a la carga F+${x.P.S - base.S} FP${x.P.ap} AB${x.P.ab}`); ck(w.P.ap === 0 && w.P.S === base.S, `${k}: sin carga no debe dar F/FP (F${w.P.S}, FP${w.P.ap})`); }
+    if ('chargeDS' in m) { const x = wearItem(k, { charge: true }); ck(x.P.S - base.S === m.chargeDS && x.P.ap === m.chargeAp && (x.P.ab || 0) === m.chargeAb, `${k}: a la carga F+${x.P.S - base.S} Penetración${x.P.ap} AB${x.P.ab}`); ck(w.P.ap === 0 && w.P.S === base.S, `${k}: sin carga no debe dar F/Penetración (F${w.P.S}, Penetración${w.P.ap})`); }
   }
   if (t.r) {
     const g = k === 'ct_gpbombs' || k === 'ct_dfbombs' || it.rangedI ? it.rangedI : null; const rg = R.rangedOf(w.u) || {}, r = t.r;
     const gg = rg.range ? rg : g || {};
     if ('range' in r) ck(gg.range === r.range + (MUT === 'RG' ? 1 : 0), `${k}: alcance ${gg.range}, libro ${r.range}`);
     if ('s' in r) ck(gg.s === r.s || gg.S === r.s, `${k}: F ${gg.s ?? gg.S}, libro ${r.s}`);
-    if ('ap' in r) ck((gg.ap || 0) === r.ap, `${k}: FP ${gg.ap}, libro ${r.ap}`);
+    if ('ap' in r) ck((gg.ap || 0) === r.ap, `${k}: Penetración ${gg.ap}, libro ${r.ap}`);
     if ('ab' in r) ck((gg.ab || 0) === r.ab, `${k}: Perforante ${gg.ab}, libro ${r.ab}`);
     if ('dmg' in r) ck(String(gg.dmg) === String(r.dmg), `${k}: heridas múltiples ${gg.dmg}, libro ${r.dmg}`);
     for (const f of ['magical', 'flaming', 'through', 'cumbersome', 'noWard', 'noRegen', 'globe']) if (f in r) ck(!!gg[f] === r[f], `${k}: ${f} ${!!gg[f]}, libro ${r[f]}`);

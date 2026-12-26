@@ -23,7 +23,7 @@ export function joinedShooter(key, o = {}) {
   const s = game([{ type: shooter, models: 10 }, { type: c, models: 1, items: key ? [key] : [] }], [{ type: 'orc_boyz', models: 10 }], { f: [fac, FOE(c)], phase: 'shoot' });
   const h = U(s, shooter, 0), ch = U(s, c, 0), t = U(s, 'orc_boyz', 1); join(s, ch, h); put(h, 36, 40 + (o.d || 0)); put(t, 36, 40 - (o.dist || 20), Math.PI / 2); R.syncJoined(s); cur(s); return { s, h, ch, t };
 }
-// salvaciones del portador (jugador 1) frente a una herida (F, FP) con opciones del motor; devuelve «heridas que pasan»
+// salvaciones del portador (jugador 1) frente a una herida (F, Penetración) con opciones del motor; devuelve «heridas que pasan»
 export function hurt(key, o = {}) {
   const b = bearer(key, { like: o.like, type: o.type, phase: o.phase || 'combat', ...(o.b || {}) }); cur(b.s); const def = o.items ? (o.items.forEach((k) => def0(b, k)), b.t) : b.t; if (o.setup) o.setup(b);
   if (o.q) dice(...o.q); if (o.all != null) diceAll(o.all);

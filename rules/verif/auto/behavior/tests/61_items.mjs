@@ -1,5 +1,5 @@
 // v836 — Tarea D (objetos): cada objeto mágico/arma/armadura/talismán cuyo texto fija un efecto numérico incondicional se equipa a un portador
-// en el motor y se compara el resultado (salvación especial, armadura, Fuerza, FP, Ataques) con lo que dice el TEXTO.
+// en el motor y se compara el resultado (salvación especial, armadura, Fuerza, Penetración, Ataques) con lo que dice el TEXTO.
 import { T, N, R, DATA, game, U, ok, eq, cur, put, engage } from '../lib2.mjs';
 const { ITEMS } = DATA;
 const FILE = 'app/js/data.js (ITEMS: texto del objeto)';
@@ -20,12 +20,12 @@ for (const [key, it] of Object.entries(ITEMS)) {
     if (it.sv && mt) { did = true; T('v836-it-' + key, FILE, `${it.name}: armadura ${mt[1]} (${SVT[mt[1]]}+)`, () => { const w = wear([key]); eq(R.svOf(w.u), SVT[mt[1]] - (esc && it.svb ? 1 : 0), 'svOf del portador sin otra armadura'); }); }
     else if (it.svb && !it.sv && /\+1 armadura/.test(txt)) { did = true; T('v836-it-' + key, FILE, `${it.name}: +1 a la armadura`, () => { const w = wear([key]), b = R.svOf(wear([]).u); eq(R.svOf(w.u), b - 1, 'armadura mejora 1'); }); }
   } else if (it.cat === 'w' && it.rangedI && !/mejora el /.test(txt)) { // arma de disparo del objeto
-    const mR = /(\d+)"/.exec(txt), mS = /\bF(\d)\b/.exec(txt), mA = /FP [−-](\d)/.exec(txt);
-    if (mR && mS && !COND.test(txt.replace(/contra[^,.;]*/g, ''))) { did = true; T('v836-it-' + key, FILE, `${it.name}: disparo ${mR[1]}" F${mS[1]}${mA ? ' FP −' + mA[1] : ''}`, () => { const w = wear([key]), r = R.rangedOf ? R.rangedOf(w.u) : null; ok(r, 'el portador no dispara con el objeto'); eq(r.range, +mR[1], 'alcance'); eq(r.s, +mS[1], 'Fuerza'); eq(r.ap || 0, mA ? +mA[1] : 0, 'FP'); }); }
-  } else if (it.cat === 'w' && plain && !it.chS && !it.chAp) { // arma: F+N, FP −N, Ataques adicionales (+N)
-    const mS = /F\+(\d)/.exec(txt), mA = /FP [−-](\d)/.exec(txt), mAt = /Ataques adicionales \(\+(\d)\)|\+(\d) Ataques?/.exec(txt);
-    if (mS || mA || mAt) { did = true; T('v836-it-' + key, FILE, `${it.name}: ${mS ? 'F+' + mS[1] + ' ' : ''}${mA ? 'FP −' + mA[1] + ' ' : ''}${mAt ? '+' + (mAt[1] || mAt[2]) + ' Ataques' : ''}`, () => {
-      const w = wear([key]), P = R.attackProfile(w.u, w.e); if (mS) eq(P.S - P0.S, +mS[1], 'Fuerza'); if (mA) eq(P.ap - P0.ap, +mA[1], 'FP'); if (mAt) eq(P.atk - P0.atk, +(mAt[1] || mAt[2]), 'Ataques'); });
+    const mR = /(\d+)"/.exec(txt), mS = /\bF(\d)\b/.exec(txt), mA = /Penetración [−-](\d)/.exec(txt);
+    if (mR && mS && !COND.test(txt.replace(/contra[^,.;]*/g, ''))) { did = true; T('v836-it-' + key, FILE, `${it.name}: disparo ${mR[1]}" F${mS[1]}${mA ? ' Penetración −' + mA[1] : ''}`, () => { const w = wear([key]), r = R.rangedOf ? R.rangedOf(w.u) : null; ok(r, 'el portador no dispara con el objeto'); eq(r.range, +mR[1], 'alcance'); eq(r.s, +mS[1], 'Fuerza'); eq(r.ap || 0, mA ? +mA[1] : 0, 'Penetración'); }); }
+  } else if (it.cat === 'w' && plain && !it.chS && !it.chAp) { // arma: F+N, Penetración −N, Ataques adicionales (+N)
+    const mS = /F\+(\d)/.exec(txt), mA = /Penetración [−-](\d)/.exec(txt), mAt = /Ataques adicionales \(\+(\d)\)|\+(\d) Ataques?/.exec(txt);
+    if (mS || mA || mAt) { did = true; T('v836-it-' + key, FILE, `${it.name}: ${mS ? 'F+' + mS[1] + ' ' : ''}${mA ? 'Penetración −' + mA[1] + ' ' : ''}${mAt ? '+' + (mAt[1] || mAt[2]) + ' Ataques' : ''}`, () => {
+      const w = wear([key]), P = R.attackProfile(w.u, w.e); if (mS) eq(P.S - P0.S, +mS[1], 'Fuerza'); if (mA) eq(P.ap - P0.ap, +mA[1], 'Penetración'); if (mAt) eq(P.atk - P0.atk, +(mAt[1] || mAt[2]), 'Ataques'); });
     }
   }
 }

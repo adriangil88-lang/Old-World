@@ -51,7 +51,7 @@ T('cathay-errata-011', F + 'cathay.txt:27', 'Ojo del Dragón: con 4+ el Mago deb
 pts('ct_maw', 50, 'cathay-errata-012', F + 'cathay.txt:32');
 T('cathay-errata-013', F + 'cathay.txt:34', 'Máscara del Alquimista: Plaga de Óxido, hechizo ligado de nivel de poder 1', () => { eq([ITEMS.ct_mask.boundSpell, ITEMS.ct_mask.boundPL], ['plague_rust', 1]); });
 T('cathay-errata-014', F + 'cathay.txt:41', 'Saber del Yin: descarta uno de sus hechizos aleatorios «as normal» (por la firma)', () => { const L = DATA.LORES.yin; ok(L && L.sig && L.pool.includes(L.sig), 'el Saber del Yin no tiene firma para el descarte normal'); });
-T('cathay-errata-015', F + 'cathay.txt:47', 'Lanza cathayana: solo caballería, monstruo o carro; F y FP solo contra los cargados ese turno', () => { const L = ITEMS.ct_longma; ok(L.cavMonCh && L.chS && L.chAp, 'Lanza del Espíritu Longma sin las restricciones'); });
+T('cathay-errata-015', F + 'cathay.txt:47', 'Lanza cathayana: solo caballería, monstruo o carro; F y Penetración solo contra los cargados ese turno', () => { const L = ITEMS.ct_longma; ok(L.cavMonCh && L.chS && L.chAp, 'Lanza del Espíritu Longma sin las restricciones'); });
 T('cathay-errata-016', F + 'cathay.txt:52', 'Bombas de fuego de dragón: F3', () => { eq(ITEMS.ct_dfbombs.rangedI.s, 3, 'F'); });
 T('cathay-errata-017', F + 'cathay.txt:59', 'Anillo de Azabache: Espíritus Inquietos (Nigromancia), hechizo ligado de nivel 1 (sin asterisco)', () => { eq([ITEMS.ct_ringjet.boundSpell, ITEMS.ct_ringjet.boundPL], ['unquiet', 1]); ok(!/\*/.test(ITEMS.ct_ringjet.name), 'sigue con asterisco'); });
 pts('ct_seal', 35, 'cathay-errata-018', F + 'cathay.txt:66');
@@ -112,10 +112,10 @@ T('core-errata-008', F + 'core.txt:30', 'Dispersar un vórtice que permanece en 
   has(run(36, 34), U(game([{ type: 'empire_mage', models: 1 }], [{ type: 'orc_boyz', models: 1 }]), 'empire_mage').id, 'Mago junto a la plantilla (lanzador lejos)');
   no(run(10, 4), U(game([{ type: 'empire_mage', models: 1 }], [{ type: 'orc_boyz', models: 1 }]), 'empire_mage').id, 'Mago lejos del lanzador y de la plantilla');
 });
-T('core-errata-009', F + 'core.txt:121', 'Salvación especial: no la modifican las reglas que afectan a la armadura (FP)', () => {
+T('core-errata-009', F + 'core.txt:121', 'Salvación especial: no la modifican las reglas que afectan a la armadura (Penetración)', () => {
   const s = game([{ type: 'orc_boyz', models: 10 }], [{ type: 'we_sisters', models: 5 }], { f: ['orcs', 'wood'] }); const d = U(s, 'we_sisters'); cur(s);
-  // 1 impacto F10 FP −5 (sin armadura posible): herir 2+ (dado 6), especial 4+ (dado 4): se salva
-  dice(6, 4); const r = R.woundAndSave(s, d, 1, 10, 5, {}); eq(r.through, 0, 'la FP afecta a la salvación especial');
+  // 1 impacto F10 Penetración −5 (sin armadura posible): herir 2+ (dado 6), especial 4+ (dado 4): se salva
+  dice(6, 4); const r = R.woundAndSave(s, d, 1, 10, 5, {}); eq(r.through, 0, 'la Penetración afecta a la salvación especial');
 });
 T('core-errata-010', F + 'core.txt:124', 'Fila de combate: cualquier fila con un modelo en contacto; los modelos de esa fila a su M" del enemigo luchan', () => {
   const s = game([{ type: 'state_troops', models: 10 }], [{ type: 'orc_boyz', models: 20 }], { f: ['empire', 'orcs'] }); const a = U(s, 'state_troops'), d = U(s, 'orc_boyz'); a.files = 10; d.files = 5; engage(s, a, d); cur(s);
@@ -295,7 +295,7 @@ T('core-errata-040', F + 'core.txt:168', 'Desafíos y monturas: si un participan
   ok(U(o.s, 'orc_bigboss_boar').models === 0, 'el Gran Jefe no muere (montaje): ' + m.slice(0, 200));
   ok(!/Gran Jefe Orco sobre jabal[ií] golpea|Jabal[ií] golpea/i.test(m), 'el muerto o su montura atacan: ' + m.slice(0, 300));
 });
-T('core-errata-041', F + 'core.txt:217', 'Mayal: F+2, FP −2, Perforación (1), dos manos; F y Perforación solo contra los cargados este turno', () => {
+T('core-errata-041', F + 'core.txt:217', 'Mayal: F+2, Penetración −2, Perforación (1), dos manos; F y Perforación solo contra los cargados este turno', () => {
   const s = game([{ type: 'woc_marauders', models: 10, opts: ['fl'] }], [{ type: 'state_troops', models: 10 }], { f: ['woc', 'empire'] }); const a = U(s, 'woc_marauders'), d = U(s, 'state_troops'); engage(s, a, d); cur(s);
   const p0 = R.attackProfile(a, d); charged(s, a, d, 4); const p1 = R.attackProfile(a, d); eq([p0.S, p0.ap, p0.ab || 0], [3, 2, 0], 'sin cargar'); eq([p1.S, p1.ap, p1.ab], [5, 2, 1], 'cargando');
 });
@@ -307,18 +307,18 @@ T('core-errata-042', F + 'core.txt:183', 'Varias armas de combate: se elige en e
   const s2 = o1.s; s2.turn++; s2.round++; for (const u of s2.units) { u.fought = true; u.charged = false; u.chargeOK = false; } cur(s2); const o2 = asks(s2, (c) => fight(c), [0]);
   ok(o2.needs.some((n) => n.title === 'Arma de combate' && n.p === 0), 'no pregunta el arma en la 2.ª ronda (bloqueo entre rondas borrado por la FAQ)');
 });
-T('core-errata-043', F + 'core.txt:223', 'Alabarda: F+1, FP −1 (−2 contra los cargados este turno), Perforación (1), dos manos', () => {
+T('core-errata-043', F + 'core.txt:223', 'Alabarda: F+1, Penetración −1 (−2 contra los cargados este turno), Perforación (1), dos manos', () => {
   const s = game([{ type: 'state_troops', models: 10, opts: ['hb'] }], [{ type: 'orc_boyz', models: 10 }], { f: ['empire', 'orcs'] }); const a = U(s, 'state_troops'), d = U(s, 'orc_boyz'); engage(s, a, d); cur(s);
   const p0 = R.attackProfile(a, d); charged(s, a, d, 4); const p1 = R.attackProfile(a, d); eq([p0.S, p0.ap, p0.ab], [4, 1, 1], 'sin cargar'); eq([p1.S, p1.ap, p1.ab], [4, 2, 1], 'cargando');
 });
-T('core-errata-044', F + 'core.txt:226', 'Lucero del alba: F+1, FP −1, Perforación (1); F y Perforación solo contra los cargados este turno', () => {
+T('core-errata-044', F + 'core.txt:226', 'Lucero del alba: F+1, Penetración −1, Perforación (1); F y Perforación solo contra los cargados este turno', () => {
   const chk = (type, opts, extra = {}) => { const s = game([{ type, models: UNITS[type].min || 1, opts, ...extra }], [{ type: 'state_troops', models: 10 }, { type: 'state_troops', models: 10 }], { f: [UNITS[type].faction, 'empire'], ...(extra.cg ? { cg: extra.cg } : {}) }); const a = U(s, type), [d, d2] = s.units.filter((x) => x.type === 'state_troops'); engage(s, a, d); cur(s);
     const S0 = R.D(a).S; const p0 = R.attackProfile(a, d); charged(s, a, d, 4); const p1 = R.attackProfile(a, d), p2 = R.attackProfile(a, d2);
     const sv = (p) => p.parts ? p.parts.map((x) => [x.S, x.ap, x.ab]) : [[p.S, p.ap, p.ab || 0]]; return { s0: sv(p0), s1: sv(p1), s2: sv(p2), S0 }; };
   let r = chk('br_duke_foot', ['ms']); eq(r.s0, [[r.S0, 1, 0]], 'Duque a pie sin cargar'); eq(r.s1, [[r.S0 + 1, 1, 1]], 'cargando'); eq(r.s2, [[r.S0, 1, 0]], 'contra otra unidad no cargada');
   r = chk('imp_ogres', ['ms', 'ms', 'ms']); ok(r.s1.some((x) => x[0] === r.S0 + 1 && x[2] === 1) && !r.s0.some((x) => x[0] === r.S0 + 1), 'Ogros Imperiales: ' + JSON.stringify(r));
 });
-T('core-errata-045', F + 'core.txt:229', 'Lanza: solo caballería o monstruo; solo el turno en que carga; F y FP solo contra los cargados ese turno', () => {
+T('core-errata-045', F + 'core.txt:229', 'Lanza: solo caballería o monstruo; solo el turno en que carga; F y Penetración solo contra los cargados ese turno', () => {
   const s = game([{ type: 'empire_knights', models: 5 }], [{ type: 'orc_boyz', models: 10 }], { f: ['empire', 'orcs'] }); const a = U(s, 'empire_knights'), d = U(s, 'orc_boyz'); engage(s, a, d); cur(s);
   const p0 = R.attackProfile(a, d); charged(s, a, d, 4); const p1 = R.attackProfile(a, d); ok(p1.S > p0.S, `lanza: F ${p0.S} → ${p1.S}`);
 });
@@ -349,7 +349,7 @@ function vxRun(spell, o = {}) {
   const w = put(U(s, 'empire_mage'), 10, 44), fr = put(U(s, 'state_troops'), 60, 40), e = put(U(s, 'orc_boyz'), 36, 24, Math.PI / 2); cur(s);
   s.vortex = [{ x: o.x ?? 36, y: o.y ?? 24, owner: 0, src: w.id, age: 0, spell }]; return { s, w, fr, e };
 }
-const vxHits = (spell, hitsExpr, S, ap, enemyOnly, id, src) => T(id, src, `${SPELLS[spell].name}: terreno difícil, se dispersa D6" cada Inicio de turno, ${hitsExpr} impactos F${S} FP −${ap} a ${enemyOnly ? 'unidades enemigas' : 'cualquier unidad'} que atraviese`, () => {
+const vxHits = (spell, hitsExpr, S, ap, enemyOnly, id, src) => T(id, src, `${SPELLS[spell].name}: terreno difícil, se dispersa D6" cada Inicio de turno, ${hitsExpr} impactos F${S} Penetración −${ap} a ${enemyOnly ? 'unidades enemigas' : 'cualquier unidad'} que atraviese`, () => {
   const v = SPELLS[spell].vx; ok(v && v.diff, 'no es terreno difícil'); eq([v.hits, v.S, v.ap], [hitsExpr, S, ap], 'impactos'); eq(!v.all, enemyOnly, 'a quién afecta'); ok(!v.still, 'no se mueve');
   // con el dado de dispersión «¡Impacto!» no se mueve ni impacta (Core p.95): la unidad enemiga bajo la plantilla no recibe impactos
   const { s, e } = vxRun(spell); dice(1); const ev = []; R.beginStrategy(s, ev); ok(/no se mueve/.test(msgs(ev)), 'con «¡Impacto!» se mueve: ' + msgs(ev).slice(0, 160)); eq(e.models, 10, 'impacta sin moverse');

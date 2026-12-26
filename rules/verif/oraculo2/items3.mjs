@@ -27,10 +27,10 @@ for (const [k, it] of Object.entries(DATA.ITEMS)) {
   const blk = block(h.f, h.line, 26, h.idx); const p = perfil(blk); if (!p) { omitidos++; if (process.env.OMIT) console.log('OMIT', k, JSON.stringify(blk.split('\n').slice(0, 6).join(' | ').slice(0, 260))); continue; }
   const t0b = blk.split('\n'), finb = t0b.findIndex((l, j) => j > 1 && (/\.{4,}\s*\d+\s*points/i.test(l) || /^[A-ZÆ‘’][^.]{3,70}\s\.{8,}/.test(l.trim()))); const notas = (finb > 0 ? t0b.slice(0, finb) : t0b).join('\n').replace(/\s+/g, ' '); const condicional = /Notes:.*(?:charge|once per game|first round|while|if the wielder|only|each|against)/i.test(notas);
   let w, b; try { w = wearItem(k, {}); b = wearItem(null, { like: w }); } catch (e) { omitidos++; continue; }
-  const base = DATA.UNITS[w.type]; const dS = w.P.S - base.S, dAp = w.P.ap; comparados++; // el arma mágica sustituye a la del portador: valores absolutos (F del modelo + modificador; FP del arma)
+  const base = DATA.UNITS[w.type]; const dS = w.P.S - base.S, dAp = w.P.ap; comparados++; // el arma mágica sustituye a la del portador: valores absolutos (F del modelo + modificador; Penetración del arma)
   const nm = `${k} (${it.name})`;
   if (p.dS != null) { n++; const esp = p.dS + (MUT === 'S' ? 1 : 0); if (dS !== esp && !(condicional && dS === 0)) bad(`${nm}: F del portador ${dS >= 0 ? '+' : ''}${dS}, libro ${p.dS >= 0 ? '+' : ''}${p.dS} [${h.f}:${h.line}]`); }
-  n++; const espAp = p.ap + (MUT === 'AP' ? 1 : 0); if (dAp !== espAp && !(condicional && dAp === 0)) bad(`${nm}: FP del portador +${dAp}, libro ${p.ap} [${h.f}:${h.line}]`);
+  n++; const espAp = p.ap + (MUT === 'AP' ? 1 : 0); if (dAp !== espAp && !(condicional && dAp === 0)) bad(`${nm}: Penetración del portador +${dAp}, libro ${p.ap} [${h.f}:${h.line}]`);
   // «No armour, Ward or Regeneration saves are permitted against wounds caused by…» ↔ noArm / noWard / noRegen del perfil
   { const ns = /No ((?:armou?r|Ward|Regeneration)(?:,?\s*(?:and |or )?(?:armou?r|Ward|Regeneration))*) saves?(?: rolls?)? (?:are|is) (?:permitted|allowed)/i.exec(notas); if (ns && !/Leadership test|If the test/i.test(notas) && !/\b(if|against (?:a|an|any) (?:enemy|model|unit)|when|once)\b/i.test(notas.slice(ns.index - 40, ns.index)) ) { const L_ = ns[1].toLowerCase(); const ex = { noArm: /armou?r/.test(L_), noWard: /ward/.test(L_), noRegen: /regeneration/.test(L_) }; for (const f of Object.keys(ex)) { n++; const got = !!w.P[f]; const e2 = MUT === 'NOSAVE' ? !ex[f] : ex[f]; if (got !== e2) bad(`${nm}: ${f} ${got ? 'activo' : 'inactivo'} en el motor; el libro ${ex[f] ? 'impide' : 'permite'} esa salvación («${ns[0]}») [${h.f}:${h.line}]`); } } }
   const ab = /Armou?r Bane\s*\((\d)\)/i.exec(p.sp); if (ab) { n++; if ((w.P.ab || 0) !== +ab[1] + (MUT === 'AB' ? 1 : 0) && !(condicional && !(w.P.ab || 0))) bad(`${nm}: Perforante ${w.P.ab || 0}, libro ${ab[1]}`); }
@@ -56,7 +56,7 @@ for (const [k, it] of Object.entries(DATA.ITEMS)) {
 }
 console.log(`Salvaciones especiales: ${nw} objetos con «Ward Save» en el libro, ${cw} sin condiciones comparados, ${fw} fallos`);
 
-// ── Armas de disparo de objetos (rangedI): alcance, F y FP desde la fila «Ranged N" S AP» / «N" S AP» del texto inglés ──
+// ── Armas de disparo de objetos (rangedI): alcance, F y Penetración desde la fila «Ranged N" S AP» / «N" S AP» del texto inglés ──
 let nr = 0, cr_ = 0;
 for (const [k, it] of Object.entries(DATA.ITEMS)) {
   if (!it.rangedI || it.scr) continue;
@@ -67,7 +67,7 @@ for (const [k, it] of Object.entries(DATA.ITEMS)) {
   const rg = it.rangedI; n += 3;
   if (rg.range !== +m[1] + (MUT === 'RNG' ? 1 : 0)) bad(`${k} (${it.name}): alcance ${rg.range}" en el motor, libro ${m[1]}" [${h.f}:${h.line}]`);
   if (rg.s !== +m[2]) bad(`${k} (${it.name}): F de disparo ${rg.s}, libro ${m[2]} [${h.f}:${h.line}]`);
-  const ap = /^[-−–]$/.test(m[3]) ? 0 : Math.abs(+m[3].replace('−', '-')); if ((rg.ap || 0) !== ap) bad(`${k} (${it.name}): FP de disparo ${rg.ap || 0}, libro ${ap} [${h.f}:${h.line}]`);
+  const ap = /^[-−–]$/.test(m[3]) ? 0 : Math.abs(+m[3].replace('−', '-')); if ((rg.ap || 0) !== ap) bad(`${k} (${it.name}): Penetración de disparo ${rg.ap || 0}, libro ${ap} [${h.f}:${h.line}]`);
 }
 console.log(`Armas de disparo de objetos: ${nr} localizadas, ${cr_} con fila legible`);
 console.log(`Armas mágicas: ${comparados} armas comparadas (${omitidos} sin tabla legible), ${n} comprobaciones, ${fallos} fallos`);

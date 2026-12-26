@@ -67,9 +67,9 @@ TT('bn_mawseeker', 'solo infantería: +1 Resistencia y Estupidez (también a la 
   noIss('ok_tyrant', ['bn_mawseeker'], null, 'Mawseeker', 'infantería: permitido'); for (const t of ['ok_tyrant_stone', 'ok_tyrant_thunder']) yesIss(t, ['bn_mawseeker'], null, 'Mawseeker', /solo para infantería/, `${t} (no infantería): rechazado`);
 });
 // ——— Mangelder (rh.txt:4848-4854) ———
-TT('bm_mangelder', 'F+1, FP −1, Terror del portador; la unidad enemiga con heridas sin salvar sufre −1 Ld (mín. 2) hasta el final del turno; sin heridas sin salvar, nada', () => {
+TT('bm_mangelder', 'F+1, Penetración −1, Terror del portador; la unidad enemiga con heridas sin salvar sufre −1 Ld (mín. 2) hasta el final del turno; sin heridas sin salvar, nada', () => {
   const type = 'bm_beastlord'; const a = profOf('bm_mangelder', { type, foe: 'state_troops' }), c = profOf(null, { like: 'bm_mangelder', type, foe: 'state_troops' });
-  eq([a.P.S - c.P.S, a.P.ap - c.P.ap], [1, 1], 'F+1 y FP −1'); ok(R.has(a.t, 'terror') && !R.has(c.t, 'terror'), 'el portador causa Terror');
+  eq([a.P.S - c.P.S, a.P.ap - c.P.ap], [1, 1], 'F+1 y Penetración −1'); ok(R.has(a.t, 'terror') && !R.has(c.t, 'terror'), 'el portador causa Terror');
   const run = (v, q) => { const b = bearer('bm_mangelder', { type, foe: 'state_troops', foeN: 10, phase: 'combat' }); put(b.t, 36, 24, -Math.PI / 2); engage(b.s, b.a, b.t); b.s.phase = 'combat'; b.s.active = 1; b.t.chargeOK = true; cur(b.s); const ld0 = R.ldOf(b.s, b.a); diceAll(v); const ev = fight(b.s); return { b, ld0, ld1: R.ldOf(b.s, b.a), m: msgs(ev) }; };
   const hurt = run(4), none = run(1);
   ok(/golpea/.test(hurt.m) && hurt.ld1 === Math.max(2, hurt.ld0 - 1), `con heridas sin salvar: −1 Ld (${hurt.ld0} → ${hurt.ld1}): ${hurt.m.slice(0, 160)}`);
@@ -82,17 +82,17 @@ TT('bm_mangelder', 'F+1, FP −1, Terror del portador; la unidad enemiga con her
 });
 const withLdLocal = (type, ld, fn) => { const d = UNITS[type], old = d.Ld; d.Ld = ld; try { return fn(); } finally { d.Ld = old; } };
 // ——— Báculo Serpiente (rh.txt:6539-6546) ———
-TT('tk_serpent', 'solo Sacerdotes Liche: F+2, FP −2, ataques envenenados y mágicos, dos manos', () => {
+TT('tk_serpent', 'solo Sacerdotes Liche: F+2, Penetración −2, ataques envenenados y mágicos, dos manos', () => {
   const type = 'tk_hpriest'; const a = profOf('tk_serpent', { type, foe: 'state_troops' }), c = profOf(null, { like: 'tk_serpent', type, foe: 'state_troops' });
-  eq([a.P.S - c.P.S, a.P.ap - c.P.ap], [2, 2], 'F+2 y FP −2'); ok(R.has(a.t, 'poisoned') && !R.has(c.t, 'poisoned'), 'Ataques envenenados'); ok(ITEMS.tk_serpent.twoH, 'Requiere dos manos');
+  eq([a.P.S - c.P.S, a.P.ap - c.P.ap], [2, 2], 'F+2 y Penetración −2'); ok(R.has(a.t, 'poisoned') && !R.has(c.t, 'poisoned'), 'Ataques envenenados'); ok(ITEMS.tk_serpent.twoH, 'Requiere dos manos');
     for (const t of ['tk_hpriest', 'tk_mpriest']) noIss(t, ['tk_serpent'], null, 'Serpiente', t + ': Sacerdote permitido'); for (const t of ['tk_king', 'tk_prince', 'tk_herald']) yesIss(t, ['tk_serpent'], null, 'Serpiente', /solo para Sacerdotes/, t + ': rechazado');
   yesIss('tk_hpriest', ['tk_serpent'], null, 'Serpiente', /dos manos/, 'con escudo (opción sh) se rechaza: requiere dos manos', 'grand', ['sh']);
 });
 // ——— Capa de las Dunas (rh.txt:6598-6606) ———
-TT('tk_dunes', 'solo infantería: Volar (9); cada unidad enemiga sobre la que mueve en Movimientos restantes sufre D6 impactos F2 FP −1; sin el objeto no hay impactos; las unidades amigas no', () => {
+TT('tk_dunes', 'solo infantería: Volar (9); cada unidad enemiga sobre la que mueve en Movimientos restantes sufre D6 impactos F2 Penetración −1; sin el objeto no hay impactos; las unidades amigas no', () => {
   const mk = (items) => { const s = game([{ type: 'tk_king', models: 1, items }, { type: 'tk_warriors', models: 10 }], [{ type: 'state_troops', models: 10 }, { type: 'orc_boyz', models: 10 }], { f: ['tk', 'empire'], phase: 'move' }); const u = U(s, 'tk_king', 0), fr = U(s, 'tk_warriors', 0), e1 = U(s, 'state_troops', 1), e2 = U(s, 'orc_boyz', 1); put(u, 36, 38.5, -Math.PI / 2); put(e1, 36, 34, Math.PI / 2); put(fr, 28, 30, Math.PI / 2); put(e2, 60, 34, Math.PI / 2); cur(s); return { s, u, e1, e2, fr }; };
   const go = (items, dest) => { const x = mk(items); diceAll(4); const w = wsl(() => R.apply(x.s, { t: 'move', id: x.u.id, x: 36, y: dest, face: -Math.PI / 2 })); return { ...x, r: w.r, log: w.log.filter((e) => e.def.id === x.e1.id || e.def.id === x.fr.id || e.def.id === x.e2.id) }; };
-  const a = go(['tk_dunes'], 30); ok(a.r.ok, a.r.error); ok(R.has(a.u, 'flyer'), 'Volar'); eq(R.D(a.u).M, 9, 'Volar (9): Movimiento 9'); const l = a.log.find((e) => e.def.id === a.e1.id); ok(l && l.hits === 4 && l.S === 2 && l.ap === 1, 'D6 (=4) impactos F2 FP −1: ' + JSON.stringify(a.log.map((e) => [e.def.type, e.hits, e.S, e.ap])));
+  const a = go(['tk_dunes'], 30); ok(a.r.ok, a.r.error); ok(R.has(a.u, 'flyer'), 'Volar'); eq(R.D(a.u).M, 9, 'Volar (9): Movimiento 9'); const l = a.log.find((e) => e.def.id === a.e1.id); ok(l && l.hits === 4 && l.S === 2 && l.ap === 1, 'D6 (=4) impactos F2 Penetración −1: ' + JSON.stringify(a.log.map((e) => [e.def.type, e.hits, e.S, e.ap])));
   ok(!a.log.some((e) => e.def.id === a.e2.id), 'la unidad enemiga no sobrevolada no sufre impactos'); const b = go([], 30); ok(b.r.ok === false || !b.log.some((e) => e.def.id === b.e1.id), 'sin el objeto no hay impactos'); const s2 = go(['tk_dunes'], 36.5); ok(!s2.log.some((e) => e.def.id === s2.e1.id), 'sin pasar por encima (se queda antes) no hay impactos');
   const fr = go(['tk_dunes'], 30); ok(!fr.log.some((e) => e.def.id === fr.fr.id), 'las unidades amigas no sufren impactos');
   noIss('tk_king', ['tk_dunes'], null, 'Dunas', 'infantería: permitido'); yesIss('tk_king_chariot', ['tk_dunes'], null, 'Dunas', /solo para infantería/, 'carro: rechazado');

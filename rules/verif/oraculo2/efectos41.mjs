@@ -16,14 +16,14 @@ if (MUT === 'C') UN.dm_bloodthirster.impact = { ...UN.dm_bloodthirster.impact, a
 if (MUT === 'D') UN.bm_preyton.impact = { ...UN.bm_preyton.impact, ab: 0 };
 if (MUT === 'E') UN.orc_frenzy.ward = 0;
 
-// ---- 1. Desgarrador de enemigos (solo Razorgor): con Furia primigenia los colmillos (arma de mano) tienen FP −2 (rh.txt:4399, 4993)
+// ---- 1. Desgarrador de enemigos (solo Razorgor): con Furia primigenia los colmillos (arma de mano) tienen Penetración −2 (rh.txt:4399, 4993)
 anc('rh', /Foe Render \(Razorgor only\)/, 'Carro de Razorgor: Foe Render (Razorgor only)');
 anc('rh', /Whilst subject to Primal Fury/, 'definición de Foe Render');
 anc('rh', /Razorgor: Tusks \(counts as a hand weapon\)/, 'colmillos = arma de mano');
 const razor = (pfPasa) => { const s = game([{ type: 'bm_razorchariot', models: 1 }], [{ type: 'dw_ironbreakers', models: 10 }], { f: ['bm', 'dw'], phase: 'combat' }); const a = U(s, 'bm_razorchariot', 0), e = U(s, 'dw_ironbreakers', 1); engage(s, a, e); cur(s); dice(pfPasa ? 1 : 6, pfPasa ? 1 : 6); diceAll(4); s.phase = 'combat'; const ev = []; R.resolveCombats(s, ev);
   const l = ev.map((x) => x.msg).filter((m) => /^Carro de Razorgor golpea/.test(m)).find((m) => /\(4 ataques/.test(m)) || ''; const sv = +((l.match(/salvaciones superadas (\d+)/) || [0, -1])[1]); return { l, sv }; };
-chk('Carro de Razorgor con Furia primigenia superada: los 4 ataques del Razorgor (F5) atraviesan la salvación 4+ de los Rompehierros (FP −2)', razor(true).sv === 0);
-chk('control: con la Furia primigenia fallida los colmillos tienen FP 0 y los Rompehierros salvan', razor(false).sv === 4);
+chk('Carro de Razorgor con Furia primigenia superada: los 4 ataques del Razorgor (F5) atraviesan la salvación 4+ de los Rompehierros (Penetración −2)', razor(true).sv === 0);
+chk('control: con la Furia primigenia fallida los colmillos tienen Penetración 0 y los Rompehierros salvan', razor(false).sv === 4);
 
 // ---- 2. Alineamiento daemoníaco (leg_daemons.txt:1340-1380): Odio al rival, +1 F al cargar (Khorne, no la montura), carga +1"/+1 (Slaanesh), repetir 6 para impactar (Nurgle), +1 a lanzar (Tzeentch)
 anc('dm', /A model cannot have more than one Daemonic Alignment/, 'un solo alineamiento');
@@ -44,13 +44,13 @@ for (const t of ['dm_daemonettes', 'dm_bloodletters']) { const s = game([{ type:
   const tz = thr('dm_herald_tzeentch'), em = thr('empire_mage'); chk(`Tzeentch: +1 a lanzar (modificador ${tz} frente a ${em} de un mago de nivel 1 sin alineamiento)`, tz !== null && em !== null && tz === em + 1); }
 
 chk('Carga de toro: los tiranos y matones montados pierden el Impacto (2) del jinete (leg_ogres.txt:122), así que no tienen Impactos propios con Carga de toro', Object.keys(UN).filter((k) => /^ok_(tyrant|bruiser)_(stone|thunder)$/.test(k)).every((k) => !(UN[k].sr || []).includes('bullCharge') || UN[k].impact));
-// ---- 3. Impactos con FP propia (campo impact del perfil)
+// ---- 3. Impactos con Penetración propia (campo impact del perfil)
 anc('og', /Impact Hits caused by this model \(but not its mount\) have an Armour Piercing characteristic of -1/, 'Bull Charge');
-for (const id of Object.keys(UN).filter((k) => /^ok_(tyrant|bruiser)$/.test(k))) chk(`Carga de toro: los Impactos de ${id} tienen FP −1`, UN[id].impact?.ap === 1 && (UN[id].sr || []).includes('bullCharge'));
+for (const id of Object.keys(UN).filter((k) => /^ok_(tyrant|bruiser)$/.test(k))) chk(`Carga de toro: los Impactos de ${id} tienen Penetración −1`, UN[id].impact?.ap === 1 && (UN[id].sr || []).includes('bullCharge'));
 anc('dm', /Impact Hits caused by this model have an Armour Piercing characteristic of -2/, 'Daemonic Charge');
-chk('Carga daemoníaca: los Impactos (D3) del Sanguinario tienen FP −2', UN.dm_bloodthirster.impact?.n === 'D3' && UN.dm_bloodthirster.impact?.ap === 2);
+chk('Carga daemoníaca: los Impactos (D3) del Sanguinario tienen Penetración −2', UN.dm_bloodthirster.impact?.n === 'D3' && UN.dm_bloodthirster.impact?.ap === 2);
 anc('ab', /Impact Hits caused by a model with this special rule have the Armour Bane \(1\) special rule/, 'Crown of Antlers');
-for (const id of Object.keys(UN).filter((k) => /^bm_preyton/.test(k))) chk(`Corona de astas: los Impactos de ${id} tienen Perforante (1) y FP −1`, UN[id].impact?.ab === 1 && UN[id].impact?.ap === 1);
+for (const id of Object.keys(UN).filter((k) => /^bm_preyton/.test(k))) chk(`Corona de astas: los Impactos de ${id} tienen Perforante (1) y Penetración −1`, UN[id].impact?.ab === 1 && UN[id].impact?.ap === 1);
 anc('rh', /A unit with Big Stabbas has the Impact Hits \(D3\) special rule/, 'Big Stabbas');
 chk('Grandes Pinchos: los Orcos Frenéticos tienen Impactos (D3) con su propia Fuerza', UN.orc_frenzy.impact?.n === 'D3' && UN.orc_frenzy.impact?.S === 3);
 anc('rh', /Warpaint gives its wearer a 6\+ Ward save against any wounds/, 'Warpaint: 6+'); anc('rh', /can never wear armour of any sort/, 'Warpaint: sin armadura');

@@ -4,19 +4,19 @@ const { UNITS, SPELLS } = DATA;
 const SRC = 'app/js/data.js (SPELLS, texto del hechizo)';
 // Lanza `key` desde un Chamán de Nivel 1 (+1 al lanzar) sobre 20 Tropas Estatales a 14": dados = [lanzamiento, lanzamiento, destino, destino, ...impactos]
 const cast = (key, d, o = {}) => { const s = game([{ type: 'orc_weirdboy', models: 1 }], [{ type: 'state_troops', models: 20 }], { f: ['orcs', 'empire'], phase: o.phase || 'shoot' }); const w = put(U(s, 'orc_weirdboy', 0), 36, 40), t = put(U(s, 'state_troops', 1), 36, 26, Math.PI / 2); w.spells = [key]; w.casted = []; if (o.pre) o.pre(s, w, t); cur(s); globalThis.__WSL = []; dice(d); diceAll(1); const r = R.apply(s, { t: 'cast', id: w.id, spell: key, target: t.id }); return { s, w, t, r, m: msgs(r.events || []), W: globalThis.__WSL.map((x) => ({ hits: x.hits, S: x.S, ap: x.ap, o: x.o })) }; };
-T('spell-yang-constellation', SRC, 'Constelación del Dragón: 7+ → D6+1 impactos F4; 11+ → 2D6+2 impactos F4, FP −1', () => {
+T('spell-yang-constellation', SRC, 'Constelación del Dragón: 7+ → D6+1 impactos F4; 11+ → 2D6+2 impactos F4, Penetración −1', () => {
   ok(SPELLS.yang_constellation.cv === 7 && SPELLS.yang_constellation.boost.cv === 11, 'montaje: umbrales 7 y 11');
-  const a = cast('yang_constellation', [4, 4, 1, 1, 5]); eq([a.W[0].hits, a.W[0].S, a.W[0].ap], [6, 4, 0], 'con 9 (4+4+1): D6+1 = 6 impactos F4 FP 0: ' + a.m);
-  const b = cast('yang_constellation', [5, 5, 1, 1, 3, 4]); eq([b.W[0].hits, b.W[0].S, b.W[0].ap], [9, 4, 1], 'con 11 (5+5+1): 2D6+2 = 9 impactos F4 FP −1: ' + b.m);
+  const a = cast('yang_constellation', [4, 4, 1, 1, 5]); eq([a.W[0].hits, a.W[0].S, a.W[0].ap], [6, 4, 0], 'con 9 (4+4+1): D6+1 = 6 impactos F4 Penetración 0: ' + a.m);
+  const b = cast('yang_constellation', [5, 5, 1, 1, 3, 4]); eq([b.W[0].hits, b.W[0].S, b.W[0].ap], [9, 4, 1], 'con 11 (5+5+1): 2D6+2 = 9 impactos F4 Penetración −1: ' + b.m);
   const c = cast('yang_constellation', [2, 3, 1, 1, 5]); ok(/no logra/.test(c.m) && !c.W.length, 'con 6 (< 7) no se lanza: ' + c.m);
   const d = cast('yang_constellation', [3, 3, 1, 1, 6]); eq(d.W[0].hits, 7, 'con 7 justo: D6+1 (6+1 = 7)');
   ok(b.W[0].o.magical && b.W[0].o.missile && b.W[0].o.ranged, 'impactos de proyectil mágico');
 });
-T('spell-yin-ancestral', SRC, 'Guerreros Ancestrales: 7+ → 2D3 impactos F2 Perforante (2); 11+ → 2D6 impactos F4, FP −1', () => {
+T('spell-yin-ancestral', SRC, 'Guerreros Ancestrales: 7+ → 2D3 impactos F2 Perforante (2); 11+ → 2D6 impactos F4, Penetración −1', () => {
   ok(SPELLS.yin_ancestral.type === 'assail' && SPELLS.yin_ancestral.ab === 2, 'montaje: Asalto con Perforante (2)');
   const run = (d) => { const s = game([{ type: 'orc_weirdboy', models: 1 }], [{ type: 'state_troops', models: 20 }], { f: ['orcs', 'empire'], phase: 'combat' }); const w = put(U(s, 'orc_weirdboy', 0), 36, 30), t = put(U(s, 'state_troops', 1), 36, 27, Math.PI / 2); w.spells = ['yin_ancestral']; w.casted = []; engage(s, w, t, 'front', { x: 36, y: 30, face: -Math.PI / 2 }); cur(s); globalThis.__WSL = []; dice(d); diceAll(1); const ev = []; R.autoAssail(s, ev, [w], 4, () => 4); return { m: msgs(ev), W: globalThis.__WSL.map((x) => ({ hits: x.hits, S: x.S, ap: x.ap, ab: x.o.ab })) }; };
   const a = run([4, 4, 1, 1, 3, 2]); ok(a.W.length, 'sin impactos: ' + a.m); eq([a.W[0].hits, a.W[0].S, a.W[0].ap, a.W[0].ab], [5, 2, 0, 2], 'con 9: 2D3 (3+2) F2 Perforante 2: ' + a.m);
-  const b = run([5, 5, 1, 1, 3, 4]); eq([b.W[0].hits, b.W[0].S, b.W[0].ap], [7, 4, 1], 'con 11: 2D6 = 7 impactos F4 FP −1: ' + b.m);
+  const b = run([5, 5, 1, 1, 3, 4]); eq([b.W[0].hits, b.W[0].S, b.W[0].ap], [7, 4, 1], 'con 11: 2D6 = 7 impactos F4 Penetración −1: ' + b.m);
 });
 T('spell-curse-hashut', SRC, 'Maldición de Hashut: solo personajes enemigos (también unidos o trabados); R superada → D3 impactos F2; fallada → D3+2 impactos F5 sin armadura ni regeneración', () => {
   const mk = (foe, ch) => { const s = game([{ type: 'orc_weirdboy', models: 1 }], [{ type: 'state_troops', models: 20 }, { type: foe, models: 1 }], { f: ['orcs', 'empire'], phase: 'shoot' }); const w = put(U(s, 'orc_weirdboy', 0), 36, 40), t = put(U(s, 'state_troops', 1), 36, 26, Math.PI / 2), c = U(s, foe, 1); w.spells = ['curse_hashut']; w.casted = []; if (ch === 'joined') join(s, c, t); else put(c, 46, 24, Math.PI / 2); cur(s); return { s, w, t, c }; };
@@ -35,8 +35,8 @@ T('spell-burning-gaze', SRC, 'Mirada Ardiente: línea recta de 5D6" desde el bor
   ok(!a.W.some((x) => x.def === 'orc_boyz') && a.exp.fr > 0, 'los modelos amigos bajo la línea no sufren impactos (montaje: había ' + a.exp.fr + ' bajo ella)');
   const b = gazeRun('burning_gaze', [1, 1, 1, 1, 1], false); eq(b.W[0].hits, b.exp.foe, 'una línea de 5" solo alcanza a los primeros modelos: ' + b.m); ok(b.exp.foe < a.exp.foe, 'montaje'); const c = gazeRun('burning_gaze', [3, 3, 3, 3, 3], false); ok(c.L === 15 && c.W[0].hits < a.W.filter((x) => x.def === 'state_troops')[0].hits, 'una línea de 15" alcanza a menos modelos que una de 30"');
 });
-T('spell-gaze-gork', SRC, 'Mirada de Gork: línea de 5D6"; cada modelo (amigo o enemigo) bajo la línea sufre un impacto F5, FP −3', () => {
-  const a = gazeRun('gaze_gork', [6, 6, 6, 6, 6], true); const f = a.W.filter((x) => x.def === 'state_troops'), g = a.W.filter((x) => x.def === 'orc_boyz'); ok(f.length && g.length, 'el fuego amigo también impacta: ' + a.m); eq(f[0].hits, a.exp.foe, 'enemigos bajo la línea'); eq(g[0].hits, a.exp.fr, 'amigos bajo la línea'); eq([f[0].S, f[0].ap, f[0].na], [5, 3, false], 'F5 FP −3 (con tirada de armadura modificada)');
+T('spell-gaze-gork', SRC, 'Mirada de Gork: línea de 5D6"; cada modelo (amigo o enemigo) bajo la línea sufre un impacto F5, Penetración −3', () => {
+  const a = gazeRun('gaze_gork', [6, 6, 6, 6, 6], true); const f = a.W.filter((x) => x.def === 'state_troops'), g = a.W.filter((x) => x.def === 'orc_boyz'); ok(f.length && g.length, 'el fuego amigo también impacta: ' + a.m); eq(f[0].hits, a.exp.foe, 'enemigos bajo la línea'); eq(g[0].hits, a.exp.fr, 'amigos bajo la línea'); eq([f[0].S, f[0].ap, f[0].na], [5, 3, false], 'F5 Penetración −3 (con tirada de armadura modificada)');
 });
 T('spell-devolve', SRC, 'Involucionar (Devolver): el objetivo hace un chequeo de Liderazgo y pierde tantas Heridas como la cantidad por la que lo falle', () => {
   ok(SPELLS.devolve.cv === 8 && SPELLS.devolve.range === 15, 'montaje: 8+, 15"');
@@ -48,8 +48,8 @@ T('spell-devolve', SRC, 'Involucionar (Devolver): el objetivo hace un chequeo de
 T('spell-doppelganger', SRC, 'Doble Espectral: la unidad enemiga trabada sufre 2D6 impactos resueltos con las características y reglas especiales del lanzador y de su arma (core_rulebook.txt:10611-10616)', () => {
   ok(SPELLS.doppelganger.cv === 9 && SPELLS.doppelganger.type === 'assail', 'montaje: Asalto 9+');
   const run = (items, engaged = true) => { const s = game([{ type: 'orc_weirdboy', models: 1, items }], [{ type: 'state_troops', models: 20 }], { f: ['orcs', 'empire'], phase: 'combat' }); const w = put(U(s, 'orc_weirdboy', 0), 36, 30), t = put(U(s, 'state_troops', 1), 36, engaged ? 27 : 12, Math.PI / 2); w.spells = ['doppelganger']; w.casted = []; if (engaged) engage(s, w, t, 'front', { x: 36, y: 30, face: -Math.PI / 2 }); cur(s); const P = R.attackProfile(w, t); globalThis.__WSL = []; dice([6, 6, 4, 5]); diceAll(1); const ev = []; R.autoAssail(s, ev, [w], items.length ? 1 : 4, () => 4); return { P, m: msgs(ev), W: globalThis.__WSL.map((x) => ({ hits: x.hits, S: x.S, ap: x.ap, dmg: x.o.dmg, ab: x.o.ab })) }; };
-  const a = run([]); ok(a.W.length, 'sin impactos: ' + a.m); eq(a.W[0].hits, 9, '2D6 = 4+5 impactos directos (sin tirada de impactar): ' + a.m); eq([a.W[0].S, a.W[0].ap], [a.P.S, a.P.ap], 'con la Fuerza y FP del lanzador');
-  const b = run(['last_waaagh']); eq([b.W[0].S, b.W[0].ap], [b.P.S, b.P.ap], 'con la Fuerza y FP de su arma'); ok(b.P.S > a.P.S, 'montaje: el arma mejora la Fuerza (' + a.P.S + ' → ' + b.P.S + ')');
+  const a = run([]); ok(a.W.length, 'sin impactos: ' + a.m); eq(a.W[0].hits, 9, '2D6 = 4+5 impactos directos (sin tirada de impactar): ' + a.m); eq([a.W[0].S, a.W[0].ap], [a.P.S, a.P.ap], 'con la Fuerza y Penetración del lanzador');
+  const b = run(['last_waaagh']); eq([b.W[0].S, b.W[0].ap], [b.P.S, b.P.ap], 'con la Fuerza y Penetración de su arma'); ok(b.P.S > a.P.S, 'montaje: el arma mejora la Fuerza (' + a.P.S + ' → ' + b.P.S + ')');
   const c = run([], false); ok(!c.W.length, 'sin estar trabado no se lanza: ' + c.m);
 });
 T('spell-coven-fireball', SRC, 'Bola de Fuego (Aquelarre): hechizo atado, 2D6 impactos F4 flamígeros; Nivel de Poder 0, 1 con Doncella de la Espina (campeón), 2 con Doncella y portaestandarte', () => {

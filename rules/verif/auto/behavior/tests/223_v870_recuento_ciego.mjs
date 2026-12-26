@@ -44,7 +44,7 @@ T('ciego-008', F + ':fof.txt:775,824,2278,2468,919', 'Armas de campeón: Veteran
   chk('pistoliers', 'vgb', 5); chk('pistoliers', 'vrh', 5); chk('pistoliers', 'vrp', 0); chk('dw_ironbreakers', 'ibp', 10); chk('dw_ironbreakers', 'ibg', 10); chk('dw_ironbreakers', 'ibb', 15);
   const v = optView(UNITS.crossbowmen, ['shl']); ok(v.ranged.multi.some((m) => m.range === 36 && m.chW), 'el rifle largo lo lleva solo el campeón'); const i = optView(UNITS.dw_ironbreakers, ['ibg']); ok(i.ranged.multi.some((m) => m.range === 18 && m.s === 5), 'drakogun 18" F5');
 });
-T('ciego-009', F + ':rh.txt:4512', 'Cocatriz: vómito ácido +20 (Arma de aliento F3, FP −1) y Ataques envenenados +10, ambos opcionales', () => {
+T('ciego-009', F + ':rh.txt:4512', 'Cocatriz: vómito ácido +20 (Arma de aliento F3, Penetración −1) y Ataques envenenados +10, ambos opcionales', () => {
   eq(delta('bm_cockatrice', 1, 'av'), 20); eq(delta('bm_cockatrice', 1, 'pa'), 10); const v = optView(UNITS.bm_cockatrice, ['av']); ok(v.ranged.range === 18 && v.ranged2.breath && v.ranged2.s === 3 && v.ranged2.ap === 1, 'mirada + aliento'); ok(optView(UNITS.bm_cockatrice, ['pa']).sr.includes('poisoned'), 'envenenados'); ok(!UNITS.bm_cockatrice.sr.includes('poisoned'), 'no de serie');
 });
 T('ciego-010', F + ':fof.txt:5203,5298', 'Jinetes del Claro (Emboscadores +2, Disciplinados +2, Movimiento de reserva +1) y Vigías (Emboscadores +1, Vanguardia +1, Veteranos +1), por modelo, 0-1 unidad por 1.000 pts', () => {

@@ -18,7 +18,7 @@ for (let k = 1; k <= 3; k++) {
   const it = (r) => Array(k).fill(r);
   const ref = prof(['r_fire']);
   eq(`${k}× Runa de Poder: +${k} a la Fuerza (Core: «+1 modifier to their Strength» por runa)`, mut(k), prof(it('r_might')).P.S - ref.P.S);
-  eq(`${k}× Runa de Hender: FP mejorada en ${k}`, mut(k), prof(it('r_cleaving')).P.ap - ref.P.ap);
+  eq(`${k}× Runa de Hender: Penetración mejorada en ${k}`, mut(k), prof(it('r_cleaving')).P.ap - ref.P.ap);
   eq(`${k}× Runa de Furia: +${k} Ataques`, mut(k), prof(it('r_fury')).P.atk - ref.P.atk);
   eq(`${k}× Runa de Golpe: +${k} a la Habilidad de Armas`, mut(k), prof(it('r_striking')).d.WS - ref.d.WS);
   eq(`${k}× Runa de Velocidad: +${k} a la Iniciativa`, mut(k), prof(it('r_speed')).d.I - ref.d.I);

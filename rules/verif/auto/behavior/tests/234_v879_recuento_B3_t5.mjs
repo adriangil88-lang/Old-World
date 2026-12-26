@@ -3,7 +3,7 @@ import { T, R, DATA, GEOM, ok, eq, cur, put, game, U } from '../lib3.mjs';
 import { dice, diceAll, msgs, withSr } from '../lib.mjs';
 const PI = Math.PI;
 
-T('v879-torrente-duendes-atraviesa-3D6-F2-FP1', 'rules/new/faq_fof.txt p.45 (Spiteful Torrent): «Any enemy unit that moves through the template … suffers 3D6 Strength 2 hits, each with an AP of -1»', 'Torrente de Duendes: la unidad enemiga que mueve a través de la plantilla sufre 3D6 impactos F2 FP-1 (antes no sufría nada al atravesarla)', () => {
+T('v879-torrente-duendes-atraviesa-3D6-F2-FP1', 'rules/new/faq_fof.txt p.45 (Spiteful Torrent): «Any enemy unit that moves through the template … suffers 3D6 Strength 2 hits, each with an AP of -1»', 'Torrente de Duendes: la unidad enemiga que mueve a través de la plantilla sufre 3D6 impactos F2 Penetración-1 (antes no sufría nada al atravesarla)', () => {
   const run = (own) => {
     const s = game([{ type: 'we_glade_guard', models: 10 }], [{ type: 'orc_boyz', models: 20 }], { f: ['wood', 'orcs'], phase: 'move', active: own ? 0 : 1, turn: 2 });
     const w = put(U(s, 'we_glade_guard', 0), 10, 60, 0), e = put(U(s, 'orc_boyz', 1), 36, 34, -PI / 2); cur(s);

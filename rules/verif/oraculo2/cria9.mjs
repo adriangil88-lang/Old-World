@@ -19,13 +19,13 @@ for (const [id, f, re, cita] of SPEAR) { n++; if (!re.test(T(f))) bad(`9 FUENTE 
 // Sin lanza en el libro ⇒ el motor no debe darla.
 const NOSPEAR = [['woc_chariot', 'rh.txt', /Chaos Charioteers: Hand weapons and halberds/], ['tk_guardchariot', 'new/aj_tk2.txt', /Tomb Guard Crew: Hand weapons, halberds and shields/]];
 for (const [id, f, re] of NOSPEAR) { n++; if (!re.test(T(f))) bad(`9 FUENTE ${id}`); if (UNITS[id]?.spear) bad(`9a LANZA SOBRA ${id}: el libro no da lanza (${f})`); }
-// 2) Carros de Bestias (rh.txt:4361-4400): Bestigor F4 I4 · Gor F4 S3 I3 + lanza (F+1 y FP−1 al cargar) · Tuskgor F3 S4 I2 ×2 · Razorgor F3 S5 I2 A4 ×1 (Armour Bane 1 y Foe Render solo el razorgor).
+// 2) Carros de Bestias (rh.txt:4361-4400): Bestigor F4 I4 · Gor F4 S3 I3 + lanza (F+1 y Penetración−1 al cargar) · Tuskgor F3 S4 I2 ×2 · Razorgor F3 S5 I2 A4 ×1 (Armour Bane 1 y Foe Render solo el razorgor).
 need('rh.txt', /Tuskgor Chariots[\s\S]{0,400}Bestigor Crew \(x1\)\s+-\s+4\s+3\s+4\s+-\s+-\s+4\s+1\s+7[\s\S]{0,60}Gor Crew \(x1\)\s+-\s+4\s+3\s+3\s+-\s+-\s+3\s+1\s+7[\s\S]{0,60}Tuskgor \(x2\)\s+7\s+3\s+-\s+4\s+-\s+-\s+2\s+1/, 'perfiles Tuskgor');
 need('rh.txt', /Razorgor \(x1\)\s+7\s+3\s+-\s+5\s+-\s+-\s+2\s+4/, 'perfil Razorgor');
 need('rh.txt', /Razorgor Chariots[\s\S]{0,3000}Impact Hits \(D6\+2\)/, 'Impact Hits D6+2 del carro de Razorgor');
 const tk = UNITS.bm_tuskchariot, rz = UNITS.bm_razorchariot; const sl = (u) => (u.slots || []).filter((s) => s.n !== 'rest');
 const chk = (u, i, ex, nm) => { const s = sl(u)[i] || {}; n++; for (const [k, v] of Object.entries(ex)) { let got = s[k] ?? (k === 'chS' || k === 'chAp' ? 0 : undefined); if (MUT === 'Q' && nm === 'tusk gor' && k === 'chS') got = 0; if (got !== v) bad(`9b ${nm}: ${k} esperado ${v} y el motor tiene ${got}`); } };
-chk(tk, 0, { n: 1, ws: 4, S: 6, I: 4, apA: 2, abX: 1, last: true, wwSlot: 3 }, 'tusk bestigor (arma a dos manos: S+2, FP−2, Armour Bane 1, Golpea el último, core.txt:7239; elección por popup «wwSlot»)'); chk(tk, 1, { n: 1, ws: 4, S: 3, I: 3, chS: 1, chAp: 1 }, 'tusk gor'); chk(tk, 2, { n: 2, ws: 3, S: 4, I: 2 }, 'tusk tuskgor');
+chk(tk, 0, { n: 1, ws: 4, S: 6, I: 4, apA: 2, abX: 1, last: true, wwSlot: 3 }, 'tusk bestigor (arma a dos manos: S+2, Penetración−2, Armour Bane 1, Golpea el último, core.txt:7239; elección por popup «wwSlot»)'); chk(tk, 1, { n: 1, ws: 4, S: 3, I: 3, chS: 1, chAp: 1 }, 'tusk gor'); chk(tk, 2, { n: 2, ws: 3, S: 4, I: 2 }, 'tusk tuskgor');
 chk(rz, 0, { n: 1, ws: 4, S: 6, I: 4, apA: 2, abX: 1, last: true, wwSlot: 3 }, 'razor bestigor (arma a dos manos, wwSlot)'); chk(rz, 1, { n: 1, ws: 4, S: 3, I: 3, chS: 1, chAp: 1 }, 'razor gor'); chk(rz, 2, { n: 4, ws: 3, S: 5, I: 2, abX: 1 }, 'razor razorgor');
 n++; if (rz.impact?.n !== 'D6+2') bad('9b razor: Impact Hits D6+2'); n++; if (tk.impact && tk.impact.n && tk.impact.n !== 'D6+1') bad('9b tusk: Impact Hits D6+1');
 // 3) Tripulación de la Guardia de Tumba: BS3 (aj_tk2.txt:1307).
@@ -63,10 +63,10 @@ eq(fs0.randA === 'D3' && fs0.Sv === 5 && (fs0.sr || []).includes('ensorcelled') 
 eq(ar.slots?.[0]?.chS === 1 && ar.slots[0].chAp === 1 && ar.slots[0].n === 8, '9d arachnarok: la dotación goblin ×8 lleva lanzas de caballería (rh.txt:1514)');
 eq(UNITS.we_glade_riders.spear === true && UNITS.we_glade_riders.ranged?.range === 32, '9d glade riders: lanzas de caballería y arco asrai 32" (fof.txt:5302, 5886)');
 eq(UNITS.we_pack_cats.melee?.ab === 1 && (UNITS.we_pack_cats.sr || []).includes('skirmish'), '9d pack cats: Armour Bane (1), Escaramuzadores (aj_wood2.txt:1321)');
-eq(UNITS.lm_troglodon.slots?.[0]?.S === 5 && UNITS.lm_troglodon.slots[0].apA === 2 && UNITS.lm_troglodon.slots[0].poison && UNITS.lm_troglodon.ranged?.s === 3 && UNITS.lm_troglodon.ranged.ap === 1 && UNITS.lm_troglodon.ranged.alwaysW === 5, '9d troglodon: garras venenosas F5 FP−2 envenenado · aliento F3 FP−1 hiere con 5+ (leg_lizardmen.txt:678-682)');
+eq(UNITS.lm_troglodon.slots?.[0]?.S === 5 && UNITS.lm_troglodon.slots[0].apA === 2 && UNITS.lm_troglodon.slots[0].poison && UNITS.lm_troglodon.ranged?.s === 3 && UNITS.lm_troglodon.ranged.ap === 1 && UNITS.lm_troglodon.ranged.alwaysW === 5, '9d troglodon: garras venenosas F5 Penetración−2 envenenado · aliento F3 Penetración−1 hiere con 5+ (leg_lizardmen.txt:678-682)');
 console.log(`Oráculo 9 (carros: tripulación y montura): ${n} comprobaciones · ${fallos} fallos`);
 console.log('NOTAS (todo lo no verificable queda aquí, dentro del oráculo):');
-console.log(' · AP/F del arma de la tripulación de los Carros de Bestias: el bestigor elige por popup (mecanismo wwSlot, mismo que el Carro de Guerra Empire) entre arma de mano y arma a dos manos (S+2, FP−2, Armour Bane (1), Golpea el último; core.txt:7239). Por defecto la IA decide por autoaprendizaje.');
-console.log(' · Fuerza→FP del arma de mano (melee.ap) de Forsaken/Chaos Knights: mecanismo común del motor, cubierto por las pruebas de comportamiento del motor; este oráculo NO lo recalcula (límite abierto).');
+console.log(' · AP/F del arma de la tripulación de los Carros de Bestias: el bestigor elige por popup (mecanismo wwSlot, mismo que el Carro de Guerra Empire) entre arma de mano y arma a dos manos (S+2, Penetración−2, Armour Bane (1), Golpea el último; core.txt:7239). Por defecto la IA decide por autoaprendizaje.');
+console.log(' · Fuerza→Penetración del arma de mano (melee.ap) de Forsaken/Chaos Knights: mecanismo común del motor, cubierto por las pruebas de comportamiento del motor; este oráculo NO lo recalcula (límite abierto).');
 console.log(' · Fuentes web (tow.whfb.app, New Recruit) solo se citan en las líneas de perfil; la verificación automática lee SIEMPRE el libro/FAQ local. Lo que solo está en web (4 objetos de Dawn of the Storm Dragon) lo cubre el Oráculo 8 con cita.');
 process.exitCode = fallos ? 1 : 0;

@@ -11,7 +11,7 @@ const mk = (nc) => {
   const h = U(s, 'empire_knights', 1), cs = ['empire_general_h', 'empire_lord_h12', 'empire_captain_h12', 'empire_captain_h16', 'empire_mage_h12'].slice(0, nc).map((k) => U(s, k, 1));
   h.files = 4; put(h, 36, 33, Math.PI / 2); for (const c of cs) join(s, c, h); return { s, h, cs };
 };
-// Se llama a woundAndSave tal y como lo hace el Pisotón genérico del motor (rules.js: woundAndSave(s, objetivo, D6, F, FP, { alloc: true })): sin combate alrededor, así ningún otro dado interfiere.
+// Se llama a woundAndSave tal y como lo hace el Pisotón genérico del motor (rules.js: woundAndSave(s, objetivo, D6, F, Penetración, { alloc: true })): sin combate alrededor, así ningún otro dado interfiere.
 const go = (nc, H, mode, S = 6, ap = 2) => {
   const { s, h, cs } = mk(nc); const w0 = cs.map((c) => c.wounds), r0 = h.models;
   globalThis.__DQ = Array(80).fill(5); globalThis.__DF = () => 1; cur(s);

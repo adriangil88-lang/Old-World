@@ -33,7 +33,7 @@ TT('sp_malevolents', 'el modelo impactado por su arco sufre además D3 impactos 
   const run = (k) => { const { s, a, t } = mk(k); globalThis.__WSL = []; diceAll(6); const ev = []; try { R.resolveShot(s, a, t, ev, {}); } catch (e) { ok(false, String(e)); } return { log: globalThis.__WSL.slice(), m: msgs(ev) }; };
   const w = run('sp_malevolents'), c = run(null); ok(/Malévolos/.test(w.m) || w.log.some((x) => x.S === 2), 'se aplican los impactos F2: ' + w.m.slice(0, 200)); ok(!/Malévolos/.test(c.m), 'control sin objeto');
 });
-TT('gf_ichor', 'por cada Herida que pierde durante un desafío su enemigo sufre un impacto de F4, FP −2 (v839: el desafío entre dos personajes solitarios no se marcaba como desafío)', () => {
+TT('gf_ichor', 'por cada Herida que pierde durante un desafío su enemigo sufre un impacto de F4, Penetración −2 (v839: el desafío entre dos personajes solitarios no se marcaba como desafío)', () => {
   const Q = [6, 6, 6, 6, 6, 1, 1, 1, 6, 1, 1, 1, 6, 1, 1, 1, 6, 1, 1, 1, 6, 1, 1, 1];
   const a = meleeHits('gf_ichor', { foe: 'orc_warboss', foeN: 1, mute: true, v: 4, q: Q }), c = meleeHits(null, { like: 'gf_ichor', foe: 'orc_warboss', foeN: 1, mute: true, v: 4, q: Q });
   ok(a.wd >= 1 && /Desafío/.test(a.m), 'el portador pierde Heridas en un desafío: ' + a.m.slice(0, 160)); ok(new RegExp(`Icor ácido: .* sufre ${a.wd} impactos`).test(a.m), `un impacto por Herida perdida (${a.wd}): ` + a.m.slice(0, 300)); ok(!/Icor/.test(c.m), 'control sin el Don');

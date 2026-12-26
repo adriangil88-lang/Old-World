@@ -10,12 +10,12 @@ T('v887-cd-juramentados-sin-destacamento', 'leg_chaosdwarfs.txt:252-253 (Inferna
   ok(UN.cd_guard.sr.includes('detachment'), 'Guardia Infernal con Destacamento');
 });
 
-T('v887-cd-khan-lanza-caballeria-es-lanza-de-caballeria', 'leg_chaosdwarfs.txt:205 (Hobgoblin Khan: Cavalry spear +2)', 'La lanza de caballería del Khan en lobo es la «Cavalry spear» (F+1 y FP −1 al cargar), no la lanza de justa', () => {
+T('v887-cd-khan-lanza-caballeria-es-lanza-de-caballeria', 'leg_chaosdwarfs.txt:205 (Hobgoblin Khan: Cavalry spear +2)', 'La lanza de caballería del Khan en lobo es la «Cavalry spear» (F+1 y Penetración −1 al cargar), no la lanza de justa', () => {
   const ln = UN.cd_khan_wolf.opts.find((o) => o.id === 'ln');
   eq(ln.cost, 2, 'cuesta +2');
   const mk = (o) => { const s = game([{ type: 'cd_khan_wolf', models: 1, opts: o }], [{ type: 'state_troops', models: 20 }], { f: ['cd', 'empire'], phase: 'combat' }); const u = U(s, 'cd_khan_wolf', 0), e = U(s, 'state_troops', 1); engage(s, u, e, 'front'); charged(s, u, e); cur(s); return prof(s, u, e); };
   const con = mk(['ln']), sin = mk([]);
-  eq(con.S - sin.S, 1, 'con lanza de caballería al cargar: +1 F (no +2 de la lanza de justa)'); ok(con.ap >= 1 && con.ap < 2, 'FP −1 (no −2): ' + con.ap);
+  eq(con.S - sin.S, 1, 'con lanza de caballería al cargar: +1 F (no +2 de la lanza de justa)'); ok(con.ap >= 1 && con.ap < 2, 'Penetración −1 (no −2): ' + con.ap);
 });
 
 T('v887-cd-campeones-perfil', 'leg_chaosdwarfs.txt:299,317,358 (Manburner Ld 8, Boss de Hobgoblins Ld 5, Boss de Jinetes de lobo HP 4)', 'Los campeones tienen el perfil del libro', () => {
@@ -29,10 +29,10 @@ T('v887-cd-sin-estandarte-magico-hobgoblins-jinetes', 'leg_chaosdwarfs.txt:325-3
   eq(DATA.bannerBudget('cd_guard'), 50, 'Guardia 50'); eq(DATA.bannerBudget('cd_ironsworn'), 100, 'Juramentados 100'); eq(DATA.bannerBudget('cd_render'), 50, 'Destripadores 50');
 });
 
-T('v887-cd-rompecraneos-sin-fp', 'leg_chaosdwarfs.txt:489-490 (Skullcracker: Impact Hits (2D6+2) y Armour Bane (1))', 'El Rompecráneos solo cambia los Impactos a 2D6+2 y añade Perforante (1); la FP −2 es de las Pisadas, no de los Impactos', () => {
+T('v887-cd-rompecraneos-sin-fp', 'leg_chaosdwarfs.txt:489-490 (Skullcracker: Impact Hits (2D6+2) y Armour Bane (1))', 'El Rompecráneos solo cambia los Impactos a 2D6+2 y añade Perforante (1); la Penetración −2 es de las Pisadas, no de los Impactos', () => {
   const o = UN.cd_ironDaemon.opts.find((x) => x.id === 'sk');
-  eq(o.patch.set.impact.n, '2D6+2', 'Impactos 2D6+2'); eq(o.patch.set.impact.ab, 1, 'Perforante (1)'); eq(o.patch.set.impact.ap, 0, 'sin FP');
-  eq(UN.cd_ironDaemon.impact.ap, 0, 'Impactos base sin FP');
+  eq(o.patch.set.impact.n, '2D6+2', 'Impactos 2D6+2'); eq(o.patch.set.impact.ab, 1, 'Perforante (1)'); eq(o.patch.set.impact.ap, 0, 'sin Penetración');
+  eq(UN.cd_ironDaemon.impact.ap, 0, 'Impactos base sin Penetración');
 });
 
 T('v887-cd-ligado-infierno-carro-vapor', 'leg_chaosdwarfs.txt:580-581,654-655 (Hellbound y Steam Carriage: opciones independientes)', 'Las variantes Ligado al infierno del Lanzacohetes y del Cañón de magma también pueden tener Carro de Vapor', () => {
@@ -52,10 +52,10 @@ T('v887-cd-cuerpo-ardiente-un-impacto-por-modelo', 'leg_chaosdwarfs.txt:821-831 
   ok(w[0].hits >= 2, 'varios modelos en contacto con la peana del Taurus: ' + w[0].hits + ' impactos' + (n != null ? ` (contacto ${n})` : ''));
 });
 
-T('v887-cd-darkforged-6-no-mago-mejora-fp', 'leg_chaosdwarfs.txt:929-931 (Darkforged 6 Spell-wrought: si no es Mago mejora en 1 la FP)', 'Arma Darkforged resultado 6: un portador que no es Mago mejora en 1 la FP del arma; un Mago suma +1 al lanzar', () => {
+T('v887-cd-darkforged-6-no-mago-mejora-fp', 'leg_chaosdwarfs.txt:929-931 (Darkforged 6 Spell-wrought: si no es Mago mejora en 1 la Penetración)', 'Arma Darkforged resultado 6: un portador que no es Mago mejora en 1 la Penetración del arma; un Mago suma +1 al lanzar', () => {
   const pf = (dk) => { const s = game([{ type: 'cd_castellan', models: 1, opts: ['dk'] }], [{ type: 'state_troops', models: 20 }], { f: ['cd', 'empire'], phase: 'combat' }); const u = U(s, 'cd_castellan', 0), e = U(s, 'state_troops', 1); u.opts = ['dk', dk]; engage(s, u, e, 'front'); cur(s); return prof(s, u, e); };
   const a6 = pf('dk6'), a1 = pf('dk4');
-  eq(a6.ap - a1.ap, 1, 'Castellán con Darkforged 6: FP mejorada en 1'); eq(a6.S, a1.S, 'sin cambio de F');
+  eq(a6.ap - a1.ap, 1, 'Castellán con Darkforged 6: Penetración mejorada en 1'); eq(a6.S, a1.S, 'sin cambio de F');
   const a5 = pf('dk5'); eq(a5.S - a1.S, 1, 'Darkforged 5 (Forjada en el infierno): F+1');
   ok(pf('dk3').mw === 'D3' || pf('dk3').mw === 3 || JSON.stringify(pf('dk3')).includes('D3'), 'Darkforged 3 (Mortal para la vida): Heridas múltiples (D3)');
 });

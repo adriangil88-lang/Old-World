@@ -10,10 +10,10 @@ T('rule-reliquary', RS('reliquary'), 'Relicario maldito: las unidades amigas con
   const f = (near) => { const s = game([{ type: 'vc_mortis', models: 1 }, { type: 'vc_zombies', models: 10 }], [{ type: 'orc_boyz', models: 10 }], { f: ['vc', 'orcs'], phase: 'move' }); put(U(s, 'vc_mortis', 0), 36, 40); const z = put(U(s, 'vc_zombies', 0), 36, near ? 46 : 70); cur(s); return { m: R.mvOf(z), i: R.effI(z, []) }; };
   const a = f(true), b = f(false); eq(a.m, b.m + 1, '+1 Movimiento'); eq(a.i, b.i + 1, '+1 Iniciativa');
 });
-T('rule-warpedForm', RS('warpedForm'), 'Forma deformada: al combatir elige hasta tu siguiente turno Garras agrandadas (FP+1, Perforante 2), Protuberancias (+1 Ataque) o Carne endurecida (+1 Resistencia y +2 armadura)', () => {
+T('rule-warpedForm', RS('warpedForm'), 'Forma deformada: al combatir elige hasta tu siguiente turno Garras agrandadas (Penetración+1, Perforante 2), Protuberancias (+1 Ataque) o Carne endurecida (+1 Resistencia y +2 armadura)', () => {
   const mk = () => { const { s, w, l } = pair('woc_skinwolves', {}, 'state_troops', {}); cur(s); return { s, w, l }; };
   const a = mk(); const o = resolve(a.s, { 'Forma deformada': 'wfClaws' }); ok(asked(o, 'Forma deformada'), 'se elige en el momento (popup)'); ok(by(o.s, a.w).fx.some((f) => f.k === 'wfClaws'), 'la Transfiguración queda aplicada');
-  const p0 = prof(a.s, a.w, a.l); const a1 = mk(); a1.w.fx = [{ k: 'wfClaws' }]; const p1 = prof(a1.s, a1.w, a1.l); eq(p1.ap, p0.ap + 1, 'Garras: FP +1'); ok(p1.ab >= 2, 'Garras: Perforante 2');
+  const p0 = prof(a.s, a.w, a.l); const a1 = mk(); a1.w.fx = [{ k: 'wfClaws' }]; const p1 = prof(a1.s, a1.w, a1.l); eq(p1.ap, p0.ap + 1, 'Garras: Penetración +1'); ok(p1.ab >= 2, 'Garras: Perforante 2');
   const a2 = mk(); a2.w.fx = [{ k: 'wfBarb' }]; ok(prof(a2.s, a2.w, a2.l).atk > p0.atk, 'Protuberancias: +1 Ataque por modelo');
   const a3 = mk(); const sv0 = R.svOf(a3.w); a3.w.fx = [{ k: 'wfFlesh' }]; ok(R.svOf(a3.w) < sv0, 'Carne endurecida: armadura +2 (' + sv0 + '+ → ' + R.svOf(a3.w) + '+)');
 });

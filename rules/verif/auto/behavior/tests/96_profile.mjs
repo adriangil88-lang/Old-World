@@ -1,17 +1,17 @@
 // v838 — Reglas que modifican perfil, salvaciones y resolución (comparadas A/B con el motor real)
 import { T, N, R, DATA, game, pair, resolve, asked, msg, ok, eq, dice, diceAll, withSr, withoutSr, join, U, put, cur, msgs, by, all, D, F, FOE, engage, charged, wsl, prof, fight, saveThr, castThr, caster } from '../lib3.mjs';
 const RS = (k) => `app/js/data.js (regla «${k}»)`;
-T('rule-precisionStrikes', RS('precisionStrikes'), 'Ataques de precisión: la unidad de Guardia del Mar unida mejora +1 la Penetración (FP) de sus armas', () => {
+T('rule-precisionStrikes', RS('precisionStrikes'), 'Ataques de precisión: la unidad de Guardia del Mar unida mejora +1 la Penetración (Penetración) de sus armas', () => {
   const ap = (withChar) => { const s = game([{ type: 'he_seaguard', models: 10 }, ...(withChar ? [{ type: 'he_ishaya', models: 1 }] : [])], [{ type: 'state_troops', models: 10 }], { f: ['he', 'empire'] }); const u = U(s, 'he_seaguard', 0), e = U(s, 'state_troops', 1); if (withChar) join(s, U(s, 'he_ishaya', 0), u); engage(s, u, e); return prof(s, u, e).ap; };
-  eq(ap(true) - ap(false), 1, 'FP +1 con el personaje unido');
+  eq(ap(true) - ap(false), 1, 'Penetración +1 con el personaje unido');
 });
 T('rule-forgefire', RS('forgefire'), 'Fuego de forja: la unidad a la que se une gana Penetración de armadura (2) y Ataques flamígeros', () => {
   const p = (c) => { const s = game([{ type: 'dw_warriors', models: 20 }, ...(c ? [{ type: 'dw_runelord', models: 1 }] : [])], [{ type: 'state_troops', models: 10 }], { f: ['dw', 'empire'] }); const u = U(s, 'dw_warriors', 0), e = U(s, 'state_troops', 1); if (c) join(s, U(s, 'dw_runelord', 0), u); engage(s, u, e); return prof(s, u, e); };
   const a = p(true), b = p(false); ok(a.ab >= 2 && a.flaming, 'Perforación (2) y flamígeros con el Señor de las Runas: ' + JSON.stringify({ ab: a.ab, f: a.flaming })); ok(b.ab < 2 && !b.flaming, 'control');
 });
-T('rule-deathblow', RS('deathblow'), 'Último golpe: cuando un modelo muere en combate, la unidad que lo mató sufre un impacto de F3, FP −1', () => {
+T('rule-deathblow', RS('deathblow'), 'Último golpe: cuando un modelo muere en combate, la unidad que lo mató sufre un impacto de F3, Penetración −1', () => {
   const run = (strip) => { const f = () => { const { s, w, l } = pair('state_troops', { models: 20 }, 'dw_slayers', { models: 10 }, { side: 'rear' }); diceAll(6); const x = wsl(() => resolve(s)); return x.log.filter((e) => e.def.id === w.id && e.S === 3 && e.ap === 1); }; return strip ? withoutSr('dw_slayers', 'deathblow', f) : f(); };
-  const a = run(false), b = run(true); ok(a.length > 0, 'con la regla el matador sufre impactos F3 FP−1'); ok(b.length === 0, 'control sin la regla: no los hay');
+  const a = run(false), b = run(true); ok(a.length > 0, 'con la regla el matador sufre impactos F3 Penetración−1'); ok(b.length === 0, 'control sin la regla: no los hay');
 });
 T('rule-parry', RS('parry'), 'Parada: con arma de mano o lanza asrai y escudo mejora su armadura en 1 en combate (FAQ Core p.196: máximo 3+)', () => {
   const sv = (strip, ctx, sh = true) => { const f = () => { const { s, w, l } = pair('orc_boyz', { models: 10 }, 'we_guardians', { models: 10, opts: sh ? ['sh'] : [] }); return saveThr(s, by(s, l), ctx, 3, 0); }; return strip ? withoutSr('we_guardians', 'parry', f) : f(); };

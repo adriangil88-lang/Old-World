@@ -40,7 +40,7 @@ chk('dm_burningchariot sí es seleccionable', AR.dm.includes('dm_burningchariot'
 const b = UN.dm_burningchariot;
 for (const r of ['daemonic', 'magical', 'fear', 'immunePsy', 'unbreakable', 'unstable', 'flyer', 'impact']) chk(`dm_burningchariot: regla ${r}`, b.sr.includes(r));
 chk('dm_burningchariot: Salvación especial 5+ (Daemonic)', b.ward === 5 || (b.sr || []).includes('daemonic'));
-// Conducta: Pigstikka (rh.txt:1825-1829 + FAQ RH p.42): +1 Ataque por fila enemiga SOLO el turno en que carga; F+1/FP −1 solo cargando
+// Conducta: Pigstikka (rh.txt:1825-1829 + FAQ RH p.42): +1 Ataque por fila enemiga SOLO el turno en que carga; F+1/Penetración −1 solo cargando
 const atk = (items, ch, fm) => { const s = game([{ type: 'orc_warboss_boar', models: 1, items }], [{ type: 'state_troops', models: fm }], { f: ['orcs', 'empire'], phase: 'combat' }); const a = U(s, 'orc_warboss_boar', 0), t = U(s, 'state_troops', 1); engage(s, a, t); a.chargeOK = ch; cur(s); const p = R.attackProfile(a, t); return { A: p.atk, S: p.S }; };
 { const b = atk([], true, 10), c10 = atk(['pigstikka'], true, 10), c20 = atk(['pigstikka'], true, 20), n20 = atk(['pigstikka'], false, 20);
   chk(`Pigstikka cargando: +ranks de ataques (10 modelos ${c10.A - b.A}, 20 modelos ${c20.A - b.A}) y más filas dan más ataques`, c10.A - b.A >= 2 && c20.A > c10.A);

@@ -21,7 +21,7 @@ T('cathay-note-001', FK + ':12', 'Nota del asterisco (FAQ Cathay): ninguna errat
 });
 T('fof-note-001', FF + ':12', 'Nota del asterisco (FAQ FoF): la única errata con asterisco es «The Axe of Dargo*» (S+2); el libro de la edición ya dice «Combat S+2», y el motor aplica S+2 y Perforación −3 con ambas lecturas', () => {
   eq(starred('new/faq_fof.txt'), ['The Axe Of Dargo'], 'erratas con asterisco en la FAQ FoF');
-  ok(/The Axe of Dargo Combat S\+2\s+-3/.test(rd('new/aj_dwarfs2.txt')), 'el AJ ya trae S+2 y FP −3 (impresión corregida: la errata «no aplica» pero da el mismo valor)');
+  ok(/The Axe of Dargo Combat S\+2\s+-3/.test(rd('new/aj_dwarfs2.txt')), 'el AJ ya trae S+2 y Penetración −3 (impresión corregida: la errata «no aplica» pero da el mismo valor)');
   const s = game([{ type: 'dw_ungrim', models: 1 }], [{ type: 'orc_boyz', models: 10 }], { f: ['dw', 'orcs'], phase: 'combat' }); const a = U(s, 'dw_ungrim', 0), e = U(s, 'orc_boyz', 1); put(a, 36, 24, -PI / 2); put(e, 36, 21, PI / 2); cur(s);
   const p = R.attackProfile(a, e); eq(p.S, UNITS.dw_ungrim.S + 2, 'F = F base + 2 («S+2»)'); eq(p.ap, 3, 'Perforación −3'); ok(p.slayM, 'Matamonstruos aplicable'); ok(R.D(a).sr.includes('monsterSlayer'), 'Matamonstruos');
 });

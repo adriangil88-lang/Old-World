@@ -27,7 +27,7 @@ T('v843i-melee-seq', CORE + ' (Combat phase: 1.2 To Hit chart, 1.3 To Wound char
   const c2 = structuredClone(s); c2.askMode = null; cur(c2); R.resolveCombats(c2, []);
   eq(stateSig(a.s), stateSig(c2), 'mismo resultado con y sin avisos');
 });
-T('v843i-wound-saves', CORE + ' (To Wound chart; Armour Saves)', 'Herir: la ventana incluye la salvación de armadura del objetivo con su modificador de FP y el número final', () => {
+T('v843i-wound-saves', CORE + ' (To Wound chart; Armour Saves)', 'Herir: la ventana incluye la salvación de armadura del objetivo con su modificador de Penetración y el número final', () => {
   const r = mk(); cur(r.s);
   const a = ackRun(r.s, (c) => { cur(c); R.resolveCombats(c, []); });
   const w = a.needs.find((n) => n.title === 'Tirada para herir' && /Orcos →/.test(n.msg)); const kv = w.tbls.find((t) => t.k === 'kv' && /Salvaciones/.test(t.cap));

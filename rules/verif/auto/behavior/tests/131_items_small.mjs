@@ -10,8 +10,8 @@ TT('dml_aether', 'sin salvación por armadura contra sus heridas', () => { const
 TT('del_ruin', 'mágica; sin salvación de armadura, especial ni regeneración', () => { const p = prof('del_ruin'); ok(p.w.noArm && p.w.noWard && p.w.noRegen, `noArm/noWard/noRegen: ${p.w.noArm}/${p.w.noWard}/${p.w.noRegen}`); ok(!p.b.noArm, 'control'); });
 TT('r_dslaying', 'hiere a 2+ a los enemigos de tipo behemot', () => { const a = prof('r_dslaying', 'he_merwyrm'), b = prof('r_dslaying', 'state_troops'); eq(a.w.wnd, 2, 'contra behemot hiere siempre a 2+'); ok(b.w.wnd > 2, 'contra otros no'); });
 TT('r_might', '+1 Fuerza por runa', () => { const p = prof('r_might'); eq(p.w.S - p.b.S, 1, 'F+1'); });
-TT('r_cleaving', 'mejora en 1 el FP (el arma con runa deja de ser de gromril: fof.txt «Gromril Weapons»)', () => { const p = prof('r_cleaving'); eq(p.w.ap, 1, 'FP −1 (0 de la mano + 1 de la runa; sin sumar el −1 de gromril)'); });
-TT('mu_tusks', 'mejora en 1 el FP de sus armas', () => { const p = prof('mu_tusks'); eq(p.w.ap - p.b.ap, 1, 'FP+1'); });
+TT('r_cleaving', 'mejora en 1 el Penetración (el arma con runa deja de ser de gromril: fof.txt «Gromril Weapons»)', () => { const p = prof('r_cleaving'); eq(p.w.ap, 1, 'Penetración −1 (0 de la mano + 1 de la runa; sin sumar el −1 de gromril)'); });
+TT('mu_tusks', 'mejora en 1 el Penetración de sus armas', () => { const p = prof('mu_tusks'); eq(p.w.ap - p.b.ap, 1, 'Penetración+1'); });
 TT('r_speed', '+1 Iniciativa', () => { const p = prof('r_speed'); eq(R.D(p.wu).I - R.D(p.bu).I, 1, 'I+1'); });
 TT('mu_hide', 'Piel acorazada (1): +1 a la armadura', () => { const thr = (k) => { for (let v = 2; v <= 6; v++) { const w = k ? wearAny(k) : wearAny(null, { type: carrierOf(ITEMS.mu_hide), stdType: carrierOf(ITEMS.mu_hide), likeKey: 'mu_hide' }); cur(w.s); diceAll(v); if (R.woundAndSave(w.s, w.u, 1, 10, 0, { noRegen: true, noWard: true }).through === 0) return v; } return 7; }; ok(thr('mu_hide') < thr(null), `armadura ${thr(null)}+ → ${thr('mu_hide')}+`); });
 TT('kv_purity', 'salvación especial 5+', () => eq(wardThr('kv_purity'), 5, 'contra cualquier herida'));

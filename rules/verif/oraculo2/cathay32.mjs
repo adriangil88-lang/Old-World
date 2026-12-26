@@ -1,5 +1,5 @@
 // Oráculo 32 (v1029) — ARMERÍA y ARMAS DE CATHAY (cathay_aj.txt p.48 «Armoury of Grand Cathay», las filas de las máquinas y de la Linterna, y cathay_notes.md) contra los perfiles del motor,
-// con las ERRATAS de faq_cathay.txt aplicadas (leídas del texto): Bombas de fuego de dragón F3, Lanza cathayana (nota). Cada caso exige una ANCLA textual y compara alcance, F, FP, Perforación, reglas (Flamígero, Disparo rápido, Disparos múltiples, Mover y disparar, Hendedor…).
+// con las ERRATAS de faq_cathay.txt aplicadas (leídas del texto): Bombas de fuego de dragón F3, Lanza cathayana (nota). Cada caso exige una ANCLA textual y compara alcance, F, Penetración, Perforación, reglas (Flamígero, Disparo rápido, Disparos múltiples, Mover y disparar, Hendedor…).
 // MUT=A|B|C|D: el motor o el valor esperado cambian → debe discrepar.
 import fs from 'node:fs';
 import { DATA } from '../auto/behavior/engine.mjs';
@@ -12,7 +12,7 @@ const pick = (r, ks) => Object.fromEntries(ks.map((k) => [k, r?.[k] ?? null]));
 const opt = (id, o) => DATA.UNITS[id].opts.find((x) => x.id === o);
 // ---- FAQ: Bombas de fuego de dragón F3 ----
 const fq = /Dragon Fire Bombs: Change the Strength characteristic to ‘(\d)’/.exec(FAQ); n++; if (!fq) bad('FAQ: ya no está la errata de las Bombas de fuego de dragón'); const dfS = fq ? +fq[1] : 4;
-// ---- Lanza cathayana: S+1, FP -1, Perforante (1), Luchar en una fila extra; ----
+// ---- Lanza cathayana: S+1, Penetración -1, Perforante (1), Luchar en una fila extra; ----
 if (has(AJ, /Cathayan lance .{0,6}Combat S\+1 -1 Armour Bane \(1\), Fight in Extra Rank/, 'Cathayan lance S+1 -1 AB1 FER')) for (const u of ['ct_gatemaster_horse', 'ct_gatekeeper_horse', 'ct_shugengan', 'ct_shugengan_gen']) { const o = opt(u, 'ln'); eq(`${u} lanza`, pick(o?.patch?.set, ['spear', 'spearAp', 'spearAb']), { spear: true, spearAp: 1, spearAb: MUT === 'A' ? 2 : 1 }); }
 // ---- Hoja celestial: Combat S+1 -1 Golpea primero ----
 if (has(AJ, /Celestial blade Combat S\+1\s+-1 Strike First/, 'Celestial blade')) for (const u of ['ct_gatemaster', 'ct_gatekeeper', 'ct_gatemaster_horse', 'ct_gatekeeper_horse', 'ct_shugengan', 'ct_shugengan_gen']) { const o = opt(u, 'cb'); eq(`${u} hoja celestial`, { melee: o?.patch?.melee, sf: o?.patch?.addSr?.includes('strikeFirst') }, { melee: { sb: 1, ap: 1 }, sf: true }); }
@@ -32,9 +32,9 @@ if (has(AJ, /Cathay 48" 10 3 Armour Bane \(3\), Cannon Fire/, 'Grand cannon fila
 if (has(AJ, /12-48" 4\(5\) -1\(-3\)/, 'Bastion rockets') && has(AJ, /12-48" 3\(4\) -1\(-1\) Armour Bane \(1\), Bombardment,/, 'Rocket battery')) for (const u of ['ct_rockets', 'ct_rockets_ogre']) { const a = DATA.UNITS[u].ranged, b = DATA.UNITS[u].rangedAlt;
   eq(`${u} cohetes del Bastión`, { ...pick(a, ['range', 'minRange', 's', 'ap', 'cs', 'cap', 'ab', 'dmg']), blast5: !!a.blast5 }, { range: 48, minRange: 12, s: 4, ap: 1, cs: 5, cap: MUT === 'C' ? 2 : 3, ab: 1, dmg: 'D6', blast5: false });
   eq(`${u} batería de cohetes`, { ...pick(b, ['range', 'minRange', 's', 'ap', 'cs', 'cap', 'ab', 'dmg', 'flaming', 'wailing']), blast5: !!b.blast5 }, { range: 48, minRange: 12, s: 3, ap: 1, cs: 4, cap: 1, ab: 1, dmg: '1', flaming: true, wailing: true, blast5: true }); }
-// ---- Centinela: Tajo (F, FP -2, Perforante (1)); Shugengan: garras de hierro FP -1 Golpea primero; Longma: cuernos F5? FP -1 Perforante (1) ----
+// ---- Centinela: Tajo (F, Penetración -2, Perforante (1)); Shugengan: garras de hierro Penetración -1 Golpea primero; Longma: cuernos F5? Penetración -1 Perforante (1) ----
 if (has(NOTES, /Scything blow S AP-2 Armour Bane1/, 'Scything blow')) for (const u of ['ct_sentinel', 'ct_sentinel_jade', 'ct_sentinel_obsidian', 'ct_sentinel_granite', 'ct_sentinel_warpstone']) eq(`${u} tajo`, pick(DATA.UNITS[u].melee, ['ap', 'ab']), { ap: 2, ab: MUT === 'D' ? 0 : 1 });
 if (has(NOTES, /iron talons \(S, AP-1, Strike First\)/, 'iron talons') && has(NOTES, /Great Spirit Longma M8 WS5 S5 I4 A3/, 'Longma') && has(NOTES, /crown of horns \(S,AP-1,Armour Bane1\)/, 'crown of horns')) for (const u of ['ct_shugengan', 'ct_shugengan_gen']) { const d = DATA.UNITS[u]; eq(`${u} garras y cuernos`, { talons: d.melee?.ap, sf: d.sr.includes('strikeFirst'), horns: pick(d.mountAtk, ['S', 'ap', 'ab']) }, { talons: 1, sf: true, horns: { S: 5, ap: 1, ab: 1 } }); }
-console.log('LÍMITE ABIERTO: el efecto real de la Lanza (F+1 y FP −1 solo cargando, Hendedor en una fila extra) y de la Hoja celestial se comprueba por sus datos, no por el combate; Tajo Mortal del Centinela (F+1 FP −4 Golpe letal Heridas múltiples D3) y Bombardeo de la Linterna no se comparan aquí');
+console.log('LÍMITE ABIERTO: el efecto real de la Lanza (F+1 y Penetración −1 solo cargando, Hendedor en una fila extra) y de la Hoja celestial se comprueba por sus datos, no por el combate; Tajo Mortal del Centinela (F+1 Penetración −4 Golpe letal Heridas múltiples D3) y Bombardeo de la Linterna no se comparan aquí');
 console.log(`Oráculo 32 (armería y armas de Cathay): ${n} comprobaciones · ${fallos} fallos`);
 process.exitCode = fallos ? 1 : 0;

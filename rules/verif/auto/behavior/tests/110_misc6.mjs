@@ -29,7 +29,7 @@ T('rule-terror', RS('terror'), 'Causa Terror: como Miedo, pero al declarar la ca
   const ld = (rule) => withSr('woc_marauders', rule, () => { const { s } = pair('woc_marauders', { models: 20 }, 'state_troops', { models: 10 }); cur(s); dice(1, 6); diceAll(4); return /contra Ld (\d+)/.exec(msgs(fight(s)))?.[1]; });
   const a = ld('terror'), b = ld([]); ok(a && b && +a === +b - 1, `el perdedor sufre −1 Ld en la ruptura (${b} → ${a})`);
 });
-T('rule-stomp', RS('stomp'), 'Pisotón: solo en contacto de peana con el enemigo: X impactos automáticos con la Fuerza sin modificar, resueltos los últimos; un behemot pisotea con FP −2 salvo contra otro monstruo', () => {
+T('rule-stomp', RS('stomp'), 'Pisotón: solo en contacto de peana con el enemigo: X impactos automáticos con la Fuerza sin modificar, resueltos los últimos; un behemot pisotea con Penetración −2 salvo contra otro monstruo', () => {
   const run = (strip) => { const f = () => { const { s, w, l } = pair('emp_general_griffon', {}, 'state_troops', { models: 10 }); cur(s); diceAll(1); const ev = fight(s); return msgs(ev); }; return strip ? withoutSr('emp_general_griffon', 'stomp', f) : f(); };
   ok(/[Pp]isot/.test(run(false)) && !/[Pp]isot/.test(run(true)), 'el pisotón añade impactos solo con la regla: ' + run(false).slice(0, 200));
 });

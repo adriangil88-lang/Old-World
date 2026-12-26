@@ -120,7 +120,7 @@ T('fof-errata-062', F, 'Caballo de guerra de Coronas Renegadas: Resistencia «-�
   ok(w('rc_freeblades') > 0, 'F3 contra R3 (jinete) hiere con un 4: ' + w('rc_freeblades')); eq(w('rc_freeblades', 3), 0, 'con un 3 no hiere (R 3 del jinete, no más)');
 });
 cv('fof-errata-063', 'durthu_wrath', 9);
-T('fof-errata-064', F, 'Torrente de Duendes: terreno difícil, se dispersa D6" en cada Inicio de turno y hace 3D6 impactos F2 FP −1', () => {
+T('fof-errata-064', F, 'Torrente de Duendes: terreno difícil, se dispersa D6" en cada Inicio de turno y hace 3D6 impactos F2 Penetración −1', () => {
   const s = game([{ type: 'we_spellweaver', models: 1 }], [{ type: 'orc_boyz', models: 20 }], { f: ['wood', 'orcs'], phase: 'strategy', active: 1 }); const w = put(U(s, 'we_spellweaver'), 10, 44), e = put(U(s, 'orc_boyz'), 36, 24, Math.PI / 2); cur(s);
   s.vortex = [{ x: 36, y: 28, owner: 0, src: w.id, age: 0, spell: 'spiteful_torrent' }]; dice(4, 3); diceAll(4); const ev = []; R.beginStrategy(s, ev); const m = msgs(ev); ok(/desplaza 3"/.test(m), 'no se dispersa D6 en el Inicio de turno del rival: ' + m.slice(0, 200));
 });

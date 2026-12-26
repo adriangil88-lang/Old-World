@@ -19,7 +19,7 @@ T('rule-cleave', RS('cleave'), 'Golpe hendiente: un 6 natural al herir en combat
 });
 T('rule-ensorcelled', RS('ensorcelled'), 'Armas hechizadas: un arma de mano del modelo tiene Ataques mágicos y Penetración −1', () => {
   const go = (rules) => withSr('empire_captain', rules, () => { const s = game([{ type: 'empire_captain', models: 1 }], [{ type: 'orc_boyz', models: 10 }], { f: ['empire', 'orcs'] }); const a = U(s, 'empire_captain', 0), b = U(s, 'orc_boyz', 1); engage(s, a, b); cur(s); return R.attackProfile(a, b); });
-  const a = go(['ensorcelled']), n = go([]); eq(a.ap, n.ap + 1, 'Penetración −1 (FP +1)');
+  const a = go(['ensorcelled']), n = go([]); eq(a.ap, n.ap + 1, 'Penetración −1 (Penetración +1)');
   const mg = (rules) => withSr('empire_captain', rules, () => { const s = game([{ type: 'empire_captain', models: 1 }], [{ type: 'orc_boyz', models: 10 }], { f: ['empire', 'orcs'] }); const a = U(s, 'empire_captain', 0), b = U(s, 'orc_boyz', 1); engage(s, a, b); cur(s); globalThis.__WSL = []; diceAll(6); fight(s); return globalThis.__WSL.filter((x) => x.def === b || x.def?.type === 'orc_boyz').some((x) => x.o.magical); });
   ok(mg(['ensorcelled']), 'sus impactos son mágicos'); ok(!mg([]), 'sin la regla no lo son');
 });

@@ -8,17 +8,17 @@ const ws = (foeType, gap, mine = ['bm_rune_beast'], second = false) => {
   put(a, 36, 10, Math.PI / 2); const hh = R.D(a); put(t, 36, 10 + 1, -Math.PI / 2);
   // separar por el hueco exacto entre bordes (unitDist)
   let y = 10 + 1; for (let i = 0; i < 400 && Math.abs(GEOM.unitDist ? GEOM.unitDist(a, t) - gap : 0) > 0.001; i++) { y += (gap - GEOM.unitDist(a, t)) * 0.9; put(t, 36, y, -Math.PI / 2); }
-  cur(s); return { s, a, t, FP: R.attackProfile(a, t), d: GEOM.unitDist(a, t) };
+  cur(s); return { s, a, t, Penetración: R.attackProfile(a, t), d: GEOM.unitDist(a, t) };
 };
 const base = (foeType) => { const s = game([{ type: foeType, models: 3 }], [{ type: 'bm_beastlord', models: 1 }]); const a = U(s, foeType, 0), t = U(s, 'bm_beastlord', 1); put(a, 36, 10, Math.PI / 2); put(t, 36, 20, -Math.PI / 2); cur(s); return R.attackProfile(a, t).ws; };
 T('v840-edge-bm_rune_beast', F, 'Runa de la Verdadera Bestia: solo monstruos, solo a 6" o menos, sin acumular, mínimo HA 1', () => {
   ok(GEOM.unitDist, 'unitDist exportada');
   const w0 = base('trolls');
-  const n = ws('trolls', 5.5); ok(n.d <= 6, 'gap ' + n.d); eq(n.FP.ws, w0 - 1, 'monstruo a ≤6": −1 HA');
-  const f = ws('trolls', 6.5); ok(f.d > 6, 'gap ' + f.d); eq(f.FP.ws, w0, 'monstruo a >6": sin penalización');
-  const wn = base('orc_boyz'); const nm = ws('orc_boyz', 3); eq(nm.FP.ws, wn, 'no monstruo: sin penalización');
-  const two = ws('trolls', 5.5, ['bm_rune_beast'], true); eq(two.FP.ws, w0 - 1, 'dos runas: el −1 no se acumula (misma regla, una sola penalización)');
-  ok(w0 >= 1, 'HA base ≥ 1'); ok(n.FP.ws >= 1, 'HA modificada nunca < 1');
+  const n = ws('trolls', 5.5); ok(n.d <= 6, 'gap ' + n.d); eq(n.Penetración.ws, w0 - 1, 'monstruo a ≤6": −1 HA');
+  const f = ws('trolls', 6.5); ok(f.d > 6, 'gap ' + f.d); eq(f.Penetración.ws, w0, 'monstruo a >6": sin penalización');
+  const wn = base('orc_boyz'); const nm = ws('orc_boyz', 3); eq(nm.Penetración.ws, wn, 'no monstruo: sin penalización');
+  const two = ws('trolls', 5.5, ['bm_rune_beast'], true); eq(two.Penetración.ws, w0 - 1, 'dos runas: el −1 no se acumula (misma regla, una sola penalización)');
+  ok(w0 >= 1, 'HA base ≥ 1'); ok(n.Penetración.ws >= 1, 'HA modificada nunca < 1');
 });
 T('v840-edge-heaj_balance', F, 'Estandarte del Equilibrio: nadie repite (control con repetición real); solo en contacto con el portador', () => {
   const mk = (banner) => { const s = game([{ type: 'flagellants', models: 10 }, { type: 'flagellants', models: 10 }], [{ type: 'he_spearmen', models: 10, std: true }, { type: 'he_spearmen', models: 10 }]);

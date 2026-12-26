@@ -19,7 +19,7 @@ const flagOf = (r) => { const t = r.toLowerCase(), o = {}; let m; if ((m = /armo
 // Erratas de las FAQ que cambian el perfil de un arma (se aplican a mano, con cita)
 const ERR = { 'Trollhammer': { s: 5, cita: 'new/faq_fof.txt:41 «Trollhammer Torpedo: Change the Strength characteristic to 5»' } };
 // Armas que el motor modela como OBJETO (texto del objeto con el perfil)
-const OBJ = { 'Von Trickschotte’s': /Disparo 36",? F5, FP −2, Perforación \(1\), Heridas múltiples \(D3\)/ };
+const OBJ = { 'Von Trickschotte’s': /Disparo 36",? F5, Penetración −2, Perforación \(1\), Heridas múltiples \(D3\)/ };
 const seenRow = new Set();
 for (const r of rows) {
   const key = r.name + r.range + r.s + r.ap + r.rules; if (seenRow.has(key)) continue; seenRow.add(key);

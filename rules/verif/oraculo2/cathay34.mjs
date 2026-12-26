@@ -1,6 +1,6 @@
 // Oráculo 34 (v1029) — EFECTOS EN PARTIDA de las erratas de Cathay (faq_cathay.txt v1.5.1), simulando combates y acciones con dados forzados:
 //  Caballo de guerra sin Primera carga · Linterna: sin Inquebrantable (huye al fallar la ruptura) y con Inflamable (sin Regeneración contra fuego) · Desenganche (al perder: Retirarse en buen orden en vez de Ceder terreno;
-//  el rival sigue 2" hacia ella sin perseguir; al ganar y contenerse, puede retirarse) · Lanza cathayana (F+1 y FP −1 solo contra lo cargado; Perforante (1) siempre; solo montados/monstruos) ·
+//  el rival sigue 2" hacia ella sin perseguir; al ganar y contenerse, puede retirarse) · Lanza cathayana (F+1 y Penetración −1 solo contra lo cargado; Perforante (1) siempre; solo montados/monstruos) ·
 //  Comandante sin campeón (la Linterna no da ni acepta desafíos; un campeón sí) · Cargador ogro (no es personaje: sin desafíos, +35 pts, tripulante de la máquina) · Saber del Yin (descarta una tirada y toma la firma o un hechizo de Yin) ·
 //  Icono de la Furia Celestial (Mando, no trabado, Ld propio SIN modificar, sin Volar) · Ojo del Dragón 4+ · Bombas de Linterna (una vez por partida, objetivo no trabado) · Máscara/Anillo (hechizo ligado PL 1).
 // MUT=A..G: cada mutación rompe una de esas reglas en el motor/datos y el oráculo debe discrepar.
@@ -37,12 +37,12 @@ if (MUT === 'I') IT.ct_dragoneye.deye = 3;
 { const mk = (opts) => { const s = game([{ type: 'ct_gatemaster_horse', models: 1, opts }], [{ type: 'state_troops', models: 10 }, { type: 'state_troops', models: 10 }], { f: ['ct', 'empire'] }); const a = U(s, 'ct_gatemaster_horse', 0), ts = s.units.filter((u) => u.owner === 1); engage(s, a, ts[0]); charged(s, a, ts[0], 5); cur(s); return { a, ts }; };
   const rider = (a, t) => R.attackProfile(a, t).parts.find((p) => !p.mnt); const L = mk(['ln']), N = mk([]);
   const c = rider(L.a, L.ts[0]), o = rider(L.a, L.ts[1]); const nl = rider(N.a, N.ts[0]);
-  chk(`Lanza vs lo cargado: F${c.S} PA ${c.ap} (base F${nl.S}; esperado F+1 y FP −1)`, c.S === nl.S + (MUT === 'E' ? 2 : 1) && c.ap === 1 && c.ab === 1);
-  chk(`Lanza vs OTRA unidad (no cargada): sin F ni FP (F${o.S} PA ${o.ap}) pero Perforante (1) (${o.ab})`, o.S === nl.S && o.ap === 0 && o.ab === 1);
-  L.a.chargeOK = false; const nc = rider(L.a, L.ts[0]); chk(`Lanza sin haber cargado: sin F ni FP (F${nc.S} PA ${nc.ap}), Perforante (1) (${nc.ab})`, nc.S === nl.S && nc.ap === 0 && nc.ab === 1);
+  chk(`Lanza vs lo cargado: F${c.S} PA ${c.ap} (base F${nl.S}; esperado F+1 y Penetración −1)`, c.S === nl.S + (MUT === 'E' ? 2 : 1) && c.ap === 1 && c.ab === 1);
+  chk(`Lanza vs OTRA unidad (no cargada): sin F ni Penetración (F${o.S} PA ${o.ap}) pero Perforante (1) (${o.ab})`, o.S === nl.S && o.ap === 0 && o.ab === 1);
+  L.a.chargeOK = false; const nc = rider(L.a, L.ts[0]); chk(`Lanza sin haber cargado: sin F ni Penetración (F${nc.S} PA ${nc.ap}), Perforante (1) (${nc.ab})`, nc.S === nl.S && nc.ap === 0 && nc.ab === 1);
   const lanceUnits = Object.keys(UN).filter((k) => /^ct_/.test(k) && (UN[k].opts || []).some((x) => x.id === 'ln')); chk('Lanza: solo en unidades montadas/monstruos', lanceUnits.length > 0 && lanceUnits.every((k) => UN[k].mount || UN[k].tt === 'monCreature' || UN[k].tt === 'monCav' || UN[k].cat === 'cav'));
   const foot = Object.keys(UN).filter((k) => /^ct_/.test(k) && !UN[k].mount && !['monCreature', 'monCav'].includes(UN[k].tt) && UN[k].cat !== 'cav' && (UN[k].opts || []).some((x) => x.id === 'ln')); chk('Lanza: ninguna unidad a pie la ofrece (' + foot.join() + ')', foot.length === 0);
-  chk('Lanza del Espíritu Longma (objeto): F+1 y FP −3 solo en carga, Perforante (1), solo caballería/monstruo/carro', IT.ct_longma.chS === 1 && IT.ct_longma.chAp === 3 && IT.ct_longma.ab === 1 && IT.ct_longma.cavMonCh === true); }
+  chk('Lanza del Espíritu Longma (objeto): F+1 y Penetración −3 solo en carga, Perforante (1), solo caballería/monstruo/carro', IT.ct_longma.chS === 1 && IT.ct_longma.chAp === 3 && IT.ct_longma.ab === 1 && IT.ct_longma.cavMonCh === true); }
 // ---- 5. Comandante sin campeón / Cargador ogro no es personaje ----
 { const s = game([{ type: 'ct_cannon_ogre', models: 1 }, { type: 'ct_lanterns', models: 1 }], [{ type: 'orc_boyz', models: 10, champ: true }], { f: ['ct', 'orcs'] }); cur(s);
   for (const k of ['ct_lanterns', 'ct_lanterns_amb', 'ct_lanterns_hail', 'ct_lanterns_amb_hail']) { const s2 = game([{ type: k, models: 1 }], [{ type: 'orc_boyz', models: 10 }], { f: ['ct', 'orcs'] }); cur(s2); chk(`${k}: no da ni acepta desafíos (Comandante sin campeón; es un carro)`, R.duelists(U(s2, k, 0), s2).length === 0 && !DATA.cmdAllowed(k).champ); }

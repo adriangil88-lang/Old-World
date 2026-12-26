@@ -28,7 +28,7 @@ TT('lml_d_soul', 'solo Slann: modifica ±1 la tirada de la tabla de percances (m
   ok(DIS.test(same.m), '3+3=6 sin cambio: detonación'); ok(!DIS.test(up.m), '+1 → 7: ya no es detonación: ' + up.m.slice(0, 120)); ok(DIS.test(dn.m), '4+3=7 con −1 → 6: detonación: ' + dn.m.slice(0, 120));
   const lo = mis('lml_d_soul', [1, 1], { 'Alma de Piedra': '-1' }); ok(DIS.test(lo.m), 'mínimo 2'); const hi = mis('lml_d_soul', [6, 6], { 'Alma de Piedra': '1' }); ok(!DIS.test(hi.m), 'máximo 12');
 });
-TT('lml_cupped', 'con 1 tira en la tabla; con 2+ designa un personaje enemigo y centra una plantilla de 3" (F6 FP −2)', () => {
+TT('lml_cupped', 'con 1 tira en la tabla; con 2+ designa un personaje enemigo y centra una plantilla de 3" (F6 Penetración −2)', () => {
   const ch = ['empire_captain', 'empire_general'].filter((k) => UNITS[k]); const o = { chars: ch.length > 1 ? ch : ['empire_captain', 'empire_captain'], type: 'lm_skpriest' };
   const a = mis('lml_cupped', [1, 1, 1], {}, o); ok(DIS.test(a.m), 'con 1: tabla normal: ' + a.m.slice(0, 120));
   const b = mis('lml_cupped', [3], { 'Manos': o.chars[1] }, o); ok(/Manos Ahuecadas/.test(b.m) && !DIS.test(b.m), 'con 3: desvía: ' + b.m.slice(0, 160)); ok(b.asked.some((x) => /Manos/.test(x)), 'popup para designar al personaje: ' + b.asked);

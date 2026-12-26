@@ -5,7 +5,7 @@ const fix = (v, n = 80) => { let c = 0; diceAll((f) => (c++ < n ? v : (c % 2 ? 5
 const go = (wT, wX, lT, lX, v, ans = {}, o = {}) => { const { s, w, l } = pair(wT, wX, lT, lX, o); fix(v); const x = wsl(() => resolve(s, ans)); return { s, w, l, o: x.r, log: x.log, m: msg(x.r) }; };
 T('rule-abominable', RS('abominable'), 'Ataques abominables: en vez de atacar elige Alimentarse (un modelo, D3 heridas automáticas sin armadura) o Avalancha de carne (plantilla de 3", un impacto de F por modelo, PA −2)', () => {
   const a = go('sk_hellpit', {}, 'state_troops', { models: 10 }, 6, { 'Ataques abominables': 'feed' }); ok(a.o.needs.some((n) => n.title === 'Ataques abominables' && n.opts.length === 3), 'se pregunta (normal / alimentarse / avalancha)'); ok(/Alimentarse de .*impacta: D3 heridas sin armadura/.test(a.m), a.m.slice(0, 300));
-  const b = go('sk_hellpit', {}, 'state_troops', { models: 10 }, 6, { 'Ataques abominables': 'avalanche' }); ok(/Avalancha de carne sobre/.test(b.m), b.m.slice(0, 300)); ok(b.log.some((e) => e.def.id === b.l.id && e.ap === 2), 'impactos con FP −2');
+  const b = go('sk_hellpit', {}, 'state_troops', { models: 10 }, 6, { 'Ataques abominables': 'avalanche' }); ok(/Avalancha de carne sobre/.test(b.m), b.m.slice(0, 300)); ok(b.log.some((e) => e.def.id === b.l.id && e.ap === 2), 'impactos con Penetración −2');
   const c = go('sk_hellpit', {}, 'state_troops', { models: 10 }, 6, { 'Ataques abominables': 'normal' }); ok(!/Alimentarse|Avalancha/.test(c.m), 'normal: ni una ni otra');
 });
 T('rule-motherly', RS('motherly'), 'Amor maternal: en vez de atacar normalmente: Aplastar (plantilla 5"), Madre (un modelo, D3+1 Heridas) o Cotorrear (D6+1 impactos y −1 Ld)', () => {

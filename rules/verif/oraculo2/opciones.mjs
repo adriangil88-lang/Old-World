@@ -401,7 +401,7 @@ for (const [id, [f, l]] of Object.entries(BLK6)) { const u = UNITS[id]; if (!u) 
   console.log(`Oráculo 6d (armas de monturas): ${MOUNTS6.length} monturas · ${nM6} unidades montadas · ${nW6m} armas · ${bM6} discrepancias`);
 }
 
-// ───── 6d (máquinas de guerra): el arma de cada máquina se busca POR NOMBRE en todos los libros (fila R/F/FP) y debe estar en el perfil de ESA máquina (ranged / ranged2 / multi) ─────
+// ───── 6d (máquinas de guerra): el arma de cada máquina se busca POR NOMBRE en todos los libros (fila R/F/Penetración) y debe estar en el perfil de ESA máquina (ranged / ranged2 / multi) ─────
 {
   const WMN = { dw_cannon: /^Cannon$/, great_cannon: /^Great cannon$/, dw_organ: /^Organ gun$/, dw_bolt: /^Bolt thrower$/, he_boltthrower: /^Bolt thrower$/, bolt_throwa: /^Bolt thrower$/, mortar: /^Mortar$/, helblaster: /^Helblaster$/, helstorm: /^Helstorm$/, sk_ratlinggun: /^Ratling Gun$/, sk_windmortar: /^Poisoned Wind$/, ok_scraplauncher: /^Scraplauncher$/, dw_flame: /^Fire thrower$/, dw_grudge: /^Stone thrower$/, sk_warpfire: /^Warpfire Thrower$/ };
   const RPw = /([A-Z][A-Za-z’'\- &]{2,38}?)\s{2,}(\d{1,2}(?:-\d{2})?["”]|N\/A)\s+(\d{1,2}(?: \(\d+\))?|User|\*|S(?:[+-]\d)?)\s+(-\d(?: \(-\d\))?|-|–)(?:\s+(\S.*))?$/;

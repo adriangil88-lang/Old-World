@@ -1,6 +1,6 @@
-// Oráculo 10 (v1008) — CUERPO de cada hechizo: tipo, alcance, nº de impactos, Fuerza y FP leídos del texto del libro y contrastados con SPELLS del motor.
+// Oráculo 10 (v1008) — CUERPO de cada hechizo: tipo, alcance, nº de impactos, Fuerza y Penetración leídos del texto del libro y contrastados con SPELLS del motor.
 // Independiente de hechizos.mjs (que solo mira el valor de lanzamiento): aquí el emparejamiento es POR FIRMA, sin nombres. Un hechizo del motor es correcto si existe un bloque
-// «Casting Value» del libro/FAQ cuya firma (CV, alcance, tipo, dados de impactos, F, FP) coincide con la suya; si no, se lista.
+// «Casting Value» del libro/FAQ cuya firma (CV, alcance, tipo, dados de impactos, F, Penetración) coincide con la suya; si no, se lista.
 import fs from 'node:fs';
 import { SPELLS } from '../../../app/js/data.js';
 const R0 = new URL('../../', import.meta.url).pathname; const MUT = process.env.MUT || '';
@@ -20,7 +20,7 @@ const T = (f) => { if (f.startsWith('LINEAS:')) { const [, ff, a, b, c0] = f.spl
 const REF10 = {
   burning_gaze: ['fof.txt', /Burning Gaze[\s\S]{0,300}Casting Value: 10\+ Range: 5D6" Effect: Draw a straight line, 5D6" in length[\s\S]{0,260}single Strength 4 hit with no armour save permitted/, 'fof.txt:4423-4434 (VL 10+ → 9+ por FAQ; alcance 5D6" = línea de 5D6")'],
   gaze_gork: ['LINEAS:rh.txt:2040:2056:68', /Gaze of Gork[\s\S]{0,200}Type: Magic Missile Casting Value: 9\+ Range: 5D6" Effect: Draw a straight line, 5D6" in length[\s\S]{0,200}Strength 5 hit, with an AP of -3/, 'rh.txt:2040-2056 (columna derecha)'],
-  viletide: ['new/web_v907.txt', /Viletide: Change the spell's Casting Value to '9\+' and change its effect as follows:[\s\S]{0,200}5D6 Strength 1 hits, each with an AP of -2/, 'web_v907.txt:140-142 (errata: VL 9+, 5D6 impactos F1 FP−2)'],
+  viletide: ['new/web_v907.txt', /Viletide: Change the spell's Casting Value to '9\+' and change its effect as follows:[\s\S]{0,200}5D6 Strength 1 hits, each with an AP of -2/, 'web_v907.txt:140-142 (errata: VL 9+, 5D6 impactos F1 Penetración−2)'],
   yang_constellation: ['new/cathay_notes.md', /Constellation of the Dragon: Magic Missile 7\+\/11\+ 18": 7\+ D6\+1 impactos F4 AP-; 11\+ 2D6\+2 F4 AP-1/, 'cathay_notes.md:20 (lectura visual del PDF Cathay AJ; el OCR de cathay_aj.txt:2887 es ilegible)'],
   yin_ancestral: ['new/cathay_notes.md', /Ancestral Warriors: Assailment 7\+\/11\+ Combat: 7\+ 2D3 impactos F2 AP-; 11\+ 2D6 F4 AP-1 Armour Bane\(2\)/, 'cathay_notes.md:22 (lectura visual del PDF Cathay AJ)'],
   tk_scr_summoning: ['new/web_v910.txt', /Scroll of Summoning, 45 pts: Enchantment, VC 8, alcance 21"/, 'web_v910.txt:63'],
@@ -41,20 +41,20 @@ for (const [k, sp] of Object.entries(SPELLS)) { if (!sp.cv) continue; n++;
   // números del texto del efecto del motor (dados, «N+», «N"»): deben estar TODOS en el bloque candidato (misma firma); si no, es un hueco del motor o una errata (EFE10)
   if (c.length && sp.text && !EFE10[k]) { const tok = [...new Set((sp.text.match(/\d*D\d+(?:\+\d+)?|\d+\+|\d+["”]/g) || []).map((x) => x.replace(/”/g, '"')))].filter((x) => x !== sp.cv + '+'); const norm = (t) => t.replace(/[”“]/g, '"').replace(/\u2019/g, "'").replace(/D(\d)"\+(\d)/g, 'D$1+$2"');
     const good = c.filter((b) => tok.every((x) => norm(b.t).includes(x))); if (MUT === 'N' && k === 'fireball') tok.push('99"'); if (!good.length || (MUT === 'N' && k === 'fireball')) { bad.push(`${k}: el texto del efecto del motor lleva ${tok.join(' ')} y ningún bloque con su firma los contiene todos`); continue; } nEfe++; }
-  if (c.length) { okc++; nTipo++; if (sp.noArmour) nNa++; } else bad.push(`${k}: motor ${TIPO[sp.type] || sp.type} ${sp.cv}+ alc ${sp.range} ${esHits ? sp.hits + ' F' + sp.s + ' FP−' + sp.ap : ''}${sp.noArmour ? ' sin salvación' : ''}${sp.flaming ? ' flamígero' : ''} → ningún bloque del libro con esa firma`);
+  if (c.length) { okc++; nTipo++; if (sp.noArmour) nNa++; } else bad.push(`${k}: motor ${TIPO[sp.type] || sp.type} ${sp.cv}+ alc ${sp.range} ${esHits ? sp.hits + ' F' + sp.s + ' Penetración−' + sp.ap : ''}${sp.noArmour ? ' sin salvación' : ''}${sp.flaming ? ' flamígero' : ''} → ningún bloque del libro con esa firma`);
 }
-console.log(`Oráculo 10 (cuerpo de hechizos): ${n} hechizos · ${okc} con firma exacta del libro (tipo, alcance, impactos, F, FP, sin salvación, flamígero) · ${nRef} por fuente citada (REF10) · ${nCvErr} con valor de lanzamiento distinto del bloque (errata FAQ, ver hechizos.mjs) · ${nEfe} con los números del efecto presentes en el bloque · ${bad.length} SIN BLOQUE/EFECTO`);
+console.log(`Oráculo 10 (cuerpo de hechizos): ${n} hechizos · ${okc} con firma exacta del libro (tipo, alcance, impactos, F, Penetración, sin salvación, flamígero) · ${nRef} por fuente citada (REF10) · ${nCvErr} con valor de lanzamiento distinto del bloque (errata FAQ, ver hechizos.mjs) · ${nEfe} con los números del efecto presentes en el bloque · ${bad.length} SIN BLOQUE/EFECTO`);
 for (const b of bad) console.log('FALLO ' + b);
 
-// ── Sentido inverso: todo bloque «Casting Value» del libro/FAQ (sin duplicados) debe tener un hechizo del motor con su tipo, su alcance y, si hay impactos, sus dados/F/FP. ──
+// ── Sentido inverso: todo bloque «Casting Value» del libro/FAQ (sin duplicados) debe tener un hechizo del motor con su tipo, su alcance y, si hay impactos, sus dados/F/Penetración. ──
 const SPV = Object.values(SPELLS).filter((sp) => !(MUT === 'I' && sp.type === 'missile' && sp.range === 24)); const vistos = new Set(); let nInv = 0, nInvOk = 0; const sinMotor = [];
 for (const b of blocks) { if (!b.type) continue; const sig = [b.type, b.range, b.cv.join('/'), b.hits, b.S, b.ap, b.t.slice(0, 160).replace(/\s+/g, ' ')].join('|'); const sig2 = b.f.replace(/^new\//, '').replace(/core_rulebook|_ocr300/, '') + b.l; if (vistos.has(sig)) continue; vistos.add(sig); nInv++;
   const tp = Object.entries(TIPO).find(([, v]) => b.type.includes(v.split(' ').pop()))?.[0];
   const ok = SPV.some((sp) => sp.type === tp && (b.range === 'combat' || b.range === 'self' || b.range == null ? true : (sp.range === b.range || sp.friendRange === b.range || (sp.text || '').includes(b.range + '"'))) && (b.cv.some((v) => Math.abs(v - sp.cv) <= 2) || (sp.boost && b.cv.includes(sp.boost.cv))));
-  if (ok) nInvOk++; else sinMotor.push(`${b.f}:${b.l} ${b.type} ${b.cv.join('/')}+ ${b.range}${b.hits ? ' ' + b.hits + ' F' + b.S + ' FP−' + b.ap : ''} «${b.t.slice(0, 110)}»`); }
+  if (ok) nInvOk++; else sinMotor.push(`${b.f}:${b.l} ${b.type} ${b.cv.join('/')}+ ${b.range}${b.hits ? ' ' + b.hits + ' F' + b.S + ' Penetración−' + b.ap : ''} «${b.t.slice(0, 110)}»`); }
 console.log(`Sentido inverso: ${nInv} bloques distintos del libro/FAQ · ${nInvOk} con hechizo del motor de su tipo, alcance y dados · ${sinMotor.length} sin hechizo equivalente`);
 for (const x of sinMotor.slice(0, 40)) console.log('FALLO SIN MOTOR ' + x);
-console.log('LÍMITES: la firma comprueba tipo/alcance/dados/F/FP/sin salvación/flamígero; el texto libre del efecto (qué elige el jugador, duración, objetivos) lo cubren las pruebas de comportamiento (magia.mjs, hechizos de objeto en items*.mjs), no este oráculo.');
+console.log('LÍMITES: la firma comprueba tipo/alcance/dados/F/Penetración/sin salvación/flamígero; el texto libre del efecto (qué elige el jugador, duración, objetivos) lo cubren las pruebas de comportamiento (magia.mjs, hechizos de objeto en items*.mjs), no este oráculo.');
 
 if (process.env.DBG) for (const b of blocks.filter((b) => new RegExp(process.env.DBG, 'i').test(b.t))) console.log(b.f, b.l, JSON.stringify({ cv: b.cv, r: b.range, h: b.hits, S: b.S, ap: b.ap }), b.t.slice(0, 420));
 if (process.env.DBGL) { const [f, l] = process.env.DBGL.split(':'); for (const b of blocks.filter((b) => b.f === f && Math.abs(b.l - +l) < 6)) console.log(b.f, b.l, JSON.stringify({ cv: b.cv, r: b.range, h: b.hits, S: b.S, ap: b.ap }), b.t.slice(0, 900)); }

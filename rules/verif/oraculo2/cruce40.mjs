@@ -1,6 +1,6 @@
 // Oráculo 40 (v1034) — SENTIDO «LIBRO → MOTOR» de las reglas especiales de cada unidad. El oráculo 7 comprobaba el sentido inverso (cada regla del motor está en el libro: «SOBRA»); aquí se comprueba que cada regla que el
 // «Special Rules:» del libro nombra para una unidad está en la unidad del motor («FALTA»), por su identificador, un alias documentado o la opción que la concede. Más la conducta de las tres omisiones halladas:
-// Tanque de Vapor (Ruedas trituradoras: Pisotón FP −2 salvo contra behemots), Jinetes Terratenientes (Movimiento de reserva) y Orcos Negros aliados de los Enanos del Caos (Da Boyz: un Jefe por Mob y al revés).
+// Tanque de Vapor (Ruedas trituradoras: Pisotón Penetración −2 salvo contra behemots), Jinetes Terratenientes (Movimiento de reserva) y Orcos Negros aliados de los Enanos del Caos (Da Boyz: un Jefe por Mob y al revés).
 // MUT=A..E rompen una regla; el oráculo debe discrepar.
 import fs from 'node:fs'; import { execFileSync } from 'node:child_process';
 import { R, DATA, game, U, cur, engage, charged, diceAll, fight } from '../auto/behavior/lib3.mjs';

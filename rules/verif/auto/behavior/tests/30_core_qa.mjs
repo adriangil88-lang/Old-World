@@ -330,7 +330,7 @@ T('core-qa-065', F, 'Si un participante del desafío muere, el desafío sigue ha
   ok(!bl.some((x) => /Tropas Estatales/.test(x.who) && /Gran Jefe/.test(x.to)), 'la unidad ataca al superviviente del desafío: ' + msgs(q.r).slice(0, 300));
 });
 T('core-qa-066', F, 'El exceso de muertes (Overkill) cuenta también en los desafíos entre campeones', () => {
-  // mayales al cargar: FP −2 contra armadura 6+ (no hay tirada de salvación)
+  // mayales al cargar: Penetración −2 contra armadura 6+ (no hay tirada de salvación)
   const s = game([{ type: 'flagellants', models: 10, champ: true }], [{ type: 'orc_boyz', models: 10, champ: true }], { f: ['empire', 'orcs'] }); const o = U(s, 'flagellants'), h = U(s, 'orc_boyz'); o.champ = h.champ = true; o.files = h.files = 5; engage(s, o, h); charged(s, o, h); cur(s);
   diceAll(6); const q = asks(s, (x) => fight(x), [0, 1], chal); const m = msgs(q.r);
   ok(/[Dd]esaf/.test(m), 'montaje: sin desafío de campeones: ' + q.needs.map((n) => n.title + JSON.stringify(n.opts)).join(' ')); ok(/exceso de muertes/i.test(m), 'el exceso de muertes del desafío de campeones no cuenta: ' + m.slice(0, 400));
@@ -369,7 +369,7 @@ T('core-qa-071', F, 'Perforante (X) de un modelo no se aplica a sus hechizos (Bo
 T('core-qa-072', F, 'Perforante (X) propio del modelo (no de un arma) se aplica a sus Impactos de carga y Pisotones', () => {
   const run = (ab) => { const m0 = UNITS.orc_boar_chariot.melee; UNITS.orc_boar_chariot.melee = { ...(m0 || {}), ab }; try { const s = game([{ type: 'orc_boar_chariot', models: 1 }], [{ type: 'state_troops', models: 10, opts: ['sh'] }], { f: ['orcs', 'empire'] }); const a = U(s, 'orc_boar_chariot'), d = U(s, 'state_troops'); d.files = 5; engage(s, a, d); charged(s, a, d, 6); cur(s);
     dice(6); diceAll((n) => 6); const ev = []; R.chargeImpacts(s, a, d, 6, ev); return d.models; } finally { UNITS.orc_boar_chariot.melee = m0; } };
-  ok(run(3) < run(0), 'la Perforación propia no se aplica a los Impactos (con todo 6: los 6 para herir dan FP extra)');
+  ok(run(3) < run(0), 'la Perforación propia no se aplica a los Impactos (con todo 6: los 6 para herir dan Penetración extra)');
 });
 T('core-qa-074', F, 'La tirada D3+1 de la Contracarga no es una tirada de carga (no se le aplica Zancada veloz ni +D6)', () => {
   const s = game([{ type: 'empire_knights', models: 5 }], [{ type: 'pistoliers', models: 5 }], { f: ['empire', 'empire'], phase: 'move' }); const a = put(U(s, 'empire_knights', 0), 36, 40), t = put(U(s, 'pistoliers', 1), 36, 28, Math.PI / 2); cur(s); // a más de M 7" (si no, no hay tiempo para la Contracarga)

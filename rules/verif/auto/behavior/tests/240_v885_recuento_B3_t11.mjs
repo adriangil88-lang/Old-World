@@ -7,13 +7,13 @@ T('v885-perforante-acumulativo', 'Core p.165 (Cumulative Special Rules: Armour B
   eq(p.ab, 3, 'Perforante total = arma (1) + Fuego de forja (2)');
 });
 
-T('v885-sol-malvado-fp-proyectil', 'Core p.335 (Evil Sun Shinin\': improve the Armour Piercing of their weapons by 1)', 'Sol Malvado mejora en 1 el FP también de las armas de proyectil (rangedOf, rules.js:2371; comprobación de regresión)', () => {
+T('v885-sol-malvado-fp-proyectil', 'Core p.335 (Evil Sun Shinin\': improve the Armour Piercing of their weapons by 1)', 'Sol Malvado mejora en 1 el Penetración también de las armas de proyectil (rangedOf, rules.js:2371; comprobación de regresión)', () => {
   const ap = (sun) => {
     const s = game([{ type: 'emp_archers', models: 10 }], [{ type: 'orc_boyz', models: 10 }], { f: ['empire', 'orcs'], phase: 'shoot' });
     const a = U(s, 'emp_archers', 0), t = U(s, 'orc_boyz', 1); put(a, 36, 40); put(t, 36, 30, Math.PI / 2); if (sun) a.fx = [{ k: 'evilsun' }]; cur(s);
     const seen = []; globalThis.__WSL = []; diceAll(6); const ev = []; R.resolveShot(s, a, t, ev, {}); return (globalThis.__WSL || []).map((x) => x.ap);
   };
-  const a0 = ap(false), a1 = ap(true); ok(a0.length && a1.length, 'hay tiradas de salvación'); eq(a1[0], (a0[0] || 0) + 1, 'FP +1 con Sol Malvado ' + JSON.stringify([a0, a1]));
+  const a0 = ap(false), a1 = ap(true); ok(a0.length && a1.length, 'hay tiradas de salvación'); eq(a1[0], (a0[0] || 0) + 1, 'Penetración +1 con Sol Malvado ' + JSON.stringify([a0, a1]));
 });
 
 T('v885-plantilla-dado-dispersion-impacto', 'Core p.95 (Scatter: con «Hit!» el objeto no se mueve)', 'Convocatoria Ígnea: con «¡Impacto!» en el dado de dispersión la plantilla no se desvía (más impactos que con flecha)', () => {
