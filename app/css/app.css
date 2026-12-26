@@ -596,3 +596,4 @@ input[type=range] { touch-action: pan-y; } button, .btn, [data-act] { touch-acti
 #reactPop .tbscroll table.tbl { max-width: 100%; }
 #reactPop .tbscroll .dicegrid, #reactPop .tbscroll .dgdice { max-width: 100%; }
 #reactPop .ncard, #noticePop .ncard, #spellPop .ncard { max-width: calc(100vw - 16px); box-sizing: border-box; }
+.pdelta.n10 { width: 100%; } .pdelta.n10 td { padding: 3px 0; font-size: 13px; } .pdelta.n10 td.chg { font-size: 11px; } .pdelta.n10 th { font-size: 10.5px; }
