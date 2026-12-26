@@ -559,3 +559,19 @@ input[type=range] { touch-action: pan-y; } button, .btn, [data-act] { touch-acti
 /* v994: «Aleatorio» en cada grupo de opciones */
 .seg button.rnd { flex: 0 0 auto; border-style: dashed; color: var(--brass2); background: transparent; font-weight: 600; }
 .rndrow { margin: 4px 0 8px; } .rndrow .btn.rnd { border-style: dashed; color: var(--brass2); }
+
+/* --- editor de ejércitos: informes de opciones, perfil antes→después, opciones bloqueadas --- */
+.pvov.inf { z-index: 90; }
+.infsec { margin-top: 8px; border-left: 3px solid var(--line, #555); padding: 2px 0 2px 10px; border-radius: 3px; }
+.infsec.pro { border-color: #7fbf6a; } .infsec.con { border-color: #d98a6a; } .infsec.chg { border-color: #c9a64e; }
+.infsec b { font-size: 13px; letter-spacing: .02em; } .infsec.pro b { color: #7fbf6a; } .infsec.con b { color: #d98a6a; } .infsec.chg b { color: #c9a64e; }
+.inflist { list-style: none; margin: 3px 0 2px; padding: 0; } .inflist li { display: flex; gap: 8px; margin: 3px 0; line-height: 1.35; }
+.inflist li i { font-style: normal; flex: 0 0 auto; width: 1.2em; text-align: center; } .inflist.pro li i { color: #7fbf6a; } .inflist.con li i { color: #d98a6a; } .inflist.chg li i { color: #c9a64e; }
+.pfbox { margin: 10px 0 4px; padding: 8px 10px; border: 1px solid rgba(201,166,78,.35); border-radius: 10px; background: rgba(0,0,0,.18); }
+.pfh { font-size: 12.5px; opacity: .85; margin-bottom: 6px; } .pfc { font-size: 12.5px; margin-top: 5px; } .pfc.up { color: #7fbf6a; } .pfc.dn { color: #d98a6a; }
+.pdelta td { text-align: center; padding: 3px 5px; white-space: nowrap; } .pdelta th { font-size: 11px; padding: 2px 5px; }
+.pdelta td.chg { font-weight: 700; border-radius: 6px; } .pdelta td.chg s { opacity: .55; font-weight: 400; } .pdelta td.chg span { margin: 0 3px; opacity: .7; }
+.pdelta td.up { background: rgba(127,191,106,.18); color: #9fd98a; } .pdelta td.dn { background: rgba(217,138,106,.18); color: #f0a98c; }
+.oprow { display: flex; gap: 6px; align-items: center; margin: 2px 0; flex-wrap: wrap; } .oprow.locked > button:first-child { opacity: .55; } .oplk { flex: 1; font-size: 12px; color: #f0a98c; }
+.pfstrip { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-top: 8px; padding-top: 6px; border-top: 1px dashed rgba(255,255,255,.15); font-size: 12px; }
+.pfstrip .pfl { opacity: .75; } .pfchip { padding: 1px 7px; border-radius: 999px; font-weight: 600; } .pfchip.up { background: rgba(127,191,106,.2); color: #9fd98a; } .pfchip.dn { background: rgba(217,138,106,.2); color: #f0a98c; }
