@@ -1689,28 +1689,42 @@ function describeOpt(o, u) {
 }
 // ---------- perfil «antes → después» (derivado de optView: los mismos datos que usa la partida) ----------
 const PF_STATS = [['M', 'M'], ['HA', 'WS'], ['HP', 'BS'], ['F', 'S'], ['R', 'T'], ['H', 'W'], ['I', 'I'], ['A', 'A'], ['Ld', 'Ld']];
-function profOf(type, ids) {
+const d0Char = (type) => !!UNITS[type];
+function profOf(type, ids, items) {
   const b = UNITS[type]; if (!b) return null;
   let d; try { d = optView(b, ids || []); } catch { d = b; }
   const m = d.melee || {}, sv = d.Sv >= 7 ? 99 : d.Sv;
   const S0 = d.S || 0, sb = m.sb || 0, ln = d.lance ? 1 : 0, ab = m.ab || 0, ac = Math.max(ab, m.abCharge || 0);
   const wpn = { F: S0 + (m.flailF ? 0 : sb), ap: m.ap || 0, ab: m.flailF ? 0 : ab, Fc: S0 + sb + 2 * ln, apc: (m.ap || 0) + ln, abc: ac, cond: [m.twoHands ? 'a dos manos (sin escudo ni otra arma)' : '', m.last ? 'golpea el último' : '', m.extra ? '+1 Ataque (2.ª arma de mano)' : '', m.flailF ? 'Fuerza y Perf. solo contra lo que cargó este turno' : ''].filter(Boolean) };
-  return { d, sv, wpn, stats: PF_STATS.map(([lab, k]) => ({ lab, v: d[k] })), sr: d.sr || [] };
+  const out = { d, sv, wpn, stats: PF_STATS.map(([lab, k]) => ({ lab, v: d[k] })), sr: d.sr || [] };
+  if (items) { // objetos mágicos: mismos campos que lee el motor (ITEMS[k].S, ap, ab, A, sv, svb, ward, regen, mr, chS, chAp, chAb, chA, chWS)
+    const I = items.map((k) => ITEMS[k]).filter(Boolean), sum = (f) => I.reduce((t, i) => t + (i[f] || 0), 0), mx = (f) => Math.max(0, ...I.map((i) => i[f] || 0)), best = (v, f) => { const c = [v, ...I.map((i) => i[f])].filter((x) => x > 0); return c.length ? Math.min(...c) : 0; };
+    const A0 = out.stats.find((c) => c.lab === 'A').v, WS0 = d.WS || 0, dA = sum('A'), w = out.wpn;
+    out.stats.find((c) => c.lab === 'A').v = A0 + dA;
+    const fx = I.filter((i) => i.sv).map((i) => i.sv); if (fx.length) out.sv = Math.min(out.sv, ...fx); const sb2 = sum('svb'); if (sb2 && out.sv < 99) out.sv = Math.max(2, out.sv - sb2);
+    const dS = sum('S'), dAp = sum('ap'), dAb = mx('ab');
+    w.F += dS; w.ap += dAp; w.ab = Math.max(w.ab, dAb); w.Fc += dS + sum('chS'); w.apc += dAp + sum('chAp'); w.abc = Math.max(w.abc, dAb, mx('chAb'));
+    w.A = A0 + dA; w.Ac = A0 + dA + sum('chA'); w.WS = WS0; w.WSc = WS0 + sum('chWS');
+    out.def = { ward: best(d.ward || 0, 'ward'), regen: best(d.regen || 0, 'regen'), mr: (d.mr || 0) + sum('mr') };
+  }
+  return out;
 }
-function profDelta(type, ids0, ids1) {
-  const a = profOf(type, ids0), z = profOf(type, ids1); if (!a || !z) return null;
+function profDelta(type, ids0, ids1, it0, it1) {
+  const a = profOf(type, ids0, it0), z = profOf(type, ids1, it1); if (!a || !z) return null;
   const rows = a.stats.map((c, i) => ({ lab: c.lab, a: c.v, z: z.stats[i].v, hi: 1 }));
   rows.push({ lab: 'Sv', a: a.sv, z: z.sv, hi: -1, fmt: (v) => (v >= 99 ? '—' : v + '+') });
   const fp = (v) => (v ? '−' + v : '0'), pf = (v) => (v ? '(' + v + ')' : '—');
-  const wN = [{ lab: 'F', a: a.wpn.F, z: z.wpn.F, hi: 1 }, { lab: 'FP', a: a.wpn.ap, z: z.wpn.ap, hi: 1, fmt: fp }, { lab: 'Perf.', a: a.wpn.ab, z: z.wpn.ab, hi: 1, fmt: pf }], wC = [{ lab: 'F', a: a.wpn.Fc, z: z.wpn.Fc, hi: 1 }, { lab: 'FP', a: a.wpn.apc, z: z.wpn.apc, hi: 1, fmt: fp }, { lab: 'Perf.', a: a.wpn.abc, z: z.wpn.abc, hi: 1, fmt: pf }], wr = wN.concat(wC);
+  const wN = [{ lab: 'F', a: a.wpn.F, z: z.wpn.F, hi: 1 }, { lab: 'FP', a: a.wpn.ap, z: z.wpn.ap, hi: 1, fmt: fp }, { lab: 'Perf.', a: a.wpn.ab, z: z.wpn.ab, hi: 1, fmt: pf }], wC = [{ lab: 'F', a: a.wpn.Fc, z: z.wpn.Fc, hi: 1 }, { lab: 'FP', a: a.wpn.apc, z: z.wpn.apc, hi: 1, fmt: fp }, { lab: 'Perf.', a: a.wpn.abc, z: z.wpn.abc, hi: 1, fmt: pf }], wr0 = wN.concat(wC);
+  if (a.def) { const no = (v) => (v > 0 ? v + '+' : '—'); wN.push({ lab: 'A', a: a.wpn.A, z: z.wpn.A, hi: 1 }, { lab: 'HA', a: a.wpn.WS, z: z.wpn.WS, hi: 1 }); wC.push({ lab: 'A', a: a.wpn.Ac, z: z.wpn.Ac, hi: 1 }, { lab: 'HA', a: a.wpn.WSc, z: z.wpn.WSc, hi: 1 }); var dr = [{ lab: 'Salv. especial', a: a.def.ward || 99, z: z.def.ward || 99, hi: -1, fmt: (v) => (v >= 99 ? '—' : v + '+') }, { lab: 'Regeneración', a: a.def.regen || 99, z: z.def.regen || 99, hi: -1, fmt: (v) => (v >= 99 ? '—' : v + '+') }, { lab: 'Res. mágica', a: a.def.mr, z: z.def.mr, hi: 1, fmt: (v) => (v ? '−' + v : '—') }]; void no; }
+  const wr = wN.concat(wC);
   const rn = (k) => (RULES[k] ? RULES[k][0] : k);
-  return { rows, wr, wN, wC, add: z.sr.filter((x) => !a.sr.includes(x)).map(rn), del: a.sr.filter((x) => !z.sr.includes(x)).map(rn), cond: z.wpn.cond, any: rows.concat(wr).some((c) => c.a !== c.z) };
+  return { rows, wr, wN, wC, dr, add: z.sr.filter((x) => !a.sr.includes(x)).map(rn), del: a.sr.filter((x) => !z.sr.includes(x)).map(rn), cond: z.wpn.cond, any: rows.concat(wr, dr || []).some((c) => c.a !== c.z) };
 }
 function profTable(dl, head) {
   const f = (c) => (c.fmt ? c.fmt(c.a) : c.a), g = (c) => (c.fmt ? c.fmt(c.z) : c.z);
   const cell = (c) => { if (c.a === c.z) return `<td>${g(c)}</td>`; const up = (c.z > c.a) === (c.hi > 0); return `<td class="chg ${up ? 'up' : 'dn'}"><s>${f(c)}</s><span>→</span><b>${g(c)}</b></td>`; };
   const tb = (rows) => `<table class="stats pdelta"><tr>${rows.map((c) => `<th>${c.lab}</th>`).join('')}</tr><tr>${rows.map(cell).join('')}</tr></table>`;
-  return `<div class="pfbox"><div class="pfh">${head}</div><div class="statsw">${tb(dl.rows)}</div><div class="pfw"><div class="pfwl">En combate</div><div class="statsw">${tb(dl.wN)}</div></div><div class="pfw"><div class="pfwl ch">Al cargar tu unidad</div><div class="statsw">${tb(dl.wC)}</div></div>${dl.cond.length ? `<div class="pfc">Arma: ${dl.cond.map(esc).join(' · ')}</div>` : ''}${dl.add.length ? `<div class="pfc up">＋ Gana: ${dl.add.map(esc).join(', ')}</div>` : ''}${dl.del.length ? `<div class="pfc dn">－ Pierde: ${dl.del.map(esc).join(', ')}</div>` : ''}${dl.any || dl.add.length || dl.del.length ? '' : '<div class="pfc">No cambia ninguna característica del perfil (el efecto está en las reglas de abajo).</div>'}</div>`;
+  return `<div class="pfbox"><div class="pfh">${head}</div><div class="statsw">${tb(dl.rows)}</div>${(() => { const chg = (r) => r.some((c) => c.a !== c.z), onlyCh = !!dl.dr; return `${!onlyCh || chg(dl.wN) ? `<div class="pfw"><div class="pfwl">En combate</div><div class="statsw">${tb(dl.wN)}</div></div>` : ''}${!onlyCh || chg(dl.wC) ? `<div class="pfw"><div class="pfwl ch">Al cargar tu unidad</div><div class="statsw">${tb(dl.wC)}</div></div>` : ''}${dl.dr && chg(dl.dr) ? `<div class="pfw"><div class="pfwl">Defensa</div><div class="statsw">${tb(dl.dr)}</div></div>` : ''}`; })()}${dl.cond.length ? `<div class="pfc">Arma: ${dl.cond.map(esc).join(' · ')}</div>` : ''}${dl.add.length ? `<div class="pfc up">＋ Gana: ${dl.add.map(esc).join(', ')}</div>` : ''}${dl.del.length ? `<div class="pfc dn">－ Pierde: ${dl.del.map(esc).join(', ')}</div>` : ''}${dl.any || dl.add.length || dl.del.length ? '' : '<div class="pfc">No cambia ninguna característica del perfil (el efecto está en las reglas de abajo).</div>'}</div>`;
 }
 function profStrip(e, k, type) {
   const dl = profDelta(type, [], e.opts || []); if (!dl) return '';
@@ -1729,7 +1743,7 @@ function infoReport(title, cost, text, pro, con, cng, extra) {
   ov.onclick = (e) => { if (e.target === ov || e.target.id === 'infClose') ov.remove(); };
   document.body.appendChild(ov);
 }
-function showInfo(kind, type, id, curOpts) {
+function showInfo(kind, type, id, curOpts, curItems) {
   const u = UNITS[type] || {};
   if (kind === 'o') { const o = optList(type).find((x) => x.id === id); if (!o) return; const { pro, con, cng } = describeOpt(o, u); const cur0 = curOpts || [], os = optList(type), base = cur0.filter((x) => x !== id), without = o.group ? base.filter((x) => os.find((y) => y.id === x)?.group !== o.group) : base, dl = profDelta(type, base, [...without, id]); infoReport(o.label, o.cost, o.text, pro, con, cng, dl ? profTable(dl, 'Perfil de la unidad: <b>antes</b> → <b>después</b> de elegir esta opción') : ''); return; }
   if (kind === 'i') { const it = ITEMS[id]; if (!it) return; const pro = [], con = [], cng = [];
@@ -1739,7 +1753,7 @@ function showInfo(kind, type, id, curOpts) {
     if (it.flaming) pro.push('Ataques flamígeros.'); if (it.shootMinus) pro.push(`Los disparos contra el portador sufren −${it.shootMinus} para impactar.`);
     if (it.twoH) con.push('Requiere dos manos (sin escudo ni otra arma).'); if (it.slow) con.push('Golpea el último.'); if (it.star) con.push('Objeto único: solo uno igual en todo el ejército.'); if (it.single) con.push('Un solo uso.');
     if (it.infOnly) con.push('Solo infantería.'); if (it.onFoot) con.push('Solo a pie.'); if (it.cost >= 50) con.push(`Es caro: ${it.cost} pts del presupuesto de objetos.`);
-    infoReport(it.name, it.cost, it.text, pro, con, cng); return; }
+    { const its = (curItems || []).filter((x) => x !== id), dl = d0Char(type) ? profDelta(type, curOpts || [], curOpts || [], its, [...its, id]) : null; infoReport(it.name, it.cost, it.text, pro, con, cng, dl && (dl.any || dl.add.length || dl.del.length) ? profTable(dl, 'Perfil de la unidad: <b>antes</b> → <b>después</b> de llevar este objeto') : ''); return; } }
   if (kind === 's') showSpellCard(id);
 }
 let EDLOCK = null; // (entrada, opción) → motivo por el que NO se puede elegir ahora (o null); lo define el editor de ejércitos
@@ -1897,7 +1911,7 @@ function armyEditor(side, flow) {
       if (b.dataset.d === 'pv') { unitPreview(t); return; }
       if (b.dataset.d === 'dup') { let n = 2; while (byType[t + '#' + n]) n++; const ne = { type: t, ...(byType[k]?.ally ? { ally: byType[k].ally } : {}), models: Math.max(d.min, 1), mix: d.mixRear && !d.mixRear.optional ? d.mixRear.min : 0 }; byType[t + '#' + n] = ne; cur.push(ne); render(); return; }
       if (b.dataset.d === 'pfl') { const dl = profDelta(t, [], (byType[k] || {}).opts || []); if (dl) infoReport(d.name, null, '', [], [], [], profTable(dl, 'Perfil base → con tu configuración')); return; }
-      if (b.dataset.d === 'inf') { showInfo(b.dataset.w, t, b.dataset.k, (byType[k] || {}).opts); return; }
+      if (b.dataset.d === 'inf') { showInfo(b.dataset.w, t, b.dataset.k, (byType[k] || {}).opts, [...((byType[k] || {}).items || []), ...((byType[k] || {}).banner ? [byType[k].banner] : [])]); return; }
       let e = byType[k]; if (!e) { e = { type: t, models: 0, ...(EDF === 'ally' && AK() ? { ally: AK() } : {}) }; byType[k] = e; cur.push(e); }
       if (b.dataset.d === 'i') { OPEN.has(t) ? OPEN.delete(t) : OPEN.add(t); render(); return; }
       // Configurar algo en una unidad aún no incluida la añade automáticamente (sus puntos cuentan al instante)
