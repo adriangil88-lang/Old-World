@@ -580,3 +580,9 @@ input[type=range] { touch-action: pan-y; } button, .btn, [data-act] { touch-acti
 .pfw .statsw { flex: 1; }
 .mom { font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; padding: 1px 6px; border-radius: 999px; margin-right: 6px; white-space: nowrap; } .mom.ch { background: rgba(224,184,98,.22); color: #e0b862; } .mom.st { background: rgba(255,255,255,.1); opacity: .85; }
 .pvov.inf .card { max-width: 680px; width: 96vw; } .inflist li span { font-size: 13.5px; }
+
+/* todas las tablas del perfil: casillas del mismo tamaño (5 por fila) y misma rejilla en combate / al cargar */
+.pdelta { table-layout: fixed; width: 100%; border-collapse: separate; border-spacing: 4px; } .pdelta.n1 { width: 20%; } .pdelta.n2 { width: 40%; } .pdelta.n3 { width: 60%; } .pdelta.n4 { width: 80%; }
+.pdelta td, .pdelta th { overflow: hidden; text-overflow: clip; } .pdelta td { height: 34px; padding: 3px 2px; font-size: 14px; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; background: rgba(0,0,0,.25); }
+.pdelta td.chg { font-size: 13px; } .pdelta td.chg span { margin: 0 2px; } .pdelta th { font-size: 11px; padding: 0 2px; }
+.pfw .pfwl { flex: 0 0 92px; }
