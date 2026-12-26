@@ -271,7 +271,7 @@ function t3gl(s, UI, t) {
     } else if (tr.kind === 'wall') {
       solid.push([tr.w >= tr.h ? 'stonewall' : 'stonewall', tr.x, tr.y, 0, tr.w >= tr.h ? 0 : Math.PI / 2, Math.min(tr.w, tr.h), 0.8, Math.max(tr.w, tr.h), 1, 1, 1, 1, 0]);
     } else {
-      if (tr.special && scnx('t_ruinE', tr.x, tr.y, 4, tr.w * 1.1, 0)) { scnx('t_crystal', tr.x, tr.y, 3.4, 2.6, 0); scnx('t_rubble', tr.x - tr.w * 0.35, tr.y + 0.8, 0.5, 1.4, 1); scnx('t_rubble', tr.x + tr.w * 0.3, tr.y - 0.8, 0.5, 1.4, 2); continue; }
+      if (tr.special && scnx('t_ruinE', tr.x, tr.y, 4, tr.w * 1.1, 0)) { if (!scn('obelisk', tr.x, tr.y, 4.4, 2.8, 0)) scnx('t_crystal', tr.x, tr.y, 3.4, 2.6, 0); /* v1057: el monumento es el obelisco de piedra texturado; el «cristal» del mod es un cilindro liso azul */ scnx('t_rubble', tr.x - tr.w * 0.35, tr.y + 0.8, 0.5, 1.4, 1); scnx('t_rubble', tr.x + tr.w * 0.3, tr.y - 0.8, 0.5, 1.4, 2); continue; }
       if (tr.kind === 'ruin' && !tr.special) {
         const V = ['t_ruinA', 't_ruinD', 't_ruinE', 't_ruinA2', 't_ruinAf'], vi = Math.floor(hash(tr.x * 3 + tr.y) * V.length), yw = tr.w >= tr.h ? 0 : Math.PI / 2;
         if (scnx(V[vi], tr.x, tr.y, 4, Math.max(tr.w, tr.h) * 0.95, yw)) { scnx(vi % 2 ? 't_rockB' : 't_rockF', tr.x + (hash(tr.x) - 0.5) * tr.w * 0.6, tr.y + 1.1, 0.5, 1.2, hash(tr.y) * 6.28); scnx('t_rubble', tr.x + Math.max(tr.w, tr.h) * 0.4, tr.y + 0.7, 0.4, 1.3, hash(tr.x)); scnx('t_rubble', tr.x - Math.max(tr.w, tr.h) * 0.4, tr.y - 0.7, 0.4, 1.3, hash(tr.y) * 3); if (vi % 2) scnx('t_ruinC', tr.x, tr.y + 1.2, 2.2, 1.8, yw); continue; }
