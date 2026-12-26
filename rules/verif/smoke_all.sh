@@ -176,6 +176,8 @@ echo "== oráculo 92 (Armas de piedra bruja)"; node rules/verif/oraculo2/piedrab
 for m in A B C D; do MUT=$m node rules/verif/oraculo2/piedrabruja92.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 92 NO se detecta"; fail=1; }; done
 echo "== oráculo 93 (editor de ejércitos: cada opción se puede elegir)"; node rules/verif/oraculo2/opciones93.mjs > /tmp/smoke_e93.txt 2>&1 || { fail=1; grep "✗" /tmp/smoke_e93.txt | head -8; }; grep "^Oráculo 93\|^LÍMITE" /tmp/smoke_e93.txt | cut -c1-260
 MUT=A node rules/verif/oraculo2/opciones93.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación A del oráculo 93 NO se detecta"; fail=1; }
+echo "== oráculo 94 (tabla de perfil antes→después)"; node rules/verif/oraculo2/perfil94.mjs > /tmp/smoke_e94.txt 2>&1 || { fail=1; head -3 /tmp/smoke_e94.txt; }; grep "^Oráculo 94" /tmp/smoke_e94.txt | cut -c1-200
+MUT=A node rules/verif/oraculo2/perfil94.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación A del oráculo 94 NO se detecta"; fail=1; }
 echo "== liga de autojuego: variación por clase de decisión y activa frente a pasiva"; node tools/liga/ia_autoaprendizaje.mjs 3 > /tmp/smoke_liga1.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_liga1.txt | head -8; }; grep "^Auditoría\|^Clases\|^LÍMITE\|^Determinismo" /tmp/smoke_liga1.txt | cut -c1-230
 node tools/liga/eval_actividad.mjs 2 > /tmp/smoke_liga2.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_liga2.txt | head -8; }; grep "^ACTIVA\|^LIGA\|^AVISO" /tmp/smoke_liga2.txt | cut -c1-230
 echo "== oráculo 13 (texto de los objetos)"; node rules/verif/oraculo2/textos13.mjs > /tmp/smoke_t13.txt 2>&1 || { fail=1; grep "FALLO\|REVISAR" /tmp/smoke_t13.txt | head -8; }; grep "^Oráculo 13" /tmp/smoke_t13.txt | cut -c1-260
