@@ -1660,13 +1660,13 @@ function describeOpt(o, u) {
   const p = o.patch || {}, pro = [], con = [], cng = [], rl = (k) => RULES[k] ? `<b>${esc(RULES[k][0])}</b>: ${esc(RULES[k][1])}` : esc(k);
   const m = p.melee;
   if (m) {
-    if (m.extra) { cng.push('Segunda arma de mano: +1 Ataque con arma de mano (no se combina con arma a dos manos ni con escudo en cuerpo a cuerpo).'); }
-    if (m.flailF) { if (m.sb) pro.push(`Fuerza +${m.sb} y Perforación (${m.abCharge || 1}) solo contra los modelos a los que cargó este turno (FAQ).`); if (m.ap) pro.push(`Perforación de armadura −${m.ap} en todos los combates.`); }
-    else { if (m.sb) pro.push(`Fuerza +${m.sb} en combate cuerpo a cuerpo.`); if (m.ap) pro.push(`Perforación de armadura −${m.ap}.`); if (m.ab) pro.push(`Perforación (${m.ab}).`); }
-    if (m.apCharge) pro.push(`Perforación de armadura −${m.apCharge} adicional al cargar.`);
-    if (m.abCharge && !m.flailF) pro.push(`Perforación (${m.abCharge}) al cargar.`);
-    if (m.twoHands) con.push('Requiere las dos manos: no puede combinarse con escudo ni con otra arma.');
-    if (m.last) con.push('Golpea el último en cada ronda de combate (Iniciativa 0 efectiva).');
+    if (m.extra) { cng.push('Segunda arma de mano: +1 Ataque (no con dos manos ni escudo).'); }
+    if (m.flailF) { if (m.sb) pro.push(`Al cargar: Fuerza +${m.sb} y Perforación (${m.abCharge || 1}), solo contra lo cargado.`); if (m.ap) pro.push(`Siempre: FP −${m.ap}.`); }
+    else { if (m.sb) pro.push(`Siempre: Fuerza +${m.sb}.`); if (m.ap) pro.push(`Siempre: FP −${m.ap}.`); if (m.ab) pro.push(`Siempre: Perforación (${m.ab}).`); }
+    if (m.apCharge) pro.push(`Al cargar: FP −${m.apCharge} adicional.`);
+    if (m.abCharge && !m.flailF) pro.push(`Al cargar: Perforación (${m.abCharge}).`);
+    if (m.twoHands) con.push('Dos manos: sin escudo ni otra arma.');
+    if (m.last) con.push('Golpea el último en cada ronda.');
     if (m.thrust) pro.push('Puede atacar desde la segunda fila (ataque de estocada) con la regla de la propia arma.');
   }
   const r = p.ranged || p.rangedAdd || p.ranged2;
@@ -1680,7 +1680,7 @@ function describeOpt(o, u) {
   for (const k of p.addSr || []) pro.push(rl(k));
   for (const k of p.delSr || []) con.push(`Pierde la regla especial ${RULES[k] ? RULES[k][0] : k}.`);
   for (const [k, n] of [['dA', 'Ataques'], ['dWS', 'Habilidad de Armas'], ['dS', 'Fuerza'], ['dBS', 'Habilidad de Proyectiles'], ['dLd', 'Liderazgo'], ['dM', 'Movimiento']]) if (p[k]) (p[k] > 0 ? pro : con).push(`${n} ${p[k] > 0 ? '+' : ''}${p[k]}.`);
-  if (p.set && p.set.lance) { pro.push('Lanza de caballería: bonificadores de carga de la lanza (Fuerza +2 y PA −1 en el turno de la carga, regla Lanza).'); con.push('Solo es útil montado; fuera de la carga no da ventaja.'); }
+  if (p.set && p.set.lance) { pro.push('Al cargar: Fuerza +2 y FP −1 (regla Lanza).'); con.push('Siempre: sin ventaja fuera de la carga.'); }
   if (p.set && !p.set.lance) cng.push('Cambia características de la unidad: ' + esc(JSON.stringify(p.set)));
   if (p.noRanged) con.push('Pierde su ataque a distancia.');
   if (o.per1000) con.push('El coste se calcula por cada 1000 pts del ejército.');
@@ -1702,25 +1702,26 @@ function profDelta(type, ids0, ids1) {
   const rows = a.stats.map((c, i) => ({ lab: c.lab, a: c.v, z: z.stats[i].v, hi: 1 }));
   rows.push({ lab: 'Sv', a: a.sv, z: z.sv, hi: -1, fmt: (v) => (v >= 99 ? '—' : v + '+') });
   const fp = (v) => (v ? '−' + v : '0'), pf = (v) => (v ? '(' + v + ')' : '—');
-  const wr = [{ lab: 'F arma', a: a.wpn.F, z: z.wpn.F, hi: 1 }, { lab: 'FP', a: a.wpn.ap, z: z.wpn.ap, hi: 1, fmt: fp }, { lab: 'Perf.', a: a.wpn.ab, z: z.wpn.ab, hi: 1, fmt: pf }, { lab: 'F al cargar', a: a.wpn.Fc, z: z.wpn.Fc, hi: 1 }, { lab: 'FP al cargar', a: a.wpn.apc, z: z.wpn.apc, hi: 1, fmt: fp }, { lab: 'Perf. al cargar', a: a.wpn.abc, z: z.wpn.abc, hi: 1, fmt: pf }];
+  const wN = [{ lab: 'F', a: a.wpn.F, z: z.wpn.F, hi: 1 }, { lab: 'FP', a: a.wpn.ap, z: z.wpn.ap, hi: 1, fmt: fp }, { lab: 'Perf.', a: a.wpn.ab, z: z.wpn.ab, hi: 1, fmt: pf }], wC = [{ lab: 'F', a: a.wpn.Fc, z: z.wpn.Fc, hi: 1 }, { lab: 'FP', a: a.wpn.apc, z: z.wpn.apc, hi: 1, fmt: fp }, { lab: 'Perf.', a: a.wpn.abc, z: z.wpn.abc, hi: 1, fmt: pf }], wr = wN.concat(wC);
   const rn = (k) => (RULES[k] ? RULES[k][0] : k);
-  return { rows, wr, add: z.sr.filter((x) => !a.sr.includes(x)).map(rn), del: a.sr.filter((x) => !z.sr.includes(x)).map(rn), cond: z.wpn.cond, any: rows.concat(wr).some((c) => c.a !== c.z) };
+  return { rows, wr, wN, wC, add: z.sr.filter((x) => !a.sr.includes(x)).map(rn), del: a.sr.filter((x) => !z.sr.includes(x)).map(rn), cond: z.wpn.cond, any: rows.concat(wr).some((c) => c.a !== c.z) };
 }
 function profTable(dl, head) {
   const f = (c) => (c.fmt ? c.fmt(c.a) : c.a), g = (c) => (c.fmt ? c.fmt(c.z) : c.z);
   const cell = (c) => { if (c.a === c.z) return `<td>${g(c)}</td>`; const up = (c.z > c.a) === (c.hi > 0); return `<td class="chg ${up ? 'up' : 'dn'}"><s>${f(c)}</s><span>→</span><b>${g(c)}</b></td>`; };
   const tb = (rows) => `<table class="stats pdelta"><tr>${rows.map((c) => `<th>${c.lab}</th>`).join('')}</tr><tr>${rows.map(cell).join('')}</tr></table>`;
-  return `<div class="pfbox"><div class="pfh">${head}</div><div class="statsw">${tb(dl.rows)}</div><div class="statsw">${tb(dl.wr)}</div>${dl.cond.length ? `<div class="pfc">Arma: ${dl.cond.map(esc).join(' · ')}</div>` : ''}${dl.add.length ? `<div class="pfc up">＋ Gana: ${dl.add.map(esc).join(', ')}</div>` : ''}${dl.del.length ? `<div class="pfc dn">－ Pierde: ${dl.del.map(esc).join(', ')}</div>` : ''}${dl.any || dl.add.length || dl.del.length ? '' : '<div class="pfc">No cambia ninguna característica del perfil (el efecto está en las reglas de abajo).</div>'}</div>`;
+  return `<div class="pfbox"><div class="pfh">${head}</div><div class="statsw">${tb(dl.rows)}</div><div class="pfw"><div class="pfwl">En combate</div><div class="statsw">${tb(dl.wN)}</div></div><div class="pfw"><div class="pfwl ch">Al cargar tu unidad</div><div class="statsw">${tb(dl.wC)}</div></div>${dl.cond.length ? `<div class="pfc">Arma: ${dl.cond.map(esc).join(' · ')}</div>` : ''}${dl.add.length ? `<div class="pfc up">＋ Gana: ${dl.add.map(esc).join(', ')}</div>` : ''}${dl.del.length ? `<div class="pfc dn">－ Pierde: ${dl.del.map(esc).join(', ')}</div>` : ''}${dl.any || dl.add.length || dl.del.length ? '' : '<div class="pfc">No cambia ninguna característica del perfil (el efecto está en las reglas de abajo).</div>'}</div>`;
 }
 function profStrip(e, k, type) {
   const dl = profDelta(type, [], e.opts || []); if (!dl) return '';
   const ch = dl.rows.concat(dl.wr).filter((c) => c.a !== c.z); if (!ch.length && !dl.add.length && !dl.del.length) return '';
   const f = (c) => (c.fmt ? c.fmt(c.a) : c.a), g = (c) => (c.fmt ? c.fmt(c.z) : c.z);
-  return `<div class="pfstrip"><span class="pfl">Con tu configuración:</span>${ch.map((c) => `<span class="pfchip ${(c.z > c.a) === (c.hi > 0) ? 'up' : 'dn'}">${c.lab} ${f(c)}→${g(c)}</span>`).join('')}${dl.add.map((n) => `<span class="pfchip up">＋ ${esc(n)}</span>`).join('')}${dl.del.map((n) => `<span class="pfchip dn">－ ${esc(n)}</span>`).join('')}<button class="btn small" data-t="${k}" data-d="pfl">Perfil completo</button></div>`;
+  return `<div class="pfstrip"><span class="pfl">Con tu configuración:</span>${ch.map((c) => { const wi = dl.wr.indexOf(c), lab = wi < 0 ? c.lab : (wi >= 3 ? 'Carga ' : 'Combate ') + c.lab; return `<span class="pfchip ${(c.z > c.a) === (c.hi > 0) ? 'up' : 'dn'}">${lab} ${f(c)}→${g(c)}</span>`; }).join('')}${dl.add.map((n) => `<span class="pfchip up">＋ ${esc(n)}</span>`).join('')}${dl.del.map((n) => `<span class="pfchip dn">－ ${esc(n)}</span>`).join('')}<button class="btn small" data-t="${k}" data-d="pfl">Perfil completo</button></div>`;
 }
 // Informe de una opción/objeto. Es una capa por encima de lo que haya (el editor de ejércitos NO se cierra al cerrarla)
 function infoReport(title, cost, text, pro, con, cng, extra) {
-  const ul = (a, mk, cl) => a.length ? `<ul class="inflist ${cl}">${a.map((x) => `<li><i>${mk}</i><span>${x}</span></li>`).join('')}</ul>` : '';
+  const mom = (x) => x.replace(/^(Al cargar|Siempre):\s*/, (_, k) => `<em class="mom ${k === 'Siempre' ? 'st' : 'ch'}">${k === 'Siempre' ? 'Siempre' : 'Al cargar'}</em>`);
+  const ul = (a, mk, cl) => a.length ? `<ul class="inflist ${cl}">${[...a.filter((x) => /^Al cargar:/.test(x)), ...a.filter((x) => !/^Al cargar:/.test(x))].map((x) => `<li><i>${mk}</i><span>${mom(x)}</span></li>`).join('')}</ul>` : '';
   const sec = (h, a, mk, cl) => a.length ? `<div class="infsec ${cl}"><b>${h}</b>${ul(a, mk, cl)}</div>` : '';
   document.querySelectorAll('.pvov.inf').forEach((n) => n.remove());
   const ov = document.createElement('div'); ov.className = 'pvov inf';
@@ -1732,7 +1733,8 @@ function showInfo(kind, type, id, curOpts) {
   const u = UNITS[type] || {};
   if (kind === 'o') { const o = optList(type).find((x) => x.id === id); if (!o) return; const { pro, con, cng } = describeOpt(o, u); const cur0 = curOpts || [], os = optList(type), base = cur0.filter((x) => x !== id), without = o.group ? base.filter((x) => os.find((y) => y.id === x)?.group !== o.group) : base, dl = profDelta(type, base, [...without, id]); infoReport(o.label, o.cost, o.text, pro, con, cng, dl ? profTable(dl, 'Perfil de la unidad: <b>antes</b> → <b>después</b> de elegir esta opción') : ''); return; }
   if (kind === 'i') { const it = ITEMS[id]; if (!it) return; const pro = [], con = [], cng = [];
-    if (it.S) pro.push(`Fuerza +${it.S}.`); if (it.setS) pro.push(`Fuerza fija ${it.setS}.`); if (it.ap) pro.push(`Perforación de armadura −${it.ap}.`); if (it.A) pro.push(`Ataques +${it.A}.`); if (it.ab) pro.push(`Perforación (${it.ab}).`); if (it.mw) pro.push(`Heridas múltiples (${it.mw}).`);
+    if (it.S) pro.push(`Siempre: Fuerza +${it.S}.`); if (it.setS) pro.push(`Siempre: Fuerza fija ${it.setS}.`); if (it.ap) pro.push(`Siempre: FP −${it.ap}.`); if (it.A) pro.push(`Siempre: Ataques +${it.A}.`); if (it.ab) pro.push(`Siempre: Perforación (${it.ab}).`);
+    if (it.chS) pro.push(`Al cargar: Fuerza +${it.chS}.`); if (it.chAp) pro.push(`Al cargar: FP −${it.chAp}.`); if (it.chAb) pro.push(`Al cargar: Perforación (${it.chAb}).`); if (it.chA) pro.push(`Al cargar: Ataques +${it.chA}.`); if (it.chWS) pro.push(`Al cargar: HA +${it.chWS}.`); if (it.chargeS) pro.push(`Al cargar: Fuerza +${it.chargeS}.`); if (it.mw) pro.push(`Heridas múltiples (${it.mw}).`);
     if (it.ward) pro.push(`Salvación especial ${it.ward}+.`); if (it.sv) cng.push(`Da una salvación de armadura de ${it.sv}+.`); if (it.svb) pro.push(`+${it.svb} a la salvación de armadura.`); if (it.regen) pro.push(`Regeneración ${it.regen}+.`); if (it.mr) pro.push(`Resistencia mágica (−${it.mr}).`);
     if (it.flaming) pro.push('Ataques flamígeros.'); if (it.shootMinus) pro.push(`Los disparos contra el portador sufren −${it.shootMinus} para impactar.`);
     if (it.twoH) con.push('Requiere dos manos (sin escudo ni otra arma).'); if (it.slow) con.push('Golpea el último.'); if (it.star) con.push('Objeto único: solo uno igual en todo el ejército.'); if (it.single) con.push('Un solo uso.');
