@@ -2490,7 +2490,7 @@ export function engagedWith(s, u) {
   return s.units.filter((e) => e.models > 0 && e.owner !== u.owner && unitDist(u, e) < CONTACT);
 }
 export const isEngaged = (s, u) => engagedWith(s, u).length > 0;
-const logRaw = (ev, msg, extra = {}) => { const e = { msg, ...extra }; ev.push(e); return e; };
+const logRaw = (ev, msg, extra = {}) => { const e = { msg, ...extra }; ev.push(e); if (globalThis.__AUDIT_EV) globalThis.__AUDIT_EV.push(e); return e; }; // gancho de los oráculos (no hace nada en el juego)
 // v843j: efecto automático que solo se registraba (sin announce): con aviso previo activo se muestra ANTES de que ocurra (la acción se interrumpe, el jugador pulsa OK y se repite igual). No avisan las líneas de resultado de acciones básicas ya avisadas (EFF_RES: movimiento, disparo, lanzamiento, daños, huida…) ni las que siguen a una tirada cuya ventana (tabla) ya se mostró en esta acción (LASTWIN: el motor ya no ha tirado dados sin avisar).
 const EFF_RES = new Set(['hit', 'charge', 'ready', 'misfire', 'move', 'flee', 'destroy', 'rally', 'cast', 'leave', 'combat', 'turn', 'join', 'shoot', 'unbreak', 'ward', 'regen', 'c', 's', 'j', 'grid']);
 function effectNote(msg, extra) {
@@ -13224,3 +13224,4 @@ Object.assign(SITETBL, {
 'applySpell0:27': ["Prueba de Iniciativa del hechizo",[["≤ I (nunca un 6)","Se libra: sin impactos"],["> I o un 6","1D3 impactos del hechizo"]]],
 });
 // SITES>>
+export const AUDIT = { pushAway, quarterLeft, unitPts }; // solo para los oráculos independientes
