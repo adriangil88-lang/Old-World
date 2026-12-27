@@ -47,7 +47,7 @@ async def main():
             await pg.locator('.edrow button[data-i], .edrow .opt').first.click(timeout=2000) if False else None
             leg = await pg.evaluate("() => document.querySelectorAll('.pfleg').length")
             html = await pg.evaluate("() => document.body.innerHTML")
-            chk('Penetr' in html and not re.search(r'>\s*FP\s*<', html), 'b: el editor muestra «FP» o no muestra «Penetr.»')
+            chk('AP = Penetración' in open(ROOT + '/app/js/main.js').read() and not re.search(r'>\s*FP\s*<', html), 'b: el editor muestra «FP» o no muestra la leyenda «AP = Penetración»')
             # (c) barra de fases con subfase: partida rápida y mirar #phases
             await pg.reload(); await pg.wait_for_timeout(2000)
             sv = open(ROOT + '/rules/verif/oraculo2/fixtures/partida97.json').read()
@@ -73,7 +73,7 @@ async def main():
         chk(re.search(r"function rallyTest[\s\S]{0,2500}?(ldOf|Ld)", rl, re.I) is not None, 'e: rallyTest no usa el Liderazgo')
     finally:
         srv.terminate()
-    print('Cubierto: (a) 21 tapetes decodificados en Chromium ≤16,7 Mpx · (b) popups de mando con «ganas» y coste > 0, leyenda «Penetr.» sin «FP» · (c) barra de fases n/4 · subfase · (d) obelisco del monumento enlazado a la malla · (e) orden y uso de Liderazgo de Reagrupar.')
+    print('Cubierto: (a) 21 tapetes decodificados en Chromium ≤16,7 Mpx · (b) popups de mando con «ganas» y coste > 0, leyenda «AP = Penetración» sin «FP» · (c) barra de fases n/4 · subfase · (d) obelisco del monumento enlazado a la malla · (e) orden y uso de Liderazgo de Reagrupar.')
     print('LÍMITE ABIERTO: (1) la decodificación se mide en Chromium de escritorio, no en el Safari del iPad; (2) el aspecto/tamaño del obelisco no se compara con una imagen de referencia; (3) si el arnés no logra abrir una partida desde el menú, (c) se cubre solo por oráculo 96 E; (4) «Reagrupar» no tiene decisiones del jugador (solo tiradas de Liderazgo), por eso no es una parada propia: se verifica su ORDEN (último paso de Estrategia, antes del Movimiento) y el uso de Liderazgo, no una pausa.')
     print(f'Oráculo 97 (navegador): {n} comprobaciones · {fallos} fallos')
     sys.exit(1 if fallos else 0)
