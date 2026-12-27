@@ -10002,7 +10002,7 @@ function beginStrategy(s, ev) {
     if (s.weather === 3) for (const u of alive(s, p)) { const heavy = /heavy|full|plate|barding/i.test(D(u).arm || '') || (u.opts || []).includes('bd') || itemsOf(u).some((i) => i.sv && i.sv <= 5); if (rzD6(s, 'beginStrategy:3', heavy ? 'le2' : 'le1') <= (heavy ? 2 : 1)) { const n = Math.min(u.models, rzD3(s, 'beginStrategy:4')); let lost = 0; for (let i = 0; i < n; i++) if (cFail(rzD6(s, 'beginStrategy:5', thCF(D(u).T)), D(u).T)) lost++; /* Calor: armadura pesada, completa o barda sucumben con 1-2; chequeo de Resistencia (6 natural siempre falla) */ if (lost) { applyWounds(u, lost); logE(ev, `Calor abrasador: ${u.name} pierde ${lost} Herida(s)`, { k: 'hold', id: u.id, owner: p }); if (u.models <= 0) destroy(s, u, ev); } } }
   });
   T('w4', 'Clima: tormenta', s.weather === 4, () => {
-    if (s.weather === 4 && rzD6(s, 'beginStrategy:6') <= 2) { const c = alive(s, p); if (c.length) { const u = c[Math.floor(rnd(s) * c.length)], n = rzD6(s, 'beginStrategy:7'), r = woundAndSave(s, u, n, 4, 1, { magical: false }); applyWounds(u, r.through); logE(ev, `Rayo sobre ${u.name}: ${n} impactos F4 Penetración −1, ${r.through} herida(s)`, { k: 'hold', id: u.id, owner: p }); if (u.models <= 0) destroy(s, u, ev); } }
+    if (s.weather === 4 && rzD6(s, 'beginStrategy:6') <= 2) { const c = alive(s, p); if (c.length) { const u = c[Math.floor(rnd(s) * c.length)], n = rzD6(s, 'beginStrategy:7'), r = woundAndSave(s, u, n, 4, 1, { magical: false }); applyWounds(u, r.through); logE(ev, `Rayo sobre ${u.name}: ${n} impactos F4 AP−1, ${r.through} herida(s)`, { k: 'hold', id: u.id, owner: p }); if (u.models <= 0) destroy(s, u, ev); } }
   });
   T('cook', 'Libro de Cocina Halfling: elegir hechizo', s.units.some((x) => x.models > 0 && x.owner === p && x.cookSel === undefined && itemsOf(x).some((i) => i.cmdR3) && cookCands(x).length > 1), () => { // v894 C3b: elección del hechizo (una sola vez, popup en el momento)
     for (const x of s.units.filter((y) => y.models > 0 && y.owner === p && y.cookSel === undefined && itemsOf(y).some((i) => i.cmdR3))) {
@@ -13023,8 +13023,8 @@ Object.assign(SITE, {
 'beginStrategy:3': ['G', 'Calor abrasador: 1D6 por unidad. Con armadura pesada/completa o barda sucumbe con 1-2, con el resto solo con 1. Si sucumbe, se tira cuántos modelos y un chequeo de Resistencia por cada uno.'],
 'beginStrategy:4': ['G', 'Calor abrasador (unidad que sucumbe): 1D3 modelos afectados, cada uno hace después un chequeo de Resistencia.'],
 'beginStrategy:5': ['G', 'Calor abrasador: chequeo de Resistencia por modelo afectado: 1D6 ≤ R (un 6 siempre falla). Cada modelo que falla pierde 1 Herida.'],
-'beginStrategy:6': ['G', 'Rayo sobre …: … impactos F4 Penetración −1, … herida(s)', 'le2'],
-'beginStrategy:7': ['G', 'Rayo sobre …: … impactos F4 Penetración −1, … herida(s)'],
+'beginStrategy:6': ['G', 'Rayo sobre …: … impactos F4 AP−1, … herida(s)', 'le2'],
+'beginStrategy:7': ['G', 'Rayo sobre …: … impactos F4 AP−1, … herida(s)'],
 'beginStrategy:8': ['G', 'se decide al ver la tirada (antes, caras previas almaRR)'],
 'beginStrategy:9': ['G', 'se decide al ver la tirada (antes, caras previas almaRR)'],
 'beginStrategy:10': ['G', 'Almanaque Encantado: … repite el D6 de Caos de guerra (… → …)'],
