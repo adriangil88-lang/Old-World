@@ -2133,7 +2133,9 @@ function renderTop() {
     : `<span class="tbadge" title="Turno ${s.turn}"><small>T</small>${s.turn}<i>${tsuf}</i></span><span class="tplayer" style="--c:${FACTIONS[s.factions[act]].color}"><i></i><b>${fname(act)}</b>${G.mode === 'ai' ? `<em>${act === 0 ? 'tú' : 'IA'}</em>` : ''}</span>`;
   const names = [['strategy', 'Estrategia'], ['move', 'Movimiento'], ['shoot', 'Disparo'], ['combat', 'Combate']];
   const idx = names.findIndex((n) => n[0] === s.phase);
-  $('phases').innerHTML = s.phase === 'deploy' || s.phase === 'over' ? '' : names.map((n, i) => `<span class="ph ${i === idx ? 'on' : i < idx ? 'done' : ''}" title="${n[1]}">${IC[n[0]]}<em>${n[1]}</em></span>`).join('');
+  // v1061: subfase en curso (Core: Estrategia = Conjuración → Reagrupar; Movimiento = Declarar cargas → Movimientos obligatorios y restantes)
+  const spx = subPhase(s), subph = spx ? `${spx.i + 1}/${spx.list.length} · ${spx.name}` : '';
+  $('phases').innerHTML = s.phase === 'deploy' || s.phase === 'over' ? '' : names.map((n, i) => `<span class="ph ${i === idx ? 'on' : i < idx ? 'done' : ''}" title="${n[1]}${i === idx && subph ? ' · ' + subph : ''}">${IC[n[0]]}<em>${n[1]}${i === idx && subph ? `<small class="sph">${subph}</small>` : ''}</em></span>`).join('');
   // rótulo de cambio de fase
   { const key = s.phase + ':' + s.turn + ':' + s.active; if (UI.phaseKey !== key) { const first = UI.phaseKey === undefined; UI.phaseKey = key; if (!first && idx >= 0 && !G.demo) splash(names[idx][1], `Turno ${s.turn} · ${fname(act)}`, FACTIONS[s.factions[act]].color, IC[names[idx][0]]); } }
   { const on = $('phases').querySelector('.on'); if (on) { const P = $('phases'); P.scrollLeft = Math.max(0, on.offsetLeft - P.offsetLeft - 8); } }

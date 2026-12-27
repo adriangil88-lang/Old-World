@@ -597,3 +597,4 @@ input[type=range] { touch-action: pan-y; } button, .btn, [data-act] { touch-acti
 #reactPop .tbscroll .dicegrid, #reactPop .tbscroll .dgdice { max-width: 100%; }
 #reactPop .ncard, #noticePop .ncard, #spellPop .ncard { max-width: calc(100vw - 16px); box-sizing: border-box; }
 .pdelta.n10 { width: 100%; } .pdelta.n10 td { padding: 3px 0; font-size: 13px; } .pdelta.n10 td.chg { font-size: 11px; } .pdelta.n10 th { font-size: 10.5px; }
+.ph.on em small.sph { display: block; font-size: 10px; font-weight: 500; opacity: .85; line-height: 1.1; white-space: nowrap; }
