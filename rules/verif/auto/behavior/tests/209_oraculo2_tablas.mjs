@@ -1,4 +1,4 @@
-// v945 — oráculo 2: las tablas de impactar y herir (leídas del texto de core.txt) y las salvaciones (armadura con AP y especial, Core p.142/149-150) coinciden con el motor
+// v945 — oráculo 2: las tablas de impactar y herir (leídas del texto de core.txt) y las salvaciones (armadura con Penetración y especial, Core p.142/149-150) coinciden con el motor
 import { execFileSync } from 'node:child_process';
 import { T, ok } from '../lib.mjs';
 const run = (f) => { try { return { out: execFileSync('node', [new URL('../../../oraculo2/' + f, import.meta.url).pathname], { encoding: 'utf8', timeout: 120000 }), code: 0 }; } catch (e) { return { out: String(e.stdout || e.message), code: e.status ?? 1 }; } };

@@ -25,7 +25,7 @@ for (const [key, sp] of Object.entries(SPELLS)) {
 
 // hechizos con chequeo de Liderazgo previo: se fuerza cada rama con los dados
 const ldCast = (key, q, d) => { const s = game([{ type: 'orc_weirdnob', models: 1 }], [{ type: 'state_troops', models: 40 }], { f: ['orcs', 'empire'], phase: 'magic' }); const w = U(s, 'orc_weirdnob'), e = U(s, 'state_troops', 1); engage(s, w, e); cur(s); globalThis.__WSL = []; dice(q); diceAll(d); const ev = []; R.applySpell(s, w, key, e, ev); return globalThis.__WSL.find((x) => x.def === e); };
-T('v836-sp-mind_razor', FILE, 'Navaja Mental: Liderazgo superado = D3 impactos F3; fallado = D3+3 impactos F4 −3 AP', () => {
+T('v836-sp-mind_razor', FILE, 'Navaja Mental: Liderazgo superado = D3 impactos F3; fallado = D3+3 impactos F4 Penetración −3', () => {
   const p = ldCast('mind_razor', [1, 2], 3), f = ldCast('mind_razor', [6, 5], 3); ok(p && f, 'sin heridas'); eq([p.hits, p.S, p.ap], [3, 3, 0], 'pasa'); eq([f.hits, f.S, f.ap], [6, 4, 3], 'falla (D3+3)'); });
 T('v836-sp-light_death', FILE, 'Luz de la Muerte: Liderazgo superado = D3 F3 PA −1; fallado = D6+3 F6 PA 0 sin armadura/Regeneración, Heridas múltiples (2)', () => {
   const p = ldCast('light_death', [1, 2], 3), f = ldCast('light_death', [6, 5], 3); ok(p && f, 'sin heridas'); eq([p.hits, p.S, p.ap], [3, 3, 1], 'pasa'); eq([f.hits, f.S, f.ap], [6, 6, 0], 'falla (D6+3)'); ok(f.o.noArmour && f.o.noRegen, 'sin armadura ni Regeneración'); eq(String(f.o.dmg), '2', 'Heridas múltiples (2)'); });

@@ -5,7 +5,7 @@ const mk = (type, n, o = {}) => ({ type, models: n, items: [], opts: [], reg: nu
 const iss = (arr, lim = 2000) => DATA.armyIssues(arr, lim, 'open', 'grand');
 const mkP = (type, n, opts = []) => { const s = game([{ type, models: n, opts }], [{ type: 'state_troops', models: 20 }], { f: [DATA.UNITS[type].faction, 'empire'], phase: 'combat' }); const a = U(s, type, 0), e = U(s, 'state_troops', 1); engage(s, a, e, 'front'); cur(s); return { s, a, e }; };
 
-T('v891-dd001-juggernaut-machacasangre', LD + ':216,237', 'Machacasangre: cada Sanguinario monta un Juggernaut HA4 F5 I2 A2 con pezuñas de bronce (F AP-2)', () => {
+T('v891-dd001-juggernaut-machacasangre', LD + ':216,237', 'Machacasangre: cada Sanguinario monta un Juggernaut HA4 F5 I2 A2 con pezuñas de bronce (F Penetración -2)', () => {
   const m = DATA.UNITS.dm_bloodcrushers.mountAtk; ok(m && m.a === 2 && m.S === 5 && m.ap === 2 && m.ws === 4 && m.i === 2, 'perfil del Juggernaut: ' + JSON.stringify(m));
   const { s, a, e } = mkP('dm_bloodcrushers', 3); eq(prof(s, a, e).atk, 9, '3 Machacasangre: 3 + 3×2 ataques');
 });
