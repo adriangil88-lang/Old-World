@@ -5866,7 +5866,7 @@ export let PRESETS = {
   bm: {
     500: E([['bm_beastlord', 1, null, null, ['ha', 'sh']], ['bm_gor', 20], ['bm_ungor', 20], ['bm_bestigor', 10]]),
     1000: E([['bm_beastlord', 1, null, null, ['ha', 'sh']], ['bm_bs', 1], ['bm_gor', 25], ['bm_gor_aw', 20], ['bm_ungor_bow', 15], ['bm_hounds', 10], ['bm_bestigor', 10], ['bm_minotaurs', 3]]),
-    1500: E([['bm_doombull', 1], ['bm_gbs', 1], ['bm_wargor', 1, null, null, ['ha', 'sh']], ['bm_gor', 25], ['bm_gor_aw', 25], ['bm_ungor_bow', 20], ['bm_hounds', 10], ['bm_bestigor', 15], ['bm_minotaurs', 3], ['bm_centigors', 5], ['bm_harpies', 5], ['bm_dragon_ogres', 1]]),
+    1500: E([['bm_doombull', 1], ['bm_gbs', 1], ['bm_wargor', 1, null, null, ['ha', 'sh']], ['bm_gor', 25], ['bm_gor_aw', 25], ['bm_ungor_bow', 20], ['bm_hounds', 10], ['bm_bestigor', 15], ['bm_minotaurs', 3], ['bm_centigors', 5], ['bm_harpies', 5], ['bm_dragon_ogres', 2]]),
   },
   wood: {
     500: E([['we_lord', 1], ['we_glade_guard', 15], ['we_eternal', 10], ['we_dryads', 5]]),
@@ -7885,5 +7885,17 @@ for (const k of ['tk_stalkers', 'tk_stalkers_amb']) if (UNITS[k]) UNITS[k].slots
     for (const L of Object.values(INF)) if (L.fac === 'orcs' && L.allow?.includes('gob_oddnob') && L.allow.includes('arachnarok') && !L.allow.includes('gob_oddnob_arachnarok')) L.allow.push('gob_oddnob_arachnarok');
   }
 }
+
+// Los ejércitos de ejemplo de 2000 puntos se generan antes de que lleguen los costes añadidos más abajo (p. ej. opciones de Daemons): ajuste final para que ningún ejemplo supere el límite (oráculo 98 F).
+(function fit2000() {
+  const tot = (a) => a.reduce((t, e) => t + (e.models > 0 ? unitCost(e.type, e.models, e.std, e.mus, e.champ, e.items, e.banner, e.arrows, e.mark, e.mix, e.opts) : 0), 0);
+  for (const f of Object.keys(PRESETS)) for (const L of [500, 1000, 1500, 2000]) {
+    const A = PRESETS[f][L]; if (!A) continue;
+    for (let g = 0; g < 40 && tot(A) > L; g++) {
+      const c = A.filter((e) => !['char', 'mach'].includes(UNITS[e.type].cat) && e.models - 1 >= (UNITS[e.type].min || 1)).sort((x, y) => y.models * UNITS[y.type].ppm - x.models * UNITS[x.type].ppm)[0];
+      if (!c) break; c.models -= 1;
+    }
+  }
+})();
 
 export const __ev = (s) => eval(s);
