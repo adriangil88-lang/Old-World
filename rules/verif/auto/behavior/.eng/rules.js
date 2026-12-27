@@ -2989,7 +2989,7 @@ export function applyWounds(u, n, shoot = false) {
   }
   // trabado en combate: al perder filas el bloque conserva el borde de contacto (no se separan del enemigo)
   let foe = null, d0 = 0;
-  if (CUR && u.models > 0 && n > 0) { foe = CUR.units.find((e) => e.models > 0 && e.owner !== u.owner && unitDist(u, e) < CONTACT) || null; if (foe) d0 = dims(u).d; }
+  if (CUR && u.models > 0 && n > 0) { foe = CUR.units.find((e) => e.models > 0 && e.owner !== u.owner && unitDist(u, e) < CONTACT) || null; d0 = dims(u).d; }
   // Collar de Shapesh (Reyes Funerarios): un solo uso; al perder la última Herida, con 4+ no la pierde y muere en su lugar un modelo amigo en su alcance de mando
   if (CUR && n > 0 && u.wounds - n <= 0 && (u.items || []).includes('collar_shapesh')) {
     const hu = hostOf(CUR, u) || u;
@@ -3029,6 +3029,9 @@ export function applyWounds(u, n, shoot = false) {
       const sg = side >= 0 ? 1 : -1; // v835: enemigo al frente: el centro AVANZA hacia él (las bajas salen de las filas traseras y el borde de contacto no se mueve); por detrás: retrocede hacia él. Antes el signo estaba invertido: el borde de contacto se alejaba una fila y, tras los Impactos de carga (que se resuelven antes de formar los combates), la unidad quedaba fuera de contacto y el combate no se luchaba
       if (Math.abs(side) > dims(u).d / 4) { u.x += sg * fx * dl / 2; u.y += sg * fy * dl / 2; }
     }
+  } else if (!foe && CUR && CUR.phase !== 'combat' && u.models > 0 && d0 > 0 && !skActive(u)) { // sin enemigo en contacto (disparos, magia…): las bajas salen de las filas traseras y el borde delantero no se mueve (oráculo 99)
+    const dl = d0 - dims(u).d;
+    if (dl > 1e-6) { u.x += Math.cos(u.face) * dl / 2; u.y += Math.sin(u.face) * dl / 2; }
   }
 }
 
@@ -6838,6 +6841,10 @@ function* doChargeG(s, u, t, ev, forced = false, opts = {}) {
       gainBless(s, u, ev); // Gloria recuperada (Exiliados)
       logE(ev, `${u.name} alcanza y aniquila a ${t.name} que huía`, { k: 'destroy', id: t.id, owner: t.owner, x: t.x, y: t.y });
       claimTrophy(s, u, t, ev); t.models = 0; t.wounds = 0; t.runDown = true; u.chargeOK = false; destroy(s, t, ev); friendsPanicDestroyed(s, t, ev, true);
+      if (u.models > 0 && from && !has(u, 'flyer')) { // el movimiento de carga no puede acabar encima de OTRA unidad enemiga: se retrocede por la línea de carga hasta quedar libre (oráculo 99)
+        const ang = Math.atan2(u.y - from.y, u.x - from.x), hit = () => s.units.some((o) => o.models > 0 && o.id !== u.id && o.id !== t.id && o.owner !== u.owner && !o.garrison && footOverlap(u, o, -0.05));
+        for (let g = 0; g < 160 && hit(); g++) { u.x -= Math.cos(ang) * 0.25; u.y -= Math.sin(ang) * 0.25; }
+      }
       if (u.models > 0) { // Core p.129: puede reformar con un chequeo de Liderazgo; en cualquier caso no puede mover más este turno
         const okL = ([a, b]) => (a === 1 && b === 1) || (a + b <= ldOf(s, u, true) && !(a === 6 && b === 6));
         const pass = okL(rollLd(s, u, ldOf(s, u, true), { why: 'chequeo de Liderazgo para reformar tras arrollar a la unidad enemiga (Core p.129)' })) || ((has(u, 'veteran') || joinedLive(u).some((m) => D(m).sr.includes('harmony'))) && okL(rollLd(s, u, ldOf(s, u, true), { why: 'repite el chequeo para reformar (Veterano / Armonía de piedra y acero)' })));
