@@ -244,9 +244,10 @@ function resume(sv0) {
   try {
     const s = createGame({ seed: sv.seed, armies: sv.armies, factions: sv.factions, limit: sv.limit, ...(sv.tcfg || {}) }); s.manualReloc = sv.mode === 'ai' ? [true, false] : [true, true]; s.aiP = sv.mode === 'ai' ? { 1: true } : {}; if (!sv.aiv) s.legacyAI = true; syncTable(s); // v830: partidas guardadas antes de v830: la IA decide como entonces (para reproducirlas igual)
     G = { s, aiv: sv.aiv, mode: sv.mode, level: sv.level, limit: sv.limit, seed: sv.seed, factions: sv.factions, armies: sv.armies, tcfg: sv.tcfg, myOwner: sv.myOwner, actions: [], synced: sv.synced || 0, pend: sv.pend || null, log: [], cur: [], curOwner: undefined, deployPlayer: sv.deployPlayer || 0, aiBusy: false, curtain: false, waiting: false, record: [], recordH: [], lastCode: '', over: false };
-    for (const a of sv.actions) { const r = apply(s, a); if (r.ok) { G.actions.push(a); handleEvents(r.events, true); } }
+    let rechazadas = 0; for (const a of sv.actions) { const r = apply(s, a); if (r.ok) { G.actions.push(a); handleEvents(r.events, true); } else rechazadas++; }
     UI.sel = null; UI.mode = null; UI.rival = null; G.newTurn = false;
     orient(); afterChange();
+    if (rechazadas) toast(`Partida guardada con una versión anterior del juego: ${rechazadas} acción${rechazadas > 1 ? 'es' : ''} del registro ya no ${rechazadas > 1 ? 'son válidas' : 'es válida'} con las reglas actuales y se ${rechazadas > 1 ? 'han descartado' : 'ha descartado'}; la posición puede diferir de la que dejaste.`);
     try { const nt = savedListNotes(sv.armies, sv.limit, G.s.cmp || 'open', G.s.lists || [], sv.factions || []); if (nt.length) toast('Partida guardada: ' + nt.map((z) => `${FNAME[z.fac] || 'Ejército ' + (z.owner + 1)}: ${z.issues[0]}${z.issues.length > 1 ? ` (+${z.issues.length - 1} más)` : ''}`).join(' · ') + '. La lista se conserva tal cual; las reglas de composición actuales no la admitirían.', 'bad'); } catch { /* sin aviso */ }
     if (G.mode === 'hot' && G.s.phase !== 'over') { G.curtain = true; showCurtain(); }
     return true;
