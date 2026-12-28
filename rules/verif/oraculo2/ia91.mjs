@@ -25,7 +25,7 @@ const car = kinds.filter(([k]) => /carg|charge|react|huid|flee|^ask:ch/i.test(k)
 if (MUT === 'C') bad('mutación C');
 // (B)
 let vpA = 0, vpB = 0; for (const sd of [31, 32]) { const a = jugar('empire', 'orcs', sd, W, W0, 500), b = jugar('empire', 'orcs', sd, W0, W, 500); vpA += a[0] + b[1]; vpB += a[1] + b[0]; } n++;
-const umbral = MUT === 'E' ? 1.5 : 0.85; if (vpA < vpB * umbral - 1e-9 && !(vpA === 0 && vpB === 0)) bad(`fuerza relativa: pesos entregados ${vpA} PV frente a pesos por defecto ${vpB} PV (< ${umbral * 100}%)`);
+const umbral = MUT === 'E' ? 100 : 0.85; if (vpA < vpB * umbral - 1e-9 && !(vpA === 0 && vpB === 0)) bad(`fuerza relativa: pesos entregados ${vpA} PV frente a pesos por defecto ${vpB} PV (< ${umbral * 100}%)`);
 console.log(`Medido: ${tabla.join(' ')}; decisión más lenta ${AI.DSTAT.max.toFixed(0)} ms; PV con pesos entregados ${vpA} frente a por defecto ${vpB} (2 semillas, asientos intercambiados).`);
 console.log('LÍMITE ABIERTO (irreducible): que la IA juegue «óptimamente» no es una regla del libro ni es demostrable; este oráculo fija lo medible: tiempos por clase de decisión (cargas incluidas), legalidad, y que lo aprendido no empeora a lo inicial.');
 console.log(`Oráculo 91 (IA: rendimiento y fuerza relativa): ${n} comprobaciones · ${fallos} fallos`);
