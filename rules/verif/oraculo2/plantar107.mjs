@@ -1,7 +1,7 @@
 // Oráculo 107 (independiente) — Plantar cara y disparar: extras (Core p.120 «Charge Reactions & Multiple Charging Units»).
 // Libro: una unidad solo puede Plantar cara y disparar en respuesta a UNA carga por turno aunque la carguen varias (contra las demás aguanta);
 // no puede hacerlo si huye o ya está trabada en combate; las unidades cargadoras no hacen chequeo de Pánico por ese disparo.
-// MUT=M: permite disparar contra las dos cargas / E: permite disparar a la unidad trabada / P: el cargador entra en Pánico.
+// MUT=X: dispara contra otra carga que la elegida / M: permite disparar contra las dos cargas / E: permite disparar a la unidad trabada / P: el cargador entra en Pánico.
 import { R, DATA, game, U, put, cur, dice, asks } from '../auto/behavior/lib3.mjs';
 const MUT = process.env.MUT || '';
 let n = 0, fallos = 0; const bad = (m) => { if (fallos++ < 12) console.log('FALLO', m); };
@@ -14,5 +14,12 @@ const run = (s, os, c, hold1 = false) => { const reacts = []; globalThis.tiros =
   if (r.length < 1) bad('no se ofreció ninguna reacción'); else if (disparos !== want) bad(`dos cargas: ${disparos} disparos de Plantar cara y disparar, libro ${want} (${JSON.stringify(r)})`); }
 // 2) unidad en huida: no puede
 { const { s, os, c } = mk(1, true); dice([6, 6]); const r = run(s, os, c); n++; if (r.some((o) => o.includes('shoot')) !== (MUT === 'E')) bad('una unidad que huye puede Plantar cara y disparar'); }
-console.log('Cubierto: una sola reacción de Plantar cara y disparar por turno frente a varias cargas; no disponible para la unidad que huye. LÍMITE ABIERTO: «sin Pánico para el cargador» y «unidad ya trabada» los cubren los oráculos de pánico y cargas.');
+// 3) acción «chargeAll» (todas las cargas se declaran y después se reacciona, Core p.117-122): el jugador cargado elige CONTRA CUÁL de las cargas dispara; solo hay un disparo y va contra la elegida
+for (const elegida of [0, 1]) { const s = game([{ type: 'orc_boyz', models: 10 }, { type: 'goblins', models: 10 }], [{ type: 'crossbowmen', models: 10 }], { f: ['orcs', 'empire'], phase: 'move', active: 0 });
+  const o1 = U(s, 'orc_boyz', 0), o2 = U(s, 'goblins', 0), c = U(s, 'crossbowmen', 1); put(c, 36, 28.85, Math.PI / 2); put(o1, 33, 37.5, -Math.PI / 2); put(o2, 39, 37.5, -Math.PI / 2); cur(s); const os = [o1, o2]; let ofreceElegir = false; const tiros = [];
+  dice([6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6]);
+  const r = asks(s, (cc) => R.apply(cc, { t: 'chargeAll', id: o1.id, list: [{ id: o1.id, target: c.id }, { id: o2.id, target: c.id }] }), [0, 1], (nd) => { if (nd.title === 'Defender y disparar') { ofreceElegir = true; return os[MUT === 'X' ? 1 - elegida : elegida].id; } if (nd.title.startsWith('Reac')) return nd.opts.some((x) => x[0] === 'shoot') ? 'shoot' : 'hold'; return undefined; });
+  for (const e of r.r?.events || []) tiros.push(e.msg || ''); const vs = tiros.filter((m) => /Ballesteros dispara a /.test(m)); n += 3;
+  if (!ofreceElegir) bad('con dos cargas el motor no ofrece elegir contra cuál disparar'); if (vs.length !== 1) bad(`chargeAll: ${vs.length} disparos de Plantar cara y disparar, libro 1`); else if (!vs[0].includes('dispara a ' + (elegida ? 'Goblins' : 'Orcos'))) bad(`chargeAll: dispara contra ${vs[0].slice(0, 60)}, el jugador eligió ${elegida ? 'los goblins' : 'los orcos'}`); }
+console.log('Cubierto: una sola reacción de Plantar cara y disparar por turno frente a varias cargas; no disponible para la unidad que huye. Con «chargeAll» (todas las cargas, luego las reacciones) el jugador cargado elige contra cuál dispara. LÍMITE ABIERTO: «sin Pánico para el cargador» y «unidad ya trabada» los cubren los oráculos de pánico y cargas.');
 console.log(`Oráculo 107 (plantar cara): ${n} comprobaciones · ${fallos} fallos`); process.exit(fallos ? 1 : 0);

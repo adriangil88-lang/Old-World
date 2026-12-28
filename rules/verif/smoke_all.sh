@@ -203,11 +203,13 @@ for m in F T M O; do MUT=$m node rules/verif/oraculo2/marcador105.mjs >/dev/null
 echo "== oráculo 106 (ceder terreno y retroceder en buen orden)"; node rules/verif/oraculo2/retroceso106.mjs > /tmp/smoke_m106.txt 2>&1 || { fail=1; head -5 /tmp/smoke_m106.txt; }; grep "^Oráculo 106" /tmp/smoke_m106.txt
 for m in D G R; do MUT=$m node rules/verif/oraculo2/retroceso106.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 106 NO se detecta"; fail=1; }; done
 echo "== oráculo 107 (Plantar cara y disparar: una vez por turno, no si huye)"; node rules/verif/oraculo2/plantar107.mjs > /tmp/smoke_m107.txt 2>&1 || { fail=1; head -5 /tmp/smoke_m107.txt; }; grep "^Oráculo 107" /tmp/smoke_m107.txt
-for m in M E; do MUT=$m node rules/verif/oraculo2/plantar107.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 107 NO se detecta"; fail=1; }; done
+for m in M E X; do MUT=$m node rules/verif/oraculo2/plantar107.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 107 NO se detecta"; fail=1; }; done
 echo "== oráculo 108 (línea de visión entre unidades y arco frontal)"; node rules/verif/oraculo2/vision108.mjs > /tmp/smoke_m108.txt 2>&1 || { fail=1; head -5 /tmp/smoke_m108.txt; }; grep "^Oráculo 108" /tmp/smoke_m108.txt
 for m in B W; do MUT=$m node rules/verif/oraculo2/vision108.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 108 NO se detecta"; fail=1; }; done
 echo "== oráculo 109 (alcance de la dispersión de Mago y dispersión del Destino)"; node rules/verif/oraculo2/dispersar109.mjs > /tmp/smoke_m109.txt 2>&1 || { fail=1; head -5 /tmp/smoke_m109.txt; }; grep "^Oráculo 109" /tmp/smoke_m109.txt
 for m in R F; do MUT=$m node rules/verif/oraculo2/dispersar109.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 109 NO se detecta"; fail=1; }; done
+echo "== oráculo 111 (perfil exacto jinete/montura)"; node rules/verif/oraculo2/perfil111.mjs > /tmp/smoke_m111.txt 2>&1 || { fail=1; head -5 /tmp/smoke_m111.txt; }; grep "^Oráculo 111" /tmp/smoke_m111.txt
+for m in B R; do MUT=$m node rules/verif/oraculo2/perfil111.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 111 NO se detecta"; fail=1; }; done
 echo "== liga de autojuego: variación por clase de decisión y activa frente a pasiva"; node tools/liga/ia_autoaprendizaje.mjs 3 > /tmp/smoke_liga1.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_liga1.txt | head -8; }; grep "^Auditoría\|^Clases\|^LÍMITE\|^Determinismo" /tmp/smoke_liga1.txt | cut -c1-230
 node tools/liga/eval_actividad.mjs 2 > /tmp/smoke_liga2.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_liga2.txt | head -8; }; grep "^ACTIVA\|^LIGA\|^AVISO" /tmp/smoke_liga2.txt | cut -c1-230
 echo "== oráculo 13 (texto de los objetos)"; node rules/verif/oraculo2/textos13.mjs > /tmp/smoke_t13.txt 2>&1 || { fail=1; grep "FALLO\|REVISAR" /tmp/smoke_t13.txt | head -8; }; grep "^Oráculo 13" /tmp/smoke_t13.txt | cut -c1-260
