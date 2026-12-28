@@ -7898,4 +7898,11 @@ for (const k of ['tk_stalkers', 'tk_stalkers_amb']) if (UNITS[k]) UNITS[k].slots
   }
 })();
 
+// v1072 (oráculo 105, Core p.105 «Troop Type Table» + Horda p.171): la bonificación por filas (modelos mínimos por fila y máximo) depende SOLO del tipo de tropa y de Horda.
+// Las variantes (mkVariant) y los cambios posteriores de `tt` heredaban los valores de la unidad base (p. ej. Guardia Teutógena, Infantería pesada, con 5 en vez de 4; Carros de la Guardia de la Tumba sin Horda con +2 en vez de +1).
+for (const u of Object.values(UNITS)) {
+  const t = TROOP[u.tt]; if (!t || u.minRank === 99 || t.minRank === 99) continue;
+  u.minRank = t.minRank; u.maxRank = t.maxRank; if ((u.sr || []).includes('horde')) u.maxRank = Math.min(u.maxRank + 1, 3);
+}
+
 export const __ev = (s) => eval(s);
