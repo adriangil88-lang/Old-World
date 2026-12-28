@@ -7598,7 +7598,7 @@ const drainPen = (s, u) => s.units.some((h) => h.owner !== u.owner && h.models >
 const ashPen = (s, u) => s.units.some((h) => h.owner !== u.owner && h.models > 0 && ruleNear(h, u, (m) => m.models > 0 && fx(m, 'ashstorm'), 9)) ? 1 : (u.sunBlind ? 1 : 0); // Hoja Bendita de Ptra (Settra): −1 permanente para impactar al enemigo que sufrió heridas sin salvar
 // Nube de Corrupción (Rata Cornuda): −1 R a los enemigos a 3" de la plantilla
 const warpPen = (s, u) => s.units.some((g) => g.models > 0 && g.owner !== u.owner && has(g, 'warpSent') && !g.fleeing && unitDist(g, u) <= 1) ? 1 : 0; // Centinela de piedra bruja: −1 R a los enemigos en contacto
-const cloudPen = (s, u) => (s.vortex || []).some((v) => SPELLS[v.spell]?.vx?.fx === 'cloud' && v.owner !== u.owner && Math.hypot(u.x - v.x, u.y - v.y) - Math.max(dims(u).w, dims(u).d) / 2 <= 4.5) ? 1 : 0;
+const cloudPen = (s, u) => (s.vortex || []).some((v) => SPELLS[v.spell]?.vx?.fx === 'cloud' && v.owner !== u.owner && pointPolyDist({ x: v.x, y: v.y }, corners(u)) - (SPELLS[v.spell].vx.size || 3) / 2 <= 3) ? 1 : 0; // v1071: «a 3" de ella» medido desde el borde real de la plantilla al borde de la unidad (antes: centro menos max(ancho, fondo)/2 ≤ 4,5, que daba hasta 3,5" en unidades rectangulares)
 // Piedra Nula: −1 a lanzar y dispersar para todos los Magos en el alcance de mando del portador
 const nullPen = (s, w) => s.units.some((h) => h.models > 0 && [h, ...joinedLive(h)].some((m) => itemsOf(m).some((i) => i.nullStone) && cmdIn(h, w, m))) ? 1 : 0;
 // Animus sepulcral (Arcane Journal Reyes Funerarios, FAQ 1.5.2): unidades Nehekharanas muertas vivientes de Enjambre, Infantería/Caballería monstruosa, Criatura monstruosa o Behemot dentro del alcance de mando del Sacerdote Liche
