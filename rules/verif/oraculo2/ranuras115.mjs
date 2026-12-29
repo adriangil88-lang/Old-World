@@ -1,8 +1,8 @@
 // Oráculo 115 (independiente) — RANURAS DE ATAQUE de las unidades compuestas (monstruos con jinetes, carros con tripulación y monturas: Core p.204 «each model with a different profile uses its own»).
 // Cada ranura de los datos fija cuántos Ataques usan qué Fuerza; el resto («rest») usa la F de la unidad. Con todos los dados a 5 (así los 6 naturales —veneno, Golpe letal— no intervienen) y un blanco de R3 el motor expone cuántos impactos hieren a cada cifra (`by` del evento `hit`);
-// se compara con la suma por ranura según la tabla de herir del libro (core.txt). MUT=S: ignora la F propia de las ranuras · MUT=N: una ranura con un Ataque de más · MUT=T: un Ataque total de más · MUT=R: un Ataque aleatorio de más en la ranura xRand · MUT=X: la Necroesfinge pierde su Ataque extra de F10 · MUT=D: el D3 de la cola de los Acechadores se fija a 2. 
+// se compara con la suma por ranura según la tabla de herir del libro (core.txt). MUT=S: ignora la F propia de las ranuras · MUT=N: una ranura con un Ataque de más · MUT=T: un Ataque total de más · MUT=R: un Ataque aleatorio de más en la ranura xRand · MUT=F: Carga furiosa de un Ataque de más en la tripulación · MUT=X: la Necroesfinge pierde su Ataque extra de F10 · MUT=D: el D3 de la cola de los Acechadores se fija a 2. 
 import fs from 'node:fs';
-import { R, DATA, game, U, cur, engage, fight, diceAll } from '../auto/behavior/lib3.mjs';
+import { R, DATA, game, U, cur, engage, charged, fight, diceAll } from '../auto/behavior/lib3.mjs';
 const L = fs.readFileSync(new URL('../../core.txt', import.meta.url), 'utf8').split('\n');
 function tabla(ancla, desde = 0) { const i = L.findIndex((l, k) => k >= desde && l.includes(ancla)); const rows = {}; for (let k = i; k < i + 40 && Object.keys(rows).length < 10; k++) { const m = /^\s*(\d{1,2})\s{2,}((?:[2-6]\+|-)(?:\s+(?:[2-6]\+|-)){9})/.exec(L[k]) || /\s(\d{1,2})\s{2,}((?:[2-6]\+|-)(?:\s+(?:[2-6]\+|-)){9})/.exec(L[k]); if (m && !rows[+m[1]]) rows[+m[1]] = m[2].trim().split(/\s+/).map((c) => (c === '-' ? 99 : +c[0])); } return rows; }
 const TW = tabla('To Wound Chart', 4300); if (Object.keys(TW).length < 10) throw new Error('Tabla de herir incompleta: ' + Object.keys(TW));
@@ -51,6 +51,19 @@ for (const [t, A] of Object.entries(DATA.UNITS)) { if (!A.slots || t === 'orc_bo
         let fijos = 0; for (const q of Dv.slots) if (typeof q.n === 'number') { add(q.S ?? Dv.S, q.n); fijos += q.n; } add(Dv.S, Dv.riderA - fijos); const qx = Dv.slots.find((q) => q.xRand); add(qx.S ?? Dv.S, extra);
         const ok = JSON.stringify(Object.entries(got).sort()) === JSON.stringify(Object.entries(want).sort()); if (ok) out.ok++; else out.bad[t + ' dados ' + v] = { got, want, total, riderA: Dv.riderA }; } catch (e) { out.bad[t + ' dados ' + v] = 'ERR ' + e.message.slice(0, 80); } finally { Object.assign(A, A0); } } }
   console.log('Cubierto (bloque C): Ataques aleatorios por elemento del carro de ' + nu + ' unidades (dados 5 y 6, los que impactan a HA1: total k+N·v y reparto por ranura con la F de cada elemento).'); Object.assign(DEF, { T: 3 }); }
+
+// ── Bloque D: carros de Orcos Negros (fcN) cargando y sin cargar ──
+// Carga furiosa* del carro: cada tripulante (fcN) y el personaje del carro (ranura «rest») suman +1 Ataque al cargar; las monturas no. La ranura con chS/chAp (jabalíes) suma esa F al cargar. Blanco T5, dados a 5.
+{ Object.assign(DEF, { T: 5 }); const rowQ = (S) => TW[Math.max(1, Math.min(10, S))][4];
+  for (const t of ['black_chariot', 'black_warboss_chariot', 'black_bigboss_chariot']) { const A = DATA.UNITS[t]; if (!A) { out.bad[t] = 'no existe'; continue; }
+    for (const ch of [false, true]) { const A0 = { ...A }; Object.assign(A, { items: undefined, melee: {}, opts: [] });
+      try { globalThis.__DF = undefined; globalThis.__DQ = []; const s = game([{ type: t, models: 1 }], [{ type: 'orc_boyz', models: 20 }], { f: ['orcs', 'empire'], phase: 'combat', active: 0, seed: 5 }); const a = U(s, t, 0), b = U(s, 'orc_boyz', 1); engage(s, a, b, 'front'); if (ch) charged(s, a, b, 5); cur(s); diceAll(5);
+        const ev = fight(s); const got = {}; for (const e of ev.filter((e) => e.k === 'hit' && e.id === a.id && e.by && / golpea a /.test(e.msg || ''))) for (const [k, x] of Object.entries(e.by)) got[k] = (got[k] || 0) + x;
+        const Dv = R.D(a), want = {}; const add = (S, n) => { if (n > 0) want[rowQ(S)] = (want[rowQ(S)] || 0) + n; }; let fijos = 0;
+        for (const q of Dv.slots) if (typeof q.n === 'number') { fijos += q.n; add((q.S ?? Dv.S) + (ch ? q.chS || 0 : 0), q.n + (ch ? (q.fcN || 0) + (MUT === 'F' ? 1 : 0) : 0)); }
+        const resto = Dv.A - fijos; add(Dv.S, resto + (ch && resto > 0 && Dv.sr.includes('furiousCharge') ? 1 : 0));
+        const ok = JSON.stringify(Object.entries(got).sort()) === JSON.stringify(Object.entries(want).sort()); if (ok) out.ok++; else out.bad[t + (ch ? ' cargando' : ' sin cargar')] = { got, want, A: Dv.A }; } catch (e) { out.bad[t + ' ERR'] = e.message.slice(0, 80); } finally { Object.assign(A, A0); } } }
+  console.log('Cubierto (bloque D): carros de Orcos Negros (fcN, jabalíes con F+1 al cargar, Carga furiosa* solo del tripulante y del personaje) cargando y sin cargar.'); Object.assign(DEF, { T: 3 }); }
 const fallos = Object.keys(out.bad).length; for (const [t, v] of Object.entries(out.bad).slice(0, +process.env.MAXF || 20)) console.log('FALLO', t, JSON.stringify(v));
 console.log('Cubierto: reparto exacto de Ataques por ranura (nº de Ataques y cifra de herir según la F de cada ranura) de ' + out.ok + ' unidades compuestas de un solo modelo; las ranuras envenenadas se comprueban igual (con 5 el veneno no se activa).');
 console.log('Cubierto (bloque B): Necroesfinge (1 Ataque fijo extra a F10: reparto 2+/4+ contra R5 y total A+1), Acechadores Sepulcrales (D3 de la cola solo por modelo EN CONTACTO —no las filas traseras—, rango 1-3 por modelo, los tres valores aparecen y la media es ≈2 en 60 semillas) y Devoradores (total de Ataques por modelo).');
