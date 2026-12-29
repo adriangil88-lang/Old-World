@@ -1,6 +1,6 @@
 // Oráculo 115 (independiente) — RANURAS DE ATAQUE de las unidades compuestas (monstruos con jinetes, carros con tripulación y monturas: Core p.204 «each model with a different profile uses its own»).
 // Cada ranura de los datos fija cuántos Ataques usan qué Fuerza; el resto («rest») usa la F de la unidad. Con todos los dados a 5 (así los 6 naturales —veneno, Golpe letal— no intervienen) y un blanco de R3 el motor expone cuántos impactos hieren a cada cifra (`by` del evento `hit`);
-// se compara con la suma por ranura según la tabla de herir del libro (core.txt). MUT=S: ignora la F propia de las ranuras · MUT=N: una ranura con un Ataque de más · MUT=T: un Ataque total de más. 
+// se compara con la suma por ranura según la tabla de herir del libro (core.txt). MUT=S: ignora la F propia de las ranuras · MUT=N: una ranura con un Ataque de más · MUT=T: un Ataque total de más · MUT=X: la Necroesfinge pierde su Ataque extra de F10 · MUT=D: el D3 de la cola de los Acechadores se fija a 2. 
 import fs from 'node:fs';
 import { R, DATA, game, U, cur, engage, fight, diceAll } from '../auto/behavior/lib3.mjs';
 const L = fs.readFileSync(new URL('../../core.txt', import.meta.url), 'utf8').split('\n');
@@ -21,7 +21,26 @@ for (const [t, A] of Object.entries(DATA.UNITS)) { if (!A.slots || t === 'orc_bo
     if (tot !== Dv.A + (MUT === 'T' ? 1 : 0)) { out.bad[t] = { A: Dv.A, atacan: tot, nota: 'nº total de Ataques de las ranuras' }; continue; }
     const same = JSON.stringify(Object.entries(got).sort()) === JSON.stringify(Object.entries(want).sort()); if (same) out.ok++; else (out.bad[t] = { A: Dv.A, S: Dv.S, slots: Dv.slots.map((q) => [q.n, q.S, q.sb]), got, want }); } catch (e) { if (/SKIPTW|no hay unidad/.test(e.message)) out.skip++; else out.bad[t] = 'ERR ' + e.message.slice(0, 80); } finally { Object.assign(A, A0); }
 }
+
+// ── Bloque B: ranuras extra FIJAS y ALEATORIAS POR MODELO (Necroesfinge xFix, Acechadores Sepulcrales xD3m, Devoradores per:1) ──
+// Blanco T5 para distinguir F10 (2+) de F5 (4+). Libro: Necrosphinx «Smiting Blows»/ataque extra F10 (aj_tk2); Acechadores: «additional D3 attacks … roll separately for each model» (rh.txt 5993-6010).
+{ Object.assign(DEF, { T: 5 });
+  const run = (t, m, seed) => { const A = DATA.UNITS[t], A0 = { ...A }; Object.assign(A, { sr: ['closeOrder'], items: undefined, melee: {}, opts: [] });
+    try { globalThis.__DF = undefined; globalThis.__DQ = []; const f0 = A.faction; const s = game([{ type: t, models: m }], [{ type: 'orc_boyz', models: 20 }], { f: [f0, f0 === 'orcs' ? 'empire' : 'orcs'], phase: 'combat', active: 0, seed }); const a = U(s, t, 0), b = U(s, 'orc_boyz', 1); engage(s, a, b, 'front'); cur(s); diceAll(5); const inC = R.attackProfile(a, b).fs.inC; /* antes del combate: tras él cambia el contacto */
+      const ev = fight(s); const by = {}; let tot = 0; for (const e of ev.filter((e) => e.k === 'hit' && e.id === a.id && e.by && / golpea a /.test(e.msg || ''))) for (const [k, v] of Object.entries(e.by)) by[k] = (by[k] || 0) + v;
+      for (const x of ev.map((e) => e.msg || '').filter((q) => q.startsWith(a.name + ' golpea a '))) tot += +/\((\d+) ataques?/.exec(x)?.[1] || 0; return { by, tot, mod: a.models, inC, Dv: R.D(a) }; } finally { Object.assign(A, A0); } };
+  const chk = (id, ok, info) => { if (ok) out.ok++; else out.bad[id] = info; };
+  // Necroesfinge: A5 a F5 (4+ vs T5) + 1 Ataque fijo a F10 (2+); nunca más ni menos.
+  { const r = run('tk_necrosphinx', 1, 5); const S0 = R.D ? r.Dv.S : 5, ex = MUT === 'X' ? S0 : 10; const row = (S) => TW[Math.max(1, Math.min(10, S))][4]; const want = {}; const add = (S, n) => { const q = row(S); want[q] = (want[q] || 0) + n; }; add(r.Dv.S, r.Dv.A); add(ex, 1);
+    chk('tk_necrosphinx xFix', JSON.stringify(Object.entries(r.by).sort()) === JSON.stringify(Object.entries(want).sort()) && r.tot === r.Dv.A + 1, { got: r.by, want, tot: r.tot, A: r.Dv.A }); }
+  // Acechadores: solo los modelos que combaten con su Característica de Ataques (en contacto de peana, Core p.147) suman el D3 de la cola (Extra Attacks modifica el Ataque del modelo); los de las filas traseras no. D3 adicional (F de combate, 1 a 3 por modelo en contacto); en 60 semillas aparecen 1, 2 y 3 y la media por modelo es ≈2.
+  for (const m of [2, 4]) { const vistos = new Set(); let suma = 0, n = 0, malo = null; for (let sd = 1; sd <= 60; sd++) { const r = run('tk_stalkers', m, sd), ex = r.tot - r.Dv.A * r.inC, c = r.inC; if (ex < c || ex > 3 * c || (MUT === 'D' && ex !== 2 * c)) malo = malo || { sd, ex, inC: c }; suma += ex; n += c; for (const k of [1, 2, 3]) if (ex === k * c) vistos.add(k); }
+    chk('tk_stalkers xD3m ' + m + ' modelos: rango D3 por modelo', !malo, malo); chk('tk_stalkers xD3m ' + m + ' modelos: media ≈2 por modelo y valores 1-3', n > 0 && Math.abs(suma / n - 2) < 0.4 && vistos.size >= 2, { media: suma / n, vistos: [...vistos] }); }
+  // Devoradores (Gorger): per:1 → 1 Ataque por modelo es el arma «Fauces» (F, sin Penetración) con Golpe letal; total de Ataques = A por modelo.
+  { const r = run('ok_gorgers', 1, 5); chk('ok_gorgers per:1 total de Ataques', r.tot === r.Dv.A * r.mod + (MUT === 'T' ? 1 : 0), { tot: r.tot, A: r.Dv.A, mod: r.mod }); }
+  Object.assign(DEF, { T: 3 }); }
 const fallos = Object.keys(out.bad).length; for (const [t, v] of Object.entries(out.bad).slice(0, +process.env.MAXF || 20)) console.log('FALLO', t, JSON.stringify(v));
 console.log('Cubierto: reparto exacto de Ataques por ranura (nº de Ataques y cifra de herir según la F de cada ranura) de ' + out.ok + ' unidades compuestas de un solo modelo; las ranuras envenenadas se comprueban igual (con 5 el veneno no se activa).');
-console.log('LÍMITE ABIERTO: ' + out.omit + ' unidades con ranuras de Ataques aleatorios o fijos extra, por modelo, opcionales o con bonus de F propio (xRand, xD3m, xFix, fcN, fcR, per, opt, msb), ' + out.skip + ' sin fila en la tabla de herir; unidades con pisotón, impacto, retaguardia o cuidadores (cubiertas por 113/114, 111 y otros).');
+console.log('Cubierto (bloque B): Necroesfinge (1 Ataque fijo extra a F10: reparto 2+/4+ contra R5 y total A+1), Acechadores Sepulcrales (D3 de la cola solo por modelo EN CONTACTO —no las filas traseras—, rango 1-3 por modelo, los tres valores aparecen y la media es ≈2 en 60 semillas) y Devoradores (total de Ataques por modelo).');
+console.log('LÍMITE ABIERTO: ' + out.omit + ' unidades con ranuras de Ataques aleatorios o fijos extra, por modelo, opcionales o con bonus de F propio (xRand —Rueda de la Perdición, Carro de Cadáveres, Palanquín—, fcN/fcR de carros de Orcos Negros y Heraldos, per/opt de arácnidos y escorpiones, nm de Horno, msb, hidras por Heridas, cuidadores y retaguardia), ' + out.skip + ' sin fila en la tabla de herir; unidades con pisotón, impacto, retaguardia o cuidadores (cubiertas por 113/114, 111 y otros).');
 console.log(`Oráculo 115 (ranuras de ataque): ${out.ok + fallos} comprobaciones · ${fallos} fallos`); process.exit(fallos ? 1 : 0);
