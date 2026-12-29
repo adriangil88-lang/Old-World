@@ -1,6 +1,6 @@
 // Oráculo 115 (independiente) — RANURAS DE ATAQUE de las unidades compuestas (monstruos con jinetes, carros con tripulación y monturas: Core p.204 «each model with a different profile uses its own»).
 // Cada ranura de los datos fija cuántos Ataques usan qué Fuerza; el resto («rest») usa la F de la unidad. Con todos los dados a 5 (así los 6 naturales —veneno, Golpe letal— no intervienen) y un blanco de R3 el motor expone cuántos impactos hieren a cada cifra (`by` del evento `hit`);
-// se compara con la suma por ranura según la tabla de herir del libro (core.txt). MUT=S: ignora la F propia de las ranuras · MUT=N: una ranura con un Ataque de más · MUT=T: un Ataque total de más · MUT=X: la Necroesfinge pierde su Ataque extra de F10 · MUT=D: el D3 de la cola de los Acechadores se fija a 2. 
+// se compara con la suma por ranura según la tabla de herir del libro (core.txt). MUT=S: ignora la F propia de las ranuras · MUT=N: una ranura con un Ataque de más · MUT=T: un Ataque total de más · MUT=R: un Ataque aleatorio de más en la ranura xRand · MUT=X: la Necroesfinge pierde su Ataque extra de F10 · MUT=D: el D3 de la cola de los Acechadores se fija a 2. 
 import fs from 'node:fs';
 import { R, DATA, game, U, cur, engage, fight, diceAll } from '../auto/behavior/lib3.mjs';
 const L = fs.readFileSync(new URL('../../core.txt', import.meta.url), 'utf8').split('\n');
@@ -39,6 +39,18 @@ for (const [t, A] of Object.entries(DATA.UNITS)) { if (!A.slots || t === 'orc_bo
   // Devoradores (Gorger): per:1 → 1 Ataque por modelo es el arma «Fauces» (F, sin Penetración) con Golpe letal; total de Ataques = A por modelo.
   { const r = run('ok_gorgers', 1, 5); chk('ok_gorgers per:1 total de Ataques', r.tot === r.Dv.A * r.mod + (MUT === 'T' ? 1 : 0), { tot: r.tot, A: r.Dv.A, mod: r.mod }); }
   Object.assign(DEF, { T: 3 }); }
+
+// ── Bloque C: Ataques aleatorios por elemento del carro (xRand: Rueda de la Perdición, Carro de Cadáveres, Aquelarres, Palanquín de Nurgle…) ──
+// Libro: «Random Attacks» (k+ND6). Con todos los dados a v, la tirada total es k+N·v; la ranura xRand recibe esa cifra menos los Ataques fijos (riderA) con la F de su propio elemento; el resto de ranuras, sus Ataques fijos. Blanco T5.
+{ Object.assign(DEF, { T: 5 }); const rowQ = (S) => TW[Math.max(1, Math.min(10, S))][4]; let nu = 0;
+  for (const [t, A] of Object.entries(DATA.UNITS)) { if (!A.slots || !A.randA || !A.slots.some((q) => q.xRand)) continue; const m = /^(\d+)\+(\d*)D6$/.exec(A.randA); if (!m) { out.bad[t + ' randA'] = 'expresión no prevista ' + A.randA; continue; } nu++;
+    for (const v of [5, 6]) { const A0 = { ...A }; Object.assign(A, { sr: ['closeOrder'], items: undefined, melee: {}, opts: [], wizard: undefined, meleeChoice: undefined, hidOpts: [] });
+      try { globalThis.__DF = undefined; globalThis.__DQ = []; const f0 = A.faction === 'merc' ? 'empire' : A.faction; const s = game([{ type: t, models: 1 }], [{ type: 'orc_boyz', models: 20 }], { f: [f0, f0 === 'orcs' ? 'empire' : 'orcs'], phase: 'combat', active: 0, seed: 5 }); const a = U(s, t, 0), b = U(s, 'orc_boyz', 1); engage(s, a, b, 'front'); cur(s); diceAll(v);
+        const ev = fight(s); const got = {}; for (const e of ev.filter((e) => e.k === 'hit' && e.id === a.id && e.by && / golpea a /.test(e.msg || ''))) for (const [k, x] of Object.entries(e.by)) got[k] = (got[k] || 0) + x;
+        const Dv = R.D(a), total = +m[1] + (m[2] === '' ? 1 : +m[2]) * v, extra = total - Dv.riderA + (MUT === 'R' ? 1 : 0), want = {}; const add = (S, n) => { if (n > 0) want[rowQ(S)] = (want[rowQ(S)] || 0) + n; };
+        let fijos = 0; for (const q of Dv.slots) if (typeof q.n === 'number') { add(q.S ?? Dv.S, q.n); fijos += q.n; } add(Dv.S, Dv.riderA - fijos); const qx = Dv.slots.find((q) => q.xRand); add(qx.S ?? Dv.S, extra);
+        const ok = JSON.stringify(Object.entries(got).sort()) === JSON.stringify(Object.entries(want).sort()); if (ok) out.ok++; else out.bad[t + ' dados ' + v] = { got, want, total, riderA: Dv.riderA }; } catch (e) { out.bad[t + ' dados ' + v] = 'ERR ' + e.message.slice(0, 80); } finally { Object.assign(A, A0); } } }
+  console.log('Cubierto (bloque C): Ataques aleatorios por elemento del carro de ' + nu + ' unidades (dados 5 y 6, los que impactan a HA1: total k+N·v y reparto por ranura con la F de cada elemento).'); Object.assign(DEF, { T: 3 }); }
 const fallos = Object.keys(out.bad).length; for (const [t, v] of Object.entries(out.bad).slice(0, +process.env.MAXF || 20)) console.log('FALLO', t, JSON.stringify(v));
 console.log('Cubierto: reparto exacto de Ataques por ranura (nº de Ataques y cifra de herir según la F de cada ranura) de ' + out.ok + ' unidades compuestas de un solo modelo; las ranuras envenenadas se comprueban igual (con 5 el veneno no se activa).');
 console.log('Cubierto (bloque B): Necroesfinge (1 Ataque fijo extra a F10: reparto 2+/4+ contra R5 y total A+1), Acechadores Sepulcrales (D3 de la cola solo por modelo EN CONTACTO —no las filas traseras—, rango 1-3 por modelo, los tres valores aparecen y la media es ≈2 en 60 semillas) y Devoradores (total de Ataques por modelo).');
