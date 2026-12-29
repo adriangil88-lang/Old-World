@@ -24,7 +24,20 @@ for (const [t, d] of Object.entries(DATA.UNITS)) {
   const sr = (d.sr || []); if (!x) { bad(`${t}: no hay Impactos de carga (esperaba ${want}; reglas ${sr.join(',')})`); continue; }
   if (+x[1] !== want) bad(`${t}: ${x[1]} impactos de carga con ${mod} modelos (frente ${files}), el libro ${want} (${d.impact.n}${d.impact.perModel ? ' por modelo' : ''})`);
 }
+
+// Carga ogra (Ogre Charge): «la Penetración de los Impactos mejora con la bonificación por filas actual de la unidad». Infantería monstruosa: +1 por fila de ≥3 modelos tras la primera, máximo +2 (Core, tabla de filas).
+let nOC = 0;
+for (const [t, d] of Object.entries(DATA.UNITS)) {
+  if (!(d.sr || []).includes('ogreCharge') || d.cat === 'char' || !d.impact) continue; const f0 = d.faction === 'merc' ? 'empire' : d.faction;
+  for (const models of [3, 6, 9, 12]) {
+    let r; try { const s = game([{ type: t, models }], [{ type: 'orc_boyz', models: 30 }], { f: [f0, f0 === 'orcs' ? 'empire' : 'orcs'], phase: 'combat', active: 0 }); const a = U(s, t, 0), b = U(s, 'orc_boyz', 1); engage(s, a, b, 'front'); charged(s, a, b, 5); a.impactPend = { t: b.id, dist: 6 }; cur(s); diceAll(6); r = asksAck(s, (c) => { const ev = []; cur(c); c.phase = 'combat'; R.resolveCombats(c, ev); return ev; }); } catch (e) { bad(`${t}: error ${e.message}`); continue; }
+    const av = r.needs.find((q) => q.ack && /:ack:imp:/.test(q.k) && !/r#/.test(q.k)); const m2 = av && /de Fuerza (\d+)(?: y Penetración −(\d+))?/.exec(av.msg);
+    /* más filas que columnas = Marching Column (core.txt:2993): sin bonificación por filas */ const rb = (models / 3 > 3 ? 0 : Math.min(2, Math.max(0, models / 3 - 1))) + (MUT === 'O' ? 1 : 0); const want = (d.impact.ap || 0) + rb; nOC++; checks++;
+    if (!m2) { bad(`${t} (${models} modelos): sin ventana de impactos`); continue; } if (+(m2[2] || 0) !== want) bad(`${t} con ${models} modelos (${models / 3} filas de 3): Penetración −${m2[2] || 0}, el libro −${want} (base ${d.impact.ap || 0} + bonificación por filas ${rb})`);
+  }
+}
+console.log(`Carga ogra comprobada en ${nOC} casos (infantería monstruosa de 3 a 12 modelos; con 12 modelos en 3 columnas es una Marching Column sin bonificación)`);
 console.log(`unidades con Impactos de carga comprobadas: ${n} (omitidas: ${omit}); con Fuerza y Penetración leídas de la ventana de aviso: ${nSA}`);
 console.log('Cubierto: nº de impactos de carga de cada unidad con «Impact Hits» (expresión del libro con dados a 6, por modelo hasta el Frente); resolución contra la unidad cargada al elegir el combate.');
-console.log('LÍMITE ABIERTO: Perforación y Ataques flamígeros de los impactos, Carga ogra y Torbellino de muerte (su Penetración sale de otra regla), Impactos del jinete por objeto (oráculo 77) y reglas que los modifican (Estampida, Carga ogra, Carga atronadora…) quedan fuera de este barrido.');
+console.log('LÍMITE ABIERTO: Perforación y Ataques flamígeros de los impactos, Carga ogra de los personajes (usa la bonificación por filas de la unidad a la que se han unido) y Torbellino de muerte (su Penetración sale de otra regla), Impactos del jinete por objeto (oráculo 77) y reglas que los modifican (Estampida, Carga ogra, Carga atronadora…) quedan fuera de este barrido.');
 console.log(`Oráculo 113 (impactos de carga): ${checks} comprobaciones · ${fallos} fallos`); process.exit(fallos ? 1 : 0);
