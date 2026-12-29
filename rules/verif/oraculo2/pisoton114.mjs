@@ -1,9 +1,9 @@
 // Oráculo 114 (independiente) — PISOTONES de TODAS las unidades con «Stomp Attacks» (Core p.173 / FAQ Core): tras los ataques normales causan impactos automáticos.
 // Con los dados a 6 el nº de impactos es el máximo de la expresión del libro («Stomp Attacks (D3)», «(D6+1)», …); sin expresión: D3 si la unidad es «Large» y, si no, un impacto por modelo de la fila.
-// Se comparan el aviso al jugador («causa automáticamente … impacto(s) de Pisotón») y el nº real del registro («X pisotea a Y (N impactos)»). MUT=N: un impacto de más · MUT=S: Fuerza +1 · MUT=P: Penetración +1.
+// Se comparan el aviso al jugador («causa automáticamente … impacto(s) de Pisotón») y el nº real del registro («X pisotea a Y (N impactos)»). MUT=N: un impacto de más · MUT=S: Fuerza +1 · MUT=P: Penetración +1 · MUT=O: orden del pisotón invertido.
 import fs from 'node:fs';
 import { dims } from '../../../app/js/geom.js';
-import { R, DATA, game, U, cur, engage, charged, diceAll } from '../auto/behavior/lib3.mjs';
+import { R, DATA, game, U, cur, engage, charged, diceAll, fight } from '../auto/behavior/lib3.mjs';
 const MUT = process.env.MUT || '';
 let checks = 0, fallos = 0; const bad = (m) => { if (fallos++ < (+process.env.MAXF || 25)) console.log('FALLO', m); };
 const max = (e) => { const m = /^(?:(\d*)D([36]))?(?:\+?(\d+))?$/.exec(String(e).replace(/\s/g, '')); if (!m) return NaN; return (m[2] ? (+m[1] || 1) * +m[2] : 0) + (+m[3] || 0); };
@@ -55,4 +55,7 @@ console.log(`Penetración contra monstruos: ${nMon} unidades-tipo comprobadas`);
 console.log(`unidades con Pisotón comprobadas: ${n} (sin pisotón resuelto: ${omit}); con aviso al jugador comprobado: ${nAv}`);
 console.log('Cubierto: nº de impactos de Pisotón de cada unidad con «Stomp Attacks» (expresión del libro con dados a 6; Large sin expresión D3; si no, un impacto por modelo de la fila) y su aviso previo al jugador.');
 console.log('Cubierto (v1074): Fuerza (tabla de herir del libro) y Penetración del Pisotón contra un defensor que no es monstruo (Atronador −2, Ruedas −2/−3, Mole aplastante, Peso aplastante, Gran incensario). Penetración contra otro monstruo (criatura monstruosa y behemot: sin el −2 atronador; MUT=M). Ruedas (−3/−2) contra behemots (sin Penetración de ruedas) y criaturas monstruosas (con ella; MUT=W). LÍMITE ABIERTO: el reparto contra personajes unidos (oráculo 54) no se comprueban aquí.');
+// Orden: «Stomp Attacks … always strike at Initiative 1 (regardless of modifiers), and hit automatically» (core.txt 5775-5779): con un defensor de I3 (y atacante I3 de la hidra) su golpeo va antes que el pisotón. MUT=O: se exige el orden contrario (debe fallar).
+{ const D0 = DATA.UNITS.orc_boyz, keepO = { ...D0 }; Object.assign(D0, { T: 3, WS: 3, W: 1, arm: 'none', Sv: 7, A: 1, I: 3, S: 3, sr: ['closeOrder'] }); try { globalThis.__DF = undefined; globalThis.__DQ = []; const s = game([{ type: 'de_hydra', models: 1 }], [{ type: 'orc_boyz', models: 20 }], { f: ['de', 'orcs'], phase: 'combat', active: 0, seed: 5 }); const a = U(s, 'de_hydra', 0), b = U(s, 'orc_boyz', 1); engage(s, a, b, 'front'); cur(s); diceAll(5);
+    const ev = fight(s).map((e) => e.msg || ''); const iG = ev.findIndex((m) => /^Orcos golpea a /.test(m)), iP = ev.findIndex((m) => /pisotea a /.test(m)); checks++; if (iG < 0 || iP < 0 || (MUT === 'O' ? !(iP < iG) : !(iG < iP))) bad(`el pisotón debe resolverse tras los golpes de Iniciativa ≥2 (golpeo del defensor ${iG}, pisotón ${iP})`); } finally { Object.assign(D0, keepO); } }
 console.log(`Oráculo 114 (pisotón): ${checks} comprobaciones · ${fallos} fallos`); process.exit(fallos ? 1 : 0);

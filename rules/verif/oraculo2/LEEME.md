@@ -827,6 +827,7 @@ Core p.173: las 157 unidades con «Stomp Attacks» pisotean a 30 orcos tras carg
 - Penetración contra otro monstruo (criatura monstruosa y behemot, sin el −2 atronador): 1534 comprobaciones, 0 fallos; MUT=M (−2 también contra monstruos) detectada.
 - Ruedas de bronce/trituradoras contra behemot (sin su Penetración) y criatura monstruosa (con ella): MUT=W detectada. Contra monstruos la armadura no pasa de 3+ (FAQ 1.5.2 p.226), por eso solo se prueban salvaciones ≥3+ (1542 comprobaciones, 0 fallos).
 - **LÍMITE ABIERTO del oráculo 114**: el reparto contra personajes unidos (oráculo 54).
+- **Orden (v1076)**: el pisotón se resuelve tras los golpes de Iniciativa ≥2 («always strike at Initiative 1», core.txt 5775-5779); MUT=O detectada. El reparto de los impactos de pisotón contra personajes unidos sigue como LÍMITE ABIERTO (oráculo 54).
 
 ## Oráculo 115 (v1074) — ranuras de ataque de las unidades compuestas (`ranuras115.mjs`)
 Core p.204: cada ranura de los datos (tripulación, monturas, fauces…) fija cuántos Ataques usan qué Fuerza; el resto («rest») usa la F de la unidad. Con los dados a 5 (los 6 naturales —veneno, Golpe letal— no actúan) y R3 se compara el número de impactos que hieren a cada cifra (`by`) con la suma por ranura según la tabla de herir de core.txt (perfil de la instancia, `D(u)`, que incluye las variantes de datos). 72 unidades (ya con las ranuras envenenadas y las de variantes con arma propia), 72 comprobaciones, 0 fallos; MUT=S (ignora la F propia de las ranuras, también la del resto), MUT=N (un Ataque de más) y MUT=T detectadas.
