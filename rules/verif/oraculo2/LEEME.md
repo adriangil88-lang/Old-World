@@ -813,6 +813,6 @@ Core p.99 / FAQ Core p.172: las 144 unidades con «Impact Hits (X)» cargan a 30
 - **LÍMITE ABIERTO del oráculo 113**: Perforación y Ataques flamígeros de los impactos, Carga ogra y Torbellino de muerte (su Penetración sale de otra regla), impactos del jinete por objeto (oráculo 77) y el resto de reglas que los modifican quedan fuera de este barrido.
 
 ## Oráculo 114 (v1074) — pisotones de todas las unidades (`pisoton114.mjs`)
-Core p.173: las 157 unidades con «Stomp Attacks» pisotean a 30 orcos tras cargar, con todos los dados a 6: el nº de impactos del registro («X pisotea a Y (N impactos)») debe ser el máximo de la expresión del libro (D3, D3+1, D6, D6+1, 1, 2, 3…); sin expresión, D3 si es «Large» y, si no, un impacto por modelo de la fila; el aviso previo al jugador (152 unidades) debe decir lo mismo. 309 comprobaciones, 0 fallos; MUT=N y MUT=L detectadas.
+Core p.173: las 157 unidades con «Stomp Attacks» pisotean a 30 orcos tras cargar, con todos los dados a 6: el nº de impactos del registro («X pisotea a Y (N impactos)») debe ser el máximo de la expresión del libro (D3, D3+1, D6, D6+1, 1, 2, 3…); sin expresión, D3 si es «Large» y, si no, un impacto por modelo de la fila; el aviso previo al jugador (152 unidades) debe decir lo mismo. 309 comprobaciones, 0 fallos; MUT=N detectada (ninguna unidad «Large» carece de expresión, así que esa rama no tiene casos).
 - **LÍMITE ABIERTO del oráculo 114**: Fuerza y Penetración del Pisotón (Atronador −2 salvo contra monstruos, Ruedas, Mole aplastante) y el reparto contra personajes unidos (oráculo 54).
 

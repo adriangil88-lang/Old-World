@@ -1,6 +1,6 @@
 // Oráculo 114 (independiente) — PISOTONES de TODAS las unidades con «Stomp Attacks» (Core p.173 / FAQ Core): tras los ataques normales causan impactos automáticos.
 // Con los dados a 6 el nº de impactos es el máximo de la expresión del libro («Stomp Attacks (D3)», «(D6+1)», …); sin expresión: D3 si la unidad es «Large» y, si no, un impacto por modelo de la fila.
-// Se comparan el aviso al jugador («causa automáticamente … impacto(s) de Pisotón») y el nº real del registro («X pisotea a Y (N impactos)»). MUT=N: un impacto de más · MUT=L: trata «Large» sin expresión como D6.
+// Se comparan el aviso al jugador («causa automáticamente … impacto(s) de Pisotón») y el nº real del registro («X pisotea a Y (N impactos)»). MUT=N: un impacto de más.
 import { dims } from '../../../app/js/geom.js';
 import { R, DATA, game, U, cur, engage, charged, diceAll } from '../auto/behavior/lib3.mjs';
 const MUT = process.env.MUT || '';
