@@ -828,7 +828,7 @@ Core p.173: las 157 unidades con «Stomp Attacks» pisotean a 30 orcos tras carg
 - **Lección técnica**: `diceAll` deja un dado forzado global que cuelga `game()` de la partida siguiente; hay que reiniciar `globalThis.__DF` entre partidas. La parte B se reparte en 8 procesos hijos por memoria.
 - Penetración contra otro monstruo (criatura monstruosa y behemot, sin el −2 atronador): 1534 comprobaciones, 0 fallos; MUT=M (−2 también contra monstruos) detectada.
 - Ruedas de bronce/trituradoras contra behemot (sin su Penetración) y criatura monstruosa (con ella): MUT=W detectada. Contra monstruos la armadura no pasa de 3+ (FAQ 1.5.2 p.226), por eso solo se prueban salvaciones ≥3+ (1542 comprobaciones, 0 fallos).
-- **LÍMITE ABIERTO del oráculo 114**: el reparto contra personajes unidos (oráculo 54).
+- **Cubierto (ya no es límite)**: el reparto de los impactos de Pisotón contra personajes unidos lo comprueba el oráculo 55 (`pisoton55.mjs`, en el smoke). No queda límite abierto en el 114.
 - **Orden (v1076)**: el pisotón se resuelve tras los golpes de Iniciativa ≥2 («always strike at Initiative 1», core.txt 5775-5779); MUT=O detectada. El reparto de los impactos de pisotón contra personajes unidos sigue como LÍMITE ABIERTO (oráculo 54).
 
 ## Oráculo 115 (v1074) — ranuras de ataque de las unidades compuestas (`ranuras115.mjs`)
