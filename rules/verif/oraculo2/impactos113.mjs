@@ -51,7 +51,19 @@ for (const [t, d] of Object.entries(DATA.UNITS)) {
   } catch (e) { bad(`${t}: error ${e.message}`); } finally { Object.assign(DEFo, keepD); }
 }
 console.log(`Perforación de los impactos (6 natural para herir): ${nAB} unidades`);
+
+// Ataques flamígeros de los Impactos: los modelos Inflamables (Flammable) no pueden regenerar contra ellos. Defensor con Regeneración 2+ y todos los dados a 6: sin fuego, o si el defensor no es Inflamable, todas las heridas se regeneran (0 bajas); con fuego contra un Inflamable ninguna.
+let nFl = 0;
+for (const [t, d] of Object.entries(DATA.UNITS).filter(([k, v]) => (v.impact && v.impact.flaming) || k === 'ok_hunter')) for (const infl of [true, false]) {
+  const fl = !!(d.impact && d.impact.flaming); const f0 = d.faction === 'merc' ? 'empire' : d.faction; globalThis.__DF = undefined; globalThis.__DQ = [];
+  try { Object.assign(DEFo, keepD, { T: 1, WS: 1, W: 1, arm: 'none', Sv: 7, regen: 2, sr: infl ? ['closeOrder', 'flammable'] : ['closeOrder'], A: 0, I: 1 });
+    const s = game([{ type: t, models: 3 }], [{ type: 'orc_boyz', models: 30 }], { f: [f0, f0 === 'orcs' ? 'empire' : 'orcs'], phase: 'combat', active: 0 }); const a = U(s, t, 0), b = U(s, 'orc_boyz', 1); engage(s, a, b, 'front'); charged(s, a, b, 5); a.impactPend = { t: b.id, dist: 6 }; cur(s); diceAll(6); const ev = []; R.resolveCombats(s, ev);
+    const lin = ev.map((e) => e.msg || '').find((m) => m.startsWith('Impactos de carga de ' + a.name)); const x = lin && /: (\d+) impactos → (\d+) bajas/.exec(lin); nFl++; checks++;
+    if (!x) bad(`${t}: sin impactos de carga (flamígeros)`); else { const flE = MUT === 'F' ? !fl : fl; const want = flE && infl ? +x[1] : 0; if (+x[2] !== want) bad(`${t}: impactos ${fl ? 'flamígeros' : 'sin fuego (control)'} contra Regeneración 2+ ${infl ? 'Inflamable' : 'no Inflamable'}: ${x[2]} bajas de ${x[1]}, el libro ${want}`); }
+  } catch (e) { bad(`${t}: error ${e.message}`); } finally { Object.assign(DEFo, keepD); }
+}
+console.log(`Impactos flamígeros contra Regeneración: ${nFl} casos (Inflamable y no, con una unidad de control sin fuego)`);
 console.log(`unidades con Impactos de carga comprobadas: ${n} (omitidas: ${omit}); con Fuerza y Penetración leídas de la ventana de aviso: ${nSA}`);
 console.log('Cubierto: nº de impactos de carga de cada unidad con «Impact Hits» (expresión del libro con dados a 6, por modelo hasta el Frente); resolución contra la unidad cargada al elegir el combate.');
-console.log('Cubierto: Perforación (Armour Bane) de los impactos con 6 natural para herir. LÍMITE ABIERTO: Ataques flamígeros de los impactos, Carga ogra de los personajes (usa la bonificación por filas de la unidad a la que se han unido) y Torbellino de muerte (su Penetración sale de otra regla), Impactos del jinete por objeto (oráculo 77) y reglas que los modifican (Estampida, Carga ogra, Carga atronadora…) quedan fuera de este barrido.');
+console.log('Cubierto: Perforación (Armour Bane) de los impactos con 6 natural para herir y Ataques flamígeros de los impactos (los Inflamables no regeneran). LÍMITE ABIERTO: Carga ogra de los personajes (usa la bonificación por filas de la unidad a la que se han unido) y Torbellino de muerte (su Penetración sale de otra regla), Impactos del jinete por objeto (oráculo 77) y reglas que los modifican (Estampida, Carga ogra, Carga atronadora…) quedan fuera de este barrido.');
 console.log(`Oráculo 113 (impactos de carga): ${checks} comprobaciones · ${fallos} fallos`); process.exit(fallos ? 1 : 0);
