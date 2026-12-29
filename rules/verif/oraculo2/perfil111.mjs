@@ -6,8 +6,8 @@
 import fs from 'node:fs';
 import { R, DATA, game, U, cur, engage, fight, diceAll } from '../auto/behavior/lib3.mjs';
 const L = fs.readFileSync(new URL('../../core.txt', import.meta.url), 'utf8').split('\n');
-function tabla(ancla, desde = 0) { const i = L.findIndex((l, k) => k >= desde && l.includes(ancla)); const rows = {}; for (let k = i; k < i + 40 && Object.keys(rows).length < 10; k++) { const m = /^\s*(\d{1,2})\s{2,}((?:[2-6]\+|-)(?:\s+(?:[2-6]\+|-)){0,9})\s*$/.exec(L[k]); if (m) rows[+m[1]] = m[2].trim().split(/\s+/).map((x) => (x === '-' ? 99 : parseInt(x))); } return rows; }
-const TW = tabla('To Wound Chart', 4300);
+function tabla(ancla, desde = 0) { const i = L.findIndex((l, k) => k >= desde && l.includes(ancla)); const rows = {}; for (let k = i; k < i + 40 && Object.keys(rows).length < 10; k++) { const m = /^\s*(\d{1,2})\s{2,}((?:[2-6]\+|-)(?:\s+(?:[2-6]\+|-)){9})/.exec(L[k]) || /\s(\d{1,2})\s{2,}((?:[2-6]\+|-)(?:\s+(?:[2-6]\+|-)){9})/.exec(L[k]); if (m && !rows[+m[1]]) rows[+m[1]] = m[2].trim().split(/\s+/).map((c) => (c === '-' ? 99 : +c[0])); } return rows; }
+const TW = tabla('To Wound Chart', 4300); if (Object.keys(TW).length < 10) throw new Error('Tabla de herir incompleta: ' + Object.keys(TW));
 const DEF = DATA.UNITS.orc_boyz, keep = { ...DEF }; Object.assign(DEF, { T: 4, WS: 1, W: 50, arm: 'none', Sv: 7, A: 0, I: 1, sr: ['closeOrder'] });
 const MUT = process.env.MUT || '';
 const out = { ok: 0, bad: {}, skip: 0 };
