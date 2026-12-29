@@ -839,5 +839,6 @@ Core p.204: cada ranura de los datos (tripulación, monturas, fauces…) fija cu
 - **Bloque F (v1076)**: Heraldo de Khorne en Juggernaut (fcR): Carga furiosa* (+1 Ataque solo del Heraldo) y F+1 de Daemon de Khorne al cargar (no de la montura); MUT=K detectada.
 - **Bloque G (v1076)**: Horno de la Plaga con su Gran Incensario (T−1 a ≤3"): Sacerdote 3 Ataques (+1 Frenesí al cargar) y Monjes 6 a F3; MUT=P detectada.
 - **Bloque H (v1076)**: Escorpión de las Tumbas: 3 Ataques de pinzas (Penetración −2, Golpe letal, Matamonstruos) + 1 de aguijón (envenenado, Golpear primero, sin Penetración); MUT=E detectada.
-- **LÍMITE ABIERTO del oráculo 115** (quedan 5 de las 22 listadas): arácnidos (Arachnarok, Oddnob: arma opcional y veneno con 6 natural), tropas de retaguardia y cuidadores de otros monstruos; con dados bajos el reparto de las xRand no se comprueba (no impacta).
+- **Bloque I (v1076)**: Arachnarok y Oddnob montado, cargando y sin cargar (araña 6 Ataques a F5, 1 puede ser el venom surge; tripulación 8 × F3 con +1 F al cargar; personaje con su F); MUT=A detectada. La elección del arma opcional por el jugador (venom surge) y el veneno con 6 natural no se cubren aquí.
+- **LÍMITE ABIERTO del oráculo 115** (quedan 3 de las 22 listadas, más lo anterior): tropas de retaguardia y cuidadores de otros monstruos, arma opcional elegida por el jugador y veneno con 6 natural de los arácnidos; con dados bajos el reparto de las xRand no se comprueba (no impacta).
 
