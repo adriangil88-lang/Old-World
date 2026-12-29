@@ -809,5 +809,5 @@ Cierra el límite del 104 «armas con reglas propias, objetos y reglas especiale
 
 ## Oráculo 113 (v1074) — impactos de carga de todas las unidades (`impactos113.mjs`)
 Core p.99 / FAQ Core p.172: las 144 unidades con «Impact Hits (X)» cargan a 30 orcos con todos los dados a 6; el nº de impactos del registro («Impactos de carga de …: N impactos») debe ser el máximo de la expresión (D3→3, D6→6, +k) y, si es «por modelo», multiplicado por los modelos del Frente. 144 comprobaciones, 0 fallos; MUT=M (ignora «por modelo») y MUT=N (un impacto de más) detectadas.
-- **LÍMITE ABIERTO del oráculo 113**: la Fuerza y la Penetración de los impactos solo se anuncian en la ventana de aviso (no se registran), los impactos del jinete por objeto los cubre el oráculo 77 y las reglas que los modifican (Estampida, Carga ogra, Carga atronadora…) quedan fuera de este barrido.
-
+- Fuerza y Penetración (v1074): se leen del texto de la ventana de aviso que ve el jugador («causa automáticamente N impactos de Fuerza S y Penetración −P») en 128 unidades; esperado = datos + Perforación −2 de los carros pesados, Estampida, Carga atronadora y Carga de Colmillo Negro. 400 comprobaciones; MUT=S detectada.
+- **LÍMITE ABIERTO del oráculo 113**: Perforación y Ataques flamígeros de los impactos, Carga ogra y Torbellino de muerte (su Penetración sale de otra regla), impactos del jinete por objeto (oráculo 77) y el resto de reglas que los modifican quedan fuera de este barrido.

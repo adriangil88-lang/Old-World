@@ -1,25 +1,30 @@
 // Oráculo 113 (independiente) — IMPACTOS DE CARGA de TODAS las unidades con «Impact Hits (X)» (Core p.99 / FAQ Core p.172: se resuelven contra la unidad cargada al elegir el combate).
 // Con todos los dados a 6 el nº de impactos es el máximo de la expresión del libro (D3→3, D6→6, +k) y, si la regla es «por modelo», se multiplica por los modelos de la fila (hasta el Frente).
-// Se lee el nº de impactos del registro. MUT=N: el oráculo suma un impacto de más · MUT=M: ignora «por modelo».
+// Se lee el nº de impactos del registro. MUT=N: el oráculo suma un impacto de más · MUT=M: ignora «por modelo» · MUT=S: espera una Fuerza distinta.
 import { dims } from '../../../app/js/geom.js';
 import { R, DATA, game, U, cur, engage, charged, diceAll, asks } from '../auto/behavior/lib3.mjs';
 const MUT = process.env.MUT || '';
 let checks = 0, fallos = 0; const bad = (m) => { if (fallos++ < (+process.env.MAXF || 25)) console.log('FALLO', m); };
 const max = (e) => { const m = /^(?:(\d*)D([36]))?(?:\+?(\d+))?$/.exec(String(e).replace(/\s/g, '')); if (!m) return NaN; return (m[2] ? (+m[1] || 1) * +m[2] : 0) + (+m[3] || 0); };
-let n = 0, omit = 0;
+// «asks» con las ventanas de aviso activadas: así se lee el texto «causa automáticamente N impactos de Fuerza S y Penetración −P» que ve el jugador.
+function asksAck(s0, f) { const needs = []; const ans = {}; for (let k = 0; k < 60; k++) { const c = structuredClone(s0); c.ans = { ...ans }; c.askMode = { 0: true, 1: true, ack: { 0: true, 1: true } }; const dq = [...(globalThis.__DQ || [])]; try { const r = f(c); c.askMode = null; c.ans = null; return { r, needs }; } catch (e) { globalThis.__DQ = dq; if (!e.need) throw e; needs.push(e.need); ans[e.need.k] = e.need.dflt ?? e.need.opts?.[0]?.[0]; } } throw new Error('demasiados popups'); }
+let n = 0, omit = 0, nSA = 0;
 for (const [t, d] of Object.entries(DATA.UNITS)) {
   if (!d.impact || d.impact.n === undefined) continue;
   const f0 = d.faction === 'merc' ? 'empire' : d.faction; let s, a, b;
   try { s = game([{ type: t, models: 3 }], [{ type: 'orc_boyz', models: 30 }], { f: [f0, f0 === 'orcs' ? 'empire' : 'orcs'], phase: 'combat', active: 0 }); a = U(s, t, 0); b = U(s, 'orc_boyz', 1); engage(s, a, b, 'front'); charged(s, a, b, 5); } catch (e) { omit++; continue; }
   if ((a.sr || d.sr || []).includes('incorp') || (d.sr || []).includes('incorp')) { omit++; continue; }
   a.impactPend = { t: b.id, dist: 6 }; cur(s); diceAll(6); const mod = a.models, files = Math.max(1, Math.min(a.models, dims(a).files || a.files || 1));
-  let r; try { r = asks(s, (c) => { const ev = []; cur(c); c.phase = 'combat'; R.resolveCombats(c, ev); return ev; }, [0, 1]); } catch (e) { bad(`${t}: error ${e.message}`); continue; }
+  let r; try { r = asksAck(s, (c) => { const ev = []; cur(c); c.phase = 'combat'; R.resolveCombats(c, ev); return ev; }); } catch (e) { bad(`${t}: error ${e.message}`); continue; }
+  { const av = r.needs.find((q) => q.ack && /:ack:imp:/.test(q.k) && !/r#/.test(q.k)); const m2 = av && /de Fuerza (\d+)(?: y Penetración −(\d+))?/.exec(av.msg);
+    const sr = d.sr || []; if (m2 && !sr.includes('ogreCharge') && !sr.includes('whirlDeath')) { let ap = d.impact.ap || 0; if (d.tt === 'heavyChar') ap = Math.max(ap, 2); if (sr.includes('stampede')) ap = 2; if (sr.includes('thunderCharge')) ap = Math.max(ap, 2); if (sr.includes('mournfangCharge')) ap = Math.max(ap, 1);
+      const wS = d.impact.S + (MUT === 'S' ? 1 : 0); nSA++; checks += 2; if (+m2[1] !== wS) bad(`${t}: impactos de F${m2[1]}, el libro F${wS}`); if (+(m2[2] || 0) !== ap) bad(`${t}: impactos con Penetración −${m2[2] || 0}, el libro −${ap}`); } else if (!m2) { bad(`${t}: no hay ventana de aviso de impactos de carga`); } }
   const lin = (r.r || []).map((e) => e.msg || '').find((m) => m.startsWith('Impactos de carga de ' + a.name)); const x = lin && /: (\d+) impactos/.exec(lin);
   const want = max(d.impact.n) * (MUT === 'M' ? 1 : d.impact.perModel ? files : 1) + (MUT === 'N' ? 1 : 0); n++; checks++;
   const sr = (d.sr || []); if (!x) { bad(`${t}: no hay Impactos de carga (esperaba ${want}; reglas ${sr.join(',')})`); continue; }
   if (+x[1] !== want) bad(`${t}: ${x[1]} impactos de carga con ${mod} modelos (frente ${files}), el libro ${want} (${d.impact.n}${d.impact.perModel ? ' por modelo' : ''})`);
 }
-console.log(`unidades con Impactos de carga comprobadas: ${n} (omitidas: ${omit})`);
+console.log(`unidades con Impactos de carga comprobadas: ${n} (omitidas: ${omit}); con Fuerza y Penetración leídas de la ventana de aviso: ${nSA}`);
 console.log('Cubierto: nº de impactos de carga de cada unidad con «Impact Hits» (expresión del libro con dados a 6, por modelo hasta el Frente); resolución contra la unidad cargada al elegir el combate.');
-console.log('LÍMITE ABIERTO: Fuerza y Penetración de los impactos (solo anunciadas en la ventana, no en el registro), Impactos del jinete por objeto (oráculo 77) y reglas que los modifican (Estampida, Carga ogra, Carga atronadora…) quedan fuera de este barrido.');
+console.log('LÍMITE ABIERTO: Perforación y Ataques flamígeros de los impactos, Carga ogra y Torbellino de muerte (su Penetración sale de otra regla), Impactos del jinete por objeto (oráculo 77) y reglas que los modifican (Estampida, Carga ogra, Carga atronadora…) quedan fuera de este barrido.');
 console.log(`Oráculo 113 (impactos de carga): ${checks} comprobaciones · ${fallos} fallos`); process.exit(fallos ? 1 : 0);
