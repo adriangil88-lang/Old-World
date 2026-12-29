@@ -97,7 +97,27 @@ for (const [t, d] of Object.entries(DATA.UNITS)) {
   }
 }
 console.log(`Carga ogra de personajes unidos: ${nOJ} casos`);
+// Personajes con MONTURA propia unidos a una unidad (v1076): los Impactos de la montura los hace el personaje aparte de los de la unidad (FAQ Core p.12); F y Penetración de la montura (+ filas si lleva Carga ogra).
+let nMJ = 0;
+for (const [t, d] of Object.entries(DATA.UNITS)) {
+  if (d.cat !== 'char' || d.tt !== 'char' || !d.impact || !d.mount || (d.sr || []).some((q) => ['loner', 'chariot'].includes(q))) continue; // los personajes en carro no se unen a unidades
+  for (const models of ((d.sr || []).includes('ogreCharge') ? [3, 9] : [3])) {
+    globalThis.__DF = undefined; globalThis.__DQ = []; Object.assign(DEFo, keepD); delete DEFo.regen;
+    try { const s = game([{ type: 'ok_bulls', models }, { type: t, models: 1 }], [{ type: 'orc_boyz', models: 30 }], { f: ['ok', 'orcs'], phase: 'combat', active: 0 }); const a = U(s, 'ok_bulls', 0), c = U(s, t, 0), b = U(s, 'orc_boyz', 1); join(s, c, a); engage(s, a, b, 'front'); charged(s, a, b, 5); a.impactPend = { t: b.id, dist: 6 }; cur(s); diceAll(6);
+      const r = asksAck(s, (cc) => { const ev = []; cur(cc); cc.phase = 'combat'; R.resolveCombats(cc, ev); return ev; });
+      const av = r.needs.find((q) => q.ack && /:ack:imp:/.test(q.k) && q.msg.startsWith(c.name + ' ha cargado')); const m2 = av && /causa automáticamente (\d+) impactos? de Fuerza (\d+)(?: y Penetración −(\d+))?/.exec(av.msg); nMJ++; checks += 3;
+      const lin0 = r.r.map((e) => e.msg || '').find((m) => m.startsWith('Impactos de carga de ' + c.name)); const x0 = lin0 && /: (\d+) impactos/.exec(lin0);
+      if (!m2) { /* sin ventana de aviso propia: se comprueba al menos el nº de impactos del registro */ if (!x0 || +x0[1] !== max(d.impact.n)) bad(`${t} (con montura) unido a ${models} Toros Ogro: ${x0 ? x0[1] : 'ningún'} Impactos de carga propios, el libro ${max(d.impact.n)}`); continue; }
+      const rb = (d.sr || []).includes('ogreCharge') && models === 9 ? 2 : 0, wantAp = (d.impact.ap || 0) + rb + (MUT === 'Q' ? 1 : 0), wantN = max(d.impact.n);
+      if (+m2[3] !== wantAp && !(wantAp === 0 && m2[3] === undefined)) bad(`${t} con montura: Penetración −${m2[3] || 0}, el libro −${wantAp}`);
+      if (+m2[2] !== d.impact.S) bad(`${t} con montura: impactos propios con F${m2[2]}, el libro F${d.impact.S}`);
+      const lin = r.r.map((e) => e.msg || '').find((m) => m.startsWith('Impactos de carga de ' + c.name)); const x = lin && /: (\d+) impactos/.exec(lin); if (!x || +x[1] !== wantN) bad(`${t} con montura: ${x ? x[1] : 'ningún'} impactos propios con dados a 6, el libro ${wantN} (${d.impact.n})`);
+    } catch (e) { bad(`${t}: error ${e.message}`); } finally { Object.assign(DEFo, keepD); delete DEFo.regen; }
+  }
+}
+console.log(`Personajes con montura propia unidos: ${nMJ} casos`);
+
 console.log(`unidades con Impactos de carga comprobadas: ${n} (omitidas: ${omit}); con Fuerza y Penetración leídas de la ventana de aviso: ${nSA}`);
 console.log('Cubierto: nº de impactos de carga de cada unidad con «Impact Hits» (expresión del libro con dados a 6, por modelo hasta el Frente); resolución contra la unidad cargada al elegir el combate.');
-console.log('Cubierto: Perforación (Armour Bane) de los impactos con 6 natural para herir y Ataques flamígeros de los impactos (los Inflamables no regeneran) y Torbellino de muerte (perfil de las cuchillas con Armas de gromril −1 y 4+ siempre hiere). Carga ogra de los personajes unidos (Impactos propios aparte y bonificación por filas de la unidad). LÍMITE ABIERTO: Impactos de personajes unidos con montura propia, Impactos del jinete por objeto (oráculo 77) y reglas que los modifican (Estampida, Carga ogra, Carga atronadora…) quedan fuera de este barrido.');
+console.log('Cubierto: Perforación (Armour Bane) de los impactos con 6 natural para herir y Ataques flamígeros de los impactos (los Inflamables no regeneran) y Torbellino de muerte (perfil de las cuchillas con Armas de gromril −1 y 4+ siempre hiere). Carga ogra de los personajes unidos (Impactos propios aparte y bonificación por filas de la unidad). Impactos de los personajes con montura propia unidos (Carnicero con Caldero, Heraldo de Khorne en Juggernaut…: nº, F y Penetración). LÍMITE ABIERTO: Impactos del jinete por objeto (oráculo 77) y reglas que los modifican (Estampida, Carga atronadora…) quedan fuera de este barrido; los personajes en carro no se unen a unidades.');
 console.log(`Oráculo 113 (impactos de carga): ${checks} comprobaciones · ${fallos} fallos`); process.exit(fallos ? 1 : 0);

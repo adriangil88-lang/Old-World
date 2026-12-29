@@ -213,7 +213,7 @@ for m in B R; do MUT=$m node rules/verif/oraculo2/perfil111.mjs >/dev/null 2>&1 
 echo "== oráculo 112 (armas con reglas propias)"; node rules/verif/oraculo2/armas112.mjs > /tmp/smoke_m112.txt 2>&1 || { fail=1; head -5 /tmp/smoke_m112.txt; }; grep "^Oráculo 112" /tmp/smoke_m112.txt
 for m in S P E F D W H A G; do MUT=$m node rules/verif/oraculo2/armas112.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 112 NO se detecta"; fail=1; }; done
 echo "== oráculo 113 (impactos de carga)"; node rules/verif/oraculo2/impactos113.mjs > /tmp/smoke_m113.txt 2>&1 || { fail=1; head -5 /tmp/smoke_m113.txt; }; grep "^Oráculo 113" /tmp/smoke_m113.txt
-for m in M N S O B F W J; do MUT=$m node rules/verif/oraculo2/impactos113.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 113 NO se detecta"; fail=1; }; done
+for m in M N S O B F W J Q; do MUT=$m node rules/verif/oraculo2/impactos113.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 113 NO se detecta"; fail=1; }; done
 echo "== oráculo 114 (pisotón)"; node rules/verif/oraculo2/pisoton114.mjs > /tmp/smoke_m114.txt 2>&1 || { fail=1; head -5 /tmp/smoke_m114.txt; }; grep "^Oráculo 114" /tmp/smoke_m114.txt
 for m in N S P M W O; do MUT=$m node rules/verif/oraculo2/pisoton114.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 114 NO se detecta"; fail=1; }; done
 echo "== oráculo 115 (ranuras de ataque)"; node rules/verif/oraculo2/ranuras115.mjs > /tmp/smoke_m115.txt 2>&1 || { fail=1; head -5 /tmp/smoke_m115.txt; }; grep "^Oráculo 115" /tmp/smoke_m115.txt
