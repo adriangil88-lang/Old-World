@@ -23,7 +23,7 @@ ck(opened, 'hay botones 👁 en las opciones');
 const heads = await p.evaluate(() => [...document.querySelectorAll('.ed b')].map((x) => x.textContent.trim()).filter((t) => /^(Armas|Disparo|Armadura|Opciones|Montura):$/.test(t)));
 ck(heads.length >= 1, 'secciones: ' + heads.join(' '));
 const eye = await p.$('button.eye[data-w="o"]'); await eye.click(); await p.waitForTimeout(200);
-const t = await p.evaluate(() => document.querySelector('#modal')?.innerText || '');
+const t = await p.evaluate(() => [...document.querySelectorAll('.pvov.inf')].map((n) => n.innerText).join(' ') || document.querySelector('#modal')?.innerText || '');
 ck(/Ventajas|Inconvenientes|Qué cambia/.test(t), 'el informe explica qué cambia / ventajas / inconvenientes');
 await p.evaluate(() => document.getElementById('infClose')?.click());
 ck(errs.length === 0, 'sin errores de página ' + errs.join(' | ')); await b.close();
