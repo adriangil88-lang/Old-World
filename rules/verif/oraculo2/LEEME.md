@@ -837,5 +837,6 @@ Core p.204: cada ranura de los datos (tripulación, monturas, fauces…) fija cu
 - **Bloque E (v1076)**: Hidra de Guerra con 1–5 Heridas: Ataques = A + Heridas restantes (fauces) + 2 Cuidadores a F3. **Defecto real corregido (v1076)**: los impactos del Pisotón se sumaban a la estadística de herir de la línea «golpea a» (p. ej. «5 ataques, 5 impactos … 6 de 8 impactos hieren»); ahora el pisotón se resuelve aparte. MUT=H detectada.
 - **Bloque F (v1076)**: Heraldo de Khorne en Juggernaut (fcR): Carga furiosa* (+1 Ataque solo del Heraldo) y F+1 de Daemon de Khorne al cargar (no de la montura); MUT=K detectada.
 - **Bloque G (v1076)**: Horno de la Plaga con su Gran Incensario (T−1 a ≤3"): Sacerdote 3 Ataques (+1 Frenesí al cargar) y Monjes 6 a F3; MUT=P detectada.
-- **LÍMITE ABIERTO del oráculo 115** (quedan 6 de las 22 listadas): arácnidos (Arachnarok, Oddnob) y escorpiones (per/opt: arma opcional elegida por el jugador, veneno con 6 natural), tropas de retaguardia y cuidadores de otros monstruos; con dados bajos el reparto de las xRand no se comprueba (no impacta).
+- **Bloque H (v1076)**: Escorpión de las Tumbas: 3 Ataques de pinzas (Penetración −2, Golpe letal, Matamonstruos) + 1 de aguijón (envenenado, Golpear primero, sin Penetración); MUT=E detectada.
+- **LÍMITE ABIERTO del oráculo 115** (quedan 5 de las 22 listadas): arácnidos (Arachnarok, Oddnob: arma opcional y veneno con 6 natural), tropas de retaguardia y cuidadores de otros monstruos; con dados bajos el reparto de las xRand no se comprueba (no impacta).
 
