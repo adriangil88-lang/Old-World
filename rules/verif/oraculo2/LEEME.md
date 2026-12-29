@@ -840,5 +840,6 @@ Core p.204: cada ranura de los datos (tripulación, monturas, fauces…) fija cu
 - **Bloque G (v1076)**: Horno de la Plaga con su Gran Incensario (T−1 a ≤3"): Sacerdote 3 Ataques (+1 Frenesí al cargar) y Monjes 6 a F3; MUT=P detectada.
 - **Bloque H (v1076)**: Escorpión de las Tumbas: 3 Ataques de pinzas (Penetración −2, Golpe letal, Matamonstruos) + 1 de aguijón (envenenado, Golpear primero, sin Penetración); MUT=E detectada.
 - **Bloque I (v1076)**: Arachnarok y Oddnob montado, cargando y sin cargar (araña 6 Ataques a F5, 1 puede ser el venom surge; tripulación 8 × F3 con +1 F al cargar; personaje con su F); MUT=A detectada. La elección del arma opcional por el jugador (venom surge) y el veneno con 6 natural no se cubren aquí.
-- **LÍMITE ABIERTO del oráculo 115** (quedan 3 de las 22 listadas, más lo anterior): tropas de retaguardia y cuidadores de otros monstruos, arma opcional elegida por el jugador y veneno con 6 natural de los arácnidos; con dados bajos el reparto de las xRand no se comprueba (no impacta).
+- **Bloque J (v1076)**: Kharibdyss con sus 2 Cuidadores (5 Ataques F7 + 2 F3); MUT=C detectada.
+- **LÍMITE ABIERTO del oráculo 115**: manadas del Bosque (cuidadores por cada 3 bestias) y tropas mixtas con retaguardia (Ungors, Matatrolls, Hueste de Khemri, Pastores de Garra), con la elección de arma opcional por el jugador y el veneno con 6 natural de los arácnidos; con dados bajos el reparto de las xRand no se comprueba (no impacta).
 
