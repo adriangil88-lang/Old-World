@@ -6468,7 +6468,7 @@ function reSpreadSk(s, u) {
 // FAQ Core p.11: Perforante (X) como regla especial PROPIA del modelo (no de un arma que lleve) también se aplica a Impactos y Pisotones. Se toma como propia la Perforación de un perfil natural (sin armas de mano/dos manos/mayal/alabarda). v899 C6b: `abW` marca el Perforante que el libro da a un ARMA con nombre (Merwyrm: «Lashing talons … Armour Bane (1)» no figura entre las reglas especiales del modelo), que por la FAQ no se aplica a Impactos ni Pisotones.
 const natAb = (u) => { const m = D(u).melee; return m && m.ab && !m.abW && !m.twoHands && !m.sb && !m.last && !m.apCharge && !m.dread && !m.flailF && !(D(u).sr || []).includes('gromrilW') ? m.ab : 0; };
 // Impactos de carga (FAQ p.172): se resuelven contra la unidad cargada al elegir el combate (paso 1.1), antes de los desafíos
-function chargeImpacts(s, u, t, dist, ev, riderPass = false) { // riderPass: FAQ Core p.12: los Impactos propios del jinete se hacen aparte de los de la montura/carro
+function chargeImpacts(s, u, t, dist, ev, riderPass = false, host = null) { // host: personaje unido a la unidad cargadora que tiene Impactos propios (Core p.99: los hacen los modelos que cargan; FAQ Core p.12: se resuelven aparte de los de la unidad) // riderPass: FAQ Core p.12: los Impactos propios del jinete se hacen aparte de los de la montura/carro
     if (u.chargeObsK === turnKey(s)) return; // FAQ: carga contra un defensor de obstáculo lineal bajo: sin contacto de peana con el enemigo, sin Impactos de carga
     const hb = [u, ...(u.joined || [])].find((x) => x.models > 0 && itemsOf(x).some((i) => i.headbutt));
     const ii = [u, ...(u.joined || [])].find((x) => x.models > 0 && itemsOf(x).some((i) => i.impactIt));
@@ -6476,7 +6476,7 @@ function chargeImpacts(s, u, t, dist, ev, riderPass = false) { // riderPass: FAQ
     if (imp && D(u).tt === 'heavyChar') imp = { ...imp, ap: Math.max(imp.ap || 0, 2) }; // Ruedas con guadañas (Core p.195): los Impactos de un carro pesado tienen Perforación -2
     if (imp && u.mark === 'tzeentch' && !chMarkGate(u, D(u))) imp = { ...imp, flaming: true }; // Marca de Tzeentch (rh.txt:3541+): los modelos marcados tienen Ataques flamígeros (también los Impactos de carga); en un personaje en carro solo si se ha pagado la Marca del carro
     if (imp && has(u, 'stampede')) imp = { ...imp, ap: 2 }; // Estampida (Enanos del Caos Legacy): los Impactos tienen Penetración -2
-    if (imp && has(u, 'ogreCharge')) imp = { ...imp, ap: (imp.ap || 0) + rankBonus(u) };
+    if (imp && has(u, 'ogreCharge')) imp = { ...imp, ap: (imp.ap || 0) + rankBonus(host || u) }; // Carga ogra: «bonificación por filas de la unidad (o de la unidad a la que se ha unido el personaje)»
     if (imp && has(u, 'thunderCharge')) imp = { ...imp, ap: Math.max(imp.ap || 0, 2) };
     if (imp && has(u, 'mournfangCharge')) imp = { ...imp, ap: Math.max(imp.ap || 0, 1), ab: Math.max(imp.ab || 0, 1) };
     if (imp && itemsOf(u).some((i) => i.rulership)) imp = { ...imp, ap: Math.max(imp.ap || 0, 2), magical: true }; // Icono del Gobierno: Penetración −2 y Ataques mágicos
@@ -6490,7 +6490,8 @@ function chargeImpacts(s, u, t, dist, ev, riderPass = false) { // riderPass: FAQ
       if (t.models > 0 && has(u, 'crushBulk')) { const [ca, cb] = rollPsy(s, t); if (!(ca === 1 && cb === 1) && ((ca === 6 && cb === 6) || ca + cb > psyLd(s, t))) { t.disrupted = true; logE(ev, `${t.name}: la Mole aplastante de ${u.name} la deja Desorganizada`, { k: 'hold', id: t.id, owner: t.owner }); } } // Mole aplastante: chequeo de Liderazgo o Desorganizada
       if (t.models <= 0) { destroy(s, t, ev); friendsPanicDestroyed(s, t, ev); u.chargeOK = false; }
     }
-    if (!riderPass && (ii || hb) && D(u).impact && t.models > 0 && u.models > 0) chargeImpacts(s, u, t, dist, ev, true); // Impactos propios del jinete (objeto), aparte de los de la montura
+    if (!riderPass && !host && (ii || hb) && D(u).impact && t.models > 0 && u.models > 0) chargeImpacts(s, u, t, dist, ev, true); // Impactos propios del jinete (objeto), aparte de los de la montura
+    if (!riderPass && !host && !fx(u, 'incorp')) for (const m of joinedLive(u)) if (m.models > 0 && D(m).impact && t.models > 0 && u.models > 0) chargeImpacts(s, m, t, dist, ev, false, u); // v1074: los personajes unidos con Impactos propios (p. ej. Tirano Ogro con Toros Ogros) los hacen aparte de los de la unidad
 }
 
 // doCharge se ejecuta de una vez; doChargeG es un generador que cede el control tras resolver las reacciones (Core p.117-121: todas las reacciones antes de mover ninguna carga)

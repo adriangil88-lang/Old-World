@@ -2,7 +2,7 @@
 // Con todos los dados a 6 el nº de impactos es el máximo de la expresión del libro (D3→3, D6→6, +k) y, si la regla es «por modelo», se multiplica por los modelos de la fila (hasta el Frente).
 // Se lee el nº de impactos del registro. MUT=N: el oráculo suma un impacto de más · MUT=M: ignora «por modelo» · MUT=S: espera una Fuerza distinta.
 import { dims } from '../../../app/js/geom.js';
-import { R, DATA, game, U, cur, engage, charged, diceAll, asks } from '../auto/behavior/lib3.mjs';
+import { R, DATA, game, U, cur, engage, charged, diceAll, asks, join } from '../auto/behavior/lib3.mjs';
 const MUT = process.env.MUT || '';
 let checks = 0, fallos = 0; const bad = (m) => { if (fallos++ < (+process.env.MAXF || 25)) console.log('FALLO', m); };
 const max = (e) => { const m = /^(?:(\d*)D([36]))?(?:\+?(\d+))?$/.exec(String(e).replace(/\s/g, '')); if (!m) return NaN; return (m[2] ? (+m[1] || 1) * +m[2] : 0) + (+m[3] || 0); };
@@ -78,7 +78,26 @@ for (const [t, d] of Object.entries(DATA.UNITS).filter(([k, v]) => (v.sr || []).
   } catch (e) { bad(`${t}: error ${e.message}`); } finally { Object.assign(DEFo, keepD); delete DEFo.regen; }
 }
 console.log(`Torbellino de muerte: ${nWd} unidades`);
+
+// Carga ogra de los PERSONAJES unidos (v1074): sus Impactos propios se hacen aparte de los de la unidad (FAQ Core p.12) y su Penetración mejora con la bonificación por filas de la unidad a la que se han unido (aj_ogres «…or, in the case of characters, the current Rank Bonus of any unit they have joined»).
+let nOJ = 0;
+for (const [t, d] of Object.entries(DATA.UNITS)) {
+  if (!(d.sr || []).includes('ogreCharge') || d.cat !== 'char' || !d.impact || (d.sr || []).includes('loner') || d.mount) continue;
+  for (const models of [3, 9]) {
+    globalThis.__DF = undefined; globalThis.__DQ = [];
+    try { const s = game([{ type: 'ok_bulls', models }, { type: t, models: 1 }], [{ type: 'orc_boyz', models: 30 }], { f: ['ok', 'orcs'], phase: 'combat', active: 0 }); const a = U(s, 'ok_bulls', 0), c = U(s, t, 0), b = U(s, 'orc_boyz', 1); join(s, c, a); engage(s, a, b, 'front'); charged(s, a, b, 5); a.impactPend = { t: b.id, dist: 6 }; cur(s); diceAll(6);
+      const r = asksAck(s, (cc) => { const ev = []; cur(cc); cc.phase = 'combat'; R.resolveCombats(cc, ev); return ev; });
+      const av = r.needs.find((q) => q.ack && /:ack:imp:/.test(q.k) && q.msg.startsWith(c.name + ' ha cargado')); const m2 = av && /causa automáticamente (\d+) impactos? de Fuerza (\d+)(?: y Penetración −(\d+))?/.exec(av.msg); nOJ++; checks += 3;
+      if (!m2) { bad(`${t} unido a ${models} Toros Ogro: no hace Impactos de carga propios (el libro: los hace aparte de los de la unidad)`); continue; }
+      const rb = models === 9 ? 2 : 0, wantAp = (d.impact.ap || 0) + rb + (MUT === 'J' ? 1 : 0), wantN = max(d.impact.n);
+      if (+m2[3] !== wantAp && !(wantAp === 0 && m2[3] === undefined)) bad(`${t} unido a ${models} Toros Ogro: Penetración −${m2[3] || 0}, el libro −${wantAp} (base ${d.impact.ap || 0} + filas ${rb})`);
+      if (+m2[2] !== d.impact.S) bad(`${t}: impactos propios con F${m2[2]}, el libro F${d.impact.S}`);
+      const lin = r.r.map((e) => e.msg || '').find((m) => m.startsWith('Impactos de carga de ' + c.name)); const x = lin && /: (\d+) impactos/.exec(lin); if (!x || +x[1] !== wantN) bad(`${t}: ${x ? x[1] : 'ningún'} impactos propios con dados a 6, el libro ${wantN} (${d.impact.n})`);
+    } catch (e) { bad(`${t}: error ${e.message}`); }
+  }
+}
+console.log(`Carga ogra de personajes unidos: ${nOJ} casos`);
 console.log(`unidades con Impactos de carga comprobadas: ${n} (omitidas: ${omit}); con Fuerza y Penetración leídas de la ventana de aviso: ${nSA}`);
 console.log('Cubierto: nº de impactos de carga de cada unidad con «Impact Hits» (expresión del libro con dados a 6, por modelo hasta el Frente); resolución contra la unidad cargada al elegir el combate.');
-console.log('Cubierto: Perforación (Armour Bane) de los impactos con 6 natural para herir y Ataques flamígeros de los impactos (los Inflamables no regeneran) y Torbellino de muerte (perfil de las cuchillas con Armas de gromril −1 y 4+ siempre hiere). LÍMITE ABIERTO: Carga ogra de los personajes (usa la bonificación por filas de la unidad a la que se han unido), Impactos del jinete por objeto (oráculo 77) y reglas que los modifican (Estampida, Carga ogra, Carga atronadora…) quedan fuera de este barrido.');
+console.log('Cubierto: Perforación (Armour Bane) de los impactos con 6 natural para herir y Ataques flamígeros de los impactos (los Inflamables no regeneran) y Torbellino de muerte (perfil de las cuchillas con Armas de gromril −1 y 4+ siempre hiere). Carga ogra de los personajes unidos (Impactos propios aparte y bonificación por filas de la unidad). LÍMITE ABIERTO: Impactos de personajes unidos con montura propia, Impactos del jinete por objeto (oráculo 77) y reglas que los modifican (Estampida, Carga ogra, Carga atronadora…) quedan fuera de este barrido.');
 console.log(`Oráculo 113 (impactos de carga): ${checks} comprobaciones · ${fallos} fallos`); process.exit(fallos ? 1 : 0);
