@@ -1,0 +1,58 @@
+// Oráculo 112 (independiente) — PERFIL EFECTIVO DE LAS ARMAS CON REGLAS PROPIAS (cierra el límite del 104: «armas con reglas propias»).
+// Cada arma cuerpo a cuerpo distinta de los datos (unidades y opciones de equipo) se monta en una unidad patrón (F3, A1) contra un enemigo patrón y se compara el perfil
+// que el motor usa en cada golpe (F, Penetración, Perforación, Ataques por modelo, Heridas múltiples, sin armadura) con el cálculo del libro y las FAQ:
+//  F+X (sb) siempre, salvo: Mayal/Maza (flailF), Mayal de los Reyes Conquistados (sbCharge) y Tormenta Furiosa (chargedS) solo contra los modelos cargados este turno (FAQ 1.5.2, FAQ RH),
+//  Incensario de plaga (firstRound) y flailFirst solo en la primera ronda; Alabarda (apCharge): Penetración extra contra los cargados; Mayal: Perforación (abCharge) solo al cargar;
+//  arma adicional (extra): +Ataques por modelo; mw: Heridas múltiples; noArm: ignora armadura.
+// MUT=S: el oráculo ignora la F+X del arma · MUT=P: ignora la Penetración extra de carga · MUT=E: ignora el arma adicional · MUT=F: trata el mayal como arma que siempre da F+X.
+import { R, DATA, game, U, cur, engage, charged, prof } from '../auto/behavior/lib3.mjs';
+const MUT = process.env.MUT || '';
+let checks = 0, fallos = 0; const bad = (m) => { if (fallos++ < (+process.env.MAXF || 25)) console.log('FALLO', m); };
+const armas = new Map(); const add = (m, quien) => { if (!m || typeof m !== 'object') return; const k = JSON.stringify(Object.entries(m).sort()); if (!armas.has(k)) armas.set(k, { m, quien }); };
+for (const [t, d] of Object.entries(DATA.UNITS)) { add(d.melee, t); for (const o of d.opts || []) add(o.patch?.melee, t + '/' + o.id); }
+const OK = new Set(['sb', 'ap', 'ab', 'twoHands', 'thrust', 'last', 'extra', 'mw', 'magical', 'name', 'whip', 'abW', 'maw', 'dread', 'wsW', 'firstRound', 'rr1', 'noArm', 'noRegen', 'mwMon', 'parry', 'artS', 'flaming', 'chargedS', 'extraD3', 'sbCharge', 'flailF', 'abCharge', 'apCharge', 'flailFirst']);
+const A = DATA.UNITS.state_troops, keepM = A.melee, S0 = A.S, A0 = A.A; let n = 0, omit = 0;
+for (const { m, quien } of armas.values()) {
+  if (!Object.keys(m).every((k) => OK.has(k)) || m.artS || m.extraD3 || m.maw) { omit++; continue; }
+  for (const modo of ['sin-carga', 'carga', 'segunda-ronda']) {
+    A.melee = { ...m }; let s, a, b, p;
+    try { s = game([{ type: 'state_troops', models: 10 }], [{ type: 'orc_boyz', models: 20 }], { f: ['empire', 'orcs'], phase: 'combat', active: 0 }); a = U(s, 'state_troops', 0); b = U(s, 'orc_boyz', 1); a.files = 5; engage(s, a, b, 'front'); if (modo === 'carga') charged(s, a, b, 5); if (modo === 'segunda-ronda') a.fought = true; p = prof(s, a, b); } catch (e) { bad(`${quien}: no se pudo montar (${e.message})`); continue; } finally { A.melee = keepM; }
+    const ch = modo === 'carga', sb = m.sb || 0;
+    let S = S0 + sb; const soloCarga = (m.flailF || m.sbCharge || m.chargedS); if (soloCarga && !ch && !(MUT === 'F' && m.flailF)) S = S0; if ((m.firstRound || m.flailFirst) && modo === 'segunda-ronda') S = S0; if (MUT === 'S') S = S0;
+    const ap = (m.ap || 0) + (ch && !(MUT === 'P') ? m.apCharge || 0 : 0), ab = Math.max(m.ab || 0, ch ? m.abCharge || 0 : 0);
+    const a1 = 1 + (MUT === 'E' ? 0 : m.extra || 0), mw = m.mw ? String(m.mw) : '0';
+    const q = `${quien} ${JSON.stringify(m)} (${modo})`; n++;
+    checks++; if (p.S !== Math.max(1, S)) bad(`${q}: el motor pega con F${p.S}, el libro F${Math.max(1, S)}`);
+    checks++; if ((p.ap || 0) !== ap) bad(`${q}: Penetración ${p.ap}, el libro ${ap}`);
+    checks++; if ((p.ab || 0) !== ab) bad(`${q}: Perforación ${p.ab}, el libro ${ab}`);
+    checks++; if (p.fs.a !== a1) bad(`${q}: ${p.fs.a} Ataques por modelo, el libro ${a1}`);
+    checks++; if (String(p.mw || 0) !== mw) bad(`${q}: Heridas múltiples ${p.mw}, el libro ${mw}`);
+    checks++; if (!!m.noArm !== !!p.noArm) bad(`${q}: ignorar armadura ${p.noArm}, el libro ${!!m.noArm}`);
+  }
+}
+
+// Parte B: objetos mágicos y armas de equipo de los datos que solo alteran F/Penetración/Perforación (S, chS, setS, ap, chAp, ab): equipados solos en la unidad patrón, sin y con carga.
+const NEUTRO = new Set(['name', 'cat', 'cost', 'text', 'fac', 'bm', 'S', 'chS', 'setS', 'ap', 'chAp', 'ab', 'twoH', 'dup', 'list', 'star', 'rune', 'hand', 'prof', 'kb', 'kb5', 'flaming', 'slow', 'mw', 'grant', 'bz6', 'bz6w', 'noRegenW', 'hatredFac', 'regen', 'wnd', 'rr1W', 'antiUndead', 'dagger', 'aeons', 'liche', 'rhOnly', 'heal', 'kbFlam', 'kbDuel5', 'align', 'mut', 'conqV', 'footOnly', 'mcOnly', 'onFoot', 'infOnly', 'cmdUse', 'A', 'firstS', 'chargeS', 'chAb', 'noSaves', 'chA']);
+let nB = 0, omB = 0;
+for (const [id, it] of Object.entries(DATA.ITEMS || {})) {
+  if (!(it.S || it.chS || it.setS || it.ap || it.chAp || it.ab)) continue;
+  if (!Object.keys(it).every((k) => NEUTRO.has(k))) { omB++; (globalThis.__OM = globalThis.__OM || []).push(id + ':' + Object.keys(it).filter((k) => !NEUTRO.has(k)).join('+')); continue; }
+  for (const ch of [false, true]) {
+    let p; A.melee = { ...keepM }; try { const s = game([{ type: 'state_troops', models: 10 }], [{ type: 'orc_boyz', models: 20 }], { f: ['empire', 'orcs'], phase: 'combat', active: 0 }); const a = U(s, 'state_troops', 0), b = U(s, 'orc_boyz', 1); a.files = 5; a.items = [id]; engage(s, a, b, 'front'); if (ch) charged(s, a, b, 5); p = prof(s, a, b); } catch (e) { bad(`objeto ${id}: no se pudo montar (${e.message})`); continue; }
+    const S = it.setS ? Math.max(S0, it.setS) : S0 + (MUT === 'S' ? 0 : it.S || 0) + (ch ? it.chS || 0 : 0) + (it.firstS && (!it.chargeS || ch) ? it.firstS : 0), ap = (it.ap || 0) + (ch && MUT !== 'P' ? it.chAp || 0 : 0);
+    const q = `objeto ${id} «${it.name}» (${ch ? 'carga' : 'sin carga'})`; nB++;
+    checks++; if (p.S !== S) bad(`${q}: F${p.S}, el texto da F${S}`);
+    checks++; if ((p.ap || 0) !== ap) bad(`${q}: Penetración ${p.ap}, el texto da ${ap}`);
+    checks++; const abx = Math.max(it.ab || 0, ch ? it.chAb || 0 : 0); if ((p.ab || 0) < abx) bad(`${q}: Perforación ${p.ab}, el texto da ≥${abx}`);
+    if (it.A !== undefined || it.chA) { // el Ataque del objeto es del portador: unidad de un solo modelo
+      let p1; try { const s1 = game([{ type: 'state_troops', models: 10 }], [{ type: 'orc_boyz', models: 20 }], { f: ['empire', 'orcs'], phase: 'combat', active: 0 }); const a1 = U(s1, 'state_troops', 0), b1 = U(s1, 'orc_boyz', 1); a1.models = 1; a1.wounds = 1; a1.files = 1; a1.items = [id]; engage(s1, a1, b1, 'front'); if (ch) charged(s1, a1, b1, 5); p1 = prof(s1, a1, b1); } catch (e) { bad(`${q}: no se pudo montar (${e.message})`); continue; }
+      checks++; const atkx = 1 + (MUT === 'E' ? 0 : it.A || 0) + (ch ? it.chA || 0 : 0); if (p1.atk !== atkx) bad(`${q}: ${p1.atk} Ataques del portador, el texto da ${atkx}`); }
+    if (it.noSaves) { checks++; if (!p.noArm) bad(`${q}: debe ignorar salvaciones`); }
+  }
+}
+if (process.env.OMIT) console.log(globalThis.__OM.join(' '));
+console.log(`objetos de arma comprobados: ${nB / 2} (omitidos por reglas ajenas al perfil: ${omB})`);
+console.log(`armas distintas comprobadas: ${n / 3} (omitidas por reglas ajenas al perfil: ${omit})`);
+console.log('Cubierto: perfil efectivo (F, Penetración, Perforación, Ataques, Heridas múltiples, sin armadura) de cada arma cuerpo a cuerpo de los datos y de las opciones de equipo, sin carga, cargando y en segunda ronda (FAQ 1.5.2, FAQ RH, FAQ AJ Caos).');
+console.log('LÍMITE ABIERTO: armas a distancia, látigo (whip), Fuerza de fragua (artS), Ataques D3 (extraD3), fauces (maw), 48 objetos con reglas propias (al herir, D3, tablas, solo con montura) y armas combinadas con montura o reglas de unidad quedan fuera de este barrido (las cubren los oráculos 3–8, 13, 42, 43, 87–89).');
+console.log(`Oráculo 112 (armas con reglas propias): ${checks} comprobaciones · ${fallos} fallos`); process.exit(fallos ? 1 : 0);
