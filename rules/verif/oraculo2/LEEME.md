@@ -847,3 +847,6 @@ Core p.204: cada ranura de los datos (tripulación, monturas, fauces…) fija cu
 - **Bloque J (v1076)**: Kharibdyss con sus 2 Cuidadores (5 Ataques F7 + 2 F3); MUT=C detectada.
 - **LÍMITE ABIERTO del oráculo 115**: manadas del Bosque (cuidadores por cada 3 bestias) y tropas mixtas con retaguardia (Ungors, Matatrolls, Hueste de Khemri, Pastores de Garra), con la elección de arma opcional por el jugador y el veneno con 6 natural de los arácnidos; con dados bajos el reparto de las xRand no se comprueba (no impacta).
 
+## Oráculo 116 — Mazo del Trueno (`trueno116.mjs`)
+- Cuenta los impactos bajo la plantilla de 3" con la geometría real de las peanas (entera/agujero = impacto; parcial = 4+; con dados a 6 todo el que toca) y exige que una tirada de impactar fallada no descargue. MUT=N, F, H detectadas.
+- **LÍMITE ABIERTO**: la peana parcial con dado 1–3 (el arnés no separa ese dado de la tirada de impactar), el posicionamiento libre de la plantilla, unidades con campeón o personajes unidos y edificios.
