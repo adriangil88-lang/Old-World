@@ -37,7 +37,21 @@ for (const [t, d] of Object.entries(DATA.UNITS)) {
   }
 }
 console.log(`Carga ogra comprobada en ${nOC} casos (infantería monstruosa de 3 a 12 modelos; con 12 modelos en 3 columnas es una Marching Column sin bonificación)`);
+
+// Perforación (Armour Bane X) de los Impactos: con un 6 natural para herir la Penetración mejora X (core.txt:5268). Defensor de R3 y salvación 6−Pen: con Pen base se supera con un 6, con la mejora no; todos los dados a 6.
+let nAB = 0; const DEFo = DATA.UNITS.orc_boyz, keepD = { ...DEFo };
+for (const [t, d] of Object.entries(DATA.UNITS)) {
+  const sr = d.sr || []; const ab = (d.impact && d.impact.ab) || (sr.includes('mournfangCharge') && d.impact ? 1 : 0); if (!ab || !d.impact || sr.includes('whirlDeath') || sr.includes('incorp')) continue;
+  let ap = d.impact.ap || 0; if (sr.includes('mournfangCharge')) ap = Math.max(ap, 1); if (d.tt === 'heavyChar') ap = Math.max(ap, 2); if (sr.includes('thunderCharge') || sr.includes('stampede')) ap = Math.max(ap, 2); const Sv = 6 - ap; if (Sv < 2) continue;
+  const f0 = d.faction === 'merc' ? 'empire' : d.faction; globalThis.__DF = undefined; globalThis.__DQ = [];
+  try { Object.assign(DEFo, keepD, { T: 3, WS: 1, W: 1, arm: 'none', Sv, sr: ['closeOrder'], A: 0, I: 1 });
+    const s = game([{ type: t, models: 3 }], [{ type: 'orc_boyz', models: 30 }], { f: [f0, f0 === 'orcs' ? 'empire' : 'orcs'], phase: 'combat', active: 0 }); const a = U(s, t, 0), b = U(s, 'orc_boyz', 1); engage(s, a, b, 'front'); charged(s, a, b, 5); a.impactPend = { t: b.id, dist: 6 }; cur(s); diceAll(6); const ev = []; R.resolveCombats(s, ev);
+    const lin = ev.map((e) => e.msg || '').find((m) => m.startsWith('Impactos de carga de ' + a.name)); const x = lin && /: (\d+) impactos → (\d+) bajas/.exec(lin); nAB++; checks++;
+    if (!x) { bad(`${t}: sin impactos de carga con Perforación`); } else { const wantB = MUT === 'B' ? 0 : +x[1]; if (+x[2] !== wantB) bad(`${t}: Perforación (${ab}) con 6 natural: ${x[2]} bajas de ${x[1]} impactos con salvación ${Sv}+ y Penetración −${ap}; el libro: todas (Pen −${ap + ab} al sacar 6 y salvación ${Sv}+ ya no se supera)`); }
+  } catch (e) { bad(`${t}: error ${e.message}`); } finally { Object.assign(DEFo, keepD); }
+}
+console.log(`Perforación de los impactos (6 natural para herir): ${nAB} unidades`);
 console.log(`unidades con Impactos de carga comprobadas: ${n} (omitidas: ${omit}); con Fuerza y Penetración leídas de la ventana de aviso: ${nSA}`);
 console.log('Cubierto: nº de impactos de carga de cada unidad con «Impact Hits» (expresión del libro con dados a 6, por modelo hasta el Frente); resolución contra la unidad cargada al elegir el combate.');
-console.log('LÍMITE ABIERTO: Perforación y Ataques flamígeros de los impactos, Carga ogra de los personajes (usa la bonificación por filas de la unidad a la que se han unido) y Torbellino de muerte (su Penetración sale de otra regla), Impactos del jinete por objeto (oráculo 77) y reglas que los modifican (Estampida, Carga ogra, Carga atronadora…) quedan fuera de este barrido.');
+console.log('Cubierto: Perforación (Armour Bane) de los impactos con 6 natural para herir. LÍMITE ABIERTO: Ataques flamígeros de los impactos, Carga ogra de los personajes (usa la bonificación por filas de la unidad a la que se han unido) y Torbellino de muerte (su Penetración sale de otra regla), Impactos del jinete por objeto (oráculo 77) y reglas que los modifican (Estampida, Carga ogra, Carga atronadora…) quedan fuera de este barrido.');
 console.log(`Oráculo 113 (impactos de carga): ${checks} comprobaciones · ${fallos} fallos`); process.exit(fallos ? 1 : 0);
