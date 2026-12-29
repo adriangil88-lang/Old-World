@@ -116,8 +116,21 @@ for (const [t, d] of Object.entries(DATA.UNITS)) {
   }
 }
 console.log(`Personajes con montura propia unidos: ${nMJ} casos`);
+// Impactos del jinete por OBJETO (impactIt): Corona de Astas (D3, Penetración −2, Perforante 1) y Linaje del Jabalí (1); FAQ Core p.12: se hacen aparte, con la F del portador. Con dados a 6: D3 → 3.
+let nIt = 0;
+for (const [id, it] of Object.entries(DATA.ITEMS || {})) { if (!it.impactIt) continue;
+  for (const t of ['we_lord', 'we_lord_stag']) { const d = DATA.UNITS[t]; if (!d) continue; globalThis.__DF = undefined; globalThis.__DQ = []; Object.assign(DEFo, keepD); delete DEFo.regen;
+    try { const s = game([{ type: t, models: 1, items: [id] }], [{ type: 'orc_boyz', models: 30 }], { f: ['wood', 'orcs'], phase: 'combat', active: 0 }); const a = U(s, t, 0), b = U(s, 'orc_boyz', 1); a.items = [id]; engage(s, a, b, 'front'); charged(s, a, b, 5); a.impactPend = { t: b.id, dist: 6 }; cur(s); diceAll(6);
+      const r = asksAck(s, (cc) => { const ev = []; cur(cc); cc.phase = 'combat'; R.resolveCombats(cc, ev); return ev; });
+      const lins = r.r.map((e) => e.msg || '').filter((m) => m.startsWith('Impactos de carga de ' + a.name)); const suma = lins.reduce((q, m) => q + (+/: (\d+) impactos/.exec(m)?.[1] || 0), 0); nIt++; checks++; const montura = d.impact ? max(d.impact.n) : 0, want = max(it.impactIt.n) + montura + (MUT === 'I' ? 1 : 0);
+      if (suma !== want) bad(`${id} en ${t}: ${suma} Impactos de carga en total, esperados ${want} (objeto ${it.impactIt.n}${montura ? ' + montura ' + montura : ''})`);
+      if (!d.impact) { const av = r.needs.find((q) => q.ack && /:ack:imp:/.test(q.k) && q.msg.startsWith(a.name + ' ha cargado')); const m2 = av && /causa automáticamente (\d+) impactos? de Fuerza (\d+)(?: y Penetración −(\d+))?/.exec(av.msg);
+        if (m2) { checks += 2; if (+m2[2] !== R.D(a).S) bad(`${id} en ${t}: F${m2[2]}, la del portador es F${R.D(a).S}`); if ((+m2[3] || 0) < (it.impactIt.ap || 0)) bad(`${id} en ${t}: Penetración −${m2[3] || 0}, el objeto da −${it.impactIt.ap || 0}`); } }
+    } catch (e) { bad(`${id} en ${t}: error ${e.message}`); } finally { Object.assign(DEFo, keepD); delete DEFo.regen; } } }
+console.log(`Impactos por objeto (impactIt): ${nIt} casos`);
+
 
 console.log(`unidades con Impactos de carga comprobadas: ${n} (omitidas: ${omit}); con Fuerza y Penetración leídas de la ventana de aviso: ${nSA}`);
 console.log('Cubierto: nº de impactos de carga de cada unidad con «Impact Hits» (expresión del libro con dados a 6, por modelo hasta el Frente); resolución contra la unidad cargada al elegir el combate.');
-console.log('Cubierto: Perforación (Armour Bane) de los impactos con 6 natural para herir y Ataques flamígeros de los impactos (los Inflamables no regeneran) y Torbellino de muerte (perfil de las cuchillas con Armas de gromril −1 y 4+ siempre hiere). Carga ogra de los personajes unidos (Impactos propios aparte y bonificación por filas de la unidad). Impactos de los personajes con montura propia unidos (Carnicero con Caldero, Heraldo de Khorne en Juggernaut…: nº, F y Penetración). LÍMITE ABIERTO: Impactos del jinete por objeto (oráculo 77) y reglas que los modifican (Estampida, Carga atronadora…) quedan fuera de este barrido; los personajes en carro no se unen a unidades.');
+console.log('Cubierto: Perforación (Armour Bane) de los impactos con 6 natural para herir y Ataques flamígeros de los impactos (los Inflamables no regeneran) y Torbellino de muerte (perfil de las cuchillas con Armas de gromril −1 y 4+ siempre hiere). Carga ogra de los personajes unidos (Impactos propios aparte y bonificación por filas de la unidad). Impactos del jinete por objeto (Corona de Astas, Linaje del Jabalí: nº y F del portador), Impactos de los personajes con montura propia unidos (Carnicero con Caldero, Heraldo de Khorne en Juggernaut…: nº, F y Penetración). LÍMITE ABIERTO: reglas que modifican los Impactos (Estampida, Carga atronadora…) quedan fuera de este barrido (Impactos del jinete por objeto: cubiertos, ver arriba); los personajes en carro no se unen a unidades.');
 console.log(`Oráculo 113 (impactos de carga): ${checks} comprobaciones · ${fallos} fallos`); process.exit(fallos ? 1 : 0);
