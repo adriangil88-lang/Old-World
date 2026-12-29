@@ -585,6 +585,8 @@ LÍMITE ABIERTO: solo un atacante (Carro de Jabalí) y un defensor (Caballeros);
 Llama a `woundAndSave` con `{ alloc: true }` exactamente como el Pisotón genérico (1–16 impactos, 0–5 personajes unidos, elección de cada sobrante): 342 mallas sin desviaciones. Además comprueba en el código fuente que TODAS las llamadas de pisotón (6) pasan `alloc: true`. MUT A–E.
 LÍMITE ABIERTO: el pisotón se prueba por la función de reparto, no dentro de un combate completo (en un combate real los demás ataques gastan dados antes y después); defensor siempre Caballeros del Imperio; cuatro o más personajes unidos.
 
+- **Guarda de código (MUT=Z)**: cada lugar con «stomp» del motor (genérico, Gigante, Abominación, Madre, Triturahuesos: 6) tiene su llamada `woundAndSave(…stompTw…, { alloc: true })`; un pisotón nuevo sin comprobar hace fallar el oráculo. **LÍMITE ABIERTO que queda**: esos ataques no se prueban en partida, seis o más personajes unidos, y otros tipos de tropa distintos de Caballeros.
+
 ## Oráculo 56 (v1037) — «¡Cuidado, señor!» con menos de cinco modelos de tropa (`lo56.mjs`)
 Cierra el límite del oráculo 50 (Mago a pie con <5 modelos): General a caballo (3 Heridas) unido a 4, 5 y 6 Caballeros (mismo tipo de tropa), disparo dirigido al personaje con 1–3 impactos y resultados de ¡Cuidado, señor! 1/5. Con 4 Caballeros no hay tirada (todos los impactos al personaje); con 5 o 6 sí. 42 mallas sin desviaciones; MUT A–E.
 Ampliado (70 mallas): con campeón + portaestandarte + músico (Core «Command group»: cuentan como «rank and file»), 5 Caballeros SÍ dan ¡Cuidado, señor! y 4 no. Sin desviaciones.
