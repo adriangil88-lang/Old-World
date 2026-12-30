@@ -101,7 +101,7 @@ for m in A B C D E; do MUT=$m node rules/verif/oraculo2/dospers53.mjs >/dev/null
 echo "== oráculo 54 (Impactos de carga, menos de cinco modelos)"; node rules/verif/oraculo2/carga54.mjs > /tmp/smoke_e54.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_e54.txt | head -8; }; grep "^Oráculo 54\|^LÍMITE" /tmp/smoke_e54.txt | cut -c1-230
 for m in A B C D E; do MUT=$m node rules/verif/oraculo2/carga54.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 54 NO se detecta"; fail=1; }; done
 echo "== oráculo 55 (Pisotones, menos de cinco modelos)"; node rules/verif/oraculo2/pisoton55.mjs > /tmp/smoke_e55.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_e55.txt | head -8; }; grep "^Oráculo 55\|^LÍMITE" /tmp/smoke_e55.txt | cut -c1-230
-for m in A B C D E Z; do MUT=$m node rules/verif/oraculo2/pisoton55.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 55 NO se detecta"; fail=1; }; done
+for m in A B C D E Z G; do MUT=$m node rules/verif/oraculo2/pisoton55.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 55 NO se detecta"; fail=1; }; done
 echo "== oráculo 56 (¡Cuidado, señor! con menos de cinco modelos de tropa)"; node rules/verif/oraculo2/lo56.mjs > /tmp/smoke_e56.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_e56.txt | head -8; }; grep "^Oráculo 56\|^LÍMITE" /tmp/smoke_e56.txt | cut -c1-230
 for m in A B C D E; do MUT=$m node rules/verif/oraculo2/lo56.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 56 NO se detecta"; fail=1; }; done
 echo "== oráculo 57 (¡Machácalos!, Hueste Real)"; node rules/verif/oraculo2/machacalos57.mjs > /tmp/smoke_e57.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_e57.txt | head -8; }; grep "^Oráculo 57\|^LÍMITE" /tmp/smoke_e57.txt | cut -c1-230
@@ -217,7 +217,7 @@ for m in M N S O B F W J Q I; do MUT=$m node rules/verif/oraculo2/impactos113.mj
 echo "== oráculo 114 (pisotón)"; node rules/verif/oraculo2/pisoton114.mjs > /tmp/smoke_m114.txt 2>&1 || { fail=1; head -5 /tmp/smoke_m114.txt; }; grep "^Oráculo 114" /tmp/smoke_m114.txt
 for m in N S P M W O; do MUT=$m node rules/verif/oraculo2/pisoton114.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 114 NO se detecta"; fail=1; }; done
 echo "== oráculo 115 (ranuras de ataque)"; node rules/verif/oraculo2/ranuras115.mjs > /tmp/smoke_m115.txt 2>&1 || { fail=1; head -5 /tmp/smoke_m115.txt; }; grep "^Oráculo 115" /tmp/smoke_m115.txt
-for m in S N T X D R F H K P E A C Y W O; do MUT=$m node rules/verif/oraculo2/ranuras115.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 115 NO se detecta"; fail=1; }; done
+for m in S N T X D R F H K P E A C Y W O V; do MUT=$m node rules/verif/oraculo2/ranuras115.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 115 NO se detecta"; fail=1; }; done
 echo "== oráculo 116 (Mazo del Trueno)"; node rules/verif/oraculo2/trueno116.mjs > /tmp/smoke_m116.txt 2>&1 || { fail=1; head -5 /tmp/smoke_m116.txt; }; grep "^Oráculo 116\|^LÍMITE" /tmp/smoke_m116.txt | cut -c1-230
 for m in N F H P; do MUT=$m node rules/verif/oraculo2/trueno116.mjs >/dev/null 2>&1 && { echo "FALLO: la mutación $m del oráculo 116 NO se detecta"; fail=1; }; done
 echo "== liga de autojuego: variación por clase de decisión y activa frente a pasiva"; node tools/liga/ia_autoaprendizaje.mjs 3 > /tmp/smoke_liga1.txt 2>&1 || { fail=1; grep "FALLO" /tmp/smoke_liga1.txt | head -8; }; grep "^Auditoría\|^Clases\|^LÍMITE\|^Determinismo" /tmp/smoke_liga1.txt | cut -c1-230

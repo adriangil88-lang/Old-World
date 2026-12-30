@@ -164,6 +164,22 @@ const bad_k = (m) => { out.bad['K' + Object.keys(out.bad).length] = m; };
       nN++; if (tot !== Dv.A) bad_k(`${t} (${eleg}): ${tot} ataques, esperados ${Dv.A}`); else if (JSON.stringify(Object.entries(got).sort()) !== JSON.stringify(Object.entries(want).sort())) bad_k(`${t} (elige ${eleg}): reparto ${JSON.stringify(got)}; el libro ${JSON.stringify(want)}`);
     } catch (e) { bad_k(`${t} (${eleg}): error ${e.message.slice(0, 80)}`); } finally { Object.assign(A, A0); } } }
   out.ok += nN; console.log(`Arma opcional por ranura: ${nN} comprobaciones (sí/no × unidades)`); }
+
+// ── Bloque M (v1077, con dados etiquetados): ataques envenenados por ranura. Un 6 natural al impactar da +2 a la tirada para herir de ESE impacto (veneno). Unidades con ranuras envenenadas o toda la unidad envenenada, también de varias ranuras.
+// El motor etiqueta cada dado (DLAB): los de impactar en melé («fightGroup:24») valen 6 o 5 y los de herir («woundAndSave0:1») valen 2. Esperado por ranura: hiere si la cifra de la tabla de herir (core.txt) es ≤2, o ≤4 si el impacto está envenenado y salió un 6. MUT=V: se exige el +2 también con un 5 al impactar.
+{ let nM = 0;
+  for (const t of ['arachnarok', 'de_kharibdyss', 'lm_skchief_steg', 'tk_scorpion']) { const A = DATA.UNITS[t]; if (!A) continue; const uniPois = (A.sr || []).includes('poisoned');
+    for (const hit of [6, 5]) { const A0 = { ...A }; try { Object.assign(DEF, { T: 3, WS: 1, A: 0 }); Object.assign(A, { sr: ['closeOrder', ...(uniPois ? ['poisoned'] : [])], items: undefined, melee: {}, opts: [] });
+      globalThis.__DQ = []; globalThis.__DF = (n, lab) => (lab === 'fightGroup:24' ? hit : lab === 'woundAndSave0:1' ? 2 : 4); const f0 = A.faction; const s = game([{ type: t, models: 1 }], [{ type: 'orc_boyz', models: 20 }], { f: [f0, f0 === 'orcs' ? 'empire' : 'orcs'], phase: 'combat', active: 0, seed: 5 }); const a = U(s, t, 0), b = U(s, 'orc_boyz', 1); engage(s, a, b, 'front'); cur(s);
+      const Dv = R.D(a); if (Dv.slots.some((q) => q.xRand || q.xD3m || q.per || q.fcN || q.xFix)) continue;
+      const o = asks(s, (c) => { cur(c); c.phase = 'combat'; return fight(c); }, [0, 1], (q) => (/:so(sting|venom):/.test(q.k || '') ? 'n' : undefined)); const ev = o.r.map((e) => e.msg || '').filter((m) => m.startsWith(a.name + ' golpea a '));
+      const her = ev.reduce((q, m) => q + (+/: (\d+) heridas?/.exec(m)?.[1] || 0), 0), tot = ev.reduce((q, m) => q + (+/\((\d+) ataques?/.exec(m)?.[1] || 0), 0);
+      let rest = Dv.A, want = 0; const cnt = (S, n, pois) => { if (n <= 0) return; const q = TW[Math.max(1, Math.min(10, S))][2]; const need = (pois && (hit === 6 || (MUT === 'V' && hit === 5))) ? 4 : 2; if (q <= need) want += n; };
+      for (const q of Dv.slots) { if (q.n === 'rest' || q.opt) continue; const n = Math.min(rest, q.n || 0); cnt((q.S ?? Dv.S) + (q.sb || 0), n, uniPois || !!q.poison); rest -= n; }
+      { const qr = Dv.slots.find((q) => q.n === 'rest'); cnt(((qr && qr.S) ?? Dv.S) + ((qr && qr.sb) || 0), rest, uniPois || !!(qr && qr.poison)); }
+      nM++; if (tot !== Dv.A) bad_k(`${t} (impactar ${hit}): ${tot} ataques, esperados ${Dv.A}`); else if (her !== want) bad_k(`${t} (impactar ${hit}): ${her} heridas con herir=2; el libro da ${want} (+2 solo a los impactos envenenados con 6 natural)`);
+    } catch (e) { bad_k(`${t}: error ${e.message.slice(0, 80)}`); } finally { Object.assign(A, A0); } } }
+  out.ok += nM; console.log(`Ataques envenenados por ranura (dados etiquetados): ${nM} comprobaciones`); }
 const fallos = Object.keys(out.bad).length; for (const [t, v] of Object.entries(out.bad).slice(0, +process.env.MAXF || 20)) console.log('FALLO', t, JSON.stringify(v));
 console.log('Cubierto: reparto exacto de Ataques por ranura (nº de Ataques y cifra de herir según la F de cada ranura) de ' + out.ok + ' unidades compuestas de un solo modelo; las ranuras envenenadas se comprueban igual (con 5 el veneno no se activa).');
 console.log('Cubierto (bloque B): Necroesfinge (1 Ataque fijo extra a F10: reparto 2+/4+ contra R5 y total A+1), Acechadores Sepulcrales (D3 de la cola solo por modelo EN CONTACTO —no las filas traseras—, rango 1-3 por modelo, los tres valores aparecen y la media es ≈2 en 60 semillas) y Devoradores (total de Ataques por modelo).');

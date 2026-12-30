@@ -214,7 +214,8 @@ function rollSite(s, id, dice, th) {
 }
 // v843w: registro de los dados reales tirados (solo con avisos activos) para mostrarlos en una ventana de RESULTADO con OK tras cada tanda (impactar / herir / salvar)
 let RDICE = [];
-const rzD6 = (s, id, th) => { if (s.askMode?.ack) rollSite(s, id, 'D6', th); const v = r6(s); if (s.askMode?.ack) { RDICE.push([id, v]); if (RDICE.length > 4000) RDICE = RDICE.slice(-1000); } return v; };
+let DLAB = ''; /* v1077: etiqueta del dado en curso (solo la lee el arnés de pruebas para fijar cada tipo de tirada por separado) */
+const rzD6 = (s, id, th) => { if (s.askMode?.ack) rollSite(s, id, 'D6', th); DLAB = id; const v = r6(s); DLAB = ''; if (s.askMode?.ack) { RDICE.push([id, v]); if (RDICE.length > 4000) RDICE = RDICE.slice(-1000); } return v; };
 // groups: [rótulo, regex del sitio, valor necesario | null, tipo]; muestra cada dado con ✔/✘
 let LASTDR = null; // v934: últimas tiradas de herir/salvar (se repiten en el aviso de «Retirar bajas»)
 function ackDiceRes(s, ps, key, title, msg, groups, from, extra) {
@@ -239,7 +240,7 @@ function ackDiceRes(s, ps, key, title, msg, groups, from, extra) {
 const rzD3 = (s, id, th) => { if (s.askMode?.ack) rollSite(s, id, 'D3', th); return r3(s); };
 const rzD2 = (s, id, th) => { if (s.askMode?.ack) rollSite(s, id, '2D6', th); return r2(s); };
 const rzD3b = (s, id) => { if (s.askMode?.ack) rollSite(s, id, '3D6 (se descarta el menor)'); return roll3Best(s); };
-const rzExpr = (s, id, e) => { if (s.askMode?.ack && typeof e !== 'number' && /D[36]/.test(String(e))) rollSite(s, id, String(e)); return rollExpr(s, e); };
+const rzExpr = (s, id, e) => { if (s.askMode?.ack && typeof e !== 'number' && /D[36]/.test(String(e))) rollSite(s, id, String(e)); DLAB = id; try { return rollExpr(s, e); } finally { DLAB = ''; } };
 const RFN = Object.create(null);
 // [clase, nombre de la regla, para qué se usa el resultado]
 Object.assign(RFN, {
