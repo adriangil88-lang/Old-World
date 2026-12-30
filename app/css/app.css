@@ -598,3 +598,6 @@ input[type=range] { touch-action: pan-y; } button, .btn, [data-act] { touch-acti
 #reactPop .ncard, #noticePop .ncard, #spellPop .ncard { max-width: calc(100vw - 16px); box-sizing: border-box; }
 .pdelta.n10 { width: 100%; } .pdelta.n10 td { padding: 3px 0; font-size: 13px; } .pdelta.n10 td.chg { font-size: 11px; } .pdelta.n10 th { font-size: 10.5px; }
 .ph.on em small.sph { display: block; font-size: 10px; font-weight: 500; opacity: .85; line-height: 1.1; white-space: nowrap; }
+
+.pvd { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin: 2px; border-radius: 7px; background: #f1ead2; color: #1b1608; font-weight: 800; font-size: 16px; border: 2px solid #8a7a50; }
+.pvd.ok { border-color: #4c9a3a; background: #e3f3d4; } .pvd.ko { border-color: #b4412f; background: #f6dcd4; color: #6b2018; }

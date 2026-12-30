@@ -256,11 +256,16 @@ function resume(sv0) {
 
 // ---------- acciones y eventos ----------
 // Decisiones opcionales del jugador humano en el momento en que se dan (persecución, redirigir carga, carga bloqueada, orden de Pánico…): el motor interrumpe la acción (rules.js askH), se restaura el estado, se pregunta con un popup y se repite la acción con la respuesta incluida (queda en el registro para las repeticiones y los guardados)
+// v1078: la vista previa «Dados que se van a tirar» (k:'plan') sale siempre la primera de la ventana
+function tblsHTML(a) { const l = (a || []).filter(Boolean); return [...l.filter((t) => t.k === 'plan'), ...l.filter((t) => t.k !== 'plan')].map(tblHTML).join(''); }
 // v843i: tabla del libro como HTML compacto (la celda/fila que te toca resaltada)
 function tblHTML(t) {
   const cap = t.cap ? `<div class="tbcap">${esc(t.cap)}</div>` : '';
   const need = t.need ? `<div class="tbneed">${t.k === 'grid' && t.hr !== undefined && t.rows[t.hr] && String(t.rows[t.hr][t.hc]) !== String(t.need) ? `Número de la tabla (sin modificadores): <b>${esc(t.rows[t.hr][t.hc])}</b> · con TODOS los modificadores (ver el desglose): ` : 'Necesitas: '}<b>${esc(t.need)}</b></div>` : '';
   const note = t.note ? `<div class="tbnote">${esc(t.note)}</div>` : '';
+  if (t.k === 'plan') { // v1078: dados que se van a tirar (vista previa; no ruedan): caras 1-6 en verde/rojo según el valor necesario
+    return `${cap}<div class="dicegrid">${t.rows.map((r) => `<div class="dgrow"><div class="dglab">${esc(r.lab)}: ${esc(r.cnt)}</div><div class="dgdice">${[1, 2, 3, 4, 5, 6].map((f) => `<span class="pvd ${r.need == null ? '' : (f >= r.need && (r.nat1 === false || f > 1)) ? 'ok' : 'ko'}">${f}</span>`).join('')}</div><div class="dgsum">${r.need == null ? '' : `Sirve ${r.need}${r.need < 6 ? ' o más' : ''}. `}${esc(r.txt || '')}</div></div>`).join('')}</div>${t.note ? `<div class="tbnote">${esc(t.note)}</div>` : ''}`;
+  }
   if (t.k === 'dice') { // v934: dados reales que ruedan y se detienen en su valor (la animación la lanza pickAck tras dibujar la ventana)
     return `${cap}<div class="dicegrid">${t.rows.map((r) => `<div class="dgrow"><div class="dglab">${esc(r.lab)}: ${esc(r.cnt || (r.dice.length + ' dado' + (r.dice.length > 1 ? 's' : '')))}</div><div class="dgdice">${r.dice.map((d, i) => `<span class="die3 ${d.sup ? 'sup' : d.ok === null ? '' : d.ok ? 'ok' : 'ko'}" ${d.sup ? 'title="Dado repetido (una regla permite repetirlo): cuenta el nuevo"' : ''} data-v="${d.v}" style="--i:${i}">${d.v}</span>`).join('')}</div>${r.dice.some((d) => d.ok !== null) ? `<div class="dgsum">${r.dice.filter((d) => d.ok && !d.sup).length} superan · ${r.dice.filter((d) => d.ok === false && !d.sup).length} fallan${r.dice.some((d) => d.sup) ? ' (los dados tachados se repitieron)' : ''}</div>` : ''}</div>`).join('')}</div>${note}`;
   }
@@ -367,7 +372,7 @@ function pickAck(need) {
     let shown = !need.after, view = null; // view = índice del historial que se está releyendo (null = cuadro actual)
     const draw = (n, label) => {
       const idx = view == null ? ACKH.findIndex((x) => key(x) === key(n)) : view, old = view != null;
-      el.innerHTML = `<div class="card ncard tbcard" role="alertdialog" aria-modal="true"><div class="tbscroll">${hl}<p class="nmsg"><b>${esc(n.title)}</b><br>${esc(n.msg).replace(/\n/g, '<br>')}</p>${(n.tbls || []).map(tblHTML).join('')}</div><div class="nrow ackrow">${idx > 0 ? '<button class="btn" id="ackPrev" type="button">← Anterior</button>' : ''}${old ? '<button class="btn" id="ackNext" type="button">Siguiente →</button>' : `<button class="btn primary tbok" id="ackOk">${esc(label)}</button>`}</div></div>`;
+      el.innerHTML = `<div class="card ncard tbcard" role="alertdialog" aria-modal="true"><div class="tbscroll">${hl}<p class="nmsg"><b>${esc(n.title)}</b><br>${esc(n.msg).replace(/\n/g, '<br>')}</p>${tblsHTML(n.tbls)}</div><div class="nrow ackrow">${idx > 0 ? '<button class="btn" id="ackPrev" type="button">← Anterior</button>' : ''}${old ? '<button class="btn" id="ackNext" type="button">Siguiente →</button>' : `<button class="btn primary tbok" id="ackOk">${esc(label)}</button>`}</div></div>`;
       rollDice3(el);
       const pv = $('ackPrev'), nx = $('ackNext');
       if (pv) pv.addEventListener('click', (e) => { e.stopPropagation(); view = (view == null ? idx : view) - 1; draw(ACKH[view], ''); const sc = el.querySelector('.tbscroll'); if (sc) sc.scrollTop = 0; });
@@ -423,7 +428,7 @@ function pickSkPv(need) {
     try { const u0 = byId(G.s, pv.uid); if (u0) { focus({ x: u0.x, y: u0.y }, 16); view.py -= view.h * 0.2; } } catch { /* sin cámara */ }
     const paint = () => {
       UI.skPv = { uid: pv.uid, base: pv.base, mark: pv.mark || [], alt: pv.alts[vals[sel]] || null, sel }; dirty = true;
-      el.innerHTML = `<div class="card ncard" role="dialog" aria-modal="true" data-skpv="1"><p class="nmsg"><b>${esc(need.title)}</b><br>${esc(need.msg).replace(/\n/g, '<br>')}</p>${(need.tbls || []).map(tblHTML).join('')}<div class="nrow" style="flex-wrap:wrap;gap:6px;justify-content:flex-start">${need.opts.map(([v, l], i) => `<button class="btn small${i === sel ? ' primary' : ''}" data-i="${i}" aria-pressed="${i === sel}">${esc(l)}</button>`).join('')}</div><div class="npunit">Verde: posiciones tras elegir · gris discontinuo: posiciones actuales · rojo: modelo que se retira · dorado: modelo nuevo.</div><div class="nrow"><button class="btn primary" id="spOk">Elegir</button></div></div>`;
+      el.innerHTML = `<div class="card ncard" role="dialog" aria-modal="true" data-skpv="1"><p class="nmsg"><b>${esc(need.title)}</b><br>${esc(need.msg).replace(/\n/g, '<br>')}</p>${tblsHTML(need.tbls)}<div class="nrow" style="flex-wrap:wrap;gap:6px;justify-content:flex-start">${need.opts.map(([v, l], i) => `<button class="btn small${i === sel ? ' primary' : ''}" data-i="${i}" aria-pressed="${i === sel}">${esc(l)}</button>`).join('')}</div><div class="npunit">Verde: posiciones tras elegir · gris discontinuo: posiciones actuales · rojo: modelo que se retira · dorado: modelo nuevo.</div><div class="nrow"><button class="btn primary" id="spOk">Elegir</button></div></div>`;
       if (!el._dr) { el._dr = 1; rollDice3(el); }
       el.querySelectorAll('[data-i]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); sel = +b.dataset.i; paint(); }));
       el.querySelector('#spOk').addEventListener('click', (e) => { e.stopPropagation(); el.hidden = true; el.innerHTML = ''; el.className = ''; UI.skPv = null; dirty = true; res(vals[sel]); });
@@ -789,7 +794,7 @@ async function pbPlayFrom(p0) { // reproduce los pasos desde p0 (botón ▶ / «
   void tok0;
 }
 function pbTablesModal(i) {
-  const st = PB.steps[i]; if (!st) return; const tb = (st.tables || []).map((n) => `<div class="pbtb"><b>${esc(n.title)}</b><br><small>${esc(n.msg)}</small>${(n.tbls || []).map(tblHTML).join('')}</div>`).join('');
+  const st = PB.steps[i]; if (!st) return; const tb = (st.tables || []).map((n) => `<div class="pbtb"><b>${esc(n.title)}</b><br><small>${esc(n.msg)}</small>${tblsHTML(n.tbls)}</div>`).join('');
   openModal(`<div class="card spcard"><h3>Paso ${i + 1}: ${esc(st.label)}</h3>${(st.notes || []).map((x) => `<p class="muted">${esc(x)}</p>`).join('')}<div class="tbscroll" style="max-height:60vh;overflow:auto">${tb || '<p class="muted">Sin tablas en este paso.</p>'}</div><button class="btn primary" id="rtClose">Cerrar</button></div>`);
   $('rtClose').onclick = closeModal;
 }
@@ -1197,7 +1202,7 @@ function sgPop(o) {
     let el = $('reactPop'); if (!el) { el = document.createElement('div'); el.id = 'reactPop'; document.body.appendChild(el); }
     // btns: [texto, principal, Saber-de-ayuda?, soloAyuda?]: con Saber se añade al lado «ⓘ Hechizos» (abre la lista sin resolver la ventana)
     const bt = o.btns.map(([l, p, inf, only], i) => only ? `<button class="btn sgi sgonly" data-sp="${esc(inf)}">${esc(l)}</button>` : inf ? `<div class="sgpair"><button class="btn${p ? ' primary' : ''}" data-i="${i}">${esc(l)}</button><button class="btn sgi" data-sp="${esc(inf)}" title="Ver los hechizos de este Saber">ⓘ Hechizos</button></div>` : `<button class="btn${p ? ' primary' : ''}" data-i="${i}">${esc(l)}</button>`).join('');
-    el.innerHTML = `<div class="card ncard tbcard sgcard" role="dialog" aria-modal="true"><div class="tbscroll"><p class="nmsg"><b>${esc(o.title)}</b><br>${esc(o.msg)}</p>${(o.tbls || []).map(tblHTML).join('')}</div><div class="nrow sgrow">${bt}</div></div>`;
+    el.innerHTML = `<div class="card ncard tbcard sgcard" role="dialog" aria-modal="true"><div class="tbscroll"><p class="nmsg"><b>${esc(o.title)}</b><br>${esc(o.msg)}</p>${tblsHTML(o.tbls)}</div><div class="nrow sgrow">${bt}</div></div>`;
     el.hidden = false;
     for (const ev of ['pointerdown', 'touchstart', 'mousedown']) el.addEventListener(ev, (e) => e.stopPropagation());
     el.querySelectorAll('[data-i]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); el.hidden = true; el.innerHTML = ''; res(+b.dataset.i); }));
@@ -2996,7 +3001,7 @@ function renderPlacebar() {
     const odds = (t) => {
       if (!src) return '';
       const dist = unitDist(src, t);
-      if (m.k === 'charge') { const o = chargeOddsLazy(src, t); if (o === undefined) return ` · ${dist.toFixed(1)}" · calculando la probabilidad…`; if (!o) return ` · ${dist.toFixed(1)}"`; const pc = o.p >= 1 ? '100' : o.p <= 0 ? '0' : (100 * o.p).toFixed(o.p * 100 < 10 || o.p * 100 > 90 ? 1 : 0); return ` · ${dist.toFixed(1)}" · ${pc}% de llegar (recorrido mínimo ${o.req.toFixed(1)}" de ${o.range}" + tirada)${o.exact ? '' : ' *'}`; } // v843y: probabilidad exacta (trayectoria mínima real + todos los modificadores y repeticiones del motor)
+      if (m.k === 'charge') { const o = chargeOddsLazy(src, t); if (o === undefined) return ` · ${dist.toFixed(1)}" · calculando la probabilidad…`; if (!o) return ` · ${dist.toFixed(1)}"`; const pc = o.p >= 1 ? '100' : o.p <= 0 ? '0' : (100 * o.p).toFixed(o.p * 100 < 10 || o.p * 100 > 90 ? 1 : 0); return ` · ${dist.toFixed(1)}" · ${pc}% de llegar (recorrido mínimo ${o.req.toFixed(1)}" de ${o.range}" + tirada)${o.exact ? '' : ' *'} · dados: 2D6, cuenta 1 (conserva el mayor; el menor si hay terreno difícil) · sirve ${(() => { const nd = Math.ceil(o.req - o.range - 1e-9); return nd <= 1 ? 'cualquier cara 1-6' : nd > 6 ? 'ninguna cara (no llega)' : 'cara ' + nd + (nd < 6 ? '-6' : '') + ' (de 1-6)'; })()}`; } // v843y: probabilidad exacta (trayectoria mínima real + todos los modificadores y repeticiones del motor)
       if (m.k === 'shoot') { const rg = rangedOf(src); return ` · ${dist.toFixed(1)}"${rg ? ' / alcance ' + rg.range + '"' + (dist <= rg.range / 2 ? ' (corto)' : '') : ''}`; }
       return ` · ${dist.toFixed(1)}"`;
     };

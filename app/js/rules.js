@@ -164,6 +164,9 @@ function ackD(s, ps, key, title, f, dedupe = true) {
 const own = (...us) => ackOwners(...us);
 const FACES = [1, 2, 3, 4, 5, 6];
 // tabla de 1D6 con una fila de resultado por cara; hi = cara resaltada (tu número), -1 = ninguna
+// v1078: «Dados que se van a tirar»: por cada tanda, cuántos D6, para qué sirve (impactar, herir, salvar…) y qué caras (1-6) valen; need = valor mínimo del dado (null = no es una prueba de umbral)
+const tbPlan = (rows, note) => ({ k: 'plan', cap: 'Dados que se van a tirar (cada cara del D6, del 1 al 6)', rows: rows.filter(Boolean), note: note || 'Verde = el dado cuenta (supera el valor); rojo = falla. Un 1 natural siempre falla (Core p.140).' });
+const planNeed = (n) => (n > 6 ? null : Math.max(2, n));
 const tbFaces = (cap, face, hi, need, note) => ({ k: 'grid', cap, rh: '', ch: 'Cara del dado', cols: FACES, rows: [FACES.map(face)], rhs: ['Resultado'], hr: 0, hc: hi, need, note });
 // D6 que debe sacar «need» o más (no1: el 1 natural siempre falla)
 const tbD6N = (cap, need, note, no1 = false, pass = 'Éxito', fail = 'Fallo') => tbFaces(cap, (v) => (v >= need && !(no1 && v === 1) ? pass : fail), Math.max(0, Math.min(5, need - 1)), need > 6 ? 'imposible' : need + '+', note);
@@ -3193,6 +3196,15 @@ function ackWound(s, def, hits, S, ap, need, Tn, o) {
   if (o.kbp) sv.push(['Hojas del Sol y la Luna: parar un Golpe letal', '4+']);
   if (o.wo) sv.push(['Anulación única (una vez por partida)', '2+']);
   if (o.dry) sv.push(['Secos como el polvo (flamígero): +1 Herida', '4+']);
+  { // v1078: dados que se van a tirar en este aviso (herir y cada salvación, con su valor)
+    const rows = [], nw = hits === 1 ? '1 D6' : hits + ' D6';
+    if (!o.auto && need <= 6) rows.push({ lab: 'Herir', cnt: nw + ' (uno por impacto)', need: planNeed(need), txt: 'cada dado que supere el valor causa una herida' });
+    const per = 'un D6 por cada herida causada (los tira el defensor)';
+    if (!o.noArmour && o.svD < 7) { const svX = o.lion && o.svD <= 7 ? Math.max(2, Math.min(o.svD, 7) - 1) : o.svD, t = Math.max(2, svX) + ap + o.rustT; rows.push({ lab: 'Salvación de armadura', cnt: per, need: t > 6 ? null : Math.max(2, t), txt: t > 6 ? 'imposible con esta Penetración' : 'cada dado que supere el valor anula esa herida' }); }
+    if (!o.noWard && o.ward > 0 && o.ward < 7) rows.push({ lab: 'Salvación especial', cnt: per, need: Math.max(2, o.ward), txt: 'no la modifica la Penetración' });
+    if (!o.noRegen && o.rg > 0 && o.rg < 7) rows.push({ lab: 'Regeneración', cnt: per, need: Math.max(2, o.rg), txt: 'tras fallar las demás salvaciones' });
+    if (rows.length) tbls.push(tbPlan(rows));
+  }
   if (o.wardSrc && o.wardSrc.length && !o.noWard) tbls.push(tbKV('Salvación especial: reglas y objetos que la dan (se usa la mejor' + (o.famil ? ', con −1 por Familiar' : '') + ')', o.wardSrc, -1, null, 'Valor final de la salvación especial: ' + (o.ward > 0 ? o.ward + '+' : 'ninguna') + '.'));
   if (o.rgSrc && o.rgSrc.length && !o.noRegen) tbls.push(tbKV('Regeneración: reglas y objetos que la dan (se usa la mejor)', o.rgSrc, -1, null, 'Valor final de la regeneración: ' + (o.rg > 0 ? o.rg + '+' : 'ninguna') + '.'));
   if (sv.length) tbls.push(tbKV('Salvaciones del objetivo (Core p.141-142): D6 ≥ valor; un 1 natural siempre falla', sv, -1, null, 'Las tira el JUGADOR DEFENSOR (' + (facName ? facName(s, def.owner) : 'el rival') + '), no quien ataca (Core p.141 y p.149: «tu oponente puede hacer una tirada de salvación de armadura por cada herida»). Se tiran por cada herida, en este orden: armadura, salvación especial, regeneración.'));
@@ -6662,7 +6674,7 @@ function* doChargeG(s, u, t, ev, forced = false, opts = {}) {
   yield; // fin de las reacciones: los movimientos de carga se resuelven después de TODAS las reacciones
   if (u.models <= 0 || t.models <= 0 || u.fleeing) return;
   // Tirada de carga: 2D6 descartando el menor (el mayor si cruza terreno difícil)
-  ackD(s, own(u, t), 'chg:' + u.id + ':' + t.id, 'Tirada de carga', () => { const fo = chargeTerr(s, u, t), M = Math.max(1, mvC(u) - (fo && !mcAll(u) ? 1 : 0)), need = Math.max(1, Math.ceil(dist - M - 1e-9)); return [`${u.name} carga contra ${t.name} (${dist.toFixed(1)}" de distancia): tira 2D6 y conserva el ${fo ? 'MENOR (el camino cruza bosque, terreno difícil)' : 'MAYOR'}; el alcance de carga es el Movimiento (${M}") más ese dado (Core p.121).`, [tbFaces('Alcance de carga = Movimiento ' + M + '" + dado conservado (Core p.121)', (v) => (M + v) + '"' + (M + v >= dist ? ' ✓' : ''), need >= 1 && need <= 6 ? need - 1 : -1, need > 6 ? 'no llega con un solo dado' : 'dado conservado ≥ ' + need, 'Distancia a recorrer: ' + dist.toFixed(1) + '". ✓ = la carga llega. Con Zancada veloz u otros bonificadores se suman después (aviso aparte).'), tbMods('Modificadores al Movimiento de carga (regla por regla)', [['Bosque / terreno difícil', fo ? -1 : 0]])]]; });
+  ackD(s, own(u, t), 'chg:' + u.id + ':' + t.id, 'Tirada de carga', () => { const fo = chargeTerr(s, u, t), M = Math.max(1, mvC(u) - (fo && !mcAll(u) ? 1 : 0)), need = Math.max(1, Math.ceil(dist - M - 1e-9)); return [`${u.name} carga contra ${t.name} (${dist.toFixed(1)}" de distancia): tira 2D6 y conserva el ${fo ? 'MENOR (el camino cruza bosque, terreno difícil)' : 'MAYOR'}; el alcance de carga es el Movimiento (${M}") más ese dado (Core p.121).`, [tbFaces('Alcance de carga = Movimiento ' + M + '" + dado conservado (Core p.121)', (v) => (M + v) + '"' + (M + v >= dist ? ' ✓' : ''), need >= 1 && need <= 6 ? need - 1 : -1, need > 6 ? 'no llega con un solo dado' : 'dado conservado ≥ ' + need, 'Distancia a recorrer: ' + dist.toFixed(1) + '". ✓ = la carga llega. Con Zancada veloz u otros bonificadores se suman después (aviso aparte).'), tbMods('Modificadores al Movimiento de carga (regla por regla)', [['Bosque / terreno difícil', fo ? -1 : 0]]), tbPlan([{ lab: 'Carga: 2D6, se conserva el ' + (fo ? 'MENOR' : 'MAYOR'), cnt: '2 D6', need: need >= 1 && need <= 6 ? Math.max(1, need) : null, nat1: false, txt: need > 6 ? 'no llega con un solo dado' : 'el dado conservado ha de ser ' + need + ' o más para llegar (' + dist.toFixed(1) + '"; Movimiento ' + M + '")' }], 'Verde = el dado conservado alcanza al objetivo. Se tiran dos D6 y solo cuenta uno.')]]; });
   let a = rzD6(s, 'doCharge:2'), b = rzD6(s, 'doCharge:3');
   // Temperamental en la tirada de carga del Tanque de Vapor
   if (has(u, 'steamPower') && (a === 1 || b === 1)) {
@@ -8554,6 +8566,7 @@ function ackMelee(s, att, tg, wsA, wsD, need, n, tag) {
     [`Celda de la tabla (fila HA ${wsA}, columna HA ${wsD})`, base + '+']];
   const why = lm ? lm.filter((r) => r[1]).map((r) => [`${r[0]} (${sgn(r[1])} al valor necesario)`, 'Modificador de regla, objeto o estado que afecta al valor necesario para impactar (positivo = más difícil; negativo = más fácil). Su texto completo está en la etiqueta correspondiente de la ficha (ⓘ).']) : [];
   const tbs = [tbHit(wsA, wsD, need, d ? `Modificadores netos sobre el valor de la tabla (${base}+): ${d > 0 ? '+' : ''}${d} (reglas, objetos o estado). Un 1 natural siempre falla.` : 'Sin modificadores. Un 1 natural siempre falla.'), tbKV('¿De dónde sale cada número?', src, -1, null, 'Un 1 natural siempre falla; el valor final está entre 2+ y 6+.')];
+  tbs.push(tbPlan([{ lab: 'Impactar', cnt: n + ' D6 (uno por ataque)', need: planNeed(need), txt: 'cada dado que supere el valor es un impacto' }]));
   if (why.length) tbs.push(tbKV('Explicación de cada ajuste: qué son y por qué se aplican', why, -1, null, null));
   if (lm) tbs.push(tbBreak('Modificadores al valor necesario, regla por regla', 'Valor de la tabla (HA ' + wsA + ' contra HA ' + wsD + ')', base + '+', lm, 'Valor final para impactar (entre 2+ y 6+)', need + '+', 'Un modificador positivo hace más difícil impactar (sube el número); uno negativo lo facilita.'));
   ACKHL = { atk: att.id, tgt: tg.id, an: att.name, tn: tg.name, role: 'Atacante' };
@@ -8570,6 +8583,7 @@ function ackShoot(s, u, tg, bs, need, shots, mods, stand, info = {}) {
   if (info.range) src.push(['Alcance', `Objetivo a ${info.dist.toFixed(1)}"; alcance del arma ${info.range}" (mitad = ${info.range / 2}"): ${info.dist > info.range / 2 ? 'LARGO alcance' : 'alcance corto'}.`]);
   const why = mr.map(([l, v]) => { const [nm, tx] = modWhy(l, v, ctx); return [`${nm} (${typeof v === 'number' ? '+' + v + ' al valor necesario' : 'ajuste'})`, tx]; });
   const tbs = [...tbShoot(bs, need, (mr.length ? 'Modificadores: ' + mr.map((x) => x[0]).join(', ') + '. ' : 'Sin modificadores. ') + 'Un 1 natural siempre falla (Core p.138).'), tbKV('¿De dónde sale cada número?', src, -1, null, 'La tabla de arriba es la del libro con TU número resaltado; aquí se explica de dónde sale cada dato y, debajo, cada ajuste.')];
+  tbs.push(tbPlan([{ lab: 'Impactar (disparo)', cnt: shots + ' D6 (uno por disparo)', need: need > 6 ? 6 : planNeed(need), txt: need > 6 ? 'necesitas un 6 y después repetir con ' + (need - 3 > 6 ? 'imposible' : (need - 3) + '+') : 'cada dado que supere el valor es un impacto' }]));
   if (why.length) tbs.push(tbKV('Explicación de cada ajuste: qué regla es y por qué se aplica aquí (Core p.138-139)', why, -1, null, 'Los modificadores a impactar en disparo son acumulativos; con HP 6 o más solo se aplican a la primera tirada.'));
   tbs.push(tbBreak('Modificadores al valor necesario, regla por regla', `Valor de la tabla (HP ${bs})`, base + '+', mr, 'Valor final para impactar', need > 6 ? '6 y luego ' + (need - 3 > 6 ? 'imposible' : need - 3 + '+') : need + '+', 'Cada modificador negativo para impactar sube el número que debes sacar (Core p.139: si necesitas 7 o más, se tira un 6 y después otra vez).'));
   ACKHL = { atk: u.id, tgt: tg.id, an: u.name, tn: tg.name, role: 'Atacante' };
