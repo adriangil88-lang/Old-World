@@ -2,7 +2,7 @@
 // Cada ranura de los datos fija cuántos Ataques usan qué Fuerza; el resto («rest») usa la F de la unidad. Con todos los dados a 5 (así los 6 naturales —veneno, Golpe letal— no intervienen) y un blanco de R3 el motor expone cuántos impactos hieren a cada cifra (`by` del evento `hit`);
 // se compara con la suma por ranura según la tabla de herir del libro (core.txt). MUT=S: ignora la F propia de las ranuras · MUT=N: una ranura con un Ataque de más · MUT=T: un Ataque total de más · MUT=R: un Ataque aleatorio de más en la ranura xRand · MUT=F: Carga furiosa de un Ataque de más en la tripulación · MUT=H: un Ataque de más en las fauces de la hidra · MUT=K: sin la F+1 del Daemon de Khorne al cargar · MUT=P: un Ataque de más en la tripulación del Horno · MUT=E: un Ataque de más del escorpión · MUT=A: un Ataque de más de la araña · MUT=C: un Ataque de más del Kharibdyss · MUT=X: la Necroesfinge pierde su Ataque extra de F10 · MUT=D: el D3 de la cola de los Acechadores se fija a 2. 
 import fs from 'node:fs';
-import { R, DATA, game, U, cur, engage, charged, fight, diceAll } from '../auto/behavior/lib3.mjs';
+import { R, DATA, game, U, cur, engage, charged, fight, diceAll, asks } from '../auto/behavior/lib3.mjs';
 const L = fs.readFileSync(new URL('../../core.txt', import.meta.url), 'utf8').split('\n');
 function tabla(ancla, desde = 0) { const i = L.findIndex((l, k) => k >= desde && l.includes(ancla)); const rows = {}; for (let k = i; k < i + 40 && Object.keys(rows).length < 10; k++) { const m = /^\s*(\d{1,2})\s{2,}((?:[2-6]\+|-)(?:\s+(?:[2-6]\+|-)){9})/.exec(L[k]) || /\s(\d{1,2})\s{2,}((?:[2-6]\+|-)(?:\s+(?:[2-6]\+|-)){9})/.exec(L[k]); if (m && !rows[+m[1]]) rows[+m[1]] = m[2].trim().split(/\s+/).map((c) => (c === '-' ? 99 : +c[0])); } return rows; }
 const TW = tabla('To Wound Chart', 4300); if (Object.keys(TW).length < 10) throw new Error('Tabla de herir incompleta: ' + Object.keys(TW));
@@ -148,6 +148,22 @@ const bad_k = (m) => { out.bad['K' + Object.keys(out.bad).length] = m; };
       if (mr.ratio && x < Math.max(mr.min || 0, Math.ceil(fr / mr.ratio))) bad_k(`${t} con ${m}: ${a.mix} de retaguardia con ${fr} del frente; el libro exige al menos uno por cada ${mr.ratio} (${Math.ceil(fr / mr.ratio)})`);
     } catch (e) { bad_k(`${t} con ${m}: error ${e.message.slice(0, 80)}`); } } }
   out.ok += nL; console.log(`Tropas mixtas con retaguardia: ${nL} composiciones comprobadas`); }
+
+// ── Bloque N: arma opcional por ranura (Arachnarok «Oleada de veneno», Escorpión Tumba «Aguijón», Oddnob): «uno de sus ataques puede hacerse con esta arma» y el jugador elige sí/no en un popup.
+// Con «sí» la ranura (1 Ataque con su propia F) cuenta aparte; con «no» ese Ataque pasa a la F de la unidad. En ambos casos el total de Ataques es A. Dados a 5 contra R3. MUT=O: con «no» se espera igualmente la ranura opcional (debe fallar).
+{ let nN = 0;
+  for (const [t, A] of Object.entries(DATA.UNITS)) { if (!(A.slots || []).some((q) => q.opt) || (A.slots || []).some((q) => q.xRand || q.xD3m || q.xFix || q.fcN || q.fcR)) continue;
+    for (const eleg of ['y', 'n']) { const A0 = { ...A }; try { Object.assign(DEF, { T: 3, WS: 1 }); Object.assign(A, { sr: ['closeOrder'], items: undefined, melee: {}, opts: [] });
+      globalThis.__DF = undefined; globalThis.__DQ = []; const f0 = A.faction; const s = game([{ type: t, models: 1 }], [{ type: 'orc_boyz', models: 20 }], { f: [f0, f0 === 'orcs' ? 'empire' : 'orcs'], phase: 'combat', active: 0, seed: 5 }); const a = U(s, t, 0), b = U(s, 'orc_boyz', 1); engage(s, a, b, 'front'); cur(s); diceAll(5);
+      const o = asks(s, (c) => { cur(c); c.phase = 'combat'; return fight(c); }, [0, 1], (q) => (/:so(sting|venom):/.test(q.k || '') ? eleg : undefined)); const ev = o.r;
+      const got = {}; for (const e of ev.filter((e) => e.k === 'hit' && e.id === a.id && e.by && / golpea a /.test(e.msg || ''))) for (const [k, v] of Object.entries(e.by)) got[k] = (got[k] || 0) + v;
+      const Dv = R.D(a); const want = {}; let rest = Dv.A; const add = (S, n) => { if (n <= 0) return; const q = TW[Math.max(1, Math.min(10, S))][2]; want[q] = (want[q] || 0) + n; };
+      for (const q of Dv.slots) { if (q.n === 'rest') continue; if (q.opt && eleg === 'n' && MUT !== 'O') continue; const n = Math.min(rest, q.n || (q.per ? 1 : 0)); add((q.S ?? Dv.S) + (q.sb || 0), n); rest -= n; }
+      { const qr = Dv.slots.find((q) => q.n === 'rest'); add(((qr && qr.S) ?? Dv.S) + ((qr && qr.sb) || 0), rest); }
+      const gl = ev.map((e) => e.msg || '').filter((m) => m.startsWith(a.name + ' golpea a ')); const tot = gl.reduce((q, m) => q + (+/\((\d+) ataques?/.exec(m)?.[1] || 0), 0);
+      nN++; if (tot !== Dv.A) bad_k(`${t} (${eleg}): ${tot} ataques, esperados ${Dv.A}`); else if (JSON.stringify(Object.entries(got).sort()) !== JSON.stringify(Object.entries(want).sort())) bad_k(`${t} (elige ${eleg}): reparto ${JSON.stringify(got)}; el libro ${JSON.stringify(want)}`);
+    } catch (e) { bad_k(`${t} (${eleg}): error ${e.message.slice(0, 80)}`); } finally { Object.assign(A, A0); } } }
+  out.ok += nN; console.log(`Arma opcional por ranura: ${nN} comprobaciones (sí/no × unidades)`); }
 const fallos = Object.keys(out.bad).length; for (const [t, v] of Object.entries(out.bad).slice(0, +process.env.MAXF || 20)) console.log('FALLO', t, JSON.stringify(v));
 console.log('Cubierto: reparto exacto de Ataques por ranura (nº de Ataques y cifra de herir según la F de cada ranura) de ' + out.ok + ' unidades compuestas de un solo modelo; las ranuras envenenadas se comprueban igual (con 5 el veneno no se activa).');
 console.log('Cubierto (bloque B): Necroesfinge (1 Ataque fijo extra a F10: reparto 2+/4+ contra R5 y total A+1), Acechadores Sepulcrales (D3 de la cola solo por modelo EN CONTACTO —no las filas traseras—, rango 1-3 por modelo, los tres valores aparecen y la media es ≈2 en 60 semillas) y Devoradores (total de Ataques por modelo).');
