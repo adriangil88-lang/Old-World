@@ -135,6 +135,19 @@ const bad_k = (m) => { out.bad['K' + Object.keys(out.bad).length] = m; };
       if (lk.some((x) => nat(x) > k)) bad_k(`${t} con ${m}: los Cuidadores atacan con más ataques (${lk.map(nat)}) que Cuidadores hay (${k})`);
     } catch (e) { bad_k(`${t} con ${m}: error ${e.message.slice(0, 80)}`); } finally { Object.assign(A, A0); } } }
   out.ok += nK; console.log(`Manadas con Cuidadores: ${nK} composiciones comprobadas (4 manadas × variantes _sk × 8 tamaños)`); }
+
+// ── Bloque L: composición de las tropas mixtas con retaguardia (mixRear: Pastores de Garrapatos, Ungors/Ravagers, Matatrolls, Hueste de Khemri): el nº de modelos de retaguardia respeta los límites del libro de ejército:
+// ≥ «min» (si no es opcional), y el frente nunca baja de «minFront»; los opcionales (Ravagers) como mucho 1 por cada «perFront» de frente; con «ratio» (al menos 1 Pastor por cada 5 Garrapatos del frente) al menos max(min, ceil(frente/ratio)). MUT=W: un modelo de retaguardia de menos (debe fallar).
+{ let nL = 0;
+  for (const [t, A] of Object.entries(DATA.UNITS)) { const mr = A.mixRear; if (!mr) continue;
+    for (const m of [A.min || 1, (A.min || 1) + 1, 12, 16, 20, 25, 30].filter((x) => x >= (A.min || 1) && x <= (A.max || 60))) { try {
+      globalThis.__DF = undefined; globalThis.__DQ = []; const f0 = A.faction === 'merc' ? 'empire' : A.faction; const s = game([{ type: t, models: m }], [{ type: 'orc_boyz', models: 20 }], { f: [f0, f0 === 'orcs' ? 'empire' : 'orcs'], phase: 'combat', active: 0, seed: 5 }); const a = U(s, t, 0); const tot = a.models, x = (a.mix || 0) - (MUT === 'W' ? 1 : 0), fr = tot - (a.mix || 0); nL++;
+      if (!mr.optional && x < (mr.min || 0)) bad_k(`${t} con ${m}: ${a.mix} modelos de retaguardia, el libro exige al menos ${mr.min}`);
+      if (fr < Math.min(mr.minFront || 0, tot)) bad_k(`${t} con ${m}: frente de ${fr} modelos, el libro exige al menos ${mr.minFront}`);
+      if (mr.optional && x > Math.floor(tot / (mr.perFront + 1))) bad_k(`${t} con ${m}: ${a.mix} opcionales; como mucho 1 por cada ${mr.perFront} del frente (${Math.floor(tot / (mr.perFront + 1))})`);
+      if (mr.ratio && x < Math.max(mr.min || 0, Math.ceil(fr / mr.ratio))) bad_k(`${t} con ${m}: ${a.mix} de retaguardia con ${fr} del frente; el libro exige al menos uno por cada ${mr.ratio} (${Math.ceil(fr / mr.ratio)})`);
+    } catch (e) { bad_k(`${t} con ${m}: error ${e.message.slice(0, 80)}`); } } }
+  out.ok += nL; console.log(`Tropas mixtas con retaguardia: ${nL} composiciones comprobadas`); }
 const fallos = Object.keys(out.bad).length; for (const [t, v] of Object.entries(out.bad).slice(0, +process.env.MAXF || 20)) console.log('FALLO', t, JSON.stringify(v));
 console.log('Cubierto: reparto exacto de Ataques por ranura (nº de Ataques y cifra de herir según la F de cada ranura) de ' + out.ok + ' unidades compuestas de un solo modelo; las ranuras envenenadas se comprueban igual (con 5 el veneno no se activa).');
 console.log('Cubierto (bloque B): Necroesfinge (1 Ataque fijo extra a F10: reparto 2+/4+ contra R5 y total A+1), Acechadores Sepulcrales (D3 de la cola solo por modelo EN CONTACTO —no las filas traseras—, rango 1-3 por modelo, los tres valores aparecen y la media es ≈2 en 60 semillas) y Devoradores (total de Ataques por modelo).');
