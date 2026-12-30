@@ -117,8 +117,26 @@ for (const [t, A] of Object.entries(DATA.UNITS)) { if (!A.slots || t === 'orc_bo
     const ev = fight(s); const got = {}; let tot = 0; for (const e of ev.filter((e) => e.k === 'hit' && e.id === a.id && e.by && / golpea a /.test(e.msg || ''))) { for (const [k, x] of Object.entries(e.by)) got[k] = (got[k] || 0) + x; tot += +/\((\d+) ataques?/.exec(e.msg)?.[1] || 0; }
     const want = {}; want[rowQ(7)] = 5 + (MUT === 'C' ? 1 : 0); want[rowQ(3)] = (want[rowQ(3)] || 0) + 2; const ok = JSON.stringify(Object.entries(got).sort()) === JSON.stringify(Object.entries(want).sort()) && tot === 7 + (MUT === 'C' ? 1 : 0); if (ok) out.ok++; else out.bad[t] = { got, want, tot }; } catch (e) { out.bad[t + ' ERR'] = e.message.slice(0, 80); } finally { Object.assign(A, A0); }
   console.log('Cubierto (bloque J): Kharibdyss con sus 2 Cuidadores (5 Ataques a F7 + 2 a F3).'); Object.assign(DEF, { T: 3 }); }
+const bad_k = (m) => { out.bad['K' + Object.keys(out.bad).length] = m; };
+
+// ── Bloque K: manadas del Bosque con Cuidadores (keeperPer: we_pack_hounds/cats/boars/bears y variantes _sk) ── Spec (spec_woodelves.md §4.1, AJ p.40-41): cada Cuidador lleva 1-3 bestias (Sabuesos, Felinos, Jabalíes) o exactamente 1 Oso.
+// Con dados a 5 contra R3 (4+ para herir, S3/S4): todo impacto hiere. Esperado: nº de Cuidadores k con ceil(b/3) ≤ k ≤ b (Oso: k = b); la línea de ataques de los Cuidadores no supera k y la de las bestias es la del perfil de ataque (inC × A). MUT=Y: se exige un Cuidador de más.
+{ let nK = 0;
+  for (const [t, A] of Object.entries(DATA.UNITS)) { if (!A.keeperPer) continue; const oso = A.A === 2 && A.keeperPer === 1; const A0 = { ...A };
+    for (const m of [1, 2, 3, 4, 6, 9, 10, 15].filter((x) => x <= (A.max || 15))) { Object.assign(DEF, { T: 3 }); try {
+      globalThis.__DF = undefined; globalThis.__DQ = []; const f0 = A.faction; const s = game([{ type: t, models: m }], [{ type: 'orc_boyz', models: 20 }], { f: [f0, 'orcs'], phase: 'combat', active: 0, seed: 5 }); const a = U(s, t, 0), b = U(s, 'orc_boyz', 1); const bs = a.models, k = a.hand || 0;
+      engage(s, a, b, 'front'); cur(s); diceAll(5); const pr = R.attackProfile(a, b); const ev = fight(s).map((e) => e.msg || '').filter((x) => x.startsWith(a.name + ' golpea a '));
+      nK++; const lo = oso ? bs : Math.ceil(bs / 3), kw = k + (MUT === 'Y' ? 1 : 0);
+      if (bs > 0 && (kw < lo || kw > bs)) bad_k(`${t} con ${m}: ${bs} bestias y ${k} Cuidadores (el libro exige entre ${lo} y ${bs})`);
+      const nat = (x) => +/\((\d+) ataques?/.exec(x)?.[1] || 0, her = (x) => +/: (\d+) heridas?/.exec(x)?.[1] || 0, imp = (x) => +/ataques?, (\d+) impactos?/.exec(x)?.[1] || 0;
+      const lk = ev.filter((x) => nat(x) !== pr.atk), lb = ev.find((x) => nat(x) === pr.atk);
+      if (!lb) bad_k(`${t} con ${m}: ninguna línea de ataques de las bestias con ${pr.atk} ataques (${ev.map(nat).join('/')})`);
+      for (const x of ev) if (her(x) !== imp(x)) bad_k(`${t} con ${m}: con dados 5 contra R3 todo impacto debería herir (${x.slice(0, 120)})`);
+      if (lk.some((x) => nat(x) > k)) bad_k(`${t} con ${m}: los Cuidadores atacan con más ataques (${lk.map(nat)}) que Cuidadores hay (${k})`);
+    } catch (e) { bad_k(`${t} con ${m}: error ${e.message.slice(0, 80)}`); } finally { Object.assign(A, A0); } } }
+  out.ok += nK; console.log(`Manadas con Cuidadores: ${nK} composiciones comprobadas (4 manadas × variantes _sk × 8 tamaños)`); }
 const fallos = Object.keys(out.bad).length; for (const [t, v] of Object.entries(out.bad).slice(0, +process.env.MAXF || 20)) console.log('FALLO', t, JSON.stringify(v));
 console.log('Cubierto: reparto exacto de Ataques por ranura (nº de Ataques y cifra de herir según la F de cada ranura) de ' + out.ok + ' unidades compuestas de un solo modelo; las ranuras envenenadas se comprueban igual (con 5 el veneno no se activa).');
 console.log('Cubierto (bloque B): Necroesfinge (1 Ataque fijo extra a F10: reparto 2+/4+ contra R5 y total A+1), Acechadores Sepulcrales (D3 de la cola solo por modelo EN CONTACTO —no las filas traseras—, rango 1-3 por modelo, los tres valores aparecen y la media es ≈2 en 60 semillas) y Devoradores (total de Ataques por modelo).');
-console.log('LÍMITE ABIERTO: ' + out.omit + ' unidades con ranuras de Ataques aleatorios o fijos extra, por modelo, opcionales o con bonus de F propio (xRand —Rueda de la Perdición, Carro de Cadáveres, Palanquín—, fcN/fcR de carros de Orcos Negros y Heraldos, per/opt de arácnidos y escorpiones, nm de Horno, msb, hidras por Heridas, cuidadores y retaguardia), ' + out.skip + ' sin fila en la tabla de herir; unidades con pisotón, impacto, retaguardia o cuidadores (cubiertas por 113/114, 111 y otros).');
+console.log('LÍMITE ABIERTO: ' + out.omit + ' unidades con ranuras de Ataques aleatorios o fijos extra, por modelo, opcionales o con bonus de F propio (xRand —Rueda de la Perdición, Carro de Cadáveres, Palanquín—, fcN/fcR de carros de Orcos Negros y Heraldos, per/opt de arácnidos y escorpiones, nm de Horno, msb, hidras por Heridas y retaguardia; los cuidadores sí: bloque K, salvo su emplazamiento exacto en la fila delantera), ' + out.skip + ' sin fila en la tabla de herir; unidades con pisotón, impacto, retaguardia o cuidadores (cubiertas por 113/114, 111 y otros).');
 console.log(`Oráculo 115 (ranuras de ataque): ${out.ok + fallos} comprobaciones · ${fallos} fallos`); process.exit(fallos ? 1 : 0);
