@@ -849,4 +849,5 @@ Core p.204: cada ranura de los datos (tripulación, monturas, fauces…) fija cu
 
 ## Oráculo 116 — Mazo del Trueno (`trueno116.mjs`)
 - Cuenta los impactos bajo la plantilla de 3" con la geometría real de las peanas (entera/agujero = impacto; parcial = 4+; con dados a 6 todo el que toca) y exige que una tirada de impactar fallada no descargue. MUT=N, F, H detectadas.
-- **LÍMITE ABIERTO**: la peana parcial con dado 1–3 (el arnés no separa ese dado de la tirada de impactar), el posicionamiento libre de la plantilla, unidades con campeón o personajes unidos y edificios.
+- **Peana parcial con dado 3** (MUT=P): el dado de impactar se localiza por búsqueda binaria sobre el contador de dados (las peanas parciales se tiran antes de la tirada de impactar) y el resto de dados vale 3: solo cuentan las peanas enteras o bajo el agujero (3 casos).
+- **LÍMITE ABIERTO**: la peana parcial con un 1 o un 2 (el flujo del combate cambia y el dado de impactar no se localiza), el posicionamiento libre de la plantilla, unidades con campeón o personajes unidos y edificios.
