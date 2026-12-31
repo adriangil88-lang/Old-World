@@ -8561,7 +8561,7 @@ function ackDispel(s, cand, caster, total, mod, fate, rowsFn) {
   ackT(s, ackOwners(cand, caster), 'dsp:' + (cand ? cand.id : 'fate') + ':' + caster.id + ':' + total, fate ? 'Dispersión del destino' : 'Tirada de dispersión', `${fate ? 'El destino intenta dispersar' : cand.name + ' intenta dispersar'} el hechizo de ${caster.name} (total ${total}). Debes superar ${total}.`, [tbPlan([planRow('Dispersar', '2D6', (v) => v + (mod || 0) > total, 'la suma' + (mod ? ' + ' + mod : '') + ' ha de superar ' + total + '; doble 6 natural dispersa siempre')]), tbKV('Dispersar un hechizo (Core p.110)', rows, 2, `> ${total}`, 'Un doble 1 natural de un Mago es una pifia (Superado en el Arte).'), ...(rowsFn && !fate ? [tbBreak('Modificadores a la dispersión (regla por regla)', 'Nivel de Poder / 2 (redondeando arriba)', mod, rowsFn(), 'Total fijo antes de tirar', mod + rowsFn().reduce((q, x) => q + x[1], 0), 'No incluye los que dependen de los dados (p. ej. «si los dos dados son distintos») ni las repeticiones, que se avisan al ocurrir.')] : [])]);
 }
 // v843i: ANTES de tirar para impactar: tabla del libro con la celda que te toca y el objetivo final (con modificadores) — una ventana por atacante, objetivo y perfil
-function ackMelee(s, att, tg, wsA, wsD, need, n, tag) {
+function ackMelee(s, att, tg, wsA, wsD, need, n, tag, pm) {
   if (!s?.askMode?.ack || !(n > 0) || !tg || !att) return;
   const base = meleeHitNeed(wsA, wsD), d = need - base, dA = D(att), dT0 = D(tg);
   const lm = LASTMODS && LASTMODS.need === need ? LASTMODS.rows : null; LASTMODS = null;
@@ -8572,7 +8572,13 @@ function ackMelee(s, att, tg, wsA, wsD, need, n, tag) {
     [`Celda de la tabla (fila HA ${wsA}, columna HA ${wsD})`, base + '+']];
   const why = lm ? lm.filter((r) => r[1]).map((r) => [`${r[0]} (${sgn(r[1])} al valor necesario)`, 'Modificador de regla, objeto o estado que afecta al valor necesario para impactar (positivo = más difícil; negativo = más fácil). Su texto completo está en la etiqueta correspondiente de la ficha (ⓘ).']) : [];
   const tbs = [tbHit(wsA, wsD, need, d ? `Modificadores netos sobre el valor de la tabla (${base}+): ${d > 0 ? '+' : ''}${d} (reglas, objetos o estado). Un 1 natural siempre falla.` : 'Sin modificadores. Un 1 natural siempre falla.'), tbKV('¿De dónde sale cada número?', src, -1, null, 'Un 1 natural siempre falla; el valor final está entre 2+ y 6+.')];
-  tbs.push(tbPlan([{ lab: 'Impactar', cnt: n + ' D6 (uno por ataque)', need: planNeed(need), txt: 'cada dado que supere el valor es un impacto' }]));
+  { // v1078: jinete y montura por separado (la montura impacta con su propia HA, Core p.192/204)
+    const nM = pm && pm.frac > 0 && pm.mws != null ? Math.min(n, Math.round(n * pm.frac)) : 0;
+    if (nM > 0) {
+      const mneed = Math.max(2, Math.min(6, need + meleeHitNeed(Math.max(1, pm.mws + (wsA - D(att).WS)), wsD) - meleeHitNeed(wsA, wsD))), nR = n - nM;
+      tbs.push(tbPlan([...(nR > 0 ? [{ lab: 'Impactar · jinete(s) (HA ' + wsA + ')', cnt: nR + ' D6', need: planNeed(need), txt: 'ataques de los jinetes' }] : []), { lab: 'Impactar · montura (HA ' + Math.max(1, pm.mws + (wsA - D(att).WS)) + ')', cnt: nM + ' D6', need: planNeed(mneed), txt: 'ataques de las monturas, con su propia Habilidad de Armas' }]));
+    } else tbs.push(tbPlan([{ lab: 'Impactar', cnt: n + ' D6 (uno por ataque)', need: planNeed(need), txt: 'cada dado que supere el valor es un impacto' }]));
+  }
   if (why.length) tbs.push(tbKV('Explicación de cada ajuste: qué son y por qué se aplican', why, -1, null, null));
   if (lm) tbs.push(tbBreak('Modificadores al valor necesario, regla por regla', 'Valor de la tabla (HA ' + wsA + ' contra HA ' + wsD + ')', base + '+', lm, 'Valor final para impactar (entre 2+ y 6+)', need + '+', 'Un modificador positivo hace más difícil impactar (sube el número); uno negativo lo facilita.'));
   ACKHL = { atk: att.id, tgt: tg.id, an: att.name, tn: tg.name, role: 'Atacante' };
@@ -9110,7 +9116,7 @@ export function fightGroup(s, g, ev) {
         // Finta y esquiva: una vez por partida, un modelo enemigo que ataca a un modelo con la regla repite sus impactos con éxito
         const fdM = !e.feintUsed && D(e).sr.includes('feintDodge') && nn > 0 && useNeg(s, e, 'noFeint', 'fn' + e.id, 'Finta y esquiva', `${u.name} impacta a ${e.name}. ¿Usa Finta y esquiva (una vez por partida)?`) ? e : null; let feintN = 0;
         if (fdM && nn > 0) { fdM.feintUsed = true; feintN = Math.min(nn, Math.max(1, d.A)); announce(s, ev, `${fdM.name}: Finta y esquiva (una vez por partida) — ${u.name} repite los impactos con éxito de uno de sus modelos`, { k: 'hold', id: fdM.id, owner: fdM.owner }); }
-        ackMelee(s, u, e, p.ws, Math.max(1, dd.WS - (bmE ? bmE.v : 0)), need0, nn, null);
+        ackMelee(s, u, e, p.ws, Math.max(1, dd.WS - (bmE ? bmE.v : 0)), need0, nn, null, { frac: p.mountFrac, mws: D(u).mountAtk?.ws });
         ATTU = u;
         const R0H = RDICE.length;
         for (let k = 0; k < nn; k++) {

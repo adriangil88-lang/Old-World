@@ -30,3 +30,9 @@ T('v1078-dados-disparo', CORE + ' (Shooting: To Hit chart)', 'Disparo: el aviso 
   const a = ackRun(s, (c) => { cur(c); const ev = []; R.resolveShot(c, c.units.find((x) => x.id === a0.id), c.units.find((x) => x.id === t.id), ev); return ev; });
   const n = a.needs.find((x) => /impactar/.test(x.title)), p = plan(n); ok(p, 'falta la vista previa'); eq(p.rows[0].need, n.tbls.find((x) => x.k === 'grid').need.replace('+', '') * 1);
 });
+T('v1078-dados-montura', CORE + ' (Mounts: the mount attacks with its own Weapon Skill)', 'Un personaje montado: el aviso de impactar separa los dados del jinete y los de la montura, cada uno con su propia HA y su valor', () => {
+  const r = bout('empire_lord_peg', {}, 'orc_boyz', {}, { noFight: true, charge: 4, fa: 'empire', fb: 'orcs' }); const s = r.s; cur(s);
+  const a = ackRun(s, (c) => { cur(c); const ev = []; R.resolveCombats(c, ev); return ev; });
+  const h = a.needs.find((n) => n.title === 'Tirada para impactar'), p = h && plan(h); ok(p, 'sin vista previa');
+  ok(p.rows.some((x) => /jinete/.test(x.lab)) && p.rows.some((x) => /montura/.test(x.lab)), JSON.stringify(p.rows.map((x) => x.lab)));
+});
